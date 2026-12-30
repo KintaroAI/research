@@ -1,0 +1,71 @@
+<style>
+.controls{margin:.82rem 0}
+#story{width:5.6rem;border:1px solid #a8bcb8;border-radius:5px;padding:.45rem;min-height:40px}
+#arrows{display:inline-flex;gap:.35rem}
+#examples button,#examples select{font-size:.93rem}
+#status{padding:.45rem .6rem;border-left:3px solid var(--green);background:var(--soft);margin:.9rem 0;font-weight:600}
+#status.warn{background:#ffefd7;border-color:#995908}
+.phrase{font:1.42rem/1.5 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#ask{display:flex;flex-wrap:wrap;gap:.45rem 1rem;align-items:baseline}
+.kicker{text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font:bold .78rem/1.5 system-ui,sans-serif}
+#turns{margin:1.2rem 0}
+.level{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.44rem;position:relative;margin:.7rem 0}
+.level>div{font-size:.9rem;text-align:center;background:#eef2f2;border-radius:5px;padding:.34rem 0;position:relative;color:#566a6e}
+.level>div.open{background:#e8effb;color:#25436c}
+.level>div.alive{background:#006956;color:white}
+.level>div.goal{box-shadow:0 0 0 2px white,0 0 0 4px #d28309}
+.level b,.level small{display:block;font-size:.92em;color:inherit;font-variant-numeric:tabular-nums}
+#storytext{font:1.08rem/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#storytext span{background:#d6e6f9}
+#storytext b{font-weight:inherit;background:var(--soft);box-shadow:inset 0 -2px 0 #17806e}
+#storytext i{font-style:inherit;background:#ffe4a3}
+#caseBlock{padding:1.25rem 1.5rem} #ask .phrase{color:var(--blue)}
+#what{border-top:1px solid var(--line);padding-top:.8rem}
+.reply{margin:.45rem 0 1rem}
+#answer,#original,#oracle{font-size:1.23rem}
+#oracleNote{margin:.2rem 0 .9rem}
+#rowInfo{font-variant-numeric:tabular-nums}
+tr.active{background:#def3eb;font-weight:bold}
+@media(max-width:510px){header b{display:none}}
+@media(max-width:680px){#caseBlock{padding:1rem}.level{gap:.31rem}.level>div{font-size:.75rem}.level>div.goal{box-shadow:0 0 0 1px white,0 0 0 3px #d28309}.level small{font-size:.75em}#examples{gap:.35rem}}
+</style>
+<p class="lead">The reader gets a compressed story and a short quote. Can it find which of eight passages contains the quote, then give the next eight subwords exactly?</p>
+<div class="controls">
+<label>Stored root <select id="model"><option value="Three">Three bits · 192 B</option><option value="Control">FP16 · 1,024 B</option></select></label>
+<label>Keep <select id="beam"><option value="1">One path</option><option value="2">Two paths</option></select></label>
+</div>
+<section class="block" id="caseBlock">
+<div class="controls" id="examples">
+<label>Story <input type="number" id="story" min="1" value="1"></label>
+<label>Quote <select id="slot" aria-label="Quote"></select></label>
+<span id="arrows"><button id="prev" aria-label="Previous quote">←</button><button id="next" aria-label="Next quote">→</button></span>
+<button id="hit">Exact return</button><button id="loss">Right place, damaged</button>
+<button id="miss">Wrong turn</button><button id="rescued">Second path helps</button>
+</div>
+<div id="ask"><span class="kicker">The eight supplied subwords</span><span class="phrase" id="cue"></span></div>
+<div id="turns" role="group" aria-label="The three decisions"></div>
+<p class="sub">Numbers label the eight passages. Green keeps a branch. An amber outline marks the true route. Blue branches lost to a competitor. Gray branches never received a score. Rounded percentages compare siblings locally. They express relative model preference, without a guarantee of correctness.</p>
+<p class="sub" id="steps"></p>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="grid" id="what">
+<div><span class="kicker" id="selected"></span><div class="phrase reply" id="answer"></div></div>
+<div><span class="kicker">Original continuation</span><div class="phrase reply" id="original"></div></div>
+</div>
+<span class="kicker">Opening the correct address directly</span>
+<div id="oracle" class="phrase"></div>
+<p class="sub" id="oracleNote">Gold in these answers marks changed subword IDs. The direct read uses the same stored root.</p>
+<details open><summary>Show the original story fragment</summary>
+<p class="sub">Blue marks the quote. A green underline marks the desired continuation. Amber shows the answer location if the reader turned away.</p>
+<div id="storytext"></div></details>
+</section>
+<p class="sub" id="rowInfo"></p>
+<h2>Where information went missing</h2>
+<p>The tree stores just its root. At each turn it scores the two children against the quote. Keeping two paths ranks all surviving choices by the product of their local scores. Only one answer gets decoded. Each 128-subword record yields eight separate queries, with no address supplied to either reader.</p>
+<div class="scroll"><table>
+<thead><tr><th>Read</th><th>Right place</th><th>Right place and exact answer</th><th>Answer IDs right</th></tr></thead>
+<tbody id="summary"></tbody></table></div>
+<p class="sub">All 65,536 queries from 8,192 stories, including repeated quotes. Full reads open every subword and select by matching quote positions. Direct reads are given the answer location. Wrong receives another story’s quote. Shuffled learned with randomly reassigned quotes in the same training stories.</p>
+<h2>How strong is ordinary text storage?</h2>
+<p id="literal"></p>
+<p>Here the answers always occupy the second half of each 16-subword passage. A different question could require the missing subwords. The two learned roots share a design but use different training and precision. The writer and router checkpoint costs are excluded from these per-story counts.</p>
+<p class="sub">TinyStories, known quotes and fixed boundaries. These saved choices measure exact lookup within a supplied story. They cannot tell us whether the system understands a paraphrase.</p>

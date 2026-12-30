@@ -1,0 +1,130 @@
+const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const words=b=>{
+ const t=new DataView(bytes(b).buffer);
+ return Uint16Array.from({length:t.byteLength/2},(_,i)=>t.getUint16(i*2,true));
+};
+const utf=new TextDecoder();
+const strings=D.pieces.map(piece=>utf.decode(Uint8Array.from(piece.match(/../g)||[],p=>parseInt(p,16))));
+const truth=words(D.truth), T=D.n*8;
+for(const model of Object.values(D.arms)){
+ model.words=words(model.words);
+ for(const b of [1,2]){
+   model[b].paths=bytes(model[b].paths);model[b].left=words(model[b].left);
+ }
+}
+let cursor=0;
+const text=x=>Array.from(x,i=>strings[i]).join('');
+const display=(id,value)=>$(id).textContent=value;
+const model=()=>D.arms[$('#model').value];
+const budget=()=>Number($('#beam').value);
+const length=b=>2*b+1;
+function visit(index,b){
+ const count=length(b), arm=model()[b], lo=index*count;
+ return {steps:arm.paths.slice(lo,lo+count),left:arm.left.slice(lo,lo+count)};
+}
+function get(i,b=budget()){
+ const {steps,left}=visit(i,b);
+ const slot=i%8, row=i-slot, hit=steps.at(-1), at=i*16, start=16*(row+hit);
+ const answer=model().words.slice(start+8,start+16), target=truth.slice(at+8,at+16);
+ return {i,b,slot,row,steps,left,hit,cue:truth.slice(at,at+8),target,answer,
+         oracle:model().words.slice(at+8,at+16),same:target.reduce((s,id,j)=>s+(answer[j]===id),0)};
+}
+function reply(where,ids,target){
+ const cells=Array.from(ids,(v,i)=>{
+  const item=elt(v===target[i]?'span':'mark',strings[v]);
+  item.title='Subword '+v+(v===target[i]?'':' · target '+target[i]);
+  return item;
+ });
+ $(where).replaceChildren(...cells);
+}
+function mapTurns({steps,left,slot,b}){
+ const target=$('#turns');target.replaceChildren();
+ let offset=0, parents=[0];
+ for(let depth=0;depth<3;depth++){
+  const row=elt('div',null,'level'), span=4>>depth, count=depth<2?b:1;
+  const keep=steps.slice(offset,offset+count);
+  const base=depth===0?0:depth===1?1:1+b;
+  for(let child=0;child<8/span;child++){
+   const j=parents.indexOf(child>>1);
+   const title=span===1?(child+1).toString():(child*span+1)+'–'+((child+1)*span);
+   const node=elt('div');
+   node.style.gridColumn='span '+span;
+   if(keep.includes(child))node.classList.add('alive');
+   if(child===(slot/span|0))node.classList.add('goal');
+   node.append(elt('b',title));
+   if(j>=0){
+    const s=left[base+j];
+    const chance=(child%2===0?s:10000-s)/100;
+    const narrow=window.innerWidth<520, cut=narrow?1:.1;
+    const label=chance<cut?'<'+cut+'%':chance>100-cut?'>'+(100-cut)+'%':chance.toFixed(narrow?0:1)+'%';
+    node.classList.add('open');
+    node.append(elt('small',label));
+    node.title='Local preference '+(chance===100?'>99.99':chance===0?'<0.01':chance.toFixed(2))+'%';
+   }else node.append(elt('small','—'));
+   row.append(node);
+  }
+  target.append(row);parents=Array.from(keep);offset+=count;
+ }
+}
+function story({row,slot,hit}){
+ const list=[];
+ for(let i=0;i<8;i++){
+  const start=16*(row+i), part=(tag,a)=>{const raw=text(truth.slice(start+a,start+a+8));return tag?elt(tag,raw):document.createTextNode(raw)};
+  list.push(part(i===slot?'span':'',0),part(i===slot?'b':i===hit?'i':'',8));
+ }
+ $('#storytext').replaceChildren(...list);
+}
+function refresh(){
+ const a=get(cursor), entry=$('#model').value, part=entry+(a.b===2?'Beam':'');
+ $('#story').value=(cursor>>3)+1;$('#slot').value=String(a.slot);
+ display('#cue',text(a.cue));display('#original',text(a.target));
+ reply('#answer',a.answer,a.target);reply('#oracle',a.oracle,a.target);
+ display('#selected','Reader returned from '+(a.hit+1));
+ const c=a.hit===a.slot;
+ const result=c?'Right place':('Wanted '+(a.slot+1)+' but opened '+(a.hit+1));
+ display('#status',result+' · '+a.same+' of 8 subwords right');
+ $('#status').classList.toggle('warn',!c||a.same<8);
+ const n=a.b===1?4:5;
+ display('#steps','For this lookup the tree writes one quote, expands '+n+' parents into '+(n*2)+' child messages and decodes one answer leaf. A full read expands 15 parents and decodes 16 leaves.');
+ mapTurns(a);story(a);
+ for(const row of $('#summary').children)row.classList.toggle('active',row.dataset.key===part);
+ display('#rowInfo','Exploring the first '+D.n+' report fragments in arrival order · '+(cursor+1).toLocaleString('en-US')+' of '+T.toLocaleString('en-US')+' quotes. Buttons jump to the next example of each outcome.');
+}
+function move(step,condition=()=>true,force=null){
+ for(let k=1;k<=T;k++){
+   const candidate=(cursor+k*step+T)%T;
+   if(condition(get(candidate))){
+    if(force)$('#beam').value=String(force);
+    cursor=candidate;refresh();return;
+   }
+ }
+ display('#status','This outcome is absent from the displayed examples.');
+}
+function totals(){
+ const rates=x=>(100*x/(D.total*8)).toFixed(2)+'%';
+ for(const [k,label] of [['Three','Three bits · one path'],['ThreeBeam','Three bits · two paths'],
+  ['ThreeFull','Three bits · full read'],['ThreeOracle','Three bits · direct'],
+  ['Wrong','Three bits · wrong quote'],['Shuffled','Three bits · shuffled'],
+  ['Control','FP16 · one path'],['ControlBeam','FP16 · two paths'],
+  ['ControlFull','FP16 · full read'],['ControlOracle','FP16 · direct'],
+  ['LiteralPrefix','Exact six-subword prefix'],['LiteralDirect','Stored answer · direct']]){
+   const s=D.rows[k], line=elt('tr');line.dataset.key=k;
+   const direct=k.endsWith('Oracle')||k.endsWith('Direct');
+   for(const item of [label,direct?'Given':rates(s.found),rates(s.joint),rates(s.ids/8)])line.append(elt('td',item));
+   $('#summary').append(line);
+ }
+ display('#literal','In 192 bytes the reader can store six subwords from every quote and each complete answer. Exact prefix lookup gave the right place and answer on '+rates(D.rows.LiteralPrefix.joint)+' of these queries. A literal 14-bit record costs 224 bytes. Huffman coding preserved all 128 IDs for '+D.huff.toFixed(2)+' bytes on average, including lengths and the shared codebook.');
+}
+for(let i=0;i<8;i++)$('#slot').append(new Option(String(i+1),String(i)));
+$('#story').max=D.n;
+$('#story').onchange=()=>{cursor=(Math.min(D.n,Math.max(1,Math.trunc(Number($('#story').value)||1)))-1)*8+cursor%8;refresh()};
+$('#slot').onchange=()=>{cursor=cursor-cursor%8+Number($('#slot').value);refresh()};
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+$('#hit').onclick=()=>move(1,x=>x.same===8&&x.slot===x.hit);
+$('#loss').onclick=()=>move(1,x=>x.same<8&&x.slot===x.hit);
+$('#miss').onclick=()=>move(1,x=>x.slot!==x.hit);
+$('#rescued').onclick=()=>move(1,x=>get(x.i,1).hit!==x.slot&&get(x.i,2).hit===x.slot,2);
+$('#model').onchange=$('#beam').onchange=refresh;
+window.onresize=()=>mapTurns(get(cursor));
+totals();refresh();

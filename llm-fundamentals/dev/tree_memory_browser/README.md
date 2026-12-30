@@ -179,6 +179,20 @@ is the only one used to judge the experiment.
 NODE_PATH="$HOME/node_modules" node qa-distances.js "$P/distances.html"
 ```
 
+## Following one branch to an answer
+
+Build from F257, F348 and F381. This replays every one- and
+two-path decision for both writers on CPU and verifies each
+returned answer against the saved read. The viewer exposes the
+first 512 report fragments, 4,096 questions per configuration.
+The totals include all 8,192 fragments.
+
+```sh
+../venv/bin/python -B traverse.py "$D" "$P/traverse.html"
+NODE_PATH="$HOME/node_modules" node qa-traverse.js "$P/traverse.html"
+../venv/bin/python -B overview.py "$P"
+```
+
 ## Verify tagged code and make the offline package
 
 Run after the tests and audits above. Pass the root of the CPU recheck

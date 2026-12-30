@@ -1,0 +1,64 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+async function go(){
+ const browser=await chromium.launch({args:['--no-sandbox']});
+ try {
+  const tab=await browser.newPage({offline:true}),errors=[];
+  tab.on('pageerror',e=>errors.push(e.message));
+  tab.on('request',r=>{if(!r.url().startsWith('file:'))errors.push(r.url())});
+  await tab.goto(pathToFileURL(path.resolve(process.argv[2])).href);
+  assert.equal(await tab.locator('#turns .level').count(),3);
+  assert.equal(await tab.locator('#turns .goal').count(),3);
+  await tab.click('#prev');assert.equal(await tab.inputValue('#story'),'512');
+  await tab.click('#next');assert.equal(await tab.inputValue('#story'),'1');
+  const quote=await tab.innerText('#cue');
+  const selected=await tab.evaluate(()=>{
+    let items=0;
+    for(const word of ['Three','Control']){
+     $('#model').value=word;
+     for(const b of [1,2]){
+      $('#beam').value=String(b);
+      for(let i=0;i<T;i++){
+       const a=get(i);
+       if(a.steps.length!==2*b+1||a.hit>=8||a.same>8||a.oracle.length!==8)throw Error('Malformed query');
+       if(a.steps[0]!==Math.floor(a.hit/4)&&a.b===1)throw Error('Wrong top branch');
+       if(a.steps.slice(b,2*b).indexOf(Math.floor(a.hit/2))===-1)throw Error('Disconnected path');
+       if(a.hit===a.slot&&text(a.oracle)!==text(a.answer))throw Error('Wrong direct answer');
+       items++;
+      }
+     }
+    }
+    $('#model').value='Three';$('#beam').value='1';refresh();return items;
+  });
+  assert.equal(selected,16384);
+  for(const model of ['Three','Control']){
+   await tab.selectOption('#model',model);
+   await tab.selectOption('#beam','1');
+   assert.equal(await tab.locator('#turns .alive').count(),3);
+   await tab.click('#hit');assert.match(await tab.innerText('#status'),/Right place · 8 of 8/);
+   await tab.click('#miss');assert.match(await tab.innerText('#status'),/Wanted/);
+   await tab.click('#loss');assert.match(await tab.innerText('#status'),/Right place · [0-7] of 8/);
+   await tab.click('#rescued');
+   if(!/absent/.test(await tab.innerText('#status'))){
+    assert.equal(await tab.inputValue('#beam'),'2');
+    assert.match(await tab.innerText('#status'),/Right place/);
+    assert.equal(await tab.locator('#turns .alive').count(),5);
+    await tab.selectOption('#beam','1');
+    assert.match(await tab.innerText('#status'),/Wanted/);
+   }
+  }
+  await tab.fill('#story','-3');await tab.press('#story','Enter');
+  await tab.selectOption('#slot','0');
+  assert.equal(await tab.innerText('#cue'),quote);
+  assert.equal(await tab.locator('#summary tr').count(),12);
+  for(const width of [320,375,480,700,920,1440]){
+    await tab.setViewportSize({width,height:720});
+    assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  }
+  assert.deepEqual(errors,[]);console.log('Replay passed for',selected,'quote and reader combinations');
+ } finally{await browser.close()}
+}
+go().catch(e=>{console.error(e);process.exitCode=1});

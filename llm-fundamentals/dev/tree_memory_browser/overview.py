@@ -10,6 +10,8 @@ CARDS=[
      'Filter the tagged studies by topic and outcome. Read their original plans, compare results and find source revisions.'),
     ('admission','F376 and F380 · Selective memory','From a match to a better prediction',
      'Follow 3,840 searches from shortlist to prediction. Try different budgets and see what the reader declined.'),
+    ('traverse','F381 · Finding a quote','Follow one path to the next eight subwords',
+     'Start with an exact quote and inspect each branch choice. Why can the reader find a phrase but forget how it ends?'),
     ('attachments','F368 · Who did what?','Swap the actors',
      'Match two sentences to new descriptions. Both options contain the same words. What happens when we reverse the order?'),
     ('roles','F377 and F378 · Role reversal','Who gave what?',
