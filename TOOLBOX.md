@@ -2363,6 +2363,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F359] will recover the order of shuffled story fragments using only their summary vectors.
 
+[F361] will predict the pooled child address without reopening a 64-ID parent.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4615,7 +4617,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1004 numbered reports**. The 459 recent records include replications,
+As of 2026-12-30 the toolbox links all **1005 numbered reports**. The 460 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4623,7 +4625,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 361 | [F22]–[F360] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 362 | [F22]–[F361] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5150,6 +5152,7 @@ Run `./research check` after editing.
 [F358]: llm-fundamentals/00358-subword-actions/README.md
 [F359]: llm-fundamentals/00359-subword-ordering/README.md
 [F360]: llm-fundamentals/00360-subword-longrecall/README.md
+[F361]: llm-fundamentals/00361-subword-shortcut/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

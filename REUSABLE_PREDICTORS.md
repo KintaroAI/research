@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F361](llm-fundamentals/00361-subword-shortcut/README.md) · Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F346](llm-fundamentals/00346-subword-fourbits/README.md) · At 1,024 bytes per 256 IDs, four-bit training on unpredictable substitutions restored 99.70% and 276 whole passages. Reading old writes fell to 3.50%.
 

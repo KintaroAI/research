@@ -1,0 +1,61 @@
+{
+  "id": "subword-shortcut",
+  "plan": "llm-fundamentals/tasks/00349-subword-shortcut.md",
+  "plan_sha256": "627dd3387b870b22af5dd3d107df050a5860a4e831362e43b89e9c4f254a5890",
+  "setup": "Check frozen Paired records, F356 controls and recovered targets against prior arrays. Rehearse both head updates.",
+  "claim": "Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "Verify distinct aligned training records and the eight passes"
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Check the source archive and separate report stories"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49152,
+      "reason": "Match earlier passages, keys and 64-ID reads"
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Exercise matched and displaced gradients and frozen writer states"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check gate and stop outcomes"
+    },
+    {
+      "metric": "errors",
+      "group": "places",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm all four locations and signed retrieval contrasts"
+    }
+  ]
+}

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 361 experiments listed. [F00346](00346-subword-fourbits/README.md). Four-bit practice improved 64-ID messages from 92.04% to 98.78% at four bits. The pair with unpredictable substitutions reached 99.70%, 276 of 512 intact passages.
+**State (2026-12-30)** · 362 experiments listed. [F00346](00346-subword-fourbits/README.md). Four-bit practice improved 64-ID messages from 92.04% to 98.78% at four bits. The pair with unpredictable substitutions reached 99.70%, 276 of 512 intact passages.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -535,6 +535,7 @@ pip install torch numpy
 | [00358-subword-actions](./00358-subword-actions/) | Planned | Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences? |
 | [00359-subword-ordering](./00359-subword-ordering/) | Planned | Can a tree recover the original order of four pieces from their summary messages? |
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Planned | Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs? |
+| [00361-subword-shortcut](./00361-subword-shortcut/) | Planned | Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
