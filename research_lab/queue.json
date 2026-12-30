@@ -14,21 +14,6 @@
     ]
   },
   {
-    "id": "subword-fresh",
-    "track": "integration",
-    "title": "Can co-occurrence alone find cross-word neighborhoods in a new panel?",
-    "hypothesis": "Compare co-occurrence and unrelated pair counts across eight new groups, with exact word repetition excluded.",
-    "test": "Fresh 32 words and 768 distinct excerpts with an eight-choice panel and a larger cross-word neighborhood test. Positive PMI against rotated counts.",
-    "prerequisite": "Use 768 distinct candidates with verified source text and zero training matches.",
-    "stop": "Stop if any marker is unsupported or data overlap remains.",
-    "cost": "One CPU reference and qualification",
-    "evidence": [
-      "F313",
-      "F315",
-      "F310"
-    ]
-  },
-  {
     "id": "subword-sibling",
     "track": "integration",
     "title": "Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages?",

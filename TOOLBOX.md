@@ -2327,7 +2327,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F326] learned a 512-symbol vocabulary by matching adjacent passages. Compare 16 sorted 9-bit IDs by intersection. On 768 cross-word choices the 18-byte address found 29.30%, or 25.91% with exact return via a separate packet. After removing shared subwords the address found 32.54%. Rotated pairs found 10.88% on the intact panel. A shared set works without assigning each symbol a definition. The difference against ordinary co-occurrence was uncertain.
 
-[F328] will compare co-occurrence and unrelated pair counts across eight new groups, with exact word repetition excluded.
+[F328] added 32 fresh words from eight groups. Each query competes with 372 opposite-position passages after removing exact-word matches. Word co-occurrence alone gave 28.28% related in the nearest ten against 9.68% at chance and 17.08% after noun replacement. The original eight-choice task gave 27.21% against 18.75% for rotating partners. Keep the neutral and count references for learned keys.
 
 ### Testing who did what to whom
 

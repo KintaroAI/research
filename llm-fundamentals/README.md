@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 330 experiments listed. [F00326](00326-subword-lexicon/README.md). Literal overlap of 16 learned symbols found 29.30% of related passages across words. Comparable to counts on one familiar panel.
+**State (2026-12-30)** · 330 experiments listed. [F00328](00328-subword-fresh/README.md). Counts found 27.21% in eight choices. Pooled precision at ten was 28.28% against 9.68% at chance.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -502,7 +502,7 @@ pip install torch numpy
 | [00325-subword-suffix](./00325-subword-suffix/) | Negative | Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits. |
 | [00326-subword-lexicon](./00326-subword-lexicon/) | Positive | 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts. |
 | [00327-subword-sibling](./00327-subword-sibling/) | Planned | Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages? |
-| [00328-subword-fresh](./00328-subword-fresh/) | Planned | Can co-occurrence alone find cross-word neighborhoods in a new panel? |
+| [00328-subword-fresh](./00328-subword-fresh/) | Positive | With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words. |
 | [00329-subword-recall](./00329-subword-recall/) | Planned | Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

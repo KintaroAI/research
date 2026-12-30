@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F329](llm-fundamentals/00329-subword-recall/README.md) · Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F326](llm-fundamentals/00326-subword-lexicon/README.md) · 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts.
+[F328](llm-fundamentals/00328-subword-fresh/README.md) · With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words.
 
-Confirm the 18-byte selector on the new F328 gallery, including 372-way pooled neighborhoods. Keep the matched copying and retrieval tracks running.
+Evaluate both distributed symbol sets and dictionary geometry against this panel. Keep the matched sibling and depth studies running.
 
 Open work in `/tmp/tree2-1230`
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md) · [F328](llm-fundamentals/00328-subword-fresh/README.md)
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md) · [F329](llm-fundamentals/00329-subword-recall/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
