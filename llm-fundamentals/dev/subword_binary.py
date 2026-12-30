@@ -147,6 +147,8 @@ def preflight(out,setup,f257,f263,f266):
         assert all(y.grad.norm(dim=-1).min()>0 for y in x)
         assert model.queries.grad.norm()>0
         model.zero_grad(set_to_none=True)
+    # Keep graph capture separate from the eager root-only gradient test.
+    model = fresh(f263/"Mean.pt",2)
     start = vector(model)
     step = Step(model,val,objective)
     assert torch.equal(start,vector(model))
