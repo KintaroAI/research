@@ -53,3 +53,5 @@ includes stable IDs with trainable embeddings.
 * [F424](llm-fundamentals/00424-subword-anchor/README.md) · Ten adapters on 8,192 stories. Permuting the reader’s axes stayed within .02 bits. Separating the first ID instead of the last cost .4229. Tree with the last ID lost .2978 to pooling.
 
 * [F425](llm-fundamentals/00425-subword-indirect/README.md) · For later passages with no four-ID source overlap, reindexing gave 124 of 531 original targets among eight from zero. Using the winner cost .11590 bits over Recent. Lexical found 320 and saved .08964.
+
+* [F426](llm-fundamentals/00426-subword-indexbatch/README.md) · Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results.

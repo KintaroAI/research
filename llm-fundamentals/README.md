@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 432 experiments listed. [F00425](00425-subword-indirect/README.md). Freshening keys from unchanged older records restored 124 of 531 disjoint continuation targets among eight. Using the winners cost .11590 extra bits per subword against recent text. Word overlap found 320 and saved .08964.
+**State (2026-12-30)** · 432 experiments listed. [F00426](00426-subword-indexbatch/README.md). GPU batching rebuilt both similarity trees in 0.231 s against 5.580 s and cut total time from 6.831 to 1.489 s. All 576 paired predictions matched.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -600,7 +600,7 @@ pip install torch numpy
 | [00423-recsa-kernel](./00423-recsa-kernel/) | Gather speed passed. Dense still faster | F415 frozen keys. Median 1K prefill fell from 82.82 to 7.07 ms. Dense took 3.00. Both 32K timings favored Dense. No long accuracy measurement. |
 | [00424-subword-anchor](./00424-subword-anchor/) | Tree and direct missed | Ten adapters on 8,192 stories. Permuting the reader’s axes stayed within .02 bits. Separating the first ID instead of the last cost .4229. Tree with the last ID lost .2978 to pooling. |
 | [00425-subword-indirect](./00425-subword-indirect/) | Search passed, prediction failed | For later passages with no four-ID source overlap, reindexing gave 124 of 531 original targets among eight from zero. Using the winner cost .11590 bits over Recent. Lexical found 320 and saved .08964. |
-| [00426-subword-indexbatch](./00426-subword-indexbatch/) | Planned | Can batching preserve all Grouped predictions at a quarter of construction time and half of total time? |
+| [00426-subword-indexbatch](./00426-subword-indexbatch/) | Exact batching passed. Fewer refinements missed | Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results. |
 | [00427-recsa-local](./00427-recsa-local/) | Planned | Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins? |
 | [00428-subword-peer](./00428-subword-peer/) | Planned | A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own. |
 | [00429-recsa-scale](./00429-recsa-scale/) | Planned | Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions? |

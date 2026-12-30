@@ -2483,7 +2483,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F426] will test whether batched similarity splits preserve every Grouped answer and halve total time with unchanged search and reader work.
+[F426] batched balanced splits at each depth on GPU and matched all 576 paired predictions. The build took 4.15% of serial time and the full test 21.74%. Ordering by time alone saved 62 ms overall but lost 21 older wins. This measures two fixed banks.
 
 [F421] used genuine neighboring passages after similarity search. This gave 71 older paired wins against five with unrelated predecessors. Splitting search between similarity and time gave 74, an uncertain three-win gain on the same F407 and F413 panels.
 

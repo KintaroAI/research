@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F431](llm-fundamentals/00431-recsa-distance/README.md) · Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended?
-
-[F430](llm-fundamentals/00430-subword-trust/README.md) · Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F425](llm-fundamentals/00425-subword-indirect/README.md) · For later passages with no four-ID source overlap, reindexing gave 124 of 531 original targets among eight from zero. Using the winner cost .11590 bits over Recent. Lexical found 320 and saved .08964.
+[F426](llm-fundamentals/00426-subword-indexbatch/README.md) · Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results.
 
-Check whether mixing lexical and learned candidates at fixed cost improves prediction. Calibrate when to trust the result without seeing any futures.
+Use the fast builder for matched open-bank comparisons. Test adaptive use of a second source and its value for ordinary text prediction.
 
 Open work in `/tmp/recsa-1230`
 
-[F426](llm-fundamentals/00426-subword-indexbatch/README.md) · [F427](llm-fundamentals/00427-recsa-local/README.md) · [F428](llm-fundamentals/00428-subword-peer/README.md)
-[F429](llm-fundamentals/00429-recsa-scale/README.md)
+[F427](llm-fundamentals/00427-recsa-local/README.md) · [F428](llm-fundamentals/00428-subword-peer/README.md) · [F429](llm-fundamentals/00429-recsa-scale/README.md)
+[F430](llm-fundamentals/00430-subword-trust/README.md) · [F431](llm-fundamentals/00431-recsa-distance/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
