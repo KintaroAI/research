@@ -2150,6 +2150,8 @@ before testing any summary.
 
 [F271] will test whether F265 predictive search transfers to withheld names, verbs and syntax.
 
+[F272] will train a hard discrete tree to reconstruct child symbols and compare transmitting a single leaf.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4214,7 +4216,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **915 numbered reports**. The 370 recent records include replications,
+As of 2026-12-29 the toolbox links all **916 numbered reports**. The 371 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4222,7 +4224,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 272 | [F22]–[F271] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 273 | [F22]–[F272] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4660,6 +4662,7 @@ Run `./research check` after editing.
 [F269]: llm-fundamentals/00269-subword-natural/README.md
 [F270]: llm-fundamentals/00270-subword-binary/README.md
 [F271]: llm-fundamentals/00271-subword-roles/README.md
+[F272]: llm-fundamentals/00272-subword-categorical/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

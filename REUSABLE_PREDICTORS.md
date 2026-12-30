@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F272](llm-fundamentals/00272-subword-categorical/README.md) · Does a hard categorical child prediction preserve more than keeping one leaf?
+
 [F271](llm-fundamentals/00271-subword-roles/README.md) · Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

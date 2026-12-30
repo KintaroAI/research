@@ -1,0 +1,77 @@
+{
+  "id": "subword-categorical",
+  "plan": "llm-fundamentals/tasks/00260-subword-categorical.md",
+  "plan_sha256": "ba6c1bca38043a4fbef38b413c1aabd05d69d8911a77d16d96e73eb5cc401c8d",
+  "setup": "Learn a four-level tree that emits only 12-byte packets and restores the two discrete children from each parent. Compare a retained leaf at the same rate.",
+  "claim": "Does a hard categorical child prediction preserve more than keeping one leaf?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "G4 weights agree."
+    },
+    {
+      "metric": "errors",
+      "group": "leaf",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "G4 text and bytes reproduced."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Split and mismatched child paths."
+    },
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "No unrelated context."
+    },
+    {
+      "metric": "errors",
+      "group": "erase",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Replay every height after erasure."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "lookup",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify all dictionary groups."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Gradient crosses choices."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Zero and positive rates."
+    }
+  ]
+}
