@@ -1,0 +1,93 @@
+{
+  "id": "subword-roles",
+  "plan": "llm-fundamentals/tasks/00259-subword-roles.md",
+  "plan_sha256": "cd59193036aac6354da3ef16df130ba9252050d6abd8eb779460b928a2516c6c",
+  "setup": "Keep F259 and F265 frozen. Cross two actor panels with the original grammar, two new verbs and two constructions without to or from. Open the selected detail by address.",
+  "claim": "Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16896,
+      "reason": "Eight verified IDs in each complete source clause and its derived targets."
+    },
+    {
+      "metric": "errors",
+      "group": "actors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 132,
+      "reason": "Two disjoint sets of held-out actor pairs with fixed frequency matches."
+    },
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recheck the three open corpus hashes and reject literal clause overlap."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "positive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Replay 256 previously verified F265 keys and all calibration rows per fitted map."
+    },
+    {
+      "metric": "errors",
+      "group": "direct",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16896,
+      "reason": "Retain original clauses and both actors through frozen detail."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2112,
+      "reason": "Decode each unique return clause in both directions."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect the reversal of the two decoded details in each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "analytic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover predicted behavior of four literal shortcuts."
+    },
+    {
+      "metric": "errors",
+      "group": "swaps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Exchange keys and detail separately in the F265 control."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16896,
+      "reason": "Round-trip the full frozen source payloads."
+    }
+  ]
+}

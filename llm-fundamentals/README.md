@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 271 experiments listed. [F00267](00267-subword-animals/README.md). Vector recovered every animal and action label but only 25.26% of four-way changed-voice and changed-position lookups.
+**State (2026-12-29)** · 272 experiments listed. [F00267](00267-subword-animals/README.md). Vector recovered every animal and action label but only 25.26% of four-way changed-voice and changed-position lookups.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -443,6 +443,7 @@ pip install torch numpy
 | [00268-subword-holdout](./00268-subword-holdout/) | Balanced word panel | 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity. |
 | [00269-subword-natural](./00269-subword-natural/) | Planned | Do frozen Vector summaries retrieve and decode the right animal family across stories? |
 | [00270-subword-binary](./00270-subword-binary/) | Planned | Can fine-tuning recover 64 IDs from half the original storage? |
+| [00271-subword-roles](./00271-subword-roles/) | Planned | Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

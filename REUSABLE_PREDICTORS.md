@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F271](llm-fundamentals/00271-subword-roles/README.md) · Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F267](llm-fundamentals/00267-subword-animals/README.md) · Vector recovered every tested animal and action label. Searching across voice and position scored 25.26% against 25% chance. Dense contextual features reached 37.47%.
 

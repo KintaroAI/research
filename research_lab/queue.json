@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-roles",
+    "track": "integration",
+    "title": "Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order?",
+    "hypothesis": "Test whether F265 predictive search transfers to withheld names, verbs and syntax.",
+    "test": "Keep F259 and F265 frozen. Cross two actor panels with the original grammar, two new verbs and two constructions without to or from. Open the selected detail by address.",
+    "prerequisite": "F265 and F259 frozen replay and direct decoding pass in all conditions.",
+    "stop": "Block on missing detail, overlap, failed swaps or any replay disagreement.",
+    "cost": "Frozen inference on the 3090.",
+    "evidence": [
+      "F257",
+      "F259",
+      "F260",
+      "F265"
+    ]
+  },
+  {
     "id": "subword-binary",
     "track": "integration",
     "title": "Can fine-tuning recover 64 IDs from half the original storage?",
