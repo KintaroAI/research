@@ -1,0 +1,93 @@
+{
+  "id": "subword-unitread",
+  "plan": "llm-fundamentals/tasks/00385-subword-unitread.md",
+  "plan_sha256": "d72bfeacaa7389129457a5bff4eeed5d815f851ec5dba2e5e25ea104b4a4e0a8",
+  "setup": "Apply independent unit normalization to both slot vectors at every F393 checkpoint including the early stop. Damage and undo the magnitude of the original leaf.",
+  "claim": "Does restoring unit length recover half the loss in both whole answers and subword accuracy for the stopped hidden-only head?",
+  "input": [
+    {
+      "group": "archives",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verified dependencies."
+    },
+    {
+      "group": "steps",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Original endpoints, including early stop."
+    },
+    {
+      "group": "pilot",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "F348 pilot stories."
+    },
+    {
+      "group": "open",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "F348 independent report stories."
+    }
+  ],
+  "control": [
+    {
+      "group": "original",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Recorded choices including unmodified and every endpoint."
+    },
+    {
+      "group": "path",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "One-path locations."
+    },
+    {
+      "group": "undo",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "At least 99% decoded ID agreement after restoring scale."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "unit",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Finite unit norms within tolerance."
+    },
+    {
+      "group": "angle",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Mean direction agreement above 0.99999."
+    },
+    {
+      "group": "cases",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Damage and gate accounting."
+    }
+  ]
+}
