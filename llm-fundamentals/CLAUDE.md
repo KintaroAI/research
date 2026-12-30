@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00234 · A recent-first tree preserved much lower ordinary loss than a same-size sliding window, while missing far recall. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00235 · The all-hidden test found only 47 Dense wins in one start. The required minimum was 48. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -262,6 +262,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F231](00231-fold-tune/README.md) continues Fold128 and Dense on identical stories and compares both ordinary probability and paired retrieval across four checkpoints.
 
 [F234](00234-forest-window/README.md) compares recent-first tree memory with a same-cost recent window and masking all non-singletons.
+
+[F235](00235-deep-names/README.md) builds new long-gap prompts with no individual first-name keys and checks the Dense prerequisite before testing compression.
 
 ## Build & Test Commands
 

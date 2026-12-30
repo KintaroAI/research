@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F234](llm-fundamentals/00234-forest-window/README.md) · Recent kept 85 and 87 far pairs versus Dense 109 and 114. For the 46 names compressed during scoring it kept just 12 and 14. Window cost 0.702 and 0.556 extra bits per byte.
+[F235](llm-fundamentals/00235-deep-names/README.md) · Dense won 47 and 56 of 96 names beyond direct reads. One start missed the 48-win floor, so no tree comparison ran.
 
-Check first-name visibility in distant stories and test selective reads of archived entries. Confirm training and storage costs.
+Test the validated scattered cases with per-head descent. At still longer gaps separate approximation of a full read from actual name recovery.
 
 Open work in `/tmp/ftree-1229`
 
-[F235](llm-fundamentals/00235-deep-names/README.md) · [F236](llm-fundamentals/00236-forest-paths/README.md) · [F237](llm-fundamentals/00237-forest-archive/README.md)
-[F238](llm-fundamentals/00238-recent-tune/README.md)
+[F236](llm-fundamentals/00236-forest-paths/README.md) · [F237](llm-fundamentals/00237-forest-archive/README.md) · [F238](llm-fundamentals/00238-recent-tune/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

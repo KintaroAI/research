@@ -1882,7 +1882,11 @@ per byte. Dropping all pooled nodes hurt even more. Of 46 far
 names actually pooled at answer time, Recent kept just 12 and
 14 versus Dense 36 and 38. Inspect which entries remain intact.
 
-[F235] will put the first spelling beyond every direct read in a fresh set of natural stories before comparing pooled and truncated memory.
+[F235] **Stop if the reference struggles too.** Moving every earlier
+spelling beyond the last individual key left Dense with 47 and
+56 wins in 96 cases. One start missed the 48-win floor. Separate
+agreement with exact attention from successful retrieval. No
+compressed model was scored on the report stories in this test.
 
 [F236] will follow a few high-scoring individual summaries all the way to exact leaves, keeping unchosen siblings.
 

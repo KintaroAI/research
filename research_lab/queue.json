@@ -45,21 +45,6 @@
     ]
   },
   {
-    "id": "deep-names",
-    "track": "integration",
-    "title": "Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry?",
-    "hypothesis": "Put the first spelling beyond every direct read in a fresh set of natural stories before comparing pooled and truncated memory.",
-    "test": "Place disjoint long-gap paired spellings entirely beyond the direct window of all three bounded readers. Balance the first answer query over 32 pages.",
-    "prerequisite": "Require strict source exclusions, actual absence in every layer, reproducible prompts and a responsive Dense reference.",
-    "stop": "Stop on insufficient cases, weak Dense controls, failed causality or unverifiable scores.",
-    "cost": "CPU selection and two frozen starts on the RTX 3090 with four readers.",
-    "evidence": [
-      "F158",
-      "F228",
-      "F234"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

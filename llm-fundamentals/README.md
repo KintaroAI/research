@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 239 experiments listed. [F00234](00234-forest-window/README.md). A recent-first tree preserved much lower ordinary loss than a same-size sliding window, while missing far recall.
+**State (2026-12-29)** · 239 experiments listed. [F00235](00235-deep-names/README.md). The all-hidden test found only 47 Dense wins in one start. The required minimum was 48.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -407,7 +407,7 @@ pip install torch numpy
 | [00232-forest-stream](./00232-forest-stream/) | Passed for fixed cached decoding | Recent used 8.75 MiB versus 64 MiB at 8K and ran at 3.67× cached Dense speed on one RTX 3090. This active-only implementation drops merged children. |
 | [00233-fold-depth](./00233-fold-depth/) | Passed layer diagnosis | Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss. |
 | [00234-forest-window](./00234-forest-window/) | Negative on distant names | Recent kept 85 and 87 far pairs versus Dense 109 and 114. For the 46 names compressed during scoring it kept just 12 and 14. Window cost 0.702 and 0.556 extra bits per byte. |
-| [00235-deep-names](./00235-deep-names/) | Planned | Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry? |
+| [00235-deep-names](./00235-deep-names/) | Blocked at setup | Dense won 47 and 56 of 96 names beyond direct reads. One start missed the 48-win floor, so no tree comparison ran. |
 | [00236-forest-paths](./00236-forest-paths/) | Planned | Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree? |
 | [00237-forest-archive](./00237-forest-archive/) | Planned | Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads? |
 | [00238-recent-tune](./00238-recent-tune/) | Planned | Can Recent improve ordinary loss and keep both Dense recall targets on both starts? |
