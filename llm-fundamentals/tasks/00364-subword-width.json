@@ -1,0 +1,117 @@
+{
+  "id": "subword-width",
+  "plan": "llm-fundamentals/tasks/00364-subword-width.md",
+  "plan_sha256": "e529be2c2bf83b5b5b0770a3dabe7c81d901b73bcfdc0efa7d1f608ebd2af2ff",
+  "setup": "Freeze F370 Random and measure three branch widths, a scan and Rare on fresh paired stories with a 96-subword interruption.",
+  "claim": "Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Authenticate F257, F258, F360 and F370 sources and model identities."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Validate all pilot passages and queries."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 26496,
+      "reason": "Reject canonical overlap, exact training matches, duplicate cuts and wrong roles."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Match one present and missing trial for each report story."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require 0.02 bits saved by Full and Located over Suffix in the pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F370 Random keys, rankings, pricing, refusal and continuation."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Test full-width recovery against scans and known lexical matches."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Shift inputs to change exact first choices."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Rule out row identity and batch ordering effects."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check that later targets cannot influence the first prediction."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Count all scored vectors, distinct leaves, lexical posting visits and scored addresses."
+    },
+    {
+      "metric": "errors",
+      "group": "refusal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify reader alignment, refusal logic, forced and direct conditional reads."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exercise decision boundaries."
+    }
+  ]
+}

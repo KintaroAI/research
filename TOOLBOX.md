@@ -2581,6 +2581,8 @@ per target than the selected two read via Eight.
 
 [F374] will test whether opening short messages can restore full-reader performance on name edits and story prediction.
 
+[F376] will freeze the F370 Random model and compare three tree widths and exhaustive retrieval on fresh delayed stories.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4645,7 +4647,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1019 numbered reports**. The 474 recent records include replications,
+As of 2026-12-30 the toolbox links all **1020 numbered reports**. The 475 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4653,7 +4655,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 376 | [F22]–[F375] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 377 | [F22]–[F376] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5195,6 +5197,7 @@ Run `./research check` after editing.
 [F373]: llm-fundamentals/00373-subword-scales/README.md
 [F374]: llm-fundamentals/00374-subword-usefulbits/README.md
 [F375]: llm-fundamentals/00375-subword-actors/README.md
+[F376]: llm-fundamentals/00376-subword-width/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

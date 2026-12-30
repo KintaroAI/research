@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 376 experiments listed. [F00370](00370-subword-offset/README.md). Learning retrieval across a gap helped search. Random distractors found 442 stories versus Rare’s 387, with uncertain cost improvement. Lexical distractors gave 389 and cost more.
+**State (2026-12-30)** · 377 experiments listed. [F00370](00370-subword-offset/README.md). Learning retrieval across a gap helped search. Random distractors found 442 stories versus Rare’s 387, with uncertain cost improvement. Lexical distractors gave 389 and cost more.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -550,6 +550,7 @@ pip install torch numpy
 | [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |
 | [00374-subword-usefulbits](./00374-subword-usefulbits/) | Planned | At 824 bytes can Hybrid keep the F323 name and story margins versus full text? |
 | [00375-subword-actors](./00375-subword-actors/) | Planned | Can shared learned addresses align intact actor IDs on Original and Fresh and retain the advantage after removing the damaged group? |
+| [00376-subword-width](./00376-subword-width/) | Planned | Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
