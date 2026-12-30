@@ -1,0 +1,77 @@
+{
+  "id": "subword-entry",
+  "plan": "llm-fundamentals/tasks/00335-subword-entry.md",
+  "plan_sha256": "35ddbcf0f7c19d0f973a71ab20c71f695f7804f5ea26bae47d5f1b914d377803",
+  "setup": "Rotate the F341 bank six ways at a fixed 430 comparisons per query. Test temporary protection in the six youngest trees.",
+  "claim": "Can three rounds of protected entry recover five points of late recall with at most one point of overall loss?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify upstream packet, query and reference-study bindings."
+    },
+    {
+      "metric": "errors",
+      "group": "packets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 98304,
+      "reason": "Keep all keys frozen at their source positions."
+    },
+    {
+      "metric": "errors",
+      "group": "placements",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Match each disjoint late window to an old placement."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Rebuild the unrotated F341 snapshot and reproduce Plain scores and paths."
+    },
+    {
+      "metric": "errors",
+      "group": "route",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Retain a correct late route and expose a damaged one."
+    },
+    {
+      "metric": "errors",
+      "group": "seats",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check expiry, simultaneous entry, stable ordering and ordinary competition."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 36,
+      "reason": "Every young tree in every rotation contributes available top-ten mass."
+    },
+    {
+      "metric": "errors",
+      "group": "bounds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check overlap, paired decisions and identical score counts."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F347](llm-fundamentals/00347-subword-entry/README.md) · Can three rounds of protected entry recover five points of late recall with at most one point of overall loss?
+
 [F346](llm-fundamentals/00346-subword-fourbits/README.md) · Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
