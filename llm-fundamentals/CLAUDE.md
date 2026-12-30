@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00368 · Paired matched characters to word senses on 245/256 aligned orders but just 7/256 reversed. Keeping separate sentence keys in supplied character slots gave 81.25%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00371 · On 32-ID pieces, using the original directional heads gave 5.21% directly, 34.30% when reopening the children and 56.23% when re-encoding the text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -524,6 +524,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F369](00369-subword-chronology/README.md) Use make test preflight, run and verify on F258’s 4090. Compare identical shuffled inputs and separate boundary scores from later costs.
 
 [F368](00368-subword-attachments/README.md) Use make test preflight, run and verify with F363. Compare the same word counts with changed actors and swapped sentence orders.
+
+[F371](00371-subword-longpieces/README.md) Use make test preflight, run and verify. Check shuffled orders at 32 IDs and compare original, recovered and re-encoded child links.
 
 ## Build & Test Commands
 

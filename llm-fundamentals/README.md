@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 374 experiments listed. [F00368](00368-subword-attachments/README.md). Paired matched characters to word senses on 245/256 aligned orders but just 7/256 reversed. Keeping separate sentence keys in supplied character slots gave 81.25%.
+**State (2026-12-30)** · 374 experiments listed. [F00371](00371-subword-longpieces/README.md). On 32-ID pieces, using the original directional heads gave 5.21% directly, 34.30% when reopening the children and 56.23% when re-encoding the text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -545,7 +545,7 @@ pip install torch numpy
 | [00368-subword-attachments](./00368-subword-attachments/) | Negative | When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%. |
 | [00369-subword-chronology](./00369-subword-chronology/) | Positive | Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps. |
 | [00370-subword-offset](./00370-subword-offset/) | Planned | Does contrastive training across the target delay beat Rare on retrieval and guarded prediction? |
-| [00371-subword-longpieces](./00371-subword-longpieces/) | Planned | Can a frozen 16-subword directional head order 32-subword pieces when their summaries are expanded? |
+| [00371-subword-longpieces](./00371-subword-longpieces/) | Mixed | The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate. |
 | [00372-subword-binding](./00372-subword-binding/) | Planned | Can learned child alignment recover F368 on both original and fresh names? |
 | [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |
 

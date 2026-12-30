@@ -105,3 +105,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F369](llm-fundamentals/00369-subword-chronology/README.md) · Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps.
 
 * [F368](llm-fundamentals/00368-subword-attachments/README.md) · When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%.
+
+* [F371](llm-fundamentals/00371-subword-longpieces/README.md) · The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate.

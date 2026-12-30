@@ -2379,7 +2379,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F369] priced all 24 orders directly. Full text gave 98.57% touching and 11.28% gapped. Scoring only the last 12 costs per fragment gave 67.96% and 14.86%. Penalizing each implausible join can hurt when the original joins are missing.
 
-[F371] will try forecasting across 32-ID boundaries using the parent, children, recovered messages and restored text.
+[F371] found that the F354 heads only got 5.21% exact on 32-ID parents. Opening 16-ID children gave 34.30% versus 56.23% originally. Reading back and re-encoding restored 56.23%.
 
 [F372] will learn to align actors in fixed child packets from artificial pairs that contain none of the test symbols.
 

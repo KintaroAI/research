@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · Can one prediction head per direction serve two levels of the tree while retaining accurate copying?
-
-[F372](llm-fundamentals/00372-subword-binding/README.md) · Can learned child alignment recover F368 on both original and fresh names?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F368](llm-fundamentals/00368-subword-attachments/README.md) · When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%.
+[F371](llm-fundamentals/00371-subword-longpieces/README.md) · The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate.
 
-Test learned character assignment and direction at the next tree level. Keep the reversed-order controls.
+Compare training at both levels to child-only and parent-only. Check gap transfer and delayed retrieval on the open panels.
 
 Open work in `/tmp/tree2-1230`
 
 [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md)
-[F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md) · [F371](llm-fundamentals/00371-subword-longpieces/README.md)
+[F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md) · [F372](llm-fundamentals/00372-subword-binding/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
