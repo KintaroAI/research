@@ -37,6 +37,29 @@ def references(active,meta,frame,rotation,lm,t):
     return {k:clock(k,t,prior.prior.old.story,lm,v,y)['cost'] for k,v in context.items()}
 
 
+def pad512(x):
+    return np.pad(x,((0,-len(x)%512),(0,0)),mode='edge')
+
+
+def encode(model,x):
+    # Every live key gets the same projection batch shape. Trim padding before use.
+    return width.encode(model,pad512(x))[:len(x)]
+
+
+def retrieval(x,q,frame,letters,m,initial,t):
+    with width.tree.charge(t['static'],'pad'):
+        padded = pad512(x)
+    trees,lexical,trace = width.build(m,padded,frame,letters,t['static'])
+    trace['keys'] = trace['keys'][:len(x)]
+    vectors = clock('query',t,encode,m,q)
+    rank,which = clock('tree',t,width.learned,trees,vectors,'W64')
+    rare,used = clock('lexical',t,prior.prior.lexical_search,lexical,q)
+    trace.update(tree=rank,q=vectors,rare=rare,**which,**used)
+    trace['initial'] = clock('initial-store',t['static'],encode,initial,x)
+    trace['initial-q'] = clock('initial-query',t,encode,initial,q)
+    return trace
+
+
 def qualify(frame,x,q,trace,m,letters):
     a = frame['bank'][0]
     keys = trace['keys'][a]
@@ -53,27 +76,33 @@ def qualify(frame,x,q,trace,m,letters):
     eq(usage,work)
     eq(best[:,0],np.arange(16))
     ix = np.r_[np.arange(31,-1,-1),np.repeat(0,32)]
-    changed = width.encode(m,q[ix])
+    changed = encode(m,q[ix])
     eq(width.index.search(layout,keys,changed,64)[2],trace['tree'][0,ix])
     eq(lexical.batch(q[ix])[0],trace['rare'][0,ix])
 
 
 def archived(p,lm,m,initial,letters,rules):
-    """Repeat both banks' first 32 trials at the original addresses."""
+    """Repeat both banks' first 256 trials at the original addresses."""
     source = p[386]
     original = prior.unpack(source/'panel.npz')
     active = original['active'][256:]
     x = np.vstack((active[:,:64],original['fill'][256:]))
     plan = prior.unpack(source/'bank.npz')
-    plan['query'] = plan['query'][:,:32].copy()
+    plan['query'] = plan['query'][:,:256].copy()
     query = plan['query'].ravel()
     q = active[query,160:256]
     t = {'static':{}}
     trace = prior.retrieval(x,q,plan,letters,m,initial,t,False)
-    ix = np.r_[0:32,3840:3872]
+    ix = np.r_[0:256,3840:4096]
     with np.load(source/'trace.npz') as f:
         for key in ('tree','rare','W64-path','W64-leaf'):
-            eq(trace[key],f[key][:,:32])
+            eq(trace[key],f[key][:,:256])
+        small = np.r_[0:32,256:288]
+        for k,model in [('q',m),('initial-q',initial)]:
+            eq(trace[k],f[k][ix])
+            eq(trace[k][small],encode(model,q[small]))
+            subset = width.encode(model,q[small])
+            print('64 vs 512 key coordinate mismatches',k,int((subset!=trace[k][small]).sum()),flush=True)
     decisions = prior.select(lm,x,q,plan,trace,rules,t,False)
     with np.load(source/'references.npz') as f:
         base = f['suffix'][query]
@@ -96,7 +125,7 @@ def play_wave(panel_data,meta,frame,rotation,wave,models,letters,rules,pilot,t,s
     x,q = clock('materialize',t,panel.materialize,active,fill,meta,frame,rotation)
     # Local addresses are enough. No query identifiers, timestamps or source flags reach search.
     layout = dict(bank=frame['bank'],query=np.zeros_like(frame['query']))
-    trace = prior.retrieval(x,q,layout,letters,m,initial,t,False)
+    trace = retrieval(x,q,layout,letters,m,initial,t)
     check = pilot and rotation==0 and wave==0
     if check:
         qualify(layout,x,q,trace,m,letters)
@@ -164,7 +193,7 @@ def main(mode,out,data,cache):
     if pilot:
         costs = {k:table[k].mean(1).tolist() for k in ('suffix','located','full')}
         failures = sum(a-max(b,c)<.02 for a,b,c in zip(costs['suffix'],costs['located'],costs['full'],strict=True))
-        gates = dict(archives=2,stories=46848,pilots=736,schedule=36,paired=11520,prior=64,
+        gates = dict(archives=2,stories=46848,pilots=736,schedule=36,paired=11520,prior=512,
                      opportunity=768,exact=16,damage=16,order=32,causality=32,price=32,cost=1536,
                      decision=probe.tests())
         results = {k:(failures if k=='opportunity' else 0,v) for k,v in gates.items()}

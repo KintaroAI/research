@@ -5,6 +5,7 @@ import numpy as np
 
 import audit389
 import streambank_plan as panel
+from subword_streambank import pad512
 import streambank_probe as probe
 from test_subword_confirm import Confirm,Finalists,Acceptance,Width,Long,StoryBank,Prekeys
 
@@ -70,6 +71,14 @@ class Streambank(unittest.TestCase):
             self.assertTrue((24575-labels[yes]>=3072*meta[ask[yes],2]).all())
             examined.extend(ask[yes])
         eq(np.sort(examined),np.arange(3840))
+
+    def test_padding(self):
+        for n in (1,64,384,512,1920):
+            x = self.rng.integers(10000,size=(n,96))
+            padded = pad512(x)
+            eq(padded[:n],x)
+            self.assertEqual(len(padded),512*((n+511)//512))
+            eq(padded[-1],x[-1])
 
     def test_counts(self):
         rows = []
