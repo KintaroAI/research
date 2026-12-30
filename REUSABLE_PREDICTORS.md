@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F272](llm-fundamentals/00272-subword-categorical/README.md) · The shared discrete tree stopped at 10k. Leaf recovery fell to 29.45% and 2,048 distinct roots recovered 12.45% of tokens.
+[F273](llm-fundamentals/00273-subword-future/README.md) · Future found 4,663 of 8,192 true successors among four choices. Natural animal search tied Raw at 25.59%. Shift nearly collapsed despite 8,113 unique keys.
 
-Check F274 protected leaves. Complete F270 and F273 and review the F275 matched synopsis cases before measuring any reader.
+Review F275 before scoring any natural synopses. Compare F270 and F274 terminal weights. Test direct contrastive keys on the F273 stream.
 
 Open work in `/tmp/subtree-1230`
 
-[F270](llm-fundamentals/00270-subword-binary/README.md) · [F273](llm-fundamentals/00273-subword-future/README.md) · [F274](llm-fundamentals/00274-subword-protected/README.md)
-[F275](llm-fundamentals/00275-subword-synopsis/README.md) · [F276](llm-fundamentals/00276-subword-open/README.md)
+[F270](llm-fundamentals/00270-subword-binary/README.md) · [F274](llm-fundamentals/00274-subword-protected/README.md) · [F275](llm-fundamentals/00275-subword-synopsis/README.md)
+[F276](llm-fundamentals/00276-subword-open/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

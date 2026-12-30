@@ -2169,7 +2169,11 @@ Recovering 32.07% of immediate leaf symbols gave only 0.043%
 intact child packets. Check preclip norms, near-tied dictionary
 vectors and a copy baseline using the undamaged starting model.
 
-[F273] will train a key on ordinary story continuations and test its retrieval separately from forecast skill.
+[F273] **Score predictive skill and search separately.** Predicting
+the next two slots on ordinary adjacent spans won 56.92% of
+four-way continuation choices. Animal retrieval tied the raw
+message at 25.59%. The shuffled-target control retained 8,113
+distinct keys but only 0.0000066 centered variance.
 
 [F274] will protect the starting dictionary and leaf codec while training a separate copy of the composition blocks.
 

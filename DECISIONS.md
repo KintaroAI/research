@@ -1976,3 +1976,8 @@ reached useful short-span reconstruction with two slots by selecting four row in
 
 **30 December 2026.** [F271](llm-fundamentals/00271-subword-roles/README.md)
 found matching predicted consequences could identify an event despite errors in the generated return. Include distractors that change a single role. A post hoc full gallery exposed a failure that a reversal alone can miss.
+
+## Test forecast and search independently
+
+**30 December 2026.** [F273](llm-fundamentals/00273-subword-future/README.md)
+beat the temporal controls without improving related-word search. Keep centered variance as well as rank and usage to identify almost constant keys.
