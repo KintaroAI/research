@@ -1,0 +1,85 @@
+{
+  "id": "subword-tworeaders",
+  "plan": "llm-fundamentals/tasks/00308-subword-tworeaders.md",
+  "plan_sha256": "600751ec4793e79c22e2d0314645ad19dd0ef47b388e80588b6402c9ebf8b205",
+  "setup": "Repeat F314 Eight on the same 4090 with one extra leaf reading of the same training examples via a frozen F259 writer.",
+  "claim": "Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F257, F259, F263, F292, F296 and F314."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Require F314 Eight schedule."
+    },
+    {
+      "metric": "errors",
+      "group": "placements",
+      "op": "==",
+      "limit": 0,
+      "min_count": 960000,
+      "reason": "Reproduce every row before the last on-device substitution."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Zero and positive rate, gradients and loss."
+    },
+    {
+      "metric": "errors",
+      "group": "legacy",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7808,
+      "reason": "Exact F259 saved marker stream."
+    },
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5239,
+      "reason": "Reproduce F314 Eight natural vocabulary."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "teacher",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Frozen teacher and changed old packets."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Physical read and donor tests."
+    },
+    {
+      "metric": "errors",
+      "group": "criteria",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Old, new and current report gates."
+    }
+  ]
+}

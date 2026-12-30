@@ -2397,6 +2397,8 @@ of old changes. Neither read any entire old sentence.
 
 [F319] will test the 96-byte learned root with stronger vocabulary practice in the initial checkpoint.
 
+[F320] will teach the growing reader to open earlier leaf messages on the same new data.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4461,7 +4463,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **963 numbered reports**. The 418 recent records include replications,
+As of 2026-12-30 the toolbox links all **964 numbered reports**. The 419 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4469,7 +4471,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 320 | [F22]–[F319] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 321 | [F22]–[F320] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4955,6 +4957,7 @@ Run `./research check` after editing.
 [F317]: llm-fundamentals/00317-subword-borrow/README.md
 [F318]: llm-fundamentals/00318-subword-align/README.md
 [F319]: llm-fundamentals/00319-subword-tight/README.md
+[F320]: llm-fundamentals/00320-subword-tworeaders/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

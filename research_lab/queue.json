@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-tworeaders",
+    "track": "integration",
+    "title": "Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight?",
+    "hypothesis": "Teach the growing reader to open earlier leaf messages on the same new data.",
+    "test": "Repeat F314 Eight on the same 4090 with one extra leaf reading of the same training examples via a frozen F259 writer.",
+    "prerequisite": "Require F314 Eight, earlier archive and original starts.",
+    "stop": "Stop on schedule, gate, recovery or audit failure.",
+    "cost": "One matched 30k fit on the 4090.",
+    "evidence": [
+      "F259",
+      "F289",
+      "F314",
+      "F318"
+    ]
+  },
+  {
     "id": "subword-tight",
     "track": "integration",
     "title": "Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain?",

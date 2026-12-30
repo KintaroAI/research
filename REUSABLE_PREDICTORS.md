@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight?
+
 [F319](llm-fundamentals/00319-subword-tight/README.md) · Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
