@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F269](llm-fundamentals/00269-subword-natural/README.md) · Do frozen Vector summaries retrieve and decode the right animal family across stories?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F263](llm-fundamentals/00263-subword-recursion/README.md) · Mean recovered 1,023/2,048 complete 64-ID spans, Vector recovered 301. Both roots cost 1,024 bytes versus 128 in the input.
 

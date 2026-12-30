@@ -1,5 +1,24 @@
 [
   {
+    "id": "subword-natural",
+    "track": "integration",
+    "title": "Do frozen Vector summaries retrieve and decode the right animal family across stories?",
+    "hypothesis": "Test spontaneous animal neighbors in the F268 story panel and a preregistered sensitivity subset.",
+    "test": "Frozen Vector, Mean, Prior, Spread and Dense controls on 64 untouched F268 episodes and the 40-episode sensitivity subset.",
+    "prerequisite": "All F268 source stories and prior weights bind to their verified evidence.",
+    "stop": "Stop on damaged controls, replay mismatch, unbalanced search or nonfinite inputs.",
+    "cost": "Five frozen checkpoints with CPU recount, 3090.",
+    "evidence": [
+      "F257",
+      "F258",
+      "F259",
+      "F261",
+      "F262",
+      "F267",
+      "F268"
+    ]
+  },
+  {
     "id": "subword-animals",
     "track": "integration",
     "title": "Do untreated vector summaries retrieve the right animal across passive voice and switched halves?",

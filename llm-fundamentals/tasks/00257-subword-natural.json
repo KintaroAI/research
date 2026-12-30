@@ -1,0 +1,93 @@
+{
+  "id": "subword-natural",
+  "plan": "llm-fundamentals/tasks/00257-subword-natural.md",
+  "plan_sha256": "cd8f6e5f70863210412d61590521ddc3e206569a6bbf95c69f8db1ae4443e0c0",
+  "setup": "Frozen Vector, Mean, Prior, Spread and Dense controls on 64 untouched F268 episodes and the 40-episode sensitivity subset.",
+  "claim": "Do frozen Vector summaries retrieve and decode the right animal family across stories?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "weights",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind five frozen checkpoints and the F257 corpus."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 528,
+      "reason": "Verify every original story, ID and role including pilots."
+    },
+    {
+      "metric": "errors",
+      "group": "subset",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40,
+      "reason": "Preserve the F268 blinded subset, 20 episodes per offset."
+    },
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2560,
+      "reason": "Check all four alternatives and neutral edits in all 512 contexts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Perfect retrieval and decoded gain in both directions."
+    },
+    {
+      "metric": "errors",
+      "group": "ties",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "A constant query gives one quarter and zero gain."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reject derangements and invalid markers."
+    },
+    {
+      "metric": "errors",
+      "group": "pool",
+      "op": "==",
+      "limit": 0,
+      "min_count": 832,
+      "reason": "All 512 and 320 queries keep at least two eligible complete galleries."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Decode exact packed messages after erasing the source."
+    },
+    {
+      "metric": "errors",
+      "group": "swap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Permuted messages reproduce permuted choices."
+    }
+  ]
+}
