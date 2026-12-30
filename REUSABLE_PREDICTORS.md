@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F317](llm-fundamentals/00317-subword-borrow/README.md) · Can the F259 Mean edit direction replace a noun on F296 Uniform within five points of its own direction?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F304](llm-fundamentals/00304-subword-compact/README.md) · A 96-byte record reached 61.33% on hard pairs. Counting wrong addresses as zero, it returned 53.74% of target passage IDs vs 43.48% uniform.
+[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · Mean stayed at 98.00% correct after 16 rewrites, with 1,025 wrong fixed points. Hybrid fell to 73.65% and Edges to 22.28%.
 
-F305 measures repeated rewrites. F299, F310 and F312 test broader word neighborhoods. F314 tests arbitrary-ID practice.
+F299, F310, F312 and F315 check cross-word grouping and controls. F314 and F316 test increased practice. F317 revisits edit transfer.
 
 Open work in `/tmp/subtree-1230`
 
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md)
-[F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md) · [F315](llm-fundamentals/00315-subword-countwords/README.md)
-[F316](llm-fundamentals/00316-subword-doseroles/README.md)
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md)
+[F314](llm-fundamentals/00314-subword-dose/README.md) · [F315](llm-fundamentals/00315-subword-countwords/README.md) · [F316](llm-fundamentals/00316-subword-doseroles/README.md)
+[F317](llm-fundamentals/00317-subword-borrow/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 318 experiments listed. [F00304](00304-subword-compact/README.md). The same 96-byte summary found 61.33% of hard matches and returned 53.74% of target IDs in forward retrieval, below the larger memory.
+**State (2026-12-30)** · 318 experiments listed. [F00305](00305-subword-roundtrip/README.md). All Mean passages stabilized, 1,025 incorrectly. Over 16 writes Hybrid went from 85.45% to 73.65% and Edges from 60.20% to 22.28%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -477,7 +477,7 @@ pip install torch numpy
 | [00302-subword-roletransfer](./00302-subword-roletransfer/) | Copy gain only | Uniform fixed 688 and damaged 78 argument triples. Expanded role accuracy stayed around 68%. Freezing the word table hurt both. |
 | [00303-subword-samepacket](./00303-subword-samepacket/) | Same packet passed | Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact. |
 | [00304-subword-compact](./00304-subword-compact/) | Joint screen passed | A 96-byte record reached 61.33% on hard pairs. Counting wrong addresses as zero, it returned 53.74% of target passage IDs vs 43.48% uniform. |
-| [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
+| [00305-subword-roundtrip](./00305-subword-roundtrip/) | Mean stable | Mean stayed at 98.00% correct after 16 rewrites, with 1,025 wrong fixed points. Hybrid fell to 73.65% and Edges to 22.28%. |
 | [00306-subword-symbols](./00306-subword-symbols/) | Literal matches failed | Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words. |
 | [00307-subword-descent](./00307-subword-descent/) | Expansion passed | One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%. |
 | [00308-subword-second](./00308-subword-second/) | Selective gate missed | At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain. |

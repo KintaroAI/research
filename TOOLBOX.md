@@ -2335,7 +2335,10 @@ intact. Compare to uniform search using the same reader.
 53.74% of target passage IDs vs 43.48% from uniform choices.
 The 1,024-byte fit still returned 4.40 points more.
 
-[F305] will measure what survives sixteen successive copies through the tree.
+[F305] **Check the original at every rewrite.** Mean had 1,025
+stable errors among 2,048 passages. Hybrid drifted to 73.65%
+and Edges to 22.28% over 16 passes. Keep an exact original
+for critical words even when successive copies agree.
 
 [F306] **Separate shared symbols from vector similarity.**
 Keep exact symbol matches while permuting each field dictionary.
