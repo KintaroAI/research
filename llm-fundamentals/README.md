@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 433 experiments listed. [F00426](00426-subword-indexbatch/README.md). GPU batching rebuilt both similarity trees in 0.231 s against 5.580 s and cut total time from 6.831 to 1.489 s. All 576 paired predictions matched.
+**State (2026-12-30)** · 434 experiments listed. [F00426](00426-subword-indexbatch/README.md). GPU batching rebuilt both similarity trees in 0.231 s against 5.580 s and cut total time from 6.831 to 1.489 s. All 576 paired predictions matched.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -607,6 +607,7 @@ pip install torch numpy
 | [00430-subword-trust](./00430-subword-trust/) | Planned | Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost? |
 | [00431-recsa-distance](./00431-recsa-distance/) | Planned | Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended? |
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Planned | Does checking chronological neighbors on uncertain matches improve the next 32 subwords? |
+| [00433-recsa-backward](./00433-recsa-backward/) | Planned | Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

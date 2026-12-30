@@ -1,0 +1,61 @@
+{
+  "id": "recsa-backward",
+  "plan": "llm-fundamentals/tasks/00421-recsa-backward.md",
+  "plan_sha256": "0b7b9449117238b76c97cbb3a4da519d0e65bda16afa9eec1d00daa60e62360b",
+  "setup": "Use the F423 forward on the F420 batches and recompute weights during the backward pass.",
+  "claim": "Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind the F415 pools, F420 matched comparator and F423 implementation."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "autograd",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Compare both dtypes through saved routes including a short prefix, partial tree and full groups."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check duplicated keys and edits to future inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "update",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Exercise the frozen summary and backbone change."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "anchor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Recheck the F420 starting loss in nats."
+    },
+    {
+      "metric": "errors",
+      "group": "criteria",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify thresholds and aggregation."
+    }
+  ]
+}

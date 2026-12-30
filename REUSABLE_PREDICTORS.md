@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F433](llm-fundamentals/00433-recsa-backward/README.md) · Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory?
+
 [F432](llm-fundamentals/00432-subword-neighbor/README.md) · Does checking chronological neighbors on uncertain matches improve the next 32 subwords?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
