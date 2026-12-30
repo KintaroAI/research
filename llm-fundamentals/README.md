@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 295 experiments listed. [F00288](00288-subword-edits/README.md). The F259 readers edited every same-position noun in 2,560 examples. No analogies transferred. Both F263 readers missed Kate throughout.
+**State (2026-12-30)** · 295 experiments listed. [F00279](00279-subword-depth/README.md). After 60k updates the same model read 98.31%, 92.46% and 71.24% at 64, 128 and 256 IDs. No complete root read survived.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -451,7 +451,7 @@ pip install torch numpy
 | [00276-subword-open](./00276-subword-open/) | Search failed | Mean root 50.10%, opening to the query depth 53.42%, real children 53.91%. Character trigrams got 61.04%. |
 | [00277-subword-contrast](./00277-subword-contrast/) | Transfer failed | Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%. |
 | [00278-subword-expanded](./00278-subword-expanded/) | Qualified | The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes. |
-| [00279-subword-depth](./00279-subword-depth/) | Planned | Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans? |
+| [00279-subword-depth](./00279-subword-depth/) | Depth limit | The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256. |
 | [00280-subword-trits](./00280-subword-trits/) | Planned | Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes? |
 | [00281-subword-matched](./00281-subword-matched/) | Qualified | The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis. |
 | [00282-subword-repair](./00282-subword-repair/) | Planned | Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block? |

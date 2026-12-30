@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00288 · The F259 readers edited every same-position noun in 2,560 examples. No analogies transferred. Both F263 readers missed Kate throughout. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00279 · After 60k updates the same model read 98.31%, 92.46% and 71.24% at 64, 128 and 256 IDs. No complete root read survived. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -356,6 +356,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F283](00283-subword-bridge/README.md) compares a shared matching function trained on different views of a passage.
 
 [F288](00288-subword-edits/README.md) tests literal sentence editing against displaced, unrelated and analogous directions.
+
+[F279](00279-subword-depth/README.md) extends the same writer and reader to five merges with sampled shorter losses.
 
 ## Build & Test Commands
 

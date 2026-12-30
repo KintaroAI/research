@@ -12,23 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F294](llm-fundamentals/00294-subword-reopen/README.md) · Does a 256-ID root predict the most useful 64-ID packet to reopen?
-
-[F293](llm-fundamentals/00293-subword-prefix/README.md) · Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader?
-
-[F292](llm-fundamentals/00292-subword-integrity/README.md) · Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F288](llm-fundamentals/00288-subword-edits/README.md) · Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout.
+[F279](llm-fundamentals/00279-subword-depth/README.md) · The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256.
 
-Check other tokens for systematic regressions after recursive training. Finish F279 and F280 and follow their byte and context checks.
+Compare reopening true packets in F294 and token-specific loss in F292. Track F280, F284 and the equal-byte F291 control.
 
 Open work in `/tmp/subtree-1230`
 
-[F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md) · [F282](llm-fundamentals/00282-subword-repair/README.md)
-[F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
-[F287](llm-fundamentals/00287-subword-context/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md)
-[F291](llm-fundamentals/00291-subword-dictionary/README.md)
+[F280](llm-fundamentals/00280-subword-trits/README.md) · [F282](llm-fundamentals/00282-subword-repair/README.md) · [F284](llm-fundamentals/00284-subword-adapt/README.md)
+[F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md) · [F287](llm-fundamentals/00287-subword-context/README.md)
+[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
+[F292](llm-fundamentals/00292-subword-integrity/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md) · [F294](llm-fundamentals/00294-subword-reopen/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

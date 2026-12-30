@@ -2204,7 +2204,10 @@ adding three sources. Trigrams alone got 61.04% against an equally
 overlapping rival. Prefer paired gains over lexical baselines and
 report the 668 exact-word decisions as a subset.
 
-[F279] will test one 256-ID root using two more learned merges.
+[F279] **Score a deep tree by frequency.** A single 1,024-byte root
+restored 71.24% of 256 subwords including 87.62% of the frequent
+100 and 40.71% of everything else. First expansion cosine was
+0.965. No complete passages survived.
 
 [F280] will test hard compact roots below 112 bytes per 64 IDs.
 
