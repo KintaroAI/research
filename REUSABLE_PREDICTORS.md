@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F300](llm-fundamentals/00300-subword-unfold/README.md) · Can expanding one actual F263 root make the direction of a handoff accessible regardless of its location?
-
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F290](llm-fundamentals/00290-subword-neighbors/README.md) · Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements.
+[F297](llm-fundamentals/00297-subword-roleprobe/README.md) · The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events.
 
-Measure F289 retention and F293 direct use. F297 probes access to roles. F298 compares discrete writer and reader boundaries.
+Use F300 to test whether a local reader works after expansion. Follow F289, F291, F293, F296, F298 and F299 as they complete.
 
 Open work in `/tmp/subtree-1230`
 
 [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md)
-[F296](llm-fundamentals/00296-subword-prevention/README.md) · [F297](llm-fundamentals/00297-subword-roleprobe/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
+[F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md)
+[F300](llm-fundamentals/00300-subword-unfold/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

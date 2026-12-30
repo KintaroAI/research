@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 301 experiments listed. [F00290](00290-subword-neighbors/README.md). Next found the same animal family in another story 60.42% of the time. Synopsis got 47.92% and its 48-byte version got 50.30%.
+**State (2026-12-30)** · 301 experiments listed. [F00297](00297-subword-roleprobe/README.md). Factored supervision reached 49.81% on the adapted Synopsis key. The original root reached 68.97% but fell to 50.23% on withheld locations.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -469,7 +469,7 @@ pip install torch numpy
 | [00294-subword-reopen](./00294-subword-reopen/) | Routing pass | Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost. |
 | [00295-subword-rowrepair](./00295-subword-rowrepair/) | Rollback failed | Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68. |
 | [00296-subword-prevention](./00296-subword-prevention/) | Planned | Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading? |
-| [00297-subword-roleprobe](./00297-subword-roleprobe/) | Planned | Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting? |
+| [00297-subword-roleprobe](./00297-subword-roleprobe/) | Adapted role probe failed | The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events. |
 | [00298-subword-edges](./00298-subword-edges/) | Planned | Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root? |
 | [00299-subword-adjacent](./00299-subword-adjacent/) | Planned | Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata? |
 | [00300-subword-unfold](./00300-subword-unfold/) | Planned | Can expanding one actual F263 root make the direction of a handoff accessible regardless of its location? |

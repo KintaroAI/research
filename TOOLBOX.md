@@ -2283,7 +2283,10 @@ during training is a different intervention.
 
 [F296] will test whether one uniform token per training passage preserves more vocabulary than a locked text table or the original run.
 
-[F297] will test if a trained comparison reveals role direction in the existing F285 keys.
+[F297] **Check where a probe works.** Withhold both people and
+two locations when fitting a role comparison. The F263 readout got
+97% on an isolated event and 68.97% on a full passage. At unseen
+locations that latter score fell to 50.23%.
 
 [F298] will round every edge to the compact 96-byte format used for roots by F280.
 
