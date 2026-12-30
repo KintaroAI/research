@@ -37,7 +37,12 @@ def inputs(f257, f263, f284, f289, f290, f303):
 
 
 def key(head, wire):
-    return wire if head is None else earlier.project(head, wire)
+    if head is None:
+        return wire
+    # F303's natural and neutral panels are a prefix of a longer run.
+    # Match its full 256-row GEMMs, including the last 160 neutral queries.
+    padded = np.pad(wire, ((0,-len(wire)%earlier.BATCH),(0,0)), mode='edge')
+    return earlier.project(head, padded)[:len(wire)]
 
 
 def step(tree, wire, depth):
