@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F413](llm-fundamentals/00413-subword-freshnames/README.md) · On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search.
+[F412](llm-fundamentals/00412-subword-packetbeam/README.md) · Grouped search at 382 comparisons kept 41.35% of dense joint answers. With 1,182 it kept 69.83%. At 382 it beat chronological grouping 2,905 to 571.
 
-Measure compatibility across three generations, sparse first choice and lower-precision indexes. Keep a recent exact view as a control.
+Check compact search keys against identical exact text. Confirm how two earlier formats survive more training.
 
 Open work in `/tmp/tree2-1230`
 
-[F403](llm-fundamentals/00403-subword-generations/README.md) · [F411](llm-fundamentals/00411-subword-pairpractice/README.md) · [F412](llm-fundamentals/00412-subword-packetbeam/README.md)
-[F414](llm-fundamentals/00414-subword-indexbits/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F411](llm-fundamentals/00411-subword-pairpractice/README.md) · [F414](llm-fundamentals/00414-subword-indexbits/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

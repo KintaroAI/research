@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00413 · Tree Soft won 82/192 on a disjoint bank. It kept all 59 nearby and all 22 prior older wins. Literal lookup won 75. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00412 · At 382 scores grouped search retained 41.35% of dense correct answers. With 1,182 scores it reached 69.83%. Both exceeded arrival order. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -614,6 +614,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F410](00410-subword-rerank/README.md) Keep the initial bank scan fixed. Add a score from a candidate’s best child. Open the chosen path and compare with shuffled and child-only scoring.
 
 [F413](00413-subword-freshnames/README.md) Rebuild a disjoint open panel and bank. Freeze the search rule and repeat the protected fallback comparison with paired edits.
+
+[F412](00412-subword-packetbeam/README.md) Replace a full key scan with a balanced grouped or chronological beam. Compare 65,536 routes with child scoring and one decoded answer.
 
 ## Build & Test Commands
 

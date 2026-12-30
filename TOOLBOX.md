@@ -2507,7 +2507,7 @@ reader. Even shifted training destroyed detail.
 
 [F410] rescored 16 candidates by child similarity. Reading one path gave 7,026 complete answers at the right address against 3,638 with only the initial score.
 
-[F412] will test whether F339 grouping can preserve exact returns from F410 on a fixed search budget.
+[F412] used 382 comparisons per quote to recover 2,905 answers, 41.35% of dense. An arrival index at the same budget recovered 571.
 
 [F414] will reduce the storage cost of both search keys and internal nodes while preserving a lossless payload.
 

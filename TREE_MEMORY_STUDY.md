@@ -195,3 +195,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F410](llm-fundamentals/00410-subword-rerank/README.md) · Scoring child keys on 16 candidates before opening one path raised correct passage from 25.24% to 50.10% and complete answers in place from 5.55% to 10.72%.
 
 * [F413](llm-fundamentals/00413-subword-freshnames/README.md) · On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search.
+
+* [F412](llm-fundamentals/00412-subword-packetbeam/README.md) · Grouped search at 382 comparisons kept 41.35% of dense joint answers. With 1,182 it kept 69.83%. At 382 it beat chronological grouping 2,905 to 571.

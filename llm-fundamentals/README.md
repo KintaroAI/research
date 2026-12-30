@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 415 experiments listed. [F00413](00413-subword-freshnames/README.md). Tree Soft won 82/192 on a disjoint bank. It kept all 59 nearby and all 22 prior older wins. Literal lookup won 75.
+**State (2026-12-30)** · 415 experiments listed. [F00412](00412-subword-packetbeam/README.md). At 382 scores grouped search retained 41.35% of dense correct answers. With 1,182 scores it reached 69.83%. Both exceeded arrival order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -586,7 +586,7 @@ pip install torch numpy
 | [00409-subword-keymap](./00409-subword-keymap/) | Passed query map | Pairs of old and new keys from current text let a ridge map recover 59.74% of the decline against the original index. It raised retrieval to 19.48%, still below a full refresh. |
 | [00410-subword-rerank](./00410-subword-rerank/) | Passed reranking | Scoring child keys on 16 candidates before opening one path raised correct passage from 25.24% to 50.10% and complete answers in place from 5.55% to 10.72%. |
 | [00411-subword-pairpractice](./00411-subword-pairpractice/) | Planned | Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest? |
-| [00412-subword-packetbeam](./00412-subword-packetbeam/) | Planned | Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons? |
+| [00412-subword-packetbeam](./00412-subword-packetbeam/) | Negative at small budget | Grouped search at 382 comparisons kept 41.35% of dense joint answers. With 1,182 it kept 69.83%. At 382 it beat chronological grouping 2,905 to 571. |
 | [00413-subword-freshnames](./00413-subword-freshnames/) | Passed new stories | On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search. |
 | [00414-subword-indexbits](./00414-subword-indexbits/) | Planned | Can a four-bit tree index save 70% of index bytes and keep 80% of useful context gain with at most five points of lost coverage? |
 
