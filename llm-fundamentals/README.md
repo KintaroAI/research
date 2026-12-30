@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 449 experiments listed. [F00435](00435-recsa-length/README.md). Long ordinary practice took Dense from 26 to 78 intact 4K wins. No interrupted wins for Dense and just one of 128 for the longer tree.
+**State (2026-12-30)** · 450 experiments listed. [F00435](00435-recsa-length/README.md). Long ordinary practice took Dense from 26 to 78 intact 4K wins. No interrupted wins for Dense and just one of 128 for the longer tree.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -623,6 +623,7 @@ pip install torch numpy
 | [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
 | [00447-subword-padfold](./00447-subword-padfold/) | Planned | Does the long-gap prediction result keep the missing-source guard with identical full batch shapes? |
 | [00448-recsa-accept](./00448-recsa-accept/) | Planned | Can a causal blend recover interrupted pairs while protecting intact predictions? |
+| [00449-subword-chain](./00449-subword-chain/) | Planned | Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

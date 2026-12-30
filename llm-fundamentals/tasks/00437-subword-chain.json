@@ -1,0 +1,93 @@
+{
+  "id": "subword-chain",
+  "plan": "llm-fundamentals/tasks/00437-subword-chain.md",
+  "plan_sha256": "9fd8550bf9d70d47c8d52c69759e43acafb9ef61d85240a8682eaefb3fb3c59c",
+  "setup": "Present one, two or four independently written F440 summaries to B without changing any weights. Test the first 32 words by holding the most recent 32 fixed.",
+  "claim": "Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Require the exact F440 panels with their preceding 48 subwords."
+    },
+    {
+      "metric": "errors",
+      "group": "spans",
+      "op": "==",
+      "limit": 0,
+      "min_count": 36864,
+      "reason": "Keep every earlier literal unchanged under paired displacement."
+    },
+    {
+      "metric": "errors",
+      "group": "early",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2412,
+      "reason": "Count rare target repeats carried by the first two messages only."
+    },
+    {
+      "metric": "errors",
+      "group": "new",
+      "op": "==",
+      "limit": 0,
+      "min_count": 42844,
+      "reason": "Count fresh targets absent from both sources."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Verify five F440 adapter readouts on each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "ordered",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Require each of three older Joint readbacks above 70% on each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "language",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm full raw history improves broad and early-repeat predictions on both panels."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "first",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Show no future ID reaches the initial prediction."
+    },
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Test paired outcomes and thresholds."
+    },
+    {
+      "metric": "errors",
+      "group": "denominators",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Verify the donor pairs, masks and eligible targets."
+    }
+  ]
+}
