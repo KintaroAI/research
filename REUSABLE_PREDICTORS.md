@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F297](llm-fundamentals/00297-subword-roleprobe/README.md) · The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events.
+[F300](llm-fundamentals/00300-subword-unfold/README.md) · Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%.
 
-Use F300 to test whether a local reader works after expansion. Follow F289, F291, F293, F296, F298 and F299 as they complete.
+Check F289 message retention, F293 direct use and F296 vocabulary prevention. Follow F291, F298 and F299 as training completes.
 
 Open work in `/tmp/subtree-1230`
 
 [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md)
 [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md)
-[F300](llm-fundamentals/00300-subword-unfold/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

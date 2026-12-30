@@ -103,3 +103,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F290](llm-fundamentals/00290-subword-neighbors/README.md) · Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements.
 
 * [F297](llm-fundamentals/00297-subword-roleprobe/README.md) · The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events.
+
+* [F300](llm-fundamentals/00300-subword-unfold/README.md) · Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%.

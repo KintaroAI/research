@@ -2292,7 +2292,10 @@ locations that latter score fell to 50.23%.
 
 [F299] will learn cross-word neighborhoods solely by predicting which span follows a raw text fragment.
 
-[F300] will recover role information by scoring the four children expanded from one 64-ID root.
+[F300] **Reuse a local readout after expansion.** Compare its
+child scores before taking a decision. Held-location accuracy rose
+from 50.23% to 68.49%, while seen positions regressed. Check both
+directions because identical candidate backgrounds cancel only one way.
 
 ### Offline attention replay
 

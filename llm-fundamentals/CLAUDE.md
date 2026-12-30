@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00297 · Factored supervision reached 49.81% on the adapted Synopsis key. The original root reached 68.97% but fell to 50.23% on withheld locations. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00300 · Expanding four child summaries lifted role access at unfamiliar positions from 50.23% to 68.49%. Overall accuracy changed from 68.97% to 68.46%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -380,6 +380,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F290](00290-subword-neighbors/README.md) checks matching related animal words across 336 stories with separate detail packets.
 
 [F297](00297-subword-roleprobe/README.md) reads directed transfers from the same frozen keys using a fitted compatibility score.
+
+[F300](00300-subword-unfold/README.md) tests the same local role readout on actual, predicted and decoded children.
 
 ## Build & Test Commands
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 301 experiments listed. [F00297](00297-subword-roleprobe/README.md). Factored supervision reached 49.81% on the adapted Synopsis key. The original root reached 68.97% but fell to 50.23% on withheld locations.
+**State (2026-12-30)** · 301 experiments listed. [F00300](00300-subword-unfold/README.md). Expanding four child summaries lifted role access at unfamiliar positions from 50.23% to 68.49%. Overall accuracy changed from 68.97% to 68.46%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -472,7 +472,7 @@ pip install torch numpy
 | [00297-subword-roleprobe](./00297-subword-roleprobe/) | Adapted role probe failed | The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events. |
 | [00298-subword-edges](./00298-subword-edges/) | Planned | Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root? |
 | [00299-subword-adjacent](./00299-subword-adjacent/) | Planned | Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata? |
-| [00300-subword-unfold](./00300-subword-unfold/) | Planned | Can expanding one actual F263 root make the direction of a handoff accessible regardless of its location? |
+| [00300-subword-unfold](./00300-subword-unfold/) | Overall failed, held locations improved | Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
