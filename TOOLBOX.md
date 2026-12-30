@@ -2233,6 +2233,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F367] kept storage fixed and doubled the number of roots. Four 64s beat two 128s by 5.70 and 6.21 points at 384 and 512 bytes per 256 IDs.
 
+[F396] will test old-format practice and a frozen tree while learning forecasts of child and parent messages.
+
 ### Reading messages after the writer changes
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
@@ -4685,7 +4687,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1039 numbered reports**. The 494 recent records include replications,
+As of 2026-12-30 the toolbox links all **1040 numbered reports**. The 495 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4693,7 +4695,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 396 | [F22]–[F395] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 397 | [F22]–[F396] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5255,6 +5257,7 @@ Run `./research check` after editing.
 [F393]: llm-fundamentals/00393-subword-repairloss/README.md
 [F394]: llm-fundamentals/00394-subword-gaptransfer/README.md
 [F395]: llm-fundamentals/00395-subword-streammix/README.md
+[F396]: llm-fundamentals/00396-subword-stableforecast/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

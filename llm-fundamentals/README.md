@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 396 experiments listed. [F00387](00387-subword-sidecue/README.md). Using the supplied quote helped recover 13.81% of exact answers versus 12.94% for matched denoising. The lower bound missed the one-point gain.
+**State (2026-12-30)** · 397 experiments listed. [F00387](00387-subword-sidecue/README.md). Using the supplied quote helped recover 13.81% of exact answers versus 12.94% for matched denoising. The lower bound missed the one-point gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -570,6 +570,7 @@ pip install torch numpy
 | [00393-subword-repairloss](./00393-subword-repairloss/) | Planned | Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone? |
 | [00394-subword-gaptransfer](./00394-subword-gaptransfer/) | Planned | Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces? |
 | [00395-subword-streammix](./00395-subword-streammix/) | Planned | Does Tree Soft beat Rare Soft on present trials and lose at most 0.001 bits when missing at each gap? |
+| [00396-subword-stableforecast](./00396-subword-stableforecast/) | Planned | Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

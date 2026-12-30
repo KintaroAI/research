@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F387](llm-fundamentals/00387-subword-sidecue/README.md) · A clean quote helped repair a continuation. The routed reader got 13.81% exact versus 12.94% for denoising. It fixed 2,771 and damaged 1,745 original answers.
 

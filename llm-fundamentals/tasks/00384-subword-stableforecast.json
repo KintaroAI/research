@@ -1,0 +1,69 @@
+{
+  "id": "subword-stableforecast",
+  "plan": "llm-fundamentals/tasks/00384-subword-stableforecast.md",
+  "plan_sha256": "5b15e386388c11fab7552222d13c5dcc7db7095ecf2ba57e6fcbf6362f7a5762",
+  "setup": "Reuse F373 Both. Add original-root practice or freeze the writer and test archive recovery and direct forecast accuracy.",
+  "claim": "Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "history",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F354 and F373 messages and decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "batches",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Confirm original copy examples and learning rates."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "forecasts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover Both predictions from archived checkpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "objectives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both losses, root-only intervention and gradients agree."
+    },
+    {
+      "metric": "errors",
+      "group": "protection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Frozen copies remain unchanged."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "orders",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Validate the four assignment panels."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check misses and confidence bounds at the required margins."
+    }
+  ]
+}
