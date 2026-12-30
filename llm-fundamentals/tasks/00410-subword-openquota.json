@@ -1,0 +1,69 @@
+{
+  "id": "subword-openquota",
+  "plan": "llm-fundamentals/tasks/00410-subword-openquota.md",
+  "plan_sha256": "10af580f8781a8e0aef747f5339756e7cc4daa791e5b0bfbfbdfaf81ebe3ae0b",
+  "setup": "Use Pair’s stored quotes to select 2 to 128 records across two writing dates. Replay refreshed keys and literal comparisons only on shortlisted reads.",
+  "claim": "Can four candidates per writing date recover 80% of the original-date gain from a full rebuild while protecting intermediate hits?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Pin F257 passages, F417 reads and projections and F419 winners."
+    },
+    {
+      "metric": "errors",
+      "group": "banks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Two banks and two assignments, each with 512 rows from each date."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Match raw, standardized, refreshed and per-date winners for every quote on each assignment."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8113,
+      "reason": "Unique literal quotes recover their known source with exhaustive access to text."
+    },
+    {
+      "metric": "errors",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "An address displacement breaks exact matches to their known sources."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "candidates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check shortlist budgets, ties, noncandidate isolation and no-match fallback."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Validate the primary point and interval boundaries."
+    }
+  ]
+}

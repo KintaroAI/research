@@ -2245,6 +2245,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F422] will compare opening just a few records on demand with updating every search key.
+
 [F419] standardized scores by writing date, recovering 833 old hits and losing 913 intermediate hits. Even knowing the target date left original retrieval at 15.00% against 45.02% from full refresh.
 
 [F417] found zero of 8,192 original targets first in mixed banks despite 1,942 of 2,048 exact reads by address. Rebuilding all keys from the two old formats restored 45.02% on original targets against 45.14% from current text.
@@ -4740,7 +4742,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1065 numbered reports**. The 520 recent records include replications,
+As of 2026-12-30 the toolbox links all **1066 numbered reports**. The 521 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4748,7 +4750,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 422 | [F22]–[F421] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 423 | [F22]–[F422] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5336,6 +5338,7 @@ Run `./research check` after editing.
 [F419]: llm-fundamentals/00419-subword-datecal/README.md
 [F420]: llm-fundamentals/00420-recsa-adapt/README.md
 [F421]: llm-fundamentals/00421-subword-timeread/README.md
+[F422]: llm-fundamentals/00422-subword-openquota/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

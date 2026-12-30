@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 422 experiments listed. [F00419](00419-subword-datecal/README.md). Standardizing scores by writing date regained 833 original hits but lost 913 intermediate ones. Even perfect date selection reached only 15.00% on original targets versus 45.02% after rebuilding keys.
+**State (2026-12-30)** · 423 experiments listed. [F00419](00419-subword-datecal/README.md). Standardizing scores by writing date regained 833 original hits but lost 913 intermediate ones. Even perfect date selection reached only 15.00% on original targets versus 45.02% after rebuilding keys.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -596,6 +596,7 @@ pip install torch numpy
 | [00419-subword-datecal](./00419-subword-datecal/) | Negative | Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild. |
 | [00420-recsa-adapt](./00420-recsa-adapt/) | Planned | Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword? |
 | [00421-subword-timeread](./00421-subword-timeread/) | Planned | Do two trees improve older name wins by three points when adjacent records actually belong together? |
+| [00422-subword-openquota](./00422-subword-openquota/) | Planned | Can four candidates per writing date recover 80% of the original-date gain from a full rebuild while protecting intermediate hits? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
