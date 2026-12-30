@@ -85,10 +85,17 @@ def reference(f,x,v):
     return score
 
 
-def inference(m,panels):
+def inference(m,panels,preflight_only=False):
     x=np.vstack([panels[k] for k in panel.PANELS]).reshape(-1,8)
     a=contents(m,encode(m,x))
-    eq(a['read'],x,strict=True)
+    if preflight_only:
+        # Preserve the observed failure and replicate in a different batch order.
+        ix=np.random.default_rng(3725).permutation(len(x))
+        repeated=contents(m,encode(m,x[ix]))
+        for k,row in repeated.items():
+            eq(a[k],row[np.argsort(ix)],strict=True)
+    else:
+        eq(a['read'],x,strict=True)
     return a
 
 
@@ -96,16 +103,23 @@ def preflight(out,cfg,p,f,panels,data):
     probe.controls()
     m=previous.prior.old.reopen(p,'Paired')
     initial=state(m)
-    v=inference(m,panels)
+    v=inference(m,panels,preflight_only=True)
     source=reference(f,panels['Original'],v)
     cfg['checks']=dict(state=initial,local=source,stamp=stamp(v))
     assert state(m)==initial
     n=len(v['read'])
     assert n==4608
-    cfg['observations']=observations(SPEC,{k:(0,v) for k,v in dict(
+    truth=np.vstack([panels[k] for k in panel.PANELS]).reshape(-1,8)
+    failed=np.flatnonzero((truth!=v['read']).any(1))
+    if len(failed):
+        cfg['blocked']=dict(rows=failed.tolist(),
+                            sha=store(out,'blocked',dict(v,expected=truth),False)[0])
+    cfg['observations']=observations(SPEC,{k:(len(failed) if k=='exact' else 0,v) for k,v in dict(
         texts=n//2,choices=n,pairs=32768,prior=512,exact=n,mechanism=4,decision=10).items()})
     write(out/'setup.json',cfg)
-    print('F368 LocalKey',source['rate'],'verified child reads',n,cfg['counts'])
+    print('F368 LocalKey',source['rate'],'exact child reads',n-len(failed),'of',n,cfg['counts'])
+    if len(failed):
+        print('Blocked before training. Incorrect child rows',failed)
 
 
 def run(out,p,panels,data,checks,replay):
@@ -154,6 +168,7 @@ def main(mode,out,root):
         return preflight(out,*args)
     cfg,p,_,panels,data=args
     earlier=load(out/'setup.json')
+    assert 'blocked' not in earlier,'F372 stopped at preflight'
     checks=earlier.pop('checks')
     assert earlier.pop('observations') and earlier==cfg
     replay=mode=='verify'

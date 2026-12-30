@@ -136,8 +136,53 @@ def recount(z,k,expected,content,addresses,subject):
         eq(expected[stem+'words'],[r.mean() for r in np.split(x,8)])
 
 
+def blocked(setup,out,root):
+    assert not any((out/name).exists() for name in ('scores.json','heads.npz','verified.json'))
+    assert digest(SPEC)==setup['spec_sha256'] and digest(SPEC.with_suffix('.md'))==load(SPEC)['plan_sha256']
+    for k,h in setup['code'].items():
+        assert digest(HERE/(k+'.py'))==h
+    path=out/'blocked.npz'
+    assert digest(path)==setup['blocked']['sha']
+    with np.load(path) as f:
+        v=dict(f)
+    expected=v.pop('expected')
+    assert {k:fingerprint(x) for k,x in v.items()}==setup['checks']['stamp']
+    projected(root,'Paired',dict(Message=v['raw'],Key=v['key']))
+    f=root/'exp_00368/001_attachments'
+    prior=load(f/'verified.json')
+    assert setup['f368']==digest(f/'verified.json') and digest(f/'inputs.npz')==prior['raw']['inputs']
+    with np.load(f/'inputs.npz') as z:
+        original=z['ids'].reshape(-1,2,8)
+    eq(original.reshape(-1,8),expected[:512])
+    assert digest(f/'Paired.npz')==prior['raw']['Paired']
+    with np.load(f/'Paired.npz') as z:
+        table={bytes(name):key for name,key in zip(expected[:512],v['key'][:512])}
+        eq([table[bytes(pair[:8])] for pair in z['ids'][512:]],z['keys'][512:])
+    assert setup['checks']['local']==prior['views']['LocalKey']
+    tok=Tokenizer.from_file(str(root/'exp_00257/001_corpus/tokenizer.json'))
+    fresh=expected[512:2560].reshape(-1,2,8)
+    for j,row in enumerate(fresh):
+        eq(row[:,1:],original[j//64*16+j%8,:,1:])
+        who=[tok.decode([int(k)]).strip() for k in row[:,0]]
+        pair=NAMES[2*(j//8%8):2*(j//8%8)+2]
+        assert who==(pair[::-1] if (j%4 in (1,2)) else pair)
+    eq(np.roll(fresh,1,axis=2).reshape(-1,8),expected[2560:])
+    failed=[]
+    for i,(x,y) in enumerate(zip(expected,v['read'],strict=True)):
+        if tuple(x)!=tuple(y):
+            failed.append(i)
+            print('Child',i,tok.decode(x.tolist()),'=>',tok.decode(y.tolist()))
+    assert failed==setup['blocked']['rows'] and failed
+    observed,=[r for r in setup['observations'] if r['group']=='exact']
+    assert observed['value']==len(failed) and observed['count']==len(expected)==4608
+    print('CPU confirmed setup failure, no fit. Failed reads',len(failed),
+          'unique failed texts',len(set(map(bytes,expected[failed]))))
+
+
 def audit(out,root):
     setup=load(out/'setup.json')
+    if 'blocked' in setup:
+        return blocked(setup,out,root)
     scores=load(out/'scores.json')
     assert scores==load(out/'verified.json') and scores['setup']==digest(out/'setup.json')
     assert digest(SPEC)==setup['spec_sha256'] and digest(SPEC.with_suffix('.md'))==load(SPEC)['plan_sha256']
