@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-pinned",
+    "track": "integration",
+    "title": "Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain?",
+    "hypothesis": "Compare searching all 5,040 orders with a backward walk when the last piece is known.",
+    "test": "Give every F390 sorter the last piece, compare constrained search, a backward walk and one predecessor using F258 continuation costs.",
+    "prerequisite": "Match F399 costs and independent anchored optima on the same F390 edges.",
+    "stop": "Save .010 bits per target and at least 25 percent of the remaining true-order benefit, with positive paired lower bounds.",
+    "cost": "Frozen scoring on GPU 1 and independent CPU checks, at most 40 minutes.",
+    "evidence": [
+      "F390",
+      "F399"
+    ]
+  },
+  {
     "id": "subword-weightupdate",
     "track": "integration",
     "title": "Does updating the two prediction weights beat a fixed mixture on both banks at every gap?",

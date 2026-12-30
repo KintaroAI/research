@@ -1,0 +1,77 @@
+{
+  "id": "subword-pinned",
+  "plan": "llm-fundamentals/tasks/00390-subword-pinned.md",
+  "plan_sha256": "88a0471b18589f3f8b8d499d4aee39e93936314f62157396346eb335d785f104",
+  "setup": "Give every F390 sorter the last piece, compare constrained search, a backward walk and one predecessor using F258 continuation costs.",
+  "claim": "Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "pieces",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30720,
+      "reason": "Check the presentation and true final fragment against the F386 open windows."
+    },
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Rebuild the saved F390 Child paths and F399 prefix references."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "F399 archived full costs beat the shuffled prefix with fixed final by at least 0.02 bits."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match True, TrueLast and Latest costs on the frozen reader and verify causal isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "No future text or remaining true ranks affect any selectable prefix."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "solver",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Independent optimizer agrees with the 5,040 path search."
+    },
+    {
+      "metric": "errors",
+      "group": "planted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Known answers, tie order, trap and fixed last in every slot."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Exercise primary and secondary decision boundaries."
+    }
+  ]
+}

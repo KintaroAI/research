@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 402 experiments listed. [F00394](00394-subword-gaptransfer/README.md). A new reader on Blend got 9.51% across gaps versus 9.66% on Near, losing 7.37 points on touching pieces.
+**State (2026-12-30)** · 403 experiments listed. [F00394](00394-subword-gaptransfer/README.md). A new reader on Blend got 9.51% across gaps versus 9.66% on Near, losing 7.37 points on touching pieces.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -576,6 +576,7 @@ pip install torch numpy
 | [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |
 | [00400-subword-backtrack](./00400-subword-backtrack/) | Planned | Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls? |
 | [00401-subword-weightupdate](./00401-subword-weightupdate/) | Planned | Does updating the two prediction weights beat a fixed mixture on both banks at every gap? |
+| [00402-subword-pinned](./00402-subword-pinned/) | Planned | Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

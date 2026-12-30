@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F402](llm-fundamentals/00402-subword-pinned/README.md) · Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · Giving a writer equal practice at both distances yielded 9.51% ordering across gaps, against 9.66% on Near. Accuracy on touching pieces fell from 74.38% to 67.01%.
 
