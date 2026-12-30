@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 388 experiments listed. [F00385](00385-subword-fusion/README.md). A fixed mix got 127/384 against 118 for TF-IDF. The word interval for the gain covered zero. Learned placement tied shuffled placement in practice.
+**State (2026-12-30)** · 389 experiments listed. [F00385](00385-subword-fusion/README.md). A fixed mix got 127/384 against 118 for TF-IDF. The word interval for the gain covered zero. Learned placement tied shuffled placement in practice.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -562,6 +562,7 @@ pip install torch numpy
 | [00385-subword-fusion](./00385-subword-fusion/) | Negative | Combining literal and learned scores gave 33.07% against 30.73% for literal alone. The interval covered zero. The placement of 16 support words gave 18.75% versus 18.72% for random placements. |
 | [00386-subword-confirm](./00386-subword-confirm/) | Planned | Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories? |
 | [00387-subword-sidecue](./00387-subword-sidecue/) | Planned | Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup? |
+| [00388-subword-transferread](./00388-subword-transferread/) | Planned | Predictive practice makes a message more useful for ordering with a different reader. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F388](llm-fundamentals/00388-subword-transferread/README.md) · Predictive practice makes a message more useful for ordering with a different reader.
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F385](llm-fundamentals/00385-subword-fusion/README.md) · Combining literal and learned scores gave 33.07% against 30.73% for literal alone. The interval covered zero. The placement of 16 support words gave 18.75% versus 18.72% for random placements.
 

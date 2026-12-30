@@ -1,0 +1,61 @@
+{
+  "id": "subword-transferread",
+  "plan": "llm-fundamentals/tasks/00376-subword-transferread.md",
+  "plan_sha256": "fec630cedd3f40ccd05bc1b023847a6922e6188b8a4a32a6841ec6bcf0d0e264",
+  "setup": "Freeze three encoders with matched reconstruction data and teach the same ordering tasks on each.",
+  "claim": "Predictive practice makes a message more useful for ordering with a different reader.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Same underlying 112-ID inputs as the gapped reader."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Two primary placements for each new question."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "teachers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Matched schedules and clean frozen encoders."
+    },
+    {
+      "metric": "errors",
+      "group": "readers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Same initial path scores and tested gradients."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "recovered",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Intact messages on both placements for each writer."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish point, interval and passing cases."
+    }
+  ]
+}
