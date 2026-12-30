@@ -1,7 +1,7 @@
 """Build an offline guide to the frozen Fold128 and immutable-tree experiments.
 
 Standard library only (Python 3.10+). This reads verified JSON and the pinned
-F235 stopped setup. It never loads a model or checkpoint. Serve the result from disk or under the data root.
+stopped setups F235 and F252. It never loads a model or checkpoint. Serve the result from disk or under the data root.
 Relative evidence links work on both. Missing experiments remain visibly pending.
 
     python3 -B fold_guide.py --data ~/data/research -o ~/data/research/2026-12-29-fold/index.html
@@ -19,6 +19,7 @@ import json
 import math
 import os
 from pathlib import Path
+from statistics import median
 from urllib.parse import quote
 
 DATA = Path.home()/'data/research'
@@ -49,6 +50,11 @@ RUNS = {
     249: ('length','Check Dense before extending prompts to 16K and 32K'),
     250: ('order','Spend the same split budget earlier or later'),
     251: ('hit','Check which selected paths recover the earlier spelling'),
+    252: ('position','Change position codes on Dense pilot prompts'),
+    253: ('descend','Rank only descendants of the first 32 groups'),
+    254: ('learn','Continue training on native 16K prompts'),
+    255: ('values','Separate archived keys from archived values'),
+    256: ('detail','Reconstruct sibling values from a compact difference'),
 }
 PINS = {
     227:'dfea49d5816aefb3aac95004a2c3e4d4c922db07995649704af10bef760d211b',
@@ -75,8 +81,14 @@ PINS = {
     249:'f7d978d5bb8087597440f416a630b934b6887aba282df73f7e44c94f3c337acd',
     250:'6f75b11a38cd8ae35dc22aa737a83d7531067894e3fc1abec5e0325c64407368',
     251:'1b5ebc41ad4ba7fa307baf2f8ad5bc43ab5226864b010b079de784f11ebdfdef',
+    253:'d3a9135cf636912549287e87313f670da9ec7d0dbfc50fc745e62130b55e55f6',
+    254:'1c74fb55d8c45595a79a88b41a23cace6e2b7a672a6639a80fd4092838fe9509',
+    255:'3a881187d7bf381b0708d3e0ef2539f5f0b4d41032275f8513933d4ec06a4d51',
+    256:'cd274597a5d969db17e41be7f916bdd40240ef151a7edb378d2608f0b03d0ee3',
 }
 STOPPED = '3727a9dcb085cbc6818e6dc68aa095662561b1d33ee31c476b18485125a1834f'
+POSITION_STOP = 'cbac29f8bf3ed82b5205e2a468213470553b5a1dd53ffe447c852c8901d34475'
+POSITION_PILOTS = 'd298a0fce3c117d3ca86a31b2950e90702f1c66ee98031402feebe7e488de17e'
 
 
 def digest(path):
@@ -347,6 +359,116 @@ def read_traces(file,study):
     return examples
 
 
+def loss(row,n):
+    costs=row['windows']
+    require(len(costs)==n and math.isclose(sum(costs)/n,row['bpb']),'incorrect text denominator')
+    return row['bpb']
+
+
+def position_pilots(setup,pilots):
+    """Recheck the selection gate from the raw pilot matrices. No report was admitted."""
+    require(setup['decision']=='blocked' and setup['choice'] is None and pilots['choice'] is None,
+            'F252 did not stop at Dense selection')
+    repairs=('Uniform','Selective','Wrap')
+    out={s:{} for s in STARTS}
+    for s in STARTS:
+        for size in ('8192','16384','32768'):
+            arms=('Native',) if size=='8192' else ('Native','Offset',*repairs)
+            out[s][size]={}
+            for a in arms:
+                r=pilots['trials'][s][size][a]
+                wins,n=score(r)
+                margin=median((x-y+v-u)/2 for ((x,y),(u,v)) in r['scores'])
+                require(n==8 and math.isclose(margin,r['median'],abs_tol=1e-10),'invalid position pilot')
+                bpb=loss(r,8)
+                out[s][size][a]=dict(wins=wins,loss=bpb,qualified=wins>=2 and margin>0 and bpb<=1)
+    require(all(out[s]['8192']['Native']['qualified'] for s in STARTS),'unqualified 8K pilots')
+    for a in repairs:
+        require(not all(out[s][k][a]['qualified'] for s in STARTS for k in ('16384','32768')),
+                'F252 has a qualified position repair')
+    return out
+
+
+def descendant_queues(reads):
+    out={}
+    for a in ('Broad','Family','Wave'):
+        row=reads[a]
+        item=out[a]=decisions(row,256)
+        cost=row['cost']
+        h=cost['heads']
+        require(0<h==reads['Broad']['cost']['heads'] and 0<cost['split']<=128*h and cost['rank']>0,
+                'invalid descendant budget')
+        item.update(rank=cost['rank']/h,splits=cost['split']/h,dots=cost['dots']/h,
+                    padded=cost['padded']/h,extra=row['delta'])
+        item['changed']=sum(x!=y for x,y in zip(item['mask'],out['Broad']['mask']))
+        require(item['changed']==row['vs']['won']+row['vs']['lost'],'changed story count mismatch')
+    require(out['Broad']['splits']==out['Family']['splits']==128 and
+            all(out['Broad'][x]==out['Family'][x] for x in ('dots','padded')),'unmatched Family budget')
+    return out
+
+
+def continuation(d):
+    require(not d['eligible'],'expected stopped 16K tree comparison')
+    out={}
+    for s in STARTS:
+        require(set(d['readers'][s])=={'Dense'},'unexpected 16K reader')
+        dense=d['readers'][s]['Dense']
+        wins,n=score(dense)
+        require(n==128,'wrong continuation prompt count')
+        short={a:dict(loss=loss(r,32),delta=r['delta']) for a,r in d['short'][s].items()}
+        out[s]=dict(wins=wins,loss=loss(dense,32),short=short,delta=d['vs_native'][s]['bpb'])
+    return out
+
+
+def value_arms(row,arms):
+    """Distinguish retaining the same rescued stories from the net change in win count."""
+    records=row['records']
+    out={a:decisions(records[a],256) for a in arms}
+    ids=[i for i,(b,k) in enumerate(zip(out['Base']['mask'],out['Key4']['mask'])) if b=='0' and k=='1']
+    require(len(ids)==row['rescued']>0,'value probe rescue denominator mismatch')
+    for a,r in out.items():
+        record=records[a]
+        retained=sum(r['mask'][i]=='1' for i in ids)
+        bits=-sum(x+y for ((x,_),(_,y)) in record['scores'])/(2*256)
+        require(retained==record['retained'] and math.isclose(bits,record['correct_bits']),
+                'incorrect retained spellings or cost')
+        r.update(kept=retained,bits=bits)
+    return dict(arms=out,n=len(ids),passed=row['passed'])
+
+
+def archived_values(row):
+    result=value_arms(row,('Base','Key4','KeysOnly','ValuesOnly','Swap'))
+    arms=result['arms']
+    require(arms['ValuesOnly']['mask']==arms['Base']['mask'],'failed parent score identity')
+    return result
+
+
+def value_details(row):
+    result=value_arms(row,('Base','Key4','KeysOnly','Detail32','Detail8'))
+    arms=result['arms']
+    reference=arms['Key4']
+    require(arms['Detail32']['mask']==reference['mask'],'FP32 details changed decisions')
+    sizes=row['storage']
+    require(sizes['children']==2*sizes['details']==8*sizes['codes']==128*sizes['scales']
+            ==2*(8192-128)*4*64*4,'inconsistent packed value archive sizes')
+    sizes_by_arm=dict(KeysOnly=0,Key4=sizes['children'],Detail32=sizes['details'],
+                      Detail8=sizes['codes']+sizes['scales'])
+    for arm,size in sizes_by_arm.items():
+        r=arms[arm]
+        pairs=list(zip(r['mask'],reference['mask']))
+        won=pairs.count(('1','0'))
+        lost=pairs.count(('0','1'))
+        delta=r['bits']-reference['bits']
+        saved=row['records'][arm]['vs']['Key4']
+        require((won,lost)==(saved['won'],saved['lost']) and math.isclose(delta,saved['cost'],abs_tol=1e-10),
+                'incorrect archived value contrast')
+        r.update(won=won,lost=lost,delta=delta,mib=size/2**20)
+    q=arms['Detail8']
+    check=q['won']+q['lost']<=5 and q['delta']<=.05 and 100*sizes_by_arm['Detail8']<=15*sizes['children']
+    require(check==row['passed'],'detail decision does not match the three criteria')
+    return result
+
+
 def extract(number,d):
     """Keep only plot values and denominators. No stories or checkpoint contents in the page."""
     if number in (227,228,230,234):
@@ -448,6 +570,14 @@ def extract(number,d):
         return {s:{f:split_order(d['results'][s]['reads'][f]) for f in ('4','8','16')} for s in STARTS}
     if number==251:
         return {s:hit_results(d['results'][s]) for s in STARTS}
+    if number==253:
+        return {s:{f:descendant_queues(d['results'][s]['reads'][f]) for f in ('8','16')} for s in STARTS}
+    if number==254:
+        return continuation(d)
+    if number==255:
+        return {s:archived_values(d['results'][s]) for s in STARTS}
+    if number==256:
+        return {s:value_details(d['results'][s]) for s in STARTS}
     return {}
 
 
@@ -478,18 +608,23 @@ def collect(data=DATA,batch=None,runs=None,pins=None,titles=None,required=()):
         path = root/f'exp_{n:05}'/('001_'+key)
         if batch:
             staged = batch/str(n)/('001_'+key)
-            if (staged/'verified.json').is_file() or (n==235 and (staged/'setup.json').is_file()):
+            if (staged/'verified.json').is_file() or (n in (235,252) and (staged/'setup.json').is_file()):
                 path = staged
         path = runs.get(n,path)
         record = dict(id=n,title=titles.get(n,title))
         available = verified(path,known.get(n))
         if available:
+            require(n!=252,'F252 stopped before scoring the report')
             d,sha = available
             docs[n] = path
             plots[n] = extract(n,d)
             if n==251:
                 record['trace']=path/'traces.json'
                 plots[n]['examples']=read_traces(record['trace'],d)
+            if n==255 and 251 in docs:
+                for s in STARTS:
+                    for k,r in d['results'][s]['records'].items():
+                        plots[n][s]['arms'][k]['examples']=[r['scores'][e['index']] for e in plots[251]['examples'][s]]
             record.update(sha=sha,file=path/'verified.json',
                           verdict=d.get('decision',d.get('summary',{}).get('decision','verified')))
         elif n==235 and (path/'setup.json').is_file():
@@ -501,6 +636,18 @@ def collect(data=DATA,batch=None,runs=None,pins=None,titles=None,required=()):
             require(any(plots[n][s]['Dense']['far'][0]<48 for s in STARTS),'F235 gate was expected to fail')
             plots['stopped'] = True
             record.update(sha=STOPPED,file=file,verdict='blocked at setup')
+        elif n==252 and (path/'setup.json').is_file():
+            file=path/'setup.json'
+            raw=file.read_bytes()
+            require(sha256(raw).hexdigest()==POSITION_STOP,'unexpected F252 setup')
+            setup=json.loads(raw)
+            pilots=path/'pilots.json'
+            raw=pilots.read_bytes()
+            require(sha256(raw).hexdigest()==setup['pilots']==POSITION_PILOTS,'unexpected F252 pilots')
+            if 249 in docs:
+                require(setup['f249']==digest(docs[249]/'verified.json'),'different F252 position fixture')
+            plots[n]=position_pilots(setup,json.loads(raw))
+            record.update(sha=POSITION_STOP,file=file,pilots=pilots,verdict='blocked at selection')
         source.append(record)
     missing = set(required)-set(docs)
     require(not missing,f'Unverified experiments {sorted(missing)}')
@@ -523,12 +670,35 @@ def collect(data=DATA,batch=None,runs=None,pins=None,titles=None,required=()):
         setup=json.loads((docs[244]/'setup.json').read_bytes())
         require(setup['f240']==digest(docs[240]/'verified.json'),'F244 references a different FP32 reader')
     for child,refs in ((248,{'f245':245,'f244':244}),(249,{'f245':245}),
-                       (250,{'cases':242,'source':246}),(251,{'f242':242})):
+                       (250,{'cases':242,'source':246}),(251,{'f242':242}),
+                       (253,{'f250':250,'cases':242}),(254,{'f249':249}),
+                       (255,{'f251':251,'f242':242}),(256,{'f255':255})):
         if child in docs:
             setup=json.loads((docs[child]/'setup.json').read_bytes())
             for field,n in refs.items():
                 if n in docs:
                     require(setup[field]==digest(docs[n]/'verified.json'),f'F{child} references a different F{n}')
+    for s in STARTS:
+        if 253 in docs and 250 in docs:
+            for f in ('8','16'):
+                baseline=plots[250][s][f]
+                broad=plots[253][s][f]['Broad']
+                require(broad['wins']==baseline['Broad']['wins'] and broad['rank']==baseline['rank'],
+                        'different Broad reference in F253')
+        if 254 in docs and 249 in docs:
+            post=plots[254][s]
+            require(math.isclose(post['loss']-post['delta'],plots[249][s]['16384']['Dense']['loss']),
+                    'wrong 16K baseline')
+            for a,r in post['short'].items():
+                require(math.isclose(r['loss']-r['delta'],plots[249][s]['8192'][a]['loss']),'wrong 8K baseline')
+        if 255 in docs and 251 in docs:
+            for arm in ('Base','Key4'):
+                require(plots[255][s]['arms'][arm]['mask']==plots[251][s]['arms'][arm]['mask'],
+                        'different F255 rescue endpoints')
+        if 256 in docs and 255 in docs:
+            for arm in ('Base','Key4','KeysOnly'):
+                require(plots[256][s]['arms'][arm]['mask']==plots[255][s]['arms'][arm]['mask'],
+                        'different F256 control decisions')
     if 242 in docs:
         ref=digest(docs[242]/'verified.json')
         setup=json.loads((docs[242]/'setup.json').read_bytes())
@@ -565,6 +735,9 @@ def index(source,base):
         if 'trace' in record:
             trace=quote(os.path.relpath(record['trace'].absolute(),start=base.absolute()))
             title+=f' · <a href="{trace}">Path traces ↗</a>'
+        if 'pilots' in record:
+            pilots=quote(os.path.relpath(record['pilots'].absolute(),start=base.absolute()))
+            title+=f' · <a href="{pilots}">Raw pilots ↗</a>'
         status = '<span class="pending">Awaiting verification</span>'
         if 'sha' in record:
             url = quote(os.path.relpath(record['file'].absolute(),start=base.absolute()))
@@ -743,6 +916,10 @@ STYLE += r"""
 .chapter .legend a{font-weight:600}
 .chapter .bar{grid-template-columns:85px 1fr 62px}
 .chapter .chart{max-height:254px}
+.bytes{display:flex;overflow:hidden;margin:6px 0 10px;background:#e6ece7;border-radius:5px;height:22px}
+.bytes i{display:block;height:100%;background:var(--sea)}
+.bytes i.keys,.legend i.keys{background:#668686}
+.bytes i.live,.legend i.live{background:var(--ink)}
 .rounds{display:flex;align-items:end;gap:3px;height:35px}
 .rounds span{background:var(--pale);width:22px;color:var(--sea);font:600 11px/18px var(--mono);
  text-align:center;border-radius:4px 4px 0 0}
@@ -1013,10 +1190,10 @@ A reader can recover old wins and gain new ones. We also checked 128 medium stor
 </div></section>
 
 <article id="search" class="chapter" aria-labelledby="searchtitle">
-<div class="section-head"><div><span class="eyebrow">05 / Query-driven search · F238–251</span>
+<div class="section-head"><div><span class="eyebrow">05 / Query-driven search · F238–256</span>
 <h2 id="searchtitle">Can we zoom in at every byte?</h2></div>
 <div><p>With <b>Key4</b>, each head in the last layer ranks pooled keys by their dot product with its query. It opens the top four, follows the stronger child down each path and keeps every sibling. The query gets no clue about where a name was printed.</p>
-<div class="legend space"><a href="#pooled">Stories</a><a href="#inspect">Paths</a><a href="#throughput">Speed</a><a href="#long">Length</a><a href="#selective">Gating</a><a href="#resolution">Compression</a><a href="#order">Split budget</a></div></div></div>
+<div class="legend space"><a href="#pooled">Stories</a><a href="#inspect">Paths</a><a href="#values">Values</a><a href="#detail">Storage</a><a href="#throughput">Speed</a><a href="#long">Length</a><a href="#selective">Gating</a><a href="#resolution">Compression</a><a href="#order">Split budget</a><a href="#family">Ranking</a></div></div></div>
 
 <div class="panel" id="pooled">
 <div class="between"><h3>256 new stories with every earlier letter pooled</h3>
@@ -1087,6 +1264,46 @@ A reader can recover old wins and gain new ones. We also checked 128 medium stor
 <p>Filtering paths changes only the last read. A group that touches the name may also expose neighboring bytes. Other layers can carry clues. Individual paths cannot be credited with a full spelling decision from this trace alone. All controls pay for the full search.</p></details>
 </div>
 
+<div class="panel" id="values">
+<div class="between"><h3>Does a key need its own value?</h3><a class="eyebrow" href="#f255">F255 · Same four paths</a></div>
+<div class="cols space">
+<div>
+<p class="small">A query scores each key to decide how much weight its value gets. Keep every search choice fixed and change what the model reads on every opened path. Try the same 256 stories, including the example above.</p>
+<div class="choice" role="group" aria-label="Use archived scores and values">
+<button data-set="value" data-v="Key4">Both</button><button data-set="value" data-v="KeysOnly">Keys only</button>
+<button data-set="value" data-v="ValuesOnly">Values only</button><button data-set="value" data-v="Swap">Swap siblings</button></div>
+<div id="valueeffect" class="hint" aria-live="polite"></div>
+<p class="note" id="valueexample"></p>
+</div>
+<div>
+<div id="valuetable"></div>
+<p class="note" id="valuenote"></p>
+<p class="note">Kept counts the same stories Key4 rescued from Recent. Bits measure mean cost per matching name. This test used initial weights and scored answer queries only. Memory and speed were unmeasured.</p>
+</div></div>
+</div>
+
+<div class="panel" id="detail">
+<div class="between"><h3>Can one difference recover two values?</h3><a class="eyebrow" href="#f256">F256 · Value storage</a></div>
+<div class="cols space">
+<div>
+<p class="small">The parent already holds the average. Store half the difference between left and right. Adding this detail to the average recovers the left value. Subtracting it recovers the right. Repeat at each split. Keys stay exact.</p>
+<div class="choice" role="group" aria-label="Archived value format">
+<button data-set="detail" data-v="Key4">Both values</button>
+<button data-set="detail" data-v="Detail32">FP32 detail</button>
+<button data-set="detail" data-v="Detail8">8-bit detail</button>
+<button data-set="detail" data-v="KeysOnly">No detail</button></div>
+<div id="detailtable"></div>
+<p class="note">Measured value storage per packed 8K prompt, including scales. Flips count changed story decisions versus Key4. Bits measure mean cost per matching spelling. Same 256 stories and four paths per head.</p>
+</div>
+<div>
+<div class="hint" id="detailnote" aria-live="polite"></div>
+<div id="detailcache" class="space"></div>
+<details><summary>What did 8-bit storage have to preserve?</summary>
+<p>Each block of 64 signed 8-bit numbers shares one FP32 scale. During descent the model reuses each reconstructed value. Errors can accumulate. The full-precision detail served as a check on this reconstruction.</p>
+<p>The 8-bit version had to change at most five paired decisions, cost at most 0.05 extra bits per matching spelling and use at most 15% of the child value storage on each seed.</p>
+</details>
+</div></div></div>
+
 <div class="panel" id="throughput">
 <div class="between"><h3>How much faster is a full prompt?</h3>
 <span class="eyebrow"><a href="#f240">F240</a> · <a href="#f244">F244</a> · RTX 3090</span></div>
@@ -1126,6 +1343,29 @@ A reader can recover old wins and gain new ones. We also checked 128 medium stor
 </div></div>
 
 <div class="cols space">
+<div class="panel" id="positions">
+<div class="between"><h3>Can position alone break recall?</h3><a class="eyebrow" href="#f252">F252 · Dense pilots</a></div>
+<p class="note">Give the same 8K prompt the position codes from the last 8K of a longer prompt. Offset changes only those codes. Then test three repairs on complete longer prompts.</p>
+<div class="choice" role="group" aria-label="Position code capacity">
+<button data-set="capacity" data-v="16384">16K</button><button data-set="capacity" data-v="32768">32K</button></div>
+<div id="positiontable"></div>
+<div class="tip space" id="positionnote" aria-live="polite"></div>
+<details><summary>Why did the comparison stop?</summary>
+<p>Uniform stretches every wavelength. Selective stretches longer ones more. Wrap repeats the original codes. A rule needed at least two paired wins, positive spelling influence and at most 1.0 bit per byte at both lengths and on both seeds.</p>
+<p>Each result uses eight pilot names and the same final 8,192 targets on eight pilot passages. None of these repaired prompts went to the report test.</p></details>
+</div>
+<div class="panel" id="learn">
+<div class="between"><h3>Does training at 16K help?</h3><a class="eyebrow" href="#f254">F254 · 1,000 updates</a></div>
+<p class="note">Keep the original position codes. Continue Dense and Recent on 16K prompts. Key4 shares Recent’s trained weights. Return to F249’s 128 pairs and ordinary text.</p>
+<div id="learnnote" class="tip space"></div>
+<h3 class="space">Cost on the original 8K passages</h3>
+<div id="learntable"></div>
+<p class="note">Bits per byte, lower is better. The allowed increase was 0.01 per reader. This retention check covers ordinary text only.</p>
+<details><summary>What did the 16K test require?</summary>
+<p>Dense needed 64 of 128 paired wins, positive spelling influence and ordinary loss within 0.05 bits per byte of its previous 8K loss. Only the final 8K of each longer passage contributes to the ordinary score. Training losses were still falling at the last update.</p></details>
+</div></div>
+
+<div class="cols space">
 <div class="panel" id="selective">
 <div class="between"><h3>Which heads need to search?</h3><a class="eyebrow" href="#f243">F243</a></div>
 <p class="note">Peak opens four paths only if the strongest pooled key scores high enough relative to the whole visible read. Change the nominal budget set on separate validation text. The shares count head queries with pooled keys available.</p>
@@ -1161,6 +1401,19 @@ A reader can recover old wins and gain new ones. We also checked 128 medium stor
 <div><div class="hint" id="ordernote" aria-live="polite"></div><p class="note" id="orderwork"></p>
 <p class="note">Initial weights, only the answer queries. Eight fixed rounds still scan O(log n) entries per query, but eight splits in sequence can only descend eight levels. Runtime and ordinary text quality remain separate questions.</p>
 </div></div></div>
+<div class="panel" id="family">
+<div class="between"><h3>How much of the tree needs ranking again?</h3><a class="eyebrow" href="#f253">F253 · Same early split schedule</a></div>
+<div class="cols space">
+<div>
+<p class="small"><b>Broad</b> ranks the whole cover again. <b>Family</b> keeps all eligible descendants of the first 32 choices. <b>Wave</b> keeps only the newest children for the next round. Unselected groups still contribute to the final answer.</p>
+<div class="choice" role="group" aria-label="Initial width in the ranking test">
+<button data-set="family" data-v="8">8×</button><button data-set="family" data-v="16">16×</button></div>
+<div id="familytable"></div>
+</div>
+<div><div class="hint" id="familynote" aria-live="polite"></div>
+<p class="note" id="familycost"></p>
+<p class="note">Ranked counts padded scores submitted to selection per head and answer query. The initial search still scores the remote summaries. The savings include skipping masked exact entries. They apply to selection inputs alone. Prompt throughput remains unmeasured here.</p>
+</div></div></div>
 </article>
 
 <section id="evidence">
@@ -1181,7 +1434,7 @@ const data = JSON.parse(byId('data').textContent);
 const state = {seed:'1461',arm:'FFFD',budget:'Key4',spell:'1',retired:'8',byte:'37',layer:'4',archive:'on',
                probe:'scatter',gap:'far',trainset:'scatter',traingap:'far',step:'5000',
                reader:data[248]?'bf':'trained',length:'8192',gate:'Peak',factor:'4',order:'8',
-               version:'1',node:'0',trace:'2'};
+               version:'1',node:'0',trace:'2',capacity:'16384',family:'8',value:'KeysOnly',detail:'Detail8'};
 const fmt = (n,p=1) => Number(n).toFixed(p);
 const pct = (n,p=1) => fmt(100*n,p)+'%';
 const thousand = n => Number(n).toLocaleString('en-US');
@@ -1742,15 +1995,104 @@ function traceViewer(){
     ' and Before only kept '+run.kept.BeforeOnly+'. In '+run.both+' cases Hit alone succeeded and Miss alone failed.');
 }
 
+"""
+SCRIPT += r"""
+function positionCodes(){
+  if(!data[252]){put('positions',pending('F252'));return}
+  const n=+state.capacity, r=data[252][state.seed], initial=r[8192].Native, selected=r[n];
+  const rows=[['Original','8K',initial.wins,fmt(initial.loss,4)]];
+  for(const a of ['Offset','Native','Uniform','Selective','Wrap']){
+    const x=selected[a];
+    rows.push([a,a==='Offset'?'8K':n/1024+'K',x.wins,fmt(x.loss,4)]);
+  }
+  put('positiontable',table('Dense pilot scores for '+n/1024+'K capacity',
+    ['Codes','Input','Wins /8','Bits/byte'],rows,'Offset'));
+  put('positionnote','<strong>The same bytes gave '+selected.Offset.wins+' wins instead of '+initial.wins+'.</strong>'+
+    'Offset used positions '+thousand(n-8192)+'–'+thousand(n-1)+'. The three repairs failed selection, so no tree was tested.');
+}
+function extension(){
+  if(!data[254]||!data[249]){put('learn',pending(!data[254]?'F254':'F249'));return}
+  const post=data[254][state.seed], pre=data[249][state.seed], old=pre[16384].Dense;
+  put('learnnote','<strong>At 16K, Dense improved from '+old.wins+' to '+post.wins+' wins out of 128.</strong>'+
+    'Loss fell from '+fmt(old.loss,3)+' to '+fmt(post.loss,3)+' bits per byte. Dense missed both targets. '+
+    'The 16K comparison stopped there. All three readers then missed the 8K retention target.');
+  put('learntable',table('Original 8K text after longer training',['Reader','Before','After','Change'],
+    readers.map(a=>[a,fmt(pre[8192][a].loss,4),fmt(post.short[a].loss,4),'+'+fmt(post.short[a].delta,4)])));
+}
+function family(){
+  if(!data[253]){put('family',pending('F253'));return}
+  const r=data[253][state.seed][state.family], b=r.Broad,f=r.Family,w=r.Wave;
+  put('familytable',table('Ranking work at '+state.family+'× width',['Queue','Wins /256','Flips','Ranked','Splits'],
+    ['Broad','Family','Wave'].map(a=>[a,r[a].wins,r[a].changed,fmt(r[a].rank,1),fmt(r[a].splits,1)]),'Family'));
+  put('familynote','<strong>Family used '+pct(1-f.rank/b.rank)+' fewer ranking inputs.</strong>'+
+    'All 256 paired decisions matched Broad. Both scored '+fmt(f.dots)+' keys per head and query. Flips count decisions that changed from Broad.');
+  put('familycost','Wave left '+fmt(128-w.splits)+' splits unused on average. It cost '+fmt(w.extra,4)+
+    ' extra bits per matching name, above the 0.01 allowance. It changes both sibling access and work spent.');
+}
+function valueRead(){
+  if(!data[255]){put('values',pending('F255'));return}
+  const study=data[255][state.seed], r=study.arms, selected=state.value;
+  const labels={Base:'Recent',Key4:'Both',KeysOnly:'Keys only',ValuesOnly:'Values only',Swap:'Swap'};
+  const detail={
+    Key4:'Each exposed entry supplies its own attention score and its own value.',
+    KeysOnly:'Keep each child’s score, but use the original parent’s mean value. A strong key can increase the weight of the whole group.',
+    ValuesOnly:'Give every exposed entry its parent’s score. Weighting the child values by their widths reconstructs the parent mean, reproducing Recent.',
+    Swap:'Exchange only the two values at the final fork on each selected path. Each key keeps its own score.'
+  };
+  put('valuetable',table('Name wins, retained rescues and matching cost',['Read','Wins /256','Kept /'+study.n,'Bits'],
+    Object.keys(labels).map(a=>[labels[a],r[a].wins,r[a].kept,fmt(r[a].bits,3)]),labels[selected]));
+  const fraction=(r.KeysOnly.wins-r.Base.wins)/(r.Key4.wins-r.Base.wins);
+  const savings=(r.Base.bits-r.KeysOnly.bits)/(r.Base.bits-r.Key4.bits);
+  put('valuenote','<b>Preserve the information in the archived values.</b> Keys alone retained '+pct(fraction)+
+    ' of the net gain in wins, '+pct(r.KeysOnly.kept/study.n)+' of the same rescues and '+pct(savings)+
+    ' of the reduction in spelling cost. All three missed the 80% target.');
+  put('valueeffect','<strong>'+labels[selected]+' · '+r[selected].wins+' paired wins</strong>'+detail[selected]);
+  if(data[251]){
+    const e=data[251].examples[state.seed][+state.trace];
+    const costs=r[selected].examples[+state.trace][+state.version];
+    const words=e.names.map((name,i)=>name+' '+fmt(-costs[i],2)+' bits');
+    put('valueexample','<a href="#inspect">Story #'+(e.index+1)+' above</a> · First name '+e.names[+state.version]+
+      '<br>'+words.join(' · ')+'. Scores include all answer queries.');
+  }
+}
+function detailRead(){
+  if(!data[256]){put('detail',pending('F256'));return}
+  const study=data[256][state.seed], r=study.arms, k=state.detail, item=r[k];
+  const labels={Key4:'Both values',Detail32:'FP32 detail',Detail8:'8-bit detail',KeysOnly:'No detail'};
+  const ratio=item.mib/r.Key4.mib;
+  put('detailtable',table('Packed value storage and decisions against Key4',['Stored','MiB','Wins /256','Flips','Bits'],
+    Object.keys(labels).map(a=>[labels[a],fmt(r[a].mib,3),r[a].wins,r[a].won+r[a].lost,fmt(r[a].bits,4)]),labels[k]));
+  const change=Math.abs(item.delta)<0.0000005?'changed by less than 0.000001 bits':
+    (item.delta>0?'rose':'fell')+' by '+fmt(Math.abs(item.delta),6)+' bits';
+  const choices=item.won+item.lost?'This gained '+item.won+' and lost '+item.lost+' pairs versus Key4.':
+    'All 256 paired decisions agreed with Key4.';
+  const comparison=k==='Key4'?'Key4 stores both original FP32 values at each fork.':
+    choices+' Mean cost per matching spelling '+change+'.';
+  put('detailnote','<strong>'+labels[k]+' · '+pct(ratio,2)+' of the raw value bytes</strong>'+
+    comparison+' The 8-bit format '+(study.passed?'met':'missed')+' the joint target on seed '+state.seed+'.');
+  if(!data[247])return;
+  const base=data[247][state.seed].Key4, v=base.archive/2, full=base.live+base.archive;
+  const barParts=(share)=>'<div class="bytes" aria-hidden="true">'+
+    [['live',base.live],['keys',v],['',v*share]].map(([cls,mib])=>
+      '<i class="'+cls+'" style="width:'+pct(mib/full,5)+'"></i>').join('')+'</div>';
+  put('detailcache','<h3>What would this save in the streaming cache?</h3>'+
+    '<div class="legend space"><span><i class="live"></i>Live K/V</span><span><i class="keys"></i>Old keys</span>'+
+    '<span><i></i>Old values</span></div><p class="note">Original · '+fmt(full,3)+' MiB</p>'+barParts(1)+
+    '<div class="small">'+labels[k]+' · '+fmt(base.live+v+v*ratio,3)+' MiB · '+pct(v*(1-ratio)/full)+' saved</div>'+barParts(ratio)+
+    '<p class="small">Estimate using <a href="#online">F247’s cache</a>. It reserved 64 page pairs. The table uses 63 packed pairs. '+
+    'Keep '+fmt(base.live,2)+' MiB live and '+fmt(v,0)+' MiB of FP32 keys. The bars exclude weights and temporary memory. F256 did not measure streaming speed.</p>');
+}
 function render(){
   drawSample();layerLab();paths();forest();costs();testPanel();baselines();training();
   practical();transfer();throughput();longer();gates();resolution();splitSchedule();traceViewer();
+  positionCodes();extension();family();valueRead();detailRead();
   for(const b of document.querySelectorAll('button[data-set]')){
     b.setAttribute('aria-pressed',String(state[b.dataset.set]===b.dataset.v));
   }
   const total=document.querySelectorAll('#index li').length;
   const available=document.querySelectorAll('#index li div a').length;
-  put('snapshot',(available-(data.stopped?1:0))+' verified studies'+(data.stopped?', one stopped setup':'')+
+  const blocked=Number(Boolean(data.stopped))+Number(Boolean(data[252]));
+  put('snapshot',(available-blocked)+' verified studies'+(blocked?', '+blocked+' stopped setup'+(blocked===1?'':'s'):'')+
     ' and '+(total-available)+' pending. All results use open development examples. Changing a seed selects a separate model initialization.');
 }
 document.addEventListener('click',e=>{

@@ -291,6 +291,93 @@ class GuideTests(unittest.TestCase):
         item['scores']['Hit']=names(1,0)['scores'][0]
         self.assertRaises(ValueError,g.trace_example,item,records)
 
+    def test_blocked_positions_pin_setup_and_pilot_scores(self):
+        good=dict(**names(8,8),median=1.,windows=[.75]*8,bpb=.75)
+        bad=dict(**names(8,0),median=-.5,windows=[5.]*8,bpb=5.)
+        long={a:bad for a in ('Native','Uniform','Selective','Wrap','Offset')}
+        cases={s:{'8192':dict(Native=good),'16384':long,'32768':long} for s in g.STARTS}
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            folder=root/'252/001_position'
+            folder.mkdir(parents=True)
+            setup=folder/'setup.json'
+            pilots=folder/'pilots.json'
+            pilots.write_text(json.dumps(dict(choice=None,trials=cases)))
+            setup.write_text(json.dumps(dict(decision='blocked',choice=None,pilots=g.digest(pilots))))
+            self.assertRaises(ValueError,g.collect,root,batch=root)
+            with patch.object(g,'POSITION_STOP',g.digest(setup)),patch.object(g,'POSITION_PILOTS',g.digest(pilots)):
+                plots,source=g.collect(root,batch=root)
+                self.assertEqual(plots[252]['1461']['16384']['Offset']['wins'],0)
+                self.assertIn('Raw pilots',g.index(source,root))
+                self.assertRaises(ValueError,g.collect,root,batch=root,required=[252])
+                pilots.write_text('{}')
+                self.assertRaises(ValueError,g.collect,root,batch=root)
+            long['Uniform']=good
+            self.assertRaisesRegex(ValueError,'qualified position repair',g.position_pilots,
+                                   dict(choice=None,decision='blocked'),dict(choice=None,trials=cases))
+
+    def test_family_uses_story_flips_and_matched_dots(self):
+        reads={a:dict(**names(256,200),cost=dict(heads=4,split=512,dots=3616,padded=3720,rank=rank),
+                      vs=dict(won=0,lost=0),delta=0.)
+               for a,rank in [('Broad',25600),('Family',3700),('Wave',1280)]}
+        reads['Wave']['cost']['split']=404
+        out=g.descendant_queues(reads)
+        self.assertEqual(out['Family']['rank'],925)
+        self.assertEqual(out['Wave']['splits'],101)
+        scores=reads['Family']['scores']
+        scores[4],scores[201]=scores[201],scores[4]
+        self.assertRaises(ValueError,g.descendant_queues,reads)
+        reads['Family']['vs']=dict(won=1,lost=1)
+        self.assertEqual(g.descendant_queues(reads)['Family']['changed'],2)
+        reads['Family']['cost']['dots']+=1
+        self.assertRaises(ValueError,g.descendant_queues,reads)
+
+    def test_continuation_separates_original_and_extended_lengths(self):
+        dense=dict(**names(128,3),windows=[2.5]*32,bpb=2.5)
+        short=dict(windows=[.82]*32,bpb=.82,delta=.06)
+        report=dict(eligible=False,readers={s:dict(Dense=dense) for s in g.STARTS},
+                    vs_native={s:dict(bpb=-2.5) for s in g.STARTS},
+                    short={s:dict(Key4=short,Dense=short,Recent=short) for s in g.STARTS})
+        result=g.continuation(report)
+        self.assertEqual(result['1461']['loss'],2.5)
+        self.assertEqual(result['1461']['short']['Key4']['loss'],.82)
+        report['readers']['1461']['Key4']=dense
+        self.assertRaises(ValueError,g.continuation,report)
+
+    def test_archived_values_keep_identity_and_rescue_denominators_separate(self):
+        records={a:dict(**names(256,wins),correct_bits=(256-wins)/512,retained=max(0,wins-2))
+                 for a,wins in [('Base',2),('Key4',5),('KeysOnly',4),('ValuesOnly',2),('Swap',1)]}
+        r=dict(records=records,rescued=3,passed=False)
+        out=g.archived_values(r)
+        self.assertEqual(out['arms']['KeysOnly']['kept'],2)
+        self.assertEqual(out['n'],3)
+        records['KeysOnly']['retained']=3
+        self.assertRaises(ValueError,g.archived_values,r)
+        records['KeysOnly']['retained']=2
+        scores=records['ValuesOnly']['scores']
+        scores[0],scores[9]=scores[9],scores[0]
+        self.assertRaisesRegex(ValueError,'identity',g.archived_values,r)
+
+    def test_details_count_scales_and_both_flip_directions(self):
+        records={a:dict(**names(256,n),correct_bits=(256-n)/512,retained=max(0,n-3),
+                 vs=dict(Key4=dict(won=0,lost=5-n,cost=(5-n)/512)))
+                 for a,n in [('Base',3),('Key4',5),('KeysOnly',4),('Detail32',5),('Detail8',5)]}
+        # One gain and one loss leave the net win count and spelling cost unchanged.
+        scores=records['Detail8']['scores']
+        scores[0],scores[9]=scores[9],scores[0]
+        records['Detail8']['vs']['Key4'].update(won=1,lost=1)
+        heads=4*sum(8192>>depth for depth in range(1,7))
+        storage=dict(children=512*heads,details=256*heads,codes=64*heads,scales=4*heads)
+        row=dict(records=records,storage=storage,rescued=2,passed=True)
+        result=g.value_details(row)['arms']
+        self.assertEqual(result['Key4']['mib'],15.75)
+        self.assertEqual(result['Detail8']['mib']/result['Key4']['mib'],68/512)
+        self.assertEqual(result['Detail8']['won']+result['Detail8']['lost'],2)
+        self.assertRaisesRegex(ValueError,'decision',g.value_details,dict(row,passed=False))
+        self.assertRaisesRegex(ValueError,'sizes',g.value_details,dict(row,storage=dict(storage,scales=0)))
+        records['Detail8']['vs']['Key4'].update(won=0,lost=0)
+        self.assertRaisesRegex(ValueError,'contrast',g.value_details,row)
+
     def test_isolated_document(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
