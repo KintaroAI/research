@@ -2391,7 +2391,10 @@ random IDs per 64 improved exact clean reconstruction from
 losses. Neither read even 1% of old leaf markers. Test both
 versions of the wire.
 
-[F315] will compare regular word co-occurrences against the trained adjacency keys under the same exposure and lexical test.
+[F315] **Check whether counts already explain related-word search.**
+A positive PMI table scored 27.86% against 26.30% for Adjacent.
+The gap includes zero. Counts used 80,000 bytes per excerpt.
+Knowing the relevant position raised count accuracy to 65.89%.
 
 [F316] will check how well four and eight substitutions teach meaningful direction versus explicit words on the frozen writers.
 

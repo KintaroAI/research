@@ -2021,3 +2021,8 @@ A learned product code can retain useful similarities even when most related exa
 
 **30 December 2026.** [F314](llm-fundamentals/00314-subword-dose/README.md)
 For the full two-vector recursive tree use four or eight replacements per 64 IDs as a reference. Keep the changed text as the target. Choose separately for copying and downstream use. Measure old bytes before accepting a new writer.
+
+## Control category matching for simple word counts
+
+**30 December 2026.** [F315](llm-fundamentals/00315-subword-countwords/README.md)
+Compare supervised and unsupervised addresses with counts from the same offsets. Include neutral markers and changed relationships. Give the method an informed word position only as an explicitly privileged control.

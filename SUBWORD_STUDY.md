@@ -147,3 +147,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F312](llm-fundamentals/00312-subword-widerate/README.md) · The 48-byte dictionary got 37.63% against 34.90% full and 14.99% counting shared symbols. No exact sentences returned.
 
 * [F314](llm-fundamentals/00314-subword-dose/README.md) · Exact passages rose from 1,023/2,048 to 1,649 and 1,843 with four and eight random substitutions. Old leaf messages failed.
+
+* [F315](llm-fundamentals/00315-subword-countwords/README.md) · Co-occurrence counts got 27.86% vs 26.30% for Adjacent. Supplying the relevant word position lifted the count score to 65.89%.

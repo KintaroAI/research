@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F314](llm-fundamentals/00314-subword-dose/README.md) · Exact passages rose from 1,023/2,048 to 1,649 and 1,843 with four and eight random substitutions. Old leaf messages failed.
+[F315](llm-fundamentals/00315-subword-countwords/README.md) · Co-occurrence counts got 27.86% vs 26.30% for Adjacent. Supplying the relevant word position lifted the count score to 65.89%.
 
-F316 tests roles. F315 checks word counts and F318 tests transfer. F319 and F320 are running on the stronger start or schedule.
+F316 tests relations. F318 checks transfer and F319 and F320 check short roots and old messages.
 
 Open work in `/tmp/subtree-1230`
 
-[F315](llm-fundamentals/00315-subword-countwords/README.md) · [F316](llm-fundamentals/00316-subword-doseroles/README.md) · [F318](llm-fundamentals/00318-subword-align/README.md)
-[F319](llm-fundamentals/00319-subword-tight/README.md) · [F320](llm-fundamentals/00320-subword-tworeaders/README.md)
+[F316](llm-fundamentals/00316-subword-doseroles/README.md) · [F318](llm-fundamentals/00318-subword-align/README.md) · [F319](llm-fundamentals/00319-subword-tight/README.md)
+[F320](llm-fundamentals/00320-subword-tworeaders/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
