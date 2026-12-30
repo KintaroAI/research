@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F446] will give dense and chronological readers paired 4K practice with the same repeated-word loss and shift only the filler.
 
-[F445] will compare opening one address with reading its surrounding words in a short context.
+[F445] held lookup fixed and copied 49 IDs into short context. Interrupted wins rose from 26 to 60/128 at 4K. The word alone gave eight. Intact wins fell from 85 recent to 62.
 
 [F444] limited search to eight branches. At 16K that cost 18.83% of the scan comparisons but solved 12/128 interrupted pairs versus 17 with a scan. Shuffle solved ten.
 

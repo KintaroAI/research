@@ -83,3 +83,5 @@ includes stable IDs with trainable embeddings.
 * [F441](llm-fundamentals/00441-recsa-locate/README.md) · Learned retrieval raised interrupted wins from 1 to 26 at 4K and from 1 to 17 at 16K. It cost eight and five intact stories. Even correct first addresses still failed often.
 
 * [F444](llm-fundamentals/00444-recsa-index/README.md) · The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten.
+
+* [F445](llm-fundamentals/00445-recsa-reread/README.md) · Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention.

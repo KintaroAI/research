@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F446](llm-fundamentals/00446-recsa-resume/README.md) · Can next-token training on interrupted text recover distant names while preserving ordinary text?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F444](llm-fundamentals/00444-recsa-index/README.md) · The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten.
+[F445](llm-fundamentals/00445-recsa-reread/README.md) · Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention.
 
-Check F445 rereading on the identical F441 addresses. Test explicit resumption training if longer natural text in F435 misses.
+Compare interruption practice in F446. Test a non-destructive read and an independent decision about when to retrieve.
 
 Open work in `/tmp/recsa-1230`
 
 [F435](llm-fundamentals/00435-recsa-length/README.md) · [F440](llm-fundamentals/00440-subword-courier/README.md) · [F442](llm-fundamentals/00442-subword-lifespan/README.md)
-[F443](llm-fundamentals/00443-subword-repfold/README.md) · [F445](llm-fundamentals/00445-recsa-reread/README.md)
+[F443](llm-fundamentals/00443-subword-repfold/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
