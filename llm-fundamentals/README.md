@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 324 experiments listed. [F00320](00320-subword-tworeaders/README.md). With a frozen original writer on current training text the new decoder read 7,727/7,808 old markers. Exact passage recovery fell from 89.99% to 87.26%.
+**State (2026-12-30)** · 324 experiments listed. [F00319](00319-subword-tight/README.md). A better initial tree raised 96-byte token recovery by just 0.49 points to 86.55%. Whole passages fell from 14 to 12 of 2,048.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -491,7 +491,7 @@ pip install torch numpy
 | [00316-subword-doseroles](./00316-subword-doseroles/) | Role test improved | Four reached 78.07% in supervised handoff matching and 60.59% jointly. Eight copied more but missed the role interval. |
 | [00317-subword-borrow](./00317-subword-borrow/) | Old edits failed | Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed. |
 | [00318-subword-align](./00318-subword-align/) | Linear transfer missed | A 512-dimensional linear map transferred no exact edits into Uniform. Rigid transfer to Freeze reached 76.02% edits and only 0.12% full messages. |
-| [00319-subword-tight](./00319-subword-tight/) | Planned | Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain? |
+| [00319-subword-tight](./00319-subword-tight/) | 96-byte target missed | Eight improved 96-byte root recovery from 86.06% to 86.55%. Only 12 of 2,048 passages were exact. |
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Old markers restored | Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points. |
 | [00321-subword-repeat](./00321-subword-repeat/) | Planned | Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets? |
 | [00322-subword-backread](./00322-subword-backread/) | Planned | Does Dual recover at least 90% of complete old phrases absent from the original training stream? |

@@ -51,22 +51,6 @@
     ]
   },
   {
-    "id": "subword-tight",
-    "track": "integration",
-    "title": "Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain?",
-    "hypothesis": "Test the 96-byte learned root with stronger vocabulary practice in the initial checkpoint.",
-    "test": "Change just the initial checkpoint to F314 Eight. Repeat F291 Learned with its 40k clean batches and exact 96-byte storage.",
-    "prerequisite": "Require F314, F291 and the original training order.",
-    "stop": "Stop on any qualification, replay or control failure.",
-    "cost": "One 40k fit on the 3090.",
-    "evidence": [
-      "F257",
-      "F270",
-      "F291",
-      "F314"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

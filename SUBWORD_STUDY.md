@@ -155,3 +155,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F318](llm-fundamentals/00318-subword-align/README.md) · A 512-dimensional linear map transferred no exact edits into Uniform. Rigid transfer to Freeze reached 76.02% edits and only 0.12% full messages.
 
 * [F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points.
+
+* [F319](llm-fundamentals/00319-subword-tight/README.md) · Eight improved 96-byte root recovery from 86.06% to 86.55%. Only 12 of 2,048 passages were exact.

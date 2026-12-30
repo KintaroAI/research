@@ -2411,7 +2411,10 @@ on 16,384 unrelated pairs transferred zero exact edits into Uniform.
 Rigid transfer to Freeze reached 76.02% edits but only 0.12% exact
 sentences. Direction agreement alone is insufficient.
 
-[F319] will test the 96-byte learned root with stronger vocabulary practice in the initial checkpoint.
+[F319] **Recheck the gain after quantization.** Starting
+F291 from Eight gave 86.55% correct IDs at 96 bytes, up
+0.49 points. Only 12/2,048 entire passages survived.
+All 2,048 root packets differed.
 
 [F320] **Keep the original writer for practice.** Encode each
 new training block with the old writer as well. Give the

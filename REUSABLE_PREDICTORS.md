@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F323](llm-fundamentals/00323-subword-deploy/README.md) · Can better copying recover the full reader's name choices after unpacking earlier text?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points.
+[F319](llm-fundamentals/00319-subword-tight/README.md) · Eight improved 96-byte root recovery from 86.06% to 86.55%. Only 12 of 2,048 passages were exact.
 
-F319 tests real compression. F321 repeats the copy effect. F322 checks full phrases from the archive.
+F321 repeats the copy gain. F322 checks whole old phrases. F323 tests the frozen language reader.
 
 Open work in `/tmp/subtree-1230`
 
-[F319](llm-fundamentals/00319-subword-tight/README.md) · [F321](llm-fundamentals/00321-subword-repeat/README.md) · [F322](llm-fundamentals/00322-subword-backread/README.md)
+[F321](llm-fundamentals/00321-subword-repeat/README.md) · [F322](llm-fundamentals/00322-subword-backread/README.md) · [F323](llm-fundamentals/00323-subword-deploy/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
