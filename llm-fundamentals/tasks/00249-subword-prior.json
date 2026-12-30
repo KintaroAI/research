@@ -1,0 +1,77 @@
+{
+  "id": "subword-prior",
+  "plan": "llm-fundamentals/tasks/00249-subword-prior.md",
+  "plan_sha256": "473fd05b893986af132d745a03679bb270ca2871927f60b275c370fed8ce9062",
+  "setup": "Run F259 from F258 on the same batches, then repeat F260 with paired name comparisons.",
+  "claim": "Does a language-model start improve transfer-role similarity while keeping reconstruction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "input",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check prior results and hashes."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Same starts as F259."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reserve",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4098,
+      "reason": "Retain the matched scratch rows."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "No source path during replay."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Event oracle and reversal controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "distinct",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Text parameters must change."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Both directions have gradient."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check two updates in all arms."
+    }
+  ]
+}

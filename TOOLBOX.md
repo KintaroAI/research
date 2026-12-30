@@ -2087,6 +2087,8 @@ A fixed window sees about four times as much text on average.
 
 [F260] will test transfer roles across phrasings with controlled word order.
 
+[F261] will isolate the effect of initializing the codecs with a trained language model.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4151,7 +4153,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **904 numbered reports**. The 359 recent records include replications,
+As of 2026-12-29 the toolbox links all **905 numbered reports**. The 360 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4159,7 +4161,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 261 | [F22]–[F260] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 262 | [F22]–[F261] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4586,6 +4588,7 @@ Run `./research check` after editing.
 [F258]: llm-fundamentals/00258-subword-dense/README.md
 [F259]: llm-fundamentals/00259-subword-slots/README.md
 [F260]: llm-fundamentals/00260-subword-events/README.md
+[F261]: llm-fundamentals/00261-subword-prior/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

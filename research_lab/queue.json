@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-prior",
+    "track": "integration",
+    "title": "Does a language-model start improve transfer-role similarity while keeping reconstruction?",
+    "hypothesis": "Isolate the effect of initializing the codecs with a trained language model.",
+    "test": "Run F259 from F258 on the same batches, then repeat F260 with paired name comparisons.",
+    "prerequisite": "F258 beats unigram. F259 and F260 verified.",
+    "stop": "Use the same collapse stop and a fresh audit.",
+    "cost": "3 matched 10k runs on the 3090.",
+    "evidence": [
+      "F257",
+      "F258",
+      "F259",
+      "F260"
+    ]
+  },
+  {
     "id": "subword-events",
     "track": "integration",
     "title": "Do nearby summaries unpack to the same event even if the same names occur in reverse order?",
