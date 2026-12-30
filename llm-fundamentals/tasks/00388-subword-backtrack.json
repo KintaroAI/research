@@ -1,0 +1,69 @@
+{
+  "id": "subword-backtrack",
+  "plan": "llm-fundamentals/tasks/00388-subword-backtrack.md",
+  "plan_sha256": "ea559ce67006603e90889bcf41897d665b81b50b5b4dfe6343c99b7339c73650",
+  "setup": "Use F325 edits, F386 search and F392 two-view prediction. Inspect two adjacent earlier records once the reader has chosen an anchor.",
+  "claim": "Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verified F325, F376, F386 and F392 sources."
+    },
+    {
+      "metric": "errors",
+      "group": "queries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Two versions of one cue with shared suffix per pair."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baselines",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce archived probabilities and paired wins."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F386 features and choices."
+    },
+    {
+      "metric": "errors",
+      "group": "chronology",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Round trips and predecessor selection use no story boundaries."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Excluded labels and donor checks."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm misses and lower bounds."
+    }
+  ]
+}

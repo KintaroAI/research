@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F400](llm-fundamentals/00400-subword-backtrack/README.md) · Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls?
+
 [F399](llm-fundamentals/00399-subword-ordercost/README.md) · Child improves continuation cost over presentation order by at least 0.010 bits and recovers a quarter of the benefit of source order.
 
 [F398](llm-fundamentals/00398-subword-twinroots/README.md) · Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?
