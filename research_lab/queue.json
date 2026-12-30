@@ -1,19 +1,5 @@
 [
   {
-    "id": "bridge-blend",
-    "track": "integration",
-    "title": "Can a small full-prefix contribution preserve the local answer?",
-    "hypothesis": "will check a fixed 10% contribution from full-prefix predictions to a local answer.",
-    "test": "Mix F225 Base with 10% Last4 per predicted byte. Check medium preservation, far recovery and a swapped-source control.",
-    "prerequisite": "Recheck the F225 audit, all letter traces, zero padding, exact endpoints and hand arithmetic.",
-    "stop": "Stop on missing records, nonfinite mixtures, failed qualification or verification mismatch.",
-    "cost": "CPU only on verified F225 arrays. No new model calls.",
-    "evidence": [
-      "F214",
-      "F225"
-    ]
-  },
-  {
     "id": "bridge-long",
     "track": "integration",
     "title": "Can one exact layer retain the name after 100k steps?",

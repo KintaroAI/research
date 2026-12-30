@@ -1838,3 +1838,8 @@ Defer deduplication. The visual patch dictionary remains a separate storage resu
 
 **29 December 2026.** [F202](llm-fundamentals/00202-branch-long/README.md)
 trained faster and predicted ordinary bytes better with the Key hierarchy. Its two starts fell far short of the full reader on medium gaps. Compare against a matched random survivor to identify whether the selection rule itself helps. Verify answer access independently at an early and a later placement.
+
+## Check an information-destroying control before interpreting cost gains
+
+**29 December 2026.** [F226](llm-fundamentals/00226-bridge-blend/README.md)
+showed lower far spelling costs even when the full reader saw the opposite earlier spelling. Require both preferences to follow the old mention, plus a correct cost check. The tested fixed probability mixtures failed to preserve local skill and recover distant cues together.

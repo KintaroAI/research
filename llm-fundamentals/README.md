@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 227 experiments listed. [F00225](00225-bridge-retry/README.md). A full final-layer request rescued a few distant details and damaged most medium answers.
+**State (2026-12-29)** · 227 experiments listed. [F00226](00226-bridge-blend/README.md). Keeping most of the local distribution saved medium answers but recovered very few distant names.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -398,7 +398,7 @@ pip install torch numpy
 | [00223-fold-front](./00223-fold-front/) | Passed placement and combined targets | Front64 improved over Fold64 by 0.01919 and 0.01959 bits per byte at 1.72× Dense prompt speed. Fold128 kept 30 and 38 far pairs against 33 and 41. |
 | [00224-last-retry](./00224-last-retry/) | Negative | After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85. |
 | [00225-bridge-retry](./00225-bridge-retry/) | Negative at both gaps | Late Bridge got 125 and 121 medium pairs, zero far. Four full reads gave 27 and 25 medium, 36 and 25 far against Dense 107 and 105 far. |
-| [00226-bridge-blend](./00226-bridge-blend/) | Planned | Can a small full-prefix contribution preserve the local answer? |
+| [00226-bridge-blend](./00226-bridge-blend/) | Negative on recovery | A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -287,3 +287,13 @@ added only 32,768 slots per head. Most of the lost answers had
 already been correct. A possible next intervention is to preserve
 the local result and let a separate remote read compete for a
 small share of the output. Evaluate both gaps under the same rule.
+
+### A small fixed contribution keeps the local behavior
+
+[F226](llm-fundamentals/00226-bridge-blend/README.md) mixed
+the two saved distributions at each predicted letter. Only 10%
+from the full read kept 121 and 119 of 128 medium pairs but
+recovered two and one far. Raising its share to 50% got 14 far
+on each start and lost 35 and 54 medium wins in aggregate.
+Even swapping the old context of the full reader lowered mean
+correct far spelling cost. Paired wins matter here.

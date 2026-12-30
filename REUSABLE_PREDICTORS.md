@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F226](llm-fundamentals/tasks/00214-bridge-blend.md) planned.** Check a fixed probability mixture on the archived Bridge requests.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F225](llm-fundamentals/00225-bridge-retry/README.md) · Late Bridge got 125 and 121 medium pairs, zero far. Four full reads gave 27 and 25 medium, 36 and 25 far against Dense 107 and 105 far.
+[F226](llm-fundamentals/00226-bridge-blend/README.md) · A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost.
 
-Complete the second Narrow control in F214. Combine the late tests with the lower-cost allocation result before choosing a new training run.
+Complete the matched Narrow replication and F214 verification. Consolidate the five priorities, keeping later placement and distance separate.
 
 Open work, including checks in progress
 

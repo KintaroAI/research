@@ -1826,7 +1826,12 @@ pairs, they lost 99 and 96 previously correct answers and gained
 only one and zero. Keep the original local answer as a separate
 control when deciding whether to use remote evidence.
 
-[F226] will check a fixed 10% contribution from full-prefix predictions to a local answer.
+[F226] **Mix candidate byte probabilities offline.** On the same
+teacher-forced streams use a fixed share from each reader
+before adding log probabilities. A 10% share from a requested
+full read preserved 121 and 119 medium answers but recovered
+only two and one far pairs. Swapping the earlier source lowered
+average correct cost too, despite zero far wins.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
