@@ -1,0 +1,26 @@
+{
+  "id":"path-hit",
+  "plan":"llm-fundamentals/tasks/00239-path-hit.md",
+  "plan_sha256":"d73d600d484cf9440874f3cc90c06ce7e1dd204856df41cb4cb53e00dbd3fd8a",
+  "setup":"Hold the F242 Key4 choices fixed and selectively restore parent means according to whether each original interval intersected the earlier name or its preceding span.",
+  "claim":"Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts?",
+  "input":[
+    {"metric":"errors","group":"inputs","op":"==","limit":0,"min_count":1056,"reason":"Validate all four variants of every report and pilot story."},
+    {"metric":"errors","group":"hidden","op":"==","limit":0,"min_count":264,"reason":"Every earlier name byte must be covered by a pooled initial entry at all answer queries."},
+    {"metric":"min","group":"dense","op":">=","limit":128,"min_count":2,"reason":"Require both F242 Dense starts to solve at least half the stories."},
+    {"metric":"min","group":"rescues","op":">=","limit":120,"min_count":2,"reason":"Require the large rescued sets observed in F242, 124 and 121."}
+  ],
+  "control":[
+    {"metric":"max","group":"endpoints","op":"<=","limit":0.001,"min_count":4096,"reason":"Match every Base and Key4 candidate score to F242, using its targeted reader on the 3090."},
+    {"metric":"errors","group":"flips","op":"==","limit":0,"min_count":1024,"reason":"Keep the identical rescued populations on both starts."},
+    {"metric":"max","group":"native","op":"<=","limit":0.00001,"min_count":32,"reason":"Restoring all or no parents on pilots must agree with the native reads."},
+    {"metric":"max","group":"future","op":"<=","limit":0.00001,"min_count":12,"reason":"All six policies ignore unseen inputs."},
+    {"metric":"min","group":"visible","op":">=","limit":0.001,"min_count":12,"reason":"Every policy reacts to a visible edit."},
+    {"metric":"min","group":"damage","op":">","limit":0.001,"min_count":2,"reason":"Pilot attention must notice the absence of path updates."}
+  ],
+  "measurement":[
+    {"metric":"errors","group":"classification","op":"==","limit":0,"min_count":512,"reason":"Independently test candidate interval boundaries, shared parents and disjoint hit/miss assignment."},
+    {"metric":"max","group":"direct","op":"<=","limit":0.001,"min_count":96,"reason":"Validate coverage and attention directly in FP64 for every pilot, policy and start."},
+    {"metric":"errors","group":"decision","op":"==","limit":0,"min_count":8,"reason":"Exercise strict paired scoring, necessity, sufficiency, contrast and threshold boundaries."}
+  ]
+}

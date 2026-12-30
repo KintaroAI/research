@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 251 experiments listed. [F00247](00247-path-stream/README.md). Online search with addressable children matched all top bytes of parallel Key4. Its speedup was too small against matched streaming Dense.
+**State (2026-12-29)** · 252 experiments listed. [F00247](00247-path-stream/README.md). Online search with addressable children matched all top bytes of parallel Key4. Its speedup was too small against matched streaming Dense.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -423,6 +423,7 @@ pip install torch numpy
 | [00248-path-deploy](./00248-path-deploy/) | Planned | Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together? |
 | [00249-path-length](./00249-path-length/) | Planned | Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps? |
 | [00250-path-order](./00250-path-order/) | Planned | Does opening more branches early improve distant recall at fixed work? |
+| [00251-path-hit](./00251-path-hit/) | Planned | Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
