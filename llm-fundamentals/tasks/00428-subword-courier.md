@@ -115,30 +115,49 @@ held words, reversal, delayed and syntax results independently.
 Use paired PCG64 bootstrap intervals over 5,000 draws of stories,
 or whole ending groups for exchanges.
 
+## Blocked syntax setup and repair
+
+The original plan at `98fab68d` had an intervening noun.
+The last phrases of the example pair were “The boy near the
+trees” and “The girls near the trees”. On 2,048 pairs the
+full-context B reader scored only 21.92% both right. Single
+preferences were 99.51% correct when the last noun agreed with
+the subject and 22.41% when the two disagreed. This failed
+the 40% pair floor and stopped the first setup before training
+or admission. Keep that task blocked. Preserve its code,
+inputs and qualification log under `blocked/`.
+
+Replace only that control. Remove the intervening noun. Keep
+the same pair floor and run all setup checks again. No change
+to natural text, training or decisions. If this control also
+fails, block the syntax claim and stop before training under
+this plan.
+
 ## Same words, different subject
 
 Build 256 distinct random frames. Each frame includes two
 different subject nouns, one singular and the other plural.
 The first sentence introduces both nouns. The next sentence
-mentions one. The final phrase mentions the other and ends with
-a distractor noun. For example, compare
+mentions one. The final phrase mentions the other followed by
+a neutral three-ID relative clause. For example, compare
 
-    The boy saw the girls outside. The girls ran. The boy near the trees
-    The boy saw the girls outside. The boy ran. The girls near the trees
+    The boy saw the girls outside. The girls ran. The boy who came back
+    The boy saw the girls outside. The boy ran. The girls who came back
 
 Score **was** versus **were** next. Require both correct strict
 preferences to count a successful pair. Both variants contain
 exactly the same bag and the last three IDs match. Within each
 frame cross the assignment of number to the two subject nouns,
-their order in the first sentence and the distractor's number.
-Keep all eight pairs per frame, 2,048 pairs total. This balances
-the label against noun identity, introduction order and nearest
-noun. A fixed bag or nearest noun cannot answer both variants.
-Use canonical order for computing the two unweighted syntax
-means to avoid rounding leaks. Score agreement with the
-distractor separately from disagreement. Resample whole frames
-for intervals. This tests positional sensitivity and local
-grammar. Success alone cannot demonstrate semantic understanding.
+their order in the first sentence and the clause, “who came
+back” or “who ran away”. Keep all eight pairs per frame,
+2,048 pairs total. Require exactly balanced answer counts
+for every last-three-ID sequence. A fixed bag or last three
+IDs cannot answer both variants. Use canonical order for
+computing the two unweighted syntax means to avoid rounding
+leaks. Score each clause separately. Resample whole frames
+for intervals. The nearest noun now determines the answer.
+This tests order and short dependency tracking, with no
+claim about resolution of competing nouns or semantics.
 
 ## Before committing the training budget
 
