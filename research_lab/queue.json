@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-bitdepth",
+    "track": "integration",
+    "title": "Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control?",
+    "hypothesis": "Fit three-bit 128-ID messages and compare two smaller-than-raw roots against four shallower packets.",
+    "test": "F324 Random through 128 IDs. Continue at three bits, FP16 and four bits. Compare two 192-byte messages to historical 96-byte roots in groups of four on 256 IDs.",
+    "prerequisite": "Reproduce F324 Random and verify three-bit packet gradients, fixed-width and entropy-coded baselines.",
+    "stop": "Reach 90%, exceed matched FP16 training at three bits with a positive lower bound and beat donors by 30 points.",
+    "cost": "Three continuation fits of 30,000 updates on GPU 1.",
+    "evidence": [
+      "F324",
+      "F346",
+      "F319",
+      "F280"
+    ]
+  },
+  {
     "id": "subword-carriage",
     "track": "integration",
     "title": "Does the average search key from a reopened root still expose the inserted noun category?",

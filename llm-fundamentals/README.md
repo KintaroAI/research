@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 357 experiments listed. [F00355](00355-subword-hidden/README.md). Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target.
+**State (2026-12-30)** · 358 experiments listed. [F00355](00355-subword-hidden/README.md). Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -531,6 +531,7 @@ pip install torch numpy
 | [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
 | [00355-subword-hidden](./00355-subword-hidden/) | Negative | The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold. |
 | [00356-subword-carriage](./00356-subword-carriage/) | Planned | Does the average search key from a reopened root still expose the inserted noun category? |
+| [00357-subword-bitdepth](./00357-subword-bitdepth/) | Planned | Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

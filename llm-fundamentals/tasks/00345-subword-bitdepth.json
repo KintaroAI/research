@@ -1,0 +1,117 @@
+{
+  "id": "subword-bitdepth",
+  "plan": "llm-fundamentals/tasks/00345-subword-bitdepth.md",
+  "plan_sha256": "b0bbe16d75c52286d8cbd24bd4aa30461b2f094d9d0897b4b7a008ece6ba63b2",
+  "setup": "F324 Random through 128 IDs. Continue at three bits, FP16 and four bits. Compare two 192-byte messages to historical 96-byte roots in groups of four on 256 IDs.",
+  "claim": "Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control?",
+  "input": [
+    {
+      "group": "streams",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F257, tokenizer and open streams."
+    },
+    {
+      "group": "schedule",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 240000,
+      "reason": "Identical starts and substitutions in all arms."
+    },
+    {
+      "group": "report",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Distinct contiguous 256-ID passages."
+    },
+    {
+      "group": "common",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Top 100 positions."
+    },
+    {
+      "group": "tail",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Remaining positions."
+    },
+    {
+      "group": "types",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3930,
+      "reason": "First occurrences."
+    }
+  ],
+  "control": [
+    {
+      "group": "reference",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "F324 FP16 and F343 four-bit 128-ID reads."
+    },
+    {
+      "group": "historical",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "F280 Hybrid and F319 Learned reference replays."
+    },
+    {
+      "group": "donor",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Source erasure and donor rotation."
+    },
+    {
+      "group": "gradients",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Surrogate derivative and end-to-end gradients."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "wire",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Independent packing and decoding on current packets."
+    },
+    {
+      "group": "lossless",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Actual byte counts and lossless round trips."
+    },
+    {
+      "group": "update",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Matched initial parameters and clean optimizer state."
+    }
+  ]
+}
