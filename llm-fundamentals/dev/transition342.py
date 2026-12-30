@@ -185,7 +185,7 @@ def main(out, data, cache):
     original = observed[..., 0]
     info = dict(report=digest(out/'verified.json'), code=digest(Path(__file__)),
                 source=digest(out/'source.json'), signals=digest(out/'signals.npz'))
-    info['prefix'] = {str(n):stats(observed[..., :n].sum(-1)) for n in (1, 2, 4, 8, 16, 32, 64, 96)}
+    info['observed_length'] = {str(n):stats(observed[..., :n].sum(-1)) for n in (1, 2, 4, 8, 16, 32, 64, 96)}
     info['adjacent_same_id'] = int((x[:, 63] == y).sum())
     info['omit_same_or_word_split'] = stats(original, ~splits & (x[:, 63] != y))
     info['word_split'] = stats(original, splits)
