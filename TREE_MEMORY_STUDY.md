@@ -155,3 +155,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F387](llm-fundamentals/00387-subword-sidecue/README.md) · A clean quote helped repair a continuation. The routed reader got 13.81% exact versus 12.94% for denoising. It fixed 2,771 and damaged 1,745 original answers.
 
 * [F373](llm-fundamentals/00373-subword-scales/README.md) · Sharing prediction training across two tree levels raised direct 32-ID ordering from 5.19% to 49.01%. Short accuracy fell from 68.64% to 62.83%. No whole earlier roots survived.
+
+* [F390](llm-fundamentals/00390-subword-reassemble/README.md) · The short specialist sorted 22.94% of eight touching pieces exactly. A two-level writer got 15.18% using child forecasts and 14.22% after adding candidate parents.

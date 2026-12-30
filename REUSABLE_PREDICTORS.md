@@ -12,23 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F400](llm-fundamentals/00400-subword-backtrack/README.md) · Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls?
-
-[F399](llm-fundamentals/00399-subword-ordercost/README.md) · Child improves continuation cost over presentation order by at least 0.010 bits and recovers a quarter of the benefit of source order.
-
-[F398](llm-fundamentals/00398-subword-twinroots/README.md) · Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?
-
-[F397](llm-fundamentals/00397-subword-unitread/README.md) · Does restoring unit length recover half the loss in both whole answers and subword accuracy for the stopped hidden-only head?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F373](llm-fundamentals/00373-subword-scales/README.md) · Sharing prediction training across two tree levels raised direct 32-ID ordering from 5.19% to 49.01%. Short accuracy fell from 68.64% to 62.83%. No whole earlier roots survived.
+[F390](llm-fundamentals/00390-subword-reassemble/README.md) · The short specialist sorted 22.94% of eight touching pieces exactly. A two-level writer got 15.18% using child forecasts and 14.22% after adding candidate parents.
 
-Test inferred groupings at two scales. Check whether practice on the old format protects it, and whether the reader can transfer across distances.
+Test the value of inferred order in a real reader, then compare relevance and time-based reopening for exact names.
 
 Open work in `/tmp/tree2-1230`
 
-[F389](llm-fundamentals/00389-subword-streambank/README.md) · [F390](llm-fundamentals/00390-subword-reassemble/README.md) · [F393](llm-fundamentals/00393-subword-repairloss/README.md)
-[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md)
+[F389](llm-fundamentals/00389-subword-streambank/README.md) · [F393](llm-fundamentals/00393-subword-repairloss/README.md) · [F394](llm-fundamentals/00394-subword-gaptransfer/README.md)
+[F395](llm-fundamentals/00395-subword-streammix/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F397](llm-fundamentals/00397-subword-unitread/README.md)
+[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F399](llm-fundamentals/00399-subword-ordercost/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

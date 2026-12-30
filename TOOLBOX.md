@@ -2403,7 +2403,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F388] isolated what a new reader can use. Adding hidden prediction to copying raised touching order from 37.34% to 61.22%. Sibling with gaps reached only 5.86%.
 
-[F390] will test whether forecasts on hypothetical parents improve the arrangement of eight shuffled messages.
+[F390] sorted 881 of 3,840 sequences of eight touching fragments with a short-fragment specialist. Adding candidate parent forecasts on the shared tree broke more orders than it repaired.
 
 [F394] will test whether training at mixed distances leaves more useful information in the message when a new reader must judge both gaps.
 

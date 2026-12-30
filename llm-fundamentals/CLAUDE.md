@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00373 · One shared forecaster trained at both lengths got 49.01% direct order at 32 and 62.83% at 16. Complete new roots reached 91.85%, earlier writes zero. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00390 · The short-fragment specialist recovered 881 of 3,840 exact eight-piece orders. On the mixed writer adding parent scores fixed 172 and broke 209. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -574,6 +574,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F387](00387-subword-sidecue/README.md) Use make test preflight, replay the original sparse address check, then compare corrected reads at chosen and supplied addresses.
 
 [F373](00373-subword-scales/README.md) Use the F354 checkpoint and the four-piece shuffles from F359 and F371. Check all assignment paths and replay early and fresh reads on identical text.
+
+[F390](00390-subword-reassemble/README.md) Recompute all directed joins, including 1,680 possible parent transitions per story. Verify all 40,320 permutations and the displaced-parent control.
 
 ## Build & Test Commands
 
