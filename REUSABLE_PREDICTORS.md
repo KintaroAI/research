@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F236](llm-fundamentals/00236-forest-paths/README.md) · Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree?
+
 [F235](llm-fundamentals/00235-deep-names/README.md) · Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry?
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**

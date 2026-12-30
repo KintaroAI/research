@@ -1,0 +1,69 @@
+{
+  "id": "forest-paths",
+  "plan": "llm-fundamentals/tasks/00224-forest-paths.md",
+  "plan_sha256": "258db11190acb3fe7c670c5c86a48880178adc137183f9b59667db22ebdc9ea2",
+  "setup": "Open exact children of promising individual means in the last layer. Compare cost-matched displaced starts, recency, given locations and the complete archive.",
+  "claim": "Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree?",
+  "input": [
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Both historical Dense readers are qualified."
+    },
+    {
+      "metric": "max",
+      "group": "base",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 32,
+      "reason": "Reproduce native base scores in bits."
+    },
+    {
+      "metric": "max",
+      "group": "full",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 32,
+      "reason": "Reproduce native full final layer."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Disjoint cover, paired budgets and forced coverage."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 16,
+      "reason": "Changing the future preserves the scored logit."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Changing the latest observed byte alters logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "row",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 16,
+      "reason": "Read with a direct FP64 oracle at pilot queries."
+    }
+  ]
+}
