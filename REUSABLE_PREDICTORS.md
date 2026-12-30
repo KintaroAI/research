@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F393](llm-fundamentals/00393-subword-repairloss/README.md) · Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone?
-
-[F392](llm-fundamentals/00392-subword-donor/README.md) · Does actual memory add .005 bits over matched irrelevant prefixes, and does relevance still help when the source is missing?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F388](llm-fundamentals/00388-subword-transferread/README.md) · Changing the frozen writer from copying to hidden prediction raised touching order from 37.34% to 61.22%. Split reached 68.91% touching but 9.71% with gaps.
+[F392](llm-fundamentals/00392-subword-donor/README.md) · Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain.
 
-Verify shared forecasts across levels and check whether candidate parents help when groupings are unknown. Test the benefit of retrieved content against irrelevant passages.
+Test Soft on the moving banks. Verify forecast transfer across levels and compare text and hidden targets when repairing deep answers.
 
 Open work in `/tmp/tree2-1230`
 
 [F373](llm-fundamentals/00373-subword-scales/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md) · [F389](llm-fundamentals/00389-subword-streambank/README.md)
-[F390](llm-fundamentals/00390-subword-reassemble/README.md)
+[F390](llm-fundamentals/00390-subword-reassemble/README.md) · [F393](llm-fundamentals/00393-subword-repairloss/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

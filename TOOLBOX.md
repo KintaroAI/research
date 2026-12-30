@@ -2613,7 +2613,7 @@ per target than the selected two read via Eight.
 
 [F391] averaged accepted predictions with the suffix, retaining 97–99% of savings. Missing costs turned into small average gains for under 1.7% extra logical positions.
 
-[F392] will test whether actual retrieved text helps beyond mixing two predictions with a matched irrelevant prefix.
+[F392] changed only the words sent to the reader at fixed acceptance. Soft saved .01876 bits with Tree, .01491 with Rare and lost .00561 after swapping winners between queries.
 
 [F393] will test if matching a frozen hidden target improves whole answers and individual subword recovery beyond text alone.
 

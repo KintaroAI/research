@@ -149,3 +149,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F391](llm-fundamentals/00391-subword-hedge/README.md) · When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%.
 
 * [F388](llm-fundamentals/00388-subword-transferread/README.md) · Changing the frozen writer from copying to hidden prediction raised touching order from 37.34% to 61.22%. Split reached 68.91% touching but 9.71% with gaps.
+
+* [F392](llm-fundamentals/00392-subword-donor/README.md) · Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain.
