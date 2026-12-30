@@ -21,3 +21,7 @@ preflight run verify:
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit235.py "$(OUT)"
+
+.PHONY: check_control
+check_control:
+	$(PYTHON) -Bu ../dev/check_deep_control.py $(INPUTS)
