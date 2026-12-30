@@ -12,17 +12,31 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F214](llm-fundamentals/00214-bridge-long/README.md) · Bridge trained at 1.70× Dense speed on the first start with 112 medium pairs versus Narrow 4. The second Bridge got 107 versus Narrow 2. Neither Bridge recovered a far pair.
+**29 December · [Five-priority study complete](TREE_RESEARCH.md).**
+[Interactive results](/home/user/data/research/2026-12-29-tree/index.html)
+· [Offline copy](/home/user/data/research/2026-12-29-tree.zip).
+[F214](llm-fundamentals/00214-bridge-long/README.md) trained Bridge
+at 1.70× Dense throughput on the first start. It got 112 and 107
+medium pairs against Narrow’s 4 and 2. Neither Bridge got any
+far pairs on the original placements. [F225](llm-fundamentals/00225-bridge-retry/README.md)
+gained far answers by opening the full last layer but damaged
+most medium answers. [F226](llm-fundamentals/00226-bridge-blend/README.md)
+kept most medium answers with a 10% full-read share, recovering
+only two and one of 128 far pairs.
 
-Consolidate F214, F223 and F225 in the five-question guide. Plan an access test with the first mention on unpredictable pages beyond the exact window.
+**Next** · Run `./lab queue fold-placement`. Move [F223](llm-fundamentals/00223-fold-front/README.md)
+Front64 and Fold128 to [F217](llm-fundamentals/00217-prompt-shift/README.md)
+late inputs. Check shifted Dense, both gaps, paired losses and
+correct spelling cost. Then randomize the first mention’s page
+on fresh examples before training. Keep [duplicate summaries](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice)
+separate and leave different time scales for later. Keep the
+closed exam sealed.
 
-Keep [duplicate summaries](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice) separate. Leave the time-scale proposal for later.
+## Earlier evidence and lab notes
 
 [Earlier search guide](/home/user/data/research/2026-12-29-search/index.html) · [Learned summaries](LEARNED_SUMMARIES.md)
 · [Budgeted attention](ATTENTION_BUDGETS.md) · [Replay](ATTENTION_REPLAY.md)
 · [Previous result on ordinary text](llm-fundamentals/00189-search-transfer/README.md).
-Keep the closed exam sealed.
 
 [December 28 interactive guide](/home/user/data/research/2026-12-28/morning.html) · [All 90 reports, plans and demos](/home/user/data/research/2026-12-28/reports.html) · [Offline ZIP](/home/user/data/research/2026-12-28.zip)
 
@@ -38,18 +52,15 @@ for speed because the long fits used different GPUs. Keep
 and the [F157 readout audit](llm-fundamentals/00157-story-normalized-long/README.md).
 The plain F153 comparison was deferred. No jobs remain in this batch.
 
-**To resume the context study, measure memory separately.** Run `./lab queue tree-recall`.
-Compare the frozen F161 Tree and F157 Dense starts with the exact
-[F158](llm-fundamentals/00158-normalized-name/README.md) name changes
-at native 8k capacity. Requalify the full reader at 256–511 bytes
-before interpreting the result. Keep 640+ descriptive and the closed
-exam sealed. [F156](llm-fundamentals/00156-story-normalized/README.md)
+**Original recall check completed.** [F195](llm-fundamentals/00195-tree-recall/README.md)
+qualified both Dense controls and found no consistent effect of
+erasing Tree summaries on the medium pairs. [F156](llm-fundamentals/00156-story-normalized/README.md)
 Tree led on 2k loss yet scored 0/128 far pairs on each start. The
 8k Tree lost under 0.0007 bits/byte when its summaries were erased
 and still beat Dense in all 128 blocks. Neither 8k reader produced
 a consistent story in a masked review of 16 samples per reader.
 
-**Then test exact keys alongside pooled history.** See
+**Separate capital-priority proposal.** See
 `./lab queue tree-landmarks`. [F162](llm-fundamentals/00162-name-landmarks/README.md)
 kept 106 and 112 medium pairs with exact positions around capitals
 versus 1 and 9 for random priority. Ordinary validation loss rose

@@ -243,15 +243,19 @@ def lead(source, runs, verdict):
     bridge = source.optional(214)
     if (verdict and bridge and all(runs[s].get("Bridge", {}).get("result") for s in SEEDS)
             and source.optional(213)):
+        def counts(arm, key="pairs"):
+            return [runs[seed][arm]["result"][key] for seed in SEEDS]
         def pairs(arm, key="pairs"):
-            return duo(lambda seed: runs[seed][arm]["result"][key])
+            return " and ".join(map(str, counts(arm, key)))
+        far = ("0 of 128 on both starts" if counts("Bridge", "far") == [0, 0]
+               else pairs("Bridge", "far") + " of 128")
         speed = runs["1461"]["Dense"]["result"]["seconds"] / runs["1461"]["Bridge"]["result"]["seconds"]
         return (f'<a href="#bridge">Bridge</a> gives the final layer a wider window. '
                 f'Across two starts it followed <strong>{pairs("Bridge")} of 128</strong> '
-                f'medium-distance name changes, compared with {pairs("Dense")} for full attention '
-                f'and {pairs("Key")} for the compressed Key reader. On the first start, Bridge trained '
-                f'at <strong>{speed:.2f}×</strong> full-attention throughput. Beyond the window '
-                f'it followed <strong>{pairs("Bridge", "far")} of 128</strong>.')
+                f'medium-distance name changes. Full attention got {pairs("Dense")}. '
+                f'The compressed Key reader got {pairs("Key")}. On the first start, Bridge trained '
+                f'at <strong>{speed:.2f}×</strong> full-attention throughput. With gaps of 640 bytes '
+                f'or more, Bridge got <strong>{far}</strong>.')
     if all(runs[s][arm]["result"] for s in SEEDS for arm in ("Dense","Key")):
         def pair(arm, field):
             return " and ".join(str(runs[s][arm]["result"][field]) for s in SEEDS)

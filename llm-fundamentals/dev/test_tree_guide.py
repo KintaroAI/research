@@ -479,9 +479,11 @@ class GuideTests(unittest.TestCase):
                     "Bridge":{"result":dict(seconds=8,pairs=86+i,far=i)}}
               for i,seed in enumerate(g.SEEDS)}
         intro = g.lead(self.src(),runs,True)
-        self.assertIn("86 / 87 of 128",intro)
-        self.assertIn("0 / 1 of 128",intro)
+        self.assertIn("86 and 87 of 128",intro)
+        self.assertIn("0 and 1 of 128",intro)
         self.assertIn("1.50×",intro)
+        runs["1462"]["Bridge"]["result"]["far"] = 0
+        self.assertIn("0 of 128 on both starts",g.lead(self.src(),runs,True))
         runs["1462"].pop("Bridge")
         self.assertNotIn('href="#bridge"',g.lead(self.src(),runs,True))
 
