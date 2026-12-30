@@ -1,0 +1,61 @@
+{
+  "id": "subword-relative",
+  "plan": "llm-fundamentals/tasks/00342-subword-relative.md",
+  "plan_sha256": "ec96cc14052fe9e5e3243ba0590ad50a249984ebe931e13dcc65b9c1249ba07b",
+  "setup": "All F345 models and forecasts reproduce. Both cloned prediction networks begin with matched outputs and separate gradients.",
+  "claim": "Is direction in the difference of forecasts, and can two heads improve independent decisions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F345 lineage and schedule"
+    },
+    {
+      "metric": "errors",
+      "group": "passages",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1348,
+      "reason": "Match both interior decisions from the known cases"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "teacher",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check the frozen gradient path and moving update"
+    },
+    {
+      "metric": "errors",
+      "group": "branches",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce the shared initial loss with separate gradients"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify sign, shift, mean and tie behavior"
+    },
+    {
+      "metric": "errors",
+      "group": "scenarios",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Enforce the unchanged thresholds and comparison logic"
+    }
+  ]
+}

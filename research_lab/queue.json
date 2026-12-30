@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-relative",
+    "track": "integration",
+    "title": "Is direction in the difference of forecasts, and can two heads improve independent decisions?",
+    "hypothesis": "Separate general affinity from the order of two adjacent passages.",
+    "test": "All F345 models and forecasts reproduce. Both cloned prediction networks begin with matched outputs and separate gradients.",
+    "prerequisite": "Reproduce the F345 independent decisions and cloned head gradient paths.",
+    "stop": "Stop on a lineage failure, unstable reconstruction or missing the relative choice screen.",
+    "cost": "Two short fits on the 3090 and a CPU recount.",
+    "evidence": [
+      "F345",
+      "F344"
+    ]
+  },
+  {
     "id": "subword-placement",
     "track": "integration",
     "title": "Does one shared copying tree form branches organized by word category?",
