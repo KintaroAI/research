@@ -109,7 +109,7 @@ def gate(s,calculated):
 def main(out,*inputs):
     s,meta = load(out/'verified.json'),load(out/'setup.json')
     assert s==load(out/'scores.json') and s['setup']==digest(out/'setup.json')
-    for num,root in zip((257,258,263,284,289,290,299,303,309),inputs,strict=True):
+    for num,root in zip((257,258,263,284,289,290,299,303,313),inputs,strict=True):
         assert meta['f'+str(num)]==digest(root/'verified.json')
     for k,h in meta['code'].items():
         assert digest(Path(__file__).with_name(k+'.py'))==h

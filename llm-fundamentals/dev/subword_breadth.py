@@ -20,11 +20,11 @@ MODULES = sorted(set(archive.MODULES+adjacent.MODULES+[
     'subword_breadth','breadth_probe','test_subword_breadth','audit310']))
 
 
-def inputs(f257,f258,f263,f284,f289,f290,f299,f303,f309):
+def inputs(f257,f258,f263,f284,f289,f290,f299,f303,f313):
     cfg = bind(f257,SPEC,MODULES)
     assert '3090' in cfg['device']
     for n,root in ((258,f258),(263,f263),(284,f284),(289,f289),(290,f290),
-                   (299,f299),(303,f303),(309,f309)):
+                   (299,f299),(303,f303),(313,f313)):
         record = load(root/'verified.json')
         assert record==load(root/'scores.json')
         links = load(root/'setup.json')
@@ -43,9 +43,10 @@ def inputs(f257,f258,f263,f284,f289,f290,f299,f303,f309):
         if n in (303,299):
             for k in (probe.ARMS if n==299 else ('Mean','Next','Synopsis','Both')):
                 assert digest(root/(k+'.npz'))==record['raw'][k]
-        if n==309:
+        if n==313:
+            assert not any(v['hits'] for v in record['training'].values())
             assert record['decision']=='success' and digest(root/'panel.npz')==record['raw']
-    with np.load(f309/'panel.npz') as f:
+    with np.load(f313/'panel.npz') as f:
         data = {k:f[k] for k in ('ids','markers','neutral','pos')}
     with np.load(f290/'panel.npz') as f:
         animals = f['ids'].reshape(-1,16)
@@ -106,10 +107,10 @@ def examples(traces,ids,pieces):
 
 
 @torch.no_grad()
-def main(mode,out,f257,f258,f263,f284,f289,f290,f299,f303,f309):
+def main(mode,out,f257,f258,f263,f284,f289,f290,f299,f303,f313):
     assert mode in ('preflight','run','verify')
     torch.set_float32_matmul_precision('highest')
-    cfg,x,pos,animals = inputs(f257,f258,f263,f284,f289,f290,f299,f303,f309)
+    cfg,x,pos,animals = inputs(f257,f258,f263,f284,f289,f290,f299,f303,f313)
     pre,replay = mode=='preflight',mode=='verify'
     if pre:
         from test_subword_breadth import controls
