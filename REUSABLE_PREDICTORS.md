@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F258](llm-fundamentals/00258-subword-dense/README.md) · Does a tied subword reader use changed names and beat unigram text cost?
+
 [F257](llm-fundamentals/00257-subword-corpus/README.md) · Can 10,000 text IDs preserve every byte of all three open streams and halve the number of positions?
 
 **In progress · [Subword tree](SUBWORD_STUDY.md) through 04:50 Chicago

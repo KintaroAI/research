@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 258 experiments listed. [F00256](00256-path-detail/README.md). One quantized half-difference per sibling pair kept every paired decision with 13.28% of retired value bytes. Exact keys still cost the same.
+**State (2026-12-29)** · 259 experiments listed. [F00256](00256-path-detail/README.md). One quantized half-difference per sibling pair kept every paired decision with 13.28% of retired value bytes. Exact keys still cost the same.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -430,6 +430,7 @@ pip install torch numpy
 | [00255-path-values](./00255-path-values/) | Negative for keys alone | Archived keys with parent values won 131 and 131 pairs versus 203 and 199 for Key4 and 79 and 79 for Base. Exchanging final sibling values gave 50 and 30. |
 | [00256-path-detail](./00256-path-detail/) | Passed quantized sibling details | Detail8 kept all 203 and 199 Key4 wins with zero pair changes at 13.28% of archived value bytes. This excludes the unchanged keys, live slots and workspace. |
 | [00257-subword-corpus](./00257-subword-corpus/) | Planned | Can 10,000 text IDs preserve every byte of all three open streams and halve the number of positions? |
+| [00258-subword-dense](./00258-subword-dense/) | Planned | Does a tied subword reader use changed names and beat unigram text cost? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

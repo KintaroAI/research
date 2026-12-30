@@ -1,0 +1,101 @@
+{
+  "id": "subword-dense",
+  "plan": "llm-fundamentals/tasks/00246-subword-dense.md",
+  "plan_sha256": "66e2bcabd2fe08c4f6dbf4e29fa6838a0b970d8691ac2a2789dace697de276b5",
+  "setup": "One shuffled pass, four layers, 1024 subwords per row, 512 open name pairs in three cohorts.",
+  "claim": "Does a tied subword reader use changed names and beat unigram text cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "packed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Confirm F257 streams."
+    },
+    {
+      "metric": "errors",
+      "group": "names",
+      "op": "==",
+      "limit": 0,
+      "min_count": 528,
+      "reason": "Every subword answer must retain the true cue."
+    },
+    {
+      "metric": "errors",
+      "group": "shift",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Check shifted targets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 528,
+      "reason": "Oracle, reverse and bias must be separable."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 16,
+      "reason": "No knowledge of future spelling."
+    },
+    {
+      "metric": "max",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 16,
+      "reason": "React to the earlier cue."
+    },
+    {
+      "metric": "errors",
+      "group": "same",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Identical cues cannot yield paired wins."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "reduce",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 64,
+      "reason": "Alternate reduction on the pilots."
+    },
+    {
+      "metric": "max",
+      "group": "eager",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 1,
+      "reason": "Check update versus eager."
+    },
+    {
+      "metric": "errors",
+      "group": "update",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Changing rates, batches and gradient flow."
+    },
+    {
+      "metric": "max",
+      "group": "reserved",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4098,
+      "reason": "Reserved rows must not drift."
+    }
+  ]
+}
