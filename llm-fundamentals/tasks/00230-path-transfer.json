@@ -1,0 +1,109 @@
+{
+  "id": "path-transfer",
+  "plan": "llm-fundamentals/tasks/00230-path-transfer.md",
+  "plan_sha256": "11f618fda1ec7b426841c6bdeeb6f220d1e5d6101d0c2c67c98f6efe0571b43f",
+  "setup": "Check unseen stories, strictly pooled spellings and Dense paired control before testing four paths.",
+  "claim": "Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 544,
+      "reason": "Four prompt versions per disjoint story and separate pilots."
+    },
+    {
+      "metric": "errors",
+      "group": "hidden",
+      "op": "==",
+      "limit": 0,
+      "min_count": 136,
+      "reason": "Earlier spellings stay entirely pooled at every answer byte."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Oracle wins, reversed loses and fixed bias cannot win."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 0.5,
+      "min_count": 2,
+      "reason": "Dense must win half of paired stories per start."
+    },
+    {
+      "metric": "min",
+      "group": "median",
+      "op": ">",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Dense spelling influence must be positive."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "base",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "Native Recent and restricted path scores agree."
+    },
+    {
+      "metric": "max",
+      "group": "full",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "Match a native full fourth layer."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 10,
+      "reason": "Future edits preserve pilot logits."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Visible edits change logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Key4 and Shift4 match at each query and head."
+    },
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 80,
+      "reason": "Compare disjoint paths to FP64 attention on raw values."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 64,
+      "reason": "Independently calculate pilot spelling probabilities."
+    }
+  ]
+}

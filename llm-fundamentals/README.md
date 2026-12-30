@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 242 experiments listed. [F00238](00238-recent-tune/README.md). Recent improved average byte prediction and beat Fold128 on names, but still missed the scattered recall goal.
+**State (2026-12-29)** · 243 experiments listed. [F00238](00238-recent-tune/README.md). Recent improved average byte prediction and beat Fold128 on names, but still missed the scattered recall goal.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -414,6 +414,7 @@ pip install torch numpy
 | [00239-path-fidelity](./00239-path-fidelity/) | Passed distribution fidelity | Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked. |
 | [00240-path-prefill](./00240-path-prefill/) | Planned | Can an all-token four-path attention kernel preserve F236 decisions and accelerate full prompt processing? |
 | [00241-path-adapt](./00241-path-adapt/) | Planned | Can four paths restore distant recall after continued training while preserving medium choices? |
+| [00242-path-transfer](./00242-path-transfer/) | Planned | Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

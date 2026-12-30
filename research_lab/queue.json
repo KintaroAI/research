@@ -1,5 +1,20 @@
 [
   {
+    "id": "path-transfer",
+    "track": "integration",
+    "title": "Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names?",
+    "hypothesis": "Check four-path access on new stories with the first spelling fully pooled.",
+    "test": "Check unseen stories, strictly pooled spellings and Dense paired control before testing four paths.",
+    "prerequisite": "Check disjoint sources, fourth-layer pooling, causality and the Dense floor.",
+    "stop": "Stop on failed gates, hash drift or verification errors.",
+    "cost": "Two frozen starts. Up to 256 fresh paired cases, on one RTX 4090.",
+    "evidence": [
+      "F235",
+      "F236",
+      "F239"
+    ]
+  },
+  {
     "id": "path-adapt",
     "track": "integration",
     "title": "Can four paths restore distant recall after continued training while preserving medium choices?",
