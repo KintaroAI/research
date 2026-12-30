@@ -1,7 +1,7 @@
 {
   "id": "subword-open",
   "plan": "llm-fundamentals/tasks/00264-subword-open.md",
-  "plan_sha256": "8829ca0a7f27fa763717fc21d9cf4620565f167661b60deb8d8a360a8e59ba3a",
+  "plan_sha256": "f0afe6197c5773c916aa31c6f361cc440891f46220dfb8716f21e177552e3305",
   "setup": "Freeze F263 and F270 Sign. Match synopses and passages using direct roots, predicted children, stored children and recovered words.",
   "claim": "Does expanding a 64-ID message improve retrieval against equally overlapping alternatives?",
   "input": [
@@ -11,7 +11,7 @@
       "op": "==",
       "limit": 0,
       "min_count": 3,
-      "reason": "Bind F275, calibration and source panel bytes."
+      "reason": "Bind the qualified F278 expansion of F275, calibration and source panel bytes."
     },
     {
       "metric": "errors",

@@ -1,6 +1,13 @@
 # F276 · Does opening a recursive root reveal a matching passage?
 
-Use [F275](../00275-subword-synopsis/README.md) to compare the
+**Input amendment before admission or any learned scoring.** [F275](../00275-subword-synopsis/README.md)
+provided 56 eligible hard report groups against a minimum of 64.
+Require [F278](../00278-subword-expanded/README.md) to pass that same
+gate over six open shards with the same F275 sampling and lexical rules.
+Review its new preview before use. All models, endpoints and thresholds
+are unchanged. The F275 lexical rules below run on F278 only.
+
+Use this expanded sample to compare the
 first 16 IDs of a TinyStories synopsis with IDs 33–96 of its story.
 No fitting or model selection. The two lengths create a problem.
 A 16-ID summary and a 64-ID summary may use different coordinates.
