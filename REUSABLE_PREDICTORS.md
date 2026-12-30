@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F296](llm-fundamentals/00296-subword-prevention/README.md) · Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F294](llm-fundamentals/00294-subword-reopen/README.md) · Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost.
+[F295](llm-fundamentals/00295-subword-rowrepair/README.md) · Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68.
 
-Check F284, F289 and F293 for utility of summary inputs. F295 probes vocabulary loss found in F292.
+Run the matched F296 prevention study. Follow F284, F289 and F293 to separate useful search, forecast value and recoverable detail.
 
 Open work in `/tmp/subtree-1230`
 
 [F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
 [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
-[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F295](llm-fundamentals/00295-subword-rowrepair/README.md)
+[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

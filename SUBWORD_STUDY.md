@@ -91,3 +91,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F287](llm-fundamentals/00287-subword-context/README.md) · Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix.
 
 * [F294](llm-fundamentals/00294-subword-reopen/README.md) · Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost.
+
+* [F295](llm-fundamentals/00295-subword-rowrepair/README.md) · Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68.

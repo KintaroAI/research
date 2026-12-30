@@ -2264,7 +2264,10 @@ root read, fetching the least certain quarter won 1.59 points over
 uniform. From scratch two half packets gave 92.46% against 79.60%
 for root plus quarter. Charge the initial read.
 
-[F295] will check whether changing the shared text table helped cause the discovered subword losses.
+[F295] **Intervene on both sides of a tied table separately.** Restoring
+all old rows after learning destroyed ordinary readback. Restoring
+only input lengths fixed 22 markers and broke 68. Preventing drift
+during training is a different intervention.
 
 [F296] will test whether one uniform token per training passage preserves more vocabulary than a locked text table or the original run.
 

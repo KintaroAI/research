@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 297 experiments listed. [F00294](00294-subword-reopen/README.md). Uncertainty selected a better quarter, 79.60% versus 78.01% random. Two fixed halves with the same two reads reached 92.46%.
+**State (2026-12-30)** · 297 experiments listed. [F00295](00295-subword-rowrepair/README.md). Restoring the full old Mean text table repaired none of the 870 natural regressions and damaged 4,348 previously correct first occurrences.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -467,7 +467,7 @@ pip install torch numpy
 | [00292-subword-integrity](./00292-subword-integrity/) | Regression confirmed | F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses. |
 | [00293-subword-prefix](./00293-subword-prefix/) | Planned | Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader? |
 | [00294-subword-reopen](./00294-subword-reopen/) | Routing pass | Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost. |
-| [00295-subword-rowrepair](./00295-subword-rowrepair/) | Planned | Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading? |
+| [00295-subword-rowrepair](./00295-subword-rowrepair/) | Rollback failed | Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68. |
 | [00296-subword-prevention](./00296-subword-prevention/) | Planned | Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
