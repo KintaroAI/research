@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F262](llm-fundamentals/00262-subword-bits/README.md) · Can a change to encoding preserve useful content in exactly three bytes?
+
 [F261](llm-fundamentals/00261-subword-prior/README.md) · Does a language-model start improve transfer-role similarity while keeping reconstruction?
 
 [F260](llm-fundamentals/00260-subword-events/README.md) · Do nearby summaries unpack to the same event even if the same names occur in reverse order?

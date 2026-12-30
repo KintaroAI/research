@@ -1,0 +1,77 @@
+{
+  "id": "subword-bits",
+  "plan": "llm-fundamentals/tasks/00250-subword-bits.md",
+  "plan_sha256": "f7f295fcbd845be69653b2df709f42bdb72d8db1689ab2d6aad4e4ddb69e919d",
+  "setup": "Compare direct code updates, a spread penalty and twelve binary decisions per request on F259 batches.",
+  "claim": "Can a change to encoding preserve useful content in exactly three bytes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Check original Hard collapse and inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Same schedule as before."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Every symbol survives packing."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Erase the source before decoding."
+    },
+    {
+      "metric": "errors",
+      "group": "penalty",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect nonuniform soft usage."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "lookup",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Forward uses only exact selected rows."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Writer, code and reader gradients."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Vary input and rate."
+    }
+  ]
+}
