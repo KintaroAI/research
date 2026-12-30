@@ -2190,6 +2190,8 @@ Check that the excerpt can reveal the synopsis in the first place.
 
 [F279] will test one 256-ID root using two more learned merges.
 
+[F280] will test hard compact roots below 112 bytes per 64 IDs.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4254,7 +4256,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **923 numbered reports**. The 378 recent records include replications,
+As of 2026-12-30 the toolbox links all **924 numbered reports**. The 379 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4262,7 +4264,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 280 | [F22]–[F279] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 281 | [F22]–[F280] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4708,6 +4710,7 @@ Run `./research check` after editing.
 [F277]: llm-fundamentals/00277-subword-contrast/README.md
 [F278]: llm-fundamentals/00278-subword-expanded/README.md
 [F279]: llm-fundamentals/00279-subword-depth/README.md
+[F280]: llm-fundamentals/00280-subword-trits/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

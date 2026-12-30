@@ -1,0 +1,77 @@
+{
+  "id": "subword-trits",
+  "plan": "llm-fundamentals/tasks/00268-subword-trits.md",
+  "plan_sha256": "451405c40757f9eb1b5d289b56f29fdeebf0e872e23cb6b3af43eeaf983cd435",
+  "setup": "From F263 Mean, train 103-byte ternary and 96-byte alternating one- and two-bit roots immediately hard for 40k updates on the F270 stream.",
+  "claim": "Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind F270 Sign and Two report packets, checkpoints, starts and rates."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Reproduce F263 FP16 root packets and choices."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "donor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Erase the source and substitute entire packets."
+    },
+    {
+      "metric": "errors",
+      "group": "slots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Replace each slot independently in both formats."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Identity surrogate and root-only gradients through all levels."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Independent packing, decoding and exact hard training values."
+    },
+    {
+      "metric": "errors",
+      "group": "edge",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Zero slot, boundaries and padding."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Fresh moments and zero and positive rates for each policy."
+    }
+  ]
+}

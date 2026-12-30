@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F280](llm-fundamentals/00280-subword-trits/README.md) · Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes?
+
 [F279](llm-fundamentals/00279-subword-depth/README.md) · Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

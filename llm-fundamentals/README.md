@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 280 experiments listed. [F00275](00275-subword-synopsis/README.md). Shared stems solved 98.37% of ordinary synopsis searches. Only 56 of 64 required hard groups remained.
+**State (2026-12-30)** · 281 experiments listed. [F00275](00275-subword-synopsis/README.md). Shared stems solved 98.37% of ordinary synopsis searches. Only 56 of 64 required hard groups remained.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -452,6 +452,7 @@ pip install torch numpy
 | [00277-subword-contrast](./00277-subword-contrast/) | Planned | Does contrast between adjacent spans improve natural word-family search? |
 | [00278-subword-expanded](./00278-subword-expanded/) | Planned | Can six open shards provide at least 64 episodes with mutually tied content-stem rivals? |
 | [00279-subword-depth](./00279-subword-depth/) | Planned | Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans? |
+| [00280-subword-trits](./00280-subword-trits/) | Planned | Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
