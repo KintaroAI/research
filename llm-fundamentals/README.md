@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 436 experiments listed. [F00428](00428-subword-peer/README.md). Changing the summary writer without adapting added 1.5498 and 1.4627 bits per subword. After fitting new adapters the penalties fell to .0063 and .0170. The latter upper bound exceeded .02.
+**State (2026-12-30)** · 436 experiments listed. [F00430](00430-subword-trust/README.md). Refusing weak mixed matches more than doubled savings to .15710 bits per subword, yet still cost .00685 without the source. Two learned slots recovered 51 hits and displaced 71 from the lexical list.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -604,7 +604,7 @@ pip install torch numpy
 | [00427-recsa-local](./00427-recsa-local/) | Joint target missed | Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements. |
 | [00428-subword-peer](./00428-subword-peer/) | Adapted inconclusive. Frozen failed | Two TinyStories listeners, 48,421 updates each. Changing writers cost 1.55 and 1.46 bits per target frozen. Fitting six adapters cut peer penalties to .0063 and .0170. One upper bound reached .0223. |
 | [00429-recsa-scale](./00429-recsa-scale/) | Speed passed from 65,536 | The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090. |
-| [00430-subword-trust](./00430-subword-trust/) | Planned | Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost? |
+| [00430-subword-trust](./00430-subword-trust/) | Both criteria missed | Compared with Recent, gating six lexical plus two learned candidates saved .15710 bits per predicted subword on adjacent continuations. Missing cost .00685, over .005. Gated lexical alone saved .16069. |
 | [00431-recsa-distance](./00431-recsa-distance/) | Planned | Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended? |
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Planned | Does checking chronological neighbors on uncertain matches improve the next 32 subwords? |
 | [00433-recsa-backward](./00433-recsa-backward/) | Planned | Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory? |

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00428 · Changing the summary writer without adapting added 1.5498 and 1.4627 bits per subword. After fitting new adapters the penalties fell to .0063 and .0170. The latter upper bound exceeded .02. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00430 · Refusing weak mixed matches more than doubled savings to .15710 bits per subword, yet still cost .00685 without the source. Two learned slots recovered 51 hits and displaced 71 from the lexical list. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -652,6 +652,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F429](00429-recsa-scale/README.md) Time all hidden states with the same input and fixed GPU. Pin the shorter anchor and independently read sampled long paths before measuring speed.
 
 [F428](00428-subword-peer/README.md) Freeze two separately initialized language models. Cross the mean of 15 subwords and retain the recipient’s final literal. Score before and after learning the interface.
+
+[F430](00430-subword-trust/README.md) Check eight slots against a lexical index and shifted suggestions. Calibrate the gap between the two lowest observed costs on independent missing examples. Charge wrong acceptances on paired missing queries.
 
 ## Build & Test Commands
 

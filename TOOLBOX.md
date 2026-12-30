@@ -2257,7 +2257,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F430] will compare eight-slot lexical and mixed lists and a separately calibrated refusal rule.
+[F430] found that refusing weak matches raised savings on adjacent passages from .07687 to .15710 bits per target. Missing cost .00685 against a .005 limit. Two learned slots recovered 51 targets and displaced 71 lexical hits.
 
 [F425] removed exact quotes. Reindexing brought older coverage among eight back to 124 of 531 against Fresh’s 125. Always using that winner cost .11590 bits per target over Recent. A lexical index reached 320 and saved .08964.
 

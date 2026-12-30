@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F435](llm-fundamentals/00435-recsa-length/README.md) · Does a longer context during ordinary language training improve the interrupted story test?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F428](llm-fundamentals/00428-subword-peer/README.md) · Two TinyStories listeners, 48,421 updates each. Changing writers cost 1.55 and 1.46 bits per target frozen. Fitting six adapters cut peer penalties to .0063 and .0170. One upper bound reached .0223.
+[F430](llm-fundamentals/00430-subword-trust/README.md) · Compared with Recent, gating six lexical plus two learned candidates saved .15710 bits per predicted subword on adjacent continuations. Missing cost .00685, over .005. Gated lexical alone saved .16069.
 
-Test the two unchanged listeners with a map fitted only to paired word rows or inferred from unpaired table geometry.
+Check whether a stricter cutoff or a causal mixture with Recent protects against absent records. Require retained present gains and include both reads in the mixture cost.
 
 Open work in `/tmp/recsa-1230`
 
-[F430](llm-fundamentals/00430-subword-trust/README.md) · [F431](llm-fundamentals/00431-recsa-distance/README.md) · [F432](llm-fundamentals/00432-subword-neighbor/README.md)
-[F433](llm-fundamentals/00433-recsa-backward/README.md) · [F434](llm-fundamentals/00434-subword-lexmap/README.md)
+[F431](llm-fundamentals/00431-recsa-distance/README.md) · [F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md)
+[F434](llm-fundamentals/00434-subword-lexmap/README.md) · [F435](llm-fundamentals/00435-recsa-length/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

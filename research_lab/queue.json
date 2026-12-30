@@ -78,22 +78,6 @@
     ]
   },
   {
-    "id": "subword-trust",
-    "track": "integration",
-    "title": "Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost?",
-    "hypothesis": "Compare eight-slot lexical and mixed lists and a separately calibrated refusal rule.",
-    "test": "Freeze four mixed banks of 1,024 stories. Calibrate on the first pair, compare eight-way lexical, learned, mixed and shifted lists on the second with and without refusal.",
-    "prerequisite": "Require eligible stories, readable roots, both retrieval baselines and an effect of the actual earlier passage.",
-    "stop": "Improve gated lexical prediction using mixed retrieval and bound missing-record costs. Check refusal separately.",
-    "cost": "Four frozen banks and eight-way prediction on one 4090.",
-    "evidence": [
-      "F386",
-      "F389",
-      "F417",
-      "F425"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
