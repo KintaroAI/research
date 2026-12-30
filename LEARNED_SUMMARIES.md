@@ -386,6 +386,70 @@ three different outcomes. [F198](llm-fundamentals/00198-summary-recursive/README
 tested continuous recursive compression, leaving this discrete,
 shared-model question open.
 
+## Translating an emergent vocabulary into English
+
+**User proposal · 29 December 2026 · for later.** Imagine a recurring
+video code X appears when a cat crouches, jumps or sleeps. Give
+the learner a few translations such as X ↔ *cat*. Can it learn
+the remaining translations from separate streams of English and
+visual experience? Could it eventually describe a new scene and
+follow an English instruction? A stronger variant gives it only
+unpaired English and video, with no explicit translations at all.
+Allow several codes per concept and several words per event.
+
+### A mechanism worth testing
+
+Learn regularities in each stream. Use the few known correspondences
+to align the relationships among concepts. If X follows a mouse
+and sleeps on a mat, the model can compare those contexts with the
+contexts of English words. Accept tentative new pairs only when
+both directions agree. Generate tentative translations of real
+examples in each direction, train the reverse mapping to recover
+the original and refresh the proposals as the models improve.
+Compare with simply continuing next-token learning independently.
+The tentative translations provide a learning signal between the
+two streams even when no new human translations arrive.
+
+There is evidence for parts of this idea in text.
+[Artetxe et al. (2017)](https://aclanthology.org/P17-1042/)
+expanded bilingual word mappings from as few as 25 seed words.
+That result concerns word embeddings. For sentences,
+[Artetxe et al. (2018)](https://arxiv.org/abs/1710.11041)
+used a shared representation, denoising and back-translation.
+[Marchisio et al. (2020)](https://aclanthology.org/2020.wmt-1.68/)
+found large losses when the two corpora covered different domains.
+For vision, [Feng et al. (2019)](https://openaccess.thecvf.com/content_CVPR_2019/papers/Feng_Unsupervised_Image_Captioning_CVPR_2019_paper.pdf)
+used separate captions and images with an existing visual concept
+detector. Count that detector as prior knowledge of visual meanings.
+
+### How to tell whether the model learned the meaning
+
+1. Start with two tiny languages describing similar events in
+   independently sampled orders. Hide all paired sentences. Compare
+   zero, a few correct, shuffled and complete word mappings. After
+   initialization supply only separate text streams. Score new
+   translations in both directions, excluding the seed pairs.
+2. Repeat with two natural languages, then replace one language
+   with frozen visual summaries. Distinguish a list of English
+   words from English sentences, which also convey relationships.
+   Hold out captions, instruction pairs and concept labels for
+   scoring. Exclude a shared clock, matching order, filenames,
+   object detectors with English labels and pretrained cross-modal
+   features from the strictly unpaired condition.
+3. Test unfamiliar combinations and minimal changes. Swap *cat*
+   and *dog* in otherwise identical scenes. Reverse who chases whom.
+   Ask for the matching clip, a description and an action. Check
+   that one changed detail survives translation. Repeat after both
+   vocabularies have continued learning.
+
+A perfect round trip can preserve a wrong dictionary. If cats and
+dogs have interchangeable contexts, consistently swapping the two
+names gives the same unpaired evidence. A bare word list cannot
+resolve that symmetry. Compare against a deliberately symmetric
+world, then add one grounding example or a shared event and see
+which ambiguity disappears. Report fluent English, correct
+grounding and useful interaction separately.
+
 ## Which information changes the answer?
 
 [F200](llm-fundamentals/00200-summary-history/README.md) crossed

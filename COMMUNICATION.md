@@ -16,6 +16,9 @@ This tests a small grounded vocabulary. Open conversation would require much mor
 
 ## A memory shared as a message
 
+See also [translating an emergent vocabulary into English](LEARNED_SUMMARIES.md#translating-an-emergent-vocabulary-into-english)
+for a later test with a few word translations followed by independent streams.
+
 [Can a memory become a language?](LEARNED_SUMMARIES.md) extends the
 idea to events that unfold over time. Compress the outputs of a
 visual or text predictor into a few learned tokens. Test whether a
