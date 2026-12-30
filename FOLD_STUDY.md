@@ -79,3 +79,5 @@ is for later.
 * [F252](llm-fundamentals/00252-path-position/README.md) · Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed.
 
 * [F253](llm-fundamentals/00253-path-descend/README.md) · Family kept 199 and 204 wins at 8× and 190 and 197 at 16×, using under 15% of Broad’s ranking slots. Keeping only the latest children missed the accuracy limit.
+
+* [F254](llm-fundamentals/00254-path-learn/README.md) · Dense reached 3 and 6 of 128 pairs at 16K after 1,000 updates. Later-half cost fell to 2.41 and 2.23 bits/byte. Original 8K loss rose for all readers.

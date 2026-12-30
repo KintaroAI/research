@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 256 experiments listed. [F00253](00253-path-descend/README.md). After choosing 32 groups, ranking only their descendants preserved all paired decisions on both widths and starts.
+**State (2026-12-29)** · 256 experiments listed. [F00254](00254-path-learn/README.md). After a 16K continuation, Dense improved text loss but missed both name and text prerequisites. Each reader regressed at 8K.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -426,7 +426,7 @@ pip install torch numpy
 | [00251-path-hit](./00251-path-hit/) | Passed interval interventions | Opening only intervals touching the name preserved 123 of 124 and 119 of 121 rescues. Omitting them lost 117 rescues on each start. |
 | [00252-path-position](./00252-path-position/) | Blocked before the longer comparison | Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed. |
 | [00253-path-descend](./00253-path-descend/) | Passed smaller queue | Family kept 199 and 204 wins at 8× and 190 and 197 at 16×, using under 15% of Broad’s ranking slots. Keeping only the latest children missed the accuracy limit. |
-| [00254-path-learn](./00254-path-learn/) | Planned | Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall? |
+| [00254-path-learn](./00254-path-learn/) | Negative for recovery and retention | Dense reached 3 and 6 of 128 pairs at 16K after 1,000 updates. Later-half cost fell to 2.41 and 2.23 bits/byte. Original 8K loss rose for all readers. |
 | [00255-path-values](./00255-path-values/) | Planned | Can the child keys alone preserve four fifths of the net gain, individual rescues and matching-cost reduction? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

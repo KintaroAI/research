@@ -2008,7 +2008,11 @@ of the first 32 groups preserved all paired decisions at 8×
 and 16× with 14.40% and 14.49% of the original ranking inputs.
 Keeping just the latest children missed the bit limit.
 
-[F254] will continue matched readers at 16K and recheck ordinary text, 8K regression and pooled name recovery.
+[F254] **Check both ends after extending context.** Training at
+16K for 1,000 steps cut Dense loss by over half in the new
+region but yielded just 3 and 6 of 128 paired recalls. All
+six reader and start combinations regressed on the old 8K
+passages. Recheck the original range before accepting a fix.
 
 [F255] will check if archived keys alone can recover details while parent values remain unchanged.
 

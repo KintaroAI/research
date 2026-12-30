@@ -1172,3 +1172,8 @@ measured severe damage after removing pooled entries. Compare a pinned prefix an
 
 **29 December 2026.** [F246](llm-fundamentals/00246-path-coarse/README.md)
 found that at four times the original width, starting 32 paths saved enough answers where four missed. Compare equal total key scores spent on different numbers of starts and following children at each level. Keep the same 256 stories and track exposure of the earlier name.
+
+## Can positions beyond 8K be learned without hurting short inputs?
+
+**29 December 2026.** [F254](llm-fundamentals/00254-path-learn/README.md)
+missed the 16K Dense qualification after 1,000 native updates. Keep the original reader frozen. Learn an additive correction only for positions from 8,192 on. Check exact equivalence at 8K and require the same 16K Dense control before comparing readers.
