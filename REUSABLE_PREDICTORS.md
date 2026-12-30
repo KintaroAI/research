@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F383](llm-fundamentals/00383-subword-finalists/README.md) · Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F380](llm-fundamentals/00380-subword-accept/README.md) · Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities.
 

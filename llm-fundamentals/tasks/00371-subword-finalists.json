@@ -1,0 +1,101 @@
+{
+  "id": "subword-finalists",
+  "plan": "llm-fundamentals/tasks/00371-subword-finalists.md",
+  "plan_sha256": "1d4f9b0743b15a8af9360c6a0be26afeb3794f724d1c78c61a2eb996b5cb8d71",
+  "setup": "Keep F376 retrieval fixed. Use a frozen reader on one, two or four candidates. Fit F380 acceptance rules on earlier stories and vary the calibration split.",
+  "claim": "Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Authenticate F258, F360, F376 and F380 sources, models and code."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 27008,
+      "reason": "Verify F376 document independence from F360 and F370 fitting."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5376,
+      "reason": "Check trial pairing and bank placement."
+    },
+    {
+      "metric": "errors",
+      "group": "split",
+      "op": "==",
+      "limit": 0,
+      "min_count": 25,
+      "reason": "Keep each question's two trials in the same fit or calibration role."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Require 0.02 bits of pilot savings with Full and Located in both studies."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce earlier reader outputs on shuffled report trials."
+    },
+    {
+      "metric": "errors",
+      "group": "winners",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100,
+      "reason": "Require sufficient correct Price winners at all three fitting budgets."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check reordering and first-target causality."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "alignment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check candidate alignment and independence of unread candidates."
+    },
+    {
+      "metric": "errors",
+      "group": "cutoffs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check strict ties and original acceptance costs."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exercise all registered decision boundaries."
+    }
+  ]
+}

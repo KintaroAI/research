@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 383 experiments listed. [F00380](00380-subword-accept/README.md). Calibrating the gate raised correct openings from 461 to 762. Learned similarity gave uncertain gains over two reader features and lost to the initial similarity control by .00061 bits.
+**State (2026-12-30)** · 384 experiments listed. [F00380](00380-subword-accept/README.md). Calibrating the gate raised correct openings from 461 to 762. Learned similarity gave uncertain gains over two reader features and lost to the initial similarity control by .00061 bits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -557,6 +557,7 @@ pip install torch numpy
 | [00380-subword-accept](./00380-subword-accept/) | Negative | Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities. |
 | [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
 | [00382-subword-alias](./00382-subword-alias/) | Planned | Can Paired retrieve both arbitrary addresses and improve exact instruction lookup over lexical and trained controls? |
+| [00383-subword-finalists](./00383-subword-finalists/) | Planned | Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
