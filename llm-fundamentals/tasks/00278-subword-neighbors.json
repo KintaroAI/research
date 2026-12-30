@@ -1,0 +1,85 @@
+{
+  "id": "subword-neighbors",
+  "plan": "llm-fundamentals/tasks/00278-subword-neighbors.md",
+  "plan_sha256": "a8b7e10e249a39d7125dac11800a23312ef342efbcff643a7275bdf59de1fda5",
+  "setup": "Extend 336 independent F268 report occurrences to 16 intact IDs and compare frozen, adapted and F286 product keys on cross-word animal families.",
+  "claim": "Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verified F257, F263, F268, F278, F281, F283, F284 and F286 dependencies."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 336,
+      "reason": "Exact source bytes, marker positions, masked uniqueness and screening."
+    },
+    {
+      "metric": "errors",
+      "group": "holdout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 336,
+      "reason": "No original anchor in F257 training or F281 fields and no shared F278 document."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "balanced",
+      "op": "==",
+      "limit": 0,
+      "min_count": 42,
+      "reason": "Complete galleries with disjoint opposite contexts and at least three eligible galleries per query."
+    },
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 336,
+      "reason": "Neutral, scramble, same-word, four fixed-context and three actor controls."
+    },
+    {
+      "metric": "errors",
+      "group": "ranking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Known, tied, reversed and single-family scores."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "calibration",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "F263, F283 and F284 validation replay."
+    },
+    {
+      "metric": "errors",
+      "group": "detail",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Packet erasure and full donor replay."
+    },
+    {
+      "metric": "errors",
+      "group": "rate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Replay F286 Fit packets on the 16-ID side."
+    }
+  ]
+}
