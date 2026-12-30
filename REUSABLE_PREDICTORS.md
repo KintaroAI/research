@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F275](llm-fundamentals/00275-subword-synopsis/README.md) · Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F271](llm-fundamentals/00271-subword-roles/README.md) · Original grammar transferred to new names. The altered construction “gave B the object” failed all 2,112 full searches in each actor set in a post hoc check.
 

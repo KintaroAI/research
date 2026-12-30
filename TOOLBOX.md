@@ -2169,6 +2169,8 @@ actor panel. Isolate each role and change the sentence pattern.
 
 [F274] will protect the starting dictionary and leaf codec while training a separate copy of the composition blocks.
 
+[F275] will hold out natural synopsis and passage matches with balanced names and hard lexical rivals.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4233,7 +4235,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **918 numbered reports**. The 373 recent records include replications,
+As of 2026-12-30 the toolbox links all **919 numbered reports**. The 374 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4241,7 +4243,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 275 | [F22]–[F274] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 276 | [F22]–[F275] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4682,6 +4684,7 @@ Run `./research check` after editing.
 [F272]: llm-fundamentals/00272-subword-categorical/README.md
 [F273]: llm-fundamentals/00273-subword-future/README.md
 [F274]: llm-fundamentals/00274-subword-protected/README.md
+[F275]: llm-fundamentals/00275-subword-synopsis/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

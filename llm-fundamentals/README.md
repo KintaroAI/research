@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 275 experiments listed. [F00271](00271-subword-roles/README.md). With novel names the return key won every original-grammar reversal and 99.03% on new verbs. Double-object reversals fell to 38.30%.
+**State (2026-12-30)** · 276 experiments listed. [F00271](00271-subword-roles/README.md). With novel names the return key won every original-grammar reversal and 99.03% on new verbs. Double-object reversals fell to 38.30%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -447,6 +447,7 @@ pip install torch numpy
 | [00272-subword-categorical](./00272-subword-categorical/) | Planned | Does a hard categorical child prediction preserve more than keeping one leaf? |
 | [00273-subword-future](./00273-subword-future/) | Planned | Does predicting the next ordinary eight IDs improve natural word-family search? |
 | [00274-subword-protected](./00274-subword-protected/) | Planned | Can a fixed leaf codec support useful recursive hard messages without loss of the starting code? |
+| [00275-subword-synopsis](./00275-subword-synopsis/) | Planned | Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

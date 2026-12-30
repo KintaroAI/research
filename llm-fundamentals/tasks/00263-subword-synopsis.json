@@ -1,0 +1,77 @@
+{
+  "id": "subword-synopsis",
+  "plan": "llm-fundamentals/tasks/00263-subword-synopsis.md",
+  "plan_sha256": "04297d6b3390a50782e9274f50c2efd9ae212ca7269d22183224daf7f4cce3e0",
+  "setup": "Open natural synopsis and passage pairs, matched on source, hero and length, with tied-stem rivals.",
+  "claim": "Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "streams",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F146 streams and F257 packed splits."
+    },
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 29,
+      "reason": "Check full source hashes and excluded examples."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F235, F242 and F268."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check perfect, tied and permuted answer maps."
+    },
+    {
+      "metric": "errors",
+      "group": "eligibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reject a missing hero, wrong name and broken word edge."
+    },
+    {
+      "metric": "errors",
+      "group": "stems",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Enforce both directions of tied stem evidence."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect a training hit across a chunk boundary and reject a near miss."
+    },
+    {
+      "metric": "errors",
+      "group": "repeat",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect duplicate canonical stories and repeated visible words."
+    }
+  ]
+}
