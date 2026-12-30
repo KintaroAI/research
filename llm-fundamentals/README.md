@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 442 experiments listed. [F00437](00437-subword-backtest/README.md). Frozen calibration transferred to 1,536 different stories for both blends. Soft retained 100.07–102.49% of the present benefit and limited each loss to two bits. Strict on Mixed missed the 90% retention bound.
+**State (2026-12-30)** · 442 experiments listed. [F00438](00438-recsa-force/README.md). Forcing the right eight-token group at one question raised 4K interrupted wins from one to 55 of 128. A nearby group gave 15. The reader can use some information it fails to find.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -612,7 +612,7 @@ pip install torch numpy
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
 | [00436-subword-backoff](./00436-subword-backoff/) | All three policies passed on replay | Strict refusal retained 94.50–94.57% of savings, harming only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36%, with more small losses and a two-bit cap. Same F430 stories. |
 | [00437-subword-backtest](./00437-subword-backtest/) | Fixed and Soft confirmed. Strict inconclusive | Both blends confirmed on 1,536 different stories without recalibration. Updating weights retained 100.07–102.49% of present savings. Strict missed the retention bound on Mixed. |
-| [00438-recsa-force](./00438-recsa-force/) | Planned | Will exact access restore at least 32 paired answers across the 4,096-position interruption? |
+| [00438-recsa-force](./00438-recsa-force/) | Privileged access passed | The correct address raised 4K interrupted wins from 1 to 55, versus 15 for a neighboring group. At 16K the counts were 1, 45 and 5. This intervention needs a supplied address. |
 | [00439-subword-timefold](./00439-subword-timefold/) | Planned | Can one stored sum of two passage keys retain the prediction gain at the original search budget? |
 | [00440-subword-courier](./00440-subword-courier/) | Planned | The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction. |
 | [00441-recsa-locate](./00441-recsa-locate/) | Planned | Can content-directed opening yield 15 interrupted wins without erasing nearby use? |

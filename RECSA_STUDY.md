@@ -75,3 +75,5 @@ includes stable IDs with trainable embeddings.
 * [F434](llm-fundamentals/00434-subword-lexmap/README.md) · A ridge fit on 2,048 aligned words removed 64.39% and 70.27% of the frozen penalty. Orthogonal identified 17.66% and 18.20% of held-out words but missed 80% recovery. Blind matching lost to a constant.
 
 * [F437](llm-fundamentals/00437-subword-backtest/README.md) · Both blends confirmed on 1,536 different stories without recalibration. Updating weights retained 100.07–102.49% of present savings. Strict missed the retention bound on Mixed.
+
+* [F438](llm-fundamentals/00438-recsa-force/README.md) · The correct address raised 4K interrupted wins from 1 to 55, versus 15 for a neighboring group. At 16K the counts were 1, 45 and 5. This intervention needs a supplied address.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00437 · Frozen calibration transferred to 1,536 different stories for both blends. Soft retained 100.07–102.49% of the present benefit and limited each loss to two bits. Strict on Mixed missed the 90% retention bound. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00438 · Forcing the right eight-token group at one question raised 4K interrupted wins from one to 55 of 128. A nearby group gave 15. The reader can use some information it fails to find. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -666,6 +666,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F434](00434-subword-lexmap/README.md) Fit a map using only subword embeddings. Apply it to a stored FP16 mean and test two unchanged readers on word identity and story continuation.
 
 [F437](00437-subword-backtest/README.md) Freeze all thresholds. Transfer to previously unscored stories with the same bank size and a quarter short distractors. Check frequency and size of missing harms.
+
+[F438](00438-recsa-force/README.md) Open a known group at the answer position only and keep the attention weights untouched. Force a nearby group in the same parent as a region control.
 
 ## Build & Test Commands
 

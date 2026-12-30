@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F437](llm-fundamentals/00437-subword-backtest/README.md) · Both blends confirmed on 1,536 different stories without recalibration. Updating weights retained 100.07–102.49% of present savings. Strict missed the retention bound on Mixed.
+[F438](llm-fundamentals/00438-recsa-force/README.md) · The correct address raised 4K interrupted wins from 1 to 55, versus 15 for a neighboring group. At 16K the counts were 1, 45 and 5. This intervention needs a supplied address.
 
-Test whether limited practice on past formats protects the same records over further writer changes. Measure search and usability separately.
+Score F441 name lookup against simple content rules. Keep F435 matched length training separate because it changes the reader.
 
 Open work in `/tmp/recsa-1230`
 
-[F435](llm-fundamentals/00435-recsa-length/README.md) · [F438](llm-fundamentals/00438-recsa-force/README.md) · [F439](llm-fundamentals/00439-subword-timefold/README.md)
-[F440](llm-fundamentals/00440-subword-courier/README.md) · [F441](llm-fundamentals/00441-recsa-locate/README.md)
+[F435](llm-fundamentals/00435-recsa-length/README.md) · [F439](llm-fundamentals/00439-subword-timefold/README.md) · [F440](llm-fundamentals/00440-subword-courier/README.md)
+[F441](llm-fundamentals/00441-recsa-locate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

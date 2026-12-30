@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F441] will locate a single earlier name from masked nearby context, without access to the edited position.
 
-[F438] will force the right name group to open at the answer, against a neighbor and free competition.
+[F438] forced the earlier name group to open at the query. At 4K it solved 55/128 interrupted pairs versus 1 freely and 15 with a neighboring hint. At 16K it solved 45 versus 1 and 5.
 
 [F435] will train on identical sets of 67 million targets at two sequence lengths to test recovery after interruptions.
 

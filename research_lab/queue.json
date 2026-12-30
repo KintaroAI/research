@@ -48,21 +48,6 @@
     ]
   },
   {
-    "id": "recsa-force",
-    "track": "integration",
-    "title": "Will exact access restore at least 32 paired answers across the 4,096-position interruption?",
-    "hypothesis": "Force the right name group to open at the answer, against a neighbor and free competition.",
-    "test": "Force opening the exact name group at the final question, with a neighboring group and free ranking as controls.",
-    "prerequisite": "Recover F431 control and verify addresses and equal work.",
-    "stop": "At least 32 interrupted wins with ten more than both controls and retained nearby skill.",
-    "cost": "Frozen scoring at 1K, 4K and 16K on GPU 0.",
-    "evidence": [
-      "F431",
-      "F423",
-      "F420"
-    ]
-  },
-  {
     "id": "recsa-length",
     "track": "integration",
     "title": "Does a longer context during ordinary language training improve the interrupted story test?",
