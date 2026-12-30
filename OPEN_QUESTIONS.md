@@ -1,7 +1,7 @@
 # Open research questions
 
 The [research plan](REUSABLE_PREDICTORS.md) sets the order of work. The [decision history](DECISIONS.md)
-explains the choices. These are proposed tests as of 28 December 2026. The [toolbox](TOOLBOX.md#other-open-questions)
+explains the choices. These are proposed tests as of 29 December 2026. The [toolbox](TOOLBOX.md#other-open-questions)
 also holds ideas that have yet to enter the plan.
 
 When a result changes an answer, link the report here and narrow the remaining question. Mark resolved
@@ -1006,23 +1006,44 @@ to isolate loss in the source, compressor or supervised reader.
 **29 December 2026.** [F195](llm-fundamentals/00195-tree-recall/README.md)
 saw no paired advantage from means alone. Train matched time, random and key-based alternatives and erase the summaries.
 
+**Resolved for the tournament · 29 December 2026.** [F202](llm-fundamentals/00202-branch-long/README.md)
+beat the random survivor but kept only 13 and 14 of 128 medium pairs.
+The separate capital-priority training idea remains open.
+
 ## Can a reader select the right four states?
 
 **29 December 2026.** [F200](llm-fundamentals/00200-summary-history/README.md)
 found 92/128 strict successes when the first mention was known and zero with a random interval. Test adaptive retrieval with no privileged positions.
 
+**Partial answer · 29 December 2026.** [F218](llm-fundamentals/00218-summary-detail/README.md)
+got 26 using the child messages and 26 when scanning raw states for
+selection. A known address got 92. Check unpredictable first locations.
+
 ## Can memory focus on rare events after lossless visual transport?
 
 **29 December 2026.** [V486](visual-motor-agent/00486-cursor-memory/README.md) lost every overlap in full paired vision on reversals. Try retaining lossless patches on identical histories and then compare memory allocation.
+
+**Resolved on the original recordings · 29 December 2026.** [V487](visual-motor-agent/00487-cursor-patches/README.md)
+kept both orders on all 288 mazes with shared slots versus 144 with
+a fixed split. Even the entire lossless record fit the reserved bytes.
 
 ## Will a shared budget ignore irrelevant visual changes?
 
 **29 December 2026.** [V487](visual-motor-agent/00487-cursor-patches/README.md) retained both orders on every maze using a pixel score, but the direction lamps alone reveal when the bursts occur. Add unrelated flashes.
 
+**Resolved for median filtering · 29 December 2026.** [V488](visual-motor-agent/00488-cursor-flash/README.md)
+passed all 288 mazes with isolated flashes and none when the flash
+lasted as long as the command. Duration alone was insufficient.
+
 ## Can delayed grouping improve the actual answer?
 
 **29 December 2026.** [F203](llm-fundamentals/00203-attention-idle/README.md)
 matched the immediate final result. Compare regrouping by key similarity with the cheaper chronological means.
+
+**Partial answer · 29 December 2026.** [F207](llm-fundamentals/00207-attention-content/README.md)
+reduced tail error but increased aggregate late error on both starts.
+Test the utility of an idle job on downstream prediction before
+measuring how much maintenance fits in the background.
 
 ## How many candidates must survive before opening the right slot?
 
@@ -1033,20 +1054,36 @@ showed that QueryFixed already retained every eligible top key. Measure the cost
 
 **29 December 2026.** [V488](visual-motor-agent/00488-cursor-flash/README.md) showed that median ranking could not handle distracting and useful events of equal duration. Test whether a query can recover either type from retained records.
 
+**Resolved for pixel access · 29 December 2026.** [V489](visual-motor-agent/00489-cursor-index/README.md)
+restored every pixel with a reversible index. Whether a learned
+reader can use a later question to select the relevant event is open.
+
 ## Which old entries sustain ordinary text after narrowing attention?
 
 **29 December 2026.** [F210](llm-fundamentals/00210-span-probe/README.md)
 kept most medium names through one wider fourth layer, but ordinary loss rose sharply. Compare raw anchors, vote counts and content before expanding the window.
+
+**Partial answer · 29 December 2026.** [F223](llm-fundamentals/00223-fold-front/README.md)
+met the ordinary, medium and speed tests with more detail near the
+window. Verify the same budget on late prompts and check memory use.
 
 ## Can observations trigger a few exact reads without being told when?
 
 **29 December 2026.** [F212](llm-fundamentals/00212-prompt-retry/README.md)
 did well after learning the first byte from the supplied continuation. Test a strictly causal trigger with the same budget displaced and split the score by whether initials differ.
 
+**Partial answer · 29 December 2026.** [F216](llm-fundamentals/00216-prompt-auto/README.md)
+triggered on capitals and preserved early names at an ordinary
+language cost. Test how to reserve part of the same budget for later.
+
 ## Can a more faithful index select the right stored states?
 
 **29 December 2026.** [F204](llm-fundamentals/00204-summary-query/README.md)
 recovered 16 of 128 pairs with predicted addresses, far below 92 with supplied ones. Give the same selector child messages or original states and isolate address quality.
+
+**Resolved for the tested addresses · 29 December 2026.** [F218](llm-fundamentals/00218-summary-detail/README.md)
+raised strict wins to 26 with the child messages. A raw scan tied
+that count. Neither came close to a known location.
 
 ## Can a causal trigger keep its budget useful late in an input?
 
@@ -1058,10 +1095,21 @@ spent 704 of 832 requests in the first quarter, none in the last. Track the frac
 **29 December 2026.** [F218](llm-fundamentals/00218-summary-detail/README.md)
 found more correct addresses with a finer index. Compare several spans with one contiguous window, a fixed opening read and transferred choices at equal bytes.
 
+**Partial answer · 29 December 2026.** [F222](llm-fundamentals/00222-summary-budget/README.md)
+got 67 with four disjoint reads and 77 with eight. Eight was the
+first tested setting to meet the practical criteria. Search cost and
+the first-page bias still need separate controls.
+
 ## Can an early hierarchy keep its own state while the last layer requests details?
 
 **29 December 2026.** [F219](llm-fundamentals/00219-native-retry/README.md)
 gave stronger name rankings and lower correct-name costs with a final-layer request than with full reads throughout. Test late evidence and ordinary text with the same native weights.
+
+**Resolved for the supplied timing · 29 December 2026.** [F224](llm-fundamentals/00224-last-retry/README.md)
+lost the earlier benefit after a real prefix. [F225](llm-fundamentals/00225-bridge-retry/README.md)
+recovered some far names on Bridge while harming medium answers.
+[F226](llm-fundamentals/00226-bridge-blend/README.md) kept most
+medium answers at 10% but recovered only two and one distant pairs.
 
 ## What makes a real prefix useful to the full reader?
 
@@ -1082,3 +1130,7 @@ recovered 30 and 38 far pairs with Fold128 against Dense 33 and 41 near the star
 
 **29 December 2026.** [F225](llm-fundamentals/00225-bridge-retry/README.md)
 gained distant details but lost most medium answers when the last layer was opened. Compare a separately normalized, bounded contribution with the original and fully replaced outputs. Test the same routing rule at both distances and control for positions and ordinary language effects.
+
+**Partial answer · 29 December 2026.** A fixed probability mixture failed
+[F226](llm-fundamentals/00226-bridge-blend/README.md). Test a budget
+that the model has seen in training before pursuing a learned gate.

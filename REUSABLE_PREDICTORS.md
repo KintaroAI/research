@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
 [F226](llm-fundamentals/00226-bridge-blend/README.md) · A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost.
 
-Complete the matched Narrow replication and F214 verification. Consolidate the five priorities, keeping later placement and distance separate.
+Complete the matched Narrow replication and F214 verification. After the synthesis use `./lab queue fold-placement` to check the F223 age bands on later prompts before any training.
 
 Open work, including checks in progress
 

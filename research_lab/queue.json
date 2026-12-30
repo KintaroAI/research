@@ -1,5 +1,23 @@
 [
   {
+    "id": "fold-placement",
+    "track": "main",
+    "title": "Does allocating detail by age still work after a long prefix?",
+    "hypothesis": "Count-weighted bands with extra detail near the window can preserve medium answers after real preceding text. The larger budget may help far answers.",
+    "test": "Freeze the same F157 readers as F223. Compare Dense, Fold64, Front64 and Fold128 on both F217 late starts and both gaps. Count gains and losses, true spelling cost, time and peak allocation. Keep the same policy at both distances.",
+    "prerequisite": "Reproduce early F223 scores and shifted F217 Dense on the actual 8K inputs. Check native shape, causal edits and group multiplicities. Require 80 Dense pairs per gap and start.",
+    "stop": "Stop on failed controls. Check medium and far separately against 80 percent of matched Dense. Record negative results before any training or change to the budget.",
+    "cost": "One frozen comparison with two starts on the open fixture. No training.",
+    "evidence": [
+      "F223",
+      "F217",
+      "F221",
+      "F224",
+      "F225",
+      "F226"
+    ]
+  },
+  {
     "id": "bridge-long",
     "track": "integration",
     "title": "Can one exact layer retain the name after 100k steps?",
