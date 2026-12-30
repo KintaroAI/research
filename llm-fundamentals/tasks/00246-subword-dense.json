@@ -1,7 +1,7 @@
 {
   "id": "subword-dense",
   "plan": "llm-fundamentals/tasks/00246-subword-dense.md",
-  "plan_sha256": "66e2bcabd2fe08c4f6dbf4e29fa6838a0b970d8691ac2a2789dace697de276b5",
+  "plan_sha256": "a48db3f29e690e206c2abf4f2f2e6859ef80d9c7d9ae54e03f838ff8ef7f0905",
   "setup": "One shuffled pass, four layers, 1024 subwords per row, 512 open name pairs in three cohorts.",
   "claim": "Does a tied subword reader use changed names and beat unigram text cost?",
   "input": [
@@ -96,6 +96,14 @@
       "limit": 0,
       "min_count": 4098,
       "reason": "Reserved rows must not drift."
+    },
+    {
+      "metric": "max",
+      "group": "passage",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8192,
+      "reason": "Check confident and uniform predictions in both passage reductions."
     }
   ]
 }

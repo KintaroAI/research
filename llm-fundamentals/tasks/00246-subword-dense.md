@@ -61,3 +61,16 @@ Check alternate reductions within 1e−5 bits per spelling and 1e−5
 bits per token on passages. A qualified miss is negative. A failed
 setup, verification disagreement, missing evidence or a command over
 45 minutes blocks use.
+
+## Measurement repair after the initial verification stop
+
+The original 3D FP32 evaluation reduction failed the prescribed
+1e−5-bit passage tolerance. Preserve that attempt separately. Train
+again with the same seed, schedule and optimizer after checking two
+independent FP64 reporting reductions. Flatten the batch and position
+axes for scoring. Exercise a confident 10,000-way prediction and
+a uniform control before training. Evaluate the maximum difference
+against the analytic log probabilities on both setups. The initial
+admission, training and decision thresholds remain unchanged. Require
+all original checks again. Use the same field for the plan digest
+in the CPU audit as in the admission evidence.
