@@ -2251,7 +2251,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F425] will test whether a disjoint continuation can locate an old record and improve future prediction after refreshing the index.
+[F425] removed exact quotes. Reindexing brought older coverage among eight back to 124 of 531 against Fresh’s 125. Always using that winner cost .11590 bits per target over Recent. A lexical index reached 320 and saved .08964.
 
 [F422] found four slots per date could recover at most 71.31% of older hits available from full refresh. Recomputed keys recovered 53.93%. With 128 slots the gain was 95.01% at a full rebuild every eight uncached queries.
 

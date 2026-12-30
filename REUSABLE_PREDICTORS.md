@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F424](llm-fundamentals/00424-subword-anchor/README.md) · Ten adapters on 8,192 stories. Permuting the reader’s axes stayed within .02 bits. Separating the first ID instead of the last cost .4229. Tree with the last ID lost .2978 to pooling.
+[F425](llm-fundamentals/00425-subword-indirect/README.md) · For later passages with no four-ID source overlap, reindexing gave 124 of 531 original targets among eight from zero. Using the winner cost .11590 bits over Recent. Lexical found 320 and saved .08964.
 
-Qualify an independent language model and cross the first 15 token embeddings while keeping the final literal fixed.
+Check whether mixing lexical and learned candidates at fixed cost improves prediction. Calibrate when to trust the result without seeing any futures.
 
 Open work in `/tmp/recsa-1230`
 
-[F425](llm-fundamentals/00425-subword-indirect/README.md) · [F426](llm-fundamentals/00426-subword-indexbatch/README.md) · [F427](llm-fundamentals/00427-recsa-local/README.md)
-[F428](llm-fundamentals/00428-subword-peer/README.md) · [F429](llm-fundamentals/00429-recsa-scale/README.md)
+[F426](llm-fundamentals/00426-subword-indexbatch/README.md) · [F427](llm-fundamentals/00427-recsa-local/README.md) · [F428](llm-fundamentals/00428-subword-peer/README.md)
+[F429](llm-fundamentals/00429-recsa-scale/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

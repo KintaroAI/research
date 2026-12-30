@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00424 · Keeping the last subword separate helped. Averaging the writer’s embeddings for the first 15 cost .2068 bits over averaging the reader’s. A tree with the final literal still trailed by .2978. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00425 · Freshening keys from unchanged older records restored 124 of 531 disjoint continuation targets among eight. Using the winners cost .11590 extra bits per subword against recent text. Word overlap found 320 and saved .08964. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -642,6 +642,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F423](00423-recsa-kernel/README.md) Fuse recursive selection per query and head. Check tie handling, prefix coverage and changed decisions. Include construction and rotations in the time.
 
 [F424](00424-subword-anchor/README.md) Cross the embedding tables for a mean and one exact subword. Match scale on training examples. Check joint adaptation against feeding the literal directly.
+
+[F425](00425-subword-indirect/README.md) Use disjoint continuations of stored passages. Check coverage, visible-query pricing and actual next-word costs against a lexical index, a supplied address and recent text alone.
 
 ## Build & Test Commands
 
