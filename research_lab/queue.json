@@ -30,22 +30,6 @@
     ]
   },
   {
-    "id": "subword-width",
-    "track": "integration",
-    "title": "Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks?",
-    "hypothesis": "Freeze the F370 Random model and compare three tree widths and exhaustive retrieval on fresh delayed stories.",
-    "test": "Freeze F370 Random and measure three branch widths, a scan and Rare on fresh paired stories with a 96-subword interruption.",
-    "prerequisite": "Require F370 reproduction, disjoint open stories, complete candidates and unchanged refusal and scoring.",
-    "stop": "Width 64 improves coverage and guarded prediction over Rare with positive lower bounds, sufficient savings and a cap on harm.",
-    "cost": "Frozen F258 and F370 on GPU 1 plus CPU checks.",
-    "evidence": [
-      "F370",
-      "F365",
-      "F360",
-      "F352"
-    ]
-  },
-  {
     "id": "subword-usefulbits",
     "track": "integration",
     "title": "At 824 bytes can Hybrid keep the F323 name and story margins versus full text?",

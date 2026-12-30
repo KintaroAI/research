@@ -2587,7 +2587,7 @@ per target than the selected two read via Eight.
 
 [F374] will test whether opening short messages can restore full-reader performance on name edits and story prediction.
 
-[F376] will freeze the F370 Random model and compare three tree widths and exhaustive retrieval on fresh delayed stories.
+[F376] searched 1,214 vectors at width 64 against 24,576 in a scan. On 3,840 fresh queries, width 64 found 1,494 sources in four and Rare 1,109. Extra savings of .00088 bits per ID were uncertain. The scan saved .00189 over Rare.
 
 ### Offline attention replay
 

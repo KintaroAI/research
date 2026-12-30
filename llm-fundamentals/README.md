@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 380 experiments listed. [F00377](00377-subword-handoff/README.md). With name positions fixed, changing the relation gave 0/768 instead of 768/768. All 1,792 messages decoded exactly.
+**State (2026-12-30)** · 380 experiments listed. [F00376](00376-subword-width/README.md). W64 found 1,494 of 3,840 sources in four compared with 1,109 for Rare. Additional reader savings .00088 bits [−.00053, .00235].
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -550,7 +550,7 @@ pip install torch numpy
 | [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |
 | [00374-subword-usefulbits](./00374-subword-usefulbits/) | Planned | At 824 bytes can Hybrid keep the F323 name and story margins versus full text? |
 | [00375-subword-actors](./00375-subword-actors/) | Negative | Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed. |
-| [00376-subword-width](./00376-subword-width/) | Planned | Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks? |
+| [00376-subword-width](./00376-subword-width/) | Inconclusive | Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners. |
 | [00377-subword-handoff](./00377-subword-handoff/) | Negative | The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly. |
 | [00378-subword-seller](./00378-subword-seller/) | Planned | Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary? |
 | [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |

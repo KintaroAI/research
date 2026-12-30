@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F379](llm-fundamentals/00379-subword-arrange/README.md) · An interaction between consecutive messages improves order beyond scoring individual fragments by position.
-
-[F378](llm-fundamentals/00378-subword-seller/README.md) · Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F377](llm-fundamentals/00377-subword-handoff/README.md) · The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly.
+[F376](llm-fundamentals/00376-subword-width/README.md) · Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners.
 
-Test whether teaching a role distinction generalizes to unfamiliar forms. Check how much of each useful older passage the tree retrieves.
+Test whether a calibrated gate can rescue the correct matches refused by the reader without admitting harmful ones.
 
 Open work in `/tmp/tree2-1230`
 
 [F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md)
-[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F376](llm-fundamentals/00376-subword-width/README.md)
+[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F378](llm-fundamentals/00378-subword-seller/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
