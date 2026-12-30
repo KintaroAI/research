@@ -69,3 +69,5 @@ is for later.
 * [F247](llm-fundamentals/00247-path-stream/README.md) · At 8K, Key4 used 40.75 MiB of persistent K/V vs Dense 64. It ran at 1.15× the matched Dense rate, short of 1.25×. Every top byte agreed with parallel Key4.
 
 * [F248](llm-fundamentals/00248-path-deploy/README.md) · Key4 won 184 and 222 of 256 vs Dense 168 and 212. It cost 0.00437 and 0.00372 fewer bits/byte at 1.26× Flash Dense throughput. Graph pools were 256 vs 174 MiB.
+
+* [F249](llm-fundamentals/00249-path-length/README.md) · On 128 matched stories trained Dense fell from 84 and 104 wins at 8K to zero and one at both 16K and 32K. Longer tree comparisons were withheld.

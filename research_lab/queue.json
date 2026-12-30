@@ -43,21 +43,6 @@
     ]
   },
   {
-    "id": "path-length",
-    "track": "integration",
-    "title": "Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps?",
-    "hypothesis": "Check ordinary suffix cost and pooled recall after moving the same questions into longer prompts.",
-    "test": "Test F245 trained starts at 8K, 16K and 32K using F244 BF16 readers. Qualify longer Dense baselines separately.",
-    "prerequisite": "Qualify trained Dense for every length before testing the tree. Verify causality and alignment.",
-    "stop": "Stop on failed gates or checks, or after 12 GPU minutes.",
-    "cost": "128 paired stories at three prompt lengths on both starts on one 4090.",
-    "evidence": [
-      "F244",
-      "F245",
-      "F242"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

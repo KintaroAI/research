@@ -1976,7 +1976,12 @@ F238 ordinary training plus F244 BF16 Key4 produced 184 and
 bits/byte lower and its throughput 1.26× Dense. Its graph
 pool was 256 vs 174 MiB. Recheck quality if length changes.
 
-[F249] will check ordinary suffix cost and pooled recall after moving the same questions into longer prompts.
+[F249] **Requalify even a strong baseline at new positions.**
+Prepending real text beyond 8K reduced trained Dense to zero
+and one of 128 pairs at both 16K and 32K. Its ordinary
+loss reached 4.87–5.36 bits/byte. Neither longer prompt
+qualified for comparing the tree. Keep raw speed separate
+from demonstrated useful context length.
 
 [F250] will compare opening many branches early with opening them later at the same number of total splits and rounds.
 
