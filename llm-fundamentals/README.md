@@ -168,7 +168,9 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 324 experiments listed. [F00323](00323-subword-deploy/README.md). A stronger copier restored 372/512 name choices after opening every block. Full text got 374. Search with two blocks got 146 versus 414 with the location supplied.
+[Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
+
+**State (2026-12-30)** · 324 experiments listed. [F00323](00323-subword-deploy/README.md). Reopening every summary recovered 372/512 name changes versus 374 with full text. Two selected blocks recovered 146 versus 414 with the clue location supplied.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|

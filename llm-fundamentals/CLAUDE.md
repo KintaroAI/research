@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00323 · A stronger copier restored 372/512 name choices after opening every block. Full text got 374. Search with two blocks got 146 versus 414 with the location supplied. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00323 · Reopening every summary recovered 372/512 name changes versus 374 with full text. Two selected blocks recovered 146 versus 414 with the clue location supplied. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
