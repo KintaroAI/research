@@ -1,6 +1,6 @@
 PYTHON ?= ../dev/venv/bin/python
 DATA ?= $(HOME)/data/research/llm-fundamentals
-OUT ?= $(DATA)/exp_00396/001_generations
+OUT ?= $(DATA)/exp_00403/001_generations
 ARGS = "$(OUT)" "$(DATA)"
 export CUDA_DEVICE_ORDER := PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES ?= 0
