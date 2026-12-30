@@ -83,6 +83,9 @@ def price(lm,past,suffix):
 
 def references(sources,lm,models):
     with np.load(sources[293]/'examples.npz') as f:
+        # The F301 FP16 projection runs on 256-row batches. Preserve that
+        # width even for the short queries to reproduce the bytes exactly.
+        queries=f['text'][:256,528:544]
         words=f['text'][:32]
         labels=f['labels'][:32,0]
         prompt=f['context'][:32].reshape(-1,544)
@@ -92,7 +95,7 @@ def references(sources,lm,models):
         for k in y:
             eq(y[k],f[k][:32])
     passage=old.send(models,words[:,:512].reshape(-1,64))[0]
-    query=old.send(models,words[:,528:544])[0]
+    query=old.send(models,queries)[0]
     with np.load(sources[301]/'key-Both.npz') as file,np.load(sources[289]/'Both-val.npz') as val:
         eq(passage,file['pwire'][:len(passage)])
         eq(query,file['qwire'][:len(query)])
