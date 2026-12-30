@@ -1,0 +1,85 @@
+{
+  "id": "subword-retrieve",
+  "plan": "llm-fundamentals/tasks/00289-subword-retrieve.md",
+  "plan_sha256": "2b191944f61244e6ce043aae068e7dd26e2170d3586feb6cbb016abb110784ef",
+  "setup": "Search eight 64-ID blocks once, then open one, two or four in chronological order, using either exact IDs or F289 Both's live decoded text, before the exact 32-ID tail.",
+  "claim": "Can a 16-subword query select older detail for a frozen reader, improving prediction and name recall over the same number of recent positions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F257, F258, F263, F284, F289 and F293."
+    },
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2560,
+      "reason": "Recover the exact F293 continuations, name pairs, gaps and groups."
+    },
+    {
+      "metric": "errors",
+      "group": "wires",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match archived root or projected keys and replay Both live detail."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Each learned and lexical selector sees only old blocks and the query."
+    },
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Recover F293 Full and Tail on all rows."
+    },
+    {
+      "metric": "errors",
+      "group": "balanced",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Match budget and uniform inclusion for all eight random rotations."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "ranks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Ties, chronological assembly and single-block changes."
+    },
+    {
+      "metric": "errors",
+      "group": "crossover",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Known addressing, payload and zero changes."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check positions and bytes for zero to eight blocks."
+    }
+  ]
+}
