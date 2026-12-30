@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F327](llm-fundamentals/00327-subword-sibling/README.md) · Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages?
+
 [F326](llm-fundamentals/00326-subword-lexicon/README.md) · Can literal intersections transfer across words and approach the performance of simple counts?
 
 [F325](llm-fundamentals/00325-subword-suffix/README.md) · Can a short learned address raise balanced paired name wins at 160 text positions while preserving ordinary prediction and unrelated-history controls?

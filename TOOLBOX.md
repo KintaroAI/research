@@ -2409,6 +2409,8 @@ synopses pushed hard matching to 67.29% versus trigrams at 61.04%.
 New roots recovered 0.58% of IDs, old ones 14.41% in the updated
 reader. Even shifted training destroyed detail.
 
+[F327] will test whether predicting a masked branch improves grouping while the same tree keeps copying.
+
 ### Searching and reopening compact records
 
 [Study](SUBWORD_STUDY.md#searching-and-reopening-compact-records) · A compressed address cannot recover details by itself. Choosing the right class in a small gallery does not ensure scalable lookup.
@@ -4547,7 +4549,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **970 numbered reports**. The 425 recent records include replications,
+As of 2026-12-30 the toolbox links all **971 numbered reports**. The 426 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4555,7 +4557,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 327 | [F22]–[F326] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 328 | [F22]–[F327] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5048,6 +5050,7 @@ Run `./research check` after editing.
 [F324]: llm-fundamentals/00324-subword-deepcopy/README.md
 [F325]: llm-fundamentals/00325-subword-suffix/README.md
 [F326]: llm-fundamentals/00326-subword-lexicon/README.md
+[F327]: llm-fundamentals/00327-subword-sibling/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

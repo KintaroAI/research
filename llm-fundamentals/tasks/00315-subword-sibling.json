@@ -1,0 +1,77 @@
+{
+  "id": "subword-sibling",
+  "plan": "llm-fundamentals/tasks/00315-subword-sibling.md",
+  "plan_sha256": "39eb2cab36cc85fce347ce546883345f404a8b4c358a53f461652443c082bc94",
+  "setup": "Match a continuous sibling vector with a moving teacher and keep exact reconstruction. Hold the start, random substitutions, optimizer, examples and training counts fixed.",
+  "claim": "Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind the three archives and model sources."
+    },
+    {
+      "metric": "errors",
+      "group": "history",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Recover the original root through serialization."
+    },
+    {
+      "metric": "errors",
+      "group": "excerpt",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Compare correct and perturbed 16-ID excerpts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Hide the other sibling from the live path."
+    },
+    {
+      "metric": "errors",
+      "group": "update",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check zero and nonzero rates on each objective and teacher movement."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "choice",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Identity and wrong addresses score correctly."
+    },
+    {
+      "metric": "errors",
+      "group": "donor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Replacement packets destroy the match."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check decision margins and limits."
+    }
+  ]
+}
