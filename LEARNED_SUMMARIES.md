@@ -277,6 +277,32 @@ Retire a version only once its records are gone or a checked migration
 has preserved details, order and downstream use. Charge retained weights,
 version metadata and migration work to the memory budget.
 
+### Could a small Transformer store a branch in its weights?
+
+**Deferred, 29 December 2026.** Let the main model teach a small
+Transformer to reconstruct an interval, in order, from its address
+and positions. The saved weights and any residual codes could replace
+the frozen summary. A related option shares the decoder across many
+branches and stores only a small adapter or code per branch. Keep
+the original token sequence as the reconstruction target. Check how
+well the main model can actually use the reconstruction.
+
+Count bytes for the weights, routing, version IDs and residuals, plus
+the amortized cost of any shared decoder. Compare with both the raw
+tokens and a fixed summary at matched fidelity. A tiny model per
+interval can easily take more space than the interval itself. Exact
+recovery of arbitrary tokens needs a fallback for missing information.
+
+Two ways this can fail are drift and isolation. A decoder can forget
+an old branch as it learns a new one. Two isolated learners can also
+agree on a private code that looks random to the current main model.
+Keep a fixed token vocabulary or reference reader, and separately check
+original-token recovery, compatibility with the current reader and
+downstream predictions after later updates. Test restoring a saved
+reader before blaming the writer. No training scheduled.
+
+### Protecting task specialists
+
 The same idea extends to [reusable predictors](REUSABLE_PREDICTORS.md).
 A mixture of experts could preserve a specialist as a read-only expert
 or lower its update rate sharply. A learner might spawn a new expert for
