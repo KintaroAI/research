@@ -2604,7 +2604,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F434] will align two independently learned summaries using a few word rows or unpaired neighbors.
+[F434] aligned two frozen writers with 2,048 known subword pairs. Ridge identified 3.14% and 4.39% of held-out words. Orthogonal identified 17.66% and 18.20% and recovered 70.79% and 73.82% of the prediction penalty, missing 80%. Inferring pairs from neighbors lost to a constant.
 
 [F428] crossed two independently initialized language models. Changing the summary writer cost 1.5498 and 1.4627 bits per subword with unchanged adapters. New adapters reduced those costs to .0063 and .0170. The second upper bound missed .02 by .0023. Both models trained on identical text.
 

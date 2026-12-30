@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F432](llm-fundamentals/00432-subword-neighbor/README.md) · Back saved .031568 bits per new subword against .029514 for Wide and .031054 for a margin switch. Checking predecessors costs 6 MiB extra per bank. A broken supplied reference stopped the first attempt.
+[F434](llm-fundamentals/00434-subword-lexmap/README.md) · A ridge fit on 2,048 aligned words removed 64.39% and 70.27% of the frozen penalty. Orthogonal identified 17.66% and 18.20% of held-out words but missed 80% recovery. Blind matching lost to a constant.
 
-Check single-key combinations of both halves. Vary the final ranking and the layout separately, charging both stored and temporary arrays.
+Test whether an order-sensitive summary transfers prediction and reconstruction to a different language model better than its native embedding mean.
 
 Open work in `/tmp/recsa-1230`
 
-[F434](llm-fundamentals/00434-subword-lexmap/README.md) · [F435](llm-fundamentals/00435-recsa-length/README.md) · [F437](llm-fundamentals/00437-subword-backtest/README.md)
-[F438](llm-fundamentals/00438-recsa-force/README.md) · [F439](llm-fundamentals/00439-subword-timefold/README.md)
+[F435](llm-fundamentals/00435-recsa-length/README.md) · [F437](llm-fundamentals/00437-subword-backtest/README.md) · [F438](llm-fundamentals/00438-recsa-force/README.md)
+[F439](llm-fundamentals/00439-subword-timefold/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -62,22 +62,6 @@
     ]
   },
   {
-    "id": "subword-lexmap",
-    "track": "integration",
-    "title": "A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows.",
-    "hypothesis": "Align two independently learned summaries using a few word rows or unpaired neighbors.",
-    "test": "Translate FP16 summary means with paired word rows or an unpaired similarity distribution while keeping two listeners fixed.",
-    "prerequisite": "Replay F428 and recover a scrambled isometry without supervision.",
-    "stop": "Recover 80% of both frozen losses and identify at least 10% of unseen subwords.",
-    "cost": "Small CPU maps and frozen GPU predictions.",
-    "evidence": [
-      "F428",
-      "F409",
-      "F418",
-      "F424"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00432 · Checking 96 predecessors instead of 96 more anchors brought 204 more true records to the reader and saved an extra .002055 bits per new subword. The uncertainty switch trailed always checking. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00434 · With 2,048 word pairs, ridge recovered 64.39% and 70.27% of the penalty for changing writers. Orthogonal recovered 70.79% and 73.82%, still short of 80%. Matching without labels lost to a constant. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -662,6 +662,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F436](00436-subword-backoff/README.md) Compare stricter refusal, a fixed blend and updating both predictions after each revealed answer. Count individual harm and worst losses in addition to average savings and reader work.
 
 [F432](00432-subword-neighbor/README.md) Keep the same 128 subwords available for reading. Allocate the last 96 scores to checking predecessors and compare to covering more anchors and to shuffled predecessor keys.
+
+[F434](00434-subword-lexmap/README.md) Fit a map using only subword embeddings. Apply it to a stored FP16 mean and test two unchanged readers on word identity and story continuation.
 
 ## Build & Test Commands
 

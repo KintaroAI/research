@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 440 experiments listed. [F00432](00432-subword-neighbor/README.md). Checking 96 predecessors instead of 96 more anchors brought 204 more true records to the reader and saved an extra .002055 bits per new subword. The uncertainty switch trailed always checking.
+**State (2026-12-30)** · 440 experiments listed. [F00434](00434-subword-lexmap/README.md). With 2,048 word pairs, ridge recovered 64.39% and 70.27% of the penalty for changing writers. Orthogonal recovered 70.79% and 73.82%, still short of 80%. Matching without labels lost to a constant.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -608,7 +608,7 @@ pip install torch numpy
 | [00431-recsa-distance](./00431-recsa-distance/) | Distant recall failed | At 65,536 the tree won 76/128 when the extra stories preceded the name and zero when they interrupted the passage. Dense scored one and zero. The tree never opened the distant name in Gap. |
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Adaptive missed. Checking predecessors passed | Back saved .031568 bits per new subword against .029514 for Wide and .031054 for a margin switch. Checking predecessors costs 6 MiB extra per bank. A broken supplied reference stopped the first attempt. |
 | [00433-recsa-backward](./00433-recsa-backward/) | Training fidelity and speed passed | Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds. |
-| [00434-subword-lexmap](./00434-subword-lexmap/) | Planned | A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows. |
+| [00434-subword-lexmap](./00434-subword-lexmap/) | Negative | A ridge fit on 2,048 aligned words removed 64.39% and 70.27% of the frozen penalty. Orthogonal identified 17.66% and 18.20% of held-out words but missed 80% recovery. Blind matching lost to a constant. |
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
 | [00436-subword-backoff](./00436-subword-backoff/) | All three policies passed on replay | Strict refusal retained 94.50–94.57% of savings, harming only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36%, with more small losses and a two-bit cap. Same F430 stories. |
 | [00437-subword-backtest](./00437-subword-backtest/) | Planned | Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration? |
