@@ -29,7 +29,7 @@ def bind(f257, spec, modules):
         assert digest(f257/(split+'.bin')) == info['sha']
         assert (f257/(split+'.bin')).stat().st_size == info['tokens']*2
     assert digest(spec.with_suffix('.md')) == load(spec)['plan_sha256']
-    return dict(f257=digest(f257/'verified.json'), task=digest(spec),
+    return dict(f257=digest(f257/'verified.json'), spec_sha256=digest(spec),
                 code={m:digest(HERE/(m+'.py')) for m in
                       ['subword_common','subword_model','audit257',*modules]},
                 torch=str(torch.__version__), numpy=np.__version__,
