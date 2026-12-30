@@ -1,0 +1,77 @@
+{
+  "id": "subword-recursion",
+  "plan": "llm-fundamentals/tasks/00251-subword-recursion.md",
+  "plan_sha256": "273d737e22d1f946ffbda776fd8281a17c7aff6aff9c40096569e81c1310f32b",
+  "setup": "Train both F259 continuous models to merge and unpack the same 8, 16, 32 and 64 subword trees.",
+  "claim": "Can a two-slot root recover its descendants through three binary merges?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind both F259 states."
+    },
+    {
+      "metric": "errors",
+      "group": "leaf",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Original leaf accuracy reproduced."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Detect correct and swapped children."
+    },
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Later siblings do not affect earlier subtrees."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Replay messages after erasing inputs."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "FP16 replay at each depth."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Merge and expansion gradients."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Zero and positive updates."
+    }
+  ]
+}

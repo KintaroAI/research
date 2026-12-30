@@ -2100,6 +2100,8 @@ did the same. Split by word order before interpreting neighbors.
 
 [F262] will test three ways to keep hard messages useful at 24 bits.
 
+[F263] will merge and expand two-slot messages through three binary levels.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4164,7 +4166,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **906 numbered reports**. The 361 recent records include replications,
+As of 2026-12-29 the toolbox links all **907 numbered reports**. The 362 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4172,7 +4174,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 263 | [F22]–[F262] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 264 | [F22]–[F263] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4601,6 +4603,7 @@ Run `./research check` after editing.
 [F260]: llm-fundamentals/00260-subword-events/README.md
 [F261]: llm-fundamentals/00261-subword-prior/README.md
 [F262]: llm-fundamentals/00262-subword-bits/README.md
+[F263]: llm-fundamentals/00263-subword-recursion/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-recursion",
+    "track": "integration",
+    "title": "Can a two-slot root recover its descendants through three binary merges?",
+    "hypothesis": "Merge and expand two-slot messages through three binary levels.",
+    "test": "Train both F259 continuous models to merge and unpack the same 8, 16, 32 and 64 subword trees.",
+    "prerequisite": "F259 leaf predictions checked and source-free replay.",
+    "stop": "Stop on persistent loss of the first merge or leaves.",
+    "cost": "2 runs up to 30k updates on the 4090.",
+    "evidence": [
+      "F257",
+      "F259",
+      "F198"
+    ]
+  },
+  {
     "id": "subword-bits",
     "track": "integration",
     "title": "Can a change to encoding preserve useful content in exactly three bytes?",

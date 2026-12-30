@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F263](llm-fundamentals/00263-subword-recursion/README.md) · Can a two-slot root recover its descendants through three binary merges?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F260](llm-fundamentals/00260-subword-events/README.md) · Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm.
 
