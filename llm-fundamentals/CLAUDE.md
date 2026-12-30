@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00249 · Native Dense lost nearly every spelling and ordinary text prediction deteriorated at both longer lengths. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00250 · Allowing either child to compete again and spending more splits early retained most of the recall even with much coarser initial groups. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -292,6 +292,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F248](00248-path-deploy/README.md) uses the same captured BF16 readers for prompt timing, ordinary text loss and difficult spelling choices with matched continuation.
 
 [F249](00249-path-length/README.md) prepends real text to unchanged 8K targets, requalifying BF16 Dense at each length before comparing trained Key4.
+
+[F250](00250-path-order/README.md) reallocates 128 splits across eight rounds, letting either child win another split at the next round.
 
 ## Build & Test Commands
 

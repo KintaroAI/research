@@ -1907,3 +1907,8 @@ cut the Dense baseline from 3,102 to 203 microseconds per byte on one 3090 with 
 
 **29 December 2026.** [F248](llm-fundamentals/00248-path-deploy/README.md)
 cleared ordinary prediction, difficult spelling, throughput and memory goals with one captured implementation. Keep trained Recent as the cheaper control, continued Flash Dense as reference and the 8K limit explicit.
+
+## Allow both children to win the next round
+
+**29 December 2026.** [F250](llm-fundamentals/00250-path-order/README.md)
+found that reranking with a wide first round beat the reversed order on both starts at a fixed budget. At eightfold width about 32 initial groups were ever opened. Check whether later rounds can be confined to these groups.

@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F249](llm-fundamentals/00249-path-length/README.md) · On 128 matched stories trained Dense fell from 84 and 104 wins at 8K to zero and one at both 16K and 32K. Longer tree comparisons were withheld.
+[F250](llm-fundamentals/00250-path-order/README.md) · At 8× group width and 128 splits, Broad won 199 and 204 pairs vs Late 182 and 189. At 16× Broad retained 190 and 197.
 
-Check whether changing position codes alone recovers the longer-prompt controls. Validate adaptive split order on coarse summaries and explain which paths matter.
+Check overlap with the actual spelling, repair longer position controls and test whether the first choices alone suffice for deeper search.
 
 Open work in `/tmp/ftree-1229`
 
-[F250](llm-fundamentals/00250-path-order/README.md) · [F251](llm-fundamentals/00251-path-hit/README.md) · [F252](llm-fundamentals/00252-path-position/README.md)
+[F251](llm-fundamentals/00251-path-hit/README.md) · [F252](llm-fundamentals/00252-path-position/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

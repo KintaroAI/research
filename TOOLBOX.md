@@ -1983,7 +1983,12 @@ loss reached 4.87–5.36 bits/byte. Neither longer prompt
 qualified for comparing the tree. Keep raw speed separate
 from demonstrated useful context length.
 
-[F250] will compare opening many branches early with opening them later at the same number of total splits and rounds.
+[F250] **Spend more splits early and reconsider siblings.**
+At 8× width, opening 32, 32, 16, 16, 8, 8, 8, 8 groups
+in successive rounds gave 199 and 204 wins versus 182 and
+189 in reverse order. Keep the same number of scores and
+votes. Charge for ranking too, about 6,438 padded input
+entries per head in this implementation.
 
 [F251] will test whether opening the pooled entries containing the earlier spelling explains the gain from four paths.
 

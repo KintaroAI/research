@@ -29,20 +29,6 @@
     ]
   },
   {
-    "id": "path-order",
-    "track": "integration",
-    "title": "Does opening more branches early improve distant recall at fixed work?",
-    "hypothesis": "Compare opening many branches early with opening them later at the same number of total splits and rounds.",
-    "test": "Spend exactly 128 splits per head in eight rounds with wide early, wide late or constant batches, holding initial pooling fixed.",
-    "prerequisite": "Verify coarser coverage, prior scores at every resolution and matched branch spending.",
-    "stop": "Stop on gate or verification failure, or any run exceeding ten minutes.",
-    "cost": "Two starts, 256 stories, three resolutions on the 3090.",
-    "evidence": [
-      "F246",
-      "F242"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

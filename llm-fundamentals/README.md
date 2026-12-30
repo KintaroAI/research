@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 253 experiments listed. [F00249](00249-path-length/README.md). Native Dense lost nearly every spelling and ordinary text prediction deteriorated at both longer lengths.
+**State (2026-12-29)** · 253 experiments listed. [F00250](00250-path-order/README.md). Allowing either child to compete again and spending more splits early retained most of the recall even with much coarser initial groups.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -422,7 +422,7 @@ pip install torch numpy
 | [00247-path-stream](./00247-path-stream/) | Negative on throughput, passed fidelity | At 8K, Key4 used 40.75 MiB of persistent K/V vs Dense 64. It ran at 1.15× the matched Dense rate, short of 1.25×. Every top byte agreed with parallel Key4. |
 | [00248-path-deploy](./00248-path-deploy/) | Passed joint trained BF16 checks | Key4 won 184 and 222 of 256 vs Dense 168 and 212. It cost 0.00437 and 0.00372 fewer bits/byte at 1.26× Flash Dense throughput. Graph pools were 256 vs 174 MiB. |
 | [00249-path-length](./00249-path-length/) | Inconclusive beyond 8K | On 128 matched stories trained Dense fell from 84 and 104 wins at 8K to zero and one at both 16K and 32K. Longer tree comparisons were withheld. |
-| [00250-path-order](./00250-path-order/) | Planned | Does opening more branches early improve distant recall at fixed work? |
+| [00250-path-order](./00250-path-order/) | Passed early breadth at equal split budgets | At 8× group width and 128 splits, Broad won 199 and 204 pairs vs Late 182 and 189. At 16× Broad retained 190 and 197. |
 | [00251-path-hit](./00251-path-hit/) | Planned | Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts? |
 | [00252-path-position](./00252-path-position/) | Planned | Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests? |
 
