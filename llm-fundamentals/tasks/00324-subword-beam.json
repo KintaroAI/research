@@ -1,0 +1,61 @@
+{
+  "id": "subword-beam",
+  "plan": "llm-fundamentals/tasks/00324-subword-beam.md",
+  "plan_sha256": "39a28bba831b8ba358eda606f1323274b8524f0d1a0c9ba964ea2c18633f0670",
+  "setup": "Compare four index arrangements with identical beam search on F331. Charge internal nodes and leaf reads. Include exact and cost-matched flat retrieval.",
+  "claim": "Can grouping by the learned address recover half the ten nearest alternatives at 102 vector scores instead of 384?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Match the frozen F331 neighborhood scores."
+    },
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Keep same-word exclusions out of routing."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "perfect",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Validate ideal and constant encoders."
+    },
+    {
+      "metric": "errors",
+      "group": "cluster",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Known clusters and deliberately wrong summaries."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Check all four exhaustive traversals against flat search."
+    },
+    {
+      "metric": "errors",
+      "group": "counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify all budgets, ties and missing candidates."
+    }
+  ]
+}

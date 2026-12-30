@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F336](llm-fundamentals/00336-subword-beam/README.md) · Can grouping by the learned address recover half the ten nearest alternatives at 102 vector scores instead of 384?
+
 [F335](llm-fundamentals/00335-subword-multistep/README.md) · Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone?
 
 [F334](llm-fundamentals/00334-subword-signatures/README.md) · Can a small set of F326 symbols transfer more selectively across words than a single ID?

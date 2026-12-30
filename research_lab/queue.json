@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-beam",
+    "track": "integration",
+    "title": "Can grouping by the learned address recover half the ten nearest alternatives at 102 vector scores instead of 384?",
+    "hypothesis": "Compare grouped trees with chronological wiring on the same frozen addresses and the same search budget.",
+    "test": "Compare four index arrangements with identical beam search on F331. Charge internal nodes and leaf reads. Include exact and cost-matched flat retrieval.",
+    "prerequisite": "F331 pooled scores and all exhaustive paths must agree.",
+    "stop": "Retain half of the flat neighbors at 102 scores and keep 85% of the quality gain.",
+    "cost": "CPU only, frozen Fit dictionary.",
+    "evidence": [
+      "F328",
+      "F331"
+    ]
+  },
+  {
     "id": "subword-multistep",
     "track": "integration",
     "title": "Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone?",
