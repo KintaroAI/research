@@ -351,25 +351,39 @@ groups. Use a root as a candidate index and test opening detail.
 
 ## From subwords to summary vectors
 
-**Direction chosen, implementation open.** Use subwords at the leaves
-of the next text model. First establish a subword baseline with ordinary
-attention and verify that changing an earlier name changes the preferred
-completion. Keep the byte model for comparison. Match source passages
-and report bits per byte, tokenizer length, parameter count and time.
-Recheck that cues actually fall outside the exact window after tokenization.
+**30 December · [Subword tree results](SUBWORD_STUDY.md).**
+[F257](llm-fundamentals/00257-subword-corpus/README.md) trained
+a reversible 10,000-piece tokenizer. The [dense subword
+reader](llm-fundamentals/00258-subword-dense/README.md) passed
+the earlier-name test. We included two summary request rows
+and a 4,096-entry internal vocabulary in the tied table. A text
+prediction only scores the 10,000 text rows.
 
-**Proposed first learned summary.** Append four learned input vectors
-to a completed block of 32 subwords. Run causal attention and save
-the four output vectors at those positions. Reuse the same four input
-vectors in every block. Their outputs depend on the text. Feed these
-outputs directly to the next reader as embeddings. No new output
-vocabulary is required. This gives eight times fewer positions. Count
-bytes separately when comparing vectors with token IDs.
+**What the two extra inputs do.** Append two learned request vectors
+to a completed block. Reuse the same pair in every block. Each
+output at a request position is already a vector dependent on
+the preceding text. One can save that vector directly or use
+it to select an entry in a dictionary. The latter choice costs
+12 bits per stored index when the dictionary has 4,096 entries.
+In both cases the final target is the original sequence of subwords.
 
-Train on the continuation with the original block hidden from the
-reader, including its cache. Compare against four ordered means and
-shuffled summaries. Then try adding reconstruction of the original
-block. [AutoCompressors](https://arxiv.org/abs/2305.14788) use summary
+[F259](llm-fundamentals/00259-subword-slots/README.md) found
+that the first request carried the second half of an eight-ID
+span. Replacing it with a message from an unrelated passage
+mostly spared the first half. Averaging contextual outputs by
+ordered half worked just as well here and [better across
+levels](llm-fundamentals/00263-subword-recursion/README.md).
+A request does not come with a predefined meaning.
+
+**Still open.** The earlier proposal used four requests per
+32 subwords and a jointly trained continuation objective.
+Test such a model with the original block and KV cache hidden
+from the reader. Include four ordered means, shuffled summaries,
+a matched exact suffix, and actual stored bytes and read cost.
+[F293](llm-fundamentals/00293-subword-prefix/README.md)'s frozen
+language model with a prefix adapter missed every Mean name
+intervention. It did better after unpacking to text first.
+[AutoCompressors](https://arxiv.org/abs/2305.14788) use summary
 vectors for later prediction. [ICAE](https://arxiv.org/abs/2307.06945)
 uses reconstruction and continuation. For a tree, keep child addresses
 so a later query can still recover exact details. Disable that access
@@ -383,7 +397,18 @@ controls how many distinct symbols each slot can choose from.
 
 ## Can the main model learn a vocabulary for its own tree?
 
-**User proposal · 29 December 2026 · deferred.** Let the main
+**Partly tested on 30 December.** One Transformer did learn
+to merge and expand vector messages through several levels.
+The [hard vocabulary](llm-fundamentals/00272-subword-categorical/README.md)
+lost most of the details even when root packets differed.
+[Short search addresses](llm-fundamentals/00312-subword-widerate/README.md)
+helped retrieve related words through vector similarity.
+Identical codes alone gave little signal. Preserve this distinction
+when testing for an emergent vocabulary or grounding one in images.
+[Keeping old recordings readable](llm-fundamentals/00322-subword-backread/README.md)
+also proved possible across one change with a frozen writer.
+
+**Original proposal · 29 December 2026.** Let the main
 Transformer both write a parent token from its ordered children
 and expand a parent into those children. Repeat the same operation
 down the tree until the last expansion emits ordinary tokens.

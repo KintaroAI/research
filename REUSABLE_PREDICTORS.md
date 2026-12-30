@@ -12,12 +12,28 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F323](llm-fundamentals/00323-subword-deploy/README.md) · Opening all Eight messages recovered 372/512 names. Searching for two got 146 and hurt story loss. Providing the location gave 414.
+**30 December · [Subword study complete](SUBWORD_STUDY.md)** ·
+[Explore messages](/home/user/data/research/2026-12-30-subword/index.html)
+· [Offline guide with code](/home/user/data/research/2026-12-30-subword.zip)
 
-All 67 records are complete. Consolidate the report, offline examples and searchable methods before handing off.
+* [F321](llm-fundamentals/00321-subword-repeat/README.md) repeated
+  the copying gain. Eight random replacements per 64 training IDs,
+  copied exactly, raised clean whole-passage reads from 55.37% to 91.02%.
+  Two FP16 vectors cost 1,024 bytes versus 112 for packed text.
+* [F322](llm-fundamentals/00322-subword-backread/README.md) recovered
+  8,733 of 8,747 old eight-ID phrases absent from the original training
+  stream after practicing an old writer on current inputs. The reverse failed.
+* [F323](llm-fundamentals/00323-subword-deploy/README.md) reopened all
+  eight improved roots and followed 372/512 name changes versus 374 with
+  full text. Searching for two gave 146 and hurt ordinary loss. Providing
+  the location gave 414. Even exact text at the searched locations gave 149.
 
-Keep the closed exam sealed. Count positions and bits separately.
+**Next test** · Preserve a recent suffix and spend the remaining reader
+positions on either the next local block or an older exact block selected
+by a compact address. Start with the frozen F258 reader and [F323 controls](llm-fundamentals/tasks/00311-subword-deploy.md).
+Balance clue locations on fresh open stories, include cases without
+useful remote evidence, measure both edited names and ordinary loss and
+count time, keys and payload. Keep the closed exam sealed.
 
 ## Context for the subword study
 
@@ -30,10 +46,11 @@ prompt throughput. [F256](llm-fundamentals/00256-path-detail/README.md)
 preserved all paired decisions on the original frozen starts with 13.28%
 of archived value bytes and exact keys. Streaming savings remain untested.
 
-**Next text model** · Use [subword tokens at the leaves](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors).
-Establish a subword Dense baseline and check paired name recall on the
-same source text before changing the summary mechanism. Learned summary
-slots and a discrete vocabulary remain separate proposals.
+**Next text model** · The [subword baseline](llm-fundamentals/00258-subword-dense/README.md)
+and [first learned tree](SUBWORD_STUDY.md) are complete. The byte tree
+retained child addresses, while the subword reconstruction tests
+hid those children. Their context lengths and speed numbers do not
+transfer directly.
 
 **Byte-model follow-up** · [F254](llm-fundamentals/00254-path-learn/README.md) recovered
 only 3 and 6 of 128 names at 16K and hurt 8K loss. Freeze F248's original

@@ -14,6 +14,7 @@ Use `./research experiment F94` to locate a report or `./research code "self-gen
 **30 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
 
 On the research machine, open `~/data/00-START-HERE.html` for the interactive collection.
+[Explore the summary tree](/home/user/data/research/2026-12-30-subword/index.html) or [read the findings](SUBWORD_STUDY.md).
 The [December 28 guide](/home/user/data/research/2026-12-28/morning.html) follows a new specialist through training and tests what it remembers.
 [Browse all 90 reports and demos](/home/user/data/research/2026-12-28/reports.html) for C56–112 and F106–138 or [download the offline collection](/home/user/data/research/2026-12-28.zip).
 
@@ -24,7 +25,7 @@ The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and 
 
 ## Find a tool
 
-150 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+158 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -34,6 +35,7 @@ For example, [V100] opens experiment `vm-00100`.
 | Which sensors belong together when their coordinates are unknown? | [Sorting signals](#sorting-signals) |
 | How do neighborhoods become stable groups with useful outputs? | [Clustering and local competition](#clustering-and-local-competition) |
 | How can small cells learn different rules, exchange information and abandon a shortcut? | [Learning with neighboring cells](#learning-with-neighboring-cells) |
+| Can a summary keep both details and meaning? | [Copying](#practicing-unpredictable-symbols) · [Storage](#pricing-a-discrete-memory-tree) · [Old messages](#reading-messages-after-the-writer-changes) · [Related words](#finding-related-words-across-stories) · [Who did what](#testing-who-did-what-to-whom) |
 | How do I reopen distant details without scanning every token? | [Searching a tree of past tokens](#searching-a-tree-of-past-tokens) |
 | What changes if I restrict connections, mix tokens or change the loss? | [Transformer fundamentals](#transformer-fundamentals) |
 | How much language memory do counts, tiny experts and shared representations buy? | [Predicting text with limited memory](#predicting-text-with-limited-memory) |
@@ -2095,12 +2097,6 @@ damaged the last four tokens. Reversing slot order preserved
 98.10% for contextual means. Both cost 1,024 bytes for 16 bytes
 of IDs. The three-byte pair collapsed to a constant.
 
-[F260] **Use a reversed event as the distractor.** Both continuous
-channels unpacked all 4,216 transfer clauses exactly. Each picked
-the right event on all same-order comparisons and the wrong one
-on every reversed-order comparison. A position-matching control
-did the same. Split by word order before interpreting neighbors.
-
 [F261] **Separate a better start from a better objective.** With
 a trained language prior the original hard pair stayed active and
 recovered 35.91% of tokens. Both continuous methods still missed
@@ -2127,16 +2123,145 @@ G1 at three bytes recovered 6.62% of whole spans. G4 had no
 conflicting packets on this panel but directly unpacked only 14.90%
 of the controlled F260 transfer events.
 
-[F265] **Predict a consequence to choose what to reopen.** A small map
-of fixed detail to a simulated return made all 4,216 opposite-order
-queries pick the right event. Predicting the same futures in name
-order missed every one. Check changed donor, recipient and object
-separately. The simulator supplied indirect role supervision.
+[F279] **Score a deep tree by frequency.** A single 1,024-byte root
+restored 71.24% of 256 subwords including 87.62% of the frequent
+100 and 40.71% of everything else. First expansion cosine was
+0.965. No complete passages survived.
+
+[F311] **Split by phrase exposure.** Of 16,384 short test windows,
+46.61% occurred in training. Among absent phrases G4 scored
+51.26% exact and Mean 96.91%. The 64- and 256-ID passages
+had zero full matches. Count lost perfect answers alongside gains.
+
+### Pricing a discrete memory tree
+
+[Study](SUBWORD_STUDY.md#pricing-a-discrete-memory-tree) · Unique packets can still lose detail. Ordinary lossless codes were cheaper than the corrected neural record in F282.
 
 [F266] **Count bits at each edge.** Rounding Mean once to four bits per
 number kept 93.56% of subwords. Rounding every edge left 60.73%.
 All 2,048 one-bit roots were distinct, yet only 10.05% of tokens
 survived root rounding. Train through the deployed channel.
+
+[F270] **Train through the actual wire.** At 64 bytes F270 raised
+64-token recovery from 10.05% to 69.86% with no exact blocks.
+Ramping the rounding made little difference. The 128-byte arm
+got 91.78% of IDs but only 4.00% of passages.
+
+[F272] **Protect the starting alphabet.** Shared end-to-end categorical
+training reduced held-out leaf accuracy from 93.90% to 29.45%.
+Recovering 32.07% of immediate leaf symbols gave only 0.043%
+intact child packets. Check preclip norms, near-tied dictionary
+vectors and a copy baseline using the undamaged starting model.
+
+[F274] **Check child recovery separately.** F274 froze the leaf and
+dictionary at 93.90% recovery. No complete packets survived parent
+decoding. All 2,048 roots were different. Keeping one genuine
+leaf instead still beat the learned parent at all larger spans.
+
+[F280] **Measure whole-span survival.** At 96 bytes for 64 subwords,
+85.45% of IDs and only six of 2,048 complete spans survived.
+Another seven bytes for ternary levels gained 0.49 points. Both
+used distinct packets throughout.
+
+[F282] **Charge for repair.** The 64-byte sign root with a mismatch mask,
+corrections and direct fallback used 107.93 bytes per passage.
+Base-10,000 took 107.01 and Huffman 76.70. Corrections assume
+exact replay of the original reader.
+
+[F291] **Match hard channels by transmitted bits.** Learning
+64 grouped IDs per 64 subwords beat matched scalar rounding
+by 0.55 points but still reached only 86.06% at 96 bytes.
+All fields varied. Fourteen of 2,048 texts survived exactly.
+
+[F298] **Charge every rounding step.** Under the same root budget
+of 96 bytes per 64 subwords, trained root-only rounding gave
+85.45%, hard writes 70.49% and hard writes and expansions
+60.20%. No exact children emerged from the last path.
+
+[F305] **Check the original at every rewrite.** Mean had 1,025
+stable errors among 2,048 passages. Hybrid drifted to 73.65%
+and Edges to 22.28% over 16 passes. Keep an exact original
+for critical words even when successive copies agree.
+
+[F319] **Recheck the gain after quantization.** Starting
+F291 from Eight gave 86.55% correct IDs at 96 bytes, up
+0.49 points. Only 12/2,048 entire passages survived.
+All 2,048 root packets differed.
+
+### Practicing unpredictable symbols
+
+[Study](SUBWORD_STUDY.md#practicing-unpredictable-symbols) · An old recording can become unreadable even if every target remains writable. Gains can reflect frequency, missing context or an easier route to copying.
+
+[F292] **Count types as well as tokens.** Test whether familiar IDs
+are still readable in at least 24 of 32 fixed placements. F263
+Mean lost 810 of 5,281 eligible IDs completely. Real stories
+confirmed 763 of 776 represented losses. Test at the original
+leaf before blaming the deeper decoder.
+
+[F295] **Intervene on both sides of a tied table separately.** Restoring
+all old rows after learning destroyed ordinary readback. Restoring
+only input lengths fixed 22 markers and broke 68. Preventing drift
+during training is a different intervention.
+
+[F296] **Include infrequent inputs in reconstruction practice.**
+Replacing one subword in 64 on both sides cut losses from 813
+to 274 and raised exact passage reading from 49.95% to 57.08%.
+Freezing the text table preserved more words at eight but
+only 21.34% of complete passages.
+
+[F314] **Practice copying unpredictable symbols.** Four and eight
+random IDs per 64 improved exact clean reconstruction from
+49.95% to 80.52% and 89.99%. Both eliminated the 813 primary
+losses. Neither read even 1% of old leaf markers. Test both
+versions of the wire.
+
+[F321] **Repeat the change with different passages.** A
+second identically initialized pair got 1,134/2,048 complete
+passages without substitutions and 1,864 with eight. Both
+copied the changed text. Their starting leaf checkpoint,
+corpus and tokenizer were shared with the earlier experiment.
+
+### Reading messages after the writer changes
+
+[Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
+
+[F288] **Edit a frozen packet.** Add a paired difference from other
+sentences and demand exact readback including the other seven words.
+F259 transferred all same-position edits. Moving positions nearly
+eliminated the effect. F263 lost Kate on every example before editing.
+
+[F289] **Teach the live reader two formats.** Send current text
+through both the live writer and a frozen copy. When learning
+synopsis search, accuracy on old packets rose from 33.82% with
+current-only practice to 98.63%. New packets read at 97.23%.
+Check both directions and full passages.
+
+[F317] **Recheck edits across versions.** After fixing F288’s
+missing-name problem, Uniform accepted 99.57% of its own
+noun changes but 3.20% of old changes. Freeze kept 48.83%
+of old changes. Neither read any entire old sentence.
+
+[F318] **Check the conversion on archived bytes.** A map trained
+on 16,384 unrelated pairs transferred zero exact edits into Uniform.
+Rigid transfer to Freeze reached 76.02% edits but only 0.12% exact
+sentences. Direction agreement alone is insufficient.
+
+[F320] **Keep the original writer for practice.** Encode each
+new training block with the old writer as well. Give the
+same live leaf reader both formats. Old markers rose from
+36/7,808 to 7,727 with no experience log. A frozen model,
+extra training work and 56 fewer exact passages were costs.
+
+[F322] **Cross old and new writers in both directions.**
+On 8,747 eight-ID phrases absent from the original training
+stream, Dual decoded 8,733 original recordings. Old decoded
+8,477 of those but zero from Dual. Eight read none from Old.
+A versatile newer reader need not preserve the old coordinate
+system.
+
+### Finding related words across stories
+
+[Study](SUBWORD_STUDY.md#finding-related-words-across-stories) · Familiar words can give high accuracy without event understanding. Check exact excerpt overlap as well as document overlap.
 
 [F267] **Test neighborhoods across words and positions.** All continuous
 models unpacked every animal and action in a designed gallery.
@@ -2155,10 +2280,64 @@ only 25.59% of the time. The stricter blinded subset reached
 23.75% against 25% chance. Use uniform choice and report decoded
 success independently of the chosen address.
 
-[F270] **Train through the actual wire.** At 64 bytes F270 raised
-64-token recovery from 10.05% to 69.86% with no exact blocks.
-Ramping the rounding made little difference. The 128-byte arm
-got 91.78% of IDs but only 4.00% of passages.
+[F273] **Score predictive skill and search separately.** Predicting
+the next two slots on ordinary adjacent spans won 56.92% of
+four-way continuation choices. Animal retrieval tied the raw
+message at 25.59%. The shuffled-target control retained 8,113
+distinct keys but only 0.0000066 centered variance.
+
+[F277] **Separate temporal discrimination from meaning.** Symmetric
+contrast lifted four-way successor choice to 75.98%, including
+73.53% on pairs with no shared IDs. Natural animal search stayed
+at chance. Count variance too. Rotated training collapsed toward
+a constant with 8,113 distinct messages.
+
+[F290] **Find related words across changed contexts.** Move the
+target, remove shared stems and require a different animal word. Next
+got 60.42% against 25% chance on four word pairs. Check concentration
+too. A 3-byte key got 50.89% but gave 11.01% the same packet.
+
+[F299] **Pair adjacent text without labels.** The next 16 IDs helped
+a key match dog to puppy across unrelated contexts. Four-way choices
+reached 49.70% against 28.27% with rotated partners. Distracting names
+reversed that advantage. Practice reading both old and current writes
+to keep over 97% token fidelity.
+
+[F309] **Search actual training windows.** Distinct stories and
+disjoint content stems still admitted 25/768 exact 16-ID
+matches. Two also matched the adaptation passages. Reject
+the panel before scoring and resample without model feedback.
+
+[F310] **Check broader word neighborhoods.** Adjacent reached
+26.30% versus 17.58% with neutral words. Synopsis led at
+34.90% yet returned no full snippets. Both achieved 26.43%
+joint selection and exact text using the same stored root.
+
+[F313] **Repeat overlap checks after replacement.** Three rounds
+were needed under fixed word and position constraints.
+Twenty-eight distinct training windows accounted for 224
+candidates. Keep all selection independent of reader scores.
+
+[F315] **Check whether counts already explain related-word search.**
+A positive PMI table scored 27.86% against 26.30% for Adjacent.
+The gap includes zero. Counts used 80,000 bytes per excerpt.
+Knowing the relevant position raised count accuracy to 65.89%.
+
+### Testing who did what to whom
+
+[Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
+
+[F260] **Use a reversed event as the distractor.** Both continuous
+channels unpacked all 4,216 transfer clauses exactly. Each picked
+the right event on all same-order comparisons and the wrong one
+on every reversed-order comparison. A position-matching control
+did the same. Split by word order before interpreting neighbors.
+
+[F265] **Predict a consequence to choose what to reopen.** A small map
+of fixed detail to a simulated return made all 4,216 opposite-order
+queries pick the right event. Predicting the same futures in name
+order missed every one. Check changed donor, recipient and object
+separately. The simulator supplied indirect role supervision.
 
 [F271] **Challenge a learned search key with a full gallery.** The F265
 return key found 4,224/4,224 new-name events in familiar grammar
@@ -2166,22 +2345,35 @@ even though only 2,121 predicted returns decoded exactly. With the
 recipient immediately after “gave”, it found 0/2,112 on either
 actor panel. Isolate each role and change the sentence pattern.
 
-[F272] **Protect the starting alphabet.** Shared end-to-end categorical
-training reduced held-out leaf accuracy from 93.90% to 29.45%.
-Recovering 32.07% of immediate leaf symbols gave only 0.043%
-intact child packets. Check preclip norms, near-tied dictionary
-vectors and a copy baseline using the undamaged starting model.
+[F285] **Cross the noun and the relation.** Offer a wrong object,
+a reversed transfer and both. Reverse the order of mentions independently.
+Synopsis matched the object 80.44% of the time but the roles only
+49.87%. Test the detail reader separately from similarity.
 
-[F273] **Score predictive skill and search separately.** Predicting
-the next two slots on ordinary adjacent spans won 56.92% of
-four-way continuation choices. Animal retrieval tied the raw
-message at 25.59%. The shuffled-target control retained 8,113
-distinct keys but only 0.0000066 centered variance.
+[F297] **Check where a probe works.** Withhold both people and
+two locations when fitting a role comparison. The F263 readout got
+97% on an isolated event and 68.97% on a full passage. At unseen
+locations that latter score fell to 50.23%.
 
-[F274] **Check child recovery separately.** F274 froze the leaf and
-dictionary at 93.90% recovery. No complete packets survived parent
-decoding. All 2,048 roots were different. Keeping one genuine
-leaf instead still beat the learned parent at all larger spans.
+[F300] **Reuse a local readout after expansion.** Compare its
+child scores before taking a decision. Held-location accuracy rose
+from 50.23% to 68.49%, while seen positions regressed. Check both
+directions because identical candidate backgrounds cancel only one way.
+
+[F302] **Check relational access after improving names.** One uniform
+replacement per 64 more than doubled readable handoffs to
+34.93%. Matching roles after expanding the root stayed near
+68%. Assigning both queries together helps under an extra
+one-to-one matching assumption.
+
+[F316] **Test copied names and relations separately.** Four random
+substitutions raised ordinary role selection from 67.90% to 78.07%
+with a refitted readout. The old readout got 50.85%. Two queries
+with a one-to-one constraint got 99.77%, a different task.
+
+### Training a search key on paired text
+
+[Study](SUBWORD_STUDY.md#training-a-search-key-on-paired-text) · Teacher-written synopses and curated pairs supply information unavailable on a raw stream.
 
 [F275] **Count the hard cases before running a reader.** Shared stems
 alone solved 98.37% of ordinary four-way synopsis searches. Against
@@ -2193,36 +2385,15 @@ Mean recovered 98.85% of passage IDs but opened search got 53.42%.
 Original children got 53.91%. Reconstructing the text for lexical
 search worked on ordinary episodes where exact words sufficed.
 
-[F277] **Separate temporal discrimination from meaning.** Symmetric
-contrast lifted four-way successor choice to 75.98%, including
-73.53% on pairs with no shared IDs. Natural animal search stayed
-at chance. Count variance too. Rotated training collapsed toward
-a constant with 8,113 distinct messages.
-
 [F278] **Use the 128 matched groups.** F278 reached the full quota by
 adding three sources. Trigrams alone got 61.04% against an equally
 overlapping rival. Prefer paired gains over lexical baselines and
 report the 668 exact-word decisions as a subset.
 
-[F279] **Score a deep tree by frequency.** A single 1,024-byte root
-restored 71.24% of 256 subwords including 87.62% of the frequent
-100 and 40.71% of everything else. First expansion cosine was
-0.965. No complete passages survived.
-
-[F280] **Measure whole-span survival.** At 96 bytes for 64 subwords,
-85.45% of IDs and only six of 2,048 complete spans survived.
-Another seven bytes for ternary levels gained 0.49 points. Both
-used distinct packets throughout.
-
 [F281] **Hold the passage fixed.** F281 provides 262,144 training
 passages for comparing continuation and explicit synopsis supervision.
 Every batch shares a hero. Word-ID cosine alone got 52.06% versus
 78.60% on the reserved pairs. Compare on a common downstream test.
-
-[F282] **Charge for repair.** The 64-byte sign root with a mismatch mask,
-corrections and direct fallback used 107.93 bytes per passage.
-Base-10,000 took 107.01 and Huffman 76.70. Corrections assume
-exact replay of the original reader.
 
 [F283] **Separate search and restoration.** On frozen roots a synopsis
 key gained 9.57 points over Raw and 6.64 over the next-span key.
@@ -2234,100 +2405,14 @@ synopses pushed hard matching to 67.29% versus trigrams at 61.04%.
 New roots recovered 0.58% of IDs, old ones 14.41% in the updated
 reader. Even shifted training destroyed detail.
 
-[F285] **Cross the noun and the relation.** Offer a wrong object,
-a reversed transfer and both. Reverse the order of mentions independently.
-Synopsis matched the object 80.44% of the time but the roles only
-49.87%. Test the detail reader separately from similarity.
+### Searching and reopening compact records
+
+[Study](SUBWORD_STUDY.md#searching-and-reopening-compact-records) · A compressed address cannot recover details by itself. Choosing the right class in a small gallery does not ensure scalable lookup.
 
 [F286] **Quantize the address separately.** Store both sides as
 actual bytes. With 48 bytes the fitted key passed at 65.23% on matched rivals.
 Random signs reached 66.94%. Count the shared 4 MiB dictionary and
 separate detail store. Compare actual decisions as well as similarity.
-
-[F287] **Keep the recent suffix as a baseline.** Replacing the last
-eight decoded IDs with real text improved future loss by 0.262 bits.
-The 110-byte result still trailed the 109-byte exact suffix by 0.158
-bits per subword.
-
-[F288] **Edit a frozen packet.** Add a paired difference from other
-sentences and demand exact readback including the other seven words.
-F259 transferred all same-position edits. Moving positions nearly
-eliminated the effect. F263 lost Kate on every example before editing.
-
-[F289] **Teach the live reader two formats.** Send current text
-through both the live writer and a frozen copy. When learning
-synopsis search, accuracy on old packets rose from 33.82% with
-current-only practice to 98.63%. New packets read at 97.23%.
-Check both directions and full passages.
-
-[F290] **Find related words across changed contexts.** Move the
-target, remove shared stems and require a different animal word. Next
-got 60.42% against 25% chance on four word pairs. Check concentration
-too. A 3-byte key got 50.89% but gave 11.01% the same packet.
-
-[F291] **Match hard channels by transmitted bits.** Learning
-64 grouped IDs per 64 subwords beat matched scalar rounding
-by 0.55 points but still reached only 86.06% at 96 bytes.
-All fields varied. Fourteen of 2,048 texts survived exactly.
-
-[F292] **Count types as well as tokens.** Test whether familiar IDs
-are still readable in at least 24 of 32 fixed placements. F263
-Mean lost 810 of 5,281 eligible IDs completely. Real stories
-confirmed 763 of 776 represented losses. Test at the original
-leaf before blaming the deeper decoder.
-
-[F293] **Check a compressed prefix with paired edits.** A change in
-every single message gave zero of 512 correct two-way name changes
-through a trained adapter. Reopening the same messages as text gave
-333. Compare recent real text at equal positions and at equal bytes.
-
-[F294] **Rank optional detail by expected mistakes.** After an existing
-root read, fetching the least certain quarter won 1.59 points over
-uniform. From scratch two half packets gave 92.46% against 79.60%
-for root plus quarter. Charge the initial read.
-
-[F295] **Intervene on both sides of a tied table separately.** Restoring
-all old rows after learning destroyed ordinary readback. Restoring
-only input lengths fixed 22 markers and broke 68. Preventing drift
-during training is a different intervention.
-
-[F296] **Include infrequent inputs in reconstruction practice.**
-Replacing one subword in 64 on both sides cut losses from 813
-to 274 and raised exact passage reading from 49.95% to 57.08%.
-Freezing the text table preserved more words at eight but
-only 21.34% of complete passages.
-
-[F297] **Check where a probe works.** Withhold both people and
-two locations when fitting a role comparison. The F263 readout got
-97% on an isolated event and 68.97% on a full passage. At unseen
-locations that latter score fell to 50.23%.
-
-[F298] **Charge every rounding step.** Under the same root budget
-of 96 bytes per 64 subwords, trained root-only rounding gave
-85.45%, hard writes 70.49% and hard writes and expansions
-60.20%. No exact children emerged from the last path.
-
-[F299] **Pair adjacent text without labels.** The next 16 IDs helped
-a key match dog to puppy across unrelated contexts. Four-way choices
-reached 49.70% against 28.27% with rotated partners. Distracting names
-reversed that advantage. Practice reading both old and current writes
-to keep over 97% token fidelity.
-
-[F300] **Reuse a local readout after expansion.** Compare its
-child scores before taking a decision. Held-location accuracy rose
-from 50.23% to 68.49%, while seen positions regressed. Check both
-directions because identical candidate backgrounds cancel only one way.
-
-[F301] **Test retrieval against a recent suffix.** Search once
-before predicting. Compare with a reader given the cue location.
-Two learned reads tied 160 recent positions at 127/512 name
-pairs and lost on text. Providing the address gave 352 pairs.
-
-[F302] **Check relational access after improving names.** One uniform
-replacement per 64 more than doubled readable handoffs to
-34.93%. Matching roles after expanding the root stayed near
-68%. Assigning both queries together helps under an extra
-one-to-one matching assumption.
 
 [F303] **Require the chosen packet to open.** On four pairs
 of animal words, Both found 167/336 correct neighbors and opened
@@ -2338,11 +2423,6 @@ intact. Compare to uniform search using the same reader.
 96-byte message located 61.33% of hard pairs. It returned
 53.74% of target passage IDs vs 43.48% from uniform choices.
 The 1,024-byte fit still returned 4.40 points more.
-
-[F305] **Check the original at every rewrite.** Mean had 1,025
-stable errors among 2,048 passages. Hybrid drifted to 73.65%
-and Edges to 22.28% over 16 passes. Keep an exact original
-for critical words even when successive copies agree.
 
 [F306] **Separate shared symbols from vector similarity.**
 Keep exact symbol matches while permuting each field dictionary.
@@ -2360,80 +2440,34 @@ close calls 54.56% of the time gave 30.47% joint retrieval against
 30.67% full. It beat a matched lottery on exact returns. The
 location advantage remained uncertain. Count extra comparisons.
 
-[F309] **Search actual training windows.** Distinct stories and
-disjoint content stems still admitted 25/768 exact 16-ID
-matches. Two also matched the adaptation passages. Reject
-the panel before scoring and resample without model feedback.
-
-[F310] **Check broader word neighborhoods.** Adjacent reached
-26.30% versus 17.58% with neutral words. Synopsis led at
-34.90% yet returned no full snippets. Both achieved 26.43%
-joint selection and exact text using the same stored root.
-
-[F311] **Split by phrase exposure.** Of 16,384 short test windows,
-46.61% occurred in training. Among absent phrases G4 scored
-51.26% exact and Mean 96.91%. The 64- and 256-ID passages
-had zero full matches. Count lost perfect answers alongside gains.
-
 [F312] **Test the meaning of short IDs by removing exact matches.**
 48-byte Synopsis scored 37.63% over eight groups. Dropping equal
 fields kept 37.37%. Counting literal matches gave 14.99%. 3 bytes
 kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
-[F313] **Repeat overlap checks after replacement.** Three rounds
-were needed under fixed word and position constraints.
-Twenty-eight distinct training windows accounted for 224
-candidates. Keep all selection independent of reader scores.
+### Reading compressed history for prediction
 
-[F314] **Practice copying unpredictable symbols.** Four and eight
-random IDs per 64 improved exact clean reconstruction from
-49.95% to 80.52% and 89.99%. Both eliminated the 813 primary
-losses. Neither read even 1% of old leaf markers. Test both
-versions of the wire.
+[Study](SUBWORD_STUDY.md#reading-compressed-history-for-prediction) · Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.
 
-[F315] **Check whether counts already explain related-word search.**
-A positive PMI table scored 27.86% against 26.30% for Adjacent.
-The gap includes zero. Counts used 80,000 bytes per excerpt.
-Knowing the relevant position raised count accuracy to 65.89%.
+[F287] **Keep the recent suffix as a baseline.** Replacing the last
+eight decoded IDs with real text improved future loss by 0.262 bits.
+The 110-byte result still trailed the 109-byte exact suffix by 0.158
+bits per subword.
 
-[F316] **Test copied names and relations separately.** Four random
-substitutions raised ordinary role selection from 67.90% to 78.07%
-with a refitted readout. The old readout got 50.85%. Two queries
-with a one-to-one constraint got 99.77%, a different task.
+[F293] **Check a compressed prefix with paired edits.** A change in
+every single message gave zero of 512 correct two-way name changes
+through a trained adapter. Reopening the same messages as text gave
+333. Compare recent real text at equal positions and at equal bytes.
 
-[F317] **Recheck edits across versions.** After fixing F288’s
-missing-name problem, Uniform accepted 99.57% of its own
-noun changes but 3.20% of old changes. Freeze kept 48.83%
-of old changes. Neither read any entire old sentence.
+[F294] **Rank optional detail by expected mistakes.** After an existing
+root read, fetching the least certain quarter won 1.59 points over
+uniform. From scratch two half packets gave 92.46% against 79.60%
+for root plus quarter. Charge the initial read.
 
-[F318] **Check the conversion on archived bytes.** A map trained
-on 16,384 unrelated pairs transferred zero exact edits into Uniform.
-Rigid transfer to Freeze reached 76.02% edits but only 0.12% exact
-sentences. Direction agreement alone is insufficient.
-
-[F319] **Recheck the gain after quantization.** Starting
-F291 from Eight gave 86.55% correct IDs at 96 bytes, up
-0.49 points. Only 12/2,048 entire passages survived.
-All 2,048 root packets differed.
-
-[F320] **Keep the original writer for practice.** Encode each
-new training block with the old writer as well. Give the
-same live leaf reader both formats. Old markers rose from
-36/7,808 to 7,727 with no experience log. A frozen model,
-extra training work and 56 fewer exact passages were costs.
-
-[F321] **Repeat the change with different passages.** A
-second identically initialized pair got 1,134/2,048 complete
-passages without substitutions and 1,864 with eight. Both
-copied the changed text. Their starting leaf checkpoint,
-corpus and tokenizer were shared with the earlier experiment.
-
-[F322] **Cross old and new writers in both directions.**
-On 8,747 eight-ID phrases absent from the original training
-stream, Dual decoded 8,733 original recordings. Old decoded
-8,477 of those but zero from Dual. Eight read none from Old.
-A versatile newer reader need not preserve the old coordinate
-system.
+[F301] **Test retrieval against a recent suffix.** Search once
+before predicting. Compare with a reader given the cue location.
+Two learned reads tied 160 recent positions at 127/512 name
+pairs and lost on text. Providing the address gave 352 pairs.
 
 [F323] **Separate address quality from information survival.**
 Opening all eight roots after improved copy training gave

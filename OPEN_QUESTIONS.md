@@ -1202,6 +1202,16 @@ persistent keys and values at 8K still needs a measured counterpart.
 **29 December 2026.** [F260](llm-fundamentals/00260-subword-events/README.md)
 showed that reconstruction and ordinary cosine come apart. Starting with language weights is one test. Compare a separate role-sensitive readout with the original vectors, then transfer to unseen names and predicates.
 
+**Partial answer, 30 December.**
+[F261](llm-fundamentals/00261-subword-prior/README.md) still
+preferred the reversed event with a language-model start.
+[F316](llm-fundamentals/00316-subword-doseroles/README.md)
+read handoff direction at 78.07% with a supervised readout on
+the improved copier. Use unfamiliar grammar next and give the same
+word two senses. Keep the alternative actors balanced and check
+both fresh and frozen readouts. Include [word counts](llm-fundamentals/00315-subword-countwords/README.md)
+on the category test.
+
 ## How long does preserving a reader last?
 
 **30 December 2026.** [F322](llm-fundamentals/00322-subword-backread/README.md)
