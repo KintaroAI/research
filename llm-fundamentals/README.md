@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 333 experiments listed. [F00327](00327-subword-sibling/README.md). Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%.
+**State (2026-12-30)** · 334 experiments listed. [F00327](00327-subword-sibling/README.md). Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -507,6 +507,7 @@ pip install torch numpy
 | [00330-subword-referent](./00330-subword-referent/) | Negative | Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%. |
 | [00331-subword-neighborhood](./00331-subword-neighborhood/) | Positive | Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%. |
 | [00332-subword-align](./00332-subword-align/) | Planned | Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages? |
+| [00333-subword-wordindex](./00333-subword-wordindex/) | Planned | Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

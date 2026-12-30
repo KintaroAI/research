@@ -2495,6 +2495,8 @@ per target than the selected two read via Eight.
 
 [F329] used the frozen next-token probabilities over words unique to each record. In 768 continuous histories with a guaranteed earlier mention this found 87.89% and saved 0.221 bits over the strongest cheap rule. On [F325] just reading the story start won 318/384 name pairs, better than the 204 from probabilities. On unrelated stories the probability selector cost 0.023 extra bits. Keep the boundary and no-clue checks.
 
+[F333] will bound index probes and permit declining to retrieve when a forecast gives weak evidence.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4559,7 +4561,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **976 numbered reports**. The 431 recent records include replications,
+As of 2026-12-30 the toolbox links all **977 numbered reports**. The 432 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4567,7 +4569,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 333 | [F22]–[F332] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 334 | [F22]–[F333] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5066,6 +5068,7 @@ Run `./research check` after editing.
 [F330]: llm-fundamentals/00330-subword-referent/README.md
 [F331]: llm-fundamentals/00331-subword-neighborhood/README.md
 [F332]: llm-fundamentals/00332-subword-align/README.md
+[F333]: llm-fundamentals/00333-subword-wordindex/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
