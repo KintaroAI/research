@@ -35,7 +35,11 @@ def inputs(root):
     for key, value in previous.task.describe(before).items():
         assert result[key] == value
     prior_wins = task.win(previous.task.selected(before, 'Tree', 'Walk', 'Soft', False))
-    assert prior_wins.sum() == 53 and (prior_wins & ~task.win(before['Recent'])).sum() == 46
+    # F400 won 46 older examples and one extra near example missed by Recent.
+    recent = task.win(before['Recent'])
+    assert prior_wins.sum() == 53 and (prior_wins & recent).sum() == 6
+    assert (prior_wins & (cue < 128)).sum() == 46
+    eq(np.flatnonzero(prior_wins & ~recent & (cue >= 128)), [63])
 
     # F400 reserved F376 fillers 768 and 769 for padding after the 256 pilot rows.
     width = root/'exp_00376/001_width'

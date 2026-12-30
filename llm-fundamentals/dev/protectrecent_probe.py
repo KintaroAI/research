@@ -96,7 +96,7 @@ def describe(a):
 
     result = {k: counts(win(a[k])) for k in ('Recent', 'Located', 'Full', 'Suffix')}
     recent, earlier = win(a['Recent']), a['OldTreeWalk']
-    sought = earlier & ~recent
+    sought = earlier & ~near
     assert counts(recent) == [116, 0, 0] and counts(sought) == [0, 24, 22]
     result['F400'] = counts(earlier)
     tests, soft = {}, {}

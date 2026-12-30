@@ -71,7 +71,8 @@ def main(out, root):
     pos = a['cue']//64
     eq(np.bincount(pos), [128, 128, 128])
     recent = wins(a['Recent'])
-    sought = a['OldTreeWalk'] & ~recent
+    sought = a['OldTreeWalk'] & (pos < 2)
+    assert (a['OldTreeWalk'] & ~recent).sum() == 47 and (recent & ~a['OldTreeWalk']).sum() == 110
     assert recent.sum() == 116 and sought.sum() == 46 and np.all(pos[sought] < 2)
     idx = np.arange(384)
     target = np.full(384, -2, int)
