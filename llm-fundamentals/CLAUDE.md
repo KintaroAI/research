@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00359 · Ordered put four adjacent pieces in order 33.11% of the time. Split reached 56.73% but fell to 6.15% across gaps and 8.89% for sentence openings. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00364 · Re-encoding recovered text found 57.82% of known excerpts against 16.81% from reopened messages. Teaching one projection the original key reached 43.33%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -514,6 +514,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F360](00360-subword-longrecall/README.md) Use make test prepare preflight, run and verify. Check both banks and the 47 excluded shards. Include the full time to price and use four reads.
 
 [F359](00359-subword-ordering/README.md) Run make test preflight, run and verify. Feed no positions to the predictor. Retain all 24 permutations, the separate sentence panel and validation-only normalization.
+
+[F364](00364-subword-reencode/README.md) Use make test preflight, run and verify. Compare latent, re-encoded and original child keys. Score all candidates for intact and damaged examples.
 
 ## Build & Test Commands
 

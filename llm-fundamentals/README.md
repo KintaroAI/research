@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 367 experiments listed. [F00359](00359-subword-ordering/README.md). Ordered put four adjacent pieces in order 33.11% of the time. Split reached 56.73% but fell to 6.15% across gaps and 8.89% for sentence openings.
+**State (2026-12-30)** · 367 experiments listed. [F00364](00364-subword-reencode/README.md). Re-encoding recovered text found 57.82% of known excerpts against 16.81% from reopened messages. Teaching one projection the original key reached 43.33%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -538,7 +538,7 @@ pip install torch numpy
 | [00361-subword-shortcut](./00361-subword-shortcut/) | Positive | A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%. |
 | [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |
 | [00363-subword-homographs](./00363-subword-homographs/) | Planned | Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help? |
-| [00364-subword-reencode](./00364-subword-reencode/) | Planned | Does recovering text and re-encoding it restore the search behavior of the original child keys? |
+| [00364-subword-reencode](./00364-subword-reencode/) | Positive | With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%. |
 | [00365-subword-prekeys](./00365-subword-prekeys/) | Planned | Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption? |
 | [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
 

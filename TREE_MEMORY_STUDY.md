@@ -95,3 +95,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F360](llm-fundamentals/00360-subword-longrecall/README.md) · With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less.
 
 * [F359](llm-fundamentals/00359-subword-ordering/README.md) · Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar.
+
+* [F364](llm-fundamentals/00364-subword-reencode/README.md) · With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%.

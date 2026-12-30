@@ -2369,7 +2369,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F363] will test words with multiple meanings without changing spelling or relative position.
 
-[F364] will compare re-encoding and direct distillation against the original average child key.
+[F364] re-encoded the recovered words. Parent search rose from 16.81% to 57.82%, even though 7,399 of 8,192 parents already had every word. Predicting original keys from a parent reached 43.33%. Test the address separately from the words.
 
 [F366] will train with hidden intervals and test both local and nonlocal fragment order.
 

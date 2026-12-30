@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F366](llm-fundamentals/00366-subword-distance/README.md) · Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F359](llm-fundamentals/00359-subword-ordering/README.md) · Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar.
+[F364](llm-fundamentals/00364-subword-reencode/README.md) · With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%.
 
-Test practice across gaps. Preserve the touching control, copying, word retrieval and teacher-free inference.
+Check whether better addresses help delayed story retrieval. Test gaps in story order alongside copying and matched noun groups.
 
 Open work in `/tmp/tree2-1230`
 
 [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F363](llm-fundamentals/00363-subword-homographs/README.md)
-[F364](llm-fundamentals/00364-subword-reencode/README.md) · [F365](llm-fundamentals/00365-subword-prekeys/README.md)
+[F365](llm-fundamentals/00365-subword-prekeys/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

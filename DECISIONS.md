@@ -2151,3 +2151,8 @@ raised independent recognition of the preceding and following passages to 86.93%
 
 **30 December 2026.** [F359](llm-fundamentals/00359-subword-ordering/README.md)
 found that the same model can solve 56.73% of complete four-piece orders with neighboring pieces and only 6.15% when 16 subwords are hidden between them. Include gaps and sentence openings, and separate student-only inference from training with a teacher.
+
+## Check the search key even when every word survives
+
+**30 December 2026.** [F364](llm-fundamentals/00364-subword-reencode/README.md)
+found a 41-point change in exact-excerpt lookup just by re-encoding the recovered text. Preserve original addresses when possible. Test later queries independently of address reconstruction.
