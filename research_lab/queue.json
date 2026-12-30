@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-dictionary",
+    "track": "integration",
+    "title": "Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes?",
+    "hypothesis": "Compare learned symbol dictionaries with fixed dictionaries and scalar quantization at 96 bytes.",
+    "test": "Relearn the F263 root at 96 bytes with matched Hybrid, fixed and trainable grouped 4,096-way dictionaries.",
+    "prerequisite": "Match F263 and first packet decisions.",
+    "stop": "Stop on packet, audit or replay discrepancies.",
+    "cost": "Three matched 40k fits on a 3090.",
+    "evidence": [
+      "F263",
+      "F264",
+      "F270",
+      "F280"
+    ]
+  },
+  {
     "id": "subword-neighbors",
     "track": "integration",
     "title": "Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions?",

@@ -1,0 +1,85 @@
+{
+  "id": "subword-dictionary",
+  "plan": "llm-fundamentals/tasks/00279-subword-dictionary.md",
+  "plan_sha256": "d1fbd6d649670da032e4e4d838c06b11a825776eaacc4d0a6e5d78bdc641af93",
+  "setup": "Relearn the F263 root at 96 bytes with matched Hybrid, fixed and trainable grouped 4,096-way dictionaries.",
+  "claim": "Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Reproduce F263 report decisions on this card."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40000,
+      "reason": "Match F270 order and rates."
+    },
+    {
+      "metric": "errors",
+      "group": "initial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Identical initial dictionary reads."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "indices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Round trips and tie handling."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Replacement and erased inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "swap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Both slots separately."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Actual channels and independent unpackers."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Straight-through and intended dictionary gradients."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Zero and positive rates on disposable copies."
+    }
+  ]
+}

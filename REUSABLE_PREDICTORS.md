@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F291](llm-fundamentals/00291-subword-dictionary/README.md) · Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes?
+
 [F290](llm-fundamentals/00290-subword-neighbors/README.md) · Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions?
 
 [F289](llm-fundamentals/00289-subword-preserve/README.md) · Does restoring active examples while fitting synopsis search preserve both existing and newly written packets?

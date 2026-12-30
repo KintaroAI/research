@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 291 experiments listed. [F00283](00283-subword-bridge/README.md). Synopsis keys improved hard matching from 50.10% to 59.67% versus 53.03% from continuations. Trigrams reached 61.04%.
+**State (2026-12-30)** · 292 experiments listed. [F00283](00283-subword-bridge/README.md). Synopsis keys improved hard matching from 50.10% to 59.67% versus 53.03% from continuations. Trigrams reached 61.04%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -463,6 +463,7 @@ pip install torch numpy
 | [00288-subword-edits](./00288-subword-edits/) | Planned | Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID? |
 | [00289-subword-preserve](./00289-subword-preserve/) | Planned | Does restoring active examples while fitting synopsis search preserve both existing and newly written packets? |
 | [00290-subword-neighbors](./00290-subword-neighbors/) | Planned | Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions? |
+| [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
