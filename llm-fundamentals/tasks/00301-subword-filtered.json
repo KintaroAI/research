@@ -1,0 +1,77 @@
+{
+  "id": "subword-filtered",
+  "plan": "llm-fundamentals/tasks/00301-subword-filtered.md",
+  "plan_sha256": "f2053dc5fdf13f69f2c99b39d799f16e3c42576e56c5a8c4507e53e60d1a693c",
+  "setup": "Keep F309 unchanged except for cumulative global removal of exact 16-ID training matches. No model scoring.",
+  "claim": "Can the frozen schedule supply 768 valid windows with no exact training matches in at most seven replacement rounds?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify F257, F268, F278, F281 and the negative F309 archive."
+    },
+    {
+      "metric": "errors",
+      "group": "vocab",
+      "op": "==",
+      "limit": 0,
+      "min_count": 33,
+      "reason": "Single-ID markers and neutral word."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "boundary",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reject fragments and second markers."
+    },
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check exclusion and overlap detection."
+    },
+    {
+      "metric": "errors",
+      "group": "removal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Global exact exclusions, protected near match, accumulated bans and bounded stopping."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "orders",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "All word pairs and positions balanced."
+    },
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Restore every word."
+    },
+    {
+      "metric": "errors",
+      "group": "initial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 25,
+      "reason": "Recover all 25 distinct initial sequences from the archived F309 hit indices."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F313](llm-fundamentals/00313-subword-filtered/README.md) · Can the frozen schedule supply 768 valid windows with no exact training matches in at most seven replacement rounds?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F311](llm-fundamentals/00311-subword-recheck/README.md) · G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions.
 

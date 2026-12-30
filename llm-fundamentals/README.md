@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 313 experiments listed. [F00311](00311-subword-recheck/README.md). Of 16,384 short test phrases, 7,637 occurred in training. G4 recovered 51.26% of absent phrases exactly and Mean recovered 96.91%.
+**State (2026-12-30)** · 314 experiments listed. [F00311](00311-subword-recheck/README.md). Of 16,384 short test phrases, 7,637 occurred in training. G4 recovered 51.26% of absent phrases exactly and Mean recovered 96.91%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -485,6 +485,7 @@ pip install torch numpy
 | [00310-subword-breadth](./00310-subword-breadth/) | Planned | Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel? |
 | [00311-subword-recheck](./00311-subword-recheck/) | Recount passed | G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions. |
 | [00312-subword-widerate](./00312-subword-widerate/) | Planned | Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap? |
+| [00313-subword-filtered](./00313-subword-filtered/) | Planned | Can the frozen schedule supply 768 valid windows with no exact training matches in at most seven replacement rounds? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
