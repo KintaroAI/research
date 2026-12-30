@@ -2237,6 +2237,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F403] will test whether one snapshot preserves three consecutive message formats when prediction learning continues.
 
+[F411] will test two frozen snapshots at one practice root per current example.
+
 ### Reading messages after the writer changes
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
@@ -4715,7 +4717,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1054 numbered reports**. The 509 recent records include replications,
+As of 2026-12-30 the toolbox links all **1055 numbered reports**. The 510 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4723,7 +4725,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 411 | [F22]–[F410] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 412 | [F22]–[F411] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5300,6 +5302,7 @@ Run `./research check` after editing.
 [F408]: llm-fundamentals/00408-subword-payload/README.md
 [F409]: llm-fundamentals/00409-subword-keymap/README.md
 [F410]: llm-fundamentals/00410-subword-rerank/README.md
+[F411]: llm-fundamentals/00411-subword-pairpractice/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
