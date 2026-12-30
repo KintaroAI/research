@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00430 · Refusing weak mixed matches more than doubled savings to .15710 bits per subword, yet still cost .00685 without the source. Two learned slots recovered 51 hits and displaced 71 from the lexical list. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00431 · At 65,536 positions the adapted tree solved 76 of 128 name pairs if the filler came before the story, versus one Dense. Putting the same filler inside the story yielded zero wins for both. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -654,6 +654,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F428](00428-subword-peer/README.md) Freeze two separately initialized language models. Cross the mean of 15 subwords and retain the recipient’s final literal. Score before and after learning the interface.
 
 [F430](00430-subword-trust/README.md) Check eight slots against a lexical index and shifted suggestions. Calibrate the gap between the two lowest observed costs on independent missing examples. Charge wrong acceptances on paired missing queries.
+
+[F431](00431-recsa-distance/README.md) Match filler across placements and edits. Keep local evidence near the query or insert the same distractors after the evidence. Measure exact access and strict paired wins separately.
 
 ## Build & Test Commands
 

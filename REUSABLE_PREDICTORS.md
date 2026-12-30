@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F436](llm-fundamentals/00436-subword-backoff/README.md) · Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F430](llm-fundamentals/00430-subword-trust/README.md) · Compared with Recent, gating six lexical plus two learned candidates saved .15710 bits per predicted subword on adjacent continuations. Missing cost .00685, over .005. Gated lexical alone saved .16069.
+[F431](llm-fundamentals/00431-recsa-distance/README.md) · At 65,536 the tree won 76/128 when the extra stories preceded the name and zero when they interrupted the passage. Dense scored one and zero. The tree never opened the distant name in Gap.
 
-Check whether a stricter cutoff or a causal mixture with Recent protects against absent records. Require retained present gains and include both reads in the mixture cost.
+Verify training cost in F433. In F435 give Short and Long the same ordered targets before assessing interrupted and nearby evidence again.
 
 Open work in `/tmp/recsa-1230`
 
-[F431](llm-fundamentals/00431-recsa-distance/README.md) · [F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md)
-[F434](llm-fundamentals/00434-subword-lexmap/README.md) · [F435](llm-fundamentals/00435-recsa-length/README.md)
+[F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md) · [F434](llm-fundamentals/00434-subword-lexmap/README.md)
+[F435](llm-fundamentals/00435-recsa-length/README.md) · [F436](llm-fundamentals/00436-subword-backoff/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

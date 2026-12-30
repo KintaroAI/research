@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F433] will recompute the backward pass on the fused forward paths to reduce the cost of long-context training.
 
-[F431] will compare placing identical stories before or between the edited name and its later use.
+[F431] kept 76/128 tree wins against one Dense when filling before the story at 65,536. Both scored zero interrupted pairs. No answer query opened the distant name at any inserted length.
 
 [F429] found a 1.31× prefill speedup at 65,536 and 4.47–4.49× at 262,144 over FlashAttention on the 3090. Both passes were slower at 32K. The tree needed 22% more temporary allocation.
 

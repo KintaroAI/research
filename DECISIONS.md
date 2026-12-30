@@ -2181,3 +2181,8 @@ bytes and retrieval against fixed keys after every format change.
 divided practice over both frozen writers with the same number
 of exercises. If keeping only one writer across these two updates,
 prefer the first, as in [F403](llm-fundamentals/00403-subword-generations/README.md).
+
+## Separate long inputs from distant recall
+
+**30 December 2026.** [F431](llm-fundamentals/00431-recsa-distance/README.md)
+shows why prefill speed and successful local answers inside long inputs are insufficient. Pair extra text before the story with the identical text between clue and answer. Preserve the unmarked case as a stress control for explicit requests to resume.
