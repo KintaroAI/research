@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 448 experiments listed. [F00445](00445-recsa-reread/README.md). Rereading 49 selected tokens won 60/128 interrupted pairs at 4K versus 26 forcing an address or eight copying just one word. It displaced useful nearby text.
+**State (2026-12-30)** · 448 experiments listed. [F00443](00443-subword-repfold/README.md). On different open stories Regroup chose 3,183 sources against 2,575 at short gaps. At gap 96 it won 513 against 398. A last-batch sensitivity check narrowly missed the missing-source guard.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -617,7 +617,7 @@ pip install torch numpy
 | [00440-subword-courier](./00440-subword-courier/) | Planned | The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction. |
 | [00441-recsa-locate](./00441-recsa-locate/) | Learned lookup passed | Learned retrieval raised interrupted wins from 1 to 26 at 4K and from 1 to 17 at 16K. It cost eight and five intact stories. Even correct first addresses still failed often. |
 | [00442-subword-lifespan](./00442-subword-lifespan/) | Planned | Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots? |
-| [00443-subword-repfold](./00443-subword-repfold/) | Planned | Does summing adjacent keys before grouping replicate on different stories and at longer interruptions? |
+| [00443-subword-repfold](./00443-subword-repfold/) | Both registered tests passed, long missing guard narrow | Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032. |
 | [00444-recsa-index](./00444-recsa-index/) | Both gates missed | The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten. |
 | [00445-recsa-reread](./00445-recsa-reread/) | Copy missed retention, neighbors helped | Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention. |
 | [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |

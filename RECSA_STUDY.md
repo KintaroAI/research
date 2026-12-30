@@ -85,3 +85,5 @@ includes stable IDs with trainable embeddings.
 * [F444](llm-fundamentals/00444-recsa-index/README.md) · The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten.
 
 * [F445](llm-fundamentals/00445-recsa-reread/README.md) · Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention.
+
+* [F443](llm-fundamentals/00443-subword-repfold/README.md) · Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032.

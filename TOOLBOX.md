@@ -2505,7 +2505,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 [F447] will retain all 1,396 longer histories while padding both banks to full batches. Check identical paired Recent predictions and the original missing-source guards.
 
-[F443] will repeat F439 on different development stories and hold the target words fixed through a longer gap wherever enough earlier text exists.
+[F443] repeated both improvements on different open stories. Regroup won 608 more short trials and 115 more at gap 96. A sensitivity check removing partial batches left the long missing-source lower bound just below the limit.
 
 [F439] stored the sum of two normalized half keys as one FP16 vector. Ranking by it added .003139 bits saved per subword. Rebuilding the hierarchy by it added another .003615 at one key per record. On the two F432 banks, correct choices rose from 2,565 to 3,212.
 

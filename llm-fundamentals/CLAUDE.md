@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00445 · Rereading 49 selected tokens won 60/128 interrupted pairs at 4K versus 26 forcing an address or eight copying just one word. It displaced useful nearby text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00443 · On different open stories Regroup chose 3,183 sources against 2,575 at short gaps. At gap 96 it won 513 against 398. A last-batch sensitivity check narrowly missed the missing-source guard. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -676,6 +676,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F444](00444-recsa-index/README.md) Use a separate content tree for addresses and retain chronological attention for reading. Count construction, scored keys, exact retrieval and strict wins separately.
 
 [F445](00445-recsa-reread/README.md) Compare reading a selected phrase in short context against giving it a forced route. Include the retrieved word alone, a wrong passage and unchanged recent context.
+
+[F443](00443-subword-repfold/README.md) Replicate on separate story documents using exactly the same observed and future words at different gaps. Check both GPU transfer and partial batch consistency.
 
 ## Build & Test Commands
 
