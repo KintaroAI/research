@@ -2221,6 +2221,8 @@ passages without substitutions and 1,864 with eight. Both
 copied the changed text. Their starting leaf checkpoint,
 corpus and tokenizer were shared with the earlier experiment.
 
+[F324] will test whether copying random replacements still helps at 256 subwords.
+
 ### Reading messages after the writer changes
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
@@ -4541,7 +4543,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **967 numbered reports**. The 422 recent records include replications,
+As of 2026-12-30 the toolbox links all **968 numbered reports**. The 423 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4549,7 +4551,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 324 | [F22]–[F323] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 325 | [F22]–[F324] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5039,6 +5041,7 @@ Run `./research check` after editing.
 [F321]: llm-fundamentals/00321-subword-repeat/README.md
 [F322]: llm-fundamentals/00322-subword-backread/README.md
 [F323]: llm-fundamentals/00323-subword-deploy/README.md
+[F324]: llm-fundamentals/00324-subword-deepcopy/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

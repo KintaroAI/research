@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-deepcopy",
+    "track": "integration",
+    "title": "Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?",
+    "hypothesis": "Test whether copying random replacements still helps at 256 subwords.",
+    "test": "F314 Eight to F279 Deep on F257 with paired starts. Count correct subwords after five root-only expansions on clean held passages. Match F279 references.",
+    "prerequisite": "Check parent and original 64-ID reader at all supported depths on the same text.",
+    "stop": "Stop on archive mismatch, bad substitutions or reader failure.",
+    "cost": "Two 60k fits on GPU 1",
+    "evidence": [
+      "F279",
+      "F314",
+      "F321"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

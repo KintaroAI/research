@@ -12,6 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?
+
+**30 December · [Tree memory study](TREE_MEMORY_STUDY.md) in progress until 18:43 UTC.**
+Check the active plans below and the per-study logs in `/tmp/tree2-1230/<number>`.
+Run `./lab status tree2<number>` before resuming. Preserve the original archives.
+
+## Earlier subword results
+
 **30 December · [Subword study complete](SUBWORD_STUDY.md)** ·
 [Explore messages](/home/user/data/research/2026-12-30-subword/index.html)
 · [Offline guide with code](/home/user/data/research/2026-12-30-subword.zip)
@@ -28,7 +36,7 @@ do this without task names, announced switches or a human specifying how to divi
   full text. Searching for two gave 146 and hurt ordinary loss. Providing
   the location gave 414. Even exact text at the searched locations gave 149.
 
-**Next test** · Preserve a recent suffix and spend the remaining reader
+**F323 follow-up** · Preserve a recent suffix and spend the remaining reader
 positions on either the next local block or an older exact block selected
 by a compact address. Start with the frozen F258 reader and [F323 controls](llm-fundamentals/tasks/00311-subword-deploy.md).
 Balance clue locations on fresh open stories, include cases without

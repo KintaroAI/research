@@ -1,0 +1,133 @@
+{
+  "id": "subword-deepcopy",
+  "plan": "llm-fundamentals/tasks/00312-subword-deepcopy.md",
+  "plan_sha256": "f6ae97c4ec61d959fbf11aca7e8922cf97afa742f3c6996b966e1577b0be984e",
+  "setup": "F314 Eight to F279 Deep on F257 with paired starts. Count correct subwords after five root-only expansions on clean held passages. Match F279 references.",
+  "claim": "Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind all open ID splits."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match the original F314 levels on the same device."
+    },
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check the overlapping original 64-ID rows."
+    },
+    {
+      "metric": "errors",
+      "group": "quarters",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Validate exact replacement count per quarter and plain source integrity."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 480000,
+      "reason": "Use F279 starts and rates."
+    },
+    {
+      "metric": "errors",
+      "group": "unique",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Distinct held passages."
+    },
+    {
+      "metric": "errors",
+      "group": "common",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Top-100 positions."
+    },
+    {
+      "metric": "errors",
+      "group": "tail",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Other token positions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "No changed suffix can alter an earlier subtree."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Source erasure and donor replacement at each depth."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Ordered oracles and mismatched siblings."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Recover FP16 packets exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "loss",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check sampled and standalone descent losses."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Deepest loss reaches the writer through every edge."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Fresh moments and zero and positive rates."
+    }
+  ]
+}

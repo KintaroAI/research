@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 324 experiments listed. [F00323](00323-subword-deploy/README.md). Reopening every summary recovered 372/512 name changes versus 374 with full text. Two selected blocks recovered 146 versus 414 with the clue location supplied.
+**State (2026-12-30)** · 325 experiments listed. [F00323](00323-subword-deploy/README.md). Reopening every summary recovered 372/512 name changes versus 374 with full text. Two selected blocks recovered 146 versus 414 with the clue location supplied.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -498,6 +498,7 @@ pip install torch numpy
 | [00321-subword-repeat](./00321-subword-repeat/) | Copying gain repeated | A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28. |
 | [00322-subword-backread](./00322-subword-backread/) | Old phrases restored | Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s. |
 | [00323-subword-deploy](./00323-subword-deploy/) | Full read passed, search missed | Opening all Eight messages recovered 372/512 names. Searching for two got 146 and hurt story loss. Providing the location gave 414. |
+| [00324-subword-deepcopy](./00324-subword-deepcopy/) | Planned | Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,0 +1,23 @@
+# What should a tree remember, and what should it predict?
+
+**30 December 2026 · In progress · 12:43–18:43 UTC**
+
+This [follow-up to the subword experiments](SUBWORD_STUDY.md) uses TinyStories and
+the existing 10,000-subword tokenizer. The closed exam stays sealed. We measure
+four different abilities separately before combining them.
+
+* Preserve the recent suffix and compare a selected old passage against more recent
+  text at equal reader length. Include stories without an informative remote cue.
+* Test whether unpredictable training inputs protect detail at 128 and 256 subwords.
+  Escalate depth only after checking whether the child messages still work.
+* Test whether related phrases start sharing individual symbols without category
+  labels. Check lexical overlap, inactive symbols and dictionary collapse.
+* Train a tree both to reconstruct its source and to predict a missing branch in a
+  slowly updated encoder's embedding space. Check whether shuffling the missing
+  branch erases any gain and how much copy accuracy changes.
+
+The comparisons are adaptive and share several starting checkpoints. Keep address
+selection, exact recovery, memory cost and next-token quality separate. Individual
+plans define their own decision thresholds and tests before implementation.
+
+## Experiments
