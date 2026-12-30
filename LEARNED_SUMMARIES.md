@@ -348,6 +348,12 @@ has to help the reader and retain information about its source.
          t0    t1        t2    t3
 ```
 
+For a future language model, start with a learned subword vocabulary
+at the leaves, as in many text LLMs. A word can span several tokens.
+Keep the current byte reader as the baseline. Compare at matched
+source bytes and storage bits, since changing the tokenizer also
+changes the distance between mentions in tokens.
+
 Compare a reserved vocabulary of summary IDs, reuse of ordinary
 token IDs with a depth marker, and several IDs per node. Give the
 reader child order. Try a time feature separately. Keep the original
