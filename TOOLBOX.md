@@ -1758,7 +1758,11 @@ bits per byte at 1.69× Dense in a short pilot. With only a 128-byte
 lookback it took about the same time to reach 1.2811. Wider local
 attention everywhere reached 1.1744. Check recall after full training.
 
-[F214] will compare training one exact layer against the matched narrow layer with identical hierarchical context elsewhere.
+[F214] **Train a wider exact final layer and measure its reach.**
+Keep three Key layers and use four preceding 128-byte blocks at
+the end. Bridge recovered 112 and 107 medium names. Narrowing
+the trained window gave one each. Erasing lower summaries left
+110 and 105. Both got zero at gaps of 640 bytes or more on the early stories.
 
 [F215] **Ablate content and count separately.** Eight averages weighted by
 the number of old keys recovered 92.92% and 89.42% of lost text

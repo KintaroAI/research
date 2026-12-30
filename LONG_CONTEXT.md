@@ -300,3 +300,17 @@ against Dense 33 and 41. Doubling votes per band to 128 gave
 and the memory peaks much higher than Dense. The weights were
 trained with full attention. Neither training speed nor cached
 generation was measured here.
+
+### Train the final layer with a larger local window
+
+[F214](llm-fundamentals/00214-bridge-long/README.md) trained
+Bridge using three Key layers and one layer that sees four
+previous 128-byte blocks plus the current prefix. On the same
+4090 and start, training throughput was 1.70× Dense. Medium
+pairs reached 112 against Dense 97 and Narrow 4. The second
+Bridge got 107 versus Narrow 2. Reducing the window on those
+trained weights gave one pair each. Removing the lower remote summaries left
+110 and 105. The primary test passed on the first start. The
+separate test of the summaries fell short. Both Bridge readers
+scored zero at gaps of 640 bytes and above on the original
+stories. Keep a test beyond the maximum direct window.

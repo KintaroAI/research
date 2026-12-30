@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 227 experiments listed. [F00226](00226-bridge-blend/README.md). Keeping most of the local distribution saved medium answers but recovered very few distant names.
+**State (2026-12-29)** · 227 experiments listed. [F00214](00214-bridge-long/README.md). The wider final layer kept 112 and 107 medium names but zero beyond its reach on the original placements.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -386,7 +386,7 @@ pip install torch numpy
 | [00211-menu-transfer](./00211-menu-transfer/) | Negative for Early | Giving short intervals more detail in the first two layers lost to Time8. Transferred head-specific widths gained 0.0040 and 0.0067 bits per byte. |
 | [00212-prompt-retry](./00212-prompt-retry/) | Passed on request | Exact reads raised Search from 91 and 93 to 95 and 99 medium pairs. Local went from zero to 97 and 99. The request time was given. |
 | [00213-branch-bridge](./00213-branch-bridge/) | Pilot passed | Bridge reached 1.1681 bits per byte at 1.69× Dense. Narrow scored 1.2811 and Local4 1.1744 at 6,000 updates. |
-| [00214-bridge-long](./00214-bridge-long/) | Planned | Can one exact layer retain the name after 100k steps? |
+| [00214-bridge-long](./00214-bridge-long/) | Passed inside the window | Bridge trained at 1.70× Dense speed on the first start with 112 medium pairs versus Narrow 4. The second Bridge got 107 versus Narrow 2. Neither Bridge recovered a far pair. |
 | [00215-remote-votes](./00215-remote-votes/) | Missed second start | Eight count-weighted averages restored 92.92% and 89.42% of the text loss gap. Medium names survived, but just one far pair per start did. |
 | [00216-prompt-auto](./00216-prompt-auto/) | Failed ordinary text gate | After an observed capital, three exact reads raised Local from zero to 88 and 93 medium pairs. Ordinary loss rose 0.024 and 0.030 bits per byte. |
 | [00217-prompt-shift](./00217-prompt-shift/) | Failed after the shift | With the same gaps after 6,144 extra bytes, Local Ask fell from 97 and 99 medium pairs to 11 and 23. Search alone kept 119 and 118. |

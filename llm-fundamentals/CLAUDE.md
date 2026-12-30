@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00226 · Keeping most of the local distribution saved medium answers but recovered very few distant names. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00214 · The wider final layer kept 112 and 107 medium names but zero beyond its reach on the original placements. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -244,6 +244,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F225](00225-bridge-retry/README.md) tests four explicitly timed full reads in a trained wide-window layer after a long prefix.
 
 [F226](00226-bridge-blend/README.md) checks fixed probability mixtures using saved scores with no new model calls.
+
+[F214](00214-bridge-long/README.md) isolates the effect of training one exact layer with access to a larger local window.
 
 ## Build & Test Commands
 

@@ -1843,3 +1843,8 @@ trained faster and predicted ordinary bytes better with the Key hierarchy. Its t
 
 **29 December 2026.** [F226](llm-fundamentals/00226-bridge-blend/README.md)
 showed lower far spelling costs even when the full reader saw the opposite earlier spelling. Require both preferences to follow the old mention, plus a correct cost check. The tested fixed probability mixtures failed to preserve local skill and recover distant cues together.
+
+## Keep the trained exact window and test beyond it
+
+**29 December 2026.** [F214](llm-fundamentals/00214-bridge-long/README.md)
+passed the primary medium check at lower ordinary loss and higher training speed than Dense. Most of the medium result survived removing remote summaries. Recheck any proposed long-memory gain at distances beyond every exact layer and on a later prompt.

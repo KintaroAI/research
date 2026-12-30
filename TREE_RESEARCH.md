@@ -149,3 +149,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F225](llm-fundamentals/00225-bridge-retry/README.md) · Late Bridge got 125 and 121 medium pairs, zero far. Four full reads gave 27 and 25 medium, 36 and 25 far against Dense 107 and 105 far.
 
 * [F226](llm-fundamentals/00226-bridge-blend/README.md) · A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost.
+
+* [F214](llm-fundamentals/00214-bridge-long/README.md) · Bridge trained at 1.70× Dense speed on the first start with 112 medium pairs versus Narrow 4. The second Bridge got 107 versus Narrow 2. Neither Bridge recovered a far pair.

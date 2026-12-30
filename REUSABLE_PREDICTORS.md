@@ -13,13 +13,9 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F226](llm-fundamentals/00226-bridge-blend/README.md) · A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost.
+[F214](llm-fundamentals/00214-bridge-long/README.md) · Bridge trained at 1.70× Dense speed on the first start with 112 medium pairs versus Narrow 4. The second Bridge got 107 versus Narrow 2. Neither Bridge recovered a far pair.
 
-Complete the matched Narrow replication and F214 verification. After the synthesis use `./lab queue fold-placement` to check the F223 age bands on later prompts before any training.
-
-Open work, including checks in progress
-
-[F214](llm-fundamentals/00214-bridge-long/README.md)
+Consolidate F214, F223 and F225 in the five-question guide. Plan an access test with the first mention on unpredictable pages beyond the exact window.
 
 Keep [duplicate summaries](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice) separate. Leave the time-scale proposal for later.
 
