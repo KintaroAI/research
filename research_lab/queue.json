@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-unseen",
+    "track": "integration",
+    "title": "Do relative weights keep both kinds of recall on different stories and interruptions?",
+    "hypothesis": "Test relative trust and bounded lookup on the 384 other stories with new filler and cut positions.",
+    "test": "Fix the locator and reader. Score the other 384 development pairs on new interruption layouts, including shifted trust and tree selection.",
+    "prerequisite": "Verify F450 and F445, new answer isolation and tree search.",
+    "stop": "Use 90% retention, 30 paired wins over damaged controls and a separate 15-win improvement over averaging and displaced weights.",
+    "cost": "Frozen GPU 0. Four panels, both edits. No updates.",
+    "evidence": [
+      "F444",
+      "F445",
+      "F448",
+      "F450"
+    ]
+  },
+  {
     "id": "subword-runs",
     "track": "integration",
     "title": "Can online maintenance preserve static predictive savings, coverage and missing-source protection?",

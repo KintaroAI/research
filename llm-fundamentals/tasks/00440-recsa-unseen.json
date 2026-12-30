@@ -1,0 +1,61 @@
+{
+  "id": "recsa-unseen",
+  "plan": "llm-fundamentals/tasks/00440-recsa-unseen.md",
+  "plan_sha256": "93ad26c359f3ad6249117c6126d4433574c03cf59a33941569c063ffc984ec0e",
+  "setup": "Fix the locator and reader. Score the other 384 development pairs on new interruption layouts, including shifted trust and tree selection.",
+  "claim": "Do relative weights keep both kinds of recall on different stories and interruptions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind the locator, reader and historical panels."
+    },
+    {
+      "metric": "errors",
+      "group": "prompts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Check remaining story IDs, masks and placements."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "transfer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover F450 weights, F445 short scores and historical decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Verify all near and remote inputs and hidden answers."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "tree",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check beam limits, exhaustive parity and ranking."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check scaled thresholds, paired intervals and probability mixtures."
+    }
+  ]
+}
