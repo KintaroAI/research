@@ -201,20 +201,6 @@
     ]
   },
   {
-    "id": "subword-trits",
-    "track": "integration",
-    "title": "Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes?",
-    "hypothesis": "Test hard compact roots below 112 bytes per 64 IDs.",
-    "test": "From F263 Mean, train 103-byte ternary and 96-byte alternating one- and two-bit roots immediately hard for 40k updates on the F270 stream.",
-    "prerequisite": "F263 replay, F270 comparisons, canonical packing and surrogate gradients.",
-    "stop": "Stop on failed replay, nonfinite values or a command over 85 minutes.",
-    "cost": "Two 40k arms on 4090.",
-    "evidence": [
-      "F263",
-      "F270"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

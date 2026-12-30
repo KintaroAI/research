@@ -81,3 +81,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F288](llm-fundamentals/00288-subword-edits/README.md) · Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout.
 
 * [F279](llm-fundamentals/00279-subword-depth/README.md) · The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256.
+
+* [F280](llm-fundamentals/00280-subword-trits/README.md) · Hard 96 and 103-byte roots restored 85.45% and 85.94% of 64 IDs. Only 6 and 11 whole passages survived out of 2,048.

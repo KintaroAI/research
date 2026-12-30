@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 296 experiments listed. [F00279](00279-subword-depth/README.md). After 60k updates the same model read 98.31%, 92.46% and 71.24% at 64, 128 and 256 IDs. No complete root read survived.
+**State (2026-12-30)** · 296 experiments listed. [F00280](00280-subword-trits/README.md). Hybrid and Trit recovered 85.45% and 85.94% at 96 and 103 bytes. Only 6 and 11 whole blocks survived among 2,048.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -452,7 +452,7 @@ pip install torch numpy
 | [00277-subword-contrast](./00277-subword-contrast/) | Transfer failed | Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%. |
 | [00278-subword-expanded](./00278-subword-expanded/) | Qualified | The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes. |
 | [00279-subword-depth](./00279-subword-depth/) | Depth limit | The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256. |
-| [00280-subword-trits](./00280-subword-trits/) | Planned | Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes? |
+| [00280-subword-trits](./00280-subword-trits/) | Below target | Hard 96 and 103-byte roots restored 85.45% and 85.94% of 64 IDs. Only 6 and 11 whole passages survived out of 2,048. |
 | [00281-subword-matched](./00281-subword-matched/) | Qualified | The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis. |
 | [00282-subword-repair](./00282-subword-repair/) | Planned | Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block? |
 | [00283-subword-bridge](./00283-subword-bridge/) | Search below target | Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%. |

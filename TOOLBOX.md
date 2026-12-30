@@ -2209,7 +2209,10 @@ restored 71.24% of 256 subwords including 87.62% of the frequent
 100 and 40.71% of everything else. First expansion cosine was
 0.965. No complete passages survived.
 
-[F280] will test hard compact roots below 112 bytes per 64 IDs.
+[F280] **Measure whole-span survival.** At 96 bytes for 64 subwords,
+85.45% of IDs and only six of 2,048 complete spans survived.
+Another seven bytes for ternary levels gained 0.49 points. Both
+used distinct packets throughout.
 
 [F281] **Hold the passage fixed.** F281 provides 262,144 training
 passages for comparing continuation and explicit synopsis supervision.

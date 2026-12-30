@@ -12,19 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F295](llm-fundamentals/00295-subword-rowrepair/README.md) · Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F279](llm-fundamentals/00279-subword-depth/README.md) · The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256.
+[F280](llm-fundamentals/00280-subword-trits/README.md) · Hard 96 and 103-byte roots restored 85.45% and 85.94% of 64 IDs. Only 6 and 11 whole passages survived out of 2,048.
 
-Compare reopening true packets in F294 and token-specific loss in F292. Track F280, F284 and the equal-byte F291 control.
+Review F282 and F287 before deciding which messages deserve space. Check F292 for vocabulary regressions and F294 for selective opening.
 
 Open work in `/tmp/subtree-1230`
 
-[F280](llm-fundamentals/00280-subword-trits/README.md) · [F282](llm-fundamentals/00282-subword-repair/README.md) · [F284](llm-fundamentals/00284-subword-adapt/README.md)
-[F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md) · [F287](llm-fundamentals/00287-subword-context/README.md)
-[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
-[F292](llm-fundamentals/00292-subword-integrity/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md) · [F294](llm-fundamentals/00294-subword-reopen/README.md)
+[F282](llm-fundamentals/00282-subword-repair/README.md) · [F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md)
+[F286](llm-fundamentals/00286-subword-keyrate/README.md) · [F287](llm-fundamentals/00287-subword-context/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md)
+[F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F292](llm-fundamentals/00292-subword-integrity/README.md)
+[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F294](llm-fundamentals/00294-subword-reopen/README.md) · [F295](llm-fundamentals/00295-subword-rowrepair/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
