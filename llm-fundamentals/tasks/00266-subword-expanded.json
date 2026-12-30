@@ -1,0 +1,77 @@
+{
+  "id": "subword-expanded",
+  "plan": "llm-fundamentals/tasks/00266-subword-expanded.md",
+  "plan_sha256": "006b7d05df0d221b470c0f27756ea58b6b2d7fe358e60cc15f58fa2f866dd188",
+  "setup": "Expand F275 from three to six open source shards with unchanged eligibility and probes.",
+  "claim": "Can six open shards provide at least 64 episodes with mutually tied content-stem rivals?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "streams",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F146 streams and F257 packed splits."
+    },
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check full source hashes and excluded examples."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind F235, F242, F268 and F275."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check perfect, tied and permuted answer maps."
+    },
+    {
+      "metric": "errors",
+      "group": "eligibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reject a missing hero, wrong name and broken word edge."
+    },
+    {
+      "metric": "errors",
+      "group": "stems",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Enforce both directions of tied stem evidence."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect a training hit across a chunk boundary and reject a near miss."
+    },
+    {
+      "metric": "errors",
+      "group": "repeat",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect duplicate canonical stories and repeated visible words."
+    }
+  ]
+}

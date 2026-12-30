@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F278](llm-fundamentals/00278-subword-expanded/README.md) · Can six open shards provide at least 64 episodes with mutually tied content-stem rivals?
+
 [F277](llm-fundamentals/00277-subword-contrast/README.md) · Does contrast between adjacent spans improve natural word-family search?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
