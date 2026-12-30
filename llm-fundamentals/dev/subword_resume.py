@@ -13,7 +13,7 @@ import subword_suffix as old
 from subword_common import bind,digest,load,observations,write
 
 MODULES=sorted(set(core.MODULES)|set(panel.code())|{
-    'resume_probe','subword_resume','test_subword_resume','audit342'})
+    'resume_probe','subword_resume','test_subword_resume','audit333','audit342'})
 eq=np.testing.assert_array_equal
 
 
@@ -140,7 +140,10 @@ def admission(out,cfg,paths,lm,models,lex,packet,checked):
         b=rank(lm,models,lex,reference_q,{},*reindexed)
         for original,result in zip(a,b,strict=True):
             for k,v in original.items():
-                eq(result[k][:keep],v[index[:keep]])
+                # The packed query is six consecutive 16-ID slices per trial.
+                # Check every byte of all six together under the row permutation.
+                n=len(index)
+                eq(result[k].reshape(n,-1)[:keep],v.reshape(n,-1)[index[:keep]],err_msg=k)
     altered=np.concatenate((resumed[:32,:160],resumed[:32,160:-1]),axis=1)
     altered[:,160:]=(altered[:,160:]+1)%10000
     costs=old.scoring.predict(lm,None,None,old.old.gpu(altered),old.old.gpu(resumed[:32,160:]))['cost']
