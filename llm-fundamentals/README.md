@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 403 experiments listed. [F00400](00400-subword-backtrack/README.md). Two preceding records raised strict Tree Soft name wins from 10 to 53 out of 384, missing 20%. Keeping the most recent record gave 116.
+**State (2026-12-30)** · 403 experiments listed. [F00401](00401-subword-weightupdate/README.md). Updating the fixed mix added .00189 bits of savings at gap 96 but had no clear benefit at gap zero or in any missing bank.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -575,7 +575,7 @@ pip install torch numpy
 | [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |
 | [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |
 | [00400-subword-backtrack](./00400-subword-backtrack/) | Negative on names | Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They recovered 46 distant cues but gave up 109 near wins relative to the recent window. |
-| [00401-subword-weightupdate](./00401-subword-weightupdate/) | Planned | Does updating the two prediction weights beat a fixed mixture on both banks at every gap? |
+| [00401-subword-weightupdate](./00401-subword-weightupdate/) | Negative on universal gain | A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates. |
 | [00402-subword-pinned](./00402-subword-pinned/) | Planned | Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

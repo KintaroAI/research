@@ -2631,7 +2631,7 @@ per target than the selected two read via Eight.
 
 [F400] found 105 name clues by reading two earlier records, versus just 15 in the selected record. Strict wins rose from 10 to 53. Recent alone got 116.
 
-[F401] will isolate the effect of changing the weight of a retrieved prediction as new subwords arrive.
+[F401] found that mixing both predictions accounts for 73% of the improvement at gap 96. Updating helped at gaps 32 and 96. The worst excess fell from 6.42 to two bits per trial.
 
 [F402] will compare searching all 5,040 orders with a backward walk when the last piece is known.
 

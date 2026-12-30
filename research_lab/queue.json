@@ -14,22 +14,6 @@
     ]
   },
   {
-    "id": "subword-weightupdate",
-    "track": "integration",
-    "title": "Does updating the two prediction weights beat a fixed mixture on both banks at every gap?",
-    "hypothesis": "Isolate the effect of changing the weight of a retrieved prediction as new subwords arrive.",
-    "test": "Change only weight updating at identical starting probabilities for both searches and three hidden gaps on F395.",
-    "prerequisite": "Match F389 addresses and F395 probability traces, timing and positions.",
-    "stop": "Positive lower gain for the calibrated update over fixed probabilities on both banks at each gap.",
-    "cost": "CPU replay only, up to 15 minutes per stage.",
-    "evidence": [
-      "F389",
-      "F391",
-      "F392",
-      "F395"
-    ]
-  },
-  {
     "id": "subword-twinroots",
     "track": "integration",
     "title": "Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?",

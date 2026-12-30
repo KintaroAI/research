@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F400](llm-fundamentals/00400-subword-backtrack/README.md) · Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They recovered 46 distant cues but gave up 109 near wins relative to the recent window.
+[F401](llm-fundamentals/00401-subword-weightupdate/README.md) · A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates.
 
-Test protected recent text plus one chronological read. Check whether the original writer can teach a live decoder to keep reading old roots.
+Check protected recent text in the name task and compatibility with older versions of the writer.
 
 Open work in `/tmp/tree2-1230`
 
-[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F401](llm-fundamentals/00401-subword-weightupdate/README.md)
-[F402](llm-fundamentals/00402-subword-pinned/README.md)
+[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F402](llm-fundamentals/00402-subword-pinned/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
