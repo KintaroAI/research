@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-bankread",
+    "track": "integration",
+    "title": "Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories?",
+    "hypothesis": "Test whether F398 finds exact quotes among 8192 stories with growing competition.",
+    "test": "Use the same 65,536 quotes on nested banks up to 16,384 closed halves. Measure top ranks and actually read one selected passage.",
+    "prerequisite": "Require F381 and F398 replay and pilot lift over damaged addresses.",
+    "stop": "Hybrid reaches 25% top 16, recovers 10% of available joint hits and beats damaged addressing with positive lower bounds.",
+    "cost": "GPU 1 with frozen models and no new training.",
+    "evidence": [
+      "F381",
+      "F398"
+    ]
+  },
+  {
     "id": "subword-protected",
     "track": "integration",
     "title": "Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent?",

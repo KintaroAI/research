@@ -1,0 +1,77 @@
+{
+  "id": "subword-bankread",
+  "plan": "llm-fundamentals/tasks/00393-subword-bankread.md",
+  "plan_sha256": "59a9782053aec4e71fb0d16457b0b1c35fe9d0c9e58f6ea2e60de48ccc34ef7d",
+  "setup": "Use the same 65,536 quotes on nested banks up to 16,384 closed halves. Measure top ranks and actually read one selected passage.",
+  "claim": "Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories?",
+  "input": [
+    {
+      "group": "sources",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Match six archives."
+    },
+    {
+      "group": "pilot",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Original pilot."
+    },
+    {
+      "group": "report",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Original panel."
+    }
+  ],
+  "control": [
+    {
+      "group": "literal",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Decode the exact prefixes and answers."
+    },
+    {
+      "group": "damage",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Hybrid pilot top 16 beats damaged by five points."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "local",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "All three local first turns agree."
+    },
+    {
+      "group": "read",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Selected pilot answers and positions."
+    },
+    {
+      "group": "ties",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Duplicate cues and tie ordering."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F405](llm-fundamentals/00405-subword-bankread/README.md) · Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F398](llm-fundamentals/00398-subword-twinroots/README.md) · Two smaller roots returned 13,964 of 65,536 eight-subword answers at the right address versus 8,022 for one at 192 bytes. Nearly all the gain was in decoding.
 

@@ -2501,6 +2501,8 @@ reader. Even shifted training destroyed detail.
 
 [F347] rotated the latest six [F341] runs across six placements. Plain recovered 21.88% for late records vs 66.78% when they were older. Three protected rounds raised late reach to 28.56%, with an overall change of −0.82 points [−1.09, −0.56]. The exploratory sibling-score gap recovered 27.04% late and 56.79% overall versus 56.77%.
 
+[F405] will test whether F398 finds exact quotes among 8192 stories with growing competition.
+
 ### Searching and reopening compact records
 
 [Study](SUBWORD_STUDY.md#searching-and-reopening-compact-records) · A compressed address cannot recover details by itself. Choosing the right class in a small gallery does not ensure scalable lookup.
@@ -4703,7 +4705,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1048 numbered reports**. The 503 recent records include replications,
+As of 2026-12-30 the toolbox links all **1049 numbered reports**. The 504 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4711,7 +4713,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 405 | [F22]–[F404] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 406 | [F22]–[F405] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5282,6 +5284,7 @@ Run `./research check` after editing.
 [F402]: llm-fundamentals/00402-subword-pinned/README.md
 [F403]: llm-fundamentals/00403-subword-generations/README.md
 [F404]: llm-fundamentals/00404-subword-protected/README.md
+[F405]: llm-fundamentals/00405-subword-bankread/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
