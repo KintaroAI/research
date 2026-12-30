@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-referent",
+    "track": "integration",
+    "title": "Do individual F326 symbols follow new words in the same groups and matter for retrieval?",
+    "hypothesis": "Test whether one symbol follows new group members and whether deleting that symbol harms matching.",
+    "test": "Freeze one symbol per F313 family in each F326 arm, swap words in held contexts and delete symbols in new eight-way searches.",
+    "prerequisite": "Use frozen F326 symbols and new stories and new words.",
+    "stop": "Check transfer against context controls and deletion against frequency-matched IDs.",
+    "cost": "One CPU readout with no training.",
+    "evidence": [
+      "F326",
+      "F313"
+    ]
+  },
+  {
     "id": "subword-recall",
     "track": "integration",
     "title": "Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary?",

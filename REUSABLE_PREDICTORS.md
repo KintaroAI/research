@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F330](llm-fundamentals/00330-subword-referent/README.md) · Do individual F326 symbols follow new words in the same groups and matter for retrieval?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F328](llm-fundamentals/00328-subword-fresh/README.md) · With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words.
 

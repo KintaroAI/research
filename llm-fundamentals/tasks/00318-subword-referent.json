@@ -1,0 +1,93 @@
+{
+  "id": "subword-referent",
+  "plan": "llm-fundamentals/tasks/00318-subword-referent.md",
+  "plan_sha256": "2f81cb222987eeb5cf2ca4847290799aed6ca397397c6a3f6501cdf050f8c731",
+  "setup": "Freeze one symbol per F313 family in each F326 arm, swap words in held contexts and delete symbols in new eight-way searches.",
+  "claim": "Do individual F326 symbols follow new words in the same groups and matter for retrieval?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F235, F257, F281, F313 and F326."
+    },
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Unique documents, controlled positions, exclusions and balanced pairs."
+    },
+    {
+      "metric": "errors",
+      "group": "train",
+      "op": "==",
+      "limit": 0,
+      "min_count": 396669286,
+      "reason": "No exact matches to original training excerpts."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2304,
+      "reason": "Replay all three F326 intact panels and freeze the eight selectors per arm."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49920,
+      "reason": "Each neutral and substituted text must re-tokenize correctly."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Known selectors must classify and retrieve every positive."
+    },
+    {
+      "metric": "errors",
+      "group": "ablated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Removing evidence or neutralizing markers must yield chance."
+    },
+    {
+      "metric": "errors",
+      "group": "matched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Matched deletion of irrelevant symbols must preserve the oracle."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check split votes, duplicate IDs, matching, signs and intervals."
+    },
+    {
+      "metric": "errors",
+      "group": "markers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "All old and new markers are distinct single subwords."
+    }
+  ]
+}

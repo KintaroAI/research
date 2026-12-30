@@ -1,0 +1,18 @@
+PYTHON ?= ../dev/venv/bin/python
+DATA ?= $(HOME)/data/research/llm-fundamentals
+OUT ?= $(DATA)/exp_00330/001_referent
+ARGS = "$(OUT)" "$(DATA)"
+export CUDA_VISIBLE_DEVICES :=
+export OPENBLAS_NUM_THREADS := 1
+export OMP_NUM_THREADS := 3
+export MKL_NUM_THREADS := 3
+export RAYON_NUM_THREADS := 5
+export TOKENIZERS_PARALLELISM := true
+.PHONY: test preflight run verify audit
+test:
+	$(PYTHON) -B ../dev/test_subword_referent.py
+preflight run verify:
+	timeout 1800 $(PYTHON) -Bu ../dev/subword_referent.py $@ $(ARGS)
+	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
+audit:
+	timeout 1800 $(PYTHON) -Bu ../dev/audit330.py $(ARGS)
