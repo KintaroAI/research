@@ -1,0 +1,85 @@
+{
+  "id": "fold-placement",
+  "plan": "llm-fundamentals/tasks/00215-fold-placement.md",
+  "plan_sha256": "fc7630122614a9319f18558dbdbf6b417fbd7682c94b416d077dba4e101ef847",
+  "setup": "Read matched F217 late prompts after reproducing F223 early scores. Check causal edits and age-band multiplicity.",
+  "claim": "Does Fold128 keep at least 80% of Dense paired recall at both gaps and both starts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2560,
+      "reason": "Reproduce F223 early and F217 Dense late paired preferences."
+    },
+    {
+      "metric": "max",
+      "group": "scores",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 10240,
+      "reason": "Reproduce all early scores and shifted Dense."
+    },
+    {
+      "metric": "min",
+      "group": "qualified",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 4,
+      "reason": "Require qualified Dense on every shifted start and gap."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify actual 8K multiplicity and matching 64 budgets."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 8,
+      "reason": "Future edits cannot change earlier logits."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "The same edits must change later predictions."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "attention",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 12,
+      "reason": "Check FP64 per-token reconstruction in the first and last layer."
+    },
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 8,
+      "reason": "Recount late pilot likelihood by a separate path."
+    },
+    {
+      "metric": "errors",
+      "group": "ties",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reject ties in either version."
+    }
+  ]
+}

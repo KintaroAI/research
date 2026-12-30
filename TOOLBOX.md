@@ -1837,6 +1837,10 @@ full read preserved 121 and 119 medium answers but recovered
 only two and one far pairs. Swapping the earlier source lowered
 average correct cost too, despite zero far wins.
 
+[F227] will measure how Fold128 transfers to the same stories after 6,144 real bytes.
+
+[F228] will check fresh stories with the first mention at unpredictable pages.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -1902,6 +1906,8 @@ starts had lower late error without exceptional-key refinement.
 One archived dense read matched the original answer.
 The [append-only memory proposal](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader)
 extends this to a changing reader. F203 used fixed attention traces.
+
+[F229] will compare immutable roots with budgeted branch openings in saved attention traces.
 
 [F205] **Separate candidate survival from slot allocation.**
 QueryPool solved 64/64 clustered distractor pairs versus zero with
@@ -3923,7 +3929,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **870 numbered reports**. The 321 recent records include replications,
+As of 2026-12-29 the toolbox links all **873 numbered reports**. The 324 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3931,7 +3937,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 227 | [F22]–[F226] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 230 | [F22]–[F229] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4324,6 +4330,9 @@ Run `./research check` after editing.
 [F224]: llm-fundamentals/00224-last-retry/README.md
 [F225]: llm-fundamentals/00225-bridge-retry/README.md
 [F226]: llm-fundamentals/00226-bridge-blend/README.md
+[F227]: llm-fundamentals/00227-fold-placement/README.md
+[F228]: llm-fundamentals/00228-fold-scatter/README.md
+[F229]: llm-fundamentals/00229-forest-replay/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

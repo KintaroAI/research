@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 227 experiments listed. [F00214](00214-bridge-long/README.md). The wider final layer kept 112 and 107 medium names but zero beyond its reach on the original placements.
+**State (2026-12-29)** · 230 experiments listed. [F00214](00214-bridge-long/README.md). The wider final layer kept 112 and 107 medium names but zero beyond its reach on the original placements.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -399,6 +399,9 @@ pip install torch numpy
 | [00224-last-retry](./00224-last-retry/) | Negative | After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85. |
 | [00225-bridge-retry](./00225-bridge-retry/) | Negative at both gaps | Late Bridge got 125 and 121 medium pairs, zero far. Four full reads gave 27 and 25 medium, 36 and 25 far against Dense 107 and 105 far. |
 | [00226-bridge-blend](./00226-bridge-blend/) | Negative on recovery | A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost. |
+| [00227-fold-placement](./00227-fold-placement/) | Planned | Does Fold128 keep at least 80% of Dense paired recall at both gaps and both starts? |
+| [00228-fold-scatter](./00228-fold-scatter/) | Planned | Can Fold128 retain paired name choices on fresh scattered pages? |
+| [00229-forest-replay](./00229-forest-replay/) | Planned | Can opening high-mass branches beat matched choices after binary carries? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

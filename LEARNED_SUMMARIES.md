@@ -248,6 +248,10 @@ Choosing which details to reopen adds retrieval. The research question
 is whether an updating reader can still **find and use a specific old
 event** without rebuilding the archive.
 
+A [separate future question](OPEN_QUESTIONS.md#can-rag-index-and-retrieve-a-growing-stream-in-on-log-n-total-work)
+asks whether RAG could accumulate and query summary embeddings
+within O(n log n) total work.
+
 For example, suppose the record says “Lily hid the key.” After more
 training, compare normal search, a supplied address for the same
 frozen record, and the original text at that address. Change Lily

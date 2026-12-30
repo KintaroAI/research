@@ -1,0 +1,85 @@
+{
+  "id": "forest-replay",
+  "plan": "llm-fundamentals/tasks/00217-forest-replay.md",
+  "plan_sha256": "ebff5f52d8588fac9dfa34cd8b0dc86f27d70345e74c7314f803949ad63bd589",
+  "setup": "Compare immutable binary trees, query-based reopening, matched branch controls and Fold128 on causal F178 traces.",
+  "claim": "Can opening high-mass branches beat matched choices after binary carries?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "capture",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match both F178 validation and report captures."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require all layers and heads and at least one large carry per stream."
+    }
+  ],
+  "control": [
+    {
+      "metric": "min",
+      "group": "damage",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 64,
+      "reason": "Sign-flipped values must corrupt every head."
+    },
+    {
+      "metric": "min",
+      "group": "rescue",
+      "op": ">",
+      "limit": 0.9,
+      "min_count": 1,
+      "reason": "Opening a hidden synthetic key must recover its contribution."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4096,
+      "reason": "Replay the native causal output."
+    },
+    {
+      "metric": "max",
+      "group": "exhaustive",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 4096,
+      "reason": "Opening all branches must recover the exact output."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Keep old outputs stable under a suffix edit."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-10,
+      "min_count": 64,
+      "reason": "Reconstruct synthetic causal reads from raw intervals and check costs."
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Preserve every child vector through later merges."
+    }
+  ]
+}

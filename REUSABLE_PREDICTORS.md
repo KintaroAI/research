@@ -12,6 +12,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F229](llm-fundamentals/00229-forest-replay/README.md) · Can opening high-mass branches beat matched choices after binary carries?
+
+[F228](llm-fundamentals/00228-fold-scatter/README.md) · Can Fold128 retain paired name choices on fresh scattered pages?
+
+[F227](llm-fundamentals/00227-fold-placement/README.md) · Does Fold128 keep at least 80% of Dense paired recall at both gaps and both starts?
+
 **29 December · [Five-priority study complete](TREE_RESEARCH.md).**
 [Interactive results](/home/user/data/research/2026-12-29-tree/index.html)
 · [Offline copy](/home/user/data/research/2026-12-29-tree.zip)
@@ -28,7 +34,7 @@ only two and one of 128 far pairs.
 **Under discussion** · [An append-only tree with a learning reader](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader).
 Keep completed summaries and children unchanged. Decide whether to
 store keys and values or latent vectors that the reader projects
-when needed. No new run is authorized.
+when needed. The Fold and tree study runs until 03:51 UTC on December 30.
 
 **Pending comparison** · See `./lab queue fold-placement`. Move [F223](llm-fundamentals/00223-fold-front/README.md)
 Front64 and Fold128 to [F217](llm-fundamentals/00217-prompt-shift/README.md)

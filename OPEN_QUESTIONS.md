@@ -1142,3 +1142,21 @@ compare old keys and values with old latent vectors projected at read
 time. Give the reader the correct address as a control. Compare the
 original reader and the updated reader on the identical record, and
 check access across a merge separately from changes due to learning.
+
+## Can RAG index and retrieve a growing stream in O(n log n) total work?
+
+**29 December 2026 · Future idea, outside the current Fold study.**
+Suppose each of n steps adds a summary embedding and asks one
+question. Can we keep both the writes and the reads near O(log n)
+amortized work per step at fixed embedding width and result count?
+Compare the [chronological tree](LEARNED_SUMMARIES.md#how-much-of-this-is-rag)
+with a separate index organized by embedding similarity. Keep
+duplicate occurrences and a path to their original evidence.
+
+Count embedding and summary creation, index maintenance, searches,
+reranking, background rebuilding and any rescanning as the writer
+changes. Report storage and worst insertion latency separately.
+Check recall against exhaustive lookup as the archive grows and
+verify that retrieved evidence changes answers correctly. Distinguish
+a bounded approximate search from a guarantee of exact neighbors.
+A full scan on every step costs quadratic work even if insertion is cheap.

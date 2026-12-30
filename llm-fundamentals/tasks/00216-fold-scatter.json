@@ -1,0 +1,101 @@
+{
+  "id": "fold-scatter",
+  "plan": "llm-fundamentals/tasks/00216-fold-scatter.md",
+  "plan_sha256": "94072ca3022e6e8b629a0e34f557412f407853e63bcddee27a566ae0508a7b23",
+  "setup": "Use new held-out stories with the marked name uniformly placed within 32 earlier pages. Compare frozen F157 Dense to Fold128 and Front64.",
+  "claim": "Can Fold128 retain paired name choices on fresh scattered pages?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1056,
+      "reason": "Recover every edited span, prefix and padded suffix independently."
+    },
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 264,
+      "reason": "Exclude existing report, pilot, training and duplicate document identities."
+    },
+    {
+      "metric": "errors",
+      "group": "balance",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Four report stories per gap per page."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require perfect paired oracle, opposite reversal and no paired wins for a fixed bias."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 4,
+      "reason": "Qualify both starts on medium and far prompts separately."
+    },
+    {
+      "metric": "min",
+      "group": "quartile",
+      "op": ">=",
+      "limit": 16,
+      "min_count": 16,
+      "reason": "Check the weakest of four location quartiles in each cell."
+    },
+    {
+      "metric": "min",
+      "group": "influence",
+      "op": ">",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require a positive median response to the changed name."
+    },
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check every band and group multiplicity in both Fold arms at both widths."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6,
+      "reason": "Verify later edits cannot change earlier predictions on every arm and seed."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 6,
+      "reason": "Verify the same edit changes visible predictions."
+    },
+    {
+      "metric": "max",
+      "group": "score",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 192,
+      "reason": "Require independent full name scoring agreement for all eight pilots per arm and start."
+    }
+  ]
+}
