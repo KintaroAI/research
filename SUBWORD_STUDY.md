@@ -109,3 +109,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F293](llm-fundamentals/00293-subword-prefix/README.md) · Each direct prefix lost to 48 recent IDs. Mean as a prefix followed 0/512 name edits in both directions and its reopened text followed 333.
 
 * [F289](llm-fundamentals/00289-subword-preserve/README.md) · The two-format reader got 98.63% old and 97.23% new token accuracy, with 65.53% hard search. Practicing only new writes gave 33.82% on old ones.
+
+* [F301](llm-fundamentals/00301-subword-retrieve/README.md) · Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins.

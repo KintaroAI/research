@@ -12,20 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs?
-
-[F304](llm-fundamentals/00304-subword-compact/README.md) · Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F289](llm-fundamentals/00289-subword-preserve/README.md) · The two-format reader got 98.63% old and 97.23% new token accuracy, with 65.53% hard search. Practicing only new writes gave 33.82% on old ones.
+[F301](llm-fundamentals/00301-subword-retrieve/README.md) · Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins.
 
-Test animal matching and exact recall together in F303. F299 removes metadata, F301 tests whether opening selected pieces improves real predictions.
+F303 measures address and exact read from one packet. F304 tests that at 96 bytes. F299 tests meaning from unsorted adjacent text.
 
 Open work in `/tmp/subtree-1230`
 
 [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F301](llm-fundamentals/00301-subword-retrieve/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md)
-[F303](llm-fundamentals/00303-subword-samepacket/README.md)
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F303](llm-fundamentals/00303-subword-samepacket/README.md)
+[F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

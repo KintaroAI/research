@@ -63,21 +63,6 @@
     ]
   },
   {
-    "id": "subword-retrieve",
-    "track": "integration",
-    "title": "Can a 16-subword query select older detail for a frozen reader, improving prediction and name recall over the same number of recent positions?",
-    "hypothesis": "Use summary search to reopen two of eight older blocks and predict with the real text reader.",
-    "test": "Search eight 64-ID blocks once, then open one, two or four in chronological order, using either exact IDs or F289 Both's live decoded text, before the exact 32-ID tail.",
-    "prerequisite": "Reproduce F293 cues and baseline and F289 key and detail packets.",
-    "stop": "Stop on leakage, failed controls or any command over 20 minutes.",
-    "cost": "Frozen 4090 inference, replay and CPU recount.",
-    "evidence": [
-      "F284",
-      "F289",
-      "F293"
-    ]
-  },
-  {
     "id": "subword-adjacent",
     "track": "integration",
     "title": "Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?",

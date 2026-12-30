@@ -2304,7 +2304,10 @@ child scores before taking a decision. Held-location accuracy rose
 from 50.23% to 68.49%, while seen positions regressed. Check both
 directions because identical candidate backgrounds cancel only one way.
 
-[F301] will use summary search to reopen two of eight older blocks and predict with the real text reader.
+[F301] **Test retrieval against a recent suffix.** Search once
+before predicting. Compare with a reader given the cue location.
+Two learned reads tied 160 recent positions at 127/512 name
+pairs and lost on text. Providing the address gave 352 pairs.
 
 [F302] will test preservation of arguments and role retrieval in vocabulary-protected trees.
 
