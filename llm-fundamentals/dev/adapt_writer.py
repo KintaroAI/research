@@ -30,9 +30,13 @@ class Writer(nn.Module):
     def path(self,ids):
         assert ids.shape[1] in (16,64)
         with sdpa_kernel(SDPBackend.FLASH_ATTENTION), torch.autocast('cuda',dtype=torch.bfloat16):
-            x = [self.tree.encode(ids.reshape(-1,8))]
+            # Flash/GEMM rounding changes with row count. Keep F276's
+            # 32-row writer at each height, then contrast all 256 at once.
+            width = ids.shape[1]//8
+            x = [torch.cat([self.tree.encode(part.reshape(-1,8)) for part in ids.split(32)])]
             for d in range(1,4 if ids.shape[1]==64 else 2):
-                x.append(self.tree.merge(x[-1],d))
+                x.append(torch.cat([self.tree.merge(part,d) for part in x[-1].split(32*width)]))
+                width //= 2
         return x
 
     def forward(self,passage,query):
