@@ -227,6 +227,41 @@ def reopen(far_miss=None,medium_miss=False):
                 decision="negative" if far_miss or medium_miss else "success"))
 
 
+def blend(scenario="narrow",previous=None):
+    previous = previous or reopen()
+    shares = dict(Base=0.,Mix01=.01,Mix10=.10,Mix50=.50,Last4=1.,Swap10=.10)
+    results,starts = {},{}
+    for i,s in enumerate(g.SEEDS):
+        rows = results[s] = {}
+        old = previous["results"][s]
+        far = 80+i if scenario=="full" else 40+i
+        if scenario=="none" or (scenario=="threshold" and i):
+            far = 39
+        medium = 84 if scenario=="medium" and i else 85
+        for arm in (*shares,"Dense"):
+            cells = rows[arm] = {}
+            for gap in ("medium","far"):
+                base = old["Base"][gap]
+                if arm in old:
+                    n,bits = old[arm][gap]["both"],old[arm][gap]["correct_bits"]
+                else:
+                    n,bits = {"Mix01":(20,1.81),"Mix50":(60,1.7),"Mix10":(far,1.72+i*.01),
+                              "Swap10":(9,2.08)}[arm]
+                    if gap=="medium" and arm=="Mix10":
+                        n,bits = medium,1.38
+                    if arm=="Mix10" and gap=="far" and i and scenario=="cost":
+                        bits=base["correct_bits"]
+                diff=n-base["both"]
+                lower=0. if i and scenario=="gain" else diff/128-.05
+                cells[gap]=dict(n=128,both=n,correct_bits=bits,correct_delta=bits-base["correct_bits"],
+                                shared=min(base["both"],n),won=max(0,diff),lost=max(0,-diff),ci=[lower,.8])
+        starts[s]=dict(passed=(not i and scenario!="none") or scenario in ("narrow","full"),
+                       full=scenario=="full")
+    summary=dict(starts=starts,decision="success" if scenario in ("narrow","full") else "negative",
+                 full="success" if scenario=="full" else "negative")
+    return dict(results=results,summary=summary,shares=shares)
+
+
 def earlier(root):
     """Only the older fields necessary to exercise the complete renderer."""
     archive(root,195,dict(fits={a+"-"+s:dict(stats=[{}, {}, dict(n=128,both=35)])
@@ -267,7 +302,10 @@ def page(kind,data=None):
         archive(root,222,budget(verdict,kind=="success"),verified)
         archive(root,223,front(verdict,kind=="success"),verified)
         archive(root,224,last(kind=="success"),verified)
-        archive(root,225,reopen("cost" if kind=="negative" else None,kind=="inconclusive"),verified)
+        bridge = reopen("cost" if kind=="negative" else None,kind=="inconclusive")
+        archive(root,225,bridge,verified)
+        mix = {"success":"full","negative":"cost"}.get(kind,"narrow")
+        archive(root,226,blend(mix,bridge),verified)
         archive(root,489,visual(kind=="success"),verified)
         html = g.render(data=missing,batch=root)
         return html.replace("<main>","<main><strong>Test fixtures only</strong>")
@@ -286,7 +324,8 @@ class GuideTests(unittest.TestCase):
     def test_missing_study_never_reads_scores(self):
         for n,make,panel in ((220,fold,g.fold_panel),(221,place,g.place_panel),(222,budget,g.budget_panel),
                              (223,front,g.front_panel),(224,last,g.last_panel),
-                             (225,reopen,g.reopen_panel),(489,visual,g.index_panel)):
+                             (225,reopen,g.reopen_panel),(226,blend,g.blend_panel),
+                             (489,visual,g.index_panel)):
             path = archive(self.folder,n,make(),False)
             (path/"scores.json").write_text('invalid')
             (path/"summary.json").write_text('invalid')
@@ -493,11 +532,52 @@ class GuideTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 g.reopen_panel(self.src())
 
+    def test_blend_checks_the_two_goals_separately(self):
+        for scenario in ("none","narrow","full","medium","gain","cost","threshold"):
+            archive(self.folder,226,blend(scenario))
+            html = g.blend_panel(self.src())
+            self.assertEqual("Neither start met either target." in html,scenario=="none")
+            self.assertEqual("narrower test passed on both starts" in html,scenario in ("full","narrow"))
+            self.assertEqual("original F225 test passed on both starts" in html,scenario=="full")
+            self.assertIn("half of Last4’s long-gap wins (40 / 40)",html)
+            self.assertIn("80% of Dense’s (80 / 80)",html)
+            self.assertIn('id="blend-far"><table',html)
+            self.assertIn('id="blend-medium" hidden',html)
+            self.assertEqual(html.count('class="focus-row"'),2)
+            self.assertIn('Swap 10%',html)
+            self.assertIn("exp_00226/001_blend/verified.json",html)
+            if scenario=="narrow":
+                self.assertIn("40 / 41 long pairs",html)
+                self.assertIn("85 / 85 medium pairs",html)
+                self.assertIn("1.720 / 1.730",html)
+
+    def test_blend_rejects_inconsistent_endpoints_and_verdicts(self):
+        archive(self.folder,225,reopen())
+        for error in ("shares","changed","bits","endpoint","overall","full"):
+            f = blend()
+            group = f["results"]["1461"]
+            if error=="shares":
+                f["shares"]["Mix10"]=.01
+            elif error=="changed":
+                group["Swap10"]["medium"]["lost"]+=1
+            elif error=="bits":
+                group["Mix10"]["far"]["correct_delta"]+=1.
+            elif error=="endpoint":
+                for key in ("correct_bits","correct_delta"):
+                    group["Last4"]["far"][key]+=.01
+            elif error=="overall":
+                f["summary"]["decision"]="negative"
+            else:
+                f["summary"]["full"]="success"
+            archive(self.folder,226,f)
+            with self.assertRaises(ValueError):
+                g.blend_panel(self.src())
+
     def test_complete_guide(self):
         for kind in ("pending","negative","inconclusive","success"):
             html=page(kind)
             self.assertEqual(html.count("<section "),5)
-            for label in ("folds","spans","allocation","placement","late-requests","bridge-request","visual-index"):
+            for label in ("folds","spans","allocation","placement","late-requests","bridge-request","bridge-blend","visual-index"):
                 self.assertEqual(f'id="{label}"' in html,kind!="pending")
             self.assertEqual('value="219" selected' in html,kind!="pending")
             self.assertEqual('id="native-link"' in html,kind!="pending")
@@ -509,6 +589,8 @@ class GuideTests(unittest.TestCase):
             self.assertEqual("long-gap test passed on both starts" in html,kind in ("success","inconclusive"))
             self.assertEqual("medium check passed on both starts" in html,kind in ("success","negative"))
             self.assertEqual('Rise beat both controls' in html,kind=="success")
+            self.assertEqual("narrower test passed on both starts" in html,kind in ("success","inconclusive"))
+            self.assertEqual("original F225 test passed on both starts" in html,kind=="success")
 
     def test_media_only_when_present_and_verified(self):
         for d in (True,False):

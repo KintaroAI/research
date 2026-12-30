@@ -36,6 +36,7 @@ RUNS = {
     214: "001_bridge", 215: "001_votes", 216: "001_auto", 217: "001_shift",
     218: "001_detail", 219: "001_retry", 220: "001_fold", 221: "001_place",
     222: "001_budget", 223: "001_front", 224: "001_last", 225: "001_reopen",
+    226: "001_blend",
     486: "out", 487: "out", 488: "out", 489: "out",
 }
 BRIDGE = {
@@ -948,6 +949,81 @@ def reopen_panel(source):
         source.link(225,"F225 Bridge requests"))
 
 
+def blend_panel(source):
+    proof = checked_study(source,226)
+    if proof is None:
+        return ""
+    data,summary = proof["results"],proof["summary"]
+    previous = checked_study(source,225)
+    labels = (("Base","0%"),("Mix01","1%"),("Mix10","10%"),("Mix50","50%"),
+              ("Last4","100%"),("Swap10","Swap 10%"))
+    if proof["shares"] != dict(Base=0,Mix01=.01,Mix10=.1,Mix50=.5,Last4=1,Swap10=.1):
+        raise ValueError("F226 shares changed")
+    def count(s,arm,gap):
+        return data[s][arm][gap]["both"]
+    def bits(s,arm,gap):
+        return data[s][arm][gap]["correct_bits"]
+    passes = {}
+    for s in SEEDS:
+        for gap in ("medium","far"):
+            base = data[s]["Base"][gap]
+            for arm in (*proof["shares"],"Dense"):
+                item = data[s][arm][gap]
+                if (item["n"]!=128 or not 0<=item["both"]<=128 or item["both"]!=item["shared"]+item["won"]
+                        or base["both"]!=item["shared"]+item["lost"] or not math.isfinite(item["correct_bits"])
+                        or not math.isclose(item["correct_bits"]-base["correct_bits"],item["correct_delta"],abs_tol=1e-8)):
+                    raise ValueError("F226 paired counts or costs changed")
+                if previous and arm in ("Dense","Base","Last4"):
+                    old = previous["results"][s][arm][gap]
+                    if old["both"]!=item["both"] or not math.isclose(old["correct_bits"],item["correct_bits"],abs_tol=1e-7):
+                        raise ValueError("F226 endpoints disagree with F225")
+        far = data[s]["Mix10"]["far"]
+        keep = count(s,"Mix10","medium")+5>=count(s,"Base","medium")
+        common = keep and far["ci"][0]>0 and far["correct_delta"]<0
+        passes[s] = dict(narrow=common and 2*far["both"]>=count(s,"Last4","far"),
+                         original=common and 5*far["both"]>=4*count(s,"Dense","far"))
+        status = summary["starts"][s]
+        if (status["passed"],status["full"])!=(passes[s]["narrow"],passes[s]["original"]):
+            raise ValueError("F226 per-start decisions disagree")
+    half = duo(lambda s:(count(s,"Last4","far")+1)//2)
+    dense = duo(lambda s:(4*count(s,"Dense","far")+4)//5)
+    targets = {}
+    for key,field in (("narrow","decision"),("original","full")):
+        failed = [s for s in SEEDS if not passes[s][key]]
+        if summary[field]!=("negative" if failed else "success"):
+            raise ValueError("F226 verdict disagrees with the two starts")
+        targets[key] = ("passed on both starts" if not failed else
+                        "failed on both starts" if len(failed)==2 else "failed on start "+failed[0])
+    verdict = (f'The narrower test {targets["narrow"]}. The original F225 test {targets["original"]}.')
+    if targets["narrow"]==targets["original"]=="failed on both starts":
+        verdict = "Neither start met either target."
+    left = box("F226 · Mix the two predictions",
+        '<p>For each letter, take 90% of Bridge’s probability and 10% of Last4’s, '
+        'then score the whole name. The caller still supplies the time for four full reads.</p>'
+        f'<p>At 10%, the blend won <strong>{duo(lambda s:count(s,"Mix10","medium"))} medium pairs</strong> '
+        f'and <strong>{duo(lambda s:count(s,"Mix10","far"))} long pairs</strong>.</p>'
+        f'<p>The narrower target required half of Last4’s long-gap wins ({half}). '
+        f'The original F225 target required 80% of Dense’s ({dense}). {verdict}</p>'
+        '<details><summary>What else had to hold?</summary>'
+        '<p>Both tests required lower long-gap spelling cost and a positive lower 95% bound '
+        'on the win-rate gain over Bridge. Medium counts could drop by at most five per start. '
+        'Only the fixed 10% share decided the results. This comparison reused stored scores. '
+        'A live blend would still need both predictions.</p></details>')
+    charts = []
+    for gap,label in (("far","Long"),("medium","Medium")):
+        rows = [[title,duo(lambda s:count(s,arm,gap)),duo(lambda s:bits(s,arm,gap),".3f")]
+                for arm,title in labels]
+        chart = table(["Last4 share","Wins","Name bits"],rows,"F226 mixtures · "+label,"scope","10%")
+        charts.append((gap,label,chart))
+    right = box('Wins out of 128 <span class="minor">Starts 1461 / 1462</span>',
+        switcher("blend","Gap",charts,"far")+
+        '<p class="minor">0% uses Bridge alone. Swap takes the 10% from Last4 with the '
+        'opposite earlier name and leaves Bridge unchanged. Name bits measure the mean cost '
+        'of the correct spelling. Lower is better.</p>')
+    return followup("bridge-blend","How much of the full read helps?",left,right)+links(
+        source.link(226,"F226 blend results"))
+
+
 def index_panel(source):
     result = checked_study(source, 489)
     if result is None:
@@ -1723,7 +1799,7 @@ def render(data=DATA, batch=None, f202=None, extras=None, f214=None):
                 state_panel(src) + address_panel(src) + budget_panel(src)),
         section(4, "search", "Attention replay", "Which intervals deserve more detail?",
                 search_panel(src) + transfer_panel(src) + request_panel(src) + place_panel(src) +
-                last_panel(src) + reopen_panel(src)),
+                last_panel(src) + reopen_panel(src) + blend_panel(src)),
         section(5, "vision", "Visual memory", "When does a flash displace an event?", flash_panel(src) + index_panel(src)),
     ]
     nav = ''.join(f'<a href="#{section}">{name}</a>' for section, name in
