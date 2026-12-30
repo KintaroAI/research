@@ -1,0 +1,53 @@
+<style>
+#totals{display:grid;gap:.7rem;margin-top:1.4rem}
+.barline {display:grid;grid-template-columns:100px minmax(40px,1fr) 120px;gap:.85rem;align-items:center}
+.meter{display:flex;border-radius:5px;overflow:hidden;background:#dadfdc;height:1.25rem}
+.keep{background:#006956}
+.fix{background:#64b8ab}
+.lose{background:#c85d35}
+.key{display:inline-block;height:.9rem;width:.9rem;vertical-align:middle;margin:0 .3rem 0 .8rem;border-radius:3px}
+#record{width:6em;padding:.35rem;border:1px solid #a8bcb8;border-radius:6px}
+#readers .txt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#readers{grid-template-columns:1fr 1fr;display:grid;gap:1rem}
+#readers mark{background:#ffdfc8;color:#712b14;border-radius:3px}
+#readers .txt.source mark{background:#d0ede6;color:#125848}
+#readers small{display:block;margin-bottom:.4rem}
+#methods{margin-top:1.3rem}
+#detail{margin-top:1rem}
+#counts{font-variant-numeric:tabular-nums}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:.55rem .25rem;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:680px){#readers{grid-template-columns:1fr}.barline{grid-template-columns:75px minmax(10px,1fr) 78px;gap:.42rem;font-size:.875rem}}
+</style>
+<p class="lead">Give two readers the very same bytes. One can lose the entire message while still reading its own new writes. Follow 2,048 passages through each update.</p>
+<div class="controls" id="stage"><button id="one" aria-pressed="true">First update</button><button id="two" aria-pressed="false" hidden>Second update</button></div>
+<p id="intro"></p>
+<div class="block">
+<h3>Original archive · complete messages</h3>
+<div id="totals"></div>
+<p class="sub" style="margin:1.1rem 0 0"><span class="key keep"></span>Kept <span class="key fix"></span>Repaired <span class="key lose"></span>Lost <span class="key" style="background:#dadfdc"></span>Still wrong</p>
+</div>
+<div class="controls" id="methods"></div>
+<p id="detail"></p>
+<div id="counts" class="tablewrap"></div>
+<h2>Look inside a record</h2>
+<p>Filter by what changed in the original archive. One wrong subword breaks a complete message. Hover over a marked piece for its position and ID.</p>
+<div class="controls">
+<select id="filter" aria-label="Outcome">
+<option value="lost">Lost</option><option value="repaired">Repaired</option>
+<option value="kept">Kept</option><option value="wrong">Still wrong</option>
+<option value="all">All records</option></select>
+<button id="prev" aria-label="Previous matching record">←</button>
+<button id="next" aria-label="Next matching record">→</button>
+<span id="matches" aria-live="polite"></span>
+<label>Record <input id="record" type="number" min="1" max="2048"></label>
+</div>
+<div id="readers"></div>
+<h2>What else did it learn?</h2>
+<p>The tree also predicts earlier and later pieces. The table scores the exact order of four shuffled fragments. Each column uses 8,192 stories. With gaps, 16 subwords are missing at each join.</p>
+<div class="tablewrap" id="order"></div>
+<h2>What this comparison costs</h2>
+<p>Every root uses 1,024 bytes for 64 subwords. Keeping the same IDs at 14 bits each would take 112 bytes. Practicing old messages adds a second frozen writer during training. These examples test compatibility through a change of reader on the same kind of stories.</p>
+<p><a href="reports.html#F396">First update</a> <span id="more" hidden> · <a href="reports.html#F403">Second update</a></span> · <a href="scales.html#scale">How the forecasts work</a></p>

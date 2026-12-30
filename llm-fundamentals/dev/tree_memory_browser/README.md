@@ -241,3 +241,16 @@ The resulting checks.zip includes those source hashes and the test and
 audit logs. The outer package includes all the pages and the TSV. Open
 index.html after unpacking. The data, models and Python environment
 remain separate.
+
+## Reading messages after a writer update
+
+Use F257 and F396. The browser recounts the lost and repaired
+records from every saved read. Switch between archive and fresh
+examples for all 2,048 passages. Rebuild the overview after
+generating the new page.
+
+```sh
+../venv/bin/python -B versions.py "$D" "$P/versions.html"
+NODE_PATH="$HOME/node_modules" node qa-versions.js "$P/versions.html"
+../venv/bin/python -B overview.py "$P"
+```

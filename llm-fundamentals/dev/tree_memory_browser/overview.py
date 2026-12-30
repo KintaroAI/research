@@ -8,6 +8,8 @@ from site_core import layout,require
 CARDS=[
     ('reports','All experiments · Evidence','Browse plans and results',
      'Filter the tagged studies by topic and outcome. Read their original plans, compare results and find source revisions.'),
+    ('versions','F396 · Continual learning','Can a new reader open old memories?',
+     'Compare the same bytes in three readers. Inspect every damaged or repaired record, then try writing it afresh.'),
     ('mixture','F386, F391 and F392 · Prediction','How much should memory count?',
      'Reveal each answer in turn. Watch the weight on an earlier passage change. Replace it with a random one and compare.'),
     ('admission','F376 and F380 · Selective memory','From a match to a better prediction',
