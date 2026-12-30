@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F425](llm-fundamentals/00425-subword-indirect/README.md) · Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes?
+
 [F424](llm-fundamentals/00424-subword-anchor/README.md) · Giving a learned tree the final literal lets it rival averaging the reader’s embeddings.
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

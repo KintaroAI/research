@@ -1,0 +1,69 @@
+{
+  "id": "subword-indirect",
+  "plan": "llm-fundamentals/tasks/00413-subword-indirect.md",
+  "plan_sha256": "f5d85464310a26be03cd37c5e5f024760704e69827d52f6387eca120fc5e23ad",
+  "setup": "Match disjoint TinyStories continuations to two writing dates. Compare old, refreshed, current and lexical indexes with one frozen reader and the same unchanged payloads.",
+  "claim": "Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Pin F417 records, Pair projections and reads, and the F258 checkpoint."
+    },
+    {
+      "metric": "errors",
+      "group": "queries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 531,
+      "reason": "Require 262 and 269 complete eligible windows without four-ID overlap or an exact 16-ID quote."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "projection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Compare isolated child keys across devices and reject contamination by neighboring text."
+    },
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 531,
+      "reason": "Require same-version retrieval above random and displaced controls in the fixed banks."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify a useful effect from supplying the true record at each date versus recent and displaced text."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check visible candidate pricing, causal target alignment, winner order and frozen weights."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Exercise known lexical and cosine scores, ties and decision thresholds."
+    }
+  ]
+}

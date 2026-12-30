@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-indirect",
+    "track": "integration",
+    "title": "Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes?",
+    "hypothesis": "Test whether a disjoint continuation can locate an old record and improve future prediction after refreshing the index.",
+    "test": "Match disjoint TinyStories continuations to two writing dates. Compare old, refreshed, current and lexical indexes with one frozen reader and the same unchanged payloads.",
+    "prerequisite": "Require current keys to retrieve above chance and the actual earlier record to improve prediction.",
+    "stop": "Restore original top-eight access and stay within two points of current keys on both dates. Check gains over recent and lexical prediction.",
+    "cost": "Frozen writers and one frozen 4090 reader on 531 disjoint passages, two dates each.",
+    "evidence": [
+      "F365",
+      "F406",
+      "F417",
+      "F422"
+    ]
+  },
+  {
     "id": "subword-anchor",
     "track": "integration",
     "title": "Giving a learned tree the final literal lets it rival averaging the reader’s embeddings.",
