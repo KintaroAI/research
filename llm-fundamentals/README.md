@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 380 experiments listed. [F00376](00376-subword-width/README.md). W64 found 1,494 of 3,840 sources in four compared with 1,109 for Rare. Additional reader savings .00088 bits [−.00053, .00235].
+**State (2026-12-30)** · 381 experiments listed. [F00376](00376-subword-width/README.md). W64 found 1,494 of 3,840 sources in four compared with 1,109 for Rare. Additional reader savings .00088 bits [−.00053, .00235].
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -554,6 +554,7 @@ pip install torch numpy
 | [00377-subword-handoff](./00377-subword-handoff/) | Negative | The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly. |
 | [00378-subword-seller](./00378-subword-seller/) | Planned | Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary? |
 | [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |
+| [00380-subword-accept](./00380-subword-accept/) | Planned | Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F380](llm-fundamentals/00380-subword-accept/README.md) · Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F376](llm-fundamentals/00376-subword-width/README.md) · Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners.
 

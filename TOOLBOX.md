@@ -2589,6 +2589,8 @@ per target than the selected two read via Eight.
 
 [F376] searched 1,214 vectors at width 64 against 24,576 in a scan. On 3,840 fresh queries, width 64 found 1,494 sources in four and Rare 1,109. Extra savings of .00088 bits per ID were uncertain. The scan saved .00189 over Rare.
 
+[F380] will test calibrated acceptance with four features versus equally sized reader controls at a fixed search width.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4653,7 +4655,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1023 numbered reports**. The 478 recent records include replications,
+As of 2026-12-30 the toolbox links all **1024 numbered reports**. The 479 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4661,7 +4663,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 380 | [F22]–[F379] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 381 | [F22]–[F380] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5207,6 +5209,7 @@ Run `./research check` after editing.
 [F377]: llm-fundamentals/00377-subword-handoff/README.md
 [F378]: llm-fundamentals/00378-subword-seller/README.md
 [F379]: llm-fundamentals/00379-subword-arrange/README.md
+[F380]: llm-fundamentals/00380-subword-accept/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

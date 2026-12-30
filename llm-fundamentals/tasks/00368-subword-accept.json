@@ -1,0 +1,109 @@
+{
+  "id": "subword-accept",
+  "plan": "llm-fundamentals/tasks/00368-subword-accept.md",
+  "plan_sha256": "e20ba73c5bdd43bf1f3943ee8954a70a2cb858dc500669c735216519e1c57a28",
+  "setup": "Use F360 fitting and calibration to decide whether to read F376's frozen width-64 Price winner. Compare equal-size decision models with and without similarity.",
+  "claim": "Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Authenticate F258, F360, F370 and F376 sources, models and bound code."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 27008,
+      "reason": "Verify explicit document independence of F376."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5376,
+      "reason": "Check the case-by-case availability pairing, bank placement and shuffled questions."
+    },
+    {
+      "metric": "errors",
+      "group": "split",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Keep fitting and calibration questions separate."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Require 0.02 bits savings by both Full and Located in each earlier pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F370 Random rankings at width 16."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F376 rankings, pricing, refusals and continuation costs at width 64."
+    },
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100,
+      "reason": "Confirm labels and enough correct Price winners for training."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Exercise unrelated row changes and changes to withheld future tokens."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "features",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify price savings, lexical prior and learned similarity with independent costs and reversed margins."
+    },
+    {
+      "metric": "errors",
+      "group": "cutoffs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check strict acceptance at ties, model optima and false opening limits."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Exercise all final decision boundaries."
+    }
+  ]
+}
