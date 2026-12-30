@@ -189,7 +189,25 @@ def preflight(out,setup,f257,f264):
         chunk = unit(model.base.table.weight[FIRST:].reshape(-1,4,64))
         y = model.values(ids)*2
         assert torch.equal(y[:,0],chunk.flatten(1)) and torch.equal(y[:,0],y[:,1])
-        assert torch.equal(model.choose(y[:BATCH]/2)[0],ids[:BATCH])
+        # Several G4 rows are closer than the precision of an FP32 dot
+        # product. Compare against the original chooser in production
+        # precision, and require exact self-selection independently in FP64.
+        got = []
+        for part in y.split(BATCH):
+            hard,lookup,_ = model.choose(part/2)
+            old,original,_ = model.quantize(part/2)
+            assert torch.equal(hard,old) and torch.equal(lookup,original)
+            got.append(hard[:,0])
+        close = []
+        for j in range(4):
+            x = F.normalize(chunk[:,j].double(),dim=-1)
+            sim = x @ x.T
+            assert torch.equal(sim.argmax(1),ids[:,0,0])
+            best = sim.fill_diagonal_(0).max(1).values
+            close.append(int((best>1-1e-6).sum()))
+        mismatches = (torch.cat(got)!=ids[:,0]).sum(0).tolist()
+        print('G4 near ties',close,'FP32 self lookup changes',mismatches)
+        setup['near'] = dict(close=close,changed=mismatches)
     batch = torch.tensor(panel(f257,'validation')[:BATCH],device='cuda')
     before = vector(model)
     step = Step(model,batch,objective)
@@ -253,7 +271,7 @@ def main(mode,out,f257,f264):
     if mode=='preflight':
         return preflight(out,setup,f257,f264)
     known = load(out/'setup.json')
-    assert known.pop('observations') and known==setup
+    assert known.pop('observations') and known.pop('near') and known==setup
     ids = panel(f257,'report')
     model = fresh(f264)
     if mode=='run':
