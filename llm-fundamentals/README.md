@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 288 experiments listed. [F00283](00283-subword-bridge/README.md). Synopsis keys improved hard matching from 50.10% to 59.67% versus 53.03% from continuations. Trigrams reached 61.04%.
+**State (2026-12-30)** · 289 experiments listed. [F00283](00283-subword-bridge/README.md). Synopsis keys improved hard matching from 50.10% to 59.67% versus 53.03% from continuations. Trigrams reached 61.04%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -460,6 +460,7 @@ pip install torch numpy
 | [00285-subword-handoff](./00285-subword-handoff/) | Planned | Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses? |
 | [00286-subword-keyrate](./00286-subword-keyrate/) | Planned | How few discrete symbols preserve a useful F284 projected search key on F278? |
 | [00287-subword-context](./00287-subword-context/) | Planned | Does a 96-byte root plus an exact eight-ID tail preserve future likelihood within 0.05 bits and improve on local evidence? |
+| [00288-subword-edits](./00288-subword-edits/) | Planned | Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

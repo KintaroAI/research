@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F288](llm-fundamentals/00288-subword-edits/README.md) · Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F283](llm-fundamentals/00283-subword-bridge/README.md) · Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%.
 

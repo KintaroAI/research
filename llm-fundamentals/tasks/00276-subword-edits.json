@@ -1,0 +1,85 @@
+{
+  "id": "subword-edits",
+  "plan": "llm-fundamentals/tasks/00276-subword-edits.md",
+  "plan_sha256": "d9665fcc9e42109c1da99a3db7785f5194690f94d08669a61848fe16f8a0233d",
+  "setup": "Freeze F263, F259 and F264 G4. Estimate word differences on 64 disjoint references, then test literal, displaced and analogous changes from stored bytes.",
+  "claim": "Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F259, F263 and F264 archives to F257."
+    },
+    {
+      "metric": "errors",
+      "group": "strings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5120,
+      "reason": "Verify lengths, positions, novel contexts and complete balanced panel."
+    },
+    {
+      "metric": "errors",
+      "group": "readers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Archived controls and setup accuracy by reader, split and position."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Correct, unchanged, substituted and damaged-neighbor outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "erasure",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Erase source and reorder packets."
+    },
+    {
+      "metric": "errors",
+      "group": "direction",
+      "op": "==",
+      "limit": 0,
+      "min_count": 20,
+      "reason": "Signed differences and unrelated control independent of test targets."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "dictionary",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Self-projection and G4 code packing."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check actual payloads and original values."
+    },
+    {
+      "metric": "errors",
+      "group": "trace",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9,
+      "reason": "Zero-to-one interpolation endpoints and finiteness."
+    }
+  ]
+}

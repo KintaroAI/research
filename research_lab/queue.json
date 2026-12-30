@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-edits",
+    "track": "integration",
+    "title": "Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID?",
+    "hypothesis": "Test whether changing an isolated detail can transfer between packets.",
+    "test": "Freeze F263, F259 and F264 G4. Estimate word differences on 64 disjoint references, then test literal, displaced and analogous changes from stored bytes.",
+    "prerequisite": "Reproduce F259, F263 and F264 readers and verify new text.",
+    "stop": "Stop on incorrect controls and limit interpretation to qualified readers.",
+    "cost": "Five fixed readers, 5,120 sentences, no optimizer.",
+    "evidence": [
+      "F259",
+      "F263",
+      "F264",
+      "F271"
+    ]
+  },
+  {
     "id": "subword-context",
     "track": "integration",
     "title": "Does a 96-byte root plus an exact eight-ID tail preserve future likelihood within 0.05 bits and improve on local evidence?",
