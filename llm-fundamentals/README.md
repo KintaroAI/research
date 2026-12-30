@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 244 experiments listed. [F00240](00240-path-prefill/README.md). Four paths at every eligible query reproduced all prior spelling decisions and ran faster than FP32 Dense.
+**State (2026-12-29)** · 244 experiments listed. [F00241](00241-path-adapt/README.md). Opening four paths after ordinary text adaptation recovered distant spelling choices on both placements.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -413,7 +413,7 @@ pip install torch numpy
 | [00238-recent-tune](./00238-recent-tune/) | Negative for distant names after training | After 5,000 updates Recent reached 0.75349 and 0.74420 bits per byte. Scattered far pairs fell to 81 and 85 against targets of 88 and 93. |
 | [00239-path-fidelity](./00239-path-fidelity/) | Passed distribution fidelity | Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked. |
 | [00240-path-prefill](./00240-path-prefill/) | Passed all-position FP32 search | Key4 kept 108 of 128 far pairs twice at 1.75× Dense prompt speed on the 3090. Peak memory was 1,210 and 1,222 MiB against 262 and 274. |
-| [00241-path-adapt](./00241-path-adapt/) | Planned | Can four paths restore distant recall after continued training while preserving medium choices? |
+| [00241-path-adapt](./00241-path-adapt/) | Passed after training on both placements | After training, Key4 lifted 81 and 85 scattered pairs to 102 and 109. Displaced search gave 81 and 85. Shifted far pairs improved by two on each start. |
 | [00242-path-transfer](./00242-path-transfer/) | Planned | Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names? |
 | [00243-path-gate](./00243-path-gate/) | Planned | Can a head tell when to search? |
 

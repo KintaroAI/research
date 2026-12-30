@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00240 · Four paths at every eligible query reproduced all prior spelling decisions and ran faster than FP32 Dense. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00241 · Opening four paths after ordinary text adaptation recovered distant spelling choices on both placements. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -274,6 +274,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F238](00238-recent-tune/README.md) continues the recent-first tree from both Dense starts, matching F231 schedules and checking a full last layer before and after.
 
 [F240](00240-path-prefill/README.md) uses a Triton kernel to refine four paths in the last layer of every eligible position, including ranking and gathering in the timing.
+
+[F241](00241-path-adapt/README.md) tests a fixed four-path read and matched displaced starts on both F238 trajectories before and after training.
 
 ## Build & Test Commands
 

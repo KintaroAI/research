@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F240](llm-fundamentals/00240-path-prefill/README.md) · Key4 kept 108 of 128 far pairs twice at 1.75× Dense prompt speed on the 3090. Peak memory was 1,210 and 1,222 MiB against 262 and 274.
+[F241](llm-fundamentals/00241-path-adapt/README.md) · After training, Key4 lifted 81 and 85 scattered pairs to 102 and 109. Displaced search gave 81 and 85. Shifted far pairs improved by two on each start.
 
-Check ordinary training plus selective access, transfer to unseen spellings, lower precision and selective query budgets.
+Evaluate independent transfer with fully pooled names and verify ordinary BPB on the same trained reader that searches at every position.
 
 Open work in `/tmp/ftree-1229`
 
-[F241](llm-fundamentals/00241-path-adapt/README.md) · [F242](llm-fundamentals/00242-path-transfer/README.md) · [F243](llm-fundamentals/00243-path-gate/README.md)
+[F242](llm-fundamentals/00242-path-transfer/README.md) · [F243](llm-fundamentals/00243-path-gate/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

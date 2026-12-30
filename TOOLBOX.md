@@ -1921,7 +1921,12 @@ processed 8K prompts at 1.75× FP32 Dense throughput on a
 the peak memory of Dense. Test optimized lower precision
 before extrapolating to training or generation.
 
-[F241] will test whether four per-head paths can still reopen exact details after continuing the tree reader.
+[F241] **Validate search on both sides of adaptation.** On
+the trained Recent readers, four paths regained 21 and 24
+net scattered pairs. Moving those paths by half a node
+gained none. A full last layer lost 13 and 17 shifted pairs
+while Key4 gained two each. Check ordinary inference on the
+same checkpoints before claiming both benefits together.
 
 [F242] will check four-path access on new stories with the first spelling fully pooled.
 
