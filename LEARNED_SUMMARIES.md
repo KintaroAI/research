@@ -415,14 +415,18 @@ Include moving objects that cross patch and parent boundaries.
    moves with it. Compare localization against the best possible
    region at each level and against an untrained tree. A fixed
    box containing a cat by chance is weak evidence.
-2. **Do related concepts end up nearby?** Freeze the tree. Use
-   labels only for evaluation on unseen animals and scenes. Do
-   different cats retrieve other cats? Are cats and dogs closer
-   to one another than to unrelated objects, while still
-   distinguishable? Include cats and dogs on the same background,
-   the same cat on new backgrounds and objects matched for color
-   or texture. Measure neighborhoods at every level, including
-   the input encoder, to see what the tree adds.
+2. **Do cats group with cats and dogs with dogs?** This is the
+   primary grouping criterion. Freeze the tree before using any
+   labels. For each unseen cat, measure the fraction of its five
+   nearest summaries that show other cats. Report the same score
+   separately for dogs. Exclude the same animal, clip and nearby
+   frames. Use a balanced gallery of different animals and other
+   objects, including cats and dogs on the same background and
+   distractors matched for color or texture. Compare each tree
+   level against the input encoder, an untrained tree and shuffled
+   labels. Plot examples of the nearest neighbors. There is no
+   requirement on where the cat group lies relative to the dog
+   group or to any other group.
 3. **Does the summary describe the scene?** Compare a dog chasing
    a cat with a cat chasing a dog. Hide the leaves and ask a
    fixed reader which animal did what, where and in what order.
