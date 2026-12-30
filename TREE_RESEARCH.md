@@ -6,8 +6,9 @@
 
 We used the five-hour window from 13:47 to 18:47 Chicago time
 to test ordinary prediction, access to distant evidence and
-actual computation separately. The [original five questions](#five-questions)
-and [experiment log](#results-as-verified) follow the findings.
+actual computation separately. The [original five questions](#five-questions),
+[reproduction steps](#recheck-the-published-scores) and
+[experiment log](#results-as-verified) follow the findings.
 [Offline guide with linked results](/home/user/data/research/2026-12-29-tree.zip)
 · [Experiment tags](/home/user/data/research/2026-12-29-tree/experiments.tsv)
 
@@ -277,6 +278,65 @@ cost of draining the queue. Compare immediate maintenance, delayed
 work with equal total budget and no maintenance. Include a trace
 with too little idle time. Keeping all raw entries costs space
 even if no query visits them. Charge work wherever it occurs.
+
+## Recheck the published scores
+
+The [archive checksums](/home/user/data/research/2026-12-29-tree/archives.sha256)
+cover 853 files from the 36 studies. Verify them from
+`~/data/research` with `sha256sum -c 2026-12-29-tree/archives.sha256`.
+The offline ZIP has its own checksums and includes the linked
+results and videos. The checkpoints live in the experiment archives.
+
+For F214 we extracted `exp/00214` into a fresh directory on the
+same machine and [restored all five checkpoints](/home/user/data/research/llm-fundamentals/exp_00214/checks-F214/rescore/restore.log). The ten new
+score and distance files and the final decision matched the
+archived JSON byte for byte. This checks evaluation with the same
+environment and weights. Training from initialization would be
+a separate check.
+
+<details>
+<summary>Repeat the F214 check without training</summary>
+
+Run in Bash from the repository root. Set `CACHE` to the absolute
+path of the [F146](llm-fundamentals/00146-story-depth/README.md#reproduce)
+streams. The cache alone is insufficient. The paired-name checks
+also read the original TinyStories `data01.json` in the location
+below and verify its hash. The command uses the existing Python
+environment and archived dependencies. PCI index 1 was the 4090
+here. Only the temporary directory receives new scores.
+
+```bash
+set -euo pipefail
+: "${CACHE:?Set CACHE to the absolute path of the F146 streams}"
+export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1
+unset PYTHONPATH
+repo="$PWD"
+work=$(mktemp -d)
+model=llm-fundamentals/00214-bridge-long
+data="$HOME/data/research/llm-fundamentals/exp_00214"
+raw=llm-fundamentals/dev/data/tinystories/TinyStories_all_data/data01.json
+test -f "$repo/$raw"
+git archive exp/00214 llm-fundamentals/dev llm-fundamentals/tasks "$model" | tar xf - -C "$work"
+(cd "$work" && sha256sum --quiet -c "$data/checks-F214/source.sha256")
+mkdir -p "$(dirname "$work/$raw")"
+ln -s "$repo/$raw" "$work/$raw"
+rsync -r --exclude='*verified.json' "$data/001_bridge/" "$work/out/"
+export PYTHON="$repo/llm-fundamentals/dev/venv/bin/python" OUT="$work/out" CACHE
+cd "$work/$model"
+make test
+for id in Bridge-1461 Bridge-1462 Narrow-1461 Narrow-1462 Local4-1461
+do
+    make verify ARM="${id%-*}" SEED="${id#*-}"
+    for suffix in verified scope-verified
+    do
+        cmp "$OUT/$id-$suffix.json" "$data/001_bridge/$id-$suffix.json"
+    done
+done
+make summarize
+cmp "$OUT/verified.json" "$data/001_bridge/verified.json"
+```
+
+</details>
 
 ## Results as verified
 

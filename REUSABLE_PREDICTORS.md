@@ -14,7 +14,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 **29 December · [Five-priority study complete](TREE_RESEARCH.md).**
 [Interactive results](/home/user/data/research/2026-12-29-tree/index.html)
-· [Offline copy](/home/user/data/research/2026-12-29-tree.zip).
+· [Offline copy](/home/user/data/research/2026-12-29-tree.zip)
+· [Verified F214 restore](TREE_RESEARCH.md#recheck-the-published-scores).
 [F214](llm-fundamentals/00214-bridge-long/README.md) trained Bridge
 at 1.70× Dense throughput on the first start. It got 112 and 107
 medium pairs against Narrow’s 4 and 2. Neither Bridge got any
@@ -26,7 +27,8 @@ only two and one of 128 far pairs.
 
 **Next** · Run `./lab queue fold-placement`. Move [F223](llm-fundamentals/00223-fold-front/README.md)
 Front64 and Fold128 to [F217](llm-fundamentals/00217-prompt-shift/README.md)
-late inputs. Check shifted Dense, both gaps, paired losses and
+late inputs. Keep the original TinyStories `data01.json` available
+alongside the F146 streams. Check shifted Dense, both gaps, paired losses and
 correct spelling cost. Then randomize the first mention’s page
 on fresh examples before training. Keep [duplicate summaries](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice)
 separate and leave different time scales for later. Keep the
