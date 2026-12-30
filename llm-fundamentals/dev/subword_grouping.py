@@ -21,7 +21,7 @@ def inputs(root):
     assert r==load(folder/'scores.json') and digest(folder/'setup.json')==r['setup']
     assert digest(SPEC.with_suffix('.md'))==load(SPEC)['plan_sha256']
     cfg=dict(f334=digest(folder/'verified.json'),code={k:digest(HERE/(k+'.py')) for k in FILES},
-             spec=digest(SPEC),terms=list(base.prior.WORDS+base.filt.source.WORDS))
+             spec_sha256=digest(SPEC),terms=list(base.prior.WORDS+base.filt.source.WORDS))
     assert len(set(cfg['terms']))==64
     p=base.paths(root)
     banks=[]
