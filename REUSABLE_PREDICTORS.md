@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F393](llm-fundamentals/00393-subword-repairloss/README.md) · Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates.
+[F399](llm-fundamentals/00399-subword-ordercost/README.md) · Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword.
 
-Test unit-length readout and compare equal storage across depths. Check whether retrieval can follow an edited name through time.
+Check order across unseen gaps, stability of earlier messages and recovery of an earlier name by reading preceding records.
 
 Open work in `/tmp/tree2-1230`
 
 [F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md)
-[F397](llm-fundamentals/00397-subword-unitread/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F399](llm-fundamentals/00399-subword-ordercost/README.md)
-[F400](llm-fundamentals/00400-subword-backtrack/README.md)
+[F397](llm-fundamentals/00397-subword-unitread/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

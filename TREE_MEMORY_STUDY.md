@@ -161,3 +161,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F389](llm-fundamentals/00389-subword-streambank/README.md) · With ongoing writes and hidden distances, Two saved .01954, .01402 and .01353 bits at gaps 0, 32 and 96. Rebuilding the learned indexes cost more than all queries and reads.
 
 * [F393](llm-fundamentals/00393-subword-repairloss/README.md) · Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates.
+
+* [F399](llm-fundamentals/00399-subword-ordercost/README.md) · Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword.

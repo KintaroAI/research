@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 401 experiments listed. [F00393](00393-subword-repairloss/README.md). Text-only repair reached 14.58% complete replies against 13.81% with the extra hidden target. Cosine training alone stopped early and got 102 of 65,536.
+**State (2026-12-30)** · 401 experiments listed. [F00399](00399-subword-ordercost/README.md). Sorting eight touching fragments saved .4253 bits per subword against shuffled. Moving just the predicted last one captured 93.84% of that gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -573,7 +573,7 @@ pip install torch numpy
 | [00396-subword-stableforecast](./00396-subword-stableforecast/) | Planned | Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts? |
 | [00397-subword-unitread](./00397-subword-unitread/) | Planned | Does restoring unit length recover half the loss in both whole answers and subword accuracy for the stopped hidden-only head? |
 | [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |
-| [00399-subword-ordercost](./00399-subword-ordercost/) | Planned | Child improves continuation cost over presentation order by at least 0.010 bits and recovers a quarter of the benefit of source order. |
+| [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |
 | [00400-subword-backtrack](./00400-subword-backtrack/) | Planned | Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

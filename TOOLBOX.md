@@ -2627,7 +2627,7 @@ per target than the selected two read via Eight.
 
 [F398] will compare two 96-byte F367 roots with the original 192-byte F381 read.
 
-[F399] will test whether the order inferred by F390 helps predict new subwords beyond identifying the final fragment.
+[F399] found that a single recency decision accounted for 93.84% of the gain from ordering eight pieces. Sorting the rest saved another .02618 bits per subword.
 
 [F400] will test whether two earlier records behind a selected anchor help recover a specific name after an edit.
 
