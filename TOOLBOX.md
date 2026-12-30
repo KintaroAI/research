@@ -2254,7 +2254,11 @@ sentences and demand exact readback including the other seven words.
 F259 transferred all same-position edits. Moving positions nearly
 eliminated the effect. F263 lost Kate on every example before editing.
 
-[F289] will test whether reconstructing current examples while learning search protects previous messages.
+[F289] **Teach the live reader two formats.** Send current text
+through both the live writer and a frozen copy. When learning
+synopsis search, accuracy on old packets rose from 33.82% with
+current-only practice to 98.63%. New packets read at 97.23%.
+Check both directions and full passages.
 
 [F290] **Find related words across changed contexts.** Move the
 target, remove shared stems and require a different animal word. Next

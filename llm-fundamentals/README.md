@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 304 experiments listed. [F00293](00293-subword-prefix/README.md). Direct Mean followed zero of 512 name edits in both directions. Decoding those same messages first followed 333.
+**State (2026-12-30)** · 304 experiments listed. [F00289](00289-subword-preserve/README.md). Practicing the old writer on current training text preserved 98.63% old-packet accuracy and 97.23% on new packets while learning synopsis search.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -461,7 +461,7 @@ pip install torch numpy
 | [00286-subword-keyrate](./00286-subword-keyrate/) | 48-byte key passed | Fitted 48-byte addresses retained hard retrieval within five points. The random 48-byte sign control scored 66.94% versus 65.23% fitted. |
 | [00287-subword-context](./00287-subword-context/) | Below target | Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix. |
 | [00288-subword-edits](./00288-subword-edits/) | Inconclusive | Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout. |
-| [00289-subword-preserve](./00289-subword-preserve/) | Planned | Does restoring active examples while fitting synopsis search preserve both existing and newly written packets? |
+| [00289-subword-preserve](./00289-subword-preserve/) | Both passed | The two-format reader got 98.63% old and 97.23% new token accuracy, with 65.53% hard search. Practicing only new writes gave 33.82% on old ones. |
 | [00290-subword-neighbors](./00290-subword-neighbors/) | Family test passed | Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements. |
 | [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
 | [00292-subword-integrity](./00292-subword-integrity/) | Regression confirmed | F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses. |

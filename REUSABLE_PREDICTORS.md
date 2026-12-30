@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F303](llm-fundamentals/00303-subword-samepacket/README.md) · Can one F289 Both packet support cross-word family matching and exact recovery of the chosen text?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F293](llm-fundamentals/00293-subword-prefix/README.md) · Each direct prefix lost to 48 recent IDs. Mean as a prefix followed 0/512 name edits in both directions and its reopened text followed 333.
+[F289](llm-fundamentals/00289-subword-preserve/README.md) · The two-format reader got 98.63% old and 97.23% new token accuracy, with 65.53% hard search. Practicing only new writes gave 33.82% on old ones.
 
-Use F301 to test limited reopening. Check reader compatibility in F289 and recursive rate in F298.
+Test animal matching and exact recall together in F303. F299 removes metadata, F301 tests whether opening selected pieces improves real predictions.
 
 Open work in `/tmp/subtree-1230`
 
-[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md)
-[F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F301](llm-fundamentals/00301-subword-retrieve/README.md)
-[F302](llm-fundamentals/00302-subword-roletransfer/README.md)
+[F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F301](llm-fundamentals/00301-subword-retrieve/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md)
+[F303](llm-fundamentals/00303-subword-samepacket/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

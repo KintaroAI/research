@@ -2001,3 +2001,8 @@ A better key for finding a supplied synopsis can be worse at finding a related a
 
 **30 December 2026.** [F293](llm-fundamentals/00293-subword-prefix/README.md)
 A packet can change under each of 512 edits and still fail to move the answer in the desired direction even once. Score paired changes as well as average target loss.
+
+## Include a previous writer in reader training
+
+**30 December 2026.** [F289](llm-fundamentals/00289-subword-preserve/README.md)
+When learning to search, write the current training examples twice. Have the live reader recover them from both the frozen and changing formats. Test backward compatibility on old writes. This worked across one change of objective.

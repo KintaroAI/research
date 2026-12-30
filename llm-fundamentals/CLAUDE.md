@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00293 · Direct Mean followed zero of 512 name edits in both directions. Decoding those same messages first followed 333. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00289 · Practicing the old writer on current training text preserved 98.63% old-packet accuracy and 97.23% on new packets while learning synopsis search. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -384,6 +384,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F300](00300-subword-unfold/README.md) tests the same local role readout on actual, predicted and decoded children.
 
 [F293](00293-subword-prefix/README.md) tests how a fixed language model uses packed past text.
+
+[F289](00289-subword-preserve/README.md) keeps old summaries readable while learning to find a story from its synopsis.
 
 ## Build & Test Commands
 
