@@ -27,7 +27,7 @@ self-contained. The study index is needed only for the navigation link.
 
 ## Recovering the original text
 
-For F324, F335 and F343 select a passage, training condition, depth
+For F324, F335, F343 and F346 select a passage, training condition, depth
 and available recording precision. For F324 alone add `--base-only` to the build. Each highlighted position compares
 the decoded subword ID with its original. Use this directory and the
 environment above.

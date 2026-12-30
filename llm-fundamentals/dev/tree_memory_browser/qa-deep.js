@@ -65,13 +65,17 @@ async function inspect(page){
   };
   assert.deepEqual(await data(),['Plain','Random',5,0,0]);
   if(await by('budget').count()){
-    assert.equal(await by('budget').locator('table').count(),3);
-    assert.equal(await by('budget').locator('tbody tr').count(),14);
+    assert.equal(await by('budget').locator('table').count(),5);
+    assert.equal(await by('budget').locator('tbody tr').count(),22);
     assert.match(await text('budget'),/91\.68%/);
     await by('long').locator('summary').click();
     assert.equal(await by('long').locator('table').first().isVisible(),true);
     await layout(page);
     await by('long').locator('summary').click();
+    await by('trajectory').locator('summary').click();
+    assert.equal(await by('trajectory').locator('table').isVisible(),true);
+    await layout(page);
+    await by('trajectory').locator('summary').click();
   }
   if(await by('multi').count()){
     await by('multi').click();

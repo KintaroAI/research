@@ -182,6 +182,8 @@ class Checks(unittest.TestCase):
         self.assertEqual(data['budget']['source'],g.F343_SHA)
         self.assertEqual([len(x) for x in data['budget']['values'].values()],[5,5,4])
         self.assertIn('budget',doc.ids)
+        self.assertIn('practice',doc.ids)
+        self.assertEqual(data['practice']['source'],g.F346_SHA)
         base = g.collect(ROOT,PIN,PATH,False)
         self.assertEqual(set(data['models'])-set(base['models']),{'Multi'})
         self.assertNotIn('follow',base)

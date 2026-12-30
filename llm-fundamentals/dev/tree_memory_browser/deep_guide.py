@@ -1,4 +1,4 @@
-"""Build the offline F324, F335 and F343 guide from published numeric evidence.
+"""Build the offline F324, F335, F343 and F346 guide from published numeric evidence.
 
 python -B deep_guide.py --data ~/data/research -o deep.html
 
@@ -24,6 +24,7 @@ PINS = {
 F324_SHA = '410ec3ead32d5b2c0e0b649317588652af2ec7f5a6505c2150654e6b18009eb2'
 F335_SHA = '909b365bf1547357bb7fbde09b617f876be899fb75953feb3660a3ffe9a16131'
 F343_SHA = '872d90373fd4d7a7ada44371fe612acb0eb21dd84f15adb7d71b400fc38a5844'
+F346_SHA = '312fcfad7fc37d61395407851d41dcffe81adef9adf8ca6f88dff64d07715f72'
 FOLDERS = {257:'corpus',279:'depth',314:'dose',324:'deepcopy'}
 ROWS,WIDTH,VOCAB = 512,256,10000
 SIZES = (8,16,32,64,128,256)
@@ -163,6 +164,29 @@ def costs(base,control,stream):
     return dict(source=F343_SHA,values=values,**pair)
 
 
+def practice(base,truth,first):
+    """Verify current and archived F346 readouts against the same 512 source passages."""
+    folder = base/'exp_00346/001_fourbits'
+    scores,settings = read(folder,F346_SHA)
+    require(settings['f324']==F324_SHA and settings['f343']==F343_SHA,'F346 mismatch')
+    output = {}
+    for name in ('PlainControl','PlainFour','RandomControl','RandomFour'):
+        actual = scores['training'][name]
+        require(actual['steps']==24000 and actual['reason']=='complete','Incomplete F346')
+        path = checked(folder/(name+'.npz'),scores['raw'][name])
+        arm = scores['arms'][name]
+        with np.load(path,allow_pickle=False) as raw:
+            require(raw['wire'].shape==(ROWS,1024) and raw['wire'].dtype==np.uint8,'F346 byte cost')
+            for key in ('full','archived','pred'):
+                hits = ids(raw[key],truth.shape)==truth
+                item = arm if key=='pred' else arm[key]
+                require(hits.mean()==item['acc'] and hits.all(1).sum()==item['whole'],'F346 readback')
+            require(hits.ravel()[first].sum()==arm['first'],'F346 vocabulary')
+        output[name] = dict(fresh=arm['acc'],old=arm['archived']['acc'],whole=arm['whole'],first=arm['first'],
+                            at16=actual['history']['16000']['acc'],last=actual['history']['24000']['acc'])
+    return dict(source=F346_SHA,rows=output)
+
+
 def collect(data,pin,experiment=None,follow=None):
     base = Path(data).expanduser()
     if base.name!='llm-fundamentals' and not (base/'exp_00257').is_dir():
@@ -216,6 +240,7 @@ def collect(data,pin,experiment=None,follow=None):
         leaf = [study['arms'][name]['descent']['50'] for name in ('Plain','Multi')]
         output['follow'] = dict(source=F335_SHA,leaf=leaf,**results335)
         output['budget'] = costs(base,output['source'],stream)
+        output['practice'] = practice(base,truth,first)
     return output
 
 
@@ -540,13 +565,24 @@ table{width:100%;border-collapse:collapse}
 #budget .primary{background:#e7f1eb;font-weight:720}
 #budget details{margin-top:.85rem}
 #budget summary{padding:.22rem 0}
+#practice{margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--rule)}
+#practice h3{font-size:clamp(1.2rem,2.4vw,1.65rem)}
+#practice td:nth-last-child(-n+2){width:auto}
+#practice tr>*:first-child{text-align:left}
+#practice tr>*:nth-child(3){display:table-cell}
+#practice table{table-layout:fixed}
+#practice tr>*:first-child{width:28%}
+@media(max-width:460px){
+ #practice th,#practice td{font-size:.71rem;padding:.5rem .1rem}
+ #practice tr>*:first-child{width:26%}
+}
 @media(max-width:700px){
  #budget th,#budget td{padding:.55rem .28rem;font-size:.82rem}
  #budget td:nth-last-child(-n+2){width:23%}
 }
 @media(max-width:460px){
  #budget th,#budget td{font-size:.77rem;padding:.5rem .15rem}
- #budget th:nth-child(3),#budget td:nth-child(3){display:none}
+ #budget>table th:nth-child(3),#budget>table td:nth-child(3),#long th:nth-child(3),#long td:nth-child(3){display:none}
 }
 td,th{text-align:right;padding:.4rem;border-bottom:1px solid var(--rule)}
 @media(max-width:860px){
@@ -963,6 +999,37 @@ def signed(x):
     return f'{100*x:+.2f}'.replace('-','−')
 
 
+def learned(stats):
+    require(stats['source']==F346_SHA,'Unexpected F346 digest')
+    rows = []
+    val = []
+    for name,a in stats['rows'].items():
+        method = '4 bits' if name.endswith('Four') else 'FP16'
+        start = 'Plain' if name.startswith('Plain') else 'Random'
+        label = f'<th scope="row">{start} · {method}</th>'
+        rows.append(f'<tr>{label}<td>{100*a["fresh"]:.2f}%</td><td>{a["whole"]}</td>'
+                    f'<td>{a["first"]:,}</td><td>{100*a["old"]:.2f}%</td></tr>')
+        val.append(f'<tr>{label}<td>{100*a["at16"]:.2f}%</td><td>{100*a["last"]:.2f}%</td></tr>')
+    return f"""<div id="practice">
+      <div class="tag">F346 &nbsp; / &nbsp; Another 24,000 updates</div>
+      <h3>Can the tree learn to use four bits?</h3>
+      <p>Each F324 reader continues with its own data recipe. One copy practices opening a rounded root.
+      Its matched control keeps full FP16 precision in training. At test time both open four
+      64-subword messages at four bits per component, totaling 1,024 bytes.</p>
+      <table><thead><tr><th>Training</th><th>Fresh</th><th>Whole</th><th>Types</th><th>Old</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody></table>
+      <p class="small">Fresh measures correct subwords in new recordings. Whole counts intact passages
+      out of 512. Types counts the first occurrence of each distinct subword out of 3,930.
+      Old measures correct subwords when the reader opens the earlier F343 four-bit recordings.</p>
+      <details id="trajectory"><summary>How sensitive was validation to training length?</summary>
+        <table><thead><tr><th>Training</th><th>16k steps</th><th>24k steps</th></tr></thead>
+        <tbody>{''.join(val)}</tbody></table>
+        <p class="small">Validation uses 64 separate 256-subword passages. The final report always
+        uses the 24k checkpoint, even when an earlier score was higher.</p>
+      </details>
+    </div>"""
+
+
 def comparison(stats):
     require(stats['source']==F343_SHA,'Unexpected F343 digest')
     def band(rate,css):
@@ -1031,6 +1098,9 @@ def html(data):
     if 'budget' in data:
         study += ' + F343'
         budget = comparison(data['budget'])
+        if 'practice' in data:
+            budget = budget.replace('</section>',learned(data['practice'])+'</section>')
+            pin2 += '<p>F346 verified result SHA-256</p><code>'+escape(data['practice']['source'])+'</code>'
         link = '<a href="#budget">Storage</a>'
         last = '04'
         pin2 += '<p>F343 verified result SHA-256</p><code>'+escape(data['budget']['source'])+'</code>'
