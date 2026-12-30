@@ -1,5 +1,19 @@
 [
   {
+    "id": "forest-window",
+    "track": "integration",
+    "title": "Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately.",
+    "hypothesis": "Compare an immutable tree with an equally costly sliding window on scattered prompts and mask the merged nodes as a second control.",
+    "test": "Compare Recent, matched Window and Leaves on F228 scattered prompts and F230 ordinary text, checking both Dense starts.",
+    "prerequisite": "Check Dense spelling scores and ordinary loss, partitions, FP64 rows, pilot likelihoods and causality.",
+    "stop": "Stop on any setup or verification disagreement, nonfinite scores or the 600 second cap.",
+    "cost": "One RTX 3090, two seeds. Three new policies and two historical controls.",
+    "evidence": [
+      "F228",
+      "F230"
+    ]
+  },
+  {
     "id": "fold-depth",
     "track": "integration",
     "title": "Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot?",

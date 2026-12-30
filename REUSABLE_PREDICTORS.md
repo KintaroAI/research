@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F234](llm-fundamentals/00234-forest-window/README.md) · Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately.
+
 [F233](llm-fundamentals/00233-fold-depth/README.md) · Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot?
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**

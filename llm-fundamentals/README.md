@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 234 experiments listed. [F00229](00229-forest-replay/README.md). In recorded attention, recent-first beat mass priority overall. Layer three was an exception.
+**State (2026-12-29)** · 235 experiments listed. [F00229](00229-forest-replay/README.md). In recorded attention, recent-first beat mass priority overall. Layer three was an exception.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -406,6 +406,7 @@ pip install torch numpy
 | [00231-fold-tune](./00231-fold-tune/) | Planned | Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction? |
 | [00232-forest-stream](./00232-forest-stream/) | Planned | Can Recent stream with one merge per retired block and only the active K/V pages? |
 | [00233-fold-depth](./00233-fold-depth/) | Planned | Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot? |
+| [00234-forest-window](./00234-forest-window/) | Planned | Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

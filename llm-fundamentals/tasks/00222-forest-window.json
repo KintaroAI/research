@@ -1,0 +1,77 @@
+{
+  "id": "forest-window",
+  "plan": "llm-fundamentals/tasks/00222-forest-window.md",
+  "plan_sha256": "08452a77ba64c9ffb1e7c8506aa04fc21920aedbeccac37b35698d99e5c57873",
+  "setup": "Compare Recent, matched Window and Leaves on F228 scattered prompts and F230 ordinary text, checking both Dense starts.",
+  "claim": "Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately.",
+  "input": [
+    {
+      "metric": "max",
+      "group": "dense",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 2048,
+      "reason": "Reproduce both Dense arrays."
+    },
+    {
+      "metric": "min",
+      "group": "pairs",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 4,
+      "reason": "Every reference group is responsive."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 128,
+      "reason": "Match Dense and Recent ordinary loss."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 186,
+      "reason": "Every range has correct boundaries or exclusions."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6,
+      "reason": "Suffix does not influence prefix."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 6,
+      "reason": "Suffix changes later logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "row",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 24,
+      "reason": "Check actual attention against independent FP64 voting."
+    },
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 192,
+      "reason": "Recount complete spelling probabilities."
+    }
+  ]
+}
