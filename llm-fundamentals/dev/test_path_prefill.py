@@ -64,6 +64,10 @@ class TestKey4(unittest.TestCase):
         torch.testing.assert_close(kernel.install(model,'Key4')(ids)[bi,rows],ref,
                                    atol=.0001,rtol=0)
         torch.testing.assert_close(kernel.install(model,'Dense')(ids),baseline,atol=0,rtol=0)
+        checks = dict(row=[],damage=[])
+        audit240.rows(kernel.install(model,'Key4'),ids[:4].reshape(1,8192),checks)
+        self.assertLess(max(checks['row']),.001)
+        self.assertEqual(len(checks['row']),48)
 
     @unittest.skipUnless(torch.cuda.is_available(),'synthetic CUDA test')
     @torch.inference_mode()

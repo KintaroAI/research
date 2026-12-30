@@ -2,6 +2,7 @@
 from itertools import permutations
 
 import numpy as np
+import torch
 
 import audit236
 import key4_kernel as kernel
