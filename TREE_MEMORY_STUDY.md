@@ -45,3 +45,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F324](llm-fundamentals/00324-subword-deepcopy/README.md) · Continuing random replacements kept 89.99% exact 64-ID messages and hurt 256-token accuracy by 4.52 points versus clean training.
 
 * [F339](llm-fundamentals/00339-subword-indexscale/README.md) · Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%.
+
+* [F338](llm-fundamentals/00338-subword-tinyindex/README.md) · At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes.

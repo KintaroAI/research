@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F339](llm-fundamentals/00339-subword-indexscale/README.md) · Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%.
+[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes.
 
-Test bounded search on appendable runs. Check the forecast and retrieval tradeoff with separate projections.
+Test grouped immutable runs against cheap joins. Continue the competition between teacher prediction and search.
 
 Open work in `/tmp/tree2-1230`
 
 [F333](llm-fundamentals/00333-subword-wordindex/README.md) · [F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md)
-[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md)
+[F340](llm-fundamentals/00340-subword-fork/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

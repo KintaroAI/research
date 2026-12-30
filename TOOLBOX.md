@@ -2469,7 +2469,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F336] grouped 384 [F331] addresses offline. At 78 interior scores plus 24 leaf scores it recovered 64.19% of the full top ten, versus 27.41% in source order and 26.16% for 102 random leaves. Precision was 46.80% versus 45.77% full. FP16 interior vectors cost over 14 times the packed leaves by themselves. Do not infer a speedup.
 
-[F338] will compare physically packed parent summaries and exact dictionary scans.
+[F338] packed [F336] routing messages. At 102 total scores Fit48 recovered 63.40% vs 64.19% using FP16, preserving 98.76% of its recall. Direct signs cost 64 bytes and recovered 61.64%, needing no parent table. Fit12 remained inconclusive. Include dictionary read costs and check scaling before choosing.
 
 [F339] scaled grouped search to 98,304 ordinary TinyStories passages. At 430 vector scores per query it recovered 72.34% of the flat top ten, versus 10.68% in source order. Width 64 recovered 89.74% with 1,470 scores. Stored parents cost 67.1 MB versus 4.72 MB of addresses. Matching a reference neighborhood does not imply useful prediction.
 

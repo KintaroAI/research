@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00339 · At 98,304 excerpts, 430 scores recover 72.34% of top-ten neighbors after grouping versus 10.68% in arrival order. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00338 · 48-byte parent messages retained 98.76% of the previous recall. Direct signs retained 96.02% at 64 bytes with no parent dictionary. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -464,6 +464,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F324](00324-subword-deepcopy/README.md) Use make test preflight, run and verify. Use the 4090, F314 Eight and F279 schedule. Count complete passages per root size, including two 128s and four 64s.
 
 [F339](00339-subword-indexscale/README.md) Use make test preflight, run and verify. Match the F331 query bytes and count every visited vector. Separate building, scoring and route storage.
+
+[F338](00338-subword-tinyindex/README.md) Use make test preflight, run and verify on CPU. Require exact half-precision replay. Count dictionary traffic separately from stored bytes.
 
 ## Build & Test Commands
 

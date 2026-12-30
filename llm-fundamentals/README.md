@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 341 experiments listed. [F00339](00339-subword-indexscale/README.md). At 98,304 excerpts, 430 scores recover 72.34% of top-ten neighbors after grouping versus 10.68% in arrival order.
+**State (2026-12-30)** · 341 experiments listed. [F00338](00338-subword-tinyindex/README.md). 48-byte parent messages retained 98.76% of the previous recall. Direct signs retained 96.02% at 64 bytes with no parent dictionary.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -512,7 +512,7 @@ pip install torch numpy
 | [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |
 | [00336-subword-beam](./00336-subword-beam/) | Positive | Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger. |
 | [00337-subword-mentor](./00337-subword-mentor/) | Planned | Can a learned word-association teacher produce a search key that groups different words during masked prediction? |
-| [00338-subword-tinyindex](./00338-subword-tinyindex/) | Planned | Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves? |
+| [00338-subword-tinyindex](./00338-subword-tinyindex/) | Positive | At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes. |
 | [00339-subword-indexscale](./00339-subword-indexscale/) | Positive | Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%. |
 | [00340-subword-fork](./00340-subword-fork/) | Planned | Can two projections preserve retrieval and missing-neighbor prediction in one tree? |
 
