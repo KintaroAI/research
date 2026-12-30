@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 233 experiments listed. [F00227](00227-fold-placement/README.md). After 6,144 prefix bytes, Fold128 retained 83 and 78 far pairs compared with 106 and 103 for Dense.
+**State (2026-12-29)** · 233 experiments listed. [F00228](00228-fold-scatter/README.md). Fresh stories exposed a much larger loss of names beyond the most detailed band.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -400,7 +400,7 @@ pip install torch numpy
 | [00225-bridge-retry](./00225-bridge-retry/) | Negative at both gaps | Late Bridge got 125 and 121 medium pairs, zero far. Four full reads gave 27 and 25 medium, 36 and 25 far against Dense 107 and 105 far. |
 | [00226-bridge-blend](./00226-bridge-blend/) | Negative on recovery | A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost. |
 | [00227-fold-placement](./00227-fold-placement/) | Negative for distant names | Fold128 kept 122 and 118 medium pairs and 83 and 78 far pairs at 1.26× Dense prompt speed. Front64 saved 22 and 31 more far pairs than Fold64 at equal slots. |
-| [00228-fold-scatter](./00228-fold-scatter/) | Planned | Can Fold128 retain paired name choices on fresh scattered pages? |
+| [00228-fold-scatter](./00228-fold-scatter/) | Negative for far recall | Fresh far pairs fell from 109 and 114 for Dense to 59 and 68 for Fold128. Both stayed above 120 medium pairs. |
 | [00229-forest-replay](./00229-forest-replay/) | Planned | Can opening high-mass branches beat matched choices after binary carries? |
 | [00230-forest-frontier](./00230-forest-frontier/) | Planned | Can an immutable tree preserve Fold128 quality by opening recent branches? |
 | [00231-fold-tune](./00231-fold-tune/) | Planned | Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction? |

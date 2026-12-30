@@ -1843,7 +1843,11 @@ against 106 and 103 for Dense. Its 1.26× prompt speed used 773 MiB
 at peak against 262 MiB for Dense. Front64 gained 22 and 31 far
 pairs over Fold64 at identical slots.
 
-[F228] will check fresh stories with the first mention at unpredictable pages.
+[F228] **Test beyond the singleton band.** All medium names fit the
+last exact window. On fresh stories with shuffled offsets, Fold128
+retained 59 and 68 far pairs versus 109 and 114 for Dense, with
+zero new wins. Only 28 of 128 far first names fit even the nearest
+extra band as individual entries. Use both gaps and report coverage.
 
 [F230] will compare immutable roots, newest and oldest splits against moving Fold128.
 

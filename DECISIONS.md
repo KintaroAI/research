@@ -1857,3 +1857,8 @@ their children. This lets us ask whether a later reader can use the
 same evidence. Revisiting the storage policy would require checking
 old details, order and retrieval after any rewrite. The design is
 under discussion.
+
+## Measure name recall outside individually represented history
+
+**29 December 2026.** [F228](llm-fundamentals/00228-fold-scatter/README.md)
+found 122 of 128 medium pairs with both compressed readers on each start. The last layer could still see every medium first name in its exact window. Use the far cases and report which names remain unpooled when testing access to compressed history.

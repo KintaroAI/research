@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F227](llm-fundamentals/00227-fold-placement/README.md) · Fold128 kept 122 and 118 medium pairs and 83 and 78 far pairs at 1.26× Dense prompt speed. Front64 saved 22 and 31 more far pairs than Fold64 at equal slots.
+[F228](llm-fundamentals/00228-fold-scatter/README.md) · Fresh far pairs fell from 109 and 114 for Dense to 59 and 68 for Fold128. Both stayed above 120 medium pairs.
 
-Check far recall on fresh stories and test the write-once tree with a matched read budget.
+Finish the write-once tree tests and matched training. Check whether loss occurs mainly at the last attention layer.
 
 Open work in `/tmp/ftree-1229`
 
-[F228](llm-fundamentals/00228-fold-scatter/README.md) · [F229](llm-fundamentals/00229-forest-replay/README.md) · [F230](llm-fundamentals/00230-forest-frontier/README.md)
-[F231](llm-fundamentals/00231-fold-tune/README.md) · [F232](llm-fundamentals/00232-forest-stream/README.md)
+[F229](llm-fundamentals/00229-forest-replay/README.md) · [F230](llm-fundamentals/00230-forest-frontier/README.md) · [F231](llm-fundamentals/00231-fold-tune/README.md)
+[F232](llm-fundamentals/00232-forest-stream/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

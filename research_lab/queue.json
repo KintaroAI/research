@@ -60,20 +60,6 @@
     ]
   },
   {
-    "id": "fold-scatter",
-    "track": "integration",
-    "title": "Can Fold128 retain paired name choices on fresh scattered pages?",
-    "hypothesis": "Check fresh stories with the first mention at unpredictable pages.",
-    "test": "Use new held-out stories with the marked name uniformly placed within 32 earlier pages. Compare frozen F157 Dense to Fold128 and Front64.",
-    "prerequisite": "Require qualified Dense controls for every gap and starting model, including page quartiles.",
-    "stop": "Stop on failed controls. Require 80 percent of matched Dense count.",
-    "cost": "Two frozen F157 models, no training.",
-    "evidence": [
-      "F217",
-      "F223"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
