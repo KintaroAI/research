@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F453](llm-fundamentals/00453-subword-rehearse/README.md) · A listener can learn to use four messages and keep its single-message competence.
-
-[F452](llm-fundamentals/00452-recsa-unseen/README.md) · Do relative weights keep both kinds of recall on different stories and interruptions?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F449](llm-fundamentals/00449-subword-chain/README.md) · Four Joint messages cost .2126 and .3254 extra bits over one but saved .8500 and 1.0610 on early repeats over two. Three MeanB messages followed by 16 literals saved .03949 and .02646 bits over the latest 22 IDs.
+[F452](llm-fundamentals/00452-recsa-unseen/README.md) · On 384 other stories Relative solved 270 intact and 170 interrupted at 4K. Its 24-win advantage over averaging shrank to nine over shifted weights. Bounded fell to 98 versus 118 interrupted wins at 16K.
 
-Compare the unchanged F440 writers under new listener calibration on one or four messages, with identical targets and preserved literal boundaries.
+Track F446 interruption training and F451 append-only indexes. A bounded replacement must protect both recall and ordinary language predictions.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F451](llm-fundamentals/00451-subword-runs/README.md)
+[F453](llm-fundamentals/00453-subword-rehearse/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

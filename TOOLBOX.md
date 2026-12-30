@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F452] will test relative trust and bounded lookup on the 384 other stories with new filler and cut positions.
+[F452] checked 384 more stories with different breaks. Relative got 270 intact and 170 interrupted at 4K, preserving 90% of each stronger view. Its advantage over the displaced weights was uncertain. The beam missed 16K retention.
 
 [F450] used the best local and remote locator scores. At 4K Relative got 80 intact and 55 interrupted pairs. Hard selection missed retention at 16K. The advantage over fixed blending is unresolved.
 

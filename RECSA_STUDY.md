@@ -99,3 +99,5 @@ includes stable IDs with trainable embeddings.
 * [F450](llm-fundamentals/00450-recsa-near/README.md) · Relative blending retained 90% of each stronger view across all four settings. Its 4K gain over averaging was five combined pairs [−2, 12]. The primary hard rule missed at 16K.
 
 * [F449](llm-fundamentals/00449-subword-chain/README.md) · Four Joint messages cost .2126 and .3254 extra bits over one but saved .8500 and 1.0610 on early repeats over two. Three MeanB messages followed by 16 literals saved .03949 and .02646 bits over the latest 22 IDs.
+
+* [F452](llm-fundamentals/00452-recsa-unseen/README.md) · On 384 other stories Relative solved 270 intact and 170 interrupted at 4K. Its 24-win advantage over averaging shrank to nine over shifted weights. Bounded fell to 98 versus 118 interrupted wins at 16K.
