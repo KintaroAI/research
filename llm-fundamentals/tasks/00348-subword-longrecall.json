@@ -1,0 +1,117 @@
+{
+  "id": "subword-longrecall",
+  "plan": "llm-fundamentals/tasks/00348-subword-longrecall.md",
+  "plan_sha256": "02bc77e0d699c71f207557fecdf24817140c63cea13695aadaa849db63c6249d",
+  "setup": "Combine learned tree and rare literal retrieval across omissions of 0, 32 and 96 subwords. Keep the F352 four-candidate check unchanged.",
+  "claim": "Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify F352, the frozen checkpoints, F257 tokenizer and open documents."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify disjoint pilot queries and distractors."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 25344,
+      "reason": "Check all report stories, candidate cuts and no exact overlap on training."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Ensure a present and missing trial for every active query in all conditions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Full and all three Located reads must each save 0.02 bits over Suffix in the pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F352 keys, rankings or continuation costs and refusal on the prior inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check an exhaustive-width pilot tree and lexical postings against direct search."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Changing the self-query must change an otherwise correct match."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require unrelated queries and trial order to leave choices unchanged."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Later targets cannot alter the first prediction."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Bound actual lexical posting visits and tree comparisons."
+    },
+    {
+      "metric": "errors",
+      "group": "refusal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check direct conditional reads, price and fallback."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exercise all decision boundaries."
+    }
+  ]
+}

@@ -2549,6 +2549,8 @@ per target than the selected two read via Eight.
 
 [F355] replaced the [F349] key with the language model’s predictive hidden state. Ten neighbors contained a correct next-ID vote on 63.26% of targets versus 12.41%. The pilot chose 256 neighbors and 0.5% weight, saving 0.000893 bits per ID [0.000266, 0.001605].
 
+[F360] will test guarded searches on different stories at larger gaps with sign, literal and mixed selection.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**

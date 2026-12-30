@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 360 experiments listed. [F00355](00355-subword-hidden/README.md). Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target.
+**State (2026-12-30)** · 361 experiments listed. [F00355](00355-subword-hidden/README.md). Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -534,6 +534,7 @@ pip install torch numpy
 | [00357-subword-bitdepth](./00357-subword-bitdepth/) | Planned | Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control? |
 | [00358-subword-actions](./00358-subword-actions/) | Planned | Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences? |
 | [00359-subword-ordering](./00359-subword-ordering/) | Planned | Can a tree recover the original order of four pieces from their summary messages? |
+| [00360-subword-longrecall](./00360-subword-longrecall/) | Planned | Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

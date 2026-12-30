@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-longrecall",
+    "track": "integration",
+    "title": "Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs?",
+    "hypothesis": "Test guarded searches on different stories at larger gaps with sign, literal and mixed selection.",
+    "test": "Combine learned tree and rare literal retrieval across omissions of 0, 32 and 96 subwords. Keep the F352 four-candidate check unchanged.",
+    "prerequisite": "Bind new material, prior selection evidence and balanced missing-source comparisons.",
+    "stop": "Compare the large bank gap 96 under the registered benefit and harm limits.",
+    "cost": "Inference, selective lookup and pricing across three distances and two banks.",
+    "evidence": [
+      "F352",
+      "F348"
+    ]
+  },
+  {
     "id": "subword-ordering",
     "track": "integration",
     "title": "Can a tree recover the original order of four pieces from their summary messages?",
