@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 416 experiments listed. [F00411](00411-subword-pairpractice/README.md). Dividing current examples between both frozen writers raised oldest reads by 9.03 points over latest-only practice. It gained 0.83 points on intermediate roots over original-only.
+**State (2026-12-30)** · 417 experiments listed. [F00411](00411-subword-pairpractice/README.md). Dividing current examples between both frozen writers raised oldest reads by 9.03 points over latest-only practice. It gained 0.83 points on intermediate roots over original-only.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -590,6 +590,7 @@ pip install torch numpy
 | [00413-subword-freshnames](./00413-subword-freshnames/) | Passed new stories | On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search. |
 | [00414-subword-indexbits](./00414-subword-indexbits/) | Both passed | Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain. |
 | [00415-recsa-pool](./00415-recsa-pool/) | Planned | Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help? |
+| [00416-subword-twotrees](./00416-subword-twotrees/) | Planned | Can two trees save another 0.001 bits per subword at the same search and reading budget? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

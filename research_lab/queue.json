@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-twotrees",
+    "track": "integration",
+    "title": "Can two trees save another 0.001 bits per subword at the same search and reading budget?",
+    "hypothesis": "Compare time, similarity, both and a scrambled second tree at identical search and reading budgets.",
+    "test": "Replay the 24,576-record FIFO banks with two priced passages and two reader views. Compare similarity, time, both, and a scrambled second tree.",
+    "prerequisite": "Require the same frozen reader and an exact replay of F389 decisions on the open rolling bank.",
+    "stop": "Pass if the paired advantage over grouping reaches 0.001 bits, also beats the scrambled control and protects missing trials.",
+    "cost": "One 23,040-query replay per layout on GPU 1 with CPU verification.",
+    "evidence": [
+      "F389",
+      "F395",
+      "F412"
+    ]
+  },
+  {
     "id": "recsa-pool",
     "track": "integration",
     "title": "Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help?",

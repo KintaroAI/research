@@ -1,0 +1,85 @@
+{
+  "id": "subword-twotrees",
+  "plan": "llm-fundamentals/tasks/00404-subword-twotrees.md",
+  "plan_sha256": "77ae0fa8a0cfccba426e38fbddfb6937117b453c53167aa35aef430ca422de7f",
+  "setup": "Replay the 24,576-record FIFO banks with two priced passages and two reader views. Compare similarity, time, both, and a scrambled second tree.",
+  "claim": "Can two trees save another 0.001 bits per subword at the same search and reading budget?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F389 and F395, their panel, decision rules and frozen checkpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11520,
+      "reason": "Verify all support pairs at three gaps, both delays and six writing waves."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Reproduce keys, tree, choices and read costs on both original banks."
+    },
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "The supplied record must save at least 0.02 bits on average per gap on a separate pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Match exhaustive search, recover self-queries and reject displaced labels."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check future masking and mixture order."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match all score counts, duplicated visits and reader positions."
+    },
+    {
+      "metric": "errors",
+      "group": "ties",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify duplicate-address handling and stable tie breaks."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify point and uncertainty boundaries for both decisions."
+    }
+  ]
+}

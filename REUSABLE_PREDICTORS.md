@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F416](llm-fundamentals/00416-subword-twotrees/README.md) · Can two trees save another 0.001 bits per subword at the same search and reading budget?
+
 [F415](llm-fundamentals/00415-recsa-pool/README.md) · Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help?
 
 **30 December · [Recursive attention study](RECSA_STUDY.md), until 22:02 Chicago.**

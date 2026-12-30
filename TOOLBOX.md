@@ -2461,6 +2461,8 @@ substitutions raised ordinary role selection from 67.90% to 78.07%
 with a refitted readout. The old readout got 50.85%. Two queries
 with a one-to-one constraint got 99.77%, a different task.
 
+[F416] will compare time, similarity, both and a scrambled second tree at identical search and reading budgets.
+
 ### Training a search key on paired text
 
 [Study](SUBWORD_STUDY.md#training-a-search-key-on-paired-text) · Teacher-written synopses and curated pairs supply information unavailable on a raw stream.
@@ -4728,7 +4730,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1059 numbered reports**. The 514 recent records include replications,
+As of 2026-12-30 the toolbox links all **1060 numbered reports**. The 515 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4736,7 +4738,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 416 | [F22]–[F415] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 417 | [F22]–[F416] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5318,6 +5320,7 @@ Run `./research check` after editing.
 [F413]: llm-fundamentals/00413-subword-freshnames/README.md
 [F414]: llm-fundamentals/00414-subword-indexbits/README.md
 [F415]: llm-fundamentals/00415-recsa-pool/README.md
+[F416]: llm-fundamentals/00416-subword-twotrees/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
