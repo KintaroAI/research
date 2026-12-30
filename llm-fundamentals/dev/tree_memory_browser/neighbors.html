@@ -1,0 +1,45 @@
+<p class="lead">Two models learned from stories without these eight labels. Look for groups
+of different words, then hide the noun and check how much the rest of the story gives away.</p>
+<div class="controls">
+<label>Word <select id="word"></select></label>
+<label>Position <select id="pos"><option value="0">Early → late</option><option value="1">Late → early</option></select></label>
+<label><input type="checkbox" id="edit"> Replace the noun with “thing”</label></div>
+<div class="controls" id="shortcuts"></div>
+<h2 id="title"></h2>
+<p class="sub">Each point averages 12 excerpts with the same noun and position. Find the closest three
+other words among 31. The green check means both words are in the same group. Random ranking averages 9.7%.</p>
+<div id="averages" class="grid"></div>
+<h2>One passage at a time</h2>
+<p>Here the model gets just one excerpt. It can choose from 372 others, including 36 in the same group.
+Every instance of the same noun is excluded. The two methods see identical text.</p>
+<div class="controls">
+<button id="back" aria-label="Previous story">←</button><span id="where"></span><button id="next" aria-label="Next story">→</button>
+<label>View <select id="method"><option value="Adjacent">18-byte set</option><option value="Fit">48-byte dictionary</option></select></label>
+</div>
+<section class="block" id="sample"></section>
+<div id="hits"></div>
+<details><summary>How to read the scores</summary>
+<p>One method selects 16 indices from 512 learned symbols. The count of symbols in common ranks the examples.
+The other uses 32 indices into separate learned vector dictionaries and compares the cosine of the decoded vectors.
+Only literal sets show individual symbol matches. The methods also differ in training.</p>
+<p>Each comparison uses saved F331 measurements. Scores for averages use known word names to group the
+texts after encoding. This extra information is unavailable to single-passage search. Top-ten precision
+divides credit among all passages tied at the cutoff. The list shows one possible order, with ties
+in file order. Answers can make sense outside these hand-picked labels. For example an apple may go
+into a basket.</p></details>
+<style>
+#shortcuts button{font-size:.87rem;min-height:32px;padding:.2rem .6rem}
+.rank{padding:.55rem 0;display:grid;grid-template-columns:1fr auto;gap:.6rem;border-bottom:1px solid var(--line);align-items:center}
+.rank button{text-align:left;border:none;background:transparent;text-decoration:underline;text-underline-offset:.2em;padding:.3rem 0;color:var(--blue)}
+.rank button:hover{color:var(--green)}
+.rank .sub{margin-left:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
+.chips code{border:1px solid var(--line);border-radius:.25rem;padding:.15em .45em}
+.same code,.ok{color:#006956;background:#e0f3ec}
+.ok,.tag{border-radius:.2rem;padding:.14rem .35rem;font-size:.8rem}
+.tag{color:var(--faint);background:#f0f1ed}
+#hits article{border-bottom:1px solid var(--line);padding:1rem .3rem}
+#hits{margin-bottom:1.25rem}
+#hits blockquote{font-size:1.08rem}
+summary{cursor:pointer}
+</style>

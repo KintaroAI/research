@@ -1,0 +1,26 @@
+# Reading the tree memory experiments
+
+Open the offline guide in a browser with JavaScript enabled. This viewer uses saved
+predictions. No network, fitting or fresh inference is required. To reproduce
+the numbers from source models, use the individual study instructions.
+
+## Word neighborhoods
+
+From this directory with the existing environment, use F286's Synopsis
+dictionary and the published F328 and F331 measurements. The builder
+reconstructs the messages, checks all 3,072 rankings against the measured
+precision including ties, and tests the word averages. The visible nouns and
+groups are for interpreting the results. They never enter an individual
+address. Averaging across stories uses the known noun.
+
+```sh
+D="$HOME/data/research"
+P="$D/2026-12-30-tree"
+mkdir -p "$P"
+../venv/bin/python -B test_neighbors.py
+../venv/bin/python -B neighbors.py "$D" "$P/neighbors.html"
+NODE_PATH="$HOME/node_modules" node qa-neighbors.js "$P/neighbors.html"
+```
+
+The last step uses Playwright with its Chromium browser. The page is
+self-contained. The study index is needed only for the navigation link.

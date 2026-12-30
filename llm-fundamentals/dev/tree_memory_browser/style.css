@@ -1,0 +1,39 @@
+:root{font:16px/1.55 system-ui,-apple-system,sans-serif;color:#152f34;background:#f7f7f2;
+--ink:#152f34;--blue:#2553a5;--green:#006956;--faint:#566a6e;--line:#cdd6d4;--soft:#e0f3ec;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0}
+main{margin:auto;max-width:1160px;padding:0 4% 40px}
+header{border-bottom:1px solid var(--line);padding:23px 0;letter-spacing:.01em;color:var(--faint)}
+header b{float:right;font:600 .8rem/2 ui-monospace,monospace;letter-spacing:.08em}
+a{color:var(--blue);text-underline-offset:.19em}
+header a{font-weight:bold;color:var(--green);text-decoration:none}
+header span{margin:0 7px;color:#839295}
+h1,h2,h3,p{margin:0 0 .7rem}
+h1{font:normal clamp(2rem,5vw,3.65rem)/1.09 Georgia,serif;letter-spacing:-.03em;margin-top:1.8rem}
+h2{font:normal 1.73rem/1.18 Georgia,serif;margin-top:1.8rem}
+h3{font-size:1.05rem}
+p{max-width:79ch}
+.lead{font-size:1.09rem;line-height:1.55;color:#364d53;margin-bottom:1.25rem}
+strong,.accent{color:var(--green)}
+.sub,small,footer{color:var(--faint);font-size:.875rem}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,select{border:1px solid #a8bcb8;border-radius:6px;padding:.42rem .65rem;background:white;cursor:pointer;min-height:40px}
+button:hover,select:hover{border-color:var(--green);background:var(--soft)}
+button[aria-pressed=true]{color:white;border-color:var(--ink);background:var(--ink)}
+:focus-visible{outline:3px solid #d89022;outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1.1rem 0}
+.controls label{display:flex;align-items:center;gap:.4rem}
+.block{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper);min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.big{font:normal 2.05rem/1.12 Georgia,serif;color:var(--green)}
+figure{margin:1rem 0}
+.scroll{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.96rem}
+td,th{border-bottom:1px solid var(--line);padding:.4rem .55rem;font-variant-numeric:tabular-nums}
+th{text-align:right;font-size:.82rem;color:var(--faint)}
+td:first-child,th:first-child{text-align:left}
+mark{background:#ffe8a6;color:#253e40;border-radius:3px;padding:0 .12em}
+blockquote{font:normal 1.24rem/1.5 Georgia,serif;margin:.65rem 0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:2.1rem;padding:.95rem 0}
+code{overflow-wrap:anywhere}
+@media(max-width:680px){.grid{grid-template-columns:1fr}main{padding:0 4% 20px}.block{padding:1rem}header{padding:14px 0;font-size:.85rem}header b{font-size:.68rem}h1{margin-top:1.32rem}.controls label{flex-wrap:wrap}button,select{max-width:100%}}
