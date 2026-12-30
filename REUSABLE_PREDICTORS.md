@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F403](llm-fundamentals/00403-subword-generations/README.md) · Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F401](llm-fundamentals/00401-subword-weightupdate/README.md) · A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates.
 

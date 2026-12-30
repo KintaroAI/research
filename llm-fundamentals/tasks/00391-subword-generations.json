@@ -1,0 +1,69 @@
+{
+  "id": "subword-generations",
+  "plan": "llm-fundamentals/tasks/00391-subword-generations.md",
+  "plan_sha256": "347971affd673b8ca1b23a07701bfb9ba41909b003f40c7351198358b66890eb",
+  "setup": "Continue F396 Practice for two levels on new training windows. Compare a frozen first writer and a frozen latest writer for compatibility practice.",
+  "claim": "Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "checkpoint",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "F354, F373 and F396 code, scores and checkpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "stream",
+      "op": "==",
+      "limit": 0,
+      "min_count": 196608,
+      "reason": "Fresh training positions excluding the previous extension."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "read",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce both old and new F396 messages and reads."
+    },
+    {
+      "metric": "errors",
+      "group": "forecasts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce all four prior score arrays."
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check snapshot immutability, losses and gradients."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test decisions, paired changes and severe drops."
+    },
+    {
+      "metric": "errors",
+      "group": "swapped",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Unrelated source message and matched ID checks."
+    }
+  ]
+}
