@@ -1,0 +1,69 @@
+{
+  "id": "subword-binary",
+  "plan": "llm-fundamentals/tasks/00258-subword-binary.md",
+  "plan_sha256": "076cc81f0ef6c9c47905def99fadfc6424726ff71f4392d4d63c11b3437d5140",
+  "setup": "Train through 512 sign decisions per root immediately versus gradually. Include a two-bit rate check and measure bytes after packing.",
+  "claim": "Can fine-tuning recover 64 IDs from half the original storage?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Bind F263 Mean, F266 and all source IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce the starting rates on full F266 packets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "swap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Erasure, donor and source-free choices."
+    },
+    {
+      "metric": "errors",
+      "group": "anneal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check three interpolation points."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Root loss reaches writer and reader."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "inverse",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Independent wire format and inverse."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Zero and positive rates with fresh moments."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F270](llm-fundamentals/00270-subword-binary/README.md) · Can fine-tuning recover 64 IDs from half the original storage?
+
 [F269](llm-fundamentals/00269-subword-natural/README.md) · Do frozen Vector summaries retrieve and decode the right animal family across stories?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

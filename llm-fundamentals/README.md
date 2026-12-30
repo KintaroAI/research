@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 270 experiments listed. [F00263](00263-subword-recursion/README.md). Contextual averaging recovered 98.28% of 64-ID root tokens and 49.95% of whole spans. Learned requests got 95.38% and 14.70%.
+**State (2026-12-29)** · 271 experiments listed. [F00263](00263-subword-recursion/README.md). Contextual averaging recovered 98.28% of 64-ID root tokens and 49.95% of whole spans. Learned requests got 95.38% and 14.70%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -442,6 +442,7 @@ pip install torch numpy
 | [00267-subword-animals](./00267-subword-animals/) | Planned | Do untreated vector summaries retrieve the right animal across passive voice and switched halves? |
 | [00268-subword-holdout](./00268-subword-holdout/) | Balanced word panel | 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity. |
 | [00269-subword-natural](./00269-subword-natural/) | Planned | Do frozen Vector summaries retrieve and decode the right animal family across stories? |
+| [00270-subword-binary](./00270-subword-binary/) | Planned | Can fine-tuning recover 64 IDs from half the original storage? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
