@@ -11,6 +11,7 @@ from site_core import checked,experiment,layout,read,require
 HERE = Path(__file__).resolve().parent
 F381 = '9ff5111ec27e0d6d4906a3668a72fe09b048b5ef13e6dc137cae6ffd495fc635'
 F387 = 'b12e4eec14762abeaa899e4a4b0f13eecfbc78eb48c4ab51dfd290475c551dd8'
+F393 = 'a7fc3748ea664293a91122e583104b3c9c50023bfa18382f2a30aa76f6f589b2'
 SHOW = 512
 
 
@@ -74,7 +75,41 @@ def repairs(folder,scores,config,saved,source):
     return data
 
 
-def build(root,base,scores,cfg,repair=None):
+def objectives(folder,report,config,used,source):
+    """Check full and partial recovery, direct geometry and every displayed label."""
+    require(config['f387']==F387,'Different correction baseline')
+    require(config['f381']==F381,'Different routing baseline')
+    n = used['n']
+    truth = source.reshape(-1,8,16)[:,:,8:]
+    loc = np.tile(np.arange(8),(len(source),1))
+    chosen = base64.b64decode(used['arms']['Three']['1']['paths'])
+    data = dict(points=report['rows'],angles=report['alignment'],bands=report['paired'],mode=report['decision'])
+    with np.load(checked(folder/'results.npz',report['readout'])) as z, \
+         np.load(checked(folder/'geometry.npz',report['geometry'])) as geom:
+        np.testing.assert_array_equal(z['address'][:n],np.frombuffer(chosen,'u1').reshape(n,8,3)[:,:,-1])
+        for arm in ('Unchanged','Text','Latent','Wrong','Blend'):
+            for ending,address in [('',z['address']),('Direct',loc)]:
+                token = arm+ending
+                match = truth==z[token]
+                same = match.all(2)
+                found = address==loc
+                for key,rows in dict(found=found,exact=same,joint=found&same,ids=match).items():
+                    require(int(rows.sum())==report['rows'][token][key],f'{token} {key} inconsistent')
+                if arm=='Blend':
+                    require(packed(z[token][:n])==used['fix']['Side'+ending],'Original Blend changed')
+            values = geom[arm]
+            sim = values[...,3:]/np.sqrt(values[...,1:3]*values[...,0,None])
+            answer,quote = sim.mean((0,1,2))
+            expected = report['alignment'][arm]
+            require(abs(answer-expected['answer'])<1e-11 and abs(quote-expected['sibling'])<1e-11,
+                    'Answer or sibling cosine differs')
+            require(abs(answer-quote-expected['margin'])<1e-11,'Angle separation differs')
+            data[arm] = dict(words=packed(z[arm+'Direct'][:n]),
+                             angle=packed(sim[:n].mean(axis=2).astype('<f4')))
+    return data
+
+
+def build(root,base,scores,cfg,repair=None,ablation=None):
     corpus,_,meta = experiment(root,257,'corpus',cfg['f257'])
     pieces = read(checked(corpus/'pieces.json',meta['artifacts']['pieces.json']))
     panel,_,source = experiment(root,348,'gap',cfg['f348'])
@@ -118,11 +153,15 @@ def build(root,base,scores,cfg,repair=None):
                 truth=packed(ids[:SHOW].astype('<u2')),huff=scores['bytes']['Huffman']/n)
     if repair is not None:
         result['fix'] = repairs(*repair,result,ids)
+        if ablation is not None:
+            result['objective'] = objectives(*ablation,result,ids)
     return result
 
 
 def page(records):
     label = 'F381 + F387 · Reading one branch' if 'fix' in records else 'F381 · Reading one branch'
+    if 'objective' in records:
+        label = 'Reading one branch · F381, F387, F393'
     return layout('Can one path find the missing words?',label,
                   (HERE/'traverse.html').read_text(),records,
                   (HERE/'traverse.js').read_text())
@@ -131,5 +170,6 @@ def page(records):
 if __name__=='__main__':
     source = Path(sys.argv[1])
     extra = None if '--routing-only' in sys.argv else experiment(source,387,'sidecue',F387)
-    records = build(source,*experiment(source,381,'traverse',F381),extra)
+    ablation = None if extra is None or '--skip-loss' in sys.argv else experiment(source,393,'repairloss',F393)
+    records = build(source,*experiment(source,381,'traverse',F381),extra,ablation)
     Path(sys.argv[2]).write_text(page(records),encoding='utf-8')

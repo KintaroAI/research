@@ -179,13 +179,14 @@ is the only one used to judge the experiment.
 NODE_PATH="$HOME/node_modules" node qa-distances.js "$P/distances.html"
 ```
 
-## Finding a passage and repairing what it says
+## Reading, repairing and comparing objectives
 
-Build from F257, F348, F381 and F387. Use `--routing-only`
-for the original F381 page. Replay every F381 one- and two-path
-decision for both writers and recount all eight F387 conditions.
-Explore the first 512 of 8,192 report fragments and all eight
-quotes in each.
+Use F257, F348, F381, F387 and F393. Add `--routing-only` for
+the original F381 view, or `--skip-loss` for F381 with F387.
+Replay every F381 one- and two-path decision, recount F387 repairs
+and recheck F393 alignment to both the answer and its sibling.
+Explore the first 512 of 8,192 fragments and eight quotes per
+fragment. Each table reports the entire panel.
 
 ```sh
 ../venv/bin/python -B traverse.py "$D" "$P/traverse.html"

@@ -86,7 +86,7 @@ function refresh(){
  $('#status').classList.toggle('warn',!c||a.same<8);
  const n=a.b===1?4:5;
  display('#steps','For this lookup the tree writes one quote, expands '+n+' parents into '+(n*2)+' child messages and decodes one answer leaf. A full read expands 15 parents and decodes 16 leaves.');
- mapTurns(a);story(a);repairs();
+ mapTurns(a);story(a);repairs();compareRead();
  for(const row of $('#summary').children)row.classList.toggle('active',row.dataset.key===part);
  display('#rowInfo','Exploring the first '+D.n+' report fragments in arrival order · '+(cursor+1).toLocaleString('en-US')+' of '+T.toLocaleString('en-US')+' quotes. Buttons jump to the next example of each outcome.');
 }
@@ -180,4 +180,58 @@ function repairTable(){
  display('#fixCompare','Side needed a reliable gain of at least one percentage point in complete returns over both Self and Unchanged, plus higher subword accuracy than Self and a gain over each swap. '+(pass?'It passed every requirement.':fixed.outcome==='negative'?'The gain over Self was 0.865 points, with a lower bound of 0.702. The other tests passed.':'The comparison was inconclusive.'));
 }
 
-totals();repairTable();refresh();
+const study=D.objective;
+const losses=['Unchanged','Text','Latent','Wrong','Blend'];
+function absolute(i,k){
+ const expected=truth.slice(i*16+8,i*16+16), ids=study[k].words.slice(8*i,8*i+8);
+ return {ids,expected,cue:truth.slice(i*16,i*16+8),cos:study[k].angle[2*i],
+         count:ids.reduce((n,v,j)=>n+(v===expected[j]),0)};
+}
+function compareRead(){
+ if(!study)return;
+ const ref=absolute(cursor,'Text'), id=$('#lossIDs');id.replaceChildren();
+ display('#whereLoss','Story '+((cursor>>3)+1)+' · Passage '+(cursor%8+1));
+ display('#lossQuote',text(ref.cue));display('#lossTruth',text(ref.expected));
+ for(const k of losses){
+  const r=absolute(cursor,k), item=elt('div',null,'lossLine');
+  const tokens=elt('div',null,'phrase');
+  tokens.id='answer'+k;
+  item.append(elt('b',k),tokens,elt('span',r.count+' / 8'),elt('small','Cosine '+r.cos.toFixed(3)));
+  id.append(item);
+  reply('#'+tokens.id,r.ids,r.expected);
+ }
+}
+function selectLoss(test){
+ for(let i=1;i<=T;i++){
+  const q=(cursor+i)%T;
+  if(test(absolute(q,'Text'),absolute(q,'Blend'),absolute(q,'Latent'))){
+   $('#model').value='Three';$('#beam').value='1';$('#fixMode').value='Direct';
+   cursor=q;refresh();return;
+  }
+ }
+ display('#whereLoss','There is no matching case among the 512 stories displayed.');
+}
+function initLoss(){
+ if(!study)return;
+ $('#targets').hidden=false;
+ for(const k of losses){
+  const v=study[k], raw=new DataView(bytes(v.angle).buffer);
+  v.angle=Float32Array.from({length:raw.byteLength/4},(_,j)=>raw.getFloat32(j*4,true));
+  v.words=words(v.words);
+ }
+ $('#lossAngle').onclick=()=>selectLoss((t,b,l)=>l.cos>t.cos+.01&&l.count<t.count);
+ $('#lossText').onclick=()=>selectLoss((t,b)=>t.count===8&&b.count<8);
+ $('#lossBlend').onclick=()=>selectLoss((t,b)=>b.count===8&&t.count<8);
+ const rate=number=>(100*number/(D.total*8)).toFixed(2)+'%';
+ for(const k of losses){
+  const row=elt('tr'), r=study.points[k], g=study.points[k+'Direct'], m=study.angles[k];
+  for(const cell of [k,rate(r.joint),rate(r.ids/8),rate(g.exact),m.answer.toFixed(4),m.margin.toFixed(4)])row.append(elt('td',cell));
+  $('#lossRows').append(row);
+ }
+ const band=data=>data.map(v=>(v>=0?'+':'')+(v*100).toFixed(3));
+ const [p,lo,hi]=band(study.bands.Text_joint);
+ const [q,l,h]=band(study.bands.Text_ids);
+ display('#lossResult','With the address chosen, Blend minus Text was '+p+' percentage points ['+lo+', '+hi+'] for the right location and complete answer, and '+q+' ['+l+', '+h+'] for subword accuracy. Intervals resample whole stories.');
+}
+
+totals();repairTable();initLoss();refresh();

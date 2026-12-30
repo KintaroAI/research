@@ -88,6 +88,32 @@ async function go(){
     }
     console.log('Verified F387 readers at supplied and selected addresses');
   }
+  if(await tab.isVisible('#targets')){
+    const checked=await tab.evaluate(()=>{
+      let seen=0;
+      for(let i=0;i<T;i++){
+       const r=get(i,1);
+       for(let k of losses){
+         const j=absolute(i,k);
+         if(!Number.isFinite(j.cos)||Math.abs(j.cos)>1||j.ids.length!==8||j.count>8)throw Error('Incorrect cosine display');
+         if(k==='Unchanged'&&text(j.ids)!==text(r.oracle))throw Error('Known address changed');
+         seen++;
+       }
+      }
+      return seen;
+    });
+    assert.equal(checked,20480);
+    for(const key of ['lossAngle','lossText','lossBlend']){
+      await tab.click('#'+key);
+      if(!/no matching/.test(await tab.innerText('#whereLoss'))){
+        const [t,b,l]=await tab.evaluate(()=>['Text','Blend','Latent'].map(k=>absolute(cursor,k)));
+        if(key==='lossAngle')assert(l.cos>t.cos+.01&&l.count<t.count);
+        if(key==='lossText')assert(t.count===8&&b.count<8);
+        if(key==='lossBlend')assert(t.count<8&&b.count===8);
+      }
+    }
+    console.log('Verified',checked,'per-query cosine and readout examples');
+  }
   for(const width of [320,375,480,700,920,1440]){
     await tab.setViewportSize({width,height:720});
     assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));

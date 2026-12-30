@@ -34,6 +34,11 @@ tr.active{background:#def3eb;font-weight:bold}
 #fixRows tr:nth-child(3),#fixRows tr:nth-child(6){background:var(--soft)}
 .counter{text-align:right}
 @media(max-width:560px){.fixLine{grid-template-columns:minmax(0,1fr) 3rem}.fixLine .phrase{grid-row:2;grid-column:1/span 2}}
+.lossLine{display:grid;grid-template-columns:7rem minmax(0,1fr) 3rem 7rem;gap:.55rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lossLine .phrase,#lossTruth,#lossQuote{font-size:1.2rem}
+#whereLoss{color:var(--green);font-weight:600;margin:.6rem 0 .9rem}
+#lossRows tr:nth-child(5){background:var(--soft)}
+@media(max-width:650px){.lossLine{grid-template-columns:minmax(0,1fr) 3rem 6.4rem}.lossLine .phrase{grid-row:2;grid-column:1/span 3}}
 </style>
 <p class="lead">The reader gets a compressed story and a short quote. Can it find which of eight passages contains the quote, then give the next eight subwords exactly?</p>
 <div class="controls">
@@ -93,6 +98,31 @@ tr.active{background:#def3eb;font-weight:bold}
 <tbody id="fixRows"></tbody></table></div>
 <p class="sub">Fixed and Lost compare each head to the uncorrected answer at the same address and count complete eight-ID answers only. In the last two rows the reader receives another story’s quote or root at a given address. Totals include all 65,536 queries.</p>
 <p id="fixCompare"></p>
+</section>
+<section id="targets" hidden>
+<h2>Can the right hidden state give the wrong answer?</h2>
+<p>F393 keeps the known quote, correction and training examples fixed. Text learns from the answer subwords. Latent learns to approach their original hidden message. Blend uses both objectives. Wrong combines the text loss with another story’s hidden target. Latent stopped at 4,000 updates after losing more than twenty points of subword accuracy. The other fits ran for 16,384 updates.</p>
+<div class="block">
+<div class="controls">
+<button id="lossAngle">Closer hidden state, fewer correct IDs</button>
+<button id="lossText">Text exact, Blend misses</button>
+<button id="lossBlend">Blend exact, Text misses</button>
+</div>
+<p class="sub">These examples supply the correct address so the comparison measures decoding alone. They also change the quote in the tree above.</p>
+<p id="whereLoss" role="status" aria-live="polite"></p>
+<div class="grid">
+<div><span class="kicker">Quote</span><div class="phrase reply" id="lossQuote"></div></div>
+<div><span class="kicker">Expected continuation</span><div class="phrase reply" id="lossTruth"></div></div>
+</div>
+<div id="lossIDs"></div>
+<p class="sub">Cosine compares the corrected hidden message with the original message for the answer, averaging the two vector slots. A perfect match gives one. The decoder gives its own guesses for the eight IDs, and any mistaken IDs are marked in gold.</p>
+</div>
+<h3 style="margin-top:1.2rem">All 65,536 queries</h3>
+<div class="scroll"><table>
+<thead><tr><th>Objective</th><th>Chosen, all correct</th><th>Chosen, IDs right</th><th>Given, all correct</th><th>Given, cosine</th><th>Given, margin</th></tr></thead>
+<tbody id="lossRows"></tbody></table></div>
+<p class="sub">Chosen requires the reader to find the passage. Given supplies the true address. Margin is cosine to the original answer minus cosine to its sibling, the supplied quote.</p>
+<p id="lossResult"></p>
 </section>
 <h2>How strong is ordinary text storage?</h2>
 <p id="literal"></p>
