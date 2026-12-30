@@ -15,21 +15,6 @@
     ]
   },
   {
-    "id": "subword-shortcut",
-    "track": "integration",
-    "title": "Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search?",
-    "hypothesis": "Predict the pooled child address without reopening a 64-ID parent.",
-    "test": "Check frozen Paired records, F356 controls and recovered targets against prior arrays. Rehearse both head updates.",
-    "prerequisite": "Reproduce F356 and confirm isolated gradient paths.",
-    "stop": "Recover half the eligible gap over Direct and clear the two control intervals.",
-    "cost": "Two 4096-step projection fits and frozen inference.",
-    "evidence": [
-      "F356",
-      "F353",
-      "F348"
-    ]
-  },
-  {
     "id": "subword-longrecall",
     "track": "integration",
     "title": "Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs?",

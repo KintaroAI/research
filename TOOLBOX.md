@@ -2363,7 +2363,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F359] will recover the order of shuffled story fragments using only their summary vectors.
 
-[F361] will predict the pooled child address without reopening a 64-ID parent.
+[F361] trained a direct predictor of the mean key from four reopened pieces. Parent retrieval rose from 2.37% to 17.48% over 1,024 records, comparing well with 16.81% after expanding. The original child keys averaged at write time gave 58.08%. These differences were hidden by matched-context word averaging.
 
 [F362] will separate gradients for ordering and search across two training orders.
 

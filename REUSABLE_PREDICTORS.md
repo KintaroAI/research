@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F358](llm-fundamentals/00358-subword-actions/README.md) · The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%.
+[F361](llm-fundamentals/00361-subword-shortcut/README.md) · A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%.
 
-Test whether contextual search distinguishes meanings of a single spelling. Verify the key predicted directly from a parent in F361.
+Locate the loss between original and recovered search keys. Measure generalization of direction on shuffled pieces and guarded search with longer gaps.
 
 Open work in `/tmp/tree2-1230`
 
 [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md) · [F360](llm-fundamentals/00360-subword-longrecall/README.md)
-[F361](llm-fundamentals/00361-subword-shortcut/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md)
+[F362](llm-fundamentals/00362-subword-separate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

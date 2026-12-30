@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 363 experiments listed. [F00358](00358-subword-actions/README.md). Matched-context keys grouped 46.88% of verbs and 70.31% of adjectives in the other set. One natural occurrence gave 23.1% and 20.7%, despite excellent copying.
+**State (2026-12-30)** · 363 experiments listed. [F00361](00361-subword-shortcut/README.md). One direct projection reached 17.48% top-one among 1,024 parents against 16.81% from reopening and 2.37% before distillation. Caching original child averages gave 58.08%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -535,7 +535,7 @@ pip install torch numpy
 | [00358-subword-actions](./00358-subword-actions/) | Positive | The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%. |
 | [00359-subword-ordering](./00359-subword-ordering/) | Planned | Can a tree recover the original order of four pieces from their summary messages? |
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Planned | Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs? |
-| [00361-subword-shortcut](./00361-subword-shortcut/) | Planned | Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search? |
+| [00361-subword-shortcut](./00361-subword-shortcut/) | Positive | A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%. |
 | [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
