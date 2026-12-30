@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 419 experiments listed. [F00417](00417-subword-vintages/README.md). In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text.
+**State (2026-12-30)** · 420 experiments listed. [F00417](00417-subword-vintages/README.md). In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -593,6 +593,7 @@ pip install torch numpy
 | [00416-subword-twotrees](./00416-subword-twotrees/) | Planned | Can two trees save another 0.001 bits per subword at the same search and reading budget? |
 | [00417-subword-vintages](./00417-subword-vintages/) | Saved failed, refresh passed | After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text. |
 | [00418-subword-bridge](./00418-subword-bridge/) | Planned | Predictive training makes a writer's summary more useful to a separate frozen language model. |
+| [00419-subword-datecal](./00419-subword-datecal/) | Planned | Can within-date score standardization recover old hits without losing more than five points on newer targets? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

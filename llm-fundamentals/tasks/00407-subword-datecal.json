@@ -1,0 +1,69 @@
+{
+  "id": "subword-datecal",
+  "plan": "llm-fundamentals/tasks/00407-subword-datecal.md",
+  "plan_sha256": "c901c127756061d91b9b3de49f4c78928da5b278ded6c78ca938b0d9e88c3eed",
+  "setup": "Replay F417 mixed banks on CPU. Center or standardize each quote’s scores within each date. Compare corrupted tags, known target date and full refresh.",
+  "claim": "Can within-date score standardization recover old hits without losing more than five points on newer targets?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Match the F257 report passages and F417 source records."
+    },
+    {
+      "metric": "errors",
+      "group": "banks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Two 1,024-row banks in each of two assignments, always 512 candidates per date."
+    },
+    {
+      "metric": "errors",
+      "group": "scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Require finite raw scores and nonzero within-group spread for both partitions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Replay all Raw and Refresh winners and counts by assignment and target date."
+    },
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify false date partitions contain exactly 256 from each true date per group."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "examples",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test known scores under offsets, scaling, ties and unreadable roots."
+    },
+    {
+      "metric": "errors",
+      "group": "margins",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test both rejection and inconclusive branches of the primary decision."
+    }
+  ]
+}

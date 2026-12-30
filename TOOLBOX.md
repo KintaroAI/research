@@ -2243,6 +2243,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F419] will check whether calibrating scores by date repairs the bias against older targets.
+
 [F417] found zero of 8,192 original targets first in mixed banks despite 1,942 of 2,048 exact reads by address. Rebuilding all keys from the two old formats restored 45.02% on original targets against 45.14% from current text.
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
@@ -4734,7 +4736,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1062 numbered reports**. The 517 recent records include replications,
+As of 2026-12-30 the toolbox links all **1063 numbered reports**. The 518 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4742,7 +4744,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 419 | [F22]–[F418] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 420 | [F22]–[F419] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5327,6 +5329,7 @@ Run `./research check` after editing.
 [F416]: llm-fundamentals/00416-subword-twotrees/README.md
 [F417]: llm-fundamentals/00417-subword-vintages/README.md
 [F418]: llm-fundamentals/00418-subword-bridge/README.md
+[F419]: llm-fundamentals/00419-subword-datecal/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

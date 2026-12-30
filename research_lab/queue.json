@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-datecal",
+    "track": "integration",
+    "title": "Can within-date score standardization recover old hits without losing more than five points on newer targets?",
+    "hypothesis": "Check whether calibrating scores by date repairs the bias against older targets.",
+    "test": "Replay F417 mixed banks on CPU. Center or standardize each quote’s scores within each date. Compare corrupted tags, known target date and full refresh.",
+    "prerequisite": "Require exact F417 mixed-bank winners and balanced writing dates.",
+    "stop": "Gain five points on original targets without losing five on intermediate ones, improving overall and beating corrupted dates.",
+    "cost": "CPU replay on fixed keys and quotes.",
+    "evidence": [
+      "F406",
+      "F409",
+      "F417"
+    ]
+  },
+  {
     "id": "subword-bridge",
     "track": "integration",
     "title": "Predictive training makes a writer's summary more useful to a separate frozen language model.",
