@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-index",
+    "track": "integration",
+    "title": "Can a bounded content tree recover the full locator's interrupted recall on 16K histories?",
+    "hypothesis": "Test a search tree over masked name contexts alongside chronological RecSA attention.",
+    "test": "Freeze F441 candidate vectors and reader. Change only the balanced search tree over eligible name mentions.",
+    "prerequisite": "Verify F441 candidates and rankings, ties and reader controls.",
+    "stop": "Require most scan hits and wins at a quarter of 16K scans, separately compare Group with Time and Shuffle.",
+    "cost": "GPU 0 shared, CPU indexing, no training.",
+    "evidence": [
+      "F431",
+      "F438",
+      "F441"
+    ]
+  },
+  {
     "id": "subword-repfold",
     "track": "integration",
     "title": "Does summing adjacent keys before grouping replicate on different stories and at longer interruptions?",

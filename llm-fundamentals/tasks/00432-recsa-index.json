@@ -1,0 +1,61 @@
+{
+  "id": "recsa-index",
+  "plan": "llm-fundamentals/tasks/00432-recsa-index.md",
+  "plan_sha256": "a4e7df258c550f9ed64ec884690c7c7aef510d5baa1d9773e5a7fb3e7701df7f",
+  "setup": "Freeze F441 candidate vectors and reader. Change only the balanced search tree over eligible name mentions.",
+  "claim": "Can a bounded content tree recover the full locator's interrupted recall on 16K histories?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind the original lookup, parser and reader."
+    },
+    {
+      "metric": "errors",
+      "group": "views",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Regenerate question and candidate views from the edited pairs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "scan",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce all four archived sets of learned dot products."
+    },
+    {
+      "metric": "errors",
+      "group": "readout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check unchanged choices reproduce final edits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "traversal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Require known depth, beam and score behavior for each topology."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check the score bound and decisions."
+    }
+  ]
+}

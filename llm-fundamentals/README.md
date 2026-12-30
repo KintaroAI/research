@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 444 experiments listed. [F00439](00439-subword-timefold/README.md). Adding the two passage keys and rebuilding the hierarchy gave 3,212 true choices versus 2,565 for anchor keys and saved another .006754 bits per subword at the same stored size and scores.
+**State (2026-12-30)** · 445 experiments listed. [F00439](00439-subword-timefold/README.md). Adding the two passage keys and rebuilding the hierarchy gave 3,212 true choices versus 2,565 for anchor keys and saved another .006754 bits per subword at the same stored size and scores.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -618,6 +618,7 @@ pip install torch numpy
 | [00441-recsa-locate](./00441-recsa-locate/) | Planned | Can content-directed opening yield 15 interrupted wins without erasing nearby use? |
 | [00442-subword-lifespan](./00442-subword-lifespan/) | Planned | Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots? |
 | [00443-subword-repfold](./00443-subword-repfold/) | Planned | Does summing adjacent keys before grouping replicate on different stories and at longer interruptions? |
+| [00444-recsa-index](./00444-recsa-index/) | Planned | Can a bounded content tree recover the full locator's interrupted recall on 16K histories? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

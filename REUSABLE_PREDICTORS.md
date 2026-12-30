@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F444](llm-fundamentals/00444-recsa-index/README.md) · Can a bounded content tree recover the full locator's interrupted recall on 16K histories?
+
 [F443](llm-fundamentals/00443-subword-repfold/README.md) · Does summing adjacent keys before grouping replicate on different stories and at longer interruptions?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
