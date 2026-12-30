@@ -1,0 +1,42 @@
+<p class="lead">The tree picks four old passages. A language model compares how well each explains
+the recent text, then decides whether to use the best match. Try changing the search budget
+and the rule for accepting that match.</p>
+
+<div class="controls">
+<label>Search <select id="search"><option value="Rare">Rare words and pairs</option>
+<option value="W16">16 branches</option><option value="W64" selected>64 branches</option>
+<option value="W128">128 branches</option><option value="Scan">All records</option></select></label>
+<label>Acceptance <select id="policy">
+<option value="Guard">Original threshold</option><option value="Gain">Calibrated threshold</option>
+<option value="Price2">Cost and margin</option><option value="Price4">Four reader signals</option>
+<option value="Initial4">Add initial similarity</option><option selected value="Joint4">Add trained similarity</option>
+</select></label></div>
+<p class="sub" id="work"></p>
+<div class="block" aria-live="polite"><div id="path"></div>
+<p id="error"></p><div class="grid"><div><h3>Source available</h3><div id="yes" class="big"></div></div>
+<div><h3>Source absent</h3><div id="no" class="big"></div></div></div></div>
+<p class="sub">Mean change in bits per predicted subword, relative to using the 96 recent subwords alone.
+Each question appears once with the old passage in the bank and once without it. There are
+3,840 questions in each condition and 24,576 passages per bank.</p>
+<h2>What changed at width 64?</h2>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Right reads</th><th>Wrong reads</th>
+<th>Bits saved</th><th>Reads without source</th></tr></thead><tbody></tbody></table></div>
+<p>Comparing the best and second best costs recovered much of the benefit. Adding a
+learned similarity reduced wrong reads. The small difference in savings between the two
+methods is uncertain. These are results on a reused open panel.</p>
+<h2>Inspect a decision at width 64</h2>
+<p>Compare the original threshold with the trained similarity rule. Each group shows the first
+five cases of its kind in trial order. These examples illustrate how decisions differ.
+Only the full panels above show how often.</p>
+<div class="controls"><label>Example <select id="example"></select></label>
+<button id="next">Next case →</button></div>
+<p id="result"></p>
+<div class="grid"><div class="block"><h3>Earlier passage selected</h3>
+<blockquote id="old"></blockquote></div><div class="block"><h3>Visible recent text</h3>
+<blockquote id="context"></blockquote></div></div>
+<div class="block" style="margin-top:1rem"><h3>Actual continuation, hidden until scoring</h3>
+<blockquote id="new"></blockquote><p id="gain"></p></div>
+<p class="sub">The original passage starts 256 subwords before scoring.
+A gap of 96 subwords separates it from the visible text. A wrong passage comes from
+another story. Fragments can start or end in the middle of a word.</p>
+<p><a href="reports.html#F376">F376 search</a> · <a href="reports.html#F380">F380 acceptance</a></p>

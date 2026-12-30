@@ -8,6 +8,8 @@ from site_core import layout,require
 CARDS=[
     ('reports','All experiments · Evidence','Browse plans and results',
      'Filter the tagged studies by topic and outcome. Read their original plans, compare results and find source revisions.'),
+    ('admission','F376 and F380 · Selective memory','From a match to a better prediction',
+     'Follow 3,840 searches from shortlist to prediction. Try different budgets and see what the reader declined.'),
     ('attachments','F368 · Who did what?','Swap the actors',
      'Match two sentences to new descriptions. Both options contain the same words. What happens when we reverse the order?'),
     ('drift','F361 and F364 · Search keys','Same text, different search results',

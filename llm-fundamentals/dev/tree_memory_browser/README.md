@@ -140,3 +140,15 @@ The HTML file contains every included plan and report. Cross-links
 work offline within this set. Code and older references open on GitHub
 when online. The table lists the primary lab decision and the SHA-256
 of the score file or blocked setup for each experiment.
+
+## Picking a passage versus using it
+
+Use F376 and F380 to separate search width and the reader's choice to use
+a passage. The builder checks the saved decisions and costs for 3,840
+questions with and without their source. Examples use the first five
+cases per outcome in trial order. Only the width-64 study used all six rules.
+
+```sh
+../venv/bin/python -B admission.py "$D" "$P/admission.html"
+NODE_PATH="$HOME/node_modules" node qa-admission.js "$P/admission.html"
+```
