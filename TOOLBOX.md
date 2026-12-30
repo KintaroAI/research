@@ -2020,7 +2020,11 @@ Swapping values between final siblings brought accuracy below
 the starting tree. Child values with equal parent scores
 recover the parent mean by construction.
 
-[F256] will test whether one quantized sibling difference per split recovers the two value vectors needed for recall.
+[F256] **Keep one sibling difference.** The parent already stores
+the mean. Save half the difference and add or subtract on descent.
+With exact keys and 68 bytes per difference, Detail8 used 13.28%
+of the retired FP32 value bytes and matched all 512 Key4 pair
+decisions. Test deeper descents and streaming speed separately.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

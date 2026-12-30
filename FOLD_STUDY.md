@@ -83,3 +83,5 @@ is for later.
 * [F254](llm-fundamentals/00254-path-learn/README.md) · Dense reached 3 and 6 of 128 pairs at 16K after 1,000 updates. Later-half cost fell to 2.41 and 2.23 bits/byte. Original 8K loss rose for all readers.
 
 * [F255](llm-fundamentals/00255-path-values/README.md) · Archived keys with parent values won 131 and 131 pairs versus 203 and 199 for Key4 and 79 and 79 for Base. Exchanging final sibling values gave 50 and 30.
+
+* [F256](llm-fundamentals/00256-path-detail/README.md) · Detail8 kept all 203 and 199 Key4 wins with zero pair changes at 13.28% of archived value bytes. This excludes the unchanged keys, live slots and workspace.

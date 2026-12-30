@@ -1922,3 +1922,8 @@ retained the original four choices and varied which selected parents could revea
 
 **29 December 2026.** [F255](llm-fundamentals/00255-path-values/README.md)
 showed that replacing child values with the parent mean discarded over half the gain from search. Keep the association intact when compressing the archive.
+
+## Keep one value difference per sibling pair for a streaming trial
+
+**29 December 2026.** [F256](llm-fundamentals/00256-path-detail/README.md)
+preserved all 512 paired decisions with 13.28% of archived value bytes. Try this in the actual online cache with exact keys. Measure end-to-end time and bytes. Keep uncompressed Key4 as the reference.
