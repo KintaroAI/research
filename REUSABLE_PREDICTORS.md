@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F401](llm-fundamentals/00401-subword-weightupdate/README.md) · Does updating the two prediction weights beat a fixed mixture on both banks at every gap?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F395](llm-fundamentals/00395-subword-streammix/README.md) · With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain.
 

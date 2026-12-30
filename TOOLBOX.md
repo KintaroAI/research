@@ -2631,6 +2631,8 @@ per target than the selected two read via Eight.
 
 [F400] will test whether two earlier records behind a selected anchor help recover a specific name after an edit.
 
+[F401] will isolate the effect of changing the weight of a retrieved prediction as new subwords arrive.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4695,7 +4697,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1044 numbered reports**. The 499 recent records include replications,
+As of 2026-12-30 the toolbox links all **1045 numbered reports**. The 500 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4703,7 +4705,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 401 | [F22]–[F400] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 402 | [F22]–[F401] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5270,6 +5272,7 @@ Run `./research check` after editing.
 [F398]: llm-fundamentals/00398-subword-twinroots/README.md
 [F399]: llm-fundamentals/00399-subword-ordercost/README.md
 [F400]: llm-fundamentals/00400-subword-backtrack/README.md
+[F401]: llm-fundamentals/00401-subword-weightupdate/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,0 +1,85 @@
+{
+  "id": "subword-weightupdate",
+  "plan": "llm-fundamentals/tasks/00389-subword-weightupdate.md",
+  "plan_sha256": "eb54fc87b1f732659549c9991fa1b1414392e9ba4f688def15efd7e4486cabe4",
+  "setup": "Change only weight updating at identical starting probabilities for both searches and three hidden gaps on F395.",
+  "claim": "Does updating the two prediction weights beat a fixed mixture on both banks at every gap?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F389 and F395 source identities, frozen readers and outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Verify role labels and pairing across three gaps."
+    },
+    {
+      "metric": "errors",
+      "group": "queries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 23040,
+      "reason": "Recover the deployed selections on every paired trial."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce F395's Half and Soft per-target likelihoods and weights for both searches."
+    },
+    {
+      "metric": "errors",
+      "group": "first",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check first predictions match their fixed alternatives under identical priors."
+    },
+    {
+      "metric": "errors",
+      "group": "causality",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check timing, masking, normalization and reset for each rule."
+    },
+    {
+      "metric": "errors",
+      "group": "sequence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recover updated scores using whole sequence likelihoods and bound regret."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "positions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check the same logical cost for each matched pair."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check strict point and interval criteria."
+    }
+  ]
+}

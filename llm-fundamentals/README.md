@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 401 experiments listed. [F00395](00395-subword-streammix/README.md). Keeping both predictions available beat a hard choice across all gaps. It also beat literal lookup at gaps 32 and 96. The comparison at gap zero was inconclusive.
+**State (2026-12-30)** · 402 experiments listed. [F00395](00395-subword-streammix/README.md). Keeping both predictions available beat a hard choice across all gaps. It also beat literal lookup at gaps 32 and 96. The comparison at gap zero was inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -575,6 +575,7 @@ pip install torch numpy
 | [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |
 | [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |
 | [00400-subword-backtrack](./00400-subword-backtrack/) | Planned | Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls? |
+| [00401-subword-weightupdate](./00401-subword-weightupdate/) | Planned | Does updating the two prediction weights beat a fixed mixture on both banks at every gap? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
