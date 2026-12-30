@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F431](llm-fundamentals/00431-recsa-distance/README.md) · Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended?
+
 [F430](llm-fundamentals/00430-subword-trust/README.md) · Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 431 experiments listed. [F00425](00425-subword-indirect/README.md). Freshening keys from unchanged older records restored 124 of 531 disjoint continuation targets among eight. Using the winners cost .11590 extra bits per subword against recent text. Word overlap found 320 and saved .08964.
+**State (2026-12-30)** · 432 experiments listed. [F00425](00425-subword-indirect/README.md). Freshening keys from unchanged older records restored 124 of 531 disjoint continuation targets among eight. Using the winners cost .11590 extra bits per subword against recent text. Word overlap found 320 and saved .08964.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -605,6 +605,7 @@ pip install torch numpy
 | [00428-subword-peer](./00428-subword-peer/) | Planned | A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own. |
 | [00429-recsa-scale](./00429-recsa-scale/) | Planned | Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions? |
 | [00430-subword-trust](./00430-subword-trust/) | Planned | Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost? |
+| [00431-recsa-distance](./00431-recsa-distance/) | Planned | Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

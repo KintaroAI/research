@@ -1,0 +1,53 @@
+{
+  "id": "recsa-distance",
+  "plan": "llm-fundamentals/tasks/00419-recsa-distance.md",
+  "plan_sha256": "3720c0795a2da5a2c54d50c99c8ea3c5f7b6adae7d89a18e065c50efdc52ed72",
+  "setup": "Prepend or interpose identical extra stories in two name edits. Keep both F420 readers frozen.",
+  "claim": "Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check both readers, F415 pooling and F423 implementation."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Recover both complete F420 panels within five decisions each."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify answer position and trace invariance."
+    },
+    {
+      "metric": "errors",
+      "group": "placement",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Check edits, nesting, gap tail equality and identical lead suffix."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Exercise retention and advantage criteria."
+    }
+  ]
+}

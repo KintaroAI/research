@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-distance",
+    "track": "integration",
+    "title": "Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended?",
+    "hypothesis": "Compare placing identical stories before or between the edited name and its later use.",
+    "test": "Prepend or interpose identical extra stories in two name edits. Keep both F420 readers frozen.",
+    "prerequisite": "Check both F420 readers, causal edits and the recent-only control.",
+    "stop": "Preserve half the original strict wins in Gap and four fifths in Lead at 65,536.",
+    "cost": "Frozen inference up to 65,536 across 128 pairs on GPU 0.",
+    "evidence": [
+      "F420",
+      "F423",
+      "F258"
+    ]
+  },
+  {
     "id": "subword-trust",
     "track": "integration",
     "title": "Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost?",

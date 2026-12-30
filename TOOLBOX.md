@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F431] will compare placing identical stories before or between the edited name and its later use.
+
 [F429] will check whether the near tie at 32K becomes a speed advantage at 128K and 256K.
 
 [F427] will force earlier or recent branches to open alongside the best scoring candidates.
@@ -4758,7 +4760,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1074 numbered reports**. The 529 recent records include replications,
+As of 2026-12-30 the toolbox links all **1075 numbered reports**. The 530 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4766,7 +4768,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 431 | [F22]–[F430] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 432 | [F22]–[F431] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5363,6 +5365,7 @@ Run `./research check` after editing.
 [F428]: llm-fundamentals/00428-subword-peer/README.md
 [F429]: llm-fundamentals/00429-recsa-scale/README.md
 [F430]: llm-fundamentals/00430-subword-trust/README.md
+[F431]: llm-fundamentals/00431-recsa-distance/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
