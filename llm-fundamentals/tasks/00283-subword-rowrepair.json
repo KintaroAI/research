@@ -1,0 +1,85 @@
+{
+  "id": "subword-rowrepair",
+  "plan": "llm-fundamentals/tasks/00283-subword-rowrepair.md",
+  "plan_sha256": "daedfd5dacad113352ac2927ffaeacc71860eb1356b2743223d582a3fe302bdf",
+  "setup": "Frozen F263 with input-only, output-only and tied text-table swaps, matching original lengths or directions and preserving full story contexts.",
+  "claim": "Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind F257, F259, F263 and F292."
+    },
+    {
+      "metric": "errors",
+      "group": "markers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 13995,
+      "reason": "7,808 original and 6,187 disjoint natural markers."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "Recreate every F263 report span."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match both arms from leaf and root against F292 and F263."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check unchanged hidden weights, separate interfaces, rollback and source erasure."
+    },
+    {
+      "metric": "errors",
+      "group": "permutation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Shift output rows on fixed packets and check the corresponding logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "ranks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Top choice, ties and strictly higher scores."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Integer damage and gain cutoffs with exact boundaries."
+    },
+    {
+      "metric": "errors",
+      "group": "tables",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Lengths, directions and complete text rows in both arms."
+    }
+  ]
+}

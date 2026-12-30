@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F295](llm-fundamentals/00295-subword-rowrepair/README.md) · Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F279](llm-fundamentals/00279-subword-depth/README.md) · The trained tree reached 98.31%, 92.46% and 71.24% at 64, 128 and 256. Only 40.71% of IDs outside the frequent 100 survived at 256.
 

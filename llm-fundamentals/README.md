@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 295 experiments listed. [F00279](00279-subword-depth/README.md). After 60k updates the same model read 98.31%, 92.46% and 71.24% at 64, 128 and 256 IDs. No complete root read survived.
+**State (2026-12-30)** · 296 experiments listed. [F00279](00279-subword-depth/README.md). After 60k updates the same model read 98.31%, 92.46% and 71.24% at 64, 128 and 256 IDs. No complete root read survived.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -467,6 +467,7 @@ pip install torch numpy
 | [00292-subword-integrity](./00292-subword-integrity/) | Planned | Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training? |
 | [00293-subword-prefix](./00293-subword-prefix/) | Planned | Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader? |
 | [00294-subword-reopen](./00294-subword-reopen/) | Planned | Does a 256-ID root predict the most useful 64-ID packet to reopen? |
+| [00295-subword-rowrepair](./00295-subword-rowrepair/) | Planned | Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

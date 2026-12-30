@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-rowrepair",
+    "track": "integration",
+    "title": "Does a full F259 text-table rollback restore natural Mean leaf regressions and preserve ordinary F263 reading?",
+    "hypothesis": "Check whether changing the shared text table helped cause the discovered subword losses.",
+    "test": "Frozen F263 with input-only, output-only and tied text-table swaps, matching original lengths or directions and preserving full story contexts.",
+    "prerequisite": "Replay frozen input and output controls on the original panel.",
+    "stop": "Stop on failed intervention boundaries or replay.",
+    "cost": "Ten frozen table paths per reader.",
+    "evidence": [
+      "F259",
+      "F263",
+      "F288",
+      "F292"
+    ]
+  },
+  {
     "id": "subword-reopen",
     "track": "integration",
     "title": "Does a 256-ID root predict the most useful 64-ID packet to reopen?",
