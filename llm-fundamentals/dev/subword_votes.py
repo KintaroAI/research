@@ -125,14 +125,15 @@ def reference(lm,models,p,windows,pilot):
     if pilot:
         ref=load(p[342]/'setup.json')['pilot']['suffix']
         assert abs(float(result['cost'].mean())-ref)<1e-11
-        altered=windows[:32].copy()
+        # Match complete projection batches in both passes. A short final GEMM can round differently.
+        altered=windows.copy()
         altered[:,161:]=(altered[:,161:]+1)%10000
         alt=forecast(lm,altered)
-        EQ(alt['cost'][:,0],result['cost'][:32,0])
-        assert not np.array_equal(alt['cost'][:,1:],result['cost'][:32,1:])
+        EQ(alt['cost'][:,0],result['cost'][:,0])
+        assert not np.array_equal(alt['cost'][:,1:],result['cost'][:,1:])
         alternate=sent(models,lookup.observed(altered))
-        EQ(alternate[::4],wire[:128:4])
-        assert not np.array_equal(alternate[1::4],wire[1:128:4])
+        EQ(alternate[::4],wire[::4])
+        assert not np.array_equal(alternate[1::4],wire[1::4])
     else:
         with np.load(p[342]/'results-Suffix.npz') as saved:
             EQ(result['pred'],saved['pred'])
@@ -156,7 +157,7 @@ def qualify(values,source,book,bank):
     for fn in (tests.suffix,tests.ties,tests.causal,tests.interpolation,tests.decision):
         fn()
     return observations(SPEC,{k:(0,n) for k,n in dict(archives=len(INPUTS),records=98304,
-        distinct=8704,reader=512,neighbors=32,reference=768,causal=32,pilots=2048,controls=5).items()})
+        distinct=8704,reader=512,neighbors=32,reference=768,causal=512,pilots=2048,controls=5).items()})
 
 
 @torch.no_grad()
