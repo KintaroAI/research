@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F278](llm-fundamentals/00278-subword-expanded/README.md) · The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes.
+[F277](llm-fundamentals/00277-subword-contrast/README.md) · Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%.
 
-F278 is ready for F276 once F270 verifies. Check F277 and F274, then train deeper and intermediate-rate trees.
+F278 passed. Compare unpacked roots in F276 after F270 verifies. Use F281 to contrast temporal and synopsis learning.
 
 Open work in `/tmp/subtree-1230`
 
 [F270](llm-fundamentals/00270-subword-binary/README.md) · [F274](llm-fundamentals/00274-subword-protected/README.md) · [F276](llm-fundamentals/00276-subword-open/README.md)
-[F277](llm-fundamentals/00277-subword-contrast/README.md) · [F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md)
-[F281](llm-fundamentals/00281-subword-matched/README.md)
+[F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md) · [F281](llm-fundamentals/00281-subword-matched/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

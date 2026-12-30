@@ -65,3 +65,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F275](llm-fundamentals/00275-subword-synopsis/README.md) · Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs.
 
 * [F278](llm-fundamentals/00278-subword-expanded/README.md) · The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes.
+
+* [F277](llm-fundamentals/00277-subword-contrast/README.md) · Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%.

@@ -2184,7 +2184,11 @@ Check that the excerpt can reveal the synopsis in the first place.
 
 [F276] will test cross-level retrieval by expanding a root to the depth of the query and comparing the best child.
 
-[F277] will test symmetric contrast between adjacent frozen messages for transfer to natural search.
+[F277] **Separate temporal discrimination from meaning.** Symmetric
+contrast lifted four-way successor choice to 75.98%, including
+73.53% on pairs with no shared IDs. Natural animal search stayed
+at chance. Count variance too. Rotated training collapsed toward
+a constant with 8,113 distinct messages.
 
 [F278] **Use the 128 matched groups.** F278 reached the full quota by
 adding three sources. Trigrams alone got 61.04% against an equally

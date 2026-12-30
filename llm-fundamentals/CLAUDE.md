@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00278 · Six shards gave 128 hard episodes. Character trigrams won 61.04% against a rival tied on shared content stems. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00277 · A shared contrastive key found the true next fragment 75.98% of the time. Animal matching was 24.61%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -342,6 +342,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F275](00275-subword-synopsis/README.md) builds source retrieval questions with matched lexical rivals.
 
 [F278](00278-subword-expanded/README.md) expands the open synopsis benchmark without relaxing its controls.
+
+[F277](00277-subword-contrast/README.md) contrasts adjacent messages by symmetric in-batch matching.
 
 ## Build & Test Commands
 

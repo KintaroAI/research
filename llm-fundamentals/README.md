@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 282 experiments listed. [F00278](00278-subword-expanded/README.md). Six shards gave 128 hard episodes. Character trigrams won 61.04% against a rival tied on shared content stems.
+**State (2026-12-30)** · 282 experiments listed. [F00277](00277-subword-contrast/README.md). A shared contrastive key found the true next fragment 75.98% of the time. Animal matching was 24.61%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -449,7 +449,7 @@ pip install torch numpy
 | [00274-subword-protected](./00274-subword-protected/) | Planned | Can a fixed leaf codec support useful recursive hard messages without loss of the starting code? |
 | [00275-subword-synopsis](./00275-subword-synopsis/) | Insufficient sample | Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs. |
 | [00276-subword-open](./00276-subword-open/) | Planned | Does expanding a 64-ID message improve retrieval against equally overlapping alternatives? |
-| [00277-subword-contrast](./00277-subword-contrast/) | Planned | Does contrast between adjacent spans improve natural word-family search? |
+| [00277-subword-contrast](./00277-subword-contrast/) | Transfer failed | Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%. |
 | [00278-subword-expanded](./00278-subword-expanded/) | Qualified | The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes. |
 | [00279-subword-depth](./00279-subword-depth/) | Planned | Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans? |
 | [00280-subword-trits](./00280-subword-trits/) | Planned | Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes? |
