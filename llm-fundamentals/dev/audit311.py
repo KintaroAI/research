@@ -290,5 +290,5 @@ def audit(out,paths):
 
 
 if __name__=='__main__':
-    assert __debug__ and len(sys.argv)==3+len(arc.PINS)
+    assert __debug__ and len(sys.argv)==2+len(arc.PINS)
     audit(Path(sys.argv[1]),dict(zip(arc.PINS,map(Path,sys.argv[2:]),strict=True)))
