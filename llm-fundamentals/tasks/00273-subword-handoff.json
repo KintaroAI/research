@@ -1,0 +1,85 @@
+{
+  "id": "subword-handoff",
+  "plan": "llm-fundamentals/tasks/00273-subword-handoff.md",
+  "plan_sha256": "6f866b1630d69398a5e8345474d641f608c3a9fcfea08c5f3b12b39509dcda29",
+  "setup": "Match 16-ID descriptions to 64-ID passages with controlled object and role foils. Cross mention order, lexical substitutions and event position. Verify decoded arguments.",
+  "claim": "Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F258, F263, F276, F281, F283 and F284 to F257."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Reparse every gallery and validate all foil, length and location constraints."
+    },
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Check all distinct queries and event strings against training IDs and F281 fields, reporting hits as diagnostics."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Exact dictionary parsing on all main galleries."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Flip one direction, tie scores and break lexical matching."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check four syntax cells and first-actor shortcut under relabeling."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11,
+      "reason": "Exact replay of F276, F283 and F284 validation keys."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Tree reader isolation and source-erased packet decoding at both lengths."
+    },
+    {
+      "metric": "errors",
+      "group": "arguments",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exact roles, reversed actors, wrong noun and missing verb."
+    }
+  ]
+}

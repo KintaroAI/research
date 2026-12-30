@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 285 experiments listed. [F00281](00281-subword-matched/README.md). Matched 262,144 passages with their continuations and synopses. Word-ID cosine got 52.06% versus 78.60% on reserved rows.
+**State (2026-12-30)** · 286 experiments listed. [F00281](00281-subword-matched/README.md). Matched 262,144 passages with their continuations and synopses. Word-ID cosine got 52.06% versus 78.60% on reserved rows.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -457,6 +457,7 @@ pip install torch numpy
 | [00282-subword-repair](./00282-subword-repair/) | Planned | Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block? |
 | [00283-subword-bridge](./00283-subword-bridge/) | Planned | Can a shared map learned from paired synopses and passages beat frozen roots and trigrams on held-out matched rivals? |
 | [00284-subword-adapt](./00284-subword-adapt/) | Planned | Can a trainable recursive writer improve synopsis matching while retaining old and new root readability? |
+| [00285-subword-handoff](./00285-subword-handoff/) | Planned | Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

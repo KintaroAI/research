@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F285](llm-fundamentals/00285-subword-handoff/README.md) · Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses?
+
 [F284](llm-fundamentals/00284-subword-adapt/README.md) · Can a trainable recursive writer improve synopsis matching while retaining old and new root readability?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

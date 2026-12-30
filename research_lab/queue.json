@@ -1,5 +1,24 @@
 [
   {
+    "id": "subword-handoff",
+    "track": "integration",
+    "title": "Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses?",
+    "hypothesis": "Test paraphrased objects and reversed actor roles on a balanced grid of explicit events.",
+    "test": "Match 16-ID descriptions to 64-ID passages with controlled object and role foils. Cross mention order, lexical substitutions and event position. Verify decoded arguments.",
+    "prerequisite": "Exact fields, balanced grammar, source screen and reader replay.",
+    "stop": "Stop an affected comparison on any failed oracle, replay or 40-minute timeout.",
+    "cost": "Frozen evaluation on RTX 4090.",
+    "evidence": [
+      "F258",
+      "F263",
+      "F271",
+      "F276",
+      "F281",
+      "F283",
+      "F284"
+    ]
+  },
+  {
     "id": "subword-adapt",
     "track": "integration",
     "title": "Can a trainable recursive writer improve synopsis matching while retaining old and new root readability?",
