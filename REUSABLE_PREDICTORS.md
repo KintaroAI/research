@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F378](llm-fundamentals/00378-subword-seller/README.md) · An explicitly taught role matcher got 99.71% on new symbols in familiar constructions. Inverse transfers reached 33.20% on new verbs and 19.53% on charged versus paid.
+[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · The best new 824-byte message gave 250 paired wins against 372 with 823 bytes of exact recent text. RandomFour matched all 374 wins in count but needed 2,104 bytes.
 
-Test a limited use of learned categories on new words. Keep the verb reversal as a counterexample to general role understanding.
+Test a query that needs an unseen continuation stored several levels down. Separate address selection from readback loss.
 
 Open work in `/tmp/tree2-1230`
 
-[F366](llm-fundamentals/00366-subword-distance/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F374](llm-fundamentals/00374-subword-usefulbits/README.md)
-[F379](llm-fundamentals/00379-subword-arrange/README.md) · [F380](llm-fundamentals/00380-subword-accept/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md)
+[F366](llm-fundamentals/00366-subword-distance/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md)
+[F380](llm-fundamentals/00380-subword-accept/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

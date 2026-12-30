@@ -2585,7 +2585,7 @@ per target than the selected two read via Eight.
 
 [F370] trained 128-coordinate keys to match separated passages. The random-distractor control found 442 of 1,536 in four among 24,576 records, versus 387 for Rare and 389 for hard negatives. Its prediction gain over Rare was uncertain.
 
-[F374] will test whether opening short messages can restore full-reader performance on name edits and story prediction.
+[F374] tested a frozen reader on the recovered words. Shorter messages improved on deeper ones at each matched budget. At 824 bytes the better tree kept 250/512 paired wins against 372 for an exact suffix costing one byte less.
 
 [F376] searched 1,214 vectors at width 64 against 24,576 in a scan. On 3,840 fresh queries, width 64 found 1,494 sources in four and Rare 1,109. Extra savings of .00088 bits per ID were uncertain. The scan saved .00189 over Rare.
 

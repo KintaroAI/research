@@ -2734,9 +2734,9 @@
     ],
     "inputs": "A language reader, fixed total costs and paired examples whose earlier name changes the expected completion.",
     "outputs": "Paired preference flips, natural prediction loss, address accuracy and the gap to a supplied address.",
-    "evidence": "F293 Mean directly as a prefix gave zero of 512 name changes, opening it to text gave 333. F301 learned retrieval tied a recent window at 127/512 and trailed it on natural text. F323 opening all eight improved messages reached 372/512. Opening only two selected messages reached 146 versus 414 with a supplied location. F325 Protect 96 positions and reopen one 64-ID block. Supplied cues won 329/384 paired edits against 116 with recent context. F329 Forecast mass located 675/768 unique earlier mentions in unbroken stories vs 331 with exchanged suffix forecasts. F333 Inverted lookup matched exhaustive Peak on hits with six probes at 32 records. The guarded reader saved 0.1972 bits per eligible repetition. F342 On 8,192 resumes of four interleaved stories trigram lookup saved 0.08247 bits per ID vs suffix alone, interval 0.07919 to 0.08587. F348 On 8,192 trials with a gap, character triples located 90.11% and saved 0.06678 bits per target [0.06341, 0.07022] versus no old record. F349 On the same inputs, selecting no added vote avoided harm in all four methods. F352 Scoring 302 tree and leaf vectors, pricing four records and allowing refusal improved prediction under interference. F355 Matching predictive states substantially improved coverage on the same queries. F360 On 1,536 stories with a matching memory the mixture saved 0.00618 bits per ID [0.00412, 0.00847]. Its extra cost when missing averaged 0.00019. F365 Full scans and sparse paths separated representation failure from routing. Retracing the original projection batch geometry reproduced the excerpt baseline. F370 Exposure to the retrieval task raised Random coverage 3.58 points over Rare. Search lost 262 of 648 exhaustive hits before scoring leaves. F376 Width 64 improved on width 16 by .00110 bits [ .00023, .00200 ]. Retrieval and downstream use are distinct decisions.",
+    "evidence": "F293 Mean directly as a prefix gave zero of 512 name changes, opening it to text gave 333. F301 learned retrieval tied a recent window at 127/512 and trailed it on natural text. F323 opening all eight improved messages reached 372/512. Opening only two selected messages reached 146 versus 414 with a supplied location. F325 Protect 96 positions and reopen one 64-ID block. Supplied cues won 329/384 paired edits against 116 with recent context. F329 Forecast mass located 675/768 unique earlier mentions in unbroken stories vs 331 with exchanged suffix forecasts. F333 Inverted lookup matched exhaustive Peak on hits with six probes at 32 records. The guarded reader saved 0.1972 bits per eligible repetition. F342 On 8,192 resumes of four interleaved stories trigram lookup saved 0.08247 bits per ID vs suffix alone, interval 0.07919 to 0.08587. F348 On 8,192 trials with a gap, character triples located 90.11% and saved 0.06678 bits per target [0.06341, 0.07022] versus no old record. F349 On the same inputs, selecting no added vote avoided harm in all four methods. F352 Scoring 302 tree and leaf vectors, pricing four records and allowing refusal improved prediction under interference. F355 Matching predictive states substantially improved coverage on the same queries. F360 On 1,536 stories with a matching memory the mixture saved 0.00618 bits per ID [0.00412, 0.00847]. Its extra cost when missing averaged 0.00019. F365 Full scans and sparse paths separated representation failure from routing. Retracing the original projection batch geometry reproduced the excerpt baseline. F370 Exposure to the retrieval task raised Random coverage 3.58 points over Rare. Search lost 262 of 648 exhaustive hits before scoring leaves. F376 Width 64 improved on width 16 by .00110 bits [ .00023, .00200 ]. Retrieval and downstream use are distinct decisions. F374 Reading RandomFour at 2,104 bytes met both preservation requirements with 374 total wins and 371 shared wins versus all 544 IDs.",
     "limits": "Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.",
-    "next": "Calibrate acceptance from reader evidence and similarities on separate text. Test absent and available sources.",
+    "next": "Use summary vectors for selective access. Test whether a query can locate the correct child before opening the whole root.",
     "related": {
       "searching-and-reopening-compact-records": "Locate and read before scoring the continuation.",
       "packing-subwords-into-learned-summaries": "Recheck the uncompressed text model."
@@ -2758,7 +2758,8 @@
       "F360": "The mixed method had no resolved advantage over rare terms alone. On 3,072 source-present and missing trials Rare took 7.67 seconds against 12.34 for Mixed.",
       "F365": "Mean+Rare lost 5.34 points to Rare. The index was slower and its prediction gain over the no-memory baseline was smaller. Retrieval gains on exact excerpts did not transfer.",
       "F370": "Hard negatives cost .00251 more bits per ID than Rare. Random opened 129 correct passages against 154 for Rare. More candidates found did not mean more correct insertions.",
-      "F376": "The reader kept 461 of 1,264 correct winners. The gate also refused 2,521 wrong winners. Simply opening more can make prediction worse."
+      "F376": "The reader kept 461 of 1,264 correct winners. The gate also refused 2,521 wrong winners. Simply opening more can make prediction worse.",
+      "F374": "The equal-price suffix retained every edited name. Exact Huffman encoding used 579.72 bytes on average, and opening all the roots also kept the full prediction cost."
     },
     "code": [
       "llm-fundamentals/dev/subword_deploy.py:open_blocks",
@@ -2815,7 +2816,8 @@
       "llm-fundamentals/dev/offset_probe.py",
       "llm-fundamentals/dev/subword_width.py",
       "llm-fundamentals/dev/width_panel.py",
-      "llm-fundamentals/dev/width_probe.py"
+      "llm-fundamentals/dev/width_probe.py",
+      "llm-fundamentals/dev/subword_usefulbits.py"
     ]
   }
 }

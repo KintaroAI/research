@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 382 experiments listed. [F00378](00378-subword-seller/README.md). Synthetic held-symbol transfer reached 99.71%, while new inverse verbs gave 33.20% and the new seller role 19.53%.
+**State (2026-12-30)** · 382 experiments listed. [F00374](00374-subword-usefulbits/README.md). Hybrid gave 250/512 paired wins at 824 bytes. An exact 823-byte suffix gave 372 and all text gave 374. RandomFour gave 374 at 2,104 bytes.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -548,7 +548,7 @@ pip install torch numpy
 | [00371-subword-longpieces](./00371-subword-longpieces/) | Mixed | The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate. |
 | [00372-subword-binding](./00372-subword-binding/) | Blocked | Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran. |
 | [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |
-| [00374-subword-usefulbits](./00374-subword-usefulbits/) | Planned | At 824 bytes can Hybrid keep the F323 name and story margins versus full text? |
+| [00374-subword-usefulbits](./00374-subword-usefulbits/) | Negative | The best new 824-byte message gave 250 paired wins against 372 with 823 bytes of exact recent text. RandomFour matched all 374 wins in count but needed 2,104 bytes. |
 | [00375-subword-actors](./00375-subword-actors/) | Negative | Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed. |
 | [00376-subword-width](./00376-subword-width/) | Inconclusive | Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners. |
 | [00377-subword-handoff](./00377-subword-handoff/) | Negative | The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly. |

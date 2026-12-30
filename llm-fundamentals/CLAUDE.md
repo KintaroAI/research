@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00378 · Synthetic held-symbol transfer reached 99.71%, while new inverse verbs gave 33.20% and the new seller role 19.53%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00374 · Hybrid gave 250/512 paired wins at 824 bytes. An exact 823-byte suffix gave 372 and all text gave 374. RandomFour gave 374 at 2,104 bytes. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -544,6 +544,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F367](00367-subword-shortbits/README.md) Use make test preflight, run and verify. Compare actual byte reads on both matched and historical model families.
 
 [F378](00378-subword-seller/README.md) Use make test preflight, run and verify. Hold out symbols and constructions separately, compare both inverse directions and control the preposition.
+
+[F374](00374-subword-usefulbits/README.md) Use make test preflight, run and verify. Check individual edit pairs and story prediction on the same actual byte streams.
 
 ## Build & Test Commands
 

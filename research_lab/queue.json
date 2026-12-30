@@ -47,24 +47,6 @@
     ]
   },
   {
-    "id": "subword-usefulbits",
-    "track": "integration",
-    "title": "At 824 bytes can Hybrid keep the F323 name and story margins versus full text?",
-    "hypothesis": "Test whether opening short messages can restore full-reader performance on name edits and story prediction.",
-    "test": "F293 edited names and future predictions with F258 frozen and all earlier records opened in order.",
-    "prerequisite": "Verify all relevant F357 and F367 fits, exact archived baselines, destructive controls, common passages and storage files.",
-    "stop": "Stay within five points of full paired outcomes and 0.01 bits of full story loss using paired bounds.",
-    "cost": "Frozen GPU 1 evaluation after F367 and independent replay.",
-    "evidence": [
-      "F367",
-      "F357",
-      "F346",
-      "F323",
-      "F293",
-      "F287"
-    ]
-  },
-  {
     "id": "subword-scales",
     "track": "integration",
     "title": "Can one prediction head per direction serve two levels of the tree while retaining accurate copying?",
