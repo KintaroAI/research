@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 318 experiments listed. [F00305](00305-subword-roundtrip/README.md). All Mean passages stabilized, 1,025 incorrectly. Over 16 writes Hybrid went from 85.45% to 73.65% and Edges from 60.20% to 22.28%.
+**State (2026-12-30)** · 319 experiments listed. [F00305](00305-subword-roundtrip/README.md). All Mean passages stabilized, 1,025 incorrectly. Over 16 writes Hybrid went from 85.45% to 73.65% and Edges from 60.20% to 22.28%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -490,6 +490,7 @@ pip install torch numpy
 | [00315-subword-countwords](./00315-subword-countwords/) | Planned | Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key? |
 | [00316-subword-doseroles](./00316-subword-doseroles/) | Planned | Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement? |
 | [00317-subword-borrow](./00317-subword-borrow/) | Planned | Can the F259 Mean edit direction replace a noun on F296 Uniform within five points of its own direction? |
+| [00318-subword-align](./00318-subword-align/) | Planned | Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

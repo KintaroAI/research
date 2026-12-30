@@ -1,0 +1,69 @@
+{
+  "id": "subword-align",
+  "plan": "llm-fundamentals/tasks/00306-subword-align.md",
+  "plan_sha256": "c099fe4e348f1667d319b55cd4434090170f1a772884f108235bd3d8bc3027f0",
+  "setup": "Map F259 Mean messages to F296 Uniform and Freeze using paired fragments excluding the 20 tested noun IDs. Compare direct edits and packet recovery on the same 3090 as F317.",
+  "claim": "Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F257, F259, F296 and F317 archives."
+    },
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Distinct pairs with all twenty nouns excluded."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Translation, rotation, rank and norm controls."
+    },
+    {
+      "metric": "errors",
+      "group": "prior_edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce both frozen recipients."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "packets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5120,
+      "reason": "Reference and evaluation input isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "maps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Save and reload actual FP32 maps."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check decision boundaries."
+    }
+  ]
+}
