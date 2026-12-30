@@ -1,0 +1,24 @@
+{
+  "id": "fold-depth",
+  "plan": "llm-fundamentals/tasks/00221-fold-depth.md",
+  "plan_sha256": "6fbd6aeac9ef833b2bf45189953c84acf873ef7ebad9e0d0b3e63db6660df80c",
+  "setup": "Rebuild the two frozen F228 controls, restore one full attention layer at a time and test the reciprocal early stack.",
+  "claim": "Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot?",
+  "input": [
+    {"metric":"errors", "group":"prompts", "op":"==", "limit":0, "min_count":1056, "reason":"Recover all four variants of every report and pilot story."},
+    {"metric":"errors", "group":"coverage", "op":"==", "limit":0, "min_count":256, "reason":"Verify source membership, the 128 local medium names and 28 singleton far names."},
+    {"metric":"min", "group":"gaps", "op":">=", "limit":1, "min_count":3, "reason":"Report each far gap band and keep every story."}
+  ],
+  "control": [
+    {"metric":"errors", "group":"choices", "op":"==", "limit":0, "min_count":1024, "reason":"Reproduce every F228 Dense and Fold128 paired decision on both starts."},
+    {"metric":"max", "group":"scores", "op":"<=", "limit":0.000001, "min_count":4096, "reason":"Repeat every candidate cost from the F228 controls."},
+    {"metric":"max", "group":"passages", "op":"<=", "limit":0.00001, "min_count":128, "reason":"Match F223 per-window loss on ordinary text across GPU models."},
+    {"metric":"errors", "group":"layers", "op":"==", "limit":0, "min_count":56, "reason":"Check the attention path executed in every layer for seven policies and both starts."}
+  ],
+  "measurement": [
+    {"metric":"max", "group":"future", "op":"<=", "limit":0.00001, "min_count":14, "reason":"Later edits preserve earlier logits for all policies and starts."},
+    {"metric":"min", "group":"visible", "op":">=", "limit":0.001, "min_count":14, "reason":"Require a detectable change for every edited pilot."},
+    {"metric":"max", "group":"pilot", "op":"<=", "limit":0.000001, "min_count":448, "reason":"Verify full candidate scores independently on eight pilots for each policy and start."},
+    {"metric":"errors", "group":"decision", "op":"==", "limit":0, "min_count":4, "reason":"Check threshold success, missed rescue, harmful medium change and successful reciprocal control."}
+  ]
+}

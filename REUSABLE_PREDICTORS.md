@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F233](llm-fundamentals/00233-fold-depth/README.md) · Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F229](llm-fundamentals/00229-forest-replay/README.md) · Opening three high-mass nodes cut error by 12.08% and 14.50% versus roots alone but lost to opening recent nodes by 1.68% and 0.74%.
 

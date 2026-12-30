@@ -1,5 +1,20 @@
 [
   {
+    "id": "fold-depth",
+    "track": "integration",
+    "title": "Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot?",
+    "hypothesis": "Restore full attention one layer at a time on scattered names to localize the cost of Fold128.",
+    "test": "Rebuild the two frozen F228 controls, restore one full attention layer at a time and test the reciprocal early stack.",
+    "prerequisite": "Reproduce matched controls, original scores, eligibility groups and causal effects.",
+    "stop": "Stop on setup disagreement, unexpected overlaps or runtime bound.",
+    "cost": "One RTX 3090, two starts, two controls and five diagnostic combinations.",
+    "evidence": [
+      "F157",
+      "F223",
+      "F228"
+    ]
+  },
+  {
     "id": "forest-stream",
     "track": "integration",
     "title": "Can Recent stream with one merge per retired block and only the active K/V pages?",
