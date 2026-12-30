@@ -257,7 +257,8 @@ def audit(out,f257,f263,f278,f281,f284):
                 for ref,comparisons in table[s]['paired'].items():
                     for label,r in comparisons.items():
                         y,count = results[key][label]
-                        v,c = results[ref][label]
+                        control = ref + key[3:] if ref in ("Sample", "Sketch") else ref
+                        v,c = results[control][label]
                         np.testing.assert_array_equal(c,count)
                         estimate(y-v,c,r)
         passed[arm] = []
