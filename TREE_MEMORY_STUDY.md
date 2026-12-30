@@ -35,3 +35,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F330](llm-fundamentals/00330-subword-referent/README.md) · Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%.
 
 * [F327](llm-fundamentals/00327-subword-sibling/README.md) · Masked sibling recognition reached 39.49% with 94.14% fresh whole roots. Group matching stayed at chance. Even copy alone lost old messages.
+
+* [F334](llm-fundamentals/00334-subword-signatures/README.md) · Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories.

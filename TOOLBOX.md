@@ -2335,7 +2335,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F331] confirmed [F326] on 32 new words. Literal 18-byte intersection found 35.27% among eight vs 27.21% for counts. Among 372 choices, precision in the nearest ten was 35.94%, versus 45.77% for [F312] dictionary geometry and 19.82% for dictionary ID matches alone. Averaging contexts revealed several clean groups but toys and plants were weak. Aggregation uses known word identities.
 
-[F334] will test groups of symbols for more consistent transfer to new words.
+[F334] found 38.16% classification with four IDs per group against 26.15% for one. The simpler four by prevalence reached 38.07%. Full binary and continuous prototypes gave 50.26% and 53.52%, respectively. With the noun inserted into the same contexts the binary prototype led slightly. Targeted deletion hurt the intended group more than matched removal, concentrated in two groups. These probes use labels and a reused panel.
 
 ### Testing who did what to whom
 

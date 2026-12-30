@@ -12,22 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F336](llm-fundamentals/00336-subword-beam/README.md) · Can grouping by the learned address recover half the ten nearest alternatives at 102 vector scores instead of 384?
-
-[F335](llm-fundamentals/00335-subword-multistep/README.md) · Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone?
-
-[F334](llm-fundamentals/00334-subword-signatures/README.md) · Can a small set of F326 symbols transfer more selectively across words than a single ID?
-
-[F333](llm-fundamentals/00333-subword-wordindex/README.md) · Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F327](llm-fundamentals/00327-subword-sibling/README.md) · Masked sibling recognition reached 39.49% with 94.14% fresh whole roots. Group matching stayed at chance. Even copy alone lost old messages.
+[F334](llm-fundamentals/00334-subword-signatures/README.md) · Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories.
 
-Finish contrasting neighboring branches in F332, with and without the teacher. Keep the unrelated-history test alongside the promising F329 forecast selector.
+Check how well label-free grouping helps a budgeted tree in F336 and whether learned branching helps the original copy objective in F332.
 
 Open work in `/tmp/tree2-1230`
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F332](llm-fundamentals/00332-subword-align/README.md)
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F332](llm-fundamentals/00332-subword-align/README.md) · [F333](llm-fundamentals/00333-subword-wordindex/README.md)
+[F335](llm-fundamentals/00335-subword-multistep/README.md) · [F336](llm-fundamentals/00336-subword-beam/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

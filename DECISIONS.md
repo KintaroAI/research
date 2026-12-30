@@ -2066,3 +2066,8 @@ An ID can affect retrieval and transfer to new examples while still appearing in
 
 **30 December 2026.** [F327](llm-fundamentals/00327-subword-sibling/README.md)
 Predicting a missing branch can work without learning an address that transfers to related words. Check old bytes even after a continuation with unchanged objectives.
+
+## Use distributed readouts when interpreting symbols
+
+**30 December 2026.** [F334](llm-fundamentals/00334-subword-signatures/README.md)
+A few IDs transfer more reliably than one. Keep the full prototype, neutral text, frequency-matched deletion and labeled versus label-free distinctions.

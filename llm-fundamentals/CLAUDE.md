@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00327 · Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00334 · Four IDs per group classified 38.16% versus 26.15% with one. Weighting consistency added no clear benefit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -454,6 +454,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F330](00330-subword-referent/README.md) Run make test preflight, run and verify on CPU. Select identities using only the original four words in each group. Include a matched deletion and identical-context insertion test.
 
 [F327](00327-subword-sibling/README.md) Use make test preflight, run and verify. Preserve the 3090 and F314 IDs for replay. Score missing neighbors, cross-word retrieval and old versus new packets separately.
+
+[F334](00334-subword-signatures/README.md) Use make test preflight, run and verify on CPU. Choose signatures on the F313 side and score F330 natural and identical-context pairs separately.
 
 ## Build & Test Commands
 

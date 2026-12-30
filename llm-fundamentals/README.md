@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 337 experiments listed. [F00327](00327-subword-sibling/README.md). Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%.
+**State (2026-12-30)** · 337 experiments listed. [F00334](00334-subword-signatures/README.md). Four IDs per group classified 38.16% versus 26.15% with one. Weighting consistency added no clear benefit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -508,7 +508,7 @@ pip install torch numpy
 | [00331-subword-neighborhood](./00331-subword-neighborhood/) | Positive | Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%. |
 | [00332-subword-align](./00332-subword-align/) | Planned | Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages? |
 | [00333-subword-wordindex](./00333-subword-wordindex/) | Planned | Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases? |
-| [00334-subword-signatures](./00334-subword-signatures/) | Planned | Can a small set of F326 symbols transfer more selectively across words than a single ID? |
+| [00334-subword-signatures](./00334-subword-signatures/) | Positive | Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories. |
 | [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |
 | [00336-subword-beam](./00336-subword-beam/) | Planned | Can grouping by the learned address recover half the ten nearest alternatives at 102 vector scores instead of 384? |
 
