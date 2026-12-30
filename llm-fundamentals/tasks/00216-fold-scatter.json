@@ -1,7 +1,7 @@
 {
   "id": "fold-scatter",
   "plan": "llm-fundamentals/tasks/00216-fold-scatter.md",
-  "plan_sha256": "94072ca3022e6e8b629a0e34f557412f407853e63bcddee27a566ae0508a7b23",
+  "plan_sha256": "66b76d440f27850d6a46f37da2eb4281717e21d140481fb49907d7bad9016f87",
   "setup": "Use new held-out stories with the marked name uniformly placed within 32 earlier pages. Compare frozen F157 Dense to Fold128 and Front64.",
   "claim": "Can Fold128 retain paired name choices on fresh scattered pages?",
   "input": [

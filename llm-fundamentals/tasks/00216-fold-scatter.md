@@ -17,8 +17,14 @@ placements together test transfer. They cannot isolate either change.
 
 ## Open examples
 
+**Amendment before implementation or scoring.** The F158
+selection manifest counts only 167 eligible far examples in
+data01. After the 128 reserved far examples, at most 39 remain.
+The F146 training manifest ends at data23. Use the next open
+shard data24 and continue into data25 only if needed.
+
 Use the F158 pair list, case checks, longest eligible gap and
-one example per story from TinyStories data01. Exclude canonical
+one example per TinyStories story. Exclude canonical
 documents from every shard used by F146, including unused tails.
 Exclude the earlier F158 documents and masked prefix templates,
 including pilots. Keep unique documents and templates. Take the
