@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 319 experiments listed. [F00310](00310-subword-breadth/README.md). Adjacent gave 26.30% correct grouping against 12.50% chance. Synopsis reached 34.90% but no exact returns. Both got 26.43% jointly.
+**State (2026-12-30)** · 320 experiments listed. [F00310](00310-subword-breadth/README.md). Adjacent gave 26.30% correct grouping against 12.50% chance. Synopsis reached 34.90% but no exact returns. Both got 26.43% jointly.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -491,6 +491,7 @@ pip install torch numpy
 | [00316-subword-doseroles](./00316-subword-doseroles/) | Planned | Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement? |
 | [00317-subword-borrow](./00317-subword-borrow/) | Old edits failed | Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed. |
 | [00318-subword-align](./00318-subword-align/) | Planned | Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits? |
+| [00319-subword-tight](./00319-subword-tight/) | Planned | Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

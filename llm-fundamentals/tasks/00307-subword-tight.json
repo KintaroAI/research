@@ -1,0 +1,77 @@
+{
+  "id": "subword-tight",
+  "plan": "llm-fundamentals/tasks/00307-subword-tight.md",
+  "plan_sha256": "e11a50f70fec8f68b232fa4733979b021c2446879223cd03d25aa93417b986cd",
+  "setup": "Change just the initial checkpoint to F314 Eight. Repeat F291 Learned with its 40k clean batches and exact 96-byte storage.",
+  "claim": "Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F257, F263, F270, F291 and F314."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40000,
+      "reason": "Verify exact F291 starts and rates."
+    },
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Reproduce F291 Learned choices and F314 FP16 root."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "indices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Serialize and unpack IDs, test ties."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Erase source and alter each slot independently."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Gradient reaches the selected dictionary and all tree levels."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Fresh optimizer and rate controls."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Boundary checks."
+    }
+  ]
+}
