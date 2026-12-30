@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F232](llm-fundamentals/00232-forest-stream/README.md) · Can Recent stream with one merge per retired block and only the active K/V pages?
+
 [F231](llm-fundamentals/00231-fold-tune/README.md) · Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction?
 
 [F230](llm-fundamentals/00230-forest-frontier/README.md) · Can an immutable tree preserve Fold128 quality by opening recent branches?

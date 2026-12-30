@@ -1,5 +1,19 @@
 [
   {
+    "id": "forest-stream",
+    "track": "integration",
+    "title": "Can Recent stream with one merge per retired block and only the active K/V pages?",
+    "hypothesis": "Test real incremental cache updates against the parallel recent-first tree reader and time decoding at 8K.",
+    "test": "Compare cached single-byte decoding against F230 parallel Dense and Recent on an open 8192-byte passage, preserving the original model and scoring.",
+    "prerequisite": "Verify checkpoint, coverage, numerical agreement and control sensitivity.",
+    "stop": "Stop on cache disagreement, failed input checks or timing cap.",
+    "cost": "One RTX 3090, one seed, one open prompt, matched timing and logit checks.",
+    "evidence": [
+      "F157",
+      "F230"
+    ]
+  },
+  {
     "id": "fold-tune",
     "track": "integration",
     "title": "Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction?",

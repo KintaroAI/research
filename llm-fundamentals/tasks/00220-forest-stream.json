@@ -1,0 +1,69 @@
+{
+  "id": "forest-stream",
+  "plan": "llm-fundamentals/tasks/00220-forest-stream.md",
+  "plan_sha256": "314e18331e48445ba0f21fa67c1d3947483e4079715c33f33650d70fa842f2a7",
+  "setup": "Compare cached single-byte decoding against F230 parallel Dense and Recent on an open 8192-byte passage, preserving the original model and scoring.",
+  "claim": "Can Recent stream with one merge per retired block and only the active K/V pages?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match F157 Dense-1461 and the open report stream."
+    },
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Match every Recent layer and block to parallel ranges and original means."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.00001,
+      "min_count": 2,
+      "reason": "No earlier change after a suffix edit and cache reset in either arm."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "The edited suffix affects predictions in both arms."
+    },
+    {
+      "metric": "min",
+      "group": "damage",
+      "op": ">",
+      "limit": 0.01,
+      "min_count": 1,
+      "reason": "Missing the log count bias must damage agreement."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "dense",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 8192,
+      "reason": "All 256 next-byte logits at each position agree with parallel Dense."
+    },
+    {
+      "metric": "max",
+      "group": "recent",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 8192,
+      "reason": "All 256 next-byte logits at each position agree with parallel Recent."
+    }
+  ]
+}

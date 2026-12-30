@@ -1845,6 +1845,8 @@ average correct cost too, despite zero far wins.
 
 [F231] will continue Fold128 and Dense on identical story batches for 5,000 updates, scoring late and scattered recall without learning from the probes.
 
+[F232] will test real incremental cache updates against the parallel recent-first tree reader and time decoding at 8K.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3933,7 +3935,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **875 numbered reports**. The 326 recent records include replications,
+As of 2026-12-29 the toolbox links all **876 numbered reports**. The 327 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3941,7 +3943,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 232 | [F22]–[F231] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 233 | [F22]–[F232] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4339,6 +4341,7 @@ Run `./research check` after editing.
 [F229]: llm-fundamentals/00229-forest-replay/README.md
 [F230]: llm-fundamentals/00230-forest-frontier/README.md
 [F231]: llm-fundamentals/00231-fold-tune/README.md
+[F232]: llm-fundamentals/00232-forest-stream/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
