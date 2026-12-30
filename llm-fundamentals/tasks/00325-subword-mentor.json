@@ -1,0 +1,69 @@
+{
+  "id": "subword-mentor",
+  "plan": "llm-fundamentals/tasks/00325-subword-mentor.md",
+  "plan_sha256": "867342aff1ad8d4a2ddb9e8352ed562c5f99fed91da800545ca9741facbda584",
+  "setup": "Predict a frozen adjacency encoder’s scores while maintaining the same copying objective. Displaced, neighboring and visible targets.",
+  "claim": "Can a learned word-association teacher produce a search key that groups different words during masked prediction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Replay the original F327 stream and schedule."
+    },
+    {
+      "metric": "errors",
+      "group": "mentor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4864,
+      "reason": "Check teacher scores and vocabulary memberships on CPU and GPU."
+    },
+    {
+      "metric": "errors",
+      "group": "earlier",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify all starting and comparison arms directly."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check neighbor, displaced and own targets."
+    },
+    {
+      "metric": "errors",
+      "group": "state",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check teacher and live parameters and fresh optimizer state."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "local",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Match gallery layouts and word changes."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check thresholds and interval logic."
+    }
+  ]
+}

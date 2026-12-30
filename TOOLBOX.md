@@ -2423,6 +2423,8 @@ reader. Even shifted training destroyed detail.
 
 [F332] will compare direct alignment with and without teacher prediction in the same copying tree.
 
+[F337] will compare predicting a neighboring signature with learning the visible signature directly.
+
 ### Searching and reopening compact records
 
 [Study](SUBWORD_STUDY.md#searching-and-reopening-compact-records) · A compressed address cannot recover details by itself. Choosing the right class in a small gallery does not ensure scalable lookup.
@@ -4567,7 +4569,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **980 numbered reports**. The 435 recent records include replications,
+As of 2026-12-30 the toolbox links all **981 numbered reports**. The 436 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4575,7 +4577,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 337 | [F22]–[F336] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 338 | [F22]–[F337] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5078,6 +5080,7 @@ Run `./research check` after editing.
 [F334]: llm-fundamentals/00334-subword-signatures/README.md
 [F335]: llm-fundamentals/00335-subword-multistep/README.md
 [F336]: llm-fundamentals/00336-subword-beam/README.md
+[F337]: llm-fundamentals/00337-subword-mentor/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

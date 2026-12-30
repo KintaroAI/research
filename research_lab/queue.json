@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-mentor",
+    "track": "integration",
+    "title": "Can a learned word-association teacher produce a search key that groups different words during masked prediction?",
+    "hypothesis": "Compare predicting a neighboring signature with learning the visible signature directly.",
+    "test": "Predict a frozen adjacency encoder’s scores while maintaining the same copying objective. Displaced, neighboring and visible targets.",
+    "prerequisite": "Check CPU to GPU target agreement and prior replay.",
+    "stop": "Pass both retrieval and copy margins against F327 controls.",
+    "cost": "Three matched 8192-update continuations.",
+    "evidence": [
+      "F327",
+      "F331",
+      "F326"
+    ]
+  },
+  {
     "id": "subword-beam",
     "track": "integration",
     "title": "Can grouping by the learned address recover half the ten nearest alternatives at 102 vector scores instead of 384?",

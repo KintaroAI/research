@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 337 experiments listed. [F00334](00334-subword-signatures/README.md). Four IDs per group classified 38.16% versus 26.15% with one. Weighting consistency added no clear benefit.
+**State (2026-12-30)** · 338 experiments listed. [F00334](00334-subword-signatures/README.md). Four IDs per group classified 38.16% versus 26.15% with one. Weighting consistency added no clear benefit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -511,6 +511,7 @@ pip install torch numpy
 | [00334-subword-signatures](./00334-subword-signatures/) | Positive | Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories. |
 | [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |
 | [00336-subword-beam](./00336-subword-beam/) | Planned | Can grouping by the learned address recover half the ten nearest alternatives at 102 vector scores instead of 384? |
+| [00337-subword-mentor](./00337-subword-mentor/) | Planned | Can a learned word-association teacher produce a search key that groups different words during masked prediction? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
