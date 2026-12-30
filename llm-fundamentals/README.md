@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 340 experiments listed. [F00336](00336-subword-beam/README.md). 102 comparisons in a grouped tree recovered 64.19% of the nearest ten, against 27.41% in source order. Interior storage dominates.
+**State (2026-12-30)** · 340 experiments listed. [F00332](00332-subword-align/README.md). Comparing siblings directly reached 22.53% and 25.39% on two word panels. Adding prediction raised forecast to 52.23% and reduced both searches.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -506,7 +506,7 @@ pip install torch numpy
 | [00329-subword-recall](./00329-subword-recall/) | Positive | Forecast mass located 87.89% of earlier mentions on eligible repetitions, saving 0.221 bits vs capitalization. Unrelated histories cost 0.023 extra bits. |
 | [00330-subword-referent](./00330-subword-referent/) | Negative | Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%. |
 | [00331-subword-neighborhood](./00331-subword-neighborhood/) | Positive | Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%. |
-| [00332-subword-align](./00332-subword-align/) | Planned | Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages? |
+| [00332-subword-align](./00332-subword-align/) | Negative | Direct comparison found 22.53% and 25.39% on two galleries. Adding teacher prediction hurt both while recognizing 52.23% of hidden neighbors. |
 | [00333-subword-wordindex](./00333-subword-wordindex/) | Planned | Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases? |
 | [00334-subword-signatures](./00334-subword-signatures/) | Positive | Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories. |
 | [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |

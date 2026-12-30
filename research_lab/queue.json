@@ -71,21 +71,6 @@
     ]
   },
   {
-    "id": "subword-align",
-    "track": "integration",
-    "title": "Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages?",
-    "hypothesis": "Compare direct alignment with and without teacher prediction in the same copying tree.",
-    "test": "Same inputs, teacher, initialization and reconstruction as F327. Compare paired versus displaced contrastive alignment and then add masked branch prediction.",
-    "prerequisite": "Reopen F327 exactly and reproduce both category layouts.",
-    "stop": "Meet transfer and copy margins on both panels, and separately score the teacher increment.",
-    "cost": "Three 8192-step continuations on one GPU.",
-    "evidence": [
-      "F327",
-      "F331",
-      "F328"
-    ]
-  },
-  {
     "id": "subword-deepcopy",
     "track": "integration",
     "title": "Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?",

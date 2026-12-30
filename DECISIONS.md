@@ -2076,3 +2076,8 @@ A few IDs transfer more reliably than one. Keep the full prototype, neutral text
 
 **30 December 2026.** [F336](llm-fundamentals/00336-subword-beam/README.md)
 Grouping similar keys improves selective search on the frozen F331 bank. Full precision is possible without returning identical passages. Count internal memory, offline grouping, vector comparisons and payloads separately.
+
+## Distinguish predictable neighbors from useful addresses
+
+**30 December 2026.** [F332](llm-fundamentals/00332-subword-align/README.md)
+Both tasks can improve over copying, yet the strongest forecast can be a worse search key. Check each on both word panels before combining.

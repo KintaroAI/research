@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F339](llm-fundamentals/00339-subword-indexscale/README.md) · At under one percent of flat comparisons, can a grouped tree keep at least half of the ten nearest records?
-
-[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F336](llm-fundamentals/00336-subword-beam/README.md) · Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger.
+[F332](llm-fundamentals/00332-subword-align/README.md) · Direct comparison found 22.53% and 25.39% on two galleries. Adding teacher prediction hurt both while recognizing 52.23% of hidden neighbors.
 
-Compress the expensive interior summaries and measure actual quality at larger sizes. Continue F332 and F337 on training a shared copying tree.
+Compare F337 teacher targets and test a split between the predictive and retrieval projections. Measure F339 recall at scale.
 
 Open work in `/tmp/tree2-1230`
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F332](llm-fundamentals/00332-subword-align/README.md) · [F333](llm-fundamentals/00333-subword-wordindex/README.md)
-[F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md)
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F333](llm-fundamentals/00333-subword-wordindex/README.md) · [F335](llm-fundamentals/00335-subword-multistep/README.md)
+[F337](llm-fundamentals/00337-subword-mentor/README.md) · [F338](llm-fundamentals/00338-subword-tinyindex/README.md) · [F339](llm-fundamentals/00339-subword-indexscale/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

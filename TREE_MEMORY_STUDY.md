@@ -39,3 +39,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F334](llm-fundamentals/00334-subword-signatures/README.md) · Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories.
 
 * [F336](llm-fundamentals/00336-subword-beam/README.md) · Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger.
+
+* [F332](llm-fundamentals/00332-subword-align/README.md) · Direct comparison found 22.53% and 25.39% on two galleries. Adding teacher prediction hurt both while recognizing 52.23% of hidden neighbors.
