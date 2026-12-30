@@ -1868,6 +1868,8 @@ requires extra storage for discarded nodes.
 
 [F234] will compare an immutable tree with an equally costly sliding window on scattered prompts and mask the merged nodes as a second control.
 
+[F235] will put the first spelling beyond every direct read in a fresh set of natural stories before comparing pooled and truncated memory.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3960,7 +3962,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **878 numbered reports**. The 329 recent records include replications,
+As of 2026-12-29 the toolbox links all **879 numbered reports**. The 330 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3968,7 +3970,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 235 | [F22]–[F234] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 236 | [F22]–[F235] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4369,6 +4371,7 @@ Run `./research check` after editing.
 [F232]: llm-fundamentals/00232-forest-stream/README.md
 [F233]: llm-fundamentals/00233-fold-depth/README.md
 [F234]: llm-fundamentals/00234-forest-window/README.md
+[F235]: llm-fundamentals/00235-deep-names/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

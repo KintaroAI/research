@@ -1,0 +1,24 @@
+{
+  "id": "deep-names",
+  "plan": "llm-fundamentals/tasks/00223-deep-names.md",
+  "plan_sha256": "a7f4e327881bd30239e6bb9d28e357131183ac6b9d461f57edfbb549c563a44f",
+  "setup": "Place disjoint long-gap paired spellings entirely beyond the direct window of all three bounded readers. Balance the first answer query over 32 pages.",
+  "claim": "Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry?",
+  "input": [
+    {"metric":"errors", "group":"prompts", "op":"==", "limit":0, "min_count":288, "reason":"Independently reconstruct all four variants including pilots."},
+    {"metric":"errors", "group":"overlap", "op":"==", "limit":0, "min_count":72, "reason":"Exclude earlier documents and templates, and preserve disjoint pilots."},
+    {"metric":"min", "group":"pages", "op":">=", "limit":2, "min_count":32, "reason":"Balance the query block across pages 20 through 51 with at least 64 stories."},
+    {"metric":"errors", "group":"hidden", "op":"==", "limit":0, "min_count":864, "reason":"All earlier name bytes must be outside Window and individually unavailable in Recent and Fold128, for every answer query and layer."}
+  ],
+  "control": [
+    {"metric":"errors", "group":"oracle", "op":"==", "limit":0, "min_count":64, "reason":"Perfect paired oracle and reversed control, no wins from a fixed preference."},
+    {"metric":"errors", "group":"maps", "op":"==", "limit":0, "min_count":186, "reason":"Check all remote lengths through 62 for three policies and equal numbers of legal scores."},
+    {"metric":"min", "group":"dense", "op":">=", "limit":0.5, "min_count":2, "reason":"Require Dense to prefer both matching answers on at least half the stories."},
+    {"metric":"min", "group":"influence", "op":">=", "limit":1, "min_count":2, "reason":"Require at least one median bit of spelling influence on each Dense start."}
+  ],
+  "measurement": [
+    {"metric":"max", "group":"future", "op":"<=", "limit":0.00001, "min_count":8, "reason":"Later edits preserve earlier logits on all readers and starts."},
+    {"metric":"min", "group":"visible", "op":">=", "limit":0.001, "min_count":8, "reason":"Visible pilot edits must affect each prompt."},
+    {"metric":"max", "group":"pilot", "op":"<=", "limit":0.000001, "min_count":256, "reason":"Independent candidate scores must agree on all pilots."}
+  ]
+}
