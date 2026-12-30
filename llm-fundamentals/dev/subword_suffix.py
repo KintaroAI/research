@@ -1,12 +1,10 @@
 """F325. Choose one exact record before the protected 96-ID suffix, then predict."""
 from pathlib import Path
-import math
 import sys
 import time
 
 import numpy as np
 import torch
-from torch.nn.attention import SDPBackend, sdpa_kernel
 
 import audit325
 import prefix_adapter as scoring
@@ -74,16 +72,13 @@ def story(lm,past,targets):
 
 
 def price(lm,past,suffix):
-    """Keep F258's scoring precision while pricing all 96 observed positions at once."""
+    """Use the original F258 scorer on three consecutive 32-ID groups per record."""
     assert past.shape==(len(suffix),64) and suffix.shape[1]==96
-    ids=old.gpu(np.concatenate((past,suffix[:,:-1]),axis=1))
-    labels=old.gpu(suffix)
+    combined=np.concatenate((past,suffix),axis=1)
     costs=[]
-    with sdpa_kernel(SDPBackend.FLASH_ATTENTION),torch.autocast('cuda',dtype=torch.bfloat16):
-        for x,y in zip(ids.split(32),labels.split(32),strict=True):
-            z=scoring.logits(lm,None,None,x,96)
-            costs.append(-torch.log_softmax(z.double(),dim=2).gather(2,y[:,:,None])[:,:,0]/math.log(2))
-    return torch.cat(costs).cpu().numpy()
+    for i in (64,96,128):
+        costs.append(story(lm,combined[:,:i],combined[:,i:i+32])['cost'])
+    return np.concatenate(costs,axis=1)
 
 
 def references(sources,lm,models):
@@ -186,12 +181,17 @@ def admission(out,cfg,sources,rows,packet,lm,models,pieces,qualified):
     changed=scoring.predict(lm,None,None,old.gpu(x),old.gpu(targets[:32]))['cost']
     eq(changed[:,0],full[:32,0])
     assert not np.array_equal(changed[:,1:],full[:32,1:])
-    # Reroute just the center record. No other key or query may change.
     blocks,suffix=probe.split(source)
     prices=price(lm,blocks[:,2],suffix)
     for j in range(0,96,32):
         check=story(lm,source[:,128:192+j],suffix[:,j:j+32])['cost']
         eq(prices[:,j:j+32],check)
+    altered=suffix.copy()
+    altered[:,48:]=(altered[:,48:]+1)%10000
+    revised=price(lm,blocks[:,2],altered)
+    eq(prices[:,:48],revised[:,:48])
+    assert not np.array_equal(prices[:,48:],revised[:,48:])
+    # Reroute just the center record. No other key or query may change.
     original=old.send(models,blocks.reshape(-1,64))[0].reshape(32,3,-1)
     stolen=source.copy()
     stolen[:,64:128]=np.roll(stolen[:,64:128],1,axis=0)
