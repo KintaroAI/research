@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-doseroles",
+    "track": "integration",
+    "title": "Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement?",
+    "hypothesis": "Check how well four and eight substitutions teach meaningful direction versus explicit words on the frozen writers.",
+    "test": "Replay F302 Uniform exactly. Freeze F314 Four and Eight. Apply unchanged F302 supervised readouts, held folds, parser and gallery tests on the same 4090.",
+    "prerequisite": "Require F314 frozen checkpoints and replicate F302 Uniform.",
+    "stop": "Stop on broken marker, fit or reader controls.",
+    "cost": "Frozen writers plus ridge fits on 4090.",
+    "evidence": [
+      "F285",
+      "F296",
+      "F302",
+      "F314"
+    ]
+  },
+  {
     "id": "subword-countwords",
     "track": "integration",
     "title": "Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key?",

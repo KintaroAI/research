@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F316](llm-fundamentals/00316-subword-doseroles/README.md) · Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement?
+
 [F315](llm-fundamentals/00315-subword-countwords/README.md) · Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

@@ -1,0 +1,85 @@
+{
+  "id": "subword-doseroles",
+  "plan": "llm-fundamentals/tasks/00304-subword-doseroles.md",
+  "plan_sha256": "02541c709c90cd3b43f612cf51ec4302bab9fdb2d1ef95420a9f4638956fbbb0",
+  "setup": "Replay F302 Uniform exactly. Freeze F314 Four and Eight. Apply unchanged F302 supervised readouts, held folds, parser and gallery tests on the same 4090.",
+  "claim": "Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Bind F257 F263 F285 F296 F297 F300 F302 and F314, including frozen endpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 17920,
+      "reason": "Reuse the F297 fit strings and eight damaged schedules."
+    },
+    {
+      "metric": "errors",
+      "group": "folds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Hold out both actors. Recheck F263 legacy probe coefficients."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "uniform",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Replay F302 Uniform test and fit packets, fields, weights, margins, votes and scores."
+    },
+    {
+      "metric": "errors",
+      "group": "donor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Replace root bytes after source erasure for each writer and each field."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check split isolation and F297 synthetic readout controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "fields",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Parse the original passages and reject damaged role assignments and words."
+    },
+    {
+      "metric": "errors",
+      "group": "assisted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Check assisted assignments, ties, bias cancellation and true-child agreement."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Exercise paired gain thresholds, subgroups, damaged fits and early termination."
+    }
+  ]
+}
