@@ -2396,7 +2396,10 @@ A positive PMI table scored 27.86% against 26.30% for Adjacent.
 The gap includes zero. Counts used 80,000 bytes per excerpt.
 Knowing the relevant position raised count accuracy to 65.89%.
 
-[F316] will check how well four and eight substitutions teach meaningful direction versus explicit words on the frozen writers.
+[F316] **Test copied names and relations separately.** Four random
+substitutions raised ordinary role selection from 67.90% to 78.07%
+with a refitted readout. The old readout got 50.85%. Two queries
+with a one-to-one constraint got 99.77%, a different task.
 
 [F317] **Recheck edits across versions.** After fixing F288’s
 missing-name problem, Uniform accepted 99.57% of its own

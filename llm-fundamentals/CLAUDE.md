@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00315 · Word counts scored 27.86% versus 26.30% for Adjacent, a paired gap of +1.56 points [−3.52, 6.90]. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00316 · Four substitutions raised argument recovery from 34.93% to 60.90% and supervised role choice from 67.90% to 78.07%. Eight improved copying further but its role gain was uncertain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -426,6 +426,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F314](00314-subword-dose/README.md) teaches copying by replacing four or eight IDs while using the altered input as its own target.
 
 [F315](00315-subword-countwords/README.md) counts cross-boundary word pairs on the exact training rows of F299.
+
+[F316](00316-subword-doseroles/README.md) checks whether additional word-copy practice also improves relationship retrieval.
 
 ## Build & Test Commands
 

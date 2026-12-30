@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 322 experiments listed. [F00315](00315-subword-countwords/README.md). Word counts scored 27.86% versus 26.30% for Adjacent, a paired gap of +1.56 points [−3.52, 6.90].
+**State (2026-12-30)** · 322 experiments listed. [F00316](00316-subword-doseroles/README.md). Four substitutions raised argument recovery from 34.93% to 60.90% and supervised role choice from 67.90% to 78.07%. Eight improved copying further but its role gain was uncertain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -488,7 +488,7 @@ pip install torch numpy
 | [00313-subword-filtered](./00313-subword-filtered/) | Panel qualified | Excluding exact matches and resampling found another two matches, then one, then zero. All 768 excerpts qualified for eight-way search. |
 | [00314-subword-dose](./00314-subword-dose/) | Vocabulary preserved | Exact passages rose from 1,023/2,048 to 1,649 and 1,843 with four and eight random substitutions. Old leaf messages failed. |
 | [00315-subword-countwords](./00315-subword-countwords/) | Count baseline passed | Co-occurrence counts got 27.86% vs 26.30% for Adjacent. Supplying the relevant word position lifted the count score to 65.89%. |
-| [00316-subword-doseroles](./00316-subword-doseroles/) | Planned | Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement? |
+| [00316-subword-doseroles](./00316-subword-doseroles/) | Role test improved | Four reached 78.07% in supervised handoff matching and 60.59% jointly. Eight copied more but missed the role interval. |
 | [00317-subword-borrow](./00317-subword-borrow/) | Old edits failed | Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed. |
 | [00318-subword-align](./00318-subword-align/) | Planned | Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits? |
 | [00319-subword-tight](./00319-subword-tight/) | Planned | Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain? |

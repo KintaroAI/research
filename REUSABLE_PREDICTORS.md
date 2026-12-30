@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F321](llm-fundamentals/00321-subword-repeat/README.md) · Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F315](llm-fundamentals/00315-subword-countwords/README.md) · Co-occurrence counts got 27.86% vs 26.30% for Adjacent. Supplying the relevant word position lifted the count score to 65.89%.
+[F316](llm-fundamentals/00316-subword-doseroles/README.md) · Four reached 78.07% in supervised handoff matching and 60.59% jointly. Eight copied more but missed the role interval.
 
-F316 tests relations. F318 checks transfer and F319 and F320 check short roots and old messages.
+F318 checks transport. F319 and F320 are training. F321 repeats copying with different offsets and a second training seed.
 
 Open work in `/tmp/subtree-1230`
 
-[F316](llm-fundamentals/00316-subword-doseroles/README.md) · [F318](llm-fundamentals/00318-subword-align/README.md) · [F319](llm-fundamentals/00319-subword-tight/README.md)
-[F320](llm-fundamentals/00320-subword-tworeaders/README.md)
+[F318](llm-fundamentals/00318-subword-align/README.md) · [F319](llm-fundamentals/00319-subword-tight/README.md) · [F320](llm-fundamentals/00320-subword-tworeaders/README.md)
+[F321](llm-fundamentals/00321-subword-repeat/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
