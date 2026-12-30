@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F418](llm-fundamentals/00418-subword-bridge/README.md) · Seven adapters on 8,192 open stories. Sibling saved .1673 bits over copying and .2829 over an exchanged message with the same two final IDs. Both predictive writers lost to pooling.
+[F421](llm-fundamentals/00421-subword-timeread/README.md) · On F407 and F413, Grouped Walk won 71/384 older pairs. The time index added three wins net and missed its twelve-win target. Replacing predecessors with unrelated context cost 66 wins.
 
-Separate the last real subword from the compressed context. Measure what pooling gains from the reader’s own embeddings and what survives an independent listener.
+Check whether cheaper grouping can preserve the benefits of reopening temporal neighbors. Keep the older-name and ordinary probability tests separate.
 
 Open work in `/tmp/recsa-1230`
 
-[F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F421](llm-fundamentals/00421-subword-timeread/README.md) · [F423](llm-fundamentals/00423-recsa-kernel/README.md)
+[F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F423](llm-fundamentals/00423-recsa-kernel/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

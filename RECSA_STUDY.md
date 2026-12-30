@@ -43,3 +43,5 @@ includes stable IDs with trainable embeddings.
 * [F422](llm-fundamentals/00422-subword-openquota/README.md) · Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries.
 
 * [F418](llm-fundamentals/00418-subword-bridge/README.md) · Seven adapters on 8,192 open stories. Sibling saved .1673 bits over copying and .2829 over an exchanged message with the same two final IDs. Both predictive writers lost to pooling.
+
+* [F421](llm-fundamentals/00421-subword-timeread/README.md) · On F407 and F413, Grouped Walk won 71/384 older pairs. The time index added three wins net and missed its twelve-win target. Replacing predecessors with unrelated context cost 66 wins.

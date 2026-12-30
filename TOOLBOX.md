@@ -2473,7 +2473,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F421] will test whether time is most useful during search or after choosing a passage, on banks with real consecutive records.
+[F421] used genuine neighboring passages after similarity search. This gave 71 older paired wins against five with unrelated predecessors. Splitting search between similarity and time gave 74, an uncertain three-win gain on the same F407 and F413 panels.
 
 [F416] found that using all 1,214 scores on the grouped tree saved .02048 bits per new subword, ahead of splitting 1,214 scores between similarity and time at .01858. Time saved .00850 with much cheaper rebuilds. The split advantage over scrambling the second tree was uncertain. The rolling bank interleaved unrelated stories.
 

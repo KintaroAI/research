@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00418 · Predicting hidden neighbors saved another Transformer .1673 bits per subword over copying alone. The best tree gave 4.1946 bits. Pooling the reader’s first 15 embeddings and preserving the final one gave 3.7891. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00421 · Among 384 older paired names, following chronological neighbors after similarity search won 71 against 5 with unrelated context. A second time tree reached 74 with no clear gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -634,6 +634,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F422](00422-subword-openquota/README.md) Keep a fixed budget of candidate reads across dates. Simulate current keys from readouts and directly match literal quotes. Count how often targets enter the shortlist.
 
 [F418](00418-subword-bridge/README.md) Freeze the tree and the listener. Adapt two positions, exchange whole messages with identical final IDs and separate repeated tokens from new ones.
+
+[F421](00421-subword-timeread/README.md) Compare direct retrieval of a cue and retrieval of a later passage from its story. Replay each chosen path with actual or unrelated predecessors and score both spellings.
 
 ## Build & Test Commands
 
