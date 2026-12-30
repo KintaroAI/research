@@ -193,6 +193,18 @@ NODE_PATH="$HOME/node_modules" node qa-traverse.js "$P/traverse.html"
 ../venv/bin/python -B overview.py "$P"
 ```
 
+## Reweighting a memory after each observed target
+
+Use F386, F391 and F392. This checks all 15 policy and passage
+combinations, then shows paired examples under both banks.
+The rolling updates condition on the actual earlier answers.
+
+```sh
+../venv/bin/python -B mixture.py "$D" "$P/mixture.html"
+NODE_PATH="$HOME/node_modules" node qa-mixture.js "$P/mixture.html"
+../venv/bin/python -B overview.py "$P"
+```
+
 ## Verify tagged code and make the offline package
 
 Run after the tests and audits above. Pass the root of the CPU recheck

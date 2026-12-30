@@ -1,0 +1,71 @@
+<style>
+#trial label{min-width:0;max-width:100%}
+#trial select{max-width:100%}
+#weightPlot{width:100%;height:140px;display:block;margin:.8rem auto;cursor:crosshair}
+#move{width:100%;display:block}
+#sentence{white-space:pre-wrap;min-height:4.6em}
+#future{color:#6d787e}
+#memory,#recent{font-size:1.07rem}
+#meter{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem}
+#meter strong{font-variant-numeric:tabular-nums}
+#grid td,#grid th{min-width:5.8rem}
+#grid .selected{background:var(--soft);font-weight:bold}
+.low{color:#903c24}
+</style>
+<p class="lead">A frozen reader sees the same story in two ways. One view gets the last
+96 subwords. The other also gets an earlier passage from memory.
+How much should each count as the next words arrive?</p>
+<div class="controls" id="trial">
+<label>Passage <select id="source"></select></label>
+<label>Rule <select id="rule">
+<option value="Soft">Update after each word</option>
+<option value="Half">Average if accepted</option>
+<option value="Hard">Original decision</option></select></label>
+</div>
+<div class="grid block" aria-live="polite">
+<div><h3>Source in memory</h3><div class="big" id="yes"></div></div>
+<div><h3>Source missing</h3><div class="big" id="no"></div></div>
+</div>
+<p class="sub">Change against recent text alone in bits per new subword on all 3,840 stories.
+Each was tested once in each condition. A bank holds 24,576 passages.
+The learned and literal searches checked two candidates each.</p>
+<h2>Follow one prediction at a time</h2>
+<div class="controls">
+<label>Story <select id="example"></select></label>
+<label>Earlier passage <select id="bank"><option value="present">In the bank</option>
+<option value="missing">Missing from bank</option></select></label>
+</div>
+<p class="sub">Examples are the first three available in each group where the learned
+search with updating saved over one bit or lost over a tenth of a bit for the story.
+The labels describe the original trial with the source in the bank.</p>
+<div class="grid">
+<div class="block"><h3>Chosen passage</h3>
+<p id="picked" class="sub"></p><blockquote id="memory"></blockquote></div>
+<div class="block"><h3>Recent text</h3>
+<p class="sub">96 subwords were hidden between the source and this text.</p><blockquote id="recent"></blockquote></div>
+</div>
+<details><summary>Show the true earlier passage for comparison</summary><blockquote id="actual"></blockquote></details>
+<h2 id="step"></h2>
+<blockquote id="sentence"><span id="past"></span><mark id="word"></mark><span id="future"></span></blockquote>
+<div class="block">
+<div id="meter" aria-live="polite"><span>Memory <strong id="before"></strong> → <strong id="after"></strong></span>
+<span>So far <strong id="gain"></strong></span></div>
+<svg id="weightPlot" viewBox="0 0 620 140" preserveAspectRatio="none" role="img" aria-label="Weight on the retrieved view before and after each of 32 subwords"></svg>
+<label>Reveal through subword <span id="number"></span><input id="move" type="range" min="1" max="32" value="1"></label>
+<p id="chances"></p><p id="explain" class="sub"></p>
+</div>
+<p class="sub">The marker shows the weight just before the highlighted answer.
+The muted continuation and full line are for inspection. The reader sees only earlier
+answers. A subword can be part of a word, whitespace or punctuation.</p>
+<h2>What if we change the words?</h2>
+<div class="scroll"><table id="grid"><thead><tr><th>Passage</th><th>Original</th>
+<th>Average</th><th>Update</th></tr></thead><tbody></tbody></table></div>
+<p class="sub" id="comparison"></p>
+<p>Swapping halves moves the original words around. Another winner keeps the
+same acceptance decision but replaces the words with those picked for a different
+question. Random uses an unrelated passage. Both changes preserve input length.
+The literal search uses its own decision.</p>
+<p>This is a replay with true previous answers. Updating every time costs two reads
+even after rejection. It gives the reader another chance to use a distant passage
+while limiting how much a bad one can hurt. These small changes in prediction cost
+say little about free generation.</p>
