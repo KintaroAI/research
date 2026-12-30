@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F283](llm-fundamentals/00283-subword-bridge/README.md) · Can a shared map learned from paired synopses and passages beat frozen roots and trigrams on held-out matched rivals?
-
-[F282](llm-fundamentals/00282-subword-repair/README.md) · Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F277](llm-fundamentals/00277-subword-contrast/README.md) · Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%.
+[F270](llm-fundamentals/00270-subword-binary/README.md) · Learning through a 64-byte root recovered 69.86% of tokens and no full passages. Two-bit roots restored 91.78% at 128 bytes.
 
-F278 passed. Compare unpacked roots in F276 after F270 verifies. Use F281 to contrast temporal and synopsis learning.
+Review F274, F276 and F281. Track F279 and F280. Next compare natural search through F283 and exact rates through F282.
 
 Open work in `/tmp/subtree-1230`
 
-[F270](llm-fundamentals/00270-subword-binary/README.md) · [F274](llm-fundamentals/00274-subword-protected/README.md) · [F276](llm-fundamentals/00276-subword-open/README.md)
-[F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md) · [F281](llm-fundamentals/00281-subword-matched/README.md)
+[F274](llm-fundamentals/00274-subword-protected/README.md) · [F276](llm-fundamentals/00276-subword-open/README.md) · [F279](llm-fundamentals/00279-subword-depth/README.md)
+[F280](llm-fundamentals/00280-subword-trits/README.md) · [F281](llm-fundamentals/00281-subword-matched/README.md) · [F282](llm-fundamentals/00282-subword-repair/README.md)
+[F283](llm-fundamentals/00283-subword-bridge/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

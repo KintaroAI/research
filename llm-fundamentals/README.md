@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 284 experiments listed. [F00277](00277-subword-contrast/README.md). A shared contrastive key found the true next fragment 75.98% of the time. Animal matching was 24.61%.
+**State (2026-12-30)** · 284 experiments listed. [F00270](00270-subword-binary/README.md). Training raised 64-byte root recovery from 10.05% to 69.86% with zero exact passages. At 128 bytes 91.78% and 82 of 2,048 passages survived.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -442,7 +442,7 @@ pip install torch numpy
 | [00267-subword-animals](./00267-subword-animals/) | Negative | Vector recovered every tested animal and action label. Searching across voice and position scored 25.26% against 25% chance. Dense contextual features reached 37.47%. |
 | [00268-subword-holdout](./00268-subword-holdout/) | Balanced word panel | 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity. |
 | [00269-subword-natural](./00269-subword-natural/) | Negative | Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset. |
-| [00270-subword-binary](./00270-subword-binary/) | Planned | Can fine-tuning recover 64 IDs from half the original storage? |
+| [00270-subword-binary](./00270-subword-binary/) | Partial | Learning through a 64-byte root recovered 69.86% of tokens and no full passages. Two-bit roots restored 91.78% at 128 bytes. |
 | [00271-subword-roles](./00271-subword-roles/) | Five of six passed, overall negative | Original grammar transferred to new names. The altered construction “gave B the object” failed all 2,112 full searches in each actor set in a post hoc check. |
 | [00272-subword-categorical](./00272-subword-categorical/) | Negative at 10k | The shared discrete tree stopped at 10k. Leaf recovery fell to 29.45% and 2,048 distinct roots recovered 12.45% of tokens. |
 | [00273-subword-future](./00273-subword-future/) | Forecast passed, search negative | Future found 4,663 of 8,192 true successors among four choices. Natural animal search tied Raw at 25.59%. Shift nearly collapsed despite 8,113 unique keys. |

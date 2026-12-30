@@ -2155,7 +2155,10 @@ only 25.59% of the time. The stricter blinded subset reached
 23.75% against 25% chance. Use uniform choice and report decoded
 success independently of the chosen address.
 
-[F270] will train through a 64-byte root to quantify how much of the frozen sign loss the model can learn to repair.
+[F270] **Train through the actual wire.** At 64 bytes F270 raised
+64-token recovery from 10.05% to 69.86% with no exact blocks.
+Ramping the rounding made little difference. The 128-byte arm
+got 91.78% of IDs but only 4.00% of passages.
 
 [F271] **Challenge a learned search key with a full gallery.** The F265
 return key found 4,224/4,224 new-name events in familiar grammar

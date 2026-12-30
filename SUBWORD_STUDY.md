@@ -67,3 +67,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F278](llm-fundamentals/00278-subword-expanded/README.md) · The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes.
 
 * [F277](llm-fundamentals/00277-subword-contrast/README.md) · Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%.
+
+* [F270](llm-fundamentals/00270-subword-binary/README.md) · Learning through a 64-byte root recovered 69.86% of tokens and no full passages. Two-bit roots restored 91.78% at 128 bytes.

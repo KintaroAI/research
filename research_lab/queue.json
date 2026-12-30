@@ -108,21 +108,6 @@
     ]
   },
   {
-    "id": "subword-binary",
-    "track": "integration",
-    "title": "Can fine-tuning recover 64 IDs from half the original storage?",
-    "hypothesis": "Train through a 64-byte root to quantify how much of the frozen sign loss the model can learn to repair.",
-    "test": "Train through 512 sign decisions per root immediately versus gradually. Include a two-bit rate check and measure bytes after packing.",
-    "prerequisite": "Exact F263 Mean and frozen rounding reproduction for both wire sizes.",
-    "stop": "Stop after two failed 15k and 20k checks, damaged messages, nonfinite values or failed replay.",
-    "cost": "Three 40k continuations on the 4090.",
-    "evidence": [
-      "F257",
-      "F263",
-      "F266"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00277 · A shared contrastive key found the true next fragment 75.98% of the time. Animal matching was 24.61%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00270 · Training raised 64-byte root recovery from 10.05% to 69.86% with zero exact passages. At 128 bytes 91.78% and 82 of 2,048 passages survived. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -344,6 +344,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F278](00278-subword-expanded/README.md) expands the open synopsis benchmark without relaxing its controls.
 
 [F277](00277-subword-contrast/README.md) contrasts adjacent messages by symmetric in-batch matching.
+
+[F270](00270-subword-binary/README.md) trains through compact root rounding and reopens from bytes.
 
 ## Build & Test Commands
 
