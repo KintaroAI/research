@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F350](llm-fundamentals/00350-subword-grouping/README.md) · Do categories emerge in branches formed from the discrete messages?
+
 [F349](llm-fundamentals/00349-subword-votes/README.md) · Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?
 
 [F348](llm-fundamentals/00348-subword-gap/README.md) · Can the observed suffix choose a useful earlier story record even across 32 missing IDs?

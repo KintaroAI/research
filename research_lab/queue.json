@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-grouping",
+    "track": "integration",
+    "title": "Do categories emerge in branches formed from the discrete messages?",
+    "hypothesis": "Ask whether a hierarchy learned without group labels recovers categories across 64 words.",
+    "test": "Cluster 64 word responses to the same 768 contexts without supplying group labels, then measure tree purity.",
+    "prerequisite": "Match F334, verify noun positions and reject collapsed prototypes.",
+    "stop": "Beat shuffled categories and both control hierarchies and find 37.5 percent in the other word bank.",
+    "cost": "CPU only, frozen F334 representations",
+    "evidence": [
+      "F334",
+      "F330",
+      "F331"
+    ]
+  },
+  {
     "id": "subword-votes",
     "track": "integration",
     "title": "Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?",

@@ -1,0 +1,61 @@
+{
+  "id": "subword-grouping",
+  "plan": "llm-fundamentals/tasks/00338-subword-grouping.md",
+  "plan_sha256": "2a11200d8e1bc5e52e72cf2e9a683768283a02a630d753afd4229c1f31f3bedb",
+  "setup": "Cluster 64 word responses to the same 768 contexts without supplying group labels, then measure tree purity.",
+  "claim": "Do categories emerge in branches formed from the discrete messages?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce the F334 input archives."
+    },
+    {
+      "metric": "errors",
+      "group": "markers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "All 64 distinct markers must occur in the correct positions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 152064,
+      "reason": "Reproduce the visible discrete messages."
+    },
+    {
+      "metric": "errors",
+      "group": "uniqueness",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Keep at least 32 distinct prototypes per view."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "linkage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check merges and vote splitting on known cases."
+    },
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test each decision limit."
+    }
+  ]
+}
