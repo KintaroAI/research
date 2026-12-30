@@ -73,3 +73,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F348](llm-fundamentals/00348-subword-gap/README.md) · Across a 32-token gap, character triples found 90.11% among four and saved 0.06678 bits per ID. First-token likelihood fell to 29.31%.
 
 * [F349](llm-fundamentals/00349-subword-votes/README.md) · Adding neighbors’ next-token votes hurt across all four lookups. The pilot chose the unchanged reader for every one.
+
+* [F345](llm-fundamentals/00345-subword-twoside/README.md) · Training on both real neighbors improved independent requests to 56.14%. Only 13.76% of predictions correctly distinguished both directions.

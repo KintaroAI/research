@@ -2345,7 +2345,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F344] asked for the past and future of the same passage. With equally near alternatives [F332] Mixed scored 50.70% and got both right 2.93% of the time, despite 84.79% against another record. Sibling did better at 54.99%. Keep the reversed request and both same-story neighbors.
 
-[F345] will contrast two true neighboring spans with reliable or randomized direction labels.
+[F345] trained on both real alternatives for each interior span. Ordered beat Coin with randomized labels by 5.79 points [5.12, 6.47]. Eight-way recognition reached 59.47%, direction 56.14% and exact fresh root reads 90.19%. Reversing the request changed the choice in just 15.24% of cases.
 
 [F350] clustered 64 known noun responses without giving the algorithm categories or a cluster count. Averaging [F326] 16-symbol packets over identical contexts gave 39.39% dendrogram purity vs 18.14% shuffled. The closest other-bank noun was related for 27/64 vs 8 expected. Weather and instruments formed recognizable branches. Compare continuous (47.63% purity) and natural contexts (53.74% binary).
 

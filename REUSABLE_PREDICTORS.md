@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F349](llm-fundamentals/00349-subword-votes/README.md) · Adding neighbors’ next-token votes hurt across all four lookups. The pilot chose the unchanged reader for every one.
+[F345](llm-fundamentals/00345-subword-twoside/README.md) · Training on both real neighbors improved independent requests to 56.14%. Only 13.76% of predictions correctly distinguished both directions.
 
-Contrast keys from the reader and retrieval models. Check when reading a whole record is preferable to votes.
+Evaluate joint assignments and separate directional heads in F354. Locate category structure across recursive levels.
 
 Open work in `/tmp/tree2-1230`
 
-[F345](llm-fundamentals/00345-subword-twoside/README.md) · [F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F352](llm-fundamentals/00352-subword-storybank/README.md)
-[F353](llm-fundamentals/00353-subword-placement/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md) · [F355](llm-fundamentals/00355-subword-hidden/README.md)
+[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F352](llm-fundamentals/00352-subword-storybank/README.md) · [F353](llm-fundamentals/00353-subword-placement/README.md)
+[F354](llm-fundamentals/00354-subword-relative/README.md) · [F355](llm-fundamentals/00355-subword-hidden/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

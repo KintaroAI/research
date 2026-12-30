@@ -74,20 +74,6 @@
     ]
   },
   {
-    "id": "subword-twoside",
-    "track": "integration",
-    "title": "Can explicit two-sided training teach time order while retaining search and exact copying?",
-    "hypothesis": "Contrast two true neighboring spans with reliable or randomized direction labels.",
-    "test": "Train on two real directions with correct or random assignment, holding the F332 objective and inputs fixed.",
-    "prerequisite": "Match F332 and F344 predictions and training data.",
-    "stop": "Reach 60 percent across requests with exact copying and similarity safeguards.",
-    "cost": "Two 8192-step continuations on one 3090",
-    "evidence": [
-      "F332",
-      "F344"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

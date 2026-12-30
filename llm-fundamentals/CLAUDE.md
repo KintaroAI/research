@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00349 · The pilot rejected every positive next-ID vote weight. At 1% even an exhaustive continuous scan cost 0.01228 bits per target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00345 · Practicing both directions with the real neighbors reached 56.14% against 50.35% with randomized labels and 50.70% without the extra loss. It missed 60%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -492,6 +492,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F348](00348-subword-gap/README.md) Use make test prepare preflight, run and verify. Reopen both Adjacent and Gap32 panels. Match queries and targets while moving only the four candidates.
 
 [F349](00349-subword-votes/README.md) Use make test preflight, run and verify. Preserve the source GPU and projection shapes. Recheck full and approximate votes and the permuted continuations.
+
+[F345](00345-subword-twoside/README.md) Use make test preflight, run and verify on the 3090. Retain F344’s eligibility and score paired reversals. Use the corrected recount.
 
 ## Build & Test Commands
 

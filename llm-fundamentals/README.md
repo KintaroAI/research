@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 356 experiments listed. [F00349](00349-subword-votes/README.md). The pilot rejected every positive next-ID vote weight. At 1% even an exhaustive continuous scan cost 0.01228 bits per target.
+**State (2026-12-30)** · 356 experiments listed. [F00345](00345-subword-twoside/README.md). Practicing both directions with the real neighbors reached 56.14% against 50.35% with randomized labels and 50.70% without the extra loss. It missed 60%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -519,7 +519,7 @@ pip install torch numpy
 | [00342-subword-resume](./00342-subword-resume/) | Positive | Character triples located 92.02% among four stories and saved 0.08247 bits over the suffix alone. Learned signs reached 92.93%. Likelihood reached 100% on contiguous resumes. |
 | [00343-subword-breadth](./00343-subword-breadth/) | Positive | Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget. |
 | [00344-subword-direction](./00344-subword-direction/) | Negative | With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%. |
-| [00345-subword-twoside](./00345-subword-twoside/) | Planned | Can explicit two-sided training teach time order while retaining search and exact copying? |
+| [00345-subword-twoside](./00345-subword-twoside/) | Negative | Training on both real neighbors improved independent requests to 56.14%. Only 13.76% of predictions correctly distinguished both directions. |
 | [00346-subword-fourbits](./00346-subword-fourbits/) | Planned | Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes? |
 | [00347-subword-entry](./00347-subword-entry/) | Inconclusive | Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost. |
 | [00348-subword-gap](./00348-subword-gap/) | Positive | Across a 32-token gap, character triples found 90.11% among four and saved 0.06678 bits per ID. First-token likelihood fell to 29.31%. |
