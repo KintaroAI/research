@@ -386,6 +386,59 @@ three different outcomes. [F198](llm-fundamentals/00198-summary-recursive/README
 tested continuous recursive compression, leaving this discrete,
 shared-model question open.
 
+## Can objects emerge from a tree of neighboring patches?
+
+**User proposal · 29 December 2026 · future visual work.** Give
+each summary a spatial footprint as well as a time interval. A
+sequence that reads whole rows can place the right edge of one
+row next to the left edge of the next. A cat's ear may be closer
+to its eye in the picture than to most tokens in that sequence.
+Let the tree summarize what is close in the picture first.
+
+Start with the same patch encoder on every frame. For example, a
+64 × 64 frame with 8 × 8 pixel patches gives an 8 × 8 grid of leaves.
+Group each 2 × 2 neighborhood into one parent. Repeat to get 16
+region tokens, four larger regions and one scene token. Keep child
+links, position and order so the reader can inspect a paw or a
+small object. A binary version can alternate horizontal and
+vertical merges. Compare spatial grouping within frames followed
+by temporal grouping to combining nearby patches across frames.
+Include moving objects that cross patch and parent boundaries.
+
+### Three questions to answer separately
+
+1. **Does the tree discover an object?** Train without names,
+   captions or object masks. After training, identify which nodes
+   or small sets of nodes respond to the same animal under
+   translation, occlusion and changes of background. Move just
+   that animal to a different region. Check that its evidence
+   moves with it. Compare localization against the best possible
+   region at each level and against an untrained tree. A fixed
+   box containing a cat by chance is weak evidence.
+2. **Do related concepts end up nearby?** Freeze the tree. Use
+   labels only for evaluation on unseen animals and scenes. Do
+   different cats retrieve other cats? Are cats and dogs closer
+   to one another than to unrelated objects, while still
+   distinguishable? Include cats and dogs on the same background,
+   the same cat on new backgrounds and objects matched for color
+   or texture. Measure neighborhoods at every level, including
+   the input encoder, to see what the tree adds.
+3. **Does the summary describe the scene?** Compare a dog chasing
+   a cat with a cat chasing a dog. Hide the leaves and ask a
+   fixed reader which animal did what, where and in what order.
+   Then reopen a selected branch. Swap only that branch and
+   check which answers change. Test an English description
+   separately after [language alignment](#translating-an-emergent-vocabulary-into-english).
+
+Use the same images, patches, model size, number of summaries,
+read budget and training steps. Change grouping first. Compare
+consecutive raster-order groups, 2 × 2 spatial groups and fixed
+shuffled groups. Then compare reconstruction with
+[JEPA-style prediction of hidden patch representations](MASKED_PREDICTION.md#pixels-representations-and-sorting)
+at fixed grouping. Independently diagnose representation collapse,
+loss of small details and information already supplied by the
+encoder. Treat category structure as a result to measure.
+
 ## Translating an emergent vocabulary into English
 
 **User proposal · 29 December 2026 · for later.** Imagine a recurring

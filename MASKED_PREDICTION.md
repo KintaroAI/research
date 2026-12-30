@@ -54,6 +54,9 @@ the frozen continuation of the first model. Compare with zeros, the mean vector 
 
 ### Pixels, representations and sorting
 
+For a future video test, see [the tree of neighboring patches](LEARNED_SUMMARIES.md#can-objects-emerge-from-a-tree-of-neighboring-patches).
+Measure object discovery, category structure and scene understanding separately.
+
 [Masked autoencoders][mae] predict missing pixels. [I-JEPA][ijepa] predicts representations of hidden
 image regions using visible context. [iBOT][ibot] uses a teacher to provide targets for masked patch
 tokens. These objectives give us different ways to train the receiver. **Sorting is a separate test.**
