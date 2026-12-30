@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F265](llm-fundamentals/00265-subword-consequence/README.md) · Can a retrieval key predicting a consequence recover role direction while preserving exact text?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F262](llm-fundamentals/00262-subword-bits/README.md) · Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies.
 

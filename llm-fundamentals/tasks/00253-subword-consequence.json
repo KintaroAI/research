@@ -1,0 +1,85 @@
+{
+  "id": "subword-consequence",
+  "plan": "llm-fundamentals/tasks/00253-subword-consequence.md",
+  "plan_sha256": "7d21c6843c533ad3a80b5f4fdb0cc475d386974411aa96021e3760442eaa1a08",
+  "setup": "Train matched keys on frozen messages to predict return transfers versus mention order. Evaluate new pairings using the original F260 roles.",
+  "claim": "Can a retrieval key predicting a consequence recover role direction while preserving exact text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "split",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9216,
+      "reason": "Exact eight-ID spans with disjoint pairs."
+    },
+    {
+      "metric": "errors",
+      "group": "frequency",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1152,
+      "reason": "Targets balanced for each scene."
+    },
+    {
+      "metric": "errors",
+      "group": "bound",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4216,
+      "reason": "Original F260 outcomes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Consequence and order oracles."
+    },
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Change futures without changing rank."
+    },
+    {
+      "metric": "errors",
+      "group": "address",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Intervene on keys and on detail."
+    },
+    {
+      "metric": "errors",
+      "group": "read",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4216,
+      "reason": "Frozen decoder reads known targets."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "FP16 message and key round trips."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check changed and zero rates."
+    }
+  ]
+}

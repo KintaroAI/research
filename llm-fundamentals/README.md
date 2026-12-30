@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 265 experiments listed. [F00262](00262-subword-bits/README.md). Direct gradients avoided the constant pair. A mild penalty on uneven use reached 52.81% token recovery in three bytes.
+**State (2026-12-29)** · 266 experiments listed. [F00262](00262-subword-bits/README.md). Direct gradients avoided the constant pair. A mild penalty on uneven use reached 52.81% token recovery in three bytes.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -437,6 +437,7 @@ pip install torch numpy
 | [00262-subword-bits](./00262-subword-bits/) | Passed at three bytes | Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies. |
 | [00263-subword-recursion](./00263-subword-recursion/) | Planned | Can a two-slot root recover its descendants through three binary merges? |
 | [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
+| [00265-subword-consequence](./00265-subword-consequence/) | Planned | Can a retrieval key predicting a consequence recover role direction while preserving exact text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
