@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 249 experiments listed. [F00246](00246-path-coarse/README.md). Four paths met the recall target with one extra averaging level. Broader search helped at two and three extra levels.
+**State (2026-12-29)** · 250 experiments listed. [F00246](00246-path-coarse/README.md). Four paths met the recall target with one extra averaging level. Broader search helped at two and three extra levels.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -421,6 +421,7 @@ pip install torch numpy
 | [00246-path-coarse](./00246-path-coarse/) | Negative at fourfold initial pooling | Key4 retained 171 and 173 of 256 pairs at twice the group width. At four times it missed with 151 and 148. Key32 recovered 178 and 185. |
 | [00247-path-stream](./00247-path-stream/) | Planned | Can a streaming reader follow four paths online? |
 | [00248-path-deploy](./00248-path-deploy/) | Planned | Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together? |
+| [00249-path-length](./00249-path-length/) | Planned | Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

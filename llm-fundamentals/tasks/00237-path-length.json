@@ -1,0 +1,109 @@
+{
+  "id": "path-length",
+  "plan": "llm-fundamentals/tasks/00237-path-length.md",
+  "plan_sha256": "cef2c6499b6afafbdeaa85327928cb66c0994d9f38e8b458fac1b058cfb10d1c",
+  "setup": "Test F245 trained starts at 8K, 16K and 32K using F244 BF16 readers. Qualify longer Dense baselines separately.",
+  "claim": "Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps?",
+  "input": [
+    {
+      "group": "dense",
+      "metric": "min",
+      "op": ">=",
+      "limit": 64,
+      "min_count": 2,
+      "reason": "Both native Dense readers must qualify at 8K before extrapolation."
+    },
+    {
+      "group": "median",
+      "metric": "min",
+      "op": ">",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check the sign of Dense influence on 8K probes."
+    },
+    {
+      "group": "bpb",
+      "metric": "max",
+      "op": "<=",
+      "limit": 0.005,
+      "min_count": 2,
+      "reason": "Anchor 8K BF16 Dense to F245 on identical targets."
+    },
+    {
+      "group": "inputs",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 408,
+      "reason": "Check both spellings, gaps, shifted positions and pooled earlier bytes across lengths."
+    },
+    {
+      "group": "targets",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Require identical targets on each passage across lengths."
+    }
+  ],
+  "control": [
+    {
+      "group": "layout",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 992,
+      "reason": "Check independent aligned heap covers from F244."
+    },
+    {
+      "group": "future",
+      "metric": "max",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 18,
+      "reason": "Suffix edits preserve earlier predictions."
+    },
+    {
+      "group": "visible",
+      "metric": "min",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 18,
+      "reason": "Exposed edits change predictions."
+    },
+    {
+      "group": "damage",
+      "metric": "min",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 6,
+      "reason": "Disabling Key4 changes final attention outputs."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "rms",
+      "metric": "max",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 72,
+      "reason": "Require F244 precision on sampled late rows on identical rounded inputs."
+    },
+    {
+      "group": "precision",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 18,
+      "reason": "Require actual BF16 projections and outputs, and forced Flash on Dense."
+    },
+    {
+      "group": "oracle",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check strict wins, reversed and insensitive preferences."
+    }
+  ]
+}
