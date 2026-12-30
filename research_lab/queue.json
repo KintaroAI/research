@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-seller",
+    "track": "integration",
+    "title": "Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary?",
+    "hypothesis": "Test paired supervision on artificial roles against new actors and verbs with and without the preposition cue.",
+    "test": "Frozen Paired child with a supervised relational address and matched displaced role control. Role reversal without a preposition cue.",
+    "prerequisite": "Require exact F377 recovery and intact role and symbol controls.",
+    "stop": "Stop on failed qualification. Require held-symbol accuracy and transfer on both relations.",
+    "cost": "GPU 0 up to 10% memory for frozen inference and CPU for 1,024 steps per readout.",
+    "evidence": [
+      "F377",
+      "F375",
+      "F368"
+    ]
+  },
+  {
     "id": "subword-width",
     "track": "integration",
     "title": "Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks?",

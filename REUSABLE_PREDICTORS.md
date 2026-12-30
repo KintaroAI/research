@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F378](llm-fundamentals/00378-subword-seller/README.md) · Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F377](llm-fundamentals/00377-subword-handoff/README.md) · The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly.
 

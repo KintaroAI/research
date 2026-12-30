@@ -1,0 +1,101 @@
+{
+  "id": "subword-seller",
+  "plan": "llm-fundamentals/tasks/00366-subword-seller.md",
+  "plan_sha256": "5076eadc6c20be283c2675ce3557c543e72b50f803daa2ca54fb457a079d379b",
+  "setup": "Frozen Paired child with a supervised relational address and matched displaced role control. Role reversal without a preposition cue.",
+  "claim": "Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "examples",
+      "op": "==",
+      "limit": 0,
+      "min_count": 69632,
+      "reason": "Require exact synthetic role substitutions, disjoint vocabulary and complete matching batches."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3328,
+      "reason": "Verify all F377 choices and exact readbacks."
+    },
+    {
+      "metric": "rate",
+      "group": "charge",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 32,
+      "reason": "Use complete sale blocks."
+    },
+    {
+      "metric": "rate",
+      "group": "fit-actor",
+      "op": ">=",
+      "limit": 0.98,
+      "min_count": 131072,
+      "reason": "Preserve the two placeholder identities."
+    },
+    {
+      "metric": "rate",
+      "group": "fit-complete",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 65536,
+      "reason": "Retain nearly all synthetic packets."
+    },
+    {
+      "metric": "rate",
+      "group": "pilot-actor",
+      "op": ">=",
+      "limit": 0.98,
+      "min_count": 8192,
+      "reason": "Preserve the two placeholder identities."
+    },
+    {
+      "metric": "rate",
+      "group": "pilot-complete",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 4096,
+      "reason": "Retain nearly all synthetic packets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "swaps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Exchange exactly half the partner assignments while preserving both people."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check the role oracle, inversion, mention and preposition traps."
+    },
+    {
+      "metric": "errors",
+      "group": "meaning",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Verify the same people in the verb contrast."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test the score gates and shortcuts."
+    }
+  ]
+}
