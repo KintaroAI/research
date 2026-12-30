@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-preserve",
+    "track": "integration",
+    "title": "Does restoring active examples while fitting synopsis search preserve both existing and newly written packets?",
+    "hypothesis": "Test whether reconstructing current examples while learning search protects previous messages.",
+    "test": "Compare current-root reconstruction against adding original packets from the same rows with fixed total auxiliary weight.",
+    "prerequisite": "Reproduce F284 and all old root reads.",
+    "stop": "Stop if invariants or replay fail.",
+    "cost": "Two 8,192-step fits plus controls and replay.",
+    "evidence": [
+      "F263",
+      "F278",
+      "F283",
+      "F284"
+    ]
+  },
+  {
     "id": "subword-edits",
     "track": "integration",
     "title": "Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID?",

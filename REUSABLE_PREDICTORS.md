@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F289](llm-fundamentals/00289-subword-preserve/README.md) · Does restoring active examples while fitting synopsis search preserve both existing and newly written packets?
+
 [F288](llm-fundamentals/00288-subword-edits/README.md) · Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

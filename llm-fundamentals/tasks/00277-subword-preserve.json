@@ -1,0 +1,85 @@
+{
+  "id": "subword-preserve",
+  "plan": "llm-fundamentals/tasks/00277-subword-preserve.md",
+  "plan_sha256": "5cbaf4b2a1ac5909f3e7cbb3720892202b0a53c2d68f0ff9e5bb415b6252d95f",
+  "setup": "Compare current-root reconstruction against adding original packets from the same rows with fixed total auxiliary weight.",
+  "claim": "Does restoring active examples while fitting synopsis search preserve both existing and newly written packets?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind verified upstream artifacts including F284."
+    },
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Replay F263 and unprotected F284 readers exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Reconstruct each pair once over the eight epochs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Repeat F284 hard and random rival tests."
+    },
+    {
+      "metric": "errors",
+      "group": "equal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match the independent frozen paths before training."
+    },
+    {
+      "metric": "errors",
+      "group": "first",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match the first F284 search loss and key update."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Live and old path gradients reach only intended modules."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Positive and zero rates on both policies."
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Original weights intact following capture and practice updates."
+    }
+  ]
+}
