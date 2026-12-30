@@ -1,0 +1,28 @@
+{
+  "id":"path-combined",
+  "plan":"llm-fundamentals/tasks/00233-path-combined.md",
+  "plan_sha256":"5dacdd07d73169afe21772a03dedcd333c2072f2fb28c19bec577e8fa6fbf569",
+  "setup":"Frozen 5,000-update F231 Dense and F238 Recent, with and without F240 all-position Key4 on Recent. Use 256 F242 names and 32 separate ordinary 8K passages.",
+  "claim":"Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense?",
+  "input":[
+    {"metric":"errors","group":"inputs","op":"==","limit":0,"min_count":1056,"reason":"Pin all four variants of 256 original F242 report names and eight pilots and verify both spellings."},
+    {"metric":"errors","group":"hidden","op":"==","limit":0,"min_count":264,"reason":"Every source byte must be pooled at each answer query before search."},
+    {"metric":"errors","group":"targets","op":"==","limit":0,"min_count":32,"reason":"Check passage identity, disjoint windows and shifted targets in all 32 new rows."},
+    {"metric":"min","group":"dense","op":">=","limit":0.5,"min_count":2,"reason":"Both continued Dense checkpoints must retain the ability to answer the paired task."},
+    {"metric":"min","group":"median","op":">","limit":0,"min_count":2,"reason":"The earlier spelling must influence both continued Dense controls."}
+  ],
+  "control":[
+    {"metric":"max","group":"text","op":"<=","limit":0.000001,"min_count":128,"reason":"Reproduce each archived F231 Dense and F238 Recent window on both starts."},
+    {"metric":"errors","group":"layout","op":"==","limit":0,"min_count":64,"reason":"Check disjoint causal coverage and heap addresses for each block."},
+    {"metric":"max","group":"future","op":"<=","limit":0.00001,"min_count":2,"reason":"Edits of unknown suffixes must preserve all earlier outputs for the Key4 pilots."},
+    {"metric":"min","group":"visible","op":">=","limit":0.001,"min_count":2,"reason":"The same edits must affect later logits."},
+    {"metric":"min","group":"damage","op":">","limit":0.001,"min_count":2,"reason":"The attention audit must detect missing path updates on both starts."}
+  ],
+  "measurement":[
+    {"metric":"errors","group":"oracle","op":"==","limit":0,"min_count":256,"reason":"Oracle, reversed and fixed answers must be scored correctly on each story."},
+    {"metric":"errors","group":"decision","op":"==","limit":0,"min_count":6,"reason":"Check thresholds, ties and a zero lower bound using synthetic controls."},
+    {"metric":"max","group":"pilot","op":"<=","limit":0.001,"min_count":64,"reason":"Match F236 targeted Key4 on the same adapted pilots for all four costs at both starts."},
+    {"metric":"max","group":"row","op":"<=","limit":0.001,"min_count":192,"reason":"Check 12 positions including first pooling and long merges, four heads, two prompts per start, against direct FP64 attention."},
+    {"metric":"max","group":"score","op":"<=","limit":0.000001,"min_count":2,"reason":"Check all pilot spelling costs against independent FP64 scoring on both starts."}
+  ]
+}

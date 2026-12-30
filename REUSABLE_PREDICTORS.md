@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F245](llm-fundamentals/00245-path-combined/README.md) · Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense?
+
 [F244](llm-fundamentals/00244-path-precision/README.md) · Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense?
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**

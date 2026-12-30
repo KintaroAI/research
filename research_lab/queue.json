@@ -1,5 +1,21 @@
 [
   {
+    "id": "path-combined",
+    "track": "integration",
+    "title": "Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense?",
+    "hypothesis": "Measure text cost and transfer on the same adapted tree reader with four paths at every eligible query.",
+    "test": "Frozen 5,000-update F231 Dense and F238 Recent, with and without F240 all-position Key4 on Recent. Use 256 F242 names and 32 separate ordinary 8K passages.",
+    "prerequisite": "Match both training schedules and source hashes, validate the kernel and qualify the continued Dense baseline.",
+    "stop": "Stop on failed gates, nonfinite results or verification errors.",
+    "cost": "Both starts on the RTX 4090, using F242 cases and 32 separate passages.",
+    "evidence": [
+      "F238",
+      "F240",
+      "F241",
+      "F242"
+    ]
+  },
+  {
     "id": "path-precision",
     "track": "integration",
     "title": "Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense?",
