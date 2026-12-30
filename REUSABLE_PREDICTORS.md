@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F421](llm-fundamentals/00421-subword-timeread/README.md) · Do two trees improve older name wins by three points when adjacent records actually belong together?
-
-[F420](llm-fundamentals/00420-recsa-adapt/README.md) · Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword?
-
-[F419](llm-fundamentals/00419-subword-datecal/README.md) · Can within-date score standardization recover old hits without losing more than five points on newer targets?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F417](llm-fundamentals/00417-subword-vintages/README.md) · After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text.
+[F415](llm-fundamentals/00415-recsa-pool/README.md) · Frozen F258, 800 pooler updates. Learned keys saved .13957 bits per subword over mean keys but trailed Dense by 86 of 512 name pairs.
 
-Compare scores within dates before merging their rankings. Keep the same candidate keys and measure old and newer targets separately.
+Check the 800-step backbone comparison in F420 and whether calibration can rescue hidden memories in F419.
 
 Open work in `/tmp/recsa-1230`
 
-[F415](llm-fundamentals/00415-recsa-pool/README.md) · [F416](llm-fundamentals/00416-subword-twotrees/README.md) · [F418](llm-fundamentals/00418-subword-bridge/README.md)
+[F416](llm-fundamentals/00416-subword-twotrees/README.md) · [F418](llm-fundamentals/00418-subword-bridge/README.md) · [F419](llm-fundamentals/00419-subword-datecal/README.md)
+[F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F421](llm-fundamentals/00421-subword-timeread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

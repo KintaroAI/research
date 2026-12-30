@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 422 experiments listed. [F00417](00417-subword-vintages/README.md). In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text.
+**State (2026-12-30)** · 422 experiments listed. [F00415](00415-recsa-pool/README.md). Distilling summary keys kept 285 of 512 name pairs against 261 with averaging and 371 dense. The frozen tree cost .40055 extra bits per subword.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -589,7 +589,7 @@ pip install torch numpy
 | [00412-subword-packetbeam](./00412-subword-packetbeam/) | Negative at small budget | Grouped search at 382 comparisons kept 41.35% of dense joint answers. With 1,182 it kept 69.83%. At 382 it beat chronological grouping 2,905 to 571. |
 | [00413-subword-freshnames](./00413-subword-freshnames/) | Passed new stories | On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search. |
 | [00414-subword-indexbits](./00414-subword-indexbits/) | Both passed | Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain. |
-| [00415-recsa-pool](./00415-recsa-pool/) | Planned | Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help? |
+| [00415-recsa-pool](./00415-recsa-pool/) | Replacement failed | Frozen F258, 800 pooler updates. Learned keys saved .13957 bits per subword over mean keys but trailed Dense by 86 of 512 name pairs. |
 | [00416-subword-twotrees](./00416-subword-twotrees/) | Planned | Can two trees save another 0.001 bits per subword at the same search and reading budget? |
 | [00417-subword-vintages](./00417-subword-vintages/) | Saved failed, refresh passed | After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text. |
 | [00418-subword-bridge](./00418-subword-bridge/) | Planned | Predictive training makes a writer's summary more useful to a separate frozen language model. |

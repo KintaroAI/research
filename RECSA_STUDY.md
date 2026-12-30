@@ -33,3 +33,5 @@ includes stable IDs with trainable embeddings.
 ## Experiments
 
 * [F417](llm-fundamentals/00417-subword-vintages/README.md) · After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text.
+
+* [F415](llm-fundamentals/00415-recsa-pool/README.md) · Frozen F258, 800 pooler updates. Learned keys saved .13957 bits per subword over mean keys but trailed Dense by 86 of 512 name pairs.

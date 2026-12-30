@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F420] will test equal backbone updates with learned, mean, recent and dense attention.
 
-[F415] will test learned and mean keys at equal recursive attention budgets in the same small frozen Transformer.
+[F415] solved 285 of 512 name edits with learned summary keys versus 261 with averaging and 371 with full attention. Latest solved five. The learned selector opened the cue on both prompts in 489 stories but lost 206 of those pairs.
 
 [Study and reproduction](FOLD_STUDY.md) · [Inspect a query](/home/user/data/research/2026-12-29-fold/index.html)
 · [Offline guide with sources](/home/user/data/research/2026-12-29-fold.zip)

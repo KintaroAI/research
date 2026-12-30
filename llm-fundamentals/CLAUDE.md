@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00417 · In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00415 · Distilling summary keys kept 285 of 512 name pairs against 261 with averaging and 371 dense. The frozen tree cost .40055 extra bits per subword. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -624,6 +624,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F411](00411-subword-pairpractice/README.md) Keep one practice root per current input. Use the original writer for one half of a random batch and the latest writer for the other.
 
 [F417](00417-subword-vintages/README.md) Swap the dates of even and odd records so each passage appears in both formats. Compare age bias, retrieval and exact reads on identical mixed banks.
+
+[F415](00415-recsa-pool/README.md) Use per-layer trees, candidate-local rotation and one partition softmax. Check exact cue access before crediting a selector for answering correctly.
 
 ## Build & Test Commands
 
