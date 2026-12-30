@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 451 experiments listed. [F00447](00447-subword-padfold/README.md). On all 1,396 long histories, full batches restored identical query-only forecasts. Regroup beat Wide by .004822 bits. Missing-source safety passed by .000057 on the lower bound.
+**State (2026-12-30)** · 452 experiments listed. [F00447](00447-subword-padfold/README.md). On all 1,396 long histories, full batches restored identical query-only forecasts. Regroup beat Wide by .004822 bits. Missing-source safety passed by .000057 on the lower bound.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -625,6 +625,7 @@ pip install torch numpy
 | [00448-recsa-accept](./00448-recsa-accept/) | Both blending goals missed | The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend. |
 | [00449-subword-chain](./00449-subword-chain/) | Planned | Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries. |
 | [00450-recsa-near](./00450-recsa-near/) | Planned | Does comparing near and remote relevance outperform fixed trust in retrieved text? |
+| [00451-subword-runs](./00451-subword-runs/) | Planned | Can online maintenance preserve static predictive savings, coverage and missing-source protection? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

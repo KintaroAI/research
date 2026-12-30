@@ -1,0 +1,93 @@
+{
+  "id": "subword-runs",
+  "plan": "llm-fundamentals/tasks/00439-subword-runs.md",
+  "plan_sha256": "b956dfb0c08f4295aa348929ba65b914a5eb918ed2e2e1044c24628e920d93c3",
+  "setup": "Compare appended content blocks with the static F447 hierarchy. Bound global beam work and charge rebuilds, ranking, metadata and tail costs.",
+  "claim": "Can online maintenance preserve static predictive savings, coverage and missing-source protection?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Require matching verified F447 inputs, checkpoints, code, hardware and ordering."
+    },
+    {
+      "metric": "errors",
+      "group": "histories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2792,
+      "reason": "Restore matched F447 source and absent contexts, changing hidden text as a control."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 86,
+      "reason": "Restore supplied source against recent and rotated input and alter later answers."
+    },
+    {
+      "metric": "errors",
+      "group": "recent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2792,
+      "reason": "Confirm padded Recent forecasts across both orders and both banks."
+    },
+    {
+      "metric": "errors",
+      "group": "static",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Reproduce F447 Static full placement, summaries, routes, finalists and observed pricing."
+    },
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match unrestricted selection on incomplete and complete test prefixes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "carries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Check deterministic carry sizes, unchanged key and record bytes and chronological ordering."
+    },
+    {
+      "metric": "errors",
+      "group": "summaries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify reachable leaves and bridge summaries across incomplete and complete prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check decision bounds, retention fractions and negative outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "copies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 280,
+      "reason": "Verify padding has zero extra weight and both query orders agree."
+    }
+  ]
+}

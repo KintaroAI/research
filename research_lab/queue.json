@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-runs",
+    "track": "integration",
+    "title": "Can online maintenance preserve static predictive savings, coverage and missing-source protection?",
+    "hypothesis": "Compare a growing content index and a linear merge with Static, Time and fixed chunks. Charge maintenance, metadata and search.",
+    "test": "Compare appended content blocks with the static F447 hierarchy. Bound global beam work and charge rebuilds, ranking, metadata and tail costs.",
+    "prerequisite": "Require verified F447 controls, unchanged records, exact Static replay, valid partially filled prefixes and cost checks.",
+    "stop": "Retain at least 95% of Static savings with coverage and missing-source controls at matched work. Require at least fourfold fewer projected vectors than repeated reset.",
+    "cost": "Single-thread CPU index measurements, shared GPU 1 for verified pricing and prediction. No training.",
+    "evidence": [
+      "F389",
+      "F426",
+      "F443",
+      "F447"
+    ]
+  },
+  {
     "id": "recsa-near",
     "track": "integration",
     "title": "Does comparing near and remote relevance outperform fixed trust in retrieved text?",
