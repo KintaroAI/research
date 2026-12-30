@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 307 experiments listed. [F00301](00301-subword-retrieve/README.md). Selecting two blocks with a synopsis key tied 160 recent IDs at 127 name wins and lost on natural text. Supplying the cue address raised wins to 352.
+**State (2026-12-30)** · 307 experiments listed. [F00303](00303-subword-samepacket/README.md). One protected packet located 49.70% of related animal stories and returned the entire correct text in 44.64%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -475,7 +475,7 @@ pip install torch numpy
 | [00300-subword-unfold](./00300-subword-unfold/) | Overall failed, held locations improved | Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%. |
 | [00301-subword-retrieve](./00301-subword-retrieve/) | Two-block search failed | Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins. |
 | [00302-subword-roletransfer](./00302-subword-roletransfer/) | Planned | Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root? |
-| [00303-subword-samepacket](./00303-subword-samepacket/) | Planned | Can one F289 Both packet support cross-word family matching and exact recovery of the chosen text? |
+| [00303-subword-samepacket](./00303-subword-samepacket/) | Same packet passed | Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact. |
 | [00304-subword-compact](./00304-subword-compact/) | Planned | Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection? |
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
 | [00306-subword-symbols](./00306-subword-symbols/) | Planned | Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values? |

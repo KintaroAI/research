@@ -2311,7 +2311,10 @@ pairs and lost on text. Providing the address gave 352 pairs.
 
 [F302] will test preservation of arguments and role retrieval in vocabulary-protected trees.
 
-[F303] will test whether one packet can select and restore related animal stories.
+[F303] **Require the chosen packet to open.** On four pairs
+of animal words, Both found 167/336 correct neighbors and opened
+150 exactly from the same roots. Next located 203 but read none
+intact. Compare to uniform search using the same reader.
 
 [F304] will test one 96-byte root for matching stories and recovering selected words.
 

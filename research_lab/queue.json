@@ -47,20 +47,6 @@
     ]
   },
   {
-    "id": "subword-samepacket",
-    "track": "integration",
-    "title": "Can one F289 Both packet support cross-word family matching and exact recovery of the chosen text?",
-    "hypothesis": "Test whether one packet can select and restore related animal stories.",
-    "test": "Frozen F289, F284 and F263 trees rank related animal fragments and read text from the very same 16-ID roots on the F290 panel.",
-    "prerequisite": "Verified reader and writer pairs on the F290 galleries.",
-    "stop": "Stop for mismatched panels, failed controls or drift on replay.",
-    "cost": "Frozen readers and writers on the 4090, 30 minutes per command.",
-    "evidence": [
-      "F289",
-      "F290"
-    ]
-  },
-  {
     "id": "subword-roletransfer",
     "track": "integration",
     "title": "Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root?",

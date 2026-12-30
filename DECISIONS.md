@@ -2006,3 +2006,8 @@ A packet can change under each of 512 edits and still fail to move the answer in
 
 **30 December 2026.** [F289](llm-fundamentals/00289-subword-preserve/README.md)
 When learning to search, write the current training examples twice. Have the live reader recover them from both the frozen and changing formats. Test backward compatibility on old writes. This worked across one change of objective.
+
+## Judge nearby packets by what can be read from them
+
+**30 December 2026.** [F303](llm-fundamentals/00303-subword-samepacket/README.md)
+Search and text need separate measurements plus their joint result on every query. Hold the stored representation common to both uses. Compare against the same reader with uniform addresses.

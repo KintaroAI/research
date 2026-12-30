@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F306](llm-fundamentals/00306-subword-symbols/README.md) · Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F301](llm-fundamentals/00301-subword-retrieve/README.md) · Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins.
+[F303](llm-fundamentals/00303-subword-samepacket/README.md) · Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact.
 
-F303 measures address and exact read from one packet. F304 tests that at 96 bytes. F299 tests meaning from unsorted adjacent text.
+F304 tests search and recovery from a compact packet. F305 tests repeated rewriting. F306 separates symbol matches from dictionary similarities.
 
 Open work in `/tmp/subtree-1230`
 
 [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F303](llm-fundamentals/00303-subword-samepacket/README.md)
-[F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md)
+[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F306](llm-fundamentals/00306-subword-symbols/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
