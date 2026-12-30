@@ -113,16 +113,21 @@ def packed(x,book):
     return np.vstack([encode.encode(x[i:i+3072],48,None,book) for i in range(0,len(x),3072)])
 
 
+def forecast(lm,windows):
+    with torch.cuda.device(1):
+        return reader.story(lm,windows[:,64:160],windows[:,160:])
+
+
 def reference(lm,models,p,windows,pilot):
     observed=lookup.observed(windows)
     wire=sent(models,observed)
-    result=reader.story(lm,windows[:,64:160],windows[:,160:])
+    result=forecast(lm,windows)
     if pilot:
         ref=load(p[342]/'setup.json')['pilot']['suffix']
         assert abs(float(result['cost'].mean())-ref)<1e-11
         altered=windows[:32].copy()
         altered[:,161:]=(altered[:,161:]+1)%10000
-        alt=reader.story(lm,altered[:,64:160],altered[:,160:])
+        alt=forecast(lm,altered)
         EQ(alt['cost'][:,0],result['cost'][:32,0])
         assert not np.array_equal(alt['cost'][:,1:],result['cost'][:32,1:])
         alternate=sent(models,lookup.observed(altered))
@@ -158,7 +163,8 @@ def qualify(values,source,book,bank):
 def main(mode,out,root):
     pre,replay=mode=='preflight',mode=='verify'
     torch.set_float32_matmul_precision('highest')
-    torch.cuda.set_per_process_memory_fraction(.25)
+    for device in (0,1):
+        torch.cuda.set_per_process_memory_fraction(.25,device)
     out.mkdir(exist_ok=True,parents=True)
     cfg,p,records,values,panel,center,source,book,index=inputs(root)
     if pre:
@@ -166,7 +172,10 @@ def main(mode,out,root):
     saved=None if pre else load(out/'setup.json')
     _,trial,windows=resume_panel.split(panel,pre)
     assert windows.shape==((512 if pre else 8192),192)
-    lm=features.reader.reader('Dense',p[258],None,None).requires_grad_(False)
+    cfg['reader_device']=torch.cuda.get_device_name(1)
+    assert '3090' in cfg['device'] and '4090' in cfg['reader_device']
+    with torch.cuda.device(1):
+        lm=features.reader.reader('Dense',p[258],None,None).requires_grad_(False)
     models=features.endpoint('Synopsis',p[263],p[284],None,None)
     cfg['frozen']=reader.old.frozen((lm,*models))
     assert cfg['frozen'][0]==load(p[342]/'setup.json')['frozen'][0]
@@ -179,9 +188,11 @@ def main(mode,out,root):
     bankwire=sent(models,records)
     raw=reference(lm,models,p,windows,pre)
     assert cfg['frozen']==reader.old.frozen((lm,*models))
-    elapsed=dict(inference=time.monotonic()-tic,peak_cuda=torch.cuda.max_memory_allocated())
+    elapsed=dict(inference=time.monotonic()-tic,peak_cuda=[torch.cuda.max_memory_allocated(i) for i in (0,1)])
     del lm,models
-    torch.cuda.empty_cache()
+    for device in (0,1):
+        with torch.cuda.device(device):
+            torch.cuda.empty_cache()
     print('Frozen keys and reader checks passed.',elapsed,flush=True)
     tic=time.monotonic()
     bank=centered(bankwire,center)

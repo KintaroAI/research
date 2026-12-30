@@ -1,7 +1,7 @@
 {
   "id": "subword-votes",
   "plan": "llm-fundamentals/tasks/00337-subword-votes.md",
-  "plan_sha256": "f6d2ba90b530a85f99ae02f5fde8695a456883847fbdc5e14c8dd332693f291d",
+  "plan_sha256": "2bd3879b1bb6b299870af0dcac393267ba4bbffa26e6348eae9d07a329f7ad77",
   "setup": "Use the next IDs of frozen F339 retrieval neighbors to interpolate the F258 reader on separate F342 stories. Choose or reject each mixture on the 512-story pilot.",
   "claim": "Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?",
   "input": [

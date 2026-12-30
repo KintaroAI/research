@@ -92,8 +92,18 @@ Save the selected IDs and votes, replay deterministically and independently
 check lookups, chronology, selected weights, loss, intervals and decisions.
 Timeout, nonfinite scores or disagreement are inconclusive.
 
-Use GPU 0 only for brief frozen inference, capped at 25% device memory.
+Use the source GPUs for brief frozen inference, each capped at 25%
+of device memory. GPU 0 (3090) generates the F339 keys. GPU 1
+(4090) supplies F342's reader predictions.
 Use CPU lookup with at most eight threads, 12 GB host RAM and a
 3,600-second cap per command. Allow 120 minutes total. Price the
 datastore, directory, dictionary and comparisons separately. Do not
 infer serving speed from the count.
+
+## Qualification amendment before retrieval
+
+The first reader check on GPU 0 produced 2.38777208084 bits per ID
+on F342's pilot, missing the archived 2.38814901619. This stopped
+qualification before computing any neighbor votes. Reproduce each
+model on its original GPU and keep the same strict reader check,
+controls, source positions, decision and mix grid.
