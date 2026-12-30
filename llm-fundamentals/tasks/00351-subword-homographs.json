@@ -1,7 +1,7 @@
 {
   "id": "subword-homographs",
   "plan": "llm-fundamentals/tasks/00351-subword-homographs.md",
-  "plan_sha256": "pending",
+  "plan_sha256": "0730407468bedd4ab47b32f2df8b0e1664780e99eaa28fdb0cb3cc7bea5cc290",
   "setup": "Compare two meanings of one noun with noun versus verb contrasts among identical single-ID markers on F358's frozen models.",
   "claim": "Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?",
   "input": [
