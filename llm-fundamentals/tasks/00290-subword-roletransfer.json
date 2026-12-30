@@ -1,0 +1,85 @@
+{
+  "id": "subword-roletransfer",
+  "plan": "llm-fundamentals/tasks/00290-subword-roletransfer.md",
+  "plan_sha256": "a627553a64a3804266f64b776c1df98c11521ddb7bb63d304fa14c746afb1a8a",
+  "setup": "Freeze F263 Mean and both F296 endpoints. Refit only the F297 held-actor probes in each space, compare F300 expansion and score decoded arguments.",
+  "claim": "Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F257, F263, F285, F296, F297 and F300 including all three writer checkpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 17920,
+      "reason": "Reuse disjoint F297 strings and all eight damaged schedules."
+    },
+    {
+      "metric": "errors",
+      "group": "folds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Exclude both held names. Reproduce F297 held coefficients and choices."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "packets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Replay Reference roots, original children in 32-row calls, expanded bytes, tokens and F300 votes."
+    },
+    {
+      "metric": "errors",
+      "group": "donor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reopen only serialized bytes for every writer and check source erasure and donor response."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify the F297 artificial probes in all held folds."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "fields",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Require correct parsing and damage detection on the F285 events."
+    },
+    {
+      "metric": "errors",
+      "group": "assisted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Verify both assignment orientations, cancellation of shared bias, ties and true-child agreement."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check completion, point screens, paired bounds, strata and damaged controls."
+    }
+  ]
+}

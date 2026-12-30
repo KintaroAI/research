@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F302](llm-fundamentals/00302-subword-roletransfer/README.md) · Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root?
+
 [F301](llm-fundamentals/00301-subword-retrieve/README.md) · Can a 16-subword query select older detail for a frozen reader, improving prediction and name recall over the same number of recent positions?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

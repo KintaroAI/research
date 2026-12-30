@@ -2299,6 +2299,8 @@ directions because identical candidate backgrounds cancel only one way.
 
 [F301] will use summary search to reopen two of eight older blocks and predict with the real text reader.
 
+[F302] will test preservation of arguments and role retrieval in vocabulary-protected trees.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4363,7 +4365,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **945 numbered reports**. The 400 recent records include replications,
+As of 2026-12-30 the toolbox links all **946 numbered reports**. The 401 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4371,7 +4373,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 302 | [F22]–[F301] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 303 | [F22]–[F302] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4839,6 +4841,7 @@ Run `./research check` after editing.
 [F299]: llm-fundamentals/00299-subword-adjacent/README.md
 [F300]: llm-fundamentals/00300-subword-unfold/README.md
 [F301]: llm-fundamentals/00301-subword-retrieve/README.md
+[F302]: llm-fundamentals/00302-subword-roletransfer/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

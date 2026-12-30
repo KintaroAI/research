@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-roletransfer",
+    "track": "integration",
+    "title": "Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root?",
+    "hypothesis": "Test preservation of arguments and role retrieval in vocabulary-protected trees.",
+    "test": "Freeze F263 Mean and both F296 endpoints. Refit only the F297 held-actor probes in each space, compare F300 expansion and score decoded arguments.",
+    "prerequisite": "Reproduce F297 held fits, F300 opened packets and F296 reader baselines.",
+    "stop": "Stop for failed packet, eligibility or fold checks or command over 40 minutes.",
+    "cost": "Two frozen writer comparisons and CPU fits.",
+    "evidence": [
+      "F285",
+      "F296",
+      "F297",
+      "F300"
+    ]
+  },
+  {
     "id": "subword-retrieve",
     "track": "integration",
     "title": "Can a 16-subword query select older detail for a frozen reader, improving prediction and name recall over the same number of recent positions?",
