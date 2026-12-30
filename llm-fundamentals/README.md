@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 269 experiments listed. [F00265](00265-subword-consequence/README.md). A search key predicting a scripted return resolved every reversed-order transfer on held-out name pairs.
+**State (2026-12-29)** · 269 experiments listed. [F00268](00268-subword-holdout/README.md). Selected 64 eight-story episodes and fixed a stricter 40-episode sensitivity check before scoring.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -440,7 +440,7 @@ pip install torch numpy
 | [00265-subword-consequence](./00265-subword-consequence/) | Passed on designed transfers | Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero. |
 | [00266-subword-precision](./00266-subword-precision/) | Planned | Can we preserve most of the recursive result at less storage than the original IDs? |
 | [00267-subword-animals](./00267-subword-animals/) | Planned | Do untreated vector summaries retrieve the right animal across passive voice and switched halves? |
-| [00268-subword-holdout](./00268-subword-holdout/) | Planned | Can the open stories support balanced cross-word searches without repeated context? |
+| [00268-subword-holdout](./00268-subword-holdout/) | Balanced word panel | 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

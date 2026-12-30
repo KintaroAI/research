@@ -43,3 +43,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F261](llm-fundamentals/00261-subword-prior/README.md) · Vector recovered 97.52% of eight-ID spans and repeated every reversed-order mistake. Hard used 8,909 pairs against one from scratch.
 
 * [F265](llm-fundamentals/00265-subword-consequence/README.md) · Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero.
+
+* [F268](llm-fundamentals/00268-subword-holdout/README.md) · 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity.

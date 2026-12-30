@@ -1,21 +1,5 @@
 [
   {
-    "id": "subword-holdout",
-    "track": "integration",
-    "title": "Can the open stories support balanced cross-word searches without repeated context?",
-    "hypothesis": "Select independent story fragments with related animals and changed words.",
-    "test": "Construct 64 independent eight-story episodes with four animal aliases at different token positions. No model outcomes.",
-    "prerequisite": "F235, F242 and F257 fingerprints.",
-    "stop": "Stop below 64 balanced episodes.",
-    "cost": "CPU only, no model calls.",
-    "evidence": [
-      "F257",
-      "F242",
-      "F235",
-      "F267"
-    ]
-  },
-  {
     "id": "subword-animals",
     "track": "integration",
     "title": "Do untreated vector summaries retrieve the right animal across passive voice and switched halves?",

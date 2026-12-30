@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F265](llm-fundamentals/00265-subword-consequence/README.md) · Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero.
+[F268](llm-fundamentals/00268-subword-holdout/README.md) · 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity.
 
-Complete recursive recovery and precision tests, then compare spontaneous category neighbors with predictive search trained on ordinary story sequences.
+Use the complete F268 word panel and its frozen 40-episode sensitivity subset. Finish F263 and F266, then train with a constrained root if rounding loses too much.
 
 Open work in `/tmp/subtree-1230`
 
 [F263](llm-fundamentals/00263-subword-recursion/README.md) · [F264](llm-fundamentals/00264-subword-rate/README.md) · [F266](llm-fundamentals/00266-subword-precision/README.md)
-[F267](llm-fundamentals/00267-subword-animals/README.md) · [F268](llm-fundamentals/00268-subword-holdout/README.md)
+[F267](llm-fundamentals/00267-subword-animals/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2176,7 +2176,7 @@
     ],
     "inputs": "A byte-reversible text stream, ordered subword spans and a tied Transformer. Keep two request IDs and a possible 4,096-symbol alphabet separate from 10,000 text IDs.",
     "outputs": "Subword counts and loss per target byte. For summaries check the decodable content, actual payload bits, symbol usage and influence of each slot.",
-    "evidence": "Compare reconstruction with shuffled messages and assess an ordinary text reader first. F257 All three splits round-tripped at 4.11–4.13 bytes per text ID. F259 Two slots learned a division of labor visible under individual replacement, despite order-insensitive decoding. F260 Role reversals isolate a position shortcut even at perfect source recovery. F258 The tied subword reader passed all paired baseline floors at 2.005 bits per target and 0.485 bits per byte. F262 All three remedies transmitted information at fixed cost. The soft usage penalty gave the best token and complete-span recovery. F261 Pretraining avoided constant messages for the original Hard estimator. Text embedding RMS increased eightfold. F265 Matching simulated consequences recovered all 4,216 opposite-order transfers. Using the same futures by mention order recovered zero.",
+    "evidence": "Compare reconstruction with shuffled messages and assess an ordinary text reader first. F257 All three splits round-tripped at 4.11–4.13 bytes per text ID. F259 Two slots learned a division of labor visible under individual replacement, despite order-insensitive decoding. F260 Role reversals isolate a position shortcut even at perfect source recovery. F258 The tied subword reader passed all paired baseline floors at 2.005 bits per target and 0.485 bits per byte. F262 All three remedies transmitted information at fixed cost. The soft usage penalty gave the best token and complete-span recovery. F261 Pretraining avoided constant messages for the original Hard estimator. Text embedding RMS increased eightfold. F265 Matching simulated consequences recovered all 4,216 opposite-order transfers. Using the same futures by mention order recovered zero. F268 64 independent cross-word episodes with opposite positions passed the leakage controls.",
     "limits": "Fewer positions can require many more bits. Exact recovery, contextual prediction and meaningful neighborhoods need separate controls.",
     "negative": {
       "F257": "Tokenization alone says nothing about using remote context. The uint16 payload excludes the shared dictionary and offsets.",
@@ -2185,7 +2185,8 @@
       "F258": "Subword windows cover different spans of source text. FP32 reductions over 10,000 logits can exceed a strict per-token tolerance.",
       "F262": "4,080 occupied entries still gave just 6.25% complete spans. Collision ceilings count this panel only and do not demonstrate generalization.",
       "F261": "No change in continuous transfer-role accuracy. One prior, substantial extra compute and a changed scale.",
-      "F265": "Only actor pairs were unfamiliar. A preposition rule suffices. Each cached key adds another 1,024 bytes."
+      "F265": "Only actor pairs were unfamiliar. A preposition rule suffices. Each cached key adds another 1,024 bytes.",
+      "F268": "Animal words can denote images and toys. Report the prespecified 40-episode subset separately."
     },
     "code": [
       "llm-fundamentals/dev/subword_corpus.py",
@@ -2207,11 +2208,13 @@
       "llm-fundamentals/dev/audit261.py",
       "llm-fundamentals/dev/subword_return.py",
       "llm-fundamentals/dev/subword_consequence.py",
-      "llm-fundamentals/dev/audit265.py"
+      "llm-fundamentals/dev/audit265.py",
+      "llm-fundamentals/dev/subword_holdout.py",
+      "llm-fundamentals/dev/audit268.py"
     ],
     "related": {
       "searching-a-tree-of-past-tokens": "Compare expansion from the parent alone with opening stored children for exact evidence."
     },
-    "next": "Test predicted later text against shuffled futures on uncued natural probes."
+    "next": "Compare natural animal neighborhoods and role retrieval separately."
   }
 }

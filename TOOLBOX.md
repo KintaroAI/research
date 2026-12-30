@@ -2128,7 +2128,10 @@ separately. The simulator supplied indirect role supervision.
 
 [F267] will compare animals across aliases, name and verb swaps, word order and passive voice.
 
-[F268] will select independent story fragments with related animals and changed words.
+[F268] **Check what your probe labels actually denote.** A 64-episode
+open panel passed strict story and overlap controls, but “cat food”
+and “fake rabbit” passed too. Freeze a blinded sensitivity subset
+before testing any summary.
 
 ### Offline attention replay
 
