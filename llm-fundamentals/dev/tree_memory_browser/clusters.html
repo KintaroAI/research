@@ -20,7 +20,10 @@ one pair at a time, without seeing the human categories. Colors show the categor
 Try the same words with different information available.</p>
 <div class="controls">
 <label>Encoder <select id="writer"><option>Adjacent</option><option>Initial</option>
-<option>Rotated</option><option value="Bag">Simple counts</option></select></label>
+<option>Rotated</option><option value="Bag">Simple counts</option>
+<optgroup label="Recursive Transformer"><option>Paired</option><option>Copy</option>
+<option>Unpaired</option><option>Sibling</option><option>Mixed</option>
+<option>Fork</option><option>Detach</option></optgroup></select></label>
 <label>Representation <select id="variant"></select></label>
 <label>Word <select id="noun"></select></label>
 </div>
@@ -53,5 +56,14 @@ asks whether a word’s closest match in the other set belongs to the same categ
 Chance averages 12.5%. Ties split the vote.</p>
 <p>Adjacent learned to match neighboring passages. Initial uses the untrained encoder.
 Rotated broke the pairing in training. The bag uses only subword presence.
-The vocabulary and occurrence groups were supplied by people. These results concern
+</p>
+<p>Try <b>Paired</b> and compare its search key to its stored message, with the same
+contexts. Each message encodes 16 subwords. A smaller projection of that message
+learns to identify nearby passages. The word tree here is a separate way to analyze
+the vectors, independent of how the model packs those 16 subwords.</p>
+<p>Copy only reconstructs passages. Unpaired breaks the training pairs.
+Sibling learns to predict a hidden neighbor. Mixed combines both tasks,
+Fork uses separate projections and Detach blocks the prediction gradient
+before it reaches the tree.</p>
+<p>The vocabulary and occurrence groups were supplied by people. These results concern
 known words in TinyStories, averaged across many passages.</p>

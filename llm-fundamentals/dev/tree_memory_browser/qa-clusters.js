@@ -29,6 +29,13 @@ async function go(){
         assert.equal(await page.locator('#window .node').count(),64);
       }
     }
+    await page.selectOption('#writer','Paired');
+    await page.selectOption('#variant','Key-Matched');
+    assert.equal(await page.innerText('#right'),'59.4%');
+    await page.selectOption('#variant','Message-Matched');
+    assert.equal(await page.innerText('#right'),'31.3%');
+    await page.selectOption('#variant','Key-Context');
+    assert.match(await page.innerText('#description'),/thing/);
     for(let width of [320,375,640,960,1200]){
       await page.setViewportSize({width,height:740});
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));

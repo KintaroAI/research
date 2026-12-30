@@ -6,7 +6,7 @@ import sys
 from site_core import layout,require
 
 CARDS=[
-    ('clusters','F350 and F351 · Categories','Explore the word tree',
+    ('clusters','F350, F351 and F353 · Categories','Explore the word tree',
      'Follow a word through all its branches. Remove the noun or switch to simple counts and see whether the groups change.'),
     ('direction','F344 and F345 · Prediction','Ask for the past or future',
      'Reverse the direction while the visible passage stays fixed. See which forecasts change and how often both answers are right.'),

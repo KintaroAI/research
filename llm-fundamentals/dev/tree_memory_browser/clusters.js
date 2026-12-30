@@ -4,6 +4,9 @@ const fields={
  'Context':'Hidden noun','ContextRaw':'Before symbol selection · hidden noun',
  'Continuous-Matched':'Continuous · same contexts','Continuous-Natural':'Continuous · natural',
  'Isolated':'Active symbols · noun alone','IsolatedRaw':'Continuous · noun alone',
+ 'Key-Matched':'Search key · same contexts','Message-Matched':'Stored message · same contexts',
+ 'Key-Natural':'Search key · natural','Message-Natural':'Stored message · natural',
+ 'Key-Context':'Search key · hidden noun','Message-Context':'Stored message · hidden noun',
  'Table':'Input embedding','Natural':'Natural text',
  'Binary-Split0':'Active symbols · even galleries','Binary-Split1':'Active symbols · odd galleries',
  'Continuous-Split0':'Continuous · even galleries','Continuous-Split1':'Continuous · odd galleries'
@@ -82,7 +85,7 @@ function loadTree(){
   m=D.models[lex.value+'-'+key];
   nodes=m.order.map(v=>({leaves:[v]}));
   m.merges.forEach(([a,b,score])=>nodes.push({a,b,score,leaves:[...nodes[a].leaves,...nodes[b].leaves]}));
-  $('#description').textContent=key.startsWith('Context')?
+  $('#description').textContent=key.includes('Context')?
     'Replace each marked word with “thing”. Average the remaining contexts over 24 passages per word.':
     key.endsWith('Natural')?'Average 24 real occurrences per noun, with the noun still visible.':
     key==='Table'?'Compare each word’s own input vector without any surrounding text.':

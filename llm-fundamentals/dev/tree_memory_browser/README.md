@@ -63,7 +63,7 @@ NODE_PATH="$HOME/node_modules" node qa-direction.js "$P/direction.html"
 
 ## Word trees
 
-The F350 and F351 page checks every group and both directions
+The F350, F351 and F353 page checks every group and both directions
 of cross-bank retrieval from the saved word representations. Explore
 the tree with the word selector or click on a leaf.
 
