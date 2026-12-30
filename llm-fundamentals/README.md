@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 284 experiments listed. [F00270](00270-subword-binary/README.md). Training raised 64-byte root recovery from 10.05% to 69.86% with zero exact passages. At 128 bytes 91.78% and 82 of 2,048 passages survived.
+**State (2026-12-30)** · 284 experiments listed. [F00274](00274-subword-protected/README.md). Protecting G4 retained 93.90% at the leaf but the parent read only 17.00%. No regenerated child packets were exact.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -446,7 +446,7 @@ pip install torch numpy
 | [00271-subword-roles](./00271-subword-roles/) | Five of six passed, overall negative | Original grammar transferred to new names. The altered construction “gave B the object” failed all 2,112 full searches in each actor set in a post hoc check. |
 | [00272-subword-categorical](./00272-subword-categorical/) | Negative at 10k | The shared discrete tree stopped at 10k. Leaf recovery fell to 29.45% and 2,048 distinct roots recovered 12.45% of tokens. |
 | [00273-subword-future](./00273-subword-future/) | Forecast passed, search negative | Future found 4,663 of 8,192 true successors among four choices. Natural animal search tied Raw at 25.59%. Shift nearly collapsed despite 8,113 unique keys. |
-| [00274-subword-protected](./00274-subword-protected/) | Planned | Can a fixed leaf codec support useful recursive hard messages without loss of the starting code? |
+| [00274-subword-protected](./00274-subword-protected/) | Negative | The protected leaf stayed at 93.90%, but the 12-byte root restored 8.00% of 64 tokens versus 18.04% from one retained leaf and common guesses. |
 | [00275-subword-synopsis](./00275-subword-synopsis/) | Insufficient sample | Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs. |
 | [00276-subword-open](./00276-subword-open/) | Planned | Does expanding a 64-ID message improve retrieval against equally overlapping alternatives? |
 | [00277-subword-contrast](./00277-subword-contrast/) | Transfer failed | Contrast reached 75.98% four-way successor choice versus 56.92% for MSE. Natural animal transfer still failed at 24.61%. |

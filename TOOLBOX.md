@@ -2178,7 +2178,10 @@ four-way continuation choices. Animal retrieval tied the raw
 message at 25.59%. The shuffled-target control retained 8,113
 distinct keys but only 0.0000066 centered variance.
 
-[F274] will protect the starting dictionary and leaf codec while training a separate copy of the composition blocks.
+[F274] **Check child recovery separately.** F274 froze the leaf and
+dictionary at 93.90% recovery. No complete packets survived parent
+decoding. All 2,048 roots were different. Keeping one genuine
+leaf instead still beat the learned parent at all larger spans.
 
 [F275] **Count the hard cases before running a reader.** Shared stems
 alone solved 98.37% of ordinary four-way synopsis searches. Against
