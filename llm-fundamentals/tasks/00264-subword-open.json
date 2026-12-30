@@ -1,0 +1,69 @@
+{
+  "id": "subword-open",
+  "plan": "llm-fundamentals/tasks/00264-subword-open.md",
+  "plan_sha256": "8829ca0a7f27fa763717fc21d9cf4620565f167661b60deb8d8a360a8e59ba3a",
+  "setup": "Freeze F263 and F270 Sign. Match synopses and passages using direct roots, predicted children, stored children and recovered words.",
+  "claim": "Does expanding a 64-ID message improve retrieval against equally overlapping alternatives?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F275, calibration and source panel bytes."
+    },
+    {
+      "metric": "errors",
+      "group": "readers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Replay both F263 models, Sign and Dense."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Match, tie and damaged controls."
+    },
+    {
+      "metric": "errors",
+      "group": "erasure",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Erase sources before decoding."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Independent feature formation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Address changes follow packet exchange."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Query and passage precision."
+    }
+  ]
+}

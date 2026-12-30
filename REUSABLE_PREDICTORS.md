@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F276](llm-fundamentals/00276-subword-open/README.md) · Does expanding a 64-ID message improve retrieval against equally overlapping alternatives?
+
 [F275](llm-fundamentals/00275-subword-synopsis/README.md) · Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

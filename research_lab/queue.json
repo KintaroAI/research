@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-open",
+    "track": "integration",
+    "title": "Does expanding a 64-ID message improve retrieval against equally overlapping alternatives?",
+    "hypothesis": "Test cross-level retrieval by expanding a root to the depth of the query and comparing the best child.",
+    "test": "Freeze F263 and F270 Sign. Match synopses and passages using direct roots, predicted children, stored children and recovered words.",
+    "prerequisite": "F275 manual review and source checks plus exact F263 and F270 replay.",
+    "stop": "Block on failed controls, nonfinite comparison or any failed replay.",
+    "cost": "Frozen readers, one 4090 plus CPU recount.",
+    "evidence": [
+      "F258",
+      "F263",
+      "F270",
+      "F275"
+    ]
+  },
+  {
     "id": "subword-synopsis",
     "track": "integration",
     "title": "Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival?",
