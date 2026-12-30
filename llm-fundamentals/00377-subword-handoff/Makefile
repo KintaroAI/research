@@ -11,9 +11,9 @@ export RAYON_NUM_THREADS := 3
 export TOKENIZERS_PARALLELISM := true
 .PHONY: test preflight run verify audit
 test:
-	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_subword_handoff.py
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_subword_handoff377.py
 preflight run verify:
-	timeout 3600 $(PYTHON) -Bu ../dev/subword_handoff.py $@ $(ARGS)
+	timeout 3600 $(PYTHON) -Bu ../dev/subword_handoff377.py $@ $(ARGS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" timeout 3600 $(PYTHON) -Bu ../dev/audit377.py $(ARGS)
