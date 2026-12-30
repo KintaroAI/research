@@ -1,0 +1,26 @@
+{
+  "id":"path-values",
+  "plan":"llm-fundamentals/tasks/00243-path-values.md",
+  "plan_sha256":"e4c0d2dbc39b6527d51901c7b10bd261ffcd4fdf88ebb653088aa6a99758ddea",
+  "setup":"Keep F242's four actual paths and independently vary the child scores and values on both frozen starts.",
+  "claim":"Can the child keys alone preserve four fifths of the net gain, individual rescues and matching-cost reduction?",
+  "input":[
+    {"metric":"errors","group":"inputs","op":"==","limit":0,"min_count":1056,"reason":"All four versions of all stories must agree with F242 including pilots."},
+    {"metric":"errors","group":"hidden","op":"==","limit":0,"min_count":264,"reason":"All source bytes begin pooled at every answer query."},
+    {"metric":"min","group":"dense","op":">=","limit":128,"min_count":2,"reason":"Require F242 Dense to solve at least half the cases per start."},
+    {"metric":"min","group":"gain","op":">","limit":0,"min_count":2,"reason":"Both F251 Key4 controls must improve matching cost over Base."}
+  ],
+  "control":[
+    {"metric":"max","group":"native","op":"<=","limit":0.00001,"min_count":32,"reason":"Pilot endpoints must equal native outputs."},
+    {"metric":"max","group":"identity","op":"<=","limit":0.00001,"min_count":16,"reason":"Unchanged parent scores and exact child values must recover Base attention."},
+    {"metric":"max","group":"future","op":"<=","limit":0.00001,"min_count":10,"reason":"Changing unseen suffixes must preserve earlier logits."},
+    {"metric":"min","group":"visible","op":">=","limit":0.001,"min_count":10,"reason":"All readers must react to visible edits."},
+    {"metric":"min","group":"damage","op":">","limit":0.001,"min_count":2,"reason":"Switching sibling values must be detectable on pilots."}
+  ],
+  "measurement":[
+    {"metric":"max","group":"direct","op":"<=","limit":0.001,"min_count":80,"reason":"Use independent FP64 readouts for all five policies on all eight pilots per start."},
+    {"metric":"errors","group":"cover","op":"==","limit":0,"min_count":256,"reason":"Each descent must cover its parent exactly once and finish with two distinct siblings."},
+    {"metric":"max","group":"keys","op":"<=","limit":0.00001,"min_count":16,"reason":"Reproduce KeysOnly using the original live values alone."},
+    {"metric":"errors","group":"decision","op":"==","limit":0,"min_count":6,"reason":"Validate ties, zero gain, 80 percent cutoffs and positive lower bound."}
+  ]
+}

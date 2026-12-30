@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 255 experiments listed. [F00252](00252-path-position/README.md). Changing position codes alone broke the 8K baseline. No candidate rule passed both longer Dense pilots.
+**State (2026-12-29)** · 256 experiments listed. [F00252](00252-path-position/README.md). Changing position codes alone broke the 8K baseline. No candidate rule passed both longer Dense pilots.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -427,6 +427,7 @@ pip install torch numpy
 | [00252-path-position](./00252-path-position/) | Blocked before the longer comparison | Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed. |
 | [00253-path-descend](./00253-path-descend/) | Planned | Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs? |
 | [00254-path-learn](./00254-path-learn/) | Planned | Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall? |
+| [00255-path-values](./00255-path-values/) | Planned | Can the child keys alone preserve four fifths of the net gain, individual rescues and matching-cost reduction? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F255](llm-fundamentals/00255-path-values/README.md) · Can the child keys alone preserve four fifths of the net gain, individual rescues and matching-cost reduction?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F252](llm-fundamentals/00252-path-position/README.md) · Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed.
 
