@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A story interrupted · Long context lab</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header>
+<div class="bar"><div class="imprint"><i aria-hidden="true"></i>Research <span>/</span> Language</div>
+<nav aria-label="Experiments"><a href="#recall">Recall</a><a href="#timing">Speed</a><a href="#memory">Memory</a><a href="#reports">Reports</a></nav></div>
+</header>
+<main>
+<div class="intro">
+<div>
+<span class="eyebrow">Lab notebook <span>/</span> 30 December 2026</span>
+<h1>A story<br>interrupted<span>.</span></h1>
+<p class="deck">Can a small Transformer remember who was speaking after thousands of unrelated words?</p>
+</div>
+<figure id="signal">
+<figcaption>Same story, different interruptions</figcaption>
+<div id="firstchart"></div>
+<p class="meta">Paired answers correct at 4,096 positions out of 128. The earlier name changes once. Both answers must follow it. <a href="#F431">F431</a></p>
+</figure>
+</div>
+<section id="recall">
+<div class="head">
+<div class="num">01</div>
+<div><h2>Follow one clue</h2>
+<p>Choose a history and a reader. The table counts a story only when the reader prefers the right name after <em>each</em> edit. Both versions use identical filler. The baseline has no extra text.</p></div>
+</div>
+<div class="flat filters"><label>Context<select id="size"><option value="1024">1,024</option><option value="4096" selected>4,096</option><option value="16384">16,384</option><option value="65536">65,536</option></select></label>
+<fieldset id="loc"><legend>Extra text</legend><div class="choice"><button id="Lead" type="button">Before the story</button><button id="Gap" type="button" aria-pressed="true">Inside the story</button></div></fieldset>
+<p class="meta end" id="filler"></p></div>
+<div class="grid">
+<div><div class="rowtop"><h3>Correct pairs</h3><span>out of 128</span></div><div id="methods"></div>
+<small>† The true location was supplied. These diagnostic readers have extra information. Each bar selects a reader. Some methods were tested only at shorter lengths.</small>
+</div>
+<article class="sample">
+<div class="rowtop"><div class="eyebrow" id="number"></div>
+<div class="arrows"><button id="prev" type="button" aria-label="Previous story">←</button><button id="next" type="button" aria-label="Next story">→</button></div></div>
+<div class="flat selectors">
+<label>Story<select id="story"></select></label>
+<label>Earlier name<select id="name"></select></label>
+</div>
+<blockquote id="words"></blockquote>
+<p class="meta">Excerpt from the edited TinyStories prompt. The shaded strip marks omitted filler. [ … ] is where we score the next word.</p>
+<hr>
+<div class="rowtop"><h3 id="method"></h3><a id="origin"></a></div>
+<p id="verdict" role="status"></p>
+<div id="odds"></div>
+<div id="probe"></div>
+<p class="meta">The margin in bits compares the correct and alternate names. A margin of +1 means twice as much probability for the correct name. A tie fails the test. We measure two-way preference. We did not ask the model to generate the name freely.</p>
+</article>
+</div>
+</section>
+<section id="timing">
+<div class="head"><div class="num">02</div><div><h2>When does the tree save time?</h2>
+<p>Measured on one RTX 3090. Each pass reads the prompt and computes all final hidden states. Vocabulary projection, training, token-by-token decoding and the separate name locator are excluded.</p></div></div>
+<div class="grid chart"><figure><figcaption>Prompt processing time in milliseconds</figcaption>
+<div class="flat legend"><span>Dense FlashAttention</span><span>Recursive attention</span></div>
+<div id="speedplot"></div><small>Both axes are logarithmic. Select a length to inspect the measurements.</small></figure>
+<div class="stats"><label>Input length<select id="length"></select></label>
+<p class="big" id="speed"></p><div id="measure"></div>
+<p class="meta" id="bench"></p></div></div>
+<p class="note">The whole prompt can be cheaper even though tree construction and branch selection add overhead. The speed result alone says nothing about which facts a reader will find. See <a href="#F433">F433</a> for separate training measurements.</p>
+</section>
+<section id="memory">
+<div class="head"><div class="num">03</div><div><h2>Keeping the past readable</h2>
+<p>A tree can lose a fact when the writer first stores it, when the reader tries to find it, or when the reader interprets it. The three comparisons below separate those failures.</p></div></div>
+<div class="findings" id="notes">__NOTES__</div>
+</section>
+<section id="reports">
+<div class="head"><div class="num">04</div><div><h2>Experiment records</h2>
+<p>Each report includes its decision, controls and limitations. Open the registered plan to see what counted as a pass. These experiments often reuse open development stories. The closed exam stayed sealed.</p></div></div>
+<div class="flat filters">
+<label class="wide">Search<input id="keyword" type="search" placeholder="Try F441 or interrupted recall"></label>
+<label>Area<select id="theme"><option value="">All areas</option></select></label>
+<label>Decision<select id="status"><option value="">All decisions</option></select></label>
+<span id="found" aria-live="polite"></span></div>
+<div class="records"><div id="list"></div>
+<article id="paper"><div class="rowtop">
+<div class="choice"><button type="button" aria-pressed="true" id="report">Report</button><button type="button" id="plan">Plan</button></div>
+<a id="source" rel="noopener" target="_blank">View code ↗</a></div>
+<p id="path" role="status" hidden></p>
+<div id="detail"></div><div id="tag"></div>
+<a href="#reports" class="back">↑ More reports</a></article></div>
+</section>
+<footer><span>Research · 30 December 2026</span><span>Offline reader · Open TinyStories data</span></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>__JS__</script>
+</body>
+</html>

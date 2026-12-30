@@ -1,0 +1,53 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const path=require('node:path'), {pathToFileURL}=require('node:url');
+const root=process.argv[2]||path.join(require('node:os').homedir(),'data','research','2026-12-30-recsa');
+const images = process.argv[3];
+(async()=>{
+const browser=await chromium.launch({args:['--no-sandbox']});
+try{
+for (const width of [1340,390]) {
+const p=await browser.newPage({viewport:{width,height:936},offline:true});
+let errors=[];
+p.on('pageerror',e=>errors.push(e.message)).on('request',r=>{if (!r.url().startsWith('file:')) errors.push(r.url())});
+await p.goto(pathToFileURL(path.join(root,'index.html')).href);
+assert.deepEqual(errors,[]);
+const check=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+await check();
+if(images) await p.screenshot({path:path.join(images,'top'+width+'.png')});
+await p.locator('#recall').evaluate(e=>e.scrollIntoView());
+if(images) await p.screenshot({path:path.join(images,'sample'+width+'.png')});
+assert.equal(await p.locator('#story option').count(),128);
+await p.selectOption('#name','1');
+assert.equal(await p.textContent('#words mark'),'Lucy');
+await p.click('#prev');assert.equal(await p.inputValue('#story'),'127');
+await p.click('#next');await p.click('#Lead');assert.equal(await p.getAttribute('#Lead','aria-pressed'),'true');
+await p.selectOption('#size','65536');assert.equal(await p.locator('#methods button').count(),2);
+await p.selectOption('#size','1024');assert(await p.locator('#Lead').isDisabled());
+await p.selectOption('#size','4096');await p.click('#Gap');
+await p.getByRole('button',{name:/Locator/}).click();assert.equal(await p.textContent('#origin'),'F441');
+await p.click('#origin');await p.waitForFunction(()=>document.querySelector('#detail h1').textContent.includes('F441'));
+await p.click('#plan');assert.equal(await p.getAttribute('#plan','aria-pressed'),'true');
+await p.click('#report');
+await p.selectOption('#length','262144');assert.match(await p.textContent('#speed'),/4.48/);
+await p.locator('#timing').evaluate(e=>e.scrollIntoView());
+if(images) await p.screenshot({path:path.join(images,'time'+width+'.png')});
+await p.fill('#keyword','zzzzzz');assert(await p.locator('#paper').isHidden());
+await p.fill('#keyword','F417');assert(await p.locator('#paper').isVisible());
+await p.fill('#keyword','');
+let reports=await p.locator('.entry').count();
+let bad=await p.evaluate(()=>{
+ const wrong=[];
+ for(const link of document.querySelectorAll('.entry')){
+  history.replaceState(null,'',link.hash);route();
+  if(document.documentElement.scrollWidth>innerWidth || !el('detail').querySelector('h1'))wrong.push(link.hash);
+ }
+ return wrong;
+});
+assert.deepEqual(bad,[]);
+await check();
+assert.deepEqual(errors,[]);
+console.log(width,reports,'reports checked');
+await p.close();
+}
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

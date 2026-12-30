@@ -1,0 +1,231 @@
+"""Build an offline guide from tagged plans, reports and verified measurements."""
+import argparse
+import csv
+from hashlib import sha256
+from pathlib import Path
+import re
+import sys
+from zipfile import ZipFile,ZIP_DEFLATED
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+DEV = HERE.parent
+TOP = DEV.parent
+ROOT = TOP.parent
+sys.path[:0] = [str(DEV),str(DEV/'tree_memory_browser')]
+from reports import render,git
+from site_core import checked,require,encode,read
+from subword_pairs import prepare
+
+
+def exp(data,n):
+    return data/f'exp_{n:05d}'
+
+
+def folder(data,n):
+    p, = exp(data,n).glob('001_*')
+    return p
+
+
+def checksum(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def index(data,numbers):
+    recap = (ROOT/'RECSA_STUDY.md').read_text()
+    lines = re.compile(r'^\* \[F(\d+)\]\(llm-fundamentals/.*?/README.md\) · (.+)$',re.M)
+    findings = {int(n):v for n,v in lines.findall(recap)}
+    published = {n:git('rev-parse',f'refs/tags/exp/{n:05d}^{{commit}}') for n in numbers}
+    for n in numbers:
+        tag = f'exp/{n:05d}'
+        root = exp(data,n)
+        trial = folder(data,n)
+        scores = trial/'verified.json'
+        digest = checksum(scores)
+        checked(trial/'scores.json',digest)
+        result = read(scores)
+        checked(trial/'setup.json',result['setup'])
+        md, = TOP.glob(f'{n:05d}-*/README.md')
+        plan, = (TOP/'tasks').glob(f'{n-12:05d}-*.md')
+        rev = published[n]
+        for path in [md,plan,plan.with_suffix('.json')]:
+            at = git('show',f'{rev}:{path.relative_to(ROOT)}')
+            require(at==path.read_text().strip(),f'F{n} report or plan differs from tag')
+        match = re.search(r'^  \S+ \[(success|negative|inconclusive|blocked|progress)\] (.+)$',
+                          (root/'finish.log').read_text(),re.M)
+        require(match is not None,f'No decision for F{n}')
+        name = md.parent.name[6:]
+        theme = ('Reader' if name.startswith('recsa-') else
+                 'Communication' if n in (418,424,428,434,440,449,453) else
+                 'Changing writers' if n in (417,419,422,425,442) else 'Passage search')
+        yield dict(id=f'F{n}',theme=theme,title=md.read_text().splitlines()[0].lstrip('# ').split(' · ')[-1],
+                   tag=tag,revision=rev,sha256=digest,status=match[1],finding=match[2],summary=findings[n],
+                   report=render(md.read_text(),md.parent,rev,published),
+                   plan=render(plan.read_text(),plan.parent,rev,published),
+                   url='https://github.com/KintaroAI/research/tree/'+rev+'/'+str(md.parent.relative_to(ROOT)))
+
+
+def rates(data):
+    pairs = []
+    for n in (423,429):
+        result = read(folder(data,n)/'verified.json')
+        for length in sorted(result['timing'][0],key=int):
+            if n==423 and int(length)>=32768:
+                continue
+            passes = [r[length] for r in result['timing']]
+            def get(k):
+                if n==423:
+                    return [v['Dense' if 'Dense' in k else 'Fused']['peak' if 'peak' in k else 'ms']
+                            for v in passes]
+                return [v[k] for v in passes]
+            dense,fused = [float(np.mean(get(k))) for k in ['Dense','Fused']]
+            pairs.append(dict(n=int(length),study=n,dense=dense,tree=fused,ratio=dense/fused,
+                              memory=[max(get(k))/2**20 for k in ['Densepeak','Fusedpeak']],
+                              work=result['counts'][length]))
+    return pairs
+
+
+def archive(data,n,name='outputs',arm=None):
+    f = folder(data,n)
+    report = read(f/'verified.json')
+    item = report[arm] if arm else report
+    return dict(np.load(checked(f/(name+'.npz'),item['raw']),allow_pickle=False)),report
+
+
+def stories(data,cache,done):
+    ref,r = archive(data,431,'predictions')
+    rows,ids = prepare(folder(data,257),cache,folder(data,228),folder(data,242))
+    pieces = [bytes.fromhex(x) for x in read(folder(data,257)/'pieces.json')]
+    def text(ids):
+        return b''.join(pieces[i] for i in ids).decode(errors='replace')
+    prompts = []
+    for i,j in enumerate(ref['chosen']):
+        a,m,b = [int(ref[k][i]) for k in ('cue','insert','q')]
+        require(0<a<m<=b<1023,'Invalid cue placement')
+        x = ids[j,0,0]
+        np.testing.assert_array_equal(ref['tgt'][i],ids[j,0,:,b+1])
+        names = rows[j]['pair']
+        require([text([ids[j,k,0,a]]).strip() for k in range(2)]==names,'Mismatched name')
+        prompts.append(dict(first=text(x[max(0,a-64):a]),names=names,mid=text(x[a+1:m]),
+                            end=text(x[m:b+1]),position=[a,m,b],id=int(j)+1))
+    results = {}
+    def save(n,key,case,scores,total,hits=None,expected=None,address=None):
+        require(scores.shape==(128,2,2),'Unexpected score shape')
+        margins = scores[:,[0,1],[0,1]]-scores[:,[0,1],[1,0]]
+        wins = (margins>0).all(1)
+        require(int(wins.sum())==total,f'Wrong count {n} {key} {case}')
+        item = dict(n=n,wins=total,bit=margins.tolist())
+        if hits is not None:
+            item['opened'] = hits.sum((2,3)).tolist()
+            if expected is not None:
+                require(int(hits.any((2,3)).sum())==expected,'Wrong exposure')
+        if address is not None:
+            item['offset'] = address.tolist()
+        results.setdefault(case,{})[key] = item
+    labels = ['Base','Lead4096','Gap4096','Lead16384','Gap16384','Lead65536','Gap65536']
+    for case in labels:
+        for key,arm in [('Dense','Dense'),('Tree','Learned')]:
+            p = case+'_'+arm+'_'
+            v = r[case][arm]
+            save(431,key,case,ref[p+'scores'],v['wins'],ref.get(p+'hit'),v.get('opened'))
+    forced,report = archive(data,438)
+    for case in labels[:5]:
+        for key,arm in [('Right address','Exact'),('Nearby address','Sham')]:
+            p = case+'_'+arm+'_'
+            hit = (forced[p+'parents']==forced[p+'cue'][:,None,None,None,None]//8).any(-1)
+            v = report[case][arm]
+            save(438,key,case,forced[p+'scores'],v['wins'],hit,v['exposed'])
+    lookup,r = archive(data,441)
+    idx,ri = archive(data,444)
+    reread,rc = archive(data,445)
+    for case in labels[1:5]:
+        p = case+'_'
+        addr,cue = lookup[p+'positions'],lookup[p+'cue']
+        for n,d,info,key,arm in [(441,lookup,r,'Locator','Learned'),(441,lookup,r,'Word counts','Bag'),
+                                (444,idx,ri,'Content index','Group'),(444,idx,ri,'Time index','Time')]:
+            pre = p+arm+'_'
+            hit = (d[pre+'parents']==cue[:,None,None,None,None]//8).any(-1)
+            target = addr[d[pre+'index'][:,0]]
+            v = info[case][arm]
+            save(n,key,case,d[pre+'scores'],v['wins'],hit,v.get('exposed'),target-cue)
+        for key,arm in [('Recent','Recent'),('Word only','Single'),('Passage','Copy'),('Right passage','Supplied')]:
+            if arm in rc[case]:
+                pos = (addr[lookup[p+'Learned_index'][:,0]]-cue if arm in ('Single','Copy') else None)
+                save(445,key,case,reread[p+arm+'_scores'],rc[case][arm]['wins'],address=pos)
+    for n,specs in [(435,[('Dense · 4K practice','DenseLong'),('Tree · 4K practice','LearnedLong')]),
+                    (446,[('Dense · interruptions','DenseResume'),('Tree · interruptions','LearnedResume'),
+                          ('Dense · intact','DenseIntact'),('Tree · intact','LearnedIntact')])]:
+        if n in done:
+            for key,arm in specs:
+                record,info = archive(data,n,arm,arm)
+                for case in labels[:5]:
+                    save(n,key,case,record[case+'_scores'],info[arm][case],
+                         record.get(case+'_hit'),info[arm]['opened'].get(case))
+    if 448 in done:
+        record,info = archive(data,448)
+        for case in labels[1:5]:
+            for key,arm in [('Even blend','Equal'),('Suffix blend','Soft')]:
+                save(448,key,case,record[case+'_'+arm+'_scores'],info[case]['wins'][arm])
+    if 450 in done:
+        record,info = archive(data,450)
+        for case in labels[1:5]:
+            for key,arm in [("Best match","Local"),("Relative blend","Relative")]:
+                save(450,key,case,record[case+"_"+arm],info[case]["wins"][arm])
+    return prompts,results
+
+
+def build(data,cache,destination,numbers):
+    require({423,429,431,435,438,441,444,445}<=set(numbers),'Missing core studies')
+    reports = list(index(data,numbers))
+    timing = rates(data)
+    prompts,results = stories(data,cache,numbers)
+    payload = dict(reports=reports,timing=timing,prompts=prompts,results=results)
+    page = (HERE/'template.html').read_text()
+    for k,part in [('CSS','style.css'),('NOTES','notes.html'),('JS','app.js')]:
+        page = page.replace('__'+k+'__',(HERE/part).read_text())
+    require(page.count('__DATA__')==1,'Expected one data tag')
+    page = page.replace('__DATA__',encode(payload))
+    require(not re.search(r'<(?:img|script)[^>]+src=',page),'Unexpected external media')
+    destination.mkdir(exist_ok=True,parents=True)
+    def save(name,text):
+        path = destination/name
+        tmp = path.with_suffix(path.suffix+'.partial')
+        tmp.write_text(text)
+        tmp.replace(path)
+    save('index.html',page)
+    import io
+    dump = io.StringIO()
+    table = csv.writer(dump)
+    table.writerow(['experiment','decision','topic','title','finding','tag','commit','score_sha256'])
+    for item in reports:
+        table.writerow([item[k] for k in ('id','status','theme','title','summary','tag','revision','sha256')])
+    save('reports.csv',dump.getvalue())
+    dump = io.StringIO()
+    table = csv.writer(dump)
+    table.writerow(['reader','experiment','case','story','panel_row','name1','name2',
+                    'correct_margin1_bits','correct_margin2_bits','both_correct'])
+    for case,methods in results.items():
+        for key,item in methods.items():
+            for i,(p,z) in enumerate(zip(prompts,item['bit'],strict=True),1):
+                table.writerow([key,'F'+str(item['n']),case,i,p['id'],*p['names'],*z,int(min(z)>0)])
+    save('recall.csv',dump.getvalue())
+    files = ['index.html','reports.csv','recall.csv']
+    save('SHA256SUMS',''.join(checksum(destination/k)+'  '+k+'\n' for k in files))
+    file = destination/'notebook.zip'
+    with ZipFile(file.with_suffix('.partial'),'w',compression=ZIP_DEFLATED,compresslevel=9) as archive_file:
+        for k in [*files,'SHA256SUMS']:
+            archive_file.write(destination/k,k)
+    file.with_suffix('.partial').replace(file)
+    print('Checked',len(reports),'tagged reports,',len(timing),'lengths,',len(prompts),'paired edits.')
+    print(destination/'index.html')
+
+
+if __name__=='__main__':
+    root = Path.home()/'data/research'
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--data',type=Path,default=root/'llm-fundamentals')
+    cli.add_argument('--cache',type=Path,default=Path('/tmp/tinystories-f146'))
+    cli.add_argument('--output',type=Path,default=root/'2026-12-30-recsa')
+    cli.add_argument('--ids',type=int,nargs='+',default=sorted(map(int,re.findall(r'^\* \[F(\d+)\]',(ROOT/'RECSA_STUDY.md').read_text(),re.M))))
+    args = cli.parse_args()
+    build(args.data,args.cache,args.output,args.ids)

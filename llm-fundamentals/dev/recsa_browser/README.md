@@ -1,0 +1,34 @@
+# A story interrupted
+
+Build the offline companion to [the recursive attention study](../../../RECSA_STUDY.md).
+Use the same environment, unpacked F146 cache and numbered data
+directories as the experiments. From the repository root, run
+
+```sh
+llm-fundamentals/dev/venv/bin/python -B llm-fundamentals/dev/recsa_browser/build.py \
+    --cache /tmp/tinystories-f146
+```
+
+Open `~/data/research/2026-12-30-recsa/index.html` directly. The ZIP
+includes this file, both CSV exports and a SHA-256 manifest. Override
+`--cache`, `--data` or `--output` when needed. The data argument
+points to the folder containing the `exp_*` entries. The default set
+of reports comes from the study's evidence list. For a running study,
+`--ids` accepts explicit experiment numbers whose tags have been pushed.
+The core measurements require F423, F429, F431, F435, F438, F441, F444
+and F445. The F257 tokenizer, F228 and F242 probes and their TinyStories
+source are also required for the prompt excerpts.
+
+Each report and its plan must match the experiment tag. We require
+matching run and verification digests. The browser reconstructs the
+strict decisions from each pair's actual log probabilities and checks
+the totals against the corresponding reported scores. Opening a report
+or a local archive path uses no network. Code links refer to GitHub.
+
+To exercise filters, lengths, choice controls, reports and narrow
+screens, use Node with Playwright and Chromium installed. Optionally
+pass an existing screenshot folder as a second argument.
+
+```sh
+node llm-fundamentals/dev/recsa_browser/check.cjs ~/data/research/2026-12-30-recsa
+```
