@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 349 experiments listed. [F00335](00335-subword-multistep/README.md). Generated leaf similarity rose from 0.445 to 0.937, and similarity to the wrong sibling rose too. Recovered subwords fell to 68.52%.
+**State (2026-12-30)** · 350 experiments listed. [F00335](00335-subword-multistep/README.md). Generated leaf similarity rose from 0.445 to 0.937, and similarity to the wrong sibling rose too. Recovered subwords fell to 68.52%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -523,6 +523,7 @@ pip install torch numpy
 | [00346-subword-fourbits](./00346-subword-fourbits/) | Planned | Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes? |
 | [00347-subword-entry](./00347-subword-entry/) | Planned | Can three rounds of protected entry recover five points of late recall with at most one point of overall loss? |
 | [00348-subword-gap](./00348-subword-gap/) | Planned | Can the observed suffix choose a useful earlier story record even across 32 missing IDs? |
+| [00349-subword-votes](./00349-subword-votes/) | Planned | Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

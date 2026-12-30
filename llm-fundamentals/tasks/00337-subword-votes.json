@@ -1,0 +1,85 @@
+{
+  "id": "subword-votes",
+  "plan": "llm-fundamentals/tasks/00337-subword-votes.md",
+  "plan_sha256": "f6d2ba90b530a85f99ae02f5fde8695a456883847fbdc5e14c8dd332693f291d",
+  "setup": "Use the next IDs of frozen F339 retrieval neighbors to interpolate the F258 reader on separate F342 stories. Choose or reject each mixture on the 512-story pilot.",
+  "claim": "Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Bind the F258 reader, Synopsis tree, codec, packet index and F342 queries."
+    },
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 98304,
+      "reason": "Check every source, following ID and packed address."
+    },
+    {
+      "metric": "errors",
+      "group": "distinct",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8704,
+      "reason": "Require canonical separation of store, pilot and report documents and check observed contexts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Match frozen pilot loss and test target alignment."
+    },
+    {
+      "metric": "errors",
+      "group": "neighbors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check top neighbors with exact stored queries and damaged votes."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Match the F339 directed paths and compact scores."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Alter later IDs and require identical first forecast and search key."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Record all four target positions per pilot story and freeze the mixture choices."
+    },
+    {
+      "metric": "errors",
+      "group": "controls",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify ties, backoff, endpoints, weight rejection and decision thresholds."
+    }
+  ]
+}

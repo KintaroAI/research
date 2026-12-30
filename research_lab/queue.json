@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-votes",
+    "track": "integration",
+    "title": "Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?",
+    "hypothesis": "Test whether archived continuations can improve frozen next-token probabilities without prompting.",
+    "test": "Use the next IDs of frozen F339 retrieval neighbors to interpolate the F258 reader on separate F342 stories. Choose or reject each mixture on the 512-story pilot.",
+    "prerequisite": "Require observed prefixes alone, independent pilot and full-scan references.",
+    "stop": "Check held-out likelihood against a model alone, literal matching and shuffled continuations.",
+    "cost": "Frozen inference on GPU0, CPU lookups",
+    "evidence": [
+      "F339",
+      "F342"
+    ]
+  },
+  {
     "id": "subword-gap",
     "track": "integration",
     "title": "Can the observed suffix choose a useful earlier story record even across 32 missing IDs?",
