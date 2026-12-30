@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F356](llm-fundamentals/00356-subword-carriage/README.md) · Does the average search key from a reopened root still expose the inserted noun category?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F353](llm-fundamentals/00353-subword-placement/README.md) · Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly.
+[F352](llm-fundamentals/00352-subword-storybank/README.md) · Among 6,144 passages, guarded tree retrieval saved 0.01038 bits per ID when the true record was present and cost 0.00019 when absent. Forced insertion hurt.
 
-Check category structure after additional merges and at recovered children. Test how search gains transfer to actual language modeling.
+Test selective retrieval beyond one gap size. Check directional assignment and what word grouping survives larger recursive merges.
 
 Open work in `/tmp/tree2-1230`
 
-[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F352](llm-fundamentals/00352-subword-storybank/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md)
-[F355](llm-fundamentals/00355-subword-hidden/README.md)
+[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md) · [F355](llm-fundamentals/00355-subword-hidden/README.md)
+[F356](llm-fundamentals/00356-subword-carriage/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

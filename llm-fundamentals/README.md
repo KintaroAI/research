@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 357 experiments listed. [F00353](00353-subword-placement/README.md). True-pair training exposed category structure at the projected key. The underlying message had less visible grouping, yet retained every Paired passage.
+**State (2026-12-30)** · 357 experiments listed. [F00352](00352-subword-storybank/README.md). At 6,144 passages the grouped tree put the source in four finalists 27.71% of the time. Accepting only when the observed text improved saved 0.01038 bits per ID when present.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -526,7 +526,7 @@ pip install torch numpy
 | [00349-subword-votes](./00349-subword-votes/) | Negative | Adding neighbors’ next-token votes hurt across all four lookups. The pilot chose the unchanged reader for every one. |
 | [00350-subword-grouping](./00350-subword-grouping/) | Positive | Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong. |
 | [00351-subword-origin](./00351-subword-origin/) | Positive | Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%. |
-| [00352-subword-storybank](./00352-subword-storybank/) | Planned | Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing? |
+| [00352-subword-storybank](./00352-subword-storybank/) | Positive | Among 6,144 passages, guarded tree retrieval saved 0.01038 bits per ID when the true record was present and cost 0.00019 when absent. Forced insertion hurt. |
 | [00353-subword-placement](./00353-subword-placement/) | Positive | Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly. |
 | [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
 | [00355-subword-hidden](./00355-subword-hidden/) | Planned | Can predictive hidden keys save 0.005 bits per ID over the fixed reader and beat shuffled continuations? |

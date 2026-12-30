@@ -2539,7 +2539,7 @@ per target than the selected two read via Eight.
 
 [F349] tested next-ID votes from ten neighbors with the same last 16 subwords as the reader. All pilot mixtures selected zero. Even a 1% weight cost 0.01249 bits for the 48-byte key, 0.01228 for the continuous key and 0.00294 for literal matches. Only the literal match beat its label shuffle reliably.
 
-[F352] will compare bounded search and reranking with full lookup on interrupted stories.
+[F352] compared the same 4,096 interrupted stories with their source present or missing. At 6,144 records, grouping by signs put the right one in the first four 27.71% of the time versus 6.81% by order. Requiring a log₂(bank size) gain on the last 64 observed IDs before insertion saved 0.01038 bits per ID when present and cost 0.00019 when absent.
 
 [F355] will Test the frozen reader’s hidden states as keys for next-ID votes.
 

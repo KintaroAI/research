@@ -2136,3 +2136,8 @@ Keep the list of nouns fixed. Withhold categories from grouping and compare matc
 
 **30 December 2026.** [F351](llm-fundamentals/00351-subword-origin/README.md)
 Many occurrences from the same domain let simple counts reveal categories. A coherent tree of averaged natural responses alone does not demonstrate a learned lexicon.
+
+## Require evidence before reading from a large tree
+
+**30 December 2026.** [F352](llm-fundamentals/00352-subword-storybank/README.md)
+found that the best of four retrieved passages can still be harmful among 6,144. Require an observed-prefix test against no insertion and check both source-present and source-missing cases. Report extra reader work separately from index comparisons.
