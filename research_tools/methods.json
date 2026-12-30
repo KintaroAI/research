@@ -2293,9 +2293,9 @@
     ],
     "inputs": "Matched 64-ID passages and a reader that already copies short spans. Replace a few distinct positions with uniform IDs on both sides of training.",
     "outputs": "Whole clean passage accuracy and natural and synthetic tests of individual vocabulary entries.",
-    "evidence": "F296 one replacement left 274 primary vocabulary losses. F314 four and eight eliminated them, reaching 80.52% and 89.99% exact passages. F321 repeated the effect from 55.37% to 91.02% exact. F324 At 64 IDs, random replacements preserved short messages, with 351 of 512 long passages restored when keeping four such roots versus only 57 for plain continuation. F343 At fixed 1,024 bytes per 256 subwords two eight-bit messages gained 22.71 points. Four 64s at four bits recovered more rare types. F335 Intermediate generated messages looked substantially closer to their intended leaves after direct supervision. F346 Training at the deployed precision exceeded the previous 91.68% at the same cost and retained 276 of 512 entire passages with substitutions. F357 Practicing at deployment precision made a 50.44-point difference to retained IDs at three bits. F367 Shortening the compressed span helped both matched comparisons, especially on rare IDs. F396 One update preserved 1,844 of 1,870 correct old reads and repaired 76. Touching 32-ID order reached 50.38% versus 49.01% for plain live training and 38.16% for a frozen tree.",
+    "evidence": "F296 one replacement left 274 primary vocabulary losses. F314 four and eight eliminated them, reaching 80.52% and 89.99% exact passages. F321 repeated the effect from 55.37% to 91.02% exact. F324 At 64 IDs, random replacements preserved short messages, with 351 of 512 long passages restored when keeping four such roots versus only 57 for plain continuation. F343 At fixed 1,024 bytes per 256 subwords two eight-bit messages gained 22.71 points. Four 64s at four bits recovered more rare types. F335 Intermediate generated messages looked substantially closer to their intended leaves after direct supervision. F346 Training at the deployed precision exceeded the previous 91.68% at the same cost and retained 276 of 512 entire passages with substitutions. F357 Practicing at deployment precision made a 50.44-point difference to retained IDs at three bits. F367 Shortening the compressed span helped both matched comparisons, especially on rare IDs. F396 One update preserved 1,844 of 1,870 correct old reads and repaired 76. Touching 32-ID order reached 50.38% versus 49.01% for plain live training and 38.16% for a frozen tree. F403 First broke just 19 of 1,920 previously readable old messages as ordering improved. It also read 1,914 intermediate and 1,949 fresh roots.",
     "limits": "An old recording can become unreadable even if every target remains writable. Gains can reflect frequency, missing context or an easier route to copying.",
-    "next": "Test whether practicing with just the latest writer can preserve all older archive formats through successive updates.",
+    "next": "Compare equal practice divided between both frozen writers with keeping only the original format.",
     "related": {
       "reading-messages-after-the-writer-changes": "Test old packets as well as new ones.",
       "testing-who-did-what-to-whom": "Measure roles separately."
@@ -2312,7 +2312,8 @@
       "F346": "The new readers recovered just 3.47–3.50% of IDs from earlier writers. The procedure improves new recordings without preserving old ones.",
       "F357": "Two 128s missed 90% at both budgets. F319 reached 86.78% at 384 bytes on four shorter messages. Huffman recovered every ID using 291.04 bytes on average.",
       "F367": "Recovery missed the 90% and 95% targets. Historical short models did better, and a lossless table code still costs less.",
-      "F396": "Practice lost 26 old reads and 1.39 points on gapped parent order relative to ordinary two-level training. It needs another tree, extra compute and 1,024 bytes per 64 IDs. The test covers one update."
+      "F396": "Practice lost 26 old reads and 1.39 points on gapped parent order relative to ordinary two-level training. It needs another tree, extra compute and 1,024 bytes per 64 IDs. The test covers one update.",
+      "F403": "Latest broke 199 correct oldest reads. It beat First by 1.03 points on intermediate roots. Two extensions of the same corpus cannot establish long-term retention."
     },
     "code": [
       "llm-fundamentals/dev/subword_dose.py:prepared",
@@ -2338,7 +2339,9 @@
       "llm-fundamentals/dev/bitdepth_wire.py",
       "llm-fundamentals/dev/subword_shortbits.py",
       "llm-fundamentals/dev/subword_stableforecast.py",
-      "llm-fundamentals/dev/stableforecast_loss.py"
+      "llm-fundamentals/dev/stableforecast_loss.py",
+      "llm-fundamentals/dev/subword_generations.py",
+      "llm-fundamentals/dev/generation_probe.py"
     ]
   },
   "reading-messages-after-the-writer-changes": {

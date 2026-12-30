@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00412 · At 382 scores grouped search retained 41.35% of dense correct answers. With 1,182 scores it reached 69.83%. Both exceeded arrival order. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00403 · Practicing with just the latest writer broke 199 of 1,920 previously readable oldest records. Keeping the original writer broke 19, repaired 45 and preserved the middle archive as well. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -616,6 +616,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F413](00413-subword-freshnames/README.md) Rebuild a disjoint open panel and bank. Freeze the search rule and repeat the protected fallback comparison with paired edits.
 
 [F412](00412-subword-packetbeam/README.md) Replace a full key scan with a balanced grouped or chronological beam. Compare 65,536 routes with child scoring and one decoded answer.
+
+[F403](00403-subword-generations/README.md) Continue forecast training with an extra read of each current example, using a frozen writer from either the original or most recent generation.
 
 ## Build & Test Commands
 

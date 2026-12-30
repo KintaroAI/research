@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 415 experiments listed. [F00412](00412-subword-packetbeam/README.md). At 382 scores grouped search retained 41.35% of dense correct answers. With 1,182 scores it reached 69.83%. Both exceeded arrival order.
+**State (2026-12-30)** · 415 experiments listed. [F00403](00403-subword-generations/README.md). Practicing with just the latest writer broke 199 of 1,920 previously readable oldest records. Keeping the original writer broke 19, repaired 45 and preserved the middle archive as well.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -577,7 +577,7 @@ pip install torch numpy
 | [00400-subword-backtrack](./00400-subword-backtrack/) | Negative on names | Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They gained 46 distant wins and one nearby but gave up 110 near wins relative to the recent window. |
 | [00401-subword-weightupdate](./00401-subword-weightupdate/) | Negative on universal gain | A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates. |
 | [00402-subword-pinned](./00402-subword-pinned/) | Passed earlier order | Given the latest 16 subwords, ordering the other seven pieces saved .07425 bits per target, 71.15% of the remaining opportunity. Walking greedily got 66.03% of that saving. |
-| [00403-subword-generations](./00403-subword-generations/) | Planned | Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions? |
+| [00403-subword-generations](./00403-subword-generations/) | Latest failed, First passed | The original writer read 1,946 of 2,048 oldest records against 1,757 when protecting the latest. Touching 32-ID order reached 58.25% and 58.03%. |
 | [00404-subword-protected](./00404-subword-protected/) | Negative on matched cases | Protecting 160 subwords retained all 116 near wins and added 28 distant wins. Just 8 repeated the earlier 46. Literal lookup added 29. |
 | [00405-subword-bankread](./00405-subword-bankread/) | Passed shortlist | With all 16,384 halves in competition, first choice found 25.29%, top 16 found 61.53%. Correct location plus complete answer fell to 5.55%. |
 | [00406-subword-keydrift](./00406-subword-keydrift/) | Negative on old keys | Practice read 1,920 old records exactly but retrieval fell from 24.80% to 11.58%. Rebuilding the keys from those roots restored 39.38%, near 39.51% from fresh originals. |

@@ -2235,7 +2235,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F396] kept old messages readable while learning forecasts at two resolutions. The old writer encoded current text for the changing decoder. Complete old reads rose from zero to 1,920 of 2,048.
 
-[F403] will test whether one snapshot preserves three consecutive message formats when prediction learning continues.
+[F403] found that protecting the original format for a second extension kept 1,946 of 2,048 oldest records readable. Protecting only the latest kept 1,757 despite 99.742% ID accuracy.
 
 [F411] will test two frozen snapshots at one practice root per current example.
 
