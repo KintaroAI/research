@@ -2241,6 +2241,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F411] recovered 185 more original records than latest-only practice and 17 more intermediate records than original-only. The two frozen writers split each batch, keeping one practice loss per input.
 
+[F417] will test saved and refreshed keys with two older archives after two learning phases.
+
 ### Reading messages after the writer changes
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
@@ -4730,7 +4732,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1060 numbered reports**. The 515 recent records include replications,
+As of 2026-12-30 the toolbox links all **1061 numbered reports**. The 516 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4738,7 +4740,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 417 | [F22]–[F416] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 418 | [F22]–[F417] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5321,6 +5323,7 @@ Run `./research check` after editing.
 [F414]: llm-fundamentals/00414-subword-indexbits/README.md
 [F415]: llm-fundamentals/00415-recsa-pool/README.md
 [F416]: llm-fundamentals/00416-subword-twotrees/README.md
+[F417]: llm-fundamentals/00417-subword-vintages/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

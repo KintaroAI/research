@@ -1,0 +1,77 @@
+{
+  "id": "subword-vintages",
+  "plan": "llm-fundamentals/tasks/00405-subword-vintages.md",
+  "plan_sha256": "d9c7c80893ba7dca61d13357aa3b332441b5cf7c91c71bd105e905a87099f052",
+  "setup": "Use literal open quotes to search both earlier indexes with First, Latest and Pair. Compare direct use, full reindexing from immutable roots and a reference given the original text.",
+  "claim": "Does practice with both old writers preserve search as well as reading after the second change?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Match F257 report passages and two 1,024-record banks."
+    },
+    {
+      "metric": "errors",
+      "group": "versions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check weights and frozen state against verified F354, F396, F403 and F411 reports."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Reproduce five initial and first-continuation ranking controls from F406."
+    },
+    {
+      "metric": "errors",
+      "group": "roots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Replay current roots and reads of both archived generations for all three continuations."
+    },
+    {
+      "metric": "errors",
+      "group": "quotes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Verify independent projected quotes and ignore altered neighbors."
+    },
+    {
+      "metric": "errors",
+      "group": "refresh",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1700,
+      "reason": "Require identical current projections for each intact read for every continuation and writing date."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "allocation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check both directions of the 512 plus 512 mixed assignments."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Exercise ranks, ties, ambiguity, eligibility and threshold branches."
+    }
+  ]
+}
