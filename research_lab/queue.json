@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-indexbits",
+    "track": "integration",
+    "title": "Can a four-bit tree index save 70% of index bytes and keep 80% of useful context gain with at most five points of lost coverage?",
+    "hypothesis": "Reduce the storage cost of both search keys and internal nodes while preserving a lossless payload.",
+    "test": "Hold F386 grouping fixed and F408 text exact. Pack leaf and node vectors to four or two bits per coordinate, then search and score predicted text.",
+    "prerequisite": "Require Full to reproduce F386 search and F408 predictions.",
+    "stop": "Cut 70% of index bytes and keep 80% of savings within five points of full coverage, with safe missing trials.",
+    "cost": "Frozen inference over 7680 queries with three stored precisions.",
+    "evidence": [
+      "F386",
+      "F392",
+      "F408"
+    ]
+  },
+  {
     "id": "subword-freshnames",
     "track": "integration",
     "title": "Does F407 keep at least 111/116 of new Recent wins and half the older successes, gaining at least five points over Recent?",

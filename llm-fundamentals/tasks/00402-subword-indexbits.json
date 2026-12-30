@@ -1,0 +1,69 @@
+{
+  "id": "subword-indexbits",
+  "plan": "llm-fundamentals/tasks/00402-subword-indexbits.md",
+  "plan_sha256": "dde7bd7f35c74aa713e0c676fd1051a916a5a0fd22c927d59d51b3baf74ea4c6",
+  "setup": "Hold F386 grouping fixed and F408 text exact. Pack leaf and node vectors to four or two bits per coordinate, then search and score predicted text.",
+  "claim": "Can a four-bit tree index save 70% of index bytes and keep 80% of useful context gain with at most five points of lost coverage?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F386 and F408 scoring inputs and decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "banks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49152,
+      "reason": "Qualify stored keys on both layouts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "full",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Match F386 paths, ranks and exact F408 choices and mixtures."
+    },
+    {
+      "metric": "errors",
+      "group": "pack",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm packed bytes, extreme bins and independent unpacking."
+    },
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Open every leaf and compare ranks with a full scan."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "tie",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Repeated vectors and candidate order."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Coverage, cost, present and missing thresholds."
+    }
+  ]
+}
