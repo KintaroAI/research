@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00411 · Dividing current examples between both frozen writers raised oldest reads by 9.03 points over latest-only practice. It gained 0.83 points on intermediate roots over original-only. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00417 · In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -622,6 +622,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F414](00414-subword-indexbits/README.md) Round and pack both levels of the grouped index. Keep queries and stored text exact, then price two competing views on identical stories.
 
 [F411](00411-subword-pairpractice/README.md) Keep one practice root per current input. Use the original writer for one half of a random batch and the latest writer for the other.
+
+[F417](00417-subword-vintages/README.md) Swap the dates of even and odd records so each passage appears in both formats. Compare age bias, retrieval and exact reads on identical mixed banks.
 
 ## Build & Test Commands
 

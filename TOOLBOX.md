@@ -1868,9 +1868,9 @@ summaries restored chance. For one digit, Dense went from a perfect
 pilot to 50% on the first main start. This stopped that comparison.
 [Inspect the per-digit errors](/home/user/data/research/llm-fundamentals/exp_00147/001_typed_cue/comparison.html).
 
-[F415] will test learned and mean keys at equal recursive attention budgets in the same small frozen Transformer.
-
 ### Searching a tree of past tokens
+
+[F415] will test learned and mean keys at equal recursive attention budgets in the same small frozen Transformer.
 
 [Study and reproduction](FOLD_STUDY.md) · [Inspect a query](/home/user/data/research/2026-12-29-fold/index.html)
 · [Offline guide with sources](/home/user/data/research/2026-12-29-fold.zip)
@@ -2241,9 +2241,9 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F411] recovered 185 more original records than latest-only practice and 17 more intermediate records than original-only. The two frozen writers split each batch, keeping one practice loss per input.
 
-[F417] will test saved and refreshed keys with two older archives after two learning phases.
-
 ### Reading messages after the writer changes
+
+[F417] found zero of 8,192 original targets first in mixed banks despite 1,942 of 2,048 exact reads by address. Rebuilding all keys from the two old formats restored 45.02% on original targets against 45.14% from current text.
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
 
@@ -2463,9 +2463,9 @@ substitutions raised ordinary role selection from 67.90% to 78.07%
 with a refitted readout. The old readout got 50.85%. Two queries
 with a one-to-one constraint got 99.77%, a different task.
 
-[F416] will compare time, similarity, both and a scrambled second tree at identical search and reading budgets.
-
 ### Training a search key on paired text
+
+[F416] will compare time, similarity, both and a scrambled second tree at identical search and reading budgets.
 
 [Study](SUBWORD_STUDY.md#training-a-search-key-on-paired-text) · Teacher-written synopses and curated pairs supply information unavailable on a raw stream.
 
@@ -2566,9 +2566,9 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F339] scaled grouped search to 98,304 ordinary TinyStories passages. At 430 vector scores per query it recovered 72.34% of the flat top ten, versus 10.68% in source order. Width 64 recovered 89.74% with 1,470 scores. Stored parents cost 67.1 MB versus 4.72 MB of addresses. Matching a reference neighborhood does not imply useful prediction.
 
-[F418] will compare messages from frozen trees using the same two-position adapter into a separate language model.
-
 ### Reading compressed history for prediction
+
+[F418] will compare messages from frozen trees using the same two-position adapter into a separate language model.
 
 [Study](SUBWORD_STUDY.md#reading-compressed-history-for-prediction) · Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.
 

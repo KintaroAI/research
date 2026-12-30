@@ -17,22 +17,6 @@
     ]
   },
   {
-    "id": "subword-vintages",
-    "track": "integration",
-    "title": "Does practice with both old writers preserve search as well as reading after the second change?",
-    "hypothesis": "Test saved and refreshed keys with two older archives after two learning phases.",
-    "test": "Use literal open quotes to search both earlier indexes with First, Latest and Pair. Compare direct use, full reindexing from immutable roots and a reference given the original text.",
-    "prerequisite": "Replay F406 rankings and match F403 and F411 read arrays.",
-    "stop": "On both dates keep stored keys within five points or refresh from roots to within two points of current text.",
-    "cost": "Three frozen readers on one RTX 3090.",
-    "evidence": [
-      "F403",
-      "F406",
-      "F409",
-      "F411"
-    ]
-  },
-  {
     "id": "subword-twotrees",
     "track": "integration",
     "title": "Can two trees save another 0.001 bits per subword at the same search and reading budget?",

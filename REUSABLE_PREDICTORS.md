@@ -12,20 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F418](llm-fundamentals/00418-subword-bridge/README.md) · Predictive training makes a writer's summary more useful to a separate frozen language model.
+**30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
+[F417](llm-fundamentals/00417-subword-vintages/README.md) · After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text.
 
-[F417](llm-fundamentals/00417-subword-vintages/README.md) · Does practice with both old writers preserve search as well as reading after the second change?
+Compare scores within dates before merging their rankings. Keep the same candidate keys and measure old and newer targets separately.
 
-[F416](llm-fundamentals/00416-subword-twotrees/README.md) · Can two trees save another 0.001 bits per subword at the same search and reading budget?
+Open work in `/tmp/recsa-1230`
 
-[F415](llm-fundamentals/00415-recsa-pool/README.md) · Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help?
+[F415](llm-fundamentals/00415-recsa-pool/README.md) · [F416](llm-fundamentals/00416-subword-twotrees/README.md) · [F418](llm-fundamentals/00418-subword-bridge/README.md)
 
-**30 December · [Recursive attention study](RECSA_STUDY.md), until 22:02 Chicago.**
-Start with a small RecSA reader and controls on F258. Compare chronological,
-content and combined passage indexes at fixed work, then check search
-after two updates and transfer of messages to another Transformer.
-[Future ideas](LEARNED_SUMMARIES.md#keeping-old-summaries-useful-as-the-model-learns)
-cover migration and stable IDs. Open probes only.
+Keep the closed exam sealed. Count positions and bits separately.
 
 ## Earlier tree memory results
 

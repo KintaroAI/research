@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 419 experiments listed. [F00411](00411-subword-pairpractice/README.md). Dividing current examples between both frozen writers raised oldest reads by 9.03 points over latest-only practice. It gained 0.83 points on intermediate roots over original-only.
+**State (2026-12-30)** · 419 experiments listed. [F00417](00417-subword-vintages/README.md). In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -591,7 +591,7 @@ pip install torch numpy
 | [00414-subword-indexbits](./00414-subword-indexbits/) | Both passed | Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain. |
 | [00415-recsa-pool](./00415-recsa-pool/) | Planned | Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help? |
 | [00416-subword-twotrees](./00416-subword-twotrees/) | Planned | Can two trees save another 0.001 bits per subword at the same search and reading budget? |
-| [00417-subword-vintages](./00417-subword-vintages/) | Planned | Does practice with both old writers preserve search as well as reading after the second change? |
+| [00417-subword-vintages](./00417-subword-vintages/) | Saved failed, refresh passed | After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text. |
 | [00418-subword-bridge](./00418-subword-bridge/) | Planned | Predictive training makes a writer's summary more useful to a separate frozen language model. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
