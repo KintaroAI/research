@@ -1,0 +1,69 @@
+{
+  "id": "recsa-locate",
+  "plan": "llm-fundamentals/tasks/00429-recsa-locate.md",
+  "plan_sha256": "732de6edffa0266e7c97158f26b0405edb466a93d6a524f0dd2b1eb4985cc1e3",
+  "setup": "Train a locator from natural repetitions to choose a single old name group from visible context and open it in the frozen tree.",
+  "claim": "Can content-directed opening yield 15 interrupted wins without erasing nearby use?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind frozen F420, F431 and F438."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 135168,
+      "reason": "Check distinct examples and separation, with pilot reproduction."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify identical swap inputs and hidden answer isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Replay free and forced F438 interventions."
+    },
+    {
+      "metric": "errors",
+      "group": "update",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Verify gradients, constants and schedule."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "ranking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify known relative addresses and smoothing."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify retention thresholds and paired comparisons."
+    }
+  ]
+}

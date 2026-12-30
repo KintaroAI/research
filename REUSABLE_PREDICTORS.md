@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F441](llm-fundamentals/00441-recsa-locate/README.md) · Can content-directed opening yield 15 interrupted wins without erasing nearby use?
+
 [F440](llm-fundamentals/00440-subword-courier/README.md) · The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction.
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

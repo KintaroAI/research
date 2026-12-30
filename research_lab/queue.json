@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-locate",
+    "track": "integration",
+    "title": "Can content-directed opening yield 15 interrupted wins without erasing nearby use?",
+    "hypothesis": "Locate a single earlier name from masked nearby context, without access to the edited position.",
+    "test": "Train a locator from natural repetitions to choose a single old name group from visible context and open it in the frozen tree.",
+    "prerequisite": "Verify matched addresses, answer isolation and the fixed F438 intervention.",
+    "stop": "Win at least 15 interrupted pairs and retain 90% of nearby wins.",
+    "cost": "8,192 locator updates and frozen scoring on GPU 0.",
+    "evidence": [
+      "F438",
+      "F431",
+      "F420"
+    ]
+  },
+  {
     "id": "subword-courier",
     "track": "integration",
     "title": "The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction.",

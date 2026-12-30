@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F441] will locate a single earlier name from masked nearby context, without access to the edited position.
+
 [F438] will force the right name group to open at the answer, against a neighbor and free competition.
 
 [F435] will train on identical sets of 67 million targets at two sequence lengths to test recovery after interruptions.
@@ -4778,7 +4780,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1084 numbered reports**. The 539 recent records include replications,
+As of 2026-12-30 the toolbox links all **1085 numbered reports**. The 540 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4786,7 +4788,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 441 | [F22]–[F440] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 442 | [F22]–[F441] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5393,6 +5395,7 @@ Run `./research check` after editing.
 [F438]: llm-fundamentals/00438-recsa-force/README.md
 [F439]: llm-fundamentals/00439-subword-timefold/README.md
 [F440]: llm-fundamentals/00440-subword-courier/README.md
+[F441]: llm-fundamentals/00441-recsa-locate/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
