@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 335 experiments listed. [F00327](00327-subword-sibling/README.md). Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%.
+**State (2026-12-30)** · 336 experiments listed. [F00327](00327-subword-sibling/README.md). Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -509,6 +509,7 @@ pip install torch numpy
 | [00332-subword-align](./00332-subword-align/) | Planned | Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages? |
 | [00333-subword-wordindex](./00333-subword-wordindex/) | Planned | Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases? |
 | [00334-subword-signatures](./00334-subword-signatures/) | Planned | Can a small set of F326 symbols transfer more selectively across words than a single ID? |
+| [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

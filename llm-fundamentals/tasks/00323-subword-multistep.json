@@ -1,0 +1,165 @@
+{
+  "id": "subword-multistep",
+  "plan": "llm-fundamentals/tasks/00323-subword-multistep.md",
+  "plan_sha256": "55b00a82d701b4d671956152d88ea1601fca5134b2357e3bd24de939f45c4a99",
+  "setup": "F324 scheduled continuation with half of the child loss allocated to free multi-step descents at unchanged message size.",
+  "claim": "Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind all open ID splits."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match the original F314 levels on the same device."
+    },
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check the overlapping original 64-ID rows."
+    },
+    {
+      "metric": "errors",
+      "group": "quarters",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Validate exact replacement count per quarter and plain source integrity."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 480000,
+      "reason": "Use F279 starts and rates."
+    },
+    {
+      "metric": "errors",
+      "group": "unique",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Distinct held passages."
+    },
+    {
+      "metric": "errors",
+      "group": "common",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Top-100 positions."
+    },
+    {
+      "metric": "errors",
+      "group": "tail",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Other token positions."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Replay the matched F324 reference predictions and writes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "No changed suffix can alter an earlier subtree."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Source erasure and donor replacement at each depth."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Ordered oracles and mismatched siblings."
+    },
+    {
+      "metric": "errors",
+      "group": "detachment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "No training target gradients and a changed loss on the wrong child."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Recover FP16 packets exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "loss",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check sampled and standalone descent losses."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Deepest loss reaches the writer through every edge."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Fresh moments and zero and positive rates."
+    },
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 15,
+      "reason": "Every depth pair agrees with an independent expansion."
+    },
+    {
+      "metric": "errors",
+      "group": "weighting",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Recover the direct-only control by disabling longer targets."
+    }
+  ]
+}

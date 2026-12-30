@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-multistep",
+    "track": "integration",
+    "title": "Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone?",
+    "hypothesis": "Test a multi-step prediction target through the deep tree and compare the price of storing both children.",
+    "test": "F324 scheduled continuation with half of the child loss allocated to free multi-step descents at unchanged message size.",
+    "prerequisite": "Require verified 256-token reference and the stronger F324 checkpoint schedule.",
+    "stop": "Improve 256-token accuracy by two points at unchanged root cost and retain the shorter reads.",
+    "cost": "One paired 60,000-step training continuation on the 4090.",
+    "evidence": [
+      "F324",
+      "F279"
+    ]
+  },
+  {
     "id": "subword-signatures",
     "track": "integration",
     "title": "Can a small set of F326 symbols transfer more selectively across words than a single ID?",
