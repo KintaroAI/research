@@ -1,0 +1,85 @@
+{
+  "id": "subword-integrity",
+  "plan": "llm-fundamentals/tasks/00280-subword-integrity.md",
+  "plan_sha256": "03a4d3b658579bdce6db8ef41fe4319256da8cf0703a94e8eff65f8b48ed33df",
+  "setup": "Compare all 10,000 IDs in four contexts and eight positions across F259, F263 and F279, then open real story packets through the available depths.",
+  "claim": "Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind the paired checkpoint families to F257."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 320000,
+      "reason": "All 10,000 inserted IDs at eight positions across four carriers."
+    },
+    {
+      "metric": "errors",
+      "group": "natural",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7808,
+      "reason": "First occurrences in full report blocks with separate Kate controls."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Perfect, constant, first and last marker controls."
+    },
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Replay archived leaves and the F279 depth openings."
+    },
+    {
+      "metric": "errors",
+      "group": "permutation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Erased sources and changed packet addresses."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Correct hit counts, bands and edges."
+    },
+    {
+      "metric": "errors",
+      "group": "boundaries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Positive, negative and inconclusive verdicts."
+    },
+    {
+      "metric": "errors",
+      "group": "embeddings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10000,
+      "reason": "Tied input and output table identity and shape."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F292](llm-fundamentals/00292-subword-integrity/README.md) · Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F288](llm-fundamentals/00288-subword-edits/README.md) · Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout.
 

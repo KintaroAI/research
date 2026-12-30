@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 292 experiments listed. [F00288](00288-subword-edits/README.md). The F259 readers edited every same-position noun in 2,560 examples. No analogies transferred. Both F263 readers missed Kate throughout.
+**State (2026-12-30)** · 293 experiments listed. [F00288](00288-subword-edits/README.md). The F259 readers edited every same-position noun in 2,560 examples. No analogies transferred. Both F263 readers missed Kate throughout.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -464,6 +464,7 @@ pip install torch numpy
 | [00289-subword-preserve](./00289-subword-preserve/) | Planned | Does restoring active examples while fitting synopsis search preserve both existing and newly written packets? |
 | [00290-subword-neighbors](./00290-subword-neighbors/) | Planned | Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions? |
 | [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
+| [00292-subword-integrity](./00292-subword-integrity/) | Planned | Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
