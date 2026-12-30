@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight?
-
-[F319](llm-fundamentals/00319-subword-tight/README.md) · Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F310](llm-fundamentals/00310-subword-breadth/README.md) · Adjacent reached 26.30% against 12.50% chance across eight word groups. Both selected and reproduced 26.43% exactly.
+[F312](llm-fundamentals/00312-subword-widerate/README.md) · The 48-byte dictionary got 37.63% against 34.90% full and 14.99% counting shared symbols. No exact sentences returned.
 
-F312 and F315 test address costs and simple counts. F314 feeds F316. F318 tests reader drift.
+F315 checks counts. F314 and F316 check vocabulary and roles. F318 tests transfer. F319 and F320 test tighter roots and old leaves.
 
 Open work in `/tmp/subtree-1230`
 
-[F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md) · [F315](llm-fundamentals/00315-subword-countwords/README.md)
-[F316](llm-fundamentals/00316-subword-doseroles/README.md) · [F318](llm-fundamentals/00318-subword-align/README.md)
+[F314](llm-fundamentals/00314-subword-dose/README.md) · [F315](llm-fundamentals/00315-subword-countwords/README.md) · [F316](llm-fundamentals/00316-subword-doseroles/README.md)
+[F318](llm-fundamentals/00318-subword-align/README.md) · [F319](llm-fundamentals/00319-subword-tight/README.md) · [F320](llm-fundamentals/00320-subword-tworeaders/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2375,7 +2375,10 @@ joint selection and exact text using the same stored root.
 51.26% exact and Mean 96.91%. The 64- and 256-ID passages
 had zero full matches. Count lost perfect answers alongside gains.
 
-[F312] will measure eight-way lexical retrieval from a short key, comparing learned fields with random signs and equal-symbol counts.
+[F312] **Test the meaning of short IDs by removing exact matches.**
+48-byte Synopsis scored 37.63% over eight groups. Dropping equal
+fields kept 37.37%. Counting literal matches gave 14.99%. 3 bytes
+kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F313] **Repeat overlap checks after replacement.** Three rounds
 were needed under fixed word and position constraints.

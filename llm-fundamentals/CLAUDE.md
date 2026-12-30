@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00310 · Adjacent gave 26.30% correct grouping against 12.50% chance. Synopsis reached 34.90% but no exact returns. Both got 26.43% jointly. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00312 · The 48-byte Synopsis address scored 37.63% against 34.90% full. Equal symbol counts got 14.99% and excluding matching fields gave 37.37%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -420,6 +420,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F299](00299-subword-adjacent/README.md) removes label and story selection from training while testing four pairs of related animal words.
 
 [F310](00310-subword-breadth/README.md) tests eight-way word matching in unfamiliar excerpts with marker and context interventions.
+
+[F312](00312-subword-widerate/README.md) separates geometry, literal code matches and collisions at three address sizes.
 
 ## Build & Test Commands
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 321 experiments listed. [F00310](00310-subword-breadth/README.md). Adjacent gave 26.30% correct grouping against 12.50% chance. Synopsis reached 34.90% but no exact returns. Both got 26.43% jointly.
+**State (2026-12-30)** · 321 experiments listed. [F00312](00312-subword-widerate/README.md). The 48-byte Synopsis address scored 37.63% against 34.90% full. Equal symbol counts got 14.99% and excluding matching fields gave 37.37%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -484,7 +484,7 @@ pip install torch numpy
 | [00309-subword-categories](./00309-subword-categories/) | Panel rejected | Twenty-five of 768 excerpts from different stories matched 16-ID training windows. The eight-way panel failed before scoring. |
 | [00310-subword-breadth](./00310-subword-breadth/) | Eight-way test passed | Adjacent reached 26.30% against 12.50% chance across eight word groups. Both selected and reproduced 26.43% exactly. |
 | [00311-subword-recheck](./00311-subword-recheck/) | Recount passed | G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions. |
-| [00312-subword-widerate](./00312-subword-widerate/) | Planned | Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap? |
+| [00312-subword-widerate](./00312-subword-widerate/) | Short key passed | The 48-byte dictionary got 37.63% against 34.90% full and 14.99% counting shared symbols. No exact sentences returned. |
 | [00313-subword-filtered](./00313-subword-filtered/) | Panel qualified | Excluding exact matches and resampling found another two matches, then one, then zero. All 768 excerpts qualified for eight-way search. |
 | [00314-subword-dose](./00314-subword-dose/) | Planned | Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution? |
 | [00315-subword-countwords](./00315-subword-countwords/) | Planned | Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key? |
