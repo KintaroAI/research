@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F354](llm-fundamentals/00354-subword-relative/README.md) · Separate past and future projections raised independent direction accuracy from 56.14% to 86.93%. Joint assignment reached 92.14%, versus 52.97% using the wrong visible passage.
+[F358](llm-fundamentals/00358-subword-actions/README.md) · The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%.
 
-Check generalization to unordered pieces in F359. Test separate search and forecast projections against the word lookup penalty.
+Test whether contextual search distinguishes meanings of a single spelling. Verify the key predicted directly from a parent in F361.
 
 Open work in `/tmp/tree2-1230`
 
-[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F358](llm-fundamentals/00358-subword-actions/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md)
-[F360](llm-fundamentals/00360-subword-longrecall/README.md) · [F361](llm-fundamentals/00361-subword-shortcut/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md)
+[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md) · [F360](llm-fundamentals/00360-subword-longrecall/README.md)
+[F361](llm-fundamentals/00361-subword-shortcut/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

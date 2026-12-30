@@ -2359,7 +2359,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F356] extended [F353] to a 64-subword message. The average of four keys from reconstructed children gave .4935 noun purity and 62.50% opposite-set hits. Applying the same projection to the parent gave .3234 and 45.31%. The relevant piece survived intact in 95.20%.
 
-[F358] will Test F353 word grouping on held-out passages with new verb and adjective markers.
+[F358] expanded [F353] to 3,072 fresh contexts for familiar verbs and adjectives. The Paired key reached 46.88% and 70.31% under identical surrounding text. A single natural occurrence gave 23.1% and 20.7%. Subtracting a second read with the word replaced brought that to 37.3% and 47.3%.
 
 [F359] will recover the order of shuffled story fragments using only their summary vectors.
 

@@ -58,21 +58,6 @@
     ]
   },
   {
-    "id": "subword-actions",
-    "track": "integration",
-    "title": "Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences?",
-    "hypothesis": "Test F353 word grouping on held-out passages with new verb and adjective markers.",
-    "test": "Match 64 verbs and 64 adjectives over separate banks of natural and shared contexts. Compare F353 Paired keys with storage, copying, displaced training, masked and lexical controls.",
-    "prerequisite": "Reproduce earlier keys, verify established vocabulary and exclude repeated text.",
-    "stop": "Both vocabularies must clear the matched F353 screen, with single-occurrence and masked controls reported separately.",
-    "cost": "Two fixed panels through three frozen writers.",
-    "evidence": [
-      "F353",
-      "F350",
-      "F351"
-    ]
-  },
-  {
     "id": "subword-bitdepth",
     "track": "integration",
     "title": "Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control?",

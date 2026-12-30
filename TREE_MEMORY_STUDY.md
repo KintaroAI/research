@@ -87,3 +87,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F356](llm-fundamentals/00356-subword-carriage/README.md) · The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words.
 
 * [F354](llm-fundamentals/00354-subword-relative/README.md) · Separate past and future projections raised independent direction accuracy from 56.14% to 86.93%. Joint assignment reached 92.14%, versus 52.97% using the wrong visible passage.
+
+* [F358](llm-fundamentals/00358-subword-actions/README.md) · The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%.

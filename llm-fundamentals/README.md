@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 363 experiments listed. [F00354](00354-subword-relative/README.md). Comparing opposite requests as one assignment reached 78.26%. Separate past and future predictors gave 86.93% independently and 92.14% together. Cross-word lookup weakened.
+**State (2026-12-30)** · 363 experiments listed. [F00358](00358-subword-actions/README.md). Matched-context keys grouped 46.88% of verbs and 70.31% of adjectives in the other set. One natural occurrence gave 23.1% and 20.7%, despite excellent copying.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -532,7 +532,7 @@ pip install torch numpy
 | [00355-subword-hidden](./00355-subword-hidden/) | Negative | The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold. |
 | [00356-subword-carriage](./00356-subword-carriage/) | Positive | The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words. |
 | [00357-subword-bitdepth](./00357-subword-bitdepth/) | Planned | Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control? |
-| [00358-subword-actions](./00358-subword-actions/) | Planned | Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences? |
+| [00358-subword-actions](./00358-subword-actions/) | Positive | The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%. |
 | [00359-subword-ordering](./00359-subword-ordering/) | Planned | Can a tree recover the original order of four pieces from their summary messages? |
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Planned | Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs? |
 | [00361-subword-shortcut](./00361-subword-shortcut/) | Planned | Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search? |

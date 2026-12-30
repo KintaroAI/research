@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00354 · Comparing opposite requests as one assignment reached 78.26%. Separate past and future predictors gave 86.93% independently and 92.14% together. Cross-word lookup weakened. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00358 · Matched-context keys grouped 46.88% of verbs and 70.31% of adjectives in the other set. One natural occurrence gave 23.1% and 20.7%, despite excellent copying. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -506,6 +506,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F356](00356-subword-carriage/README.md) Use make test preflight, run and verify. Compare fixed matched edits and the same 32-ID half with its 64-ID parent.
 
 [F354](00354-subword-relative/README.md) Use make test preflight, run and verify. Compare independent requests, joint assignments and query-free alternatives. Only the extra direction loss is randomized in Noise.
+
+[F358](00358-subword-actions/README.md) Use make test prepare preflight, run and verify. Keep both new word sets and the exact exclusion checks, including historical training sources.
 
 ## Build & Test Commands
 

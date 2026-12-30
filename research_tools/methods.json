@@ -2389,9 +2389,9 @@
     ],
     "inputs": "Different words in unrelated stories, balanced gallery orientation, exact training exclusions and neutral or moved markers.",
     "outputs": "Cross-word retrieval, collision rates, control gaps, lexical counts and per-family choices.",
-    "evidence": "F290 Next picked the right partner in 60.42% of four-way animal choices. F299 raw adjacency got 49.70%. On eight groups F310 Adjacent reached 26.30% against 12.50% chance. F315 simple counts scored 27.86%. F326 16 learned 9-bit symbols found 29.30% against 10.88% after rotating partners. 25.91% included exact return from another payload. F328 Fresh gallery, 27.21% among eight and 28.28% pooled top-ten precision on 372 choices for co-occurrence. F331 On fresh groups 18-byte sets gave 35.27% among eight and 35.94% pooled precision. Dictionary geometry gave 41.41% and 45.77%. F330 One-ID probes on 32 new words gave 26.15% natural, 20.57% identical context. ID 304 mattered for instrument matching. F334 Four learned IDs by consistency gave 38.16% vs one at 26.15%. Full binary and continuous prototypes gave 50.26% and 53.52%. F344 Mixed found the right partner 84.79% against a different record and 72% against a farther alternative on the same side. F340 With a detached prediction head, cross-word lookup beat Mixed by 4.82 and 3.52 points while retaining a 52.94% hidden-partner score. F350 On matched contexts, discrete packet profiles clustered by category above controls with 39.39% purity. Nearest related words in another bank scored 42.19%. F351 On neutral contexts learned profiles gave 52.03% purity compared with 36.64% for initial and 18.90% rotated. F345 Explicit order helped relative to all three controls. Most changed choices were correct. F353 For 64 nouns in matched contexts, the Paired key passed the category screen against both copying and broken pairs. F356 It took no extra address to expose word groups after reopening. Giving the address improved hits to 64.06%. F354 Comparing the forecasts directly raised Ordered to 78.26% even without a refit. Two heads also improved independent decisions by 30.79 points [29.71, 31.82].",
+    "evidence": "F290 Next picked the right partner in 60.42% of four-way animal choices. F299 raw adjacency got 49.70%. On eight groups F310 Adjacent reached 26.30% against 12.50% chance. F315 simple counts scored 27.86%. F326 16 learned 9-bit symbols found 29.30% against 10.88% after rotating partners. 25.91% included exact return from another payload. F328 Fresh gallery, 27.21% among eight and 28.28% pooled top-ten precision on 372 choices for co-occurrence. F331 On fresh groups 18-byte sets gave 35.27% among eight and 35.94% pooled precision. Dictionary geometry gave 41.41% and 45.77%. F330 One-ID probes on 32 new words gave 26.15% natural, 20.57% identical context. ID 304 mattered for instrument matching. F334 Four learned IDs by consistency gave 38.16% vs one at 26.15%. Full binary and continuous prototypes gave 50.26% and 53.52%. F344 Mixed found the right partner 84.79% against a different record and 72% against a farther alternative on the same side. F340 With a detached prediction head, cross-word lookup beat Mixed by 4.82 and 3.52 points while retaining a 52.94% hidden-partner score. F350 On matched contexts, discrete packet profiles clustered by category above controls with 39.39% purity. Nearest related words in another bank scored 42.19%. F351 On neutral contexts learned profiles gave 52.03% purity compared with 36.64% for initial and 18.90% rotated. F345 Explicit order helped relative to all three controls. Most changed choices were correct. F353 For 64 nouns in matched contexts, the Paired key passed the category screen against both copying and broken pairs. F356 It took no extra address to expose word groups after reopening. Giving the address improved hits to 64.06%. F354 Comparing the forecasts directly raised Ordered to 78.26% even without a refit. Two heads also improved independent decisions by 30.79 points [29.71, 31.82]. F358 The projected key passed on both vocabulary panels. Paired restored 98,301 of 98,304 edited pieces.",
     "limits": "Familiar words can give high accuracy without event understanding. Check exact excerpt overlap as well as document overlap.",
-    "next": "Keep the direction-specific prediction heads. Test shuffling and gaps, then isolate the search projection to preserve grouping.",
+    "next": "Control spelling by testing different meanings of the same word in unrelated contexts.",
     "related": {
       "testing-who-did-what-to-whom": "Hold vocabulary fixed and change relations.",
       "searching-and-reopening-compact-records": "Count matches between literal IDs separately from distances."
@@ -2420,7 +2420,8 @@
       "F345": "The two requests usually preferred the same passage. Independent responses missed 60% and both directions were correct only 13.76% of the time.",
       "F353": "The stored message missed the purity and hit-rate targets. Scores average hundreds of contexts and the input table has category information already.",
       "F356": "The same background cancels under averaging over 768 contexts per word. Expanding the parent requires extra work and whole-message accuracy fell to 88.94%.",
-      "F354": "F313 search fell 4.17 points. A position-only mean reached 61.20% on the joint task, and immediate neighbors can reveal order through sentence fragments."
+      "F354": "F313 search fell 4.17 points. A position-only mean reached 61.20% on the joint task, and immediate neighbors can reveal order through sentence fragments.",
+      "F358": "The input table alone gave 59.4% and 54.7%. Word identity and grammatical cues may explain part of the grouping. The raw stored messages failed both screens."
     },
     "code": [
       "llm-fundamentals/dev/subword_adjacent.py:pair",
@@ -2481,7 +2482,10 @@
       "llm-fundamentals/dev/carriage_probe.py",
       "llm-fundamentals/dev/subword_relative.py",
       "llm-fundamentals/dev/relative_heads.py",
-      "llm-fundamentals/dev/relative_probe.py"
+      "llm-fundamentals/dev/relative_probe.py",
+      "llm-fundamentals/dev/subword_actions.py",
+      "llm-fundamentals/dev/action_panel.py",
+      "llm-fundamentals/dev/action_probe.py"
     ]
   },
   "testing-who-did-what-to-whom": {
