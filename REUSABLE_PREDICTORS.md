@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F429](llm-fundamentals/00429-recsa-scale/README.md) · Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F423](llm-fundamentals/00423-recsa-kernel/README.md) · F415 frozen keys. Median 1K prefill fell from 82.82 to 7.07 ms. Dense took 3.00. Both 32K timings favored Dense. No long accuracy measurement.
+[F424](llm-fundamentals/00424-subword-anchor/README.md) · Ten adapters on 8,192 stories. Permuting the reader’s axes stayed within .02 bits. Separating the first ID instead of the last cost .4229. Tree with the last ID lost .2978 to pooling.
 
-Check lengths beyond 32K. Separately test whether reading longer prompts preserves answers or merely allows more tokens to fit.
+Qualify an independent language model and cross the first 15 token embeddings while keeping the final literal fixed.
 
 Open work in `/tmp/recsa-1230`
 
-[F424](llm-fundamentals/00424-subword-anchor/README.md) · [F425](llm-fundamentals/00425-subword-indirect/README.md) · [F426](llm-fundamentals/00426-subword-indexbatch/README.md)
-[F427](llm-fundamentals/00427-recsa-local/README.md) · [F428](llm-fundamentals/00428-subword-peer/README.md)
+[F425](llm-fundamentals/00425-subword-indirect/README.md) · [F426](llm-fundamentals/00426-subword-indexbatch/README.md) · [F427](llm-fundamentals/00427-recsa-local/README.md)
+[F428](llm-fundamentals/00428-subword-peer/README.md) · [F429](llm-fundamentals/00429-recsa-scale/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

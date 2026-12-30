@@ -49,3 +49,5 @@ includes stable IDs with trainable embeddings.
 * [F420](llm-fundamentals/00420-recsa-adapt/README.md) · At 800 matched updates Learned went from 285 to 377 paired wins against 377 dense. Its .0972 extra bits per token exceeded the .02 limit. Latest solved five.
 
 * [F423](llm-fundamentals/00423-recsa-kernel/README.md) · F415 frozen keys. Median 1K prefill fell from 82.82 to 7.07 ms. Dense took 3.00. Both 32K timings favored Dense. No long accuracy measurement.
+
+* [F424](llm-fundamentals/00424-subword-anchor/README.md) · Ten adapters on 8,192 stories. Permuting the reader’s axes stayed within .02 bits. Separating the first ID instead of the last cost .4229. Tree with the last ID lost .2978 to pooling.

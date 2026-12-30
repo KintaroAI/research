@@ -2588,7 +2588,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F428] will cross two language models and compare their pooled embeddings to Split.
 
-[F424] will isolate the embedding table and the last literal ID across two-position messages.
+[F424] isolated the earlier words from the last literal. Changing the mean of 15 reader embeddings to the tree writer’s cost .2068 bits per target. Changing just the literal embedding cost .0352. Permuting the reader’s coordinates cost little after adapting. A tree with the last ID still lost .2978 bits to pooling.
 
 [F418] found a forecast-trained tree saved .1673 bits per subword over copying when read by a separate frozen Transformer. With no target ID in the source it saved .1512. A mean of 15 reader embeddings plus the last one separately beat even the strongest tree by .4055.
 

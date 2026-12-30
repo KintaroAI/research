@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 430 experiments listed. [F00423](00423-recsa-kernel/README.md). The fused prefill walk was over 11× faster than gather at 1K, changing five paired outcomes. At 32K it still took 52.9 ms against 49.5 with Dense.
+**State (2026-12-30)** · 430 experiments listed. [F00424](00424-subword-anchor/README.md). Keeping the last subword separate helped. Averaging the writer’s embeddings for the first 15 cost .2068 bits over averaging the reader’s. A tree with the final literal still trailed by .2978.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -598,7 +598,7 @@ pip install torch numpy
 | [00421-subword-timeread](./00421-subword-timeread/) | Dual missed. Predecessor replication passed | On F407 and F413, Grouped Walk won 71/384 older pairs. The time index added three wins net and missed its twelve-win target. Replacing predecessors with unrelated context cost 66 wins. |
 | [00422-subword-openquota](./00422-subword-openquota/) | Negative | Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries. |
 | [00423-recsa-kernel](./00423-recsa-kernel/) | Gather speed passed. Dense still faster | F415 frozen keys. Median 1K prefill fell from 82.82 to 7.07 ms. Dense took 3.00. Both 32K timings favored Dense. No long accuracy measurement. |
-| [00424-subword-anchor](./00424-subword-anchor/) | Planned | Giving a learned tree the final literal lets it rival averaging the reader’s embeddings. |
+| [00424-subword-anchor](./00424-subword-anchor/) | Tree and direct missed | Ten adapters on 8,192 stories. Permuting the reader’s axes stayed within .02 bits. Separating the first ID instead of the last cost .4229. Tree with the last ID lost .2978 to pooling. |
 | [00425-subword-indirect](./00425-subword-indirect/) | Planned | Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes? |
 | [00426-subword-indexbatch](./00426-subword-indexbatch/) | Planned | Can batching preserve all Grouped predictions at a quarter of construction time and half of total time? |
 | [00427-recsa-local](./00427-recsa-local/) | Planned | Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins? |
