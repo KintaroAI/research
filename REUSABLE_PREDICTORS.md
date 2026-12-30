@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F331](llm-fundamentals/00331-subword-neighborhood/README.md) · Do literal learned symbol sets still compete with counts in new categories and larger neighborhoods?
+
 [F330](llm-fundamentals/00330-subword-referent/README.md) · Do individual F326 symbols follow new words in the same groups and matter for retrieval?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

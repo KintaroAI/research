@@ -1,0 +1,61 @@
+{
+  "id": "subword-neighborhood",
+  "plan": "llm-fundamentals/tasks/00319-subword-neighborhood.md",
+  "plan_sha256": "9b41fcb1f4eb3431f7516e7c85f87a88666196ca038dac221336ff092b68c3d8",
+  "setup": "Keep learned addresses frozen. Test literal sets and dictionary geometry on 768 new excerpts and 32 cross-context averages.",
+  "claim": "Do literal learned symbol sets still compete with counts in new categories and larger neighborhoods?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "F328 exact examples and controls."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Match the prior literal and dictionary packets exactly."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Group-only ideal reaches full credit."
+    },
+    {
+      "metric": "errors",
+      "group": "null",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Constant scores return exact chance."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "aggregates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Score groups after excluding the query word."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Read both F328 count traces and recount their hits."
+    }
+  ]
+}
