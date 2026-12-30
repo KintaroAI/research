@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F434](llm-fundamentals/00434-subword-lexmap/README.md) · A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F429](llm-fundamentals/00429-recsa-scale/README.md) · The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090.
+[F428](llm-fundamentals/00428-subword-peer/README.md) · Two TinyStories listeners, 48,421 updates each. Changing writers cost 1.55 and 1.46 bits per target frozen. Fitting six adapters cut peer penalties to .0063 and .0170. One upper bound reached .0223.
 
-Check F431 on matched interruptions and F433 on training cost before drawing conclusions about an alternative to Dense.
+Test the two unchanged listeners with a map fitted only to paired word rows or inferred from unpaired table geometry.
 
 Open work in `/tmp/recsa-1230`
 
-[F428](llm-fundamentals/00428-subword-peer/README.md) · [F430](llm-fundamentals/00430-subword-trust/README.md) · [F431](llm-fundamentals/00431-recsa-distance/README.md)
-[F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md)
+[F430](llm-fundamentals/00430-subword-trust/README.md) · [F431](llm-fundamentals/00431-recsa-distance/README.md) · [F432](llm-fundamentals/00432-subword-neighbor/README.md)
+[F433](llm-fundamentals/00433-recsa-backward/README.md) · [F434](llm-fundamentals/00434-subword-lexmap/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

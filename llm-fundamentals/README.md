@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 435 experiments listed. [F00429](00429-recsa-scale/README.md). On one 3090, recursive prefill took .51 seconds at 262,144 positions versus 2.27 to 2.29 seconds for FlashAttention. Peak temporary allocation was 22% higher. Speed only.
+**State (2026-12-30)** · 435 experiments listed. [F00428](00428-subword-peer/README.md). Changing the summary writer without adapting added 1.5498 and 1.4627 bits per subword. After fitting new adapters the penalties fell to .0063 and .0170. The latter upper bound exceeded .02.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -602,7 +602,7 @@ pip install torch numpy
 | [00425-subword-indirect](./00425-subword-indirect/) | Search passed, prediction failed | For later passages with no four-ID source overlap, reindexing gave 124 of 531 original targets among eight from zero. Using the winner cost .11590 bits over Recent. Lexical found 320 and saved .08964. |
 | [00426-subword-indexbatch](./00426-subword-indexbatch/) | Exact batching passed. Fewer refinements missed | Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results. |
 | [00427-recsa-local](./00427-recsa-local/) | Joint target missed | Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements. |
-| [00428-subword-peer](./00428-subword-peer/) | Planned | A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own. |
+| [00428-subword-peer](./00428-subword-peer/) | Adapted inconclusive. Frozen failed | Two TinyStories listeners, 48,421 updates each. Changing writers cost 1.55 and 1.46 bits per target frozen. Fitting six adapters cut peer penalties to .0063 and .0170. One upper bound reached .0223. |
 | [00429-recsa-scale](./00429-recsa-scale/) | Speed passed from 65,536 | The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090. |
 | [00430-subword-trust](./00430-subword-trust/) | Planned | Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost? |
 | [00431-recsa-distance](./00431-recsa-distance/) | Planned | Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended? |

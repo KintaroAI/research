@@ -79,22 +79,6 @@
     ]
   },
   {
-    "id": "subword-peer",
-    "track": "integration",
-    "title": "A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own.",
-    "hypothesis": "Cross two language models and compare their pooled embeddings to Split.",
-    "test": "Train a separate language model on the same schedule and cross the summary source and recipient.",
-    "prerequisite": "Require matched schedules and qualify the new reader before fitting any adapters.",
-    "stop": "Use peer summaries within .02 bits of own-table loss and beat the tree table and matched donors by .02 in both directions.",
-    "cost": "One new language model and six small adapters on a 4090.",
-    "evidence": [
-      "F418",
-      "F424",
-      "F258",
-      "F354"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

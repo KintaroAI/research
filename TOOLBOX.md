@@ -2596,7 +2596,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F434] will align two independently learned summaries using a few word rows or unpaired neighbors.
 
-[F428] will cross two language models and compare their pooled embeddings to Split.
+[F428] crossed two independently initialized language models. Changing the summary writer cost 1.5498 and 1.4627 bits per subword with unchanged adapters. New adapters reduced those costs to .0063 and .0170. The second upper bound missed .02 by .0023. Both models trained on identical text.
 
 [F424] isolated the earlier words from the last literal. Changing the mean of 15 reader embeddings to the tree writer’s cost .2068 bits per target. Changing just the literal embedding cost .0352. Permuting the reader’s coordinates cost little after adapting. A tree with the last ID still lost .2978 bits to pooling.
 

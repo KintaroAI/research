@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00429 · On one 3090, recursive prefill took .51 seconds at 262,144 positions versus 2.27 to 2.29 seconds for FlashAttention. Peak temporary allocation was 22% higher. Speed only. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00428 · Changing the summary writer without adapting added 1.5498 and 1.4627 bits per subword. After fitting new adapters the penalties fell to .0063 and .0170. The latter upper bound exceeded .02. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -650,6 +650,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F427](00427-recsa-local/README.md) Change priority within a fixed search budget. Include an early-branch control, compare exposure to actual use and report losses by position within a group.
 
 [F429](00429-recsa-scale/README.md) Time all hidden states with the same input and fixed GPU. Pin the shorter anchor and independently read sampled long paths before measuring speed.
+
+[F428](00428-subword-peer/README.md) Freeze two separately initialized language models. Cross the mean of 15 subwords and retain the recipient’s final literal. Score before and after learning the interface.
 
 ## Build & Test Commands
 
