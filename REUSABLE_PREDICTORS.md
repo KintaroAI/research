@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F359](llm-fundamentals/00359-subword-ordering/README.md) · Can a tree recover the original order of four pieces from their summary messages?
+
 [F358](llm-fundamentals/00358-subword-actions/README.md) · Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences?
 
 [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control?

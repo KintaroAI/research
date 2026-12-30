@@ -1,0 +1,61 @@
+{
+  "id": "subword-ordering",
+  "plan": "llm-fundamentals/tasks/00347-subword-ordering.md",
+  "plan_sha256": "9620f11943ea578d3f16d5b7513f53198994205d5d80ea4b8deffcb0911a7818",
+  "setup": "Verify F354 packets and directional requests, freeze normalization and shuffle four independent pieces from open F348 stories.",
+  "claim": "Can a tree recover the original order of four pieces from their summary messages?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Match F348 sources without pilot overlap"
+    },
+    {
+      "metric": "errors",
+      "group": "models",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Recover F354 normalized predictions"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Freeze target scaling from separate validation fragments"
+    },
+    {
+      "metric": "errors",
+      "group": "mappings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Recover every permutation of a directed chain"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "ties",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check a tie, a reversed sequence and a positive example"
+    },
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify stop and decision boundaries"
+    }
+  ]
+}

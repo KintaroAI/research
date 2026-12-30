@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-ordering",
+    "track": "integration",
+    "title": "Can a tree recover the original order of four pieces from their summary messages?",
+    "hypothesis": "Recover the order of shuffled story fragments using only their summary vectors.",
+    "test": "Verify F354 packets and directional requests, freeze normalization and shuffle four independent pieces from open F348 stories.",
+    "prerequisite": "Match F354 and F348 and pass position-blind permutations.",
+    "stop": "Recover 20% of whole orders and 40% of directed edges with support against four controls.",
+    "cost": "Frozen inference on three panels with six checkpoints.",
+    "evidence": [
+      "F354",
+      "F348"
+    ]
+  },
+  {
     "id": "subword-actions",
     "track": "integration",
     "title": "Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences?",
