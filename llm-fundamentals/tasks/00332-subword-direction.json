@@ -1,7 +1,7 @@
 {
   "id": "subword-direction",
   "plan": "llm-fundamentals/tasks/00332-subword-direction.md",
-  "plan_sha256": "00fa66183bf1d150fba5cc6c135e7362404b240ed972a879f3e834cd0c1c8de5",
+  "plan_sha256": "6c53c8272c9a0980c11b06cbfe591057c8483222995db9b8248fd7f37f89ea4e",
   "setup": "Compare earlier and later neighbors at equal distance from a visible fragment, flipping the direction request.",
   "claim": "Does the forecast recognize the right side of the same passage?",
   "input": [
@@ -19,7 +19,7 @@
       "op": "==",
       "limit": 0,
       "min_count": 1000,
-      "reason": "Whole windows must avoid newlines."
+      "reason": "Whole windows must avoid blank lines."
     }
   ],
   "control": [

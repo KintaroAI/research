@@ -12,7 +12,7 @@ close to the visible span.
 
 Use the 2,048 open 64-ID passages, recovered predictions, individually
 encoded live subtrees and actual teacher outputs from F327 and F332.
-Keep only windows whose raw bytes contain no newline, discarding
+Keep only windows whose raw bytes contain no blank line, discarding
 potential story seams without consulting models. Consecutive candidate
 windows start 768 IDs apart. Do not assert story independence.
 
@@ -42,7 +42,7 @@ come from punctuation, lexical patterns or positions in stock phrases.
 
 Require exact prediction replay on all rows from the original frozen
 weights and equality of the F332 eight-way forecasts with a CPU
-recount. Require at least 1,000 whole windows after the newline
+recount. Require at least 1,000 whole windows after the blank-line
 filter. Verify direction changes leave the visible key, reordered
 input and teacher targets fixed. Check perfect, direction-blind and
 reversed synthetic cases, ties and denominators. Test decision boundaries.
@@ -59,3 +59,13 @@ two visible spans together. Separate negative point misses from
 inconclusive interval misses. Compare to Sibling separately with a
 paired interval. A narrow local test cannot show correct generation.
 Replay saved inputs and independently recount all scores on CPU.
+
+## Qualification correction before any comparison
+
+The first input check in the original plan (commit 6e22ffdd) stopped
+with only 82 windows containing no newline. The data use single newlines
+inside a story, including paragraph breaks. Use F257's actual delimiter,
+two consecutive line feeds in the decoded bytes, even across token
+boundaries. This leaves 1,348 possible windows. Retain the minimum 1,000
+and all original controls and outcome criteria. No model was scored
+during the failed check. Keep its log and rerun setup from scratch.
