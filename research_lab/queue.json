@@ -65,22 +65,6 @@
     ]
   },
   {
-    "id": "subword-rate",
-    "track": "integration",
-    "title": "Can a payload smaller than 16 bytes recover most complete eight-subword spans?",
-    "hypothesis": "Estimate recovery at 24, 48 and 96 bits with equal-size tables.",
-    "test": "Compare one, two and four code groups per slot with the same two 256-wide requests and the same dictionary parameter count.",
-    "prerequisite": "Qualified F262 Spread. Recheck actual messages.",
-    "stop": "Stop after repeated collapse or ineffective messages.",
-    "cost": "Three 40k runs, 3090.",
-    "evidence": [
-      "F257",
-      "F259",
-      "F260",
-      "F262"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

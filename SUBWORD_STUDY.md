@@ -51,3 +51,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F266](llm-fundamentals/00266-subword-precision/README.md) · Mean kept 93.56% of tokens at 256 bytes, 36.35% at 128 and 10.05% at 64. All packets remained distinct at every rate.
 
 * [F267](llm-fundamentals/00267-subword-animals/README.md) · Vector recovered every tested animal and action label. Searching across voice and position scored 25.26% against 25% chance. Dense contextual features reached 37.47%.
+
+* [F264](llm-fundamentals/00264-subword-rate/README.md) · With the same parameter count, four groups per slot recovered 11,074/16,384 full spans. Opposite-order transfer search reached only 11.57%.

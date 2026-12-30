@@ -2120,7 +2120,12 @@ recovered 98.28% of IDs from 64 via contextual averaging, against
 perfectly. Whole spans separated them more clearly, 49.95% vs
 14.70%. Both FP16 roots cost eight times the original IDs.
 
-[F264] will estimate recovery at 24, 48 and 96 bits with equal-size tables.
+[F264] **Split code vectors into independent groups.** With four
+4,096-way choices per slot the packet took 12 bytes and recovered
+93.88% of the original eight subwords, 67.59% of full spans.
+G1 at three bytes recovered 6.62% of whole spans. G4 had no
+conflicting packets on this panel but directly unpacked only 14.90%
+of the controlled F260 transfer events.
 
 [F265] **Predict a consequence to choose what to reopen.** A small map
 of fixed detail to a simulated return made all 4,216 opposite-order

@@ -1966,3 +1966,8 @@ kept every original vector fixed. Predicting who would return an object was suff
 
 **29 December 2026.** [F263](llm-fundamentals/00263-subword-recursion/README.md)
 found that a learned reader of contextual half-means retained more exact passages than request outputs at equal size. Always include free expansion, whole-span counts and physical bytes.
+
+## Count independent choices within a slot
+
+**29 December 2026.** [F264](llm-fundamentals/00264-subword-rate/README.md)
+reached useful short-span reconstruction with two slots by selecting four row indices per slot. Always report the number of choices as well as the number of slots.

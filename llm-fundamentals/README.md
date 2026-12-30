@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 273 experiments listed. [F00267](00267-subword-animals/README.md). Vector recovered every animal and action label but only 25.26% of four-way changed-voice and changed-position lookups.
+**State (2026-12-29)** · 273 experiments listed. [F00264](00264-subword-rate/README.md). Eight hard choices recovered 93.88% of subwords and 67.59% of full spans at 12 bytes versus 16.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -436,7 +436,7 @@ pip install torch numpy
 | [00261-subword-prior](./00261-subword-prior/) | Negative on role transfer | Vector recovered 97.52% of eight-ID spans and repeated every reversed-order mistake. Hard used 8,909 pairs against one from scratch. |
 | [00262-subword-bits](./00262-subword-bits/) | Passed at three bytes | Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies. |
 | [00263-subword-recursion](./00263-subword-recursion/) | Both passed | Mean recovered 1,023/2,048 complete 64-ID spans, Vector recovered 301. Both roots cost 1,024 bytes versus 128 in the input. |
-| [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
+| [00264-subword-rate](./00264-subword-rate/) | Passed at 12 bytes | With the same parameter count, four groups per slot recovered 11,074/16,384 full spans. Opposite-order transfer search reached only 11.57%. |
 | [00265-subword-consequence](./00265-subword-consequence/) | Passed on designed transfers | Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero. |
 | [00266-subword-precision](./00266-subword-precision/) | Negative | Mean kept 93.56% of tokens at 256 bytes, 36.35% at 128 and 10.05% at 64. All packets remained distinct at every rate. |
 | [00267-subword-animals](./00267-subword-animals/) | Negative | Vector recovered every tested animal and action label. Searching across voice and position scored 25.26% against 25% chance. Dense contextual features reached 37.47%. |

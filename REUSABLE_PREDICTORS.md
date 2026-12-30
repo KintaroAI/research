@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F272](llm-fundamentals/00272-subword-categorical/README.md) · Does a hard categorical child prediction preserve more than keeping one leaf?
-
-[F271](llm-fundamentals/00271-subword-roles/README.md) · Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F267](llm-fundamentals/00267-subword-animals/README.md) · Vector recovered every tested animal and action label. Searching across voice and position scored 25.26% against 25% chance. Dense contextual features reached 37.47%.
+[F264](llm-fundamentals/00264-subword-rate/README.md) · With the same parameter count, four groups per slot recovered 11,074/16,384 full spans. Opposite-order transfer search reached only 11.57%.
 
-Finish F269 natural cross-word retrieval, F264 rate and F270 binary training. Test predictive keys on ordinary story continuations.
+Use terminal G4 for F272, compare F269 and F271 semantic transfer and continue F270 learned binary roots.
 
 Open work in `/tmp/subtree-1230`
 
-[F264](llm-fundamentals/00264-subword-rate/README.md) · [F269](llm-fundamentals/00269-subword-natural/README.md) · [F270](llm-fundamentals/00270-subword-binary/README.md)
+[F269](llm-fundamentals/00269-subword-natural/README.md) · [F270](llm-fundamentals/00270-subword-binary/README.md) · [F271](llm-fundamentals/00271-subword-roles/README.md)
+[F272](llm-fundamentals/00272-subword-categorical/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
