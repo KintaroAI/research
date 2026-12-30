@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00345 · Practicing both directions with the real neighbors reached 56.14% against 50.35% with randomized labels and 50.70% without the extra loss. It missed 60%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00353 · True-pair training exposed category structure at the projected key. The underlying message had less visible grouping, yet retained every Paired passage. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -494,6 +494,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F349](00349-subword-votes/README.md) Use make test preflight, run and verify. Preserve the source GPU and projection shapes. Recheck full and approximate votes and the permuted continuations.
 
 [F345](00345-subword-twoside/README.md) Use make test preflight, run and verify on the 3090. Retain F344’s eligibility and score paired reversals. Use the corrected recount.
+
+[F353](00353-subword-placement/README.md) Use make test preflight, run and verify. Require the F340 controls and F350 words. Compare the message with its projection under identical substitutions.
 
 ## Build & Test Commands
 

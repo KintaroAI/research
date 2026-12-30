@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 356 experiments listed. [F00345](00345-subword-twoside/README.md). Practicing both directions with the real neighbors reached 56.14% against 50.35% with randomized labels and 50.70% without the extra loss. It missed 60%.
+**State (2026-12-30)** · 356 experiments listed. [F00353](00353-subword-placement/README.md). True-pair training exposed category structure at the projected key. The underlying message had less visible grouping, yet retained every Paired passage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -527,7 +527,7 @@ pip install torch numpy
 | [00350-subword-grouping](./00350-subword-grouping/) | Positive | Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong. |
 | [00351-subword-origin](./00351-subword-origin/) | Positive | Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%. |
 | [00352-subword-storybank](./00352-subword-storybank/) | Planned | Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing? |
-| [00353-subword-placement](./00353-subword-placement/) | Planned | Does one shared copying tree form branches organized by word category? |
+| [00353-subword-placement](./00353-subword-placement/) | Positive | Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly. |
 | [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
 | [00355-subword-hidden](./00355-subword-hidden/) | Planned | Can predictive hidden keys save 0.005 bits per ID over the fixed reader and beat shuffled continuations? |
 

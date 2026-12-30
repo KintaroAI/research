@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F345](llm-fundamentals/00345-subword-twoside/README.md) · Training on both real neighbors improved independent requests to 56.14%. Only 13.76% of predictions correctly distinguished both directions.
+[F353](llm-fundamentals/00353-subword-placement/README.md) · Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly.
 
-Evaluate joint assignments and separate directional heads in F354. Locate category structure across recursive levels.
+Check category structure after additional merges and at recovered children. Test how search gains transfer to actual language modeling.
 
 Open work in `/tmp/tree2-1230`
 
-[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F352](llm-fundamentals/00352-subword-storybank/README.md) · [F353](llm-fundamentals/00353-subword-placement/README.md)
-[F354](llm-fundamentals/00354-subword-relative/README.md) · [F355](llm-fundamentals/00355-subword-hidden/README.md)
+[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F352](llm-fundamentals/00352-subword-storybank/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md)
+[F355](llm-fundamentals/00355-subword-hidden/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

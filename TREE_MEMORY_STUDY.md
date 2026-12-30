@@ -75,3 +75,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F349](llm-fundamentals/00349-subword-votes/README.md) · Adding neighbors’ next-token votes hurt across all four lookups. The pilot chose the unchanged reader for every one.
 
 * [F345](llm-fundamentals/00345-subword-twoside/README.md) · Training on both real neighbors improved independent requests to 56.14%. Only 13.76% of predictions correctly distinguished both directions.
+
+* [F353](llm-fundamentals/00353-subword-placement/README.md) · Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly.

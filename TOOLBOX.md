@@ -2351,7 +2351,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F351] replaced the target noun with “thing” in all 1,536 excerpts. Grouping 24 occurrences by original word yielded 43/64 related neighbors and 52.03% purity using [F326] binary outputs. Plain surrounding word counts reached 48/64 and 61.07%. Input table rows alone found 28/64. Context and individual words both carry structure.
 
-[F353] will test matched category structure at the table, stored message and head of seven F340 models.
+[F353] repeated [F350] on seven recursive Transformers. At identical surrounding text the Paired search projection reached .436 purity and 59.38% other-set accuracy. The stored message reached .226 and 31.25% while retaining every Paired passage exactly. The projection makes useful structure easier to access.
 
 [F354] will Separate general affinity from the order of two adjacent passages.
 
