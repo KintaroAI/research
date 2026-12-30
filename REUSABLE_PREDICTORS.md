@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F270](llm-fundamentals/00270-subword-binary/README.md) · Can fine-tuning recover 64 IDs from half the original storage?
-
-[F269](llm-fundamentals/00269-subword-natural/README.md) · Do frozen Vector summaries retrieve and decode the right animal family across stories?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F263](llm-fundamentals/00263-subword-recursion/README.md) · Mean recovered 1,023/2,048 complete 64-ID spans, Vector recovered 301. Both roots cost 1,024 bytes versus 128 in the input.
+[F266](llm-fundamentals/00266-subword-precision/README.md) · Mean kept 93.56% of tokens at 256 bytes, 36.35% at 128 and 10.05% at 64. All packets remained distinct at every rate.
 
-Check F266 precision and F264 discrete rates. If signs lose detail, train at that rate before concluding the bottleneck is too small.
+Check F270 learned precision and F264 grouped codes. Contrast F267 designed probes with F269 natural galleries and test predicted search keys.
 
 Open work in `/tmp/subtree-1230`
 
-[F264](llm-fundamentals/00264-subword-rate/README.md) · [F266](llm-fundamentals/00266-subword-precision/README.md) · [F267](llm-fundamentals/00267-subword-animals/README.md)
+[F264](llm-fundamentals/00264-subword-rate/README.md) · [F267](llm-fundamentals/00267-subword-animals/README.md) · [F269](llm-fundamentals/00269-subword-natural/README.md)
+[F270](llm-fundamentals/00270-subword-binary/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2128,7 +2128,10 @@ queries pick the right event. Predicting the same futures in name
 order missed every one. Check changed donor, recipient and object
 separately. The simulator supplied indirect role supervision.
 
-[F266] will round recursive messages to a fixed number of bits and compare the root with all edges.
+[F266] **Count bits at each edge.** Rounding Mean once to four bits per
+number kept 93.56% of subwords. Rounding every edge left 60.73%.
+All 2,048 one-bit roots were distinct, yet only 10.05% of tokens
+survived root rounding. Train through the deployed channel.
 
 [F267] will compare animals across aliases, name and verb swaps, word order and passive voice.
 

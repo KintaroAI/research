@@ -52,21 +52,6 @@
     ]
   },
   {
-    "id": "subword-precision",
-    "track": "integration",
-    "title": "Can we preserve most of the recursive result at less storage than the original IDs?",
-    "hypothesis": "Round recursive messages to a fixed number of bits and compare the root with all edges.",
-    "test": "Keep frozen F263 weights. Round both slots at the root, on descent or throughout the tree and test the same held-out 64-ID blocks.",
-    "prerequisite": "Verify frozen F263 decodes and terminal states.",
-    "stop": "Stop on corrupted packing or invalid control.",
-    "cost": "Frozen validation on 4090.",
-    "evidence": [
-      "F263",
-      "F259",
-      "F262"
-    ]
-  },
-  {
     "id": "subword-rate",
     "track": "integration",
     "title": "Can a payload smaller than 16 bytes recover most complete eight-subword spans?",

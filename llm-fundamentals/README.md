@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 271 experiments listed. [F00263](00263-subword-recursion/README.md). Contextual averaging recovered 98.28% of 64-ID root tokens and 49.95% of whole spans. Learned requests got 95.38% and 14.70%.
+**State (2026-12-29)** · 271 experiments listed. [F00266](00266-subword-precision/README.md). At 64 bytes Mean fell to 10.05% correct subwords. Four bits per value kept 93.56% using twice the size of the source.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -438,7 +438,7 @@ pip install torch numpy
 | [00263-subword-recursion](./00263-subword-recursion/) | Both passed | Mean recovered 1,023/2,048 complete 64-ID spans, Vector recovered 301. Both roots cost 1,024 bytes versus 128 in the input. |
 | [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
 | [00265-subword-consequence](./00265-subword-consequence/) | Passed on designed transfers | Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero. |
-| [00266-subword-precision](./00266-subword-precision/) | Planned | Can we preserve most of the recursive result at less storage than the original IDs? |
+| [00266-subword-precision](./00266-subword-precision/) | Negative | Mean kept 93.56% of tokens at 256 bytes, 36.35% at 128 and 10.05% at 64. All packets remained distinct at every rate. |
 | [00267-subword-animals](./00267-subword-animals/) | Planned | Do untreated vector summaries retrieve the right animal across passive voice and switched halves? |
 | [00268-subword-holdout](./00268-subword-holdout/) | Balanced word panel | 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity. |
 | [00269-subword-natural](./00269-subword-natural/) | Planned | Do frozen Vector summaries retrieve and decode the right animal family across stories? |
