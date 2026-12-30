@@ -2361,7 +2361,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F358] expanded [F353] to 3,072 fresh contexts for familiar verbs and adjectives. The Paired key reached 46.88% and 70.31% under identical surrounding text. A single natural occurrence gave 23.1% and 20.7%. Subtracting a second read with the word replaced brought that to 37.3% and 47.3%.
 
-[F359] will recover the order of shuffled story fragments using only their summary vectors.
+[F359] ranked the 24 orders of four fragments without their original positions. [F354] Split recovered 56.73% exactly among 8,192 touching passages. Leaving 16 IDs between fragments reduced that to 6.15%. Sentence openings scored 8.89%. Every method restored over 99.98% of the individual fragments.
 
 [F361] trained a direct predictor of the mean key from four reopened pieces. Parent retrieval rose from 2.37% to 17.48% over 1,024 records, comparing well with 16.81% after expanding. The original child keys averaged at write time gave 58.08%. These differences were hidden by matched-context word averaging.
 

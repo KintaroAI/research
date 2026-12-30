@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F365](llm-fundamentals/00365-subword-prekeys/README.md) · Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption?
-
-[F364](llm-fundamentals/00364-subword-reencode/README.md) · Does recovering text and re-encoding it restore the search behavior of the original child keys?
-
-[F363](llm-fundamentals/00363-subword-homographs/README.md) · Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F360](llm-fundamentals/00360-subword-longrecall/README.md) · With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less.
+[F359](llm-fundamentals/00359-subword-ordering/README.md) · Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar.
 
-Try the original child keys in retrieval with the same banks. Retain guarded insertion and compare remaining benefits directly against rare terms.
+Test practice across gaps. Preserve the touching control, copying, word retrieval and teacher-free inference.
 
 Open work in `/tmp/tree2-1230`
 
-[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md)
+[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F363](llm-fundamentals/00363-subword-homographs/README.md)
+[F364](llm-fundamentals/00364-subword-reencode/README.md) · [F365](llm-fundamentals/00365-subword-prekeys/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

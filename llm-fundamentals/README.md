@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 366 experiments listed. [F00360](00360-subword-longrecall/README.md). At gap 96 and 24,576 records, adding rare lexical matches to four finalists saved 0.00618 bits per ID compared with the recent text. Rare alone saved 0.00591 and was faster.
+**State (2026-12-30)** · 366 experiments listed. [F00359](00359-subword-ordering/README.md). Ordered put four adjacent pieces in order 33.11% of the time. Split reached 56.73% but fell to 6.15% across gaps and 8.89% for sentence openings.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -533,7 +533,7 @@ pip install torch numpy
 | [00356-subword-carriage](./00356-subword-carriage/) | Positive | The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words. |
 | [00357-subword-bitdepth](./00357-subword-bitdepth/) | Planned | Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control? |
 | [00358-subword-actions](./00358-subword-actions/) | Positive | The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%. |
-| [00359-subword-ordering](./00359-subword-ordering/) | Planned | Can a tree recover the original order of four pieces from their summary messages? |
+| [00359-subword-ordering](./00359-subword-ordering/) | Positive | Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar. |
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Positive | With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less. |
 | [00361-subword-shortcut](./00361-subword-shortcut/) | Positive | A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%. |
 | [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |

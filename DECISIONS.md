@@ -2146,3 +2146,8 @@ found that the best of four retrieved passages can still be harmful among 6,144.
 
 **30 December 2026.** [F354](llm-fundamentals/00354-subword-relative/README.md)
 raised independent recognition of the preceding and following passages to 86.93%. Report both independent decisions and one-to-one assignment separately. Include a displaced request and naturally separated pieces before claiming more than local fluency.
+
+## Separate local continuity from longer event order
+
+**30 December 2026.** [F359](llm-fundamentals/00359-subword-ordering/README.md)
+found that the same model can solve 56.73% of complete four-piece orders with neighboring pieces and only 6.15% when 16 subwords are hidden between them. Include gaps and sentence openings, and separate student-only inference from training with a teacher.
