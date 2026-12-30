@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F241](llm-fundamentals/00241-path-adapt/README.md) · Can four paths restore distant recall after continued training while preserving medium choices?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F239](llm-fundamentals/00239-path-fidelity/README.md) · Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked.
 

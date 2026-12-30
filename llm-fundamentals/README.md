@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 241 experiments listed. [F00239](00239-path-fidelity/README.md). Four selective paths reduced divergence to a full last-layer read by 77.7% and 85.6% on long contexts.
+**State (2026-12-29)** · 242 experiments listed. [F00239](00239-path-fidelity/README.md). Four selective paths reduced divergence to a full last-layer read by 77.7% and 85.6% on long contexts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -413,6 +413,7 @@ pip install torch numpy
 | [00238-recent-tune](./00238-recent-tune/) | Planned | Can Recent improve ordinary loss and keep both Dense recall targets on both starts? |
 | [00239-path-fidelity](./00239-path-fidelity/) | Passed distribution fidelity | Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked. |
 | [00240-path-prefill](./00240-path-prefill/) | Planned | Can an all-token four-path attention kernel preserve F236 decisions and accelerate full prompt processing? |
+| [00241-path-adapt](./00241-path-adapt/) | Planned | Can four paths restore distant recall after continued training while preserving medium choices? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

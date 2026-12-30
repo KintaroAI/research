@@ -1,0 +1,23 @@
+{
+  "id":"path-adapt",
+  "plan":"llm-fundamentals/tasks/00229-path-adapt.md",
+  "plan_sha256":"1accf4aef0e3e23d8fe3dd9e96d434739fcb1751b76a09568c3e2549a2a25519",
+  "setup":"Freeze F238 Recent at 0 and 5000 updates on both starts. Evaluate all original shifted and scattered stories with Base, Key4, Key16, Shift4 and Full at layer four.",
+  "claim":"Can four paths restore distant recall after continued training while preserving medium choices?",
+  "input":[
+    {"metric":"errors","group":"prompts","op":"==","limit":0,"min_count":2080,"reason":"Rebuild every variant of 512 disjoint report stories and eight separate pilots."},
+    {"metric":"min","group":"dense","op":">=","limit":80,"min_count":16,"reason":"Require qualified initial and continued Dense controls on both starts and all four cells."},
+    {"metric":"min","group":"influence","op":">","limit":0,"min_count":16,"reason":"Dense choices must respond to the earlier spelling in every cell and checkpoint."}
+  ],
+  "control":[
+    {"metric":"max","group":"base","op":"<=","limit":0.001,"min_count":128,"reason":"Reproduce F238 native Recent scores on every pilot at all four model states."},
+    {"metric":"max","group":"full","op":"<=","limit":0.001,"min_count":128,"reason":"Reproduce native full last-layer scores over the same earlier Recent layers."},
+    {"metric":"errors","group":"cost","op":"==","limit":0,"min_count":512,"reason":"Check matching per-head work for each Key4 and Shift4 search."},
+    {"metric":"max","group":"row","op":"<=","limit":0.001,"min_count":160,"reason":"Recompute first answer attention from the original keys and values in FP64 on all pilots."}
+  ],
+  "measurement":[
+    {"metric":"max","group":"masked","op":"<=","limit":0.00001,"min_count":640,"reason":"Masking the unseen suffix at each query must preserve every pilot candidate score."},
+    {"metric":"min","group":"visible","op":">=","limit":0.001,"min_count":20,"reason":"Visible edits must affect all policies and model states."},
+    {"metric":"errors","group":"decision","op":"==","limit":0,"min_count":6,"reason":"Test paired scoring and decision boundaries including zero confidence bound, medium harm and the stronger Dense control."}
+  ]
+}
