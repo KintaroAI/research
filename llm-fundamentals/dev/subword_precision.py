@@ -93,6 +93,12 @@ def source(f263,name):
         return f['ids'],f['wire3'],f['pred'][3,0],f['loss'][3,0]
 
 
+def check_inverse(raw,bits,x):
+    from audit266 import unpack_reference
+    # Compare to unrounded float64 to avoid masking a shared FP16 tie choice.
+    np.testing.assert_allclose(x.cpu().numpy(),unpack_reference(raw,bits),rtol=.00051,atol=1e-7)
+
+
 def preflight(out,setup,f257,f263):
     from audit266 import pack_reference
     grid = torch.linspace(-.34,.34,512*16,device='cuda').reshape(-1,2,256).half().float()
@@ -102,6 +108,7 @@ def preflight(out,setup,f257,f263):
         assert raw.shape==(16,64*bits)
         np.testing.assert_array_equal(raw,pack_reference(grid.cpu().numpy(),bits))
         x = unpack(raw,bits,'cuda')
+        check_inverse(raw,bits,x)
         assert torch.isfinite(x).all()
         assert torch.allclose(x.norm(dim=-1),torch.ones(16,2,device='cuda'),atol=1e-3)
     ids = panel(f257,'report')
@@ -146,6 +153,8 @@ def run(out,f263,prior=None):
                     old = dict(np.load(path))
                     np.testing.assert_array_equal(old['wire'],packet)
                     packet = old['wire']
+                if bits!=16:
+                    check_inverse(packet,bits,unpack(packet,bits,'cuda'))
                 pred,cost = decode(model,packet,bits,policy,ids,alternate=bool(prior))
                 donor = decode(model,np.roll(packet,len(ids)//2,axis=0),bits,policy)[0]
                 np.testing.assert_array_equal(donor,np.roll(pred,len(ids)//2,axis=0))

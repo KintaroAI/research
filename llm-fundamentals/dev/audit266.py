@@ -23,6 +23,15 @@ def pack_reference(x,bits):
     return np.packbits(fields.reshape(len(x),-1),axis=1,bitorder='little')
 
 
+def unpack_reference(raw,bits):
+    """Read low bits first, look up bin centers, normalize in double precision."""
+    stream = np.unpackbits(raw,axis=-1,bitorder='little').reshape(len(raw),512,bits)
+    indices = stream @ (2**np.arange(bits))
+    centers = np.linspace(-LIMITS[bits],LIMITS[bits],2**bits)
+    values = centers[indices].reshape(len(raw),2,256)
+    return values / np.linalg.norm(values,axis=-1,keepdims=True)
+
+
 def measure(ids,pred,cost,donor,packet):
     hit = ids==pred
     assert hit.shape==(2048,64) and pred.shape==cost.shape==donor.shape==hit.shape

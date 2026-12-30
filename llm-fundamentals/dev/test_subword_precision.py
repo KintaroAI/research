@@ -5,7 +5,7 @@ import numpy as np
 import torch
 
 from audit266 import pack_reference,passes
-from subword_precision import CLIP,pack,unpack
+from subword_precision import CLIP,pack,unpack,check_inverse
 
 
 class ScalarTest(unittest.TestCase):
@@ -18,6 +18,9 @@ class ScalarTest(unittest.TestCase):
             np.testing.assert_array_equal(raw,pack_reference(x,b))
             self.assertEqual(raw.shape,(128,b*64))
             y = unpack(raw,b,'cpu')
+            check_inverse(raw,b,y)
+            with self.assertRaises(AssertionError):
+                check_inverse(raw,b,y.roll(1,dims=-1))
             torch.testing.assert_close(y.norm(dim=-1),torch.ones(128,2),rtol=0,atol=.001)
 
     def test_high(self):
