@@ -24,4 +24,4 @@ preflight run verify:
 	timeout 7200 $(PYTHON) -Bu ../dev/recsa_locate.py $@ $(INPUTS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
-	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit441.py "$(OUT)" "$(F415)" "$(F423)" "$(F420)" "$(F431)" "$(F438)"
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit441.py "$(OUT)" "$(F257)" "$(F415)" "$(F423)" "$(F420)" "$(F431)" "$(F438)"
