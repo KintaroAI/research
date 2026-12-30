@@ -1,0 +1,69 @@
+{
+  "id": "subword-fresh",
+  "plan": "llm-fundamentals/tasks/00316-subword-fresh.md",
+  "plan_sha256": "cd4a4a26b2c6d22c9c55a7f320d7ee3fa0be8bb05a6d4ded68d6a5a37e12adcf",
+  "setup": "Fresh 32 words and 768 distinct excerpts with an eight-choice panel and a larger cross-word neighborhood test. Positive PMI against rotated counts.",
+  "claim": "Can co-occurrence alone find cross-word neighborhoods in a new panel?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "documents",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Verify distinct held stories and single markers."
+    },
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 396669286,
+      "reason": "Exclude literal overlaps in F257 and F281."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Match F315 offsets and known code."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "ideal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Perfect group identity has full recall."
+    },
+    {
+      "metric": "errors",
+      "group": "null",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Equal scores give known chance on each test."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Every changed text round-trips."
+    },
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Detect wrong markers and verify support."
+    }
+  ]
+}

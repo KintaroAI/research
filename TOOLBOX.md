@@ -2327,6 +2327,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F326] will compare shared symbol identities with projection and word counts on unfamiliar excerpts.
 
+[F328] will compare co-occurrence and unrelated pair counts across eight new groups, with exact word repetition excluded.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4549,7 +4551,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **971 numbered reports**. The 426 recent records include replications,
+As of 2026-12-30 the toolbox links all **972 numbered reports**. The 427 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4557,7 +4559,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 328 | [F22]–[F327] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 329 | [F22]–[F328] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5051,6 +5053,7 @@ Run `./research check` after editing.
 [F325]: llm-fundamentals/00325-subword-suffix/README.md
 [F326]: llm-fundamentals/00326-subword-lexicon/README.md
 [F327]: llm-fundamentals/00327-subword-sibling/README.md
+[F328]: llm-fundamentals/00328-subword-fresh/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

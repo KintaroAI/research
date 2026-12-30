@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 328 experiments listed. [F00323](00323-subword-deploy/README.md). Reopening every summary recovered 372/512 name changes versus 374 with full text. Two selected blocks recovered 146 versus 414 with the clue location supplied.
+**State (2026-12-30)** · 329 experiments listed. [F00323](00323-subword-deploy/README.md). Reopening every summary recovered 372/512 name changes versus 374 with full text. Two selected blocks recovered 146 versus 414 with the clue location supplied.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -502,6 +502,7 @@ pip install torch numpy
 | [00325-subword-suffix](./00325-subword-suffix/) | Planned | Can a short learned address raise balanced paired name wins at 160 text positions while preserving ordinary prediction and unrelated-history controls? |
 | [00326-subword-lexicon](./00326-subword-lexicon/) | Planned | Can literal intersections transfer across words and approach the performance of simple counts? |
 | [00327-subword-sibling](./00327-subword-sibling/) | Planned | Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages? |
+| [00328-subword-fresh](./00328-subword-fresh/) | Planned | Can co-occurrence alone find cross-word neighborhoods in a new panel? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

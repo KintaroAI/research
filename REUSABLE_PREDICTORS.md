@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F328](llm-fundamentals/00328-subword-fresh/README.md) · Can co-occurrence alone find cross-word neighborhoods in a new panel?
+
 [F327](llm-fundamentals/00327-subword-sibling/README.md) · Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages?
 
 [F326](llm-fundamentals/00326-subword-lexicon/README.md) · Can literal intersections transfer across words and approach the performance of simple counts?
