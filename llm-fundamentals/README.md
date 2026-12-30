@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 356 experiments listed. [F00353](00353-subword-placement/README.md). True-pair training exposed category structure at the projected key. The underlying message had less visible grouping, yet retained every Paired passage.
+**State (2026-12-30)** · 357 experiments listed. [F00353](00353-subword-placement/README.md). True-pair training exposed category structure at the projected key. The underlying message had less visible grouping, yet retained every Paired passage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -530,6 +530,7 @@ pip install torch numpy
 | [00353-subword-placement](./00353-subword-placement/) | Positive | Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly. |
 | [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
 | [00355-subword-hidden](./00355-subword-hidden/) | Planned | Can predictive hidden keys save 0.005 bits per ID over the fixed reader and beat shuffled continuations? |
+| [00356-subword-carriage](./00356-subword-carriage/) | Planned | Does the average search key from a reopened root still expose the inserted noun category? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

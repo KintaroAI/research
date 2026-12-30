@@ -1,0 +1,61 @@
+{
+  "id": "subword-carriage",
+  "plan": "llm-fundamentals/tasks/00344-subword-carriage.md",
+  "plan_sha256": "c7e36b66523d79ba8ddefb37d1d9f0d18eaa5ca58aab343c692bf8552c08ca2e",
+  "setup": "Four prior key arrays reproduce, the balanced edited passages are matched and the nested writer reproduces the original 64-ID packet.",
+  "claim": "Does the average search key from a reopened root still expose the inserted noun category?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check original F353 keys from all 768 interventions per noun"
+    },
+    {
+      "metric": "errors",
+      "group": "passages",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49152,
+      "reason": "Verify edited positions and common 48-ID background"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "packets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Recheck stored and reconstructed FP16 messages"
+    },
+    {
+      "metric": "errors",
+      "group": "slots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check matched quarter counts and pointers"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "scenarios",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Test category and read gates"
+    },
+    {
+      "metric": "errors",
+      "group": "pooling",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Distinguish pooled keys and pointer-only reads"
+    }
+  ]
+}

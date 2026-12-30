@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F356](llm-fundamentals/00356-subword-carriage/README.md) · Does the average search key from a reopened root still expose the inserted noun category?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F353](llm-fundamentals/00353-subword-placement/README.md) · Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly.
 
