@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 329 experiments listed. [F00325](00325-subword-suffix/README.md). A learned guard won 108 of 384 name pairs against 116 with recent text, and increased ordinary loss.
+**State (2026-12-30)** · 329 experiments listed. [F00326](00326-subword-lexicon/README.md). Literal overlap of 16 learned symbols found 29.30% of related passages across words. Comparable to counts on one familiar panel.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -500,7 +500,7 @@ pip install torch numpy
 | [00323-subword-deploy](./00323-subword-deploy/) | Full read passed, search missed | Opening all Eight messages recovered 372/512 names. Searching for two got 146 and hurt story loss. Providing the location gave 414. |
 | [00324-subword-deepcopy](./00324-subword-deepcopy/) | Planned | Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation? |
 | [00325-subword-suffix](./00325-subword-suffix/) | Negative | Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits. |
-| [00326-subword-lexicon](./00326-subword-lexicon/) | Planned | Can literal intersections transfer across words and approach the performance of simple counts? |
+| [00326-subword-lexicon](./00326-subword-lexicon/) | Positive | 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts. |
 | [00327-subword-sibling](./00327-subword-sibling/) | Planned | Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages? |
 | [00328-subword-fresh](./00328-subword-fresh/) | Planned | Can co-occurrence alone find cross-word neighborhoods in a new panel? |
 

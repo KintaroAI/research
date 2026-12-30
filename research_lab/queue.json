@@ -30,21 +30,6 @@
     ]
   },
   {
-    "id": "subword-lexicon",
-    "track": "integration",
-    "title": "Can literal intersections transfer across words and approach the performance of simple counts?",
-    "hypothesis": "Compare shared symbol identities with projection and word counts on unfamiliar excerpts.",
-    "test": "F299 batches with common CPU vocabulary, F313 markers in the F310 galleries and saved Both returns.",
-    "prerequisite": "Check clean eight-way cases, keyword positions, lexical control and code overlap.",
-    "stop": "Stop if keys collapse or the score cannot tell the correct and changed words apart.",
-    "cost": "One paired CPU fit",
-    "evidence": [
-      "F312",
-      "F315",
-      "F310"
-    ]
-  },
-  {
     "id": "subword-deepcopy",
     "track": "integration",
     "title": "Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?",

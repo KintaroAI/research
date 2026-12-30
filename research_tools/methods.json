@@ -2380,9 +2380,9 @@
     ],
     "inputs": "Different words in unrelated stories, balanced gallery orientation, exact training exclusions and neutral or moved markers.",
     "outputs": "Cross-word retrieval, collision rates, control gaps, lexical counts and per-family choices.",
-    "evidence": "F290 Next picked the right partner in 60.42% of four-way animal choices. F299 raw adjacency got 49.70%. On eight groups F310 Adjacent reached 26.30% against 12.50% chance. F315 simple counts scored 27.86%.",
+    "evidence": "F290 Next picked the right partner in 60.42% of four-way animal choices. F299 raw adjacency got 49.70%. On eight groups F310 Adjacent reached 26.30% against 12.50% chance. F315 simple counts scored 27.86%. F326 16 learned 9-bit symbols found 29.30% against 10.88% after rotating partners. 25.91% included exact return from another payload.",
     "limits": "Familiar words can give high accuracy without event understanding. Check exact excerpt overlap as well as document overlap.",
-    "next": "Try a panel where the same word takes different meanings in different contexts. Compare against the simple counts.",
+    "next": "Check literal intersection among many candidates on fresh groups and investigate stable individual symbols.",
     "related": {
       "testing-who-did-what-to-whom": "Hold vocabulary fixed and change relations.",
       "searching-and-reopening-compact-records": "Count matches between literal IDs separately from distances."
@@ -2398,7 +2398,8 @@
       "F309": "The test panel failed before scoring. Distinct documents alone did not secure distinct phrases.",
       "F310": "All markers can be familiar. Hidden means were competitive. Protected missed 25% selection.",
       "F313": "Shorter spans and familiar words can recur. This tests cross-word associations within eight defined groups.",
-      "F315": "Matching overall rates does not identify how a key works. The feature vector costs 80,000 bytes per snippet."
+      "F315": "Matching overall rates does not identify how a key works. The feature vector costs 80,000 bytes per snippet.",
+      "F326": "Familiar words, one fit, 283 ties. No established win over a count matrix or evidence that the address reconstructs text alone."
     },
     "code": [
       "llm-fundamentals/dev/subword_adjacent.py:pair",
@@ -2430,7 +2431,10 @@
       "llm-fundamentals/dev/audit309.py",
       "llm-fundamentals/dev/audit310.py",
       "llm-fundamentals/dev/audit313.py",
-      "llm-fundamentals/dev/audit315.py"
+      "llm-fundamentals/dev/audit315.py",
+      "llm-fundamentals/dev/subword_lexicon.py",
+      "llm-fundamentals/dev/lexicon_eval.py",
+      "llm-fundamentals/dev/lexicon_model.py"
     ]
   },
   "testing-who-did-what-to-whom": {

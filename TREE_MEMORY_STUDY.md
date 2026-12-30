@@ -23,3 +23,5 @@ plans define their own decision thresholds and tests before implementation.
 ## Experiments
 
 * [F325](llm-fundamentals/00325-subword-suffix/README.md) · Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits.
+
+* [F326](llm-fundamentals/00326-subword-lexicon/README.md) · 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts.

@@ -2041,3 +2041,8 @@ A more reliable writer preserved most decisions once every older passage was ope
 
 **30 December 2026.** [F325](llm-fundamentals/00325-subword-suffix/README.md)
 The frozen reader used supplied cues well. A stricter similarity threshold still lost on names and ordinary prediction. Compare future selectors to recent text, simple anchors and full access.
+
+## Keep literal symbol overlap as a small reference
+
+**30 December 2026.** [F326](llm-fundamentals/00326-subword-lexicon/README.md)
+Search can work with plain intersections of an 18-byte set. Compare against both a rotated fit and word co-occurrence. Keep the exact payload separate and break ties fractionally.

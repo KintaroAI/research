@@ -2325,7 +2325,7 @@ A positive PMI table scored 27.86% against 26.30% for Adjacent.
 The gap includes zero. Counts used 80,000 bytes per excerpt.
 Knowing the relevant position raised count accuracy to 65.89%.
 
-[F326] will compare shared symbol identities with projection and word counts on unfamiliar excerpts.
+[F326] learned a 512-symbol vocabulary by matching adjacent passages. Compare 16 sorted 9-bit IDs by intersection. On 768 cross-word choices the 18-byte address found 29.30%, or 25.91% with exact return via a separate packet. After removing shared subwords the address found 32.54%. Rotated pairs found 10.88% on the intact panel. A shared set works without assigning each symbol a definition. The difference against ordinary co-occurrence was uncertain.
 
 [F328] will compare co-occurrence and unrelated pair counts across eight new groups, with exact word repetition excluded.
 

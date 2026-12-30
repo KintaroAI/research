@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00325 · A learned guard won 108 of 384 name pairs against 116 with recent text, and increased ordinary loss. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00326 · Literal overlap of 16 learned symbols found 29.30% of related passages across words. Comparable to counts on one familiar panel. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -442,6 +442,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F323](00323-subword-deploy/README.md) holds the F301 search choices fixed and changes only the messages used for prediction.
 
 [F325](00325-subword-suffix/README.md) Use make test and follow the panel preparation and qualification commands before run and verify. Preserve the original projection and likelihood batch shapes.
+
+[F326](00326-subword-lexicon/README.md) Use make test, preflight, run and verify in the experiment directory. CPU only. Train and read the 18-byte set with the same literal intersection. The separate payload pays for reopening.
 
 ## Build & Test Commands
 

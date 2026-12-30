@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F325](llm-fundamentals/00325-subword-suffix/README.md) · Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits.
+[F326](llm-fundamentals/00326-subword-lexicon/README.md) · 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts.
 
-Test what a simple story-boundary or word cue can recover before trusting a learned address. Continue testing deeper copying, symbols and prediction.
+Confirm the 18-byte selector on the new F328 gallery, including 372-way pooled neighborhoods. Keep the matched copying and retrieval tracks running.
 
 Open work in `/tmp/tree2-1230`
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F326](llm-fundamentals/00326-subword-lexicon/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md)
-[F328](llm-fundamentals/00328-subword-fresh/README.md)
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md) · [F328](llm-fundamentals/00328-subword-fresh/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
