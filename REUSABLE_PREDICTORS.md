@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F238](llm-fundamentals/00238-recent-tune/README.md) · Can Recent improve ordinary loss and keep both Dense recall targets on both starts?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F231](llm-fundamentals/00231-fold-tune/README.md) · Fold128 beat continued Dense by 0.00372 and 0.00357 bits per byte. Scattered far pairs were 52 and 68 versus 101 and 116 for Dense.
 

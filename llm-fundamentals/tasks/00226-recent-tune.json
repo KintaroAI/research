@@ -1,0 +1,133 @@
+{
+  "id": "recent-tune",
+  "plan": "llm-fundamentals/tasks/00226-recent-tune.md",
+  "plan_sha256": "9468dc045bf9a84ce184f79bb69dd975d3db18f05f625f78a7f3e79c719a18b7",
+  "setup": "Match F231 schedules and F230 and F234 initial results. Verify differentiable tree and unrestricted final read.",
+  "claim": "Can Recent improve ordinary loss and keep both Dense recall targets on both starts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 20000,
+      "reason": "Identical F231 training schedules and fixture hashes."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 64,
+      "reason": "Reproduce F230 Recent passage losses."
+    },
+    {
+      "metric": "max",
+      "group": "shift",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 2048,
+      "reason": "Reproduce F230 Recent on shifted cases."
+    },
+    {
+      "metric": "max",
+      "group": "scatter",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 2048,
+      "reason": "Reproduce F234 Recent scores across GPUs."
+    },
+    {
+      "metric": "max",
+      "group": "wins",
+      "op": "<=",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "At most one paired count difference per gap."
+    },
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 16,
+      "reason": "Qualified initial and continued F231 Dense controls."
+    },
+    {
+      "metric": "min",
+      "group": "full",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 8,
+      "reason": "Qualify the unrestricted last-layer control on both probes."
+    },
+    {
+      "metric": "min",
+      "group": "effect",
+      "op": ">",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "The initial diagnostic and both Dense references use the spelling."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6,
+      "reason": "Future edits preserve earlier logits under both inference policies and BF16 training."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 6,
+      "reason": "Visible edits affect later logits."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check fresh moments, actual rates, changes and step count."
+    },
+    {
+      "metric": "max",
+      "group": "last",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Check final unrestricted layer attention against explicit FP64."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "output",
+      "op": "<=",
+      "limit": 0.05,
+      "min_count": 2,
+      "reason": "BF16 tree attention against direct FP64 at both window sizes, relative L2."
+    },
+    {
+      "metric": "max",
+      "group": "gradient",
+      "op": "<=",
+      "limit": 0.05,
+      "min_count": 6,
+      "reason": "Separate BF16 query, key and value gradients against explicit FP64 at both windows."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 32,
+      "reason": "Independently check FP64 reductions before training."
+    }
+  ]
+}
