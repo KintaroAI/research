@@ -16,7 +16,7 @@ SPEC = HERE.parent/'tasks/00246-subword-dense.json'
 def check_setup(folder, f257):
     saved = load(folder/'setup.json')
     task = load(SPEC)
-    assert saved['task'] == digest(SPEC)
+    assert saved['spec_sha256'] == digest(SPEC)
     assert digest(SPEC.with_suffix('.md')) == task['plan_sha256']
     assert '4090' in saved['device']
     for name, sha in saved['code'].items():

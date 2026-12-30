@@ -46,13 +46,29 @@ def text_scores(model, rows, replay=False):
             logits = model(xy[:, :-1]).float()
         target = xy[:, 1:]
         pred.append(logits.argmax(-1))
-        if replay:
-            chosen = logits.gather(-1, target[...,None]).squeeze(-1)
-            cost = logits.logsumexp(-1) - chosen
-        else:
-            cost = F.cross_entropy(logits.transpose(1,2).contiguous(),target,reduction='none')
-        costs.append(cost/math.log(2))
+        costs.append(passage_loss(logits,target,replay))
     return torch.cat(costs).cpu().numpy(), torch.cat(pred).cpu().numpy()
+
+
+def passage_loss(logits,target,replay):
+    """Report in bits. Avoid a long FP32 reduction down the channel axis."""
+    z = logits.flatten(0,1).double()
+    y = target.flatten()
+    if replay:
+        chosen = z.gather(-1,y[:,None]).squeeze(-1)
+        cost = z.logsumexp(-1)-chosen
+    else:
+        cost = F.cross_entropy(z,y,reduction='none')
+    return cost.reshape_as(target)/math.log(2)
+
+
+def analytic():
+    y = torch.zeros((BATCH,LENGTH),device='cuda',dtype=torch.long)
+    z = torch.zeros((BATCH,LENGTH,WORDS),device='cuda')
+    z[::2,:,0] = 12.5
+    expected = torch.full_like(y,math.log2(WORDS),dtype=torch.float64)
+    expected[::2] = math.log1p((WORDS-1)*math.exp(-12.5))/math.log(2)
+    return max((passage_loss(z,y,r)-expected).abs().max().item() for r in (False,True))
 
 
 def preflight(out, f257, setup, pilots, cases):
@@ -80,7 +96,7 @@ def preflight(out, f257, setup, pilots, cases):
         assert torch.allclose(y,y2,rtol=1e-4,atol=1e-4)
         assert torch.equal(vector(model),before) == (lr == 0)
     assert all(p.grad is not None and p.grad.abs().sum()>0 for p in model.parameters())
-    values = dict(packed=(0,3),shift=(0,BATCH*LENGTH),update=(0,2),
+    values = dict(passage=(analytic(),8192),packed=(0,3),shift=(0,BATCH*LENGTH),update=(0,2),
                   eager=((vector(model)-vector(eager)).abs().max().item(),1),
                   reserved=((model.table.weight[WORDS:]-reserved).abs().max().item(),4098))
     for label,count in zip(('names','oracle','future','visible','same','reduce'),
