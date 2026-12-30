@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-edges",
+    "track": "integration",
+    "title": "Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root?",
+    "hypothesis": "Round every edge to the compact 96-byte format used for roots by F280.",
+    "test": "Train F263 Mean on the F280 Hybrid schedule with 96-byte discrete packets on all upward edges, then both directions.",
+    "prerequisite": "Reproduce F280 byte for byte. Use the same order, architecture and terminal schedule.",
+    "stop": "Stop on any failed check, nonfinite trajectory or command over 130 minutes.",
+    "cost": "Two 40k fits on the 4090 plus replay.",
+    "evidence": [
+      "F263",
+      "F274",
+      "F280"
+    ]
+  },
+  {
     "id": "subword-roleprobe",
     "track": "integration",
     "title": "Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting?",

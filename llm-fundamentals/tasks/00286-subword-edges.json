@@ -1,0 +1,85 @@
+{
+  "id": "subword-edges",
+  "plan": "llm-fundamentals/tasks/00286-subword-edges.md",
+  "plan_sha256": "747d6f6694c83c4649f43315a32143f4dcca7d25b93f82440c0cfa6f0d46644d",
+  "setup": "Train F263 Mean on the F280 Hybrid schedule with 96-byte discrete packets on all upward edges, then both directions.",
+  "claim": "Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F263 and F280 artifacts and their validation records."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Exact 4090 root and leaf choices for Hybrid."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40000,
+      "reason": "The same 40k F280 inputs and learning rates."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Round-trip every writer and reader edge against the CPU implementation."
+    },
+    {
+      "metric": "errors",
+      "group": "erased",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Erase the sources and change the root."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Nonzero gradients at every resolution and both slot halves."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "equivalence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match training and byte-path logits and packet choices."
+    },
+    {
+      "metric": "errors",
+      "group": "quantizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both fields, boundary ties, normalization and gradient."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Fresh zero and positive optimizer probes."
+    }
+  ]
+}

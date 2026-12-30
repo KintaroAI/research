@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F298](llm-fundamentals/00298-subword-edges/README.md) · Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root?
+
 [F297](llm-fundamentals/00297-subword-roleprobe/README.md) · Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
