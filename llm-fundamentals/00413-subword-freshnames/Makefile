@@ -1,6 +1,6 @@
 PYTHON ?= ../dev/venv/bin/python
 DATA ?= $(HOME)/data/research/llm-fundamentals
-CACHE ?= ../dev/data/tinystories/cache
+CACHE ?= /tmp/loglm-4aJuAh/cache
 OUT ?= $(DATA)/exp_00413/001_freshnames
 ARGS = "$(OUT)" "$(DATA)"
 export CUDA_DEVICE_ORDER := PCI_BUS_ID
