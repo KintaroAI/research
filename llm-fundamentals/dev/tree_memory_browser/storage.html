@@ -1,0 +1,76 @@
+<style>
+#rows button{display:block;width:100%;margin:.6rem 0;padding:.8em;text-align:left}
+#rows button span{display:block}
+#rows .bar{height:1em;border-radius:3px;display:flex;background:#e5e9e5;margin:.35rem 0}
+.key{display:inline-block;width:1.1em;height:.8em;margin:0 .22em}
+.index{background:#5292ce}.original{background:#67c395}
+#rows button[aria-pressed=true] .bar{background:#39565a}
+#totals{border-spacing:1rem}
+#per{font-variant-numeric:tabular-nums}
+#examples input{width:6em;padding:.3rem}
+#examples label{max-width:100%}
+#examples .block{overflow-wrap:anywhere}
+#sources{display:grid;gap:1rem}
+#sources section.win{border-left:5px solid var(--green)}
+#sources .block{padding:1rem}
+#sources p{margin-bottom:0}
+.pale{color:var(--faint)}
+#query,#earlier,#target,#sources p{white-space:pre-wrap}
+strong.bad{color:#a53d22}
+tr.focus{background:#e0f3ec}
+#answers{margin-top:1em}
+</style>
+<p class="lead">Keep every word. Round only the numbers used to find a passage.
+Compare what fits in the same bank and inspect a prediction where the search changed.</p>
+<div class="grid">
+<section class="block">
+<h3>Choose an index</h3>
+<div><i class="key index"></i>Search keys and tree <i class="key original"></i>Exact text</div>
+<div id="rows"></div>
+<small>Average bytes per 64-subword passage across two banks of 24,576 passages. Each bank also stores a directory and a dictionary, included in green.</small>
+</section>
+<section class="block" aria-live="polite">
+<h3 id="selection"></h3>
+<div id="bytes" class="big"></div><p id="per"></p>
+<p id="savings"></p><p id="switch"></p>
+<p class="sub">We unpacked all keys for the measurement. The savings apply to serialized storage. Speed, temporary memory and model weights are separate.</p>
+</section>
+</div>
+<h2>Does the reader still benefit?</h2>
+<p>Each story appears twice. Only one bank contains the actual earlier passage.
+The reader checks two candidates and gives the winner a starting weight of 75% if accepted or 6.25% otherwise.
+It updates the weight as it observes each new subword.</p>
+<div class="scroll"><table id="totals">
+<thead><tr><th>Index</th><th>Source in two</th><th>Chosen source</th><th>Saved, present</th><th>Saved, missing</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="sub">Source counts out of 3,840. Prediction savings are in bits per new subword over the recent text alone. Positive values are better.
+We tested retention of 80% of the benefit. A higher average alone does not establish an improvement.</p>
+<section id="examples">
+<h2>Which passage did the reader use?</h2>
+<div class="controls">
+<label>Source <select id="group"><option value="present">In memory</option><option value="missing">Missing</option></select></label>
+<label>Compared with 16 bits <select id="filter">
+<option value="change">Winner changed</option><option value="lost">Lost the source</option>
+<option value="found">Found the source</option><option value="same">Same winner</option>
+<option value="all">All stories</option></select></label>
+</div>
+<div class="controls">
+<button id="prev" aria-label="Previous story">←</button>
+<button id="next" aria-label="Next story">→</button><span id="count"></span>
+<label>Story <input id="id" type="number" min="1" max="3840"></label>
+</div>
+<div id="trial">
+<div class="grid">
+<article class="block">
+<h3>Actual earlier passage</h3><p id="earlier" class="pale"></p>
+<h3>After a 96-subword gap</h3><p id="query"></p>
+<details id="answers"><summary>Reveal the 32 subwords scored next</summary>
+<p id="target"></p></details>
+</article>
+<article id="sources"></article>
+</div>
+<div id="outcome" class="controls"></div>
+</div>
+<p class="sub">The lower cost for explaining the visible text wins. Both candidates come from the same bank. If two costs round to the same number, the winner uses the unrounded score.</p>
+</section>
+<p><a href="reports.html#F414">Read the index study</a> · <a href="reports.html#F408">Compare text encodings</a> · <a href="mixture.html">Follow the two views</a></p>

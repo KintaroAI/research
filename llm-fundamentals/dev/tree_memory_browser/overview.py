@@ -10,6 +10,8 @@ CARDS=[
      'Filter the tagged studies by topic and outcome. Read their original plans, compare results and find source revisions.'),
     ('versions','F396 and F403 · Continual learning','Can a new reader open old memories?',
      'Read the original bytes after one or two rounds of training. Inspect every damaged or repaired record, then try writing it afresh.'),
+    ('storage','F408 and F414 · Storage','Where should we save bytes?',
+     'Switch between 16-, 4- and 2-bit keys. See which passages won and how they affected predictions on all 3,840 stories.'),
     ('mixture','F386, F391 and F392 · Prediction','How much should memory count?',
      'Reveal each answer in turn. Watch the weight on an earlier passage change. Replace it with a random one and compare.'),
     ('admission','F376 and F380 · Selective memory','From a match to a better prediction',

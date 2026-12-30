@@ -269,3 +269,16 @@ against the saved reports.
 NODE_PATH="$HOME/node_modules" node qa-bank.js "$P/bank.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Comparing index sizes with exact text
+
+Use F257, F386, F408 and F414. Recount storage from the saved arrays
+and compare prediction gains with the saved likelihoods. The example
+browser contains all 3,840 paired stories and their two finalists at
+each precision. The query filter changes the examples alone.
+
+```sh
+../venv/bin/python -B storage.py "$D" "$P/storage.html"
+NODE_PATH="$HOME/node_modules" node qa-storage.js "$P/storage.html"
+../venv/bin/python -B overview.py "$P"
+```
