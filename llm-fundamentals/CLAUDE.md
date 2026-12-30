@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00238 · Recent improved average byte prediction and beat Fold128 on names, but still missed the scattered recall goal. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00240 · Four paths at every eligible query reproduced all prior spelling decisions and ran faster than FP32 Dense. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -272,6 +272,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F239](00239-path-fidelity/README.md) measures agreement with a full last-layer read on every long prefix, including cases where a teacher may be wrong.
 
 [F238](00238-recent-tune/README.md) continues the recent-first tree from both Dense starts, matching F231 schedules and checking a full last layer before and after.
+
+[F240](00240-path-prefill/README.md) uses a Triton kernel to refine four paths in the last layer of every eligible position, including ranking and gathering in the timing.
 
 ## Build & Test Commands
 

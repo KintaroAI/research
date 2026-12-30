@@ -1882,3 +1882,8 @@ showed that a short adaptation could beat continued Dense on average loss and mi
 
 **29 December 2026.** [F236](llm-fundamentals/00236-forest-paths/README.md)
 found 109 and 110 far pairs against 87 and 88 at equal cost with displaced addresses. Keep the fixed recent cover as the initial state, then follow especially relevant means. Test four paths before budgeting for 32.
+
+## Keep a full-prompt baseline for selective attention
+
+**29 December 2026.** [F240](llm-fundamentals/00240-path-prefill/README.md)
+verified last-layer path selection at every byte, including archive construction and gathers. Compare to an optimized Dense baseline at matching precision and report peak memory. Do not transfer a forward-only timing to training.

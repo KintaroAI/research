@@ -12,18 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F243](llm-fundamentals/00243-path-gate/README.md) · Can a head tell when to search?
-
-[F242](llm-fundamentals/00242-path-transfer/README.md) · Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F238](llm-fundamentals/00238-recent-tune/README.md) · After 5,000 updates Recent reached 0.75349 and 0.74420 bits per byte. Scattered far pairs fell to 81 and 85 against targets of 88 and 93.
+[F240](llm-fundamentals/00240-path-prefill/README.md) · Key4 kept 108 of 128 far pairs twice at 1.75× Dense prompt speed on the 3090. Peak memory was 1,210 and 1,222 MiB against 262 and 274.
 
-Measure all-token Key4 speed and test how well it transfers to the two trained readers and independent stories.
+Check ordinary training plus selective access, transfer to unseen spellings, lower precision and selective query budgets.
 
 Open work in `/tmp/ftree-1229`
 
-[F240](llm-fundamentals/00240-path-prefill/README.md) · [F241](llm-fundamentals/00241-path-adapt/README.md)
+[F241](llm-fundamentals/00241-path-adapt/README.md) · [F242](llm-fundamentals/00242-path-transfer/README.md) · [F243](llm-fundamentals/00243-path-gate/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

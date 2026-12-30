@@ -51,3 +51,5 @@ is for later.
 * [F239](llm-fundamentals/00239-path-fidelity/README.md) · Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked.
 
 * [F238](llm-fundamentals/00238-recent-tune/README.md) · After 5,000 updates Recent reached 0.75349 and 0.74420 bits per byte. Scattered far pairs fell to 81 and 85 against targets of 88 and 93.
+
+* [F240](llm-fundamentals/00240-path-prefill/README.md) · Key4 kept 108 of 128 far pairs twice at 1.75× Dense prompt speed on the 3090. Peak memory was 1,210 and 1,222 MiB against 262 and 274.

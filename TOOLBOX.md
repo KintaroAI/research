@@ -1914,7 +1914,12 @@ read by 77.7% and 85.6%. Displacing those paths lost nearly
 all of the benefit. Queries were chosen just before names.
 F235 stays blocked for recall.
 
-[F240] will apply four query paths per head at every position in the final layer, and time complete prompts including selection.
+[F240] **Charge for every query.** A device-resident heap and
+four-path update kept all F236 Key4 choices unchanged. It
+processed 8K prompts at 1.75× FP32 Dense throughput on a
+3090. It took 6% longer than Recent and more than four times
+the peak memory of Dense. Test optimized lower precision
+before extrapolating to training or generation.
 
 [F241] will test whether four per-head paths can still reopen exact details after continuing the tree reader.
 
