@@ -57,3 +57,5 @@ includes stable IDs with trainable embeddings.
 * [F426](llm-fundamentals/00426-subword-indexbatch/README.md) · Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results.
 
 * [F427](llm-fundamentals/00427-recsa-local/README.md) · Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements.
+
+* [F429](llm-fundamentals/00429-recsa-scale/README.md) · The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090.

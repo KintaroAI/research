@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F431] will compare placing identical stories before or between the edited name and its later use.
 
-[F429] will check whether the near tie at 32K becomes a speed advantage at 128K and 256K.
+[F429] found a 1.31× prefill speedup at 65,536 and 4.47–4.49× at 262,144 over FlashAttention on the 3090. Both passes were slower at 32K. The tree needed 22% more temporary allocation.
 
 [F427] reserved four recent branches at each level, saving .01996 bits at the cost of 25 wins net. Reserving two kept 366 but saved only .01352. Early4 worsened both.
 

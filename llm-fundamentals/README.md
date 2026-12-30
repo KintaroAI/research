@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 434 experiments listed. [F00427](00427-recsa-local/README.md). Forcing nearby exact branches at the same total cost saved .01996 bits per ID but cost 25 of 512 paired name wins net. Two nearby slots saved less and lost 11 wins.
+**State (2026-12-30)** · 434 experiments listed. [F00429](00429-recsa-scale/README.md). On one 3090, recursive prefill took .51 seconds at 262,144 positions versus 2.27 to 2.29 seconds for FlashAttention. Peak temporary allocation was 22% higher. Speed only.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -603,7 +603,7 @@ pip install torch numpy
 | [00426-subword-indexbatch](./00426-subword-indexbatch/) | Exact batching passed. Fewer refinements missed | Batched splits by depth reproduced all F421 probabilities and gave a 24.1× build speedup, 4.60× overall. Two projections saved only 10.49% over five and changed 235 paired results. |
 | [00427-recsa-local](./00427-recsa-local/) | Joint target missed | Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements. |
 | [00428-subword-peer](./00428-subword-peer/) | Planned | A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own. |
-| [00429-recsa-scale](./00429-recsa-scale/) | Planned | Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions? |
+| [00429-recsa-scale](./00429-recsa-scale/) | Speed passed from 65,536 | The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090. |
 | [00430-subword-trust](./00430-subword-trust/) | Planned | Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost? |
 | [00431-recsa-distance](./00431-recsa-distance/) | Planned | Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended? |
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Planned | Does checking chronological neighbors on uncertain matches improve the next 32 subwords? |

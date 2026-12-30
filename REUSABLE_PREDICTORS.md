@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F427](llm-fundamentals/00427-recsa-local/README.md) · Near4 saved .01996 bits per subword and fell from 377 to 352 paired wins. Near2 saved .01352 and kept 366. Neither cleared both requirements.
+[F429](llm-fundamentals/00429-recsa-scale/README.md) · The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090.
 
-Check F429 speed and F431 recall before changing the training distribution. Retain unrestricted Search as the long-context reference.
+Check F431 on matched interruptions and F433 on training cost before drawing conclusions about an alternative to Dense.
 
 Open work in `/tmp/recsa-1230`
 
-[F428](llm-fundamentals/00428-subword-peer/README.md) · [F429](llm-fundamentals/00429-recsa-scale/README.md) · [F430](llm-fundamentals/00430-subword-trust/README.md)
-[F431](llm-fundamentals/00431-recsa-distance/README.md) · [F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md)
+[F428](llm-fundamentals/00428-subword-peer/README.md) · [F430](llm-fundamentals/00430-subword-trust/README.md) · [F431](llm-fundamentals/00431-recsa-distance/README.md)
+[F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

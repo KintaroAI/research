@@ -63,20 +63,6 @@
     ]
   },
   {
-    "id": "recsa-scale",
-    "track": "integration",
-    "title": "Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions?",
-    "hypothesis": "Check whether the near tie at 32K becomes a speed advantage at 128K and 256K.",
-    "test": "Repeat the F423 prefill comparison through 262,144 tokens with no changes to either reader or tree.",
-    "prerequisite": "Match F423 and qualify the additional depth and full lengths.",
-    "stop": "Beat dense prefill by 10% or more in two passes on both largest lengths.",
-    "cost": "One dedicated 3090 with increasing input length and no new training.",
-    "evidence": [
-      "F423",
-      "F415"
-    ]
-  },
-  {
     "id": "subword-peer",
     "track": "integration",
     "title": "A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own.",
