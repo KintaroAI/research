@@ -2020,6 +2020,8 @@ Swapping values between final siblings brought accuracy below
 the starting tree. Child values with equal parent scores
 recover the parent mean by construction.
 
+[F256] will test whether one quantized sibling difference per split recovers the two value vectors needed for recall.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -4112,7 +4114,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **899 numbered reports**. The 350 recent records include replications,
+As of 2026-12-29 the toolbox links all **900 numbered reports**. The 351 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4120,7 +4122,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 256 | [F22]–[F255] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 257 | [F22]–[F256] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4542,6 +4544,7 @@ Run `./research check` after editing.
 [F253]: llm-fundamentals/00253-path-descend/README.md
 [F254]: llm-fundamentals/00254-path-learn/README.md
 [F255]: llm-fundamentals/00255-path-values/README.md
+[F256]: llm-fundamentals/00256-path-detail/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

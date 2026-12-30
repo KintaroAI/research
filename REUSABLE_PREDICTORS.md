@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F256](llm-fundamentals/00256-path-detail/README.md) · Can a 15 percent archive value budget keep paired changes to at most five stories and cost increase to 0.05 bits per name?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F255](llm-fundamentals/00255-path-values/README.md) · Archived keys with parent values won 131 and 131 pairs versus 203 and 199 for Key4 and 79 and 79 for Base. Exchanging final sibling values gave 50 and 30.
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 256 experiments listed. [F00255](00255-path-values/README.md). Keep the child values tied to their keys. Restoring scores without the corresponding values retained 42–43% of the recall gain.
+**State (2026-12-29)** · 257 experiments listed. [F00255](00255-path-values/README.md). Keep the child values tied to their keys. Restoring scores without the corresponding values retained 42–43% of the recall gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -428,6 +428,7 @@ pip install torch numpy
 | [00253-path-descend](./00253-path-descend/) | Passed smaller queue | Family kept 199 and 204 wins at 8× and 190 and 197 at 16×, using under 15% of Broad’s ranking slots. Keeping only the latest children missed the accuracy limit. |
 | [00254-path-learn](./00254-path-learn/) | Negative for recovery and retention | Dense reached 3 and 6 of 128 pairs at 16K after 1,000 updates. Later-half cost fell to 2.41 and 2.23 bits/byte. Original 8K loss rose for all readers. |
 | [00255-path-values](./00255-path-values/) | Negative for keys alone | Archived keys with parent values won 131 and 131 pairs versus 203 and 199 for Key4 and 79 and 79 for Base. Exchanging final sibling values gave 50 and 30. |
+| [00256-path-detail](./00256-path-detail/) | Planned | Can a 15 percent archive value budget keep paired changes to at most five stories and cost increase to 0.05 bits per name? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

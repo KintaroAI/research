@@ -1,5 +1,20 @@
 [
   {
+    "id": "path-detail",
+    "track": "integration",
+    "title": "Can a 15 percent archive value budget keep paired changes to at most five stories and cost increase to 0.05 bits per name?",
+    "hypothesis": "Test whether one quantized sibling difference per split recovers the two value vectors needed for recall.",
+    "test": "Original F242 paths on both starts with live means and one recursively decoded signed int8 Haar value detail per parent.",
+    "prerequisite": "Restore F255 controls, independently reconstruct reads and rule out access to archived raw child values.",
+    "stop": "Stop on failed setup. Compare flips, cost and retired value bytes to registered limits on each start.",
+    "cost": "One GPU, frozen readers, 256 paired prompts plus eight pilots.",
+    "evidence": [
+      "F255",
+      "F247",
+      "F251"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

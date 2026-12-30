@@ -1,0 +1,25 @@
+{
+  "id":"path-detail",
+  "plan":"llm-fundamentals/tasks/00244-path-detail.md",
+  "plan_sha256":"b2becc0269c532e1c99c1d10d87aad0472f1fd7e2174dec5074ba3ee2b211f0c",
+  "setup":"Original F242 paths on both starts with live means and one recursively decoded signed int8 Haar value detail per parent.",
+  "claim":"Can a 15 percent archive value budget keep paired changes to at most five stories and cost increase to 0.05 bits per name?",
+  "input":[
+    {"metric":"errors","group":"inputs","op":"==","limit":0,"min_count":1056,"reason":"Check all four variants including pilots."},
+    {"metric":"errors","group":"hidden","op":"==","limit":0,"min_count":264,"reason":"All earlier name bytes must be pooled before opening."},
+    {"metric":"min","group":"dense","op":">=","limit":128,"min_count":2,"reason":"Both original F242 Dense controls must qualify."},
+    {"metric":"min","group":"gain","op":">","limit":0,"min_count":2,"reason":"Require F255 Key4 to cost less than KeysOnly on each start."}
+  ],
+  "control":[
+    {"metric":"max","group":"identity","op":"<=","limit":0.00001,"min_count":16,"reason":"Detail32 must reproduce Key4 attention on all pilots."},
+    {"metric":"max","group":"poison","op":"==","limit":0,"min_count":16,"reason":"Poisoning retired raw values cannot change either decoded read."},
+    {"metric":"max","group":"future","op":"<=","limit":0.00001,"min_count":10,"reason":"All readers must ignore unseen edits."},
+    {"metric":"min","group":"visible","op":">=","limit":0.001,"min_count":10,"reason":"All readers must react to visible edits."},
+    {"metric":"min","group":"damage","op":">","limit":0.001,"min_count":2,"reason":"Omitting value details must cause measurable error."}
+  ],
+  "measurement":[
+    {"metric":"max","group":"decoded","op":"<=","limit":0.00001,"min_count":256,"reason":"Reconstruct pilot paths with independent NumPy quantization and traversal."},
+    {"metric":"max","group":"direct","op":"<=","limit":0.001,"min_count":32,"reason":"Independent FP64 attention on both detail policies, eight pilots and two starts."},
+    {"metric":"errors","group":"decision","op":"==","limit":0,"min_count":8,"reason":"Check boundary decisions, zero scale, ties and address mapping."}
+  ]
+}
