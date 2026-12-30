@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 390 experiments listed. [F00386](00386-subword-confirm/README.md). Two reader checks retained 95.21% of four-check savings using 41.92% fewer positions. The learned tree found 411 more than Rare2, with an uncertain prediction gain.
+**State (2026-12-30)** · 390 experiments listed. [F00381](00381-subword-traverse/README.md). A 192-byte root and an eight-ID quote located 97.45% of the passages. Exact answers reached 12.24% or 12.53% at the supplied address.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -555,7 +555,7 @@ pip install torch numpy
 | [00378-subword-seller](./00378-subword-seller/) | Negative | An explicitly taught role matcher got 99.71% on new symbols in familiar constructions. Inverse transfers reached 33.20% on new verbs and 19.53% on charged versus paid. |
 | [00379-subword-arrange](./00379-subword-arrange/) | Passed | A reader trained to order pairs of frozen messages reached 17.64% exact with 16 subwords missing at each join, versus 13.31% judging each separately. The original local predictor still won on touching pieces. |
 | [00380-subword-accept](./00380-subword-accept/) | Negative | Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities. |
-| [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
+| [00381-subword-traverse](./00381-subword-traverse/) | Passed | With an exact quote, opening one path found 97.45% of the locations in a 192-byte root. Exact eight-ID answers reached 12.24% versus 12.53% with the address supplied. |
 | [00382-subword-alias](./00382-subword-alias/) | Negative | With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%. |
 | [00383-subword-finalists](./00383-subword-finalists/) | Passed | Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%. |
 | [00384-subword-switchboard](./00384-subword-switchboard/) | Negative | The local score often looked strong on interrupted fragments. Switching lost 1.05 points to the original predictor. The alternative fixed mixture reached 30.22%, against 33.72% told the distance. |

@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F389](llm-fundamentals/00389-subword-streambank/README.md) · Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F386](llm-fundamentals/00386-subword-confirm/README.md) · Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain.
+[F381](llm-fundamentals/00381-subword-traverse/README.md) · With an exact quote, opening one path found 97.45% of the locations in a 192-byte root. Exact eight-ID answers reached 12.24% versus 12.53% with the address supplied.
 
-Keep a two-candidate option and verify it under different interruptions. Check deep lookup and recovery separately.
+Use the known quote for recovery, test different distances for memory lookup and check both levels of the forecasting tree.
 
 Open work in `/tmp/tree2-1230`
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md)
-[F388](llm-fundamentals/00388-subword-transferread/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md) · [F388](llm-fundamentals/00388-subword-transferread/README.md)
+[F389](llm-fundamentals/00389-subword-streambank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

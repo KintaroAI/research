@@ -45,23 +45,6 @@
     ]
   },
   {
-    "id": "subword-traverse",
-    "track": "integration",
-    "title": "Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path?",
-    "hypothesis": "Test whether a closed 128-ID message can steer three binary decisions and return the eight IDs after a known phrase.",
-    "test": "From a single closed F357 root choose a branch at 128, 64 and 32 given the first eight IDs of an aligned phrase. Read only the eight following IDs.",
-    "prerequisite": "Replay both F357 writers and verify live traversal, usable hidden answers, donors and literal storage on F348 pilot stories.",
-    "stop": "Find 60% of addresses, beat both controls by 30 points at lower bounds and keep 70% of exact answer opportunities.",
-    "cost": "Frozen tree feature extraction, three small router fits and live verification on GPU 1.",
-    "evidence": [
-      "F357",
-      "F364",
-      "F348",
-      "F307",
-      "F374"
-    ]
-  },
-  {
     "id": "subword-scales",
     "track": "integration",
     "title": "Can one prediction head per direction serve two levels of the tree while retaining accurate copying?",

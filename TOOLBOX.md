@@ -2599,7 +2599,7 @@ per target than the selected two read via Eight.
 
 [F380] used previous passages to fit an acceptance rule. Joint4 opened 762 correct records instead of 461 and saved .01281 bits per ID. Price2 used the best reader cost and its margin over the runner-up and saved .01272.
 
-[F381] will test whether a closed 128-ID message can steer three binary decisions and return the eight IDs after a known phrase.
+[F381] located a known quote inside a compressed 128-ID record 97.45% of the time opening one path. Only 12.24% of the eight-ID replies were exact.
 
 [F383] checked two passages rather than four before reading one or neither. This saved .01192 bits per ID with a source, against .01272 for four, with 41.92% fewer reader positions.
 
