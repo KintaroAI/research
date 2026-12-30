@@ -2101,3 +2101,8 @@ A selected-repetition advantage can vanish when scored on every target. Include 
 
 **30 December 2026.** [F344](llm-fundamentals/00344-subword-direction/README.md)
 Give the exact same span and candidates to both requests. A predictor can find a matching topic and still have no reliable signal for what comes next.
+
+## Keep a visible imitation control for masked prediction
+
+**30 December 2026.** [F337](llm-fundamentals/00337-subword-mentor/README.md)
+Imitating an association teacher on the visible passage yielded higher hidden-partner recognition than targeting that hidden partner. A shared topic can mimic prediction.

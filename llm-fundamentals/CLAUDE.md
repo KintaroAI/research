@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00344 · F332 Mixed answered 84.79% against another record but only 50.70% against the other side. Changing directions flipped 4.45% of choices. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00337 · Teacher targets from word associations raised cross-word search. Direct imitation did better than hidden prediction and still missed one panel. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -470,6 +470,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F333](00333-subword-wordindex/README.md) Use make test prepare preflight, run and verify with the F257 cache. Check the causal index, the matched sizes, abstentions and categories including empty subsets.
 
 [F344](00344-subword-direction/README.md) Use make test preflight, run and verify. Replay F332 outputs and check blank-line seams. Reverse the request with identical visible spans.
+
+[F337](00337-subword-mentor/README.md) Match F327 and the frozen F326 score projection first. Use make test preflight, run and verify. Keep alignment to the forecast target distinct from search.
 
 ## Build & Test Commands
 

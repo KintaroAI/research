@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F345](llm-fundamentals/00345-subword-twoside/README.md) · Can explicit two-sided training teach time order while retaining search and exact copying?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F344](llm-fundamentals/00344-subword-direction/README.md) · With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%.
+[F337](llm-fundamentals/00337-subword-mentor/README.md) · Predicting an association teacher reached 16.41% and 23.70%. Visible imitation did better at 20.70% and 30.34%, but missed the first panel and copy tolerance.
 
-Test explicit earlier versus later choices during training. Compare F340 splitting the projection and check opening at fixed byte budgets.
+Check whether forecasts distinguish equally near past and future and measure how two task projections change the shared tree.
 
 Open work in `/tmp/tree2-1230`
 
-[F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md)
-[F341](llm-fundamentals/00341-subword-forest/README.md) · [F342](llm-fundamentals/00342-subword-resume/README.md) · [F343](llm-fundamentals/00343-subword-breadth/README.md)
+[F335](llm-fundamentals/00335-subword-multistep/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md) · [F341](llm-fundamentals/00341-subword-forest/README.md)
+[F342](llm-fundamentals/00342-subword-resume/README.md) · [F343](llm-fundamentals/00343-subword-breadth/README.md) · [F345](llm-fundamentals/00345-subword-twoside/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

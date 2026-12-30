@@ -2431,7 +2431,7 @@ reader. Even shifted training destroyed detail.
 
 [F332] added a direct contrastive loss to [F327] copying. Word grouping rose to 22.53% and 25.39% on the two panels, missing the first threshold. Adding the EMA forecast objective reduced those rates to 18.36% and 21.61% even as local prediction reached 52.23%. Fresh whole-passage recovery remained above 90%. Do not optimize forecast alone as a proxy for indexing.
 
-[F337] will compare predicting a neighboring signature with learning the visible signature directly.
+[F337] used frozen [F326] scores as the branch target. Forecasting a hidden neighbor reached 16.41% and 23.70% on the two panels with 93.55% exact current roots. Directly imitating the visible target did better at 20.70% and 30.34%. Even it missed the first panel and lost 5.03 points of copying. Hidden prediction was unnecessary for this particular transfer.
 
 [F341] will test grouped lookup while older runs are sealed and the next large merge has not happened.
 

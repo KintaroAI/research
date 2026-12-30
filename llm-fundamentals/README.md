@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 346 experiments listed. [F00344](00344-subword-direction/README.md). F332 Mixed answered 84.79% against another record but only 50.70% against the other side. Changing directions flipped 4.45% of choices.
+**State (2026-12-30)** · 346 experiments listed. [F00337](00337-subword-mentor/README.md). Teacher targets from word associations raised cross-word search. Direct imitation did better than hidden prediction and still missed one panel.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -511,7 +511,7 @@ pip install torch numpy
 | [00334-subword-signatures](./00334-subword-signatures/) | Positive | Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories. |
 | [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |
 | [00336-subword-beam](./00336-subword-beam/) | Positive | Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger. |
-| [00337-subword-mentor](./00337-subword-mentor/) | Planned | Can a learned word-association teacher produce a search key that groups different words during masked prediction? |
+| [00337-subword-mentor](./00337-subword-mentor/) | Negative | Predicting an association teacher reached 16.41% and 23.70%. Visible imitation did better at 20.70% and 30.34%, but missed the first panel and copy tolerance. |
 | [00338-subword-tinyindex](./00338-subword-tinyindex/) | Positive | At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes. |
 | [00339-subword-indexscale](./00339-subword-indexscale/) | Positive | Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%. |
 | [00340-subword-fork](./00340-subword-fork/) | Planned | Can two projections preserve retrieval and missing-neighbor prediction in one tree? |
