@@ -83,7 +83,7 @@
     },
     {
       "metric": "errors",
-      "group": "words",
+      "group": "commutes",
       "op": "==",
       "limit": 0,
       "min_count": 256,
