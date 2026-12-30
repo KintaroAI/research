@@ -63,3 +63,5 @@ is for later.
 * [F245](llm-fundamentals/00245-path-combined/README.md) · Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed.
 
 * [F244](llm-fundamentals/00244-path-precision/README.md) · BF16 Key4 ran at 0.98× Flash Dense at 2K, 1.05× at 4K, 1.26× at 8K, 1.69× at 16K and about 2.65× at 32K. Quality was checked only at 8K.
+
+* [F246](llm-fundamentals/00246-path-coarse/README.md) · Key4 retained 171 and 173 of 256 pairs at twice the group width. At four times it missed with 151 and 148. Key32 recovered 178 and 185.

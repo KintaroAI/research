@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F244](llm-fundamentals/00244-path-precision/README.md) · BF16 Key4 ran at 0.98× Flash Dense at 2K, 1.05× at 4K, 1.26× at 8K, 1.69× at 16K and about 2.65× at 32K. Quality was checked only at 8K.
+[F246](llm-fundamentals/00246-path-coarse/README.md) · Key4 retained 171 and 173 of 256 pairs at twice the group width. At four times it missed with 151 and 148. Key32 recovered 178 and 185.
 
-Measure deployment on both trained BF16 starts, costs of online search and the effect of additional averaging before choosing paths.
+Test the trained reader with BF16, a live per-byte search and transfer beyond the training length. Treat summary resolution and path count jointly.
 
 Open work in `/tmp/ftree-1229`
 
-[F246](llm-fundamentals/00246-path-coarse/README.md) · [F247](llm-fundamentals/00247-path-stream/README.md) · [F248](llm-fundamentals/00248-path-deploy/README.md)
+[F247](llm-fundamentals/00247-path-stream/README.md) · [F248](llm-fundamentals/00248-path-deploy/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

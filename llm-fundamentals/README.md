@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 249 experiments listed. [F00244](00244-path-precision/README.md). Reading BF16 groups in place beat Flash Dense from 4K on this GPU, with a narrow pass at the 8K speed target.
+**State (2026-12-29)** · 249 experiments listed. [F00246](00246-path-coarse/README.md). Four paths met the recall target with one extra averaging level. Broader search helped at two and three extra levels.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -418,7 +418,7 @@ pip install torch numpy
 | [00243-path-gate](./00243-path-gate/) | Negative on ordinary fidelity | At 10% of eligible head queries on text and 21% on names, Peak won 106 and 104 pairs. It retained 42% and 34% of the ordinary fidelity gain. |
 | [00244-path-precision](./00244-path-precision/) | Passed precision, quality relative to Recent and speed | BF16 Key4 ran at 0.98× Flash Dense at 2K, 1.05× at 4K, 1.26× at 8K, 1.69× at 16K and about 2.65× at 32K. Quality was checked only at 8K. |
 | [00245-path-combined](./00245-path-combined/) | Passed combined prediction and detail goals | Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed. |
-| [00246-path-coarse](./00246-path-coarse/) | Planned | Can Key4 keep paired recall and beat both controls after adding two initial averaging levels? |
+| [00246-path-coarse](./00246-path-coarse/) | Negative at fourfold initial pooling | Key4 retained 171 and 173 of 256 pairs at twice the group width. At four times it missed with 151 and 148. Key32 recovered 178 and 185. |
 | [00247-path-stream](./00247-path-stream/) | Planned | Can a streaming reader follow four paths online? |
 | [00248-path-deploy](./00248-path-deploy/) | Planned | Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together? |
 

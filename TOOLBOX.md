@@ -1955,7 +1955,12 @@ training followed by Key4 at all eligible positions achieved
 bits/byte lower at 1.44× Dense throughput. FP32 peak memory
 still exceeded Dense by over four times on the RTX 4090.
 
-[F246] will measure how much initial pooling the same search can survive without moving any question.
+[F246] **Hold placement fixed when varying depth.** Grouping
+twice as many neighbors per entry still met the spelling goal
+with four paths per head. At fourfold and eightfold width,
+32 paths met it. At sixteenfold neither search sufficed.
+Count the work of reading parents and following children
+separately. Saving scores at one stage can cost more later.
 
 [F247] will retain last-layer children and search them on each new byte with a shared page kernel for all arms.
 

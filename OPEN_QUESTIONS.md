@@ -1167,3 +1167,8 @@ A full scan on every step costs quadratic work even if insertion is cheap.
 
 **29 December 2026.** [F234](llm-fundamentals/00234-forest-window/README.md)
 measured severe damage after removing pooled entries. Compare a pinned prefix and a fixed substitute for the removed keys and values. Check ordinary probabilities and changed details separately.
+
+## Can a wide first split and a narrow final search rescue deep pooling?
+
+**29 December 2026.** [F246](llm-fundamentals/00246-path-coarse/README.md)
+found that at four times the original width, starting 32 paths saved enough answers where four missed. Compare equal total key scores spent on different numbers of starts and following children at each level. Keep the same 256 stories and track exposure of the earlier name.
