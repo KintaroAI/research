@@ -74,20 +74,6 @@
     ]
   },
   {
-    "id": "subword-carriage",
-    "track": "integration",
-    "title": "Does the average search key from a reopened root still expose the inserted noun category?",
-    "hypothesis": "Test the word groups inside two more layers of recursive summarization.",
-    "test": "Four prior key arrays reproduce, the balanced edited passages are matched and the nested writer reproduces the original 64-ID packet.",
-    "prerequisite": "Reproduce the F353 search vectors and both 64-ID writer and reader.",
-    "stop": "Pass the F353 category thresholds with 95% of the marked pieces intact from 64.",
-    "cost": "Frozen inference with four writers, 49,152 edited contexts apiece.",
-    "evidence": [
-      "F353",
-      "F350"
-    ]
-  },
-  {
     "id": "subword-relative",
     "track": "integration",
     "title": "Is direction in the difference of forecasts, and can two heads improve independent decisions?",

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 362 experiments listed. [F00346](00346-subword-fourbits/README.md). Four-bit practice improved 64-ID messages from 92.04% to 98.78% at four bits. The pair with unpredictable substitutions reached 99.70%, 276 of 512 intact passages.
+**State (2026-12-30)** · 362 experiments listed. [F00356](00356-subword-carriage/README.md). After two additional merges, reopening a 64-ID parent for four child keys recovered 62.50% of noun categories versus 45.31% for a direct projection.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -530,7 +530,7 @@ pip install torch numpy
 | [00353-subword-placement](./00353-subword-placement/) | Positive | Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly. |
 | [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
 | [00355-subword-hidden](./00355-subword-hidden/) | Negative | The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold. |
-| [00356-subword-carriage](./00356-subword-carriage/) | Planned | Does the average search key from a reopened root still expose the inserted noun category? |
+| [00356-subword-carriage](./00356-subword-carriage/) | Positive | The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words. |
 | [00357-subword-bitdepth](./00357-subword-bitdepth/) | Planned | Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control? |
 | [00358-subword-actions](./00358-subword-actions/) | Planned | Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences? |
 | [00359-subword-ordering](./00359-subword-ordering/) | Planned | Can a tree recover the original order of four pieces from their summary messages? |

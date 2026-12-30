@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F361](llm-fundamentals/00361-subword-shortcut/README.md) · Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F346](llm-fundamentals/00346-subword-fourbits/README.md) · At 1,024 bytes per 256 IDs, four-bit training on unpredictable substitutions restored 99.70% and 276 whole passages. Reading old writes fell to 3.50%.
+[F356](llm-fundamentals/00356-subword-carriage/README.md) · The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words.
 
-Test longer three-bit messages in F357. Verify whether order and grouping persist through the tree.
+Distill the reopened mean in F361. Check how well the same tree can recognize and order a sequence from fragments.
 
 Open work in `/tmp/tree2-1230`
 
-[F354](llm-fundamentals/00354-subword-relative/README.md) · [F356](llm-fundamentals/00356-subword-carriage/README.md) · [F357](llm-fundamentals/00357-subword-bitdepth/README.md)
-[F358](llm-fundamentals/00358-subword-actions/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md) · [F360](llm-fundamentals/00360-subword-longrecall/README.md)
+[F354](llm-fundamentals/00354-subword-relative/README.md) · [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F358](llm-fundamentals/00358-subword-actions/README.md)
+[F359](llm-fundamentals/00359-subword-ordering/README.md) · [F360](llm-fundamentals/00360-subword-longrecall/README.md) · [F361](llm-fundamentals/00361-subword-shortcut/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

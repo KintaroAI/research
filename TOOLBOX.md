@@ -2357,7 +2357,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F354] will Separate general affinity from the order of two adjacent passages.
 
-[F356] will Test the word groups inside two more layers of recursive summarization.
+[F356] extended [F353] to a 64-subword message. The average of four keys from reconstructed children gave .4935 noun purity and 62.50% opposite-set hits. Applying the same projection to the parent gave .3234 and 45.31%. The relevant piece survived intact in 95.20%.
 
 [F358] will Test F353 word grouping on held-out passages with new verb and adjective markers.
 

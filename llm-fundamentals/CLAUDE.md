@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00346 · Four-bit practice improved 64-ID messages from 92.04% to 98.78% at four bits. The pair with unpredictable substitutions reached 99.70%, 276 of 512 intact passages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00356 · After two additional merges, reopening a 64-ID parent for four child keys recovered 62.50% of noun categories versus 45.31% for a direct projection. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -502,6 +502,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F355](00355-subword-hidden/README.md) Use make test preflight, run and verify. Reproduce F349 and check full similarity ranks and tuning from separate pilot stories.
 
 [F346](00346-subword-fourbits/README.md) Use make test preflight, run and verify. Maintain both initialization pairs, actual FP16 and four-bit readers, and old-write diagnostics.
+
+[F356](00356-subword-carriage/README.md) Use make test preflight, run and verify. Compare fixed matched edits and the same 32-ID half with its 64-ID parent.
 
 ## Build & Test Commands
 
