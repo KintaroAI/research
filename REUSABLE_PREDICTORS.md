@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F248](llm-fundamentals/00248-path-deploy/README.md) · Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F245](llm-fundamentals/00245-path-combined/README.md) · Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed.
+[F244](llm-fundamentals/00244-path-precision/README.md) · BF16 Key4 ran at 0.98× Flash Dense at 2K, 1.05× at 4K, 1.26× at 8K, 1.69× at 16K and about 2.65× at 32K. Quality was checked only at 8K.
 
-Check deployment with fused BF16 attention, the cost of searching a live stream and where larger initial groups hide the right path.
+Measure deployment on both trained BF16 starts, costs of online search and the effect of additional averaging before choosing paths.
 
 Open work in `/tmp/ftree-1229`
 
-[F244](llm-fundamentals/00244-path-precision/README.md) · [F246](llm-fundamentals/00246-path-coarse/README.md) · [F247](llm-fundamentals/00247-path-stream/README.md)
+[F246](llm-fundamentals/00246-path-coarse/README.md) · [F247](llm-fundamentals/00247-path-stream/README.md) · [F248](llm-fundamentals/00248-path-deploy/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

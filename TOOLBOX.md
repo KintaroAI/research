@@ -1942,7 +1942,11 @@ scores retained 91% and 81% of the name gain but just 42%
 and 34% of the ordinary reduction in JS divergence to Full.
 Check the actual rate separately on each kind of traffic.
 
-[F244] will compare four-path inference with optimized BF16 Flash attention and measure how prompt length changes the result.
+[F244] **Match precision and optimized kernels.** On the 3090,
+BF16 Key4 with graph capture was slower than Flash Dense
+at 2K, crossed over by 4K, reached 1.26× at 8K and about
+2.65× at 32K. Only 8K has a quality check. These original
+weights still cost 0.022 and 0.028 extra bits/byte.
 
 [F245] **Evaluate one reader on both goals.** Ordinary Recent
 training followed by Key4 at all eligible positions achieved

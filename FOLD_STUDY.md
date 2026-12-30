@@ -61,3 +61,5 @@ is for later.
 * [F243](llm-fundamentals/00243-path-gate/README.md) · At 10% of eligible head queries on text and 21% on names, Peak won 106 and 104 pairs. It retained 42% and 34% of the ordinary fidelity gain.
 
 * [F245](llm-fundamentals/00245-path-combined/README.md) · Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed.
+
+* [F244](llm-fundamentals/00244-path-precision/README.md) · BF16 Key4 ran at 0.98× Flash Dense at 2K, 1.05× at 4K, 1.26× at 8K, 1.69× at 16K and about 2.65× at 32K. Quality was checked only at 8K.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00245 · After matched adaptation the full-prompt tree reader scored better on text and distant names than continued Dense on both starts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00244 · Reading BF16 groups in place beat Flash Dense from 4K on this GPU, with a narrow pass at the 8K speed target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -282,6 +282,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F243](00243-path-gate/README.md) calibrates a per-head search threshold on separate passages and checks rotating decisions to other heads at the same positions.
 
 [F245](00245-path-combined/README.md) checks trained search at all positions on the same reader against continued Dense on pooled names and separate passages.
+
+[F244](00244-path-precision/README.md) reads BF16 groups in place, checks exact path choices and measures against explicitly dispatched Flash Dense across five prompt lengths.
 
 ## Build & Test Commands
 
