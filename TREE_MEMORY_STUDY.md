@@ -121,3 +121,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F377](llm-fundamentals/00377-subword-handoff/README.md) · The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly.
 
 * [F376](llm-fundamentals/00376-subword-width/README.md) · Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners.
+
+* [F367](llm-fundamentals/00367-subword-shortbits/README.md) · Four shorter roots beat two longer roots by 5.70 points at 384 bytes and 6.21 at 512. The best matched accuracy was 90.75%. Lossless Huffman needed 291.04 bytes on average.

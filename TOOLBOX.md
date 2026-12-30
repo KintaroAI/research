@@ -2231,7 +2231,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F357] trained 128-ID messages directly at three bits. Readback improved by 50.44 points but reached only 76.04% in 384 bytes. Four bits reached 84.53% in 512 bytes. All 512 records were distinct and none were intact.
 
-[F367] will test whether four 64-ID messages beat two 128-ID messages at equal cost on matching data.
+[F367] kept storage fixed and doubled the number of roots. Four 64s beat two 128s by 5.70 and 6.21 points at 384 and 512 bytes per 256 IDs.
 
 ### Reading messages after the writer changes
 

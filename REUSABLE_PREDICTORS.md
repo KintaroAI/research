@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F380](llm-fundamentals/00380-subword-accept/README.md) · Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F376](llm-fundamentals/00376-subword-width/README.md) · Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners.
+[F367](llm-fundamentals/00367-subword-shortbits/README.md) · Four shorter roots beat two longer roots by 5.70 points at 384 bytes and 6.21 at 512. The best matched accuracy was 90.75%. Lossless Huffman needed 291.04 bytes on average.
 
-Test whether a calibrated gate can rescue the correct matches refused by the reader without admitting harmful ones.
+Test whether approximate stored passages help prediction enough to justify the bytes and reader cost.
 
 Open work in `/tmp/tree2-1230`
 
-[F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md)
-[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F378](llm-fundamentals/00378-subword-seller/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md)
+[F366](llm-fundamentals/00366-subword-distance/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F374](llm-fundamentals/00374-subword-usefulbits/README.md)
+[F378](llm-fundamentals/00378-subword-seller/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md) · [F380](llm-fundamentals/00380-subword-accept/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

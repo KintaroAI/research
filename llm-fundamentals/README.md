@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 381 experiments listed. [F00376](00376-subword-width/README.md). W64 found 1,494 of 3,840 sources in four compared with 1,109 for Rare. Additional reader savings .00088 bits [−.00053, .00235].
+**State (2026-12-30)** · 381 experiments listed. [F00367](00367-subword-shortbits/README.md). Splitting 128s into 64s at equal bytes added 5.70 and 6.21 points. Recovery reached 81.74% and 90.75%. Both absolute goals missed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -541,7 +541,7 @@ pip install torch numpy
 | [00364-subword-reencode](./00364-subword-reencode/) | Positive | With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%. |
 | [00365-subword-prekeys](./00365-subword-prekeys/) | Negative | The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference. |
 | [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
-| [00367-subword-shortbits](./00367-subword-shortbits/) | Planned | Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets? |
+| [00367-subword-shortbits](./00367-subword-shortbits/) | Matched comparison passed | Four shorter roots beat two longer roots by 5.70 points at 384 bytes and 6.21 at 512. The best matched accuracy was 90.75%. Lossless Huffman needed 291.04 bytes on average. |
 | [00368-subword-attachments](./00368-subword-attachments/) | Negative | When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%. |
 | [00369-subword-chronology](./00369-subword-chronology/) | Positive | Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps. |
 | [00370-subword-offset](./00370-subword-offset/) | Negative | Training with lexical distractors gave 389 hits against Rare’s 387, costing .00251 extra bits per prediction. Random distractors raised hits to 442, but the gain in prediction was uncertain. |

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00376 · W64 found 1,494 of 3,840 sources in four compared with 1,109 for Rare. Additional reader savings .00088 bits [−.00053, .00235]. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00367 · Splitting 128s into 64s at equal bytes added 5.70 and 6.21 points. Recovery reached 81.74% and 90.75%. Both absolute goals missed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -540,6 +540,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F377](00377-subword-handoff/README.md) Run make test preflight, run and verify. Cross mention placement and relational direction and score both orientations of each event.
 
 [F376](00376-subword-width/README.md) Run make test, prepare, preflight, run and verify. Separate source presence, shortlist, accepted insertions and continuation cost.
+
+[F367](00367-subword-shortbits/README.md) Use make test preflight, run and verify. Compare actual byte reads on both matched and historical model families.
 
 ## Build & Test Commands
 

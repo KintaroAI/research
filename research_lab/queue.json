@@ -79,23 +79,6 @@
     ]
   },
   {
-    "id": "subword-shortbits",
-    "track": "integration",
-    "title": "Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets?",
-    "hypothesis": "Test whether four 64-ID messages beat two 128-ID messages at equal cost on matching data.",
-    "test": "Truncate F324 Random at 64 instead of 128 and train through matched-budget 96- and 128-byte roots on F357 exact training draws.",
-    "prerequisite": "Require F357 negative with all fits complete and reproduce F324, F280 and F270 bytes and choices.",
-    "stop": "Gain at least two points at each price with positive paired lower limits and 30 points over unrelated packets.",
-    "cost": "Two 30000-update continuations on GPU 1.",
-    "evidence": [
-      "F357",
-      "F346",
-      "F280",
-      "F270",
-      "F319"
-    ]
-  },
-  {
     "id": "subword-distance",
     "track": "integration",
     "title": "Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records?",
