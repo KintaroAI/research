@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 401 experiments listed. [F00399](00399-subword-ordercost/README.md). Sorting eight touching fragments saved .4253 bits per subword against shuffled. Moving just the predicted last one captured 93.84% of that gain.
+**State (2026-12-30)** · 401 experiments listed. [F00395](00395-subword-streammix/README.md). Keeping both predictions available beat a hard choice across all gaps. It also beat literal lookup at gaps 32 and 96. The comparison at gap zero was inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -569,7 +569,7 @@ pip install torch numpy
 | [00392-subword-donor](./00392-subword-donor/) | Passed | Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain. |
 | [00393-subword-repairloss](./00393-subword-repairloss/) | Negative | Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates. |
 | [00394-subword-gaptransfer](./00394-subword-gaptransfer/) | Planned | Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces? |
-| [00395-subword-streammix](./00395-subword-streammix/) | Planned | Does Tree Soft beat Rare Soft on present trials and lose at most 0.001 bits when missing at each gap? |
+| [00395-subword-streammix](./00395-subword-streammix/) | Mixed transfer | With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain. |
 | [00396-subword-stableforecast](./00396-subword-stableforecast/) | Planned | Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts? |
 | [00397-subword-unitread](./00397-subword-unitread/) | Planned | Does restoring unit length recover half the loss in both whole answers and subword accuracy for the stopped hidden-only head? |
 | [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |

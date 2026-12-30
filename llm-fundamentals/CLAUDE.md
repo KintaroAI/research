@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00399 · Sorting eight touching fragments saved .4253 bits per subword against shuffled. Moving just the predicted last one captured 93.84% of that gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00395 · Keeping both predictions available beat a hard choice across all gaps. It also beat literal lookup at gaps 32 and 96. The comparison at gap zero was inconclusive. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -582,6 +582,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F393](00393-subword-repairloss/README.md) Match the F387 original update, verify isolation of the two targets and recount the stopped and final checkpoints separately.
 
 [F399](00399-subword-ordercost/README.md) Compare a frozen reader on thirteen arrangements of exact text. Match the inferred last fragment and shuffle the other seven separately.
+
+[F395](00395-subword-streammix/README.md) Reuse every F389 winner. Mix two predictions with the F392 rule. Test when a useful record is present or missing, alongside literal retrieval.
 
 ## Build & Test Commands
 

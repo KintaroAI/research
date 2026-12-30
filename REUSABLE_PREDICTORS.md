@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F399](llm-fundamentals/00399-subword-ordercost/README.md) · Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword.
+[F395](llm-fundamentals/00395-subword-streammix/README.md) · With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain.
 
-Check order across unseen gaps, stability of earlier messages and recovery of an earlier name by reading preceding records.
+Separate changing the weights from keeping both views, and check whether temporal neighbors help follow specific name edits.
 
 Open work in `/tmp/tree2-1230`
 
-[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md)
-[F397](llm-fundamentals/00397-subword-unitread/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
+[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F397](llm-fundamentals/00397-subword-unitread/README.md)
+[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

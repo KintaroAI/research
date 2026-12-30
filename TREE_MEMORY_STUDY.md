@@ -163,3 +163,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F393](llm-fundamentals/00393-subword-repairloss/README.md) · Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates.
 
 * [F399](llm-fundamentals/00399-subword-ordercost/README.md) · Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword.
+
+* [F395](llm-fundamentals/00395-subword-streammix/README.md) · With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain.

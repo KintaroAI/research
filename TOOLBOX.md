@@ -2621,7 +2621,7 @@ per target than the selected two read via Eight.
 
 [F393] found that adding a hidden similarity term to text repair lost 505 whole replies. The best latent alignment was at a stopped checkpoint with just 102 complete replies.
 
-[F395] will test the two-view prediction rule on moving memory with three unknown gaps and a matched literal retriever.
+[F395] found that keeping both predictions helped across all three gaps. A 96-subword gap raised the extra gain over hard decisions to .00688 bits per subword.
 
 [F397] will check whether restoring unit length explains half the latent-only penalty.
 
