@@ -2627,7 +2627,7 @@ per target than the selected two read via Eight.
 
 [F397] found that restoring unit length failed to rescue the hidden-only predictor. The decoder responded strongly to the explicit scale control.
 
-[F398] will compare two 96-byte F367 roots with the original 192-byte F381 read.
+[F398] found that splitting a 192-byte message raised exact quote answers from 12.24% to 21.31%. The correct location was reached 98.46% of the time.
 
 [F399] found that a single recency decision accounted for 93.84% of the gain from ordering eight pieces. Sorting the rest saved another .02618 bits per subword.
 

@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F402](llm-fundamentals/00402-subword-pinned/README.md) · Given the latest 16 subwords, ordering the other seven pieces saved .07425 bits per target, 71.15% of the remaining opportunity. Walking greedily got 66.03% of that saving.
+[F398](llm-fundamentals/00398-subword-twinroots/README.md) · Two smaller roots returned 13,964 of 65,536 eight-subword answers at the right address versus 8,022 for one at 192 bytes. Nearly all the gain was in decoding.
 
-Test how a second writer update affects archived messages and whether preserved records are still searchable.
+Measure search over the full bank. Check if practicing the latest writer preserves three generations of archived messages.
 
 Open work in `/tmp/tree2-1230`
 
-[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F403](llm-fundamentals/00403-subword-generations/README.md) · [F404](llm-fundamentals/00404-subword-protected/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F404](llm-fundamentals/00404-subword-protected/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

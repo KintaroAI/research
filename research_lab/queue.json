@@ -31,20 +31,6 @@
     ]
   },
   {
-    "id": "subword-twinroots",
-    "track": "integration",
-    "title": "Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?",
-    "hypothesis": "Compare two 96-byte F367 roots with the original 192-byte F381 read.",
-    "test": "Use two frozen 96-byte Hybrid roots, a shared key per half and two local turns. Repeat F381 on its full open panel with shuffled and wrong-query controls.",
-    "prerequisite": "Require F367 archival replay, F381 inputs, direct answers and swap tests.",
-    "stop": "Both paired lower gains of two points, location above 95 percent plus access controls.",
-    "cost": "Two 16,384-update fits at most, with 2,600 s total including preparation.",
-    "evidence": [
-      "F367",
-      "F381"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

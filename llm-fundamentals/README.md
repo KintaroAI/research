@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 405 experiments listed. [F00402](00402-subword-pinned/README.md). Given the true last piece, sorting seven more saved .07425 bits per target and recovered 71.15% of the available benefit. Greedy recovered 66.03% of that saving.
+**State (2026-12-30)** · 405 experiments listed. [F00398](00398-subword-twinroots/README.md). At 192 bytes, two roots raised exact answers in the right location from 12.24% to 21.31%. The exact six-ID prefix control reached 99.97%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -572,7 +572,7 @@ pip install torch numpy
 | [00395-subword-streammix](./00395-subword-streammix/) | Mixed transfer | With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain. |
 | [00396-subword-stableforecast](./00396-subword-stableforecast/) | Passed one update | Practicing the old format on current text restored 1,920/2,048 earlier roots against zero for ordinary two-level training. Of 1,870 correct earlier reads, 26 broke. Parent order reached 50.38%. |
 | [00397-subword-unitread](./00397-subword-unitread/) | Negative scale repair | Normalizing hidden-only predictions left 101 complete answers, down from 102. Undoing a synthetic stretch recovered 1,800 answers. Length mattered but could not explain the failure. |
-| [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |
+| [00398-subword-twinroots](./00398-subword-twinroots/) | Passed at equal bytes | Two smaller roots returned 13,964 of 65,536 eight-subword answers at the right address versus 8,022 for one at 192 bytes. Nearly all the gain was in decoding. |
 | [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |
 | [00400-subword-backtrack](./00400-subword-backtrack/) | Negative on names | Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They gained 46 distant wins and one nearby but gave up 110 near wins relative to the recent window. |
 | [00401-subword-weightupdate](./00401-subword-weightupdate/) | Negative on universal gain | A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates. |
