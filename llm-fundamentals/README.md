@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 254 experiments listed. [F00250](00250-path-order/README.md). Allowing either child to compete again and spending more splits early retained most of the recall even with much coarser initial groups.
+**State (2026-12-29)** · 255 experiments listed. [F00250](00250-path-order/README.md). Allowing either child to compete again and spending more splits early retained most of the recall even with much coarser initial groups.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -426,6 +426,7 @@ pip install torch numpy
 | [00251-path-hit](./00251-path-hit/) | Planned | Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts? |
 | [00252-path-position](./00252-path-position/) | Planned | Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests? |
 | [00253-path-descend](./00253-path-descend/) | Planned | Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs? |
+| [00254-path-learn](./00254-path-learn/) | Planned | Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F254](llm-fundamentals/00254-path-learn/README.md) · Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall?
+
 [F253](llm-fundamentals/00253-path-descend/README.md) · Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs?
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**

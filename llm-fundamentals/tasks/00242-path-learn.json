@@ -1,0 +1,93 @@
+{
+  "id": "path-learn",
+  "plan": "llm-fundamentals/tasks/00242-path-learn.md",
+  "plan_sha256": "387dc2aebf2ef8efff3442f47d79d1e123213eb2f1341ead33117949e470ef1f",
+  "setup": "Restore F249 BF16 text losses. Match intact starting weights and 1\u00d716K training orders across Dense and Recent.",
+  "claim": "Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall?",
+  "input": [
+    {
+      "group": "training",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "All 16K rows match the exact source and exclude previous continuation targets."
+    },
+    {
+      "group": "inputs",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 408,
+      "reason": "Pin the F249 name probes and their alignments."
+    },
+    {
+      "group": "targets",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Restore exact F249 text and preceding histories."
+    },
+    {
+      "group": "baseline",
+      "metric": "max",
+      "op": "<=",
+      "limit": 1e-08,
+      "min_count": 256,
+      "reason": "Recover every 8K loss and both initial 16K Dense losses from F249."
+    }
+  ],
+  "control": [
+    {
+      "group": "future",
+      "metric": "max",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 4,
+      "reason": "Changing later training bytes preserves earlier logits."
+    },
+    {
+      "group": "visible",
+      "metric": "min",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Changing visible training bytes affects predictions."
+    },
+    {
+      "group": "optimizer",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Disposable steps start from identical weights and fresh moments and use the intended rates."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "output",
+      "metric": "max",
+      "op": "<=",
+      "limit": 0.05,
+      "min_count": 2,
+      "reason": "BF16 Recent attention matches direct FP64 over the last 16K block at each window width."
+    },
+    {
+      "group": "gradient",
+      "metric": "max",
+      "op": "<=",
+      "limit": 0.05,
+      "min_count": 6,
+      "reason": "Check separate gradients through query, key and value against FP64."
+    },
+    {
+      "group": "audit",
+      "metric": "max",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 192,
+      "reason": "Check independent spelling reductions at 16K on all eight pilots, starts and readers."
+    }
+  ]
+}

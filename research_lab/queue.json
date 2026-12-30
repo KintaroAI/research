@@ -1,5 +1,21 @@
 [
   {
+    "id": "path-learn",
+    "track": "integration",
+    "title": "Can 1,000 native 16K updates recover Dense, preserve 8K text and enable matched Key4 recall?",
+    "hypothesis": "Continue matched readers at 16K and recheck ordinary text, 8K regression and pooled name recovery.",
+    "test": "Restore F249 BF16 text losses. Match intact starting weights and 1×16K training orders across Dense and Recent.",
+    "prerequisite": "Verify native controls, checkpoints, gradients and disjoint continuation schedules.",
+    "stop": "Stop on failed setup, audit or ten minutes of GPU time.",
+    "cost": "Four matched 1,000-step continuations on one 4090.",
+    "evidence": [
+      "F249",
+      "F252",
+      "F238",
+      "F231"
+    ]
+  },
+  {
     "id": "path-descend",
     "track": "integration",
     "title": "Can restricting search to the first 32 subtrees retain broad search decisions at a fifth of the ranking inputs?",
