@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F449](llm-fundamentals/00449-subword-chain/README.md) · Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F435](llm-fundamentals/00435-recsa-length/README.md) · Dense recovered 52 intact 4K pairs with longer training but solved zero across a break. The 4K-trained tree solved one interrupted pair and lost nine intact wins.
+[F440](llm-fundamentals/00440-subword-courier/README.md) · On two panels a second language model reading Joint saved .1988 and .2028 bits over a recency-weighted mean. Predict gained .0123 and .0111 more but lost about 30 points of ordered readback.
 
-Run F446 with intact versus interrupted practice for both F435 readers. Retain F448 as the frozen alternative.
+Test the frozen F440 messages over several consecutive blocks in F449. Displace older content while retaining each literal boundary and the latest block.
 
 Open work in `/tmp/recsa-1230`
 
-[F440](llm-fundamentals/00440-subword-courier/README.md) · [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md)
-[F447](llm-fundamentals/00447-subword-padfold/README.md) · [F448](llm-fundamentals/00448-recsa-accept/README.md)
+[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F447](llm-fundamentals/00447-subword-padfold/README.md)
+[F448](llm-fundamentals/00448-recsa-accept/README.md) · [F449](llm-fundamentals/00449-subword-chain/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

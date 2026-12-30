@@ -76,23 +76,6 @@
     ]
   },
   {
-    "id": "subword-courier",
-    "track": "integration",
-    "title": "The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction.",
-    "hypothesis": "Test whether a predictive summary with ordered reconstruction beats language embedding means for a separate listener.",
-    "test": "Train a predictive message from one frozen language model and measure transfer to another with an independent listener and ordered readback.",
-    "prerequisite": "Reproduce B and qualify balanced syntax, training exclusions and causal prediction.",
-    "stop": "Beat two means and recency on new continuation and reconstruct ordered words better than either mean on two panels.",
-    "cost": "Two writers and five listeners on GPU1. Stop at 85 minutes of training and main evaluation.",
-    "evidence": [
-      "F428",
-      "F434",
-      "F418",
-      "F424",
-      "F430"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -89,3 +89,5 @@ includes stable IDs with trainable embeddings.
 * [F443](llm-fundamentals/00443-subword-repfold/README.md) · Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032.
 
 * [F435](llm-fundamentals/00435-recsa-length/README.md) · Dense recovered 52 intact 4K pairs with longer training but solved zero across a break. The 4K-trained tree solved one interrupted pair and lost nine intact wins.
+
+* [F440](llm-fundamentals/00440-subword-courier/README.md) · On two panels a second language model reading Joint saved .1988 and .2028 bits over a recency-weighted mean. Predict gained .0123 and .0111 more but lost about 30 points of ordered readback.

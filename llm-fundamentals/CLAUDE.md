@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00435 · Long ordinary practice took Dense from 26 to 78 intact 4K wins. No interrupted wins for Dense and just one of 128 for the longer tree. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00440 · A learned writer improved continuation in another language model after fitting an interface. Adding reconstruction bought about 30 points of ordered readback for .011 to .012 extra bits per target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -680,6 +680,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F443](00443-subword-repfold/README.md) Replicate on separate story documents using exactly the same observed and future words at different gaps. Check both GPU transfer and partial batch consistency.
 
 [F435](00435-recsa-length/README.md) Keep training targets fixed and vary only context resets. Test long intact text separately from a break between relevant facts.
+
+[F440](00440-subword-courier/README.md) Train a writer with a separate language model. Freeze it and teach an independent listener to predict continuations and reconstruct ordered source IDs.
 
 ## Build & Test Commands
 

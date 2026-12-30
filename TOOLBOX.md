@@ -2622,7 +2622,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F449] will test direct reuse across four messages and isolate early words hidden from the newest pair.
 
-[F440] will test whether a predictive summary with ordered reconstruction beats language embedding means for a separate listener.
+[F440] used two trainable causal blocks and a positional projection to summarize 15 IDs plus a separate final literal. A second frozen language model with fresh adapters saved .1988 and .2028 bits over a recency-weighted mean. Joint restored 87.39% and 89.51% in order. Predict saved .0123 and .0111 more bits but lost about 30 points of ordered readback. The 514-byte message saved reader positions at a cost in bytes.
 
 [F434] aligned two frozen writers with 2,048 known subword pairs. Ridge identified 3.14% and 4.39% of held-out words. Orthogonal identified 17.66% and 18.20% and recovered 70.79% and 73.82% of the prediction penalty, missing 80%. Inferring pairs from neighbors lost to a constant.
 

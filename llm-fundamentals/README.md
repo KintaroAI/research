@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 450 experiments listed. [F00435](00435-recsa-length/README.md). Long ordinary practice took Dense from 26 to 78 intact 4K wins. No interrupted wins for Dense and just one of 128 for the longer tree.
+**State (2026-12-30)** · 450 experiments listed. [F00440](00440-subword-courier/README.md). A learned writer improved continuation in another language model after fitting an interface. Adding reconstruction bought about 30 points of ordered readback for .011 to .012 extra bits per target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -614,7 +614,7 @@ pip install torch numpy
 | [00437-subword-backtest](./00437-subword-backtest/) | Fixed and Soft confirmed. Strict inconclusive | Both blends confirmed on 1,536 different stories without recalibration. Updating weights retained 100.07–102.49% of present savings. Strict missed the retention bound on Mixed. |
 | [00438-recsa-force](./00438-recsa-force/) | Privileged access passed | The correct address raised 4K interrupted wins from 1 to 55, versus 15 for a neighboring group. At 16K the counts were 1, 45 and 5. This intervention needs a supplied address. |
 | [00439-subword-timefold](./00439-subword-timefold/) | Both tests passed | Regroup used one summed key and chose 3,212 of 7,680 sources versus 2,565 with anchor keys. It saved .036267 bits per subword over recent input on the two F432 banks. |
-| [00440-subword-courier](./00440-subword-courier/) | Planned | The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction. |
+| [00440-subword-courier](./00440-subword-courier/) | Natural continuation passed. Syntax blocked | On two panels a second language model reading Joint saved .1988 and .2028 bits over a recency-weighted mean. Predict gained .0123 and .0111 more but lost about 30 points of ordered readback. |
 | [00441-recsa-locate](./00441-recsa-locate/) | Learned lookup passed | Learned retrieval raised interrupted wins from 1 to 26 at 4K and from 1 to 17 at 16K. It cost eight and five intact stories. Even correct first addresses still failed often. |
 | [00442-subword-lifespan](./00442-subword-lifespan/) | Planned | Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots? |
 | [00443-subword-repfold](./00443-subword-repfold/) | Both registered tests passed, long missing guard narrow | Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032. |

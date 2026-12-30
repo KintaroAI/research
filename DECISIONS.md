@@ -2186,3 +2186,8 @@ prefer the first, as in [F403](llm-fundamentals/00403-subword-generations/README
 
 **30 December 2026.** [F431](llm-fundamentals/00431-recsa-distance/README.md)
 shows why prefill speed and successful local answers inside long inputs are insufficient. Pair extra text before the story with the identical text between clue and answer. Preserve the unmarked case as a stress control for explicit requests to resume.
+
+## Separate useful predictions from recovery of the original text
+
+**30 December 2026.** [F440](llm-fundamentals/00440-subword-courier/README.md)
+found that Predict alone gave slightly lower continuation costs. Joint gained roughly 30 percentage points on ordered source readback at a price of about .012 bits per target. Keep both variants until the application specifies which property is needed. Test raw full-context competence before making syntax claims.
