@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00252 · Changing position codes alone broke the 8K baseline. No candidate rule passed both longer Dense pilots. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00253 · After choosing 32 groups, ranking only their descendants preserved all paired decisions on both widths and starts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -298,6 +298,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F251](00251-path-hit/README.md) replays the original choices, restoring selected parents in place of their descendants to isolate which intervals carried useful evidence.
 
 [F252](00252-path-position/README.md) isolates an offset in position codes from extra text and screens wrapping and two frequency rescalings on separate Dense pilots.
+
+[F253](00253-path-descend/README.md) reranks only descendants of the first 32 choices while keeping other groups in the final vote.
 
 ## Build & Test Commands
 

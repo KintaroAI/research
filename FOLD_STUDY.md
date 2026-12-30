@@ -77,3 +77,5 @@ is for later.
 * [F251](llm-fundamentals/00251-path-hit/README.md) · Opening only intervals touching the name preserved 123 of 124 and 119 of 121 rescues. Omitting them lost 117 rescues on each start.
 
 * [F252](llm-fundamentals/00252-path-position/README.md) · Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed.
+
+* [F253](llm-fundamentals/00253-path-descend/README.md) · Family kept 199 and 204 wins at 8× and 190 and 197 at 16×, using under 15% of Broad’s ranking slots. Keeping only the latest children missed the accuracy limit.

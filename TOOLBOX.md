@@ -2003,7 +2003,10 @@ wins and raised loss to 4.27 and 4.29 bits/byte. Wrap, Uniform
 and Selective all missed the longer pilot conditions. A code
 offset alone suffices to induce failure in these starts.
 
-[F253] will limit re-ranking to the initially selected subtrees while preserving the response from the full cover.
+[F253] **Keep earlier siblings available.** Ranking only descendants
+of the first 32 groups preserved all paired decisions at 8×
+and 16× with 14.40% and 14.49% of the original ranking inputs.
+Keeping just the latest children missed the bit limit.
 
 [F254] will continue matched readers at 16K and recheck ordinary text, 8K regression and pooled name recovery.
 
