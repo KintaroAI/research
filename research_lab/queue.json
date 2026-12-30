@@ -1,19 +1,5 @@
 [
   {
-    "id": "subword-second",
-    "track": "integration",
-    "title": "Does the first score gap identify enough worthwhile second reads to beat equal-work random openings?",
-    "hypothesis": "Test whether a small gap between branches predicts when another expansion helps.",
-    "test": "Replay F307 per-query decisions with label-free thresholds and compare reopening the second branch against equal-rate lotteries and full expansion.",
-    "prerequisite": "F307 branch checks and F290 snippet panel.",
-    "stop": "Stop on replay drift, hidden score leakage or failed budget checks.",
-    "cost": "CPU-only analysis of logged votes. Ten minutes per command.",
-    "evidence": [
-      "F307",
-      "F303"
-    ]
-  },
-  {
     "id": "subword-roundtrip",
     "track": "integration",
     "title": "Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs?",

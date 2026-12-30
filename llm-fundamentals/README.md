@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 309 experiments listed. [F00307](00307-subword-descent/README.md). Opening one root into four predicted snippets preserved family search at 50.31%. Early branch choice dropped it to 44.16%.
+**State (2026-12-30)** · 309 experiments listed. [F00308](00308-subword-second/README.md). Opening the second half on 54.56% of cases nearly matched full exact returns, but improved location over random by an uncertain amount.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -480,7 +480,7 @@ pip install torch numpy
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
 | [00306-subword-symbols](./00306-subword-symbols/) | Literal matches failed | Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words. |
 | [00307-subword-descent](./00307-subword-descent/) | Expansion passed | One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%. |
-| [00308-subword-second](./00308-subword-second/) | Planned | Does the first score gap identify enough worthwhile second reads to beat equal-work random openings? |
+| [00308-subword-second](./00308-subword-second/) | Selective gate missed | At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

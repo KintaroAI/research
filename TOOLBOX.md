@@ -2331,7 +2331,10 @@ Related animal lookup held at 50.31%, but exact returns fell
 from 44.64% to 31.72%. Choosing a half first lost 6.15 points
 of address accuracy.
 
-[F308] will test whether a small gap between branches predicts when another expansion helps.
+[F308] **Check a second branch against equal work.** Reopening
+close calls 54.56% of the time gave 30.47% joint retrieval against
+30.67% full. It beat a matched lottery on exact returns. The
+location advantage remained uncertain. Count extra comparisons.
 
 ### Offline attention replay
 

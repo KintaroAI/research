@@ -117,3 +117,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F306](llm-fundamentals/00306-subword-symbols/README.md) · Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words.
 
 * [F307](llm-fundamentals/00307-subword-descent/README.md) · One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%.
+
+* [F308](llm-fundamentals/00308-subword-second/README.md) · At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain.
