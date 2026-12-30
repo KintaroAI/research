@@ -1,0 +1,85 @@
+{
+  "id": "subword-repair",
+  "plan": "llm-fundamentals/tasks/00270-subword-repair.md",
+  "plan_sha256": "2b7f0f6dc45af789c380c8b17739fbb15bb27875fa4c97aa09ee5cecf0705f26",
+  "setup": "Serialize exact corrections for ten audited 64-ID readers and compare with 14-bit, radix and train-only canonical Huffman files, including random-access costs.",
+  "claim": "Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F257, F263, F266, F270 and F280 verified artifacts."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Same report order and FP16 reference."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Reproduce greedy predictions keyed by packet alone."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "patch",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Empty, last and full corrections."
+    },
+    {
+      "metric": "errors",
+      "group": "switch",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Strictly cheaper repair and a tie that must select direct."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reject malformed and unknown packets and expose changed reader output."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "direct",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "14-bit and radix boundary records."
+    },
+    {
+      "metric": "errors",
+      "group": "huffman",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Canonical ties and unseen training IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "size",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Headers, indexes, flags, table and padded record costs."
+    }
+  ]
+}

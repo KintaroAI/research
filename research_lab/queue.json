@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-repair",
+    "track": "integration",
+    "title": "Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block?",
+    "hypothesis": "Measure exact storage after correcting root errors and charging for the full file layout.",
+    "test": "Serialize exact corrections for ten audited 64-ID readers and compare with 14-bit, radix and train-only canonical Huffman files, including random-access costs.",
+    "prerequisite": "Verify all ten saved reader outputs and test repairs and corruption.",
+    "stop": "Stop for unknown packets, mismatched source or replay or more than 20 minutes per command.",
+    "cost": "CPU serialization and audit of 2,048 blocks.",
+    "evidence": [
+      "F257",
+      "F263",
+      "F266",
+      "F270",
+      "F280"
+    ]
+  },
+  {
     "id": "subword-matched",
     "track": "integration",
     "title": "Can we form 262,144 matched temporal and synopsis pairs in equal-name batches with no 16-ID overlap with visible F278 fields?",
