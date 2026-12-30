@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F382](llm-fundamentals/00382-subword-alias/README.md) · Can Paired retrieve both arbitrary addresses and improve exact instruction lookup over lexical and trained controls?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · The best new 824-byte message gave 250 paired wins against 372 with 823 bytes of exact recent text. RandomFour matched all 374 wins in count but needed 2,104 bytes.
+[F380](llm-fundamentals/00380-subword-accept/README.md) · Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities.
 
-Test a query that needs an unseen continuation stored several levels down. Separate address selection from readback loss.
+Test whether two choices instead of four cut the reader work while preserving savings. Recheck the fit and calibration split.
 
 Open work in `/tmp/tree2-1230`
 
 [F366](llm-fundamentals/00366-subword-distance/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md)
-[F380](llm-fundamentals/00380-subword-accept/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md)
+[F381](llm-fundamentals/00381-subword-traverse/README.md) · [F382](llm-fundamentals/00382-subword-alias/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

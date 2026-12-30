@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 383 experiments listed. [F00374](00374-subword-usefulbits/README.md). Hybrid gave 250/512 paired wins at 824 bytes. An exact 823-byte suffix gave 372 and all text gave 374. RandomFour gave 374 at 2,104 bytes.
+**State (2026-12-30)** · 383 experiments listed. [F00380](00380-subword-accept/README.md). Calibrating the gate raised correct openings from 461 to 762. Learned similarity gave uncertain gains over two reader features and lost to the initial similarity control by .00061 bits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -554,7 +554,7 @@ pip install torch numpy
 | [00377-subword-handoff](./00377-subword-handoff/) | Negative | The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly. |
 | [00378-subword-seller](./00378-subword-seller/) | Negative | An explicitly taught role matcher got 99.71% on new symbols in familiar constructions. Inverse transfers reached 33.20% on new verbs and 19.53% on charged versus paid. |
 | [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |
-| [00380-subword-accept](./00380-subword-accept/) | Planned | Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm? |
+| [00380-subword-accept](./00380-subword-accept/) | Negative | Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities. |
 | [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
 | [00382-subword-alias](./00382-subword-alias/) | Planned | Can Paired retrieve both arbitrary addresses and improve exact instruction lookup over lexical and trained controls? |
 

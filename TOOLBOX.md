@@ -2591,7 +2591,7 @@ per target than the selected two read via Eight.
 
 [F376] searched 1,214 vectors at width 64 against 24,576 in a scan. On 3,840 fresh queries, width 64 found 1,494 sources in four and Rare 1,109. Extra savings of .00088 bits per ID were uncertain. The scan saved .00189 over Rare.
 
-[F380] will test calibrated acceptance with four features versus equally sized reader controls at a fixed search width.
+[F380] used previous passages to fit an acceptance rule. Joint4 opened 762 correct records instead of 461 and saved .01281 bits per ID. Price2 used the best reader cost and its margin over the runner-up and saved .01272.
 
 [F381] will test whether a closed 128-ID message can steer three binary decisions and return the eight IDs after a known phrase.
 

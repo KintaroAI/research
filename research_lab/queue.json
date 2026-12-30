@@ -32,21 +32,6 @@
     ]
   },
   {
-    "id": "subword-accept",
-    "track": "integration",
-    "title": "Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm?",
-    "hypothesis": "Test calibrated acceptance with four features versus equally sized reader controls at a fixed search width.",
-    "test": "Use F360 fitting and calibration to decide whether to read F376's frozen width-64 Price winner. Compare equal-size decision models with and without similarity.",
-    "prerequisite": "Match F376 decisions. Fit thresholds on separate F360 text only.",
-    "stop": "Require gains over the original and two four-feature controls, and limit harm without the source.",
-    "cost": "Frozen width 64. Fit logistic models and replay the same 3,840 questions.",
-    "evidence": [
-      "F376",
-      "F370",
-      "F360"
-    ]
-  },
-  {
     "id": "subword-arrange",
     "track": "integration",
     "title": "An interaction between consecutive messages improves order beyond scoring individual fragments by position.",

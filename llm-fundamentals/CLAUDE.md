@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00374 · Hybrid gave 250/512 paired wins at 824 bytes. An exact 823-byte suffix gave 372 and all text gave 374. RandomFour gave 374 at 2,104 bytes. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00380 · Calibrating the gate raised correct openings from 461 to 762. Learned similarity gave uncertain gains over two reader features and lost to the initial similarity control by .00061 bits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -546,6 +546,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F378](00378-subword-seller/README.md) Use make test preflight, run and verify. Hold out symbols and constructions separately, compare both inverse directions and control the preposition.
 
 [F374](00374-subword-usefulbits/README.md) Use make test preflight, run and verify. Check individual edit pairs and story prediction on the same actual byte streams.
+
+[F380](00380-subword-accept/README.md) Use make test preflight, run and verify. Match F376 choices, fit on F360 and check true, false and missing-source insertions separately.
 
 ## Build & Test Commands
 
