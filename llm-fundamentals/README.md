@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 429 experiments listed. [F00420](00420-recsa-adapt/README.md). After 800 updates Learned and Dense each solved 377 of 512 paired edits, sharing 329 wins. Learned still spent .0972 extra bits per subword on ordinary prose.
+**State (2026-12-30)** · 429 experiments listed. [F00423](00423-recsa-kernel/README.md). The fused prefill walk was over 11× faster than gather at 1K, changing five paired outcomes. At 32K it still took 52.9 ms against 49.5 with Dense.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -597,7 +597,7 @@ pip install torch numpy
 | [00420-recsa-adapt](./00420-recsa-adapt/) | Adaptation helped. Dense gap missed | At 800 matched updates Learned went from 285 to 377 paired wins against 377 dense. Its .0972 extra bits per token exceeded the .02 limit. Latest solved five. |
 | [00421-subword-timeread](./00421-subword-timeread/) | Dual missed. Predecessor replication passed | On F407 and F413, Grouped Walk won 71/384 older pairs. The time index added three wins net and missed its twelve-win target. Replacing predecessors with unrelated context cost 66 wins. |
 | [00422-subword-openquota](./00422-subword-openquota/) | Negative | Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries. |
-| [00423-recsa-kernel](./00423-recsa-kernel/) | Planned | Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense? |
+| [00423-recsa-kernel](./00423-recsa-kernel/) | Gather speed passed. Dense still faster | F415 frozen keys. Median 1K prefill fell from 82.82 to 7.07 ms. Dense took 3.00. Both 32K timings favored Dense. No long accuracy measurement. |
 | [00424-subword-anchor](./00424-subword-anchor/) | Planned | Giving a learned tree the final literal lets it rival averaging the reader’s embeddings. |
 | [00425-subword-indirect](./00425-subword-indirect/) | Planned | Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes? |
 | [00426-subword-indexbatch](./00426-subword-indexbatch/) | Planned | Can batching preserve all Grouped predictions at a quarter of construction time and half of total time? |

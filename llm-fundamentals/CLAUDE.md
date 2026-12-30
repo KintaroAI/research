@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00420 · After 800 updates Learned and Dense each solved 377 of 512 paired edits, sharing 329 wins. Learned still spent .0972 extra bits per subword on ordinary prose. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00423 · The fused prefill walk was over 11× faster than gather at 1K, changing five paired outcomes. At 32K it still took 52.9 ms against 49.5 with Dense. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -638,6 +638,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F421](00421-subword-timeread/README.md) Compare direct retrieval of a cue and retrieval of a later passage from its story. Replay each chosen path with actual or unrelated predecessors and score both spellings.
 
 [F420](00420-recsa-adapt/README.md) Backpropagate through mean values and frozen key poolers after selection. Compare on the same ordered text and check training cost separately from score counts.
+
+[F423](00423-recsa-kernel/README.md) Fuse recursive selection per query and head. Check tie handling, prefix coverage and changed decisions. Include construction and rotations in the time.
 
 ## Build & Test Commands
 

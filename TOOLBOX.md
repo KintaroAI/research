@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F427] will force earlier or recent branches to open alongside the best scoring candidates.
 
-[F423] will time fused descent including summary construction against full attention across lengths.
+[F423] fused the walk and reduced prefill from 82.82 to 7.07 ms at 1,024. Dense took 3.00 ms. The gap narrowed to about 7% at 32,768, where Dense still won twice.
 
 [F420] adapted the whole model to recursive attention over 800 matched updates. Learned and Dense each won 377/512, sharing 329. Learned spent .0972 extra bits per ID. Fixed recent descent solved five at about the same text loss as Learned.
 

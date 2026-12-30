@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F420](llm-fundamentals/00420-recsa-adapt/README.md) · At 800 matched updates Learned went from 285 to 377 paired wins against 377 dense. Its .0972 extra bits per token exceeded the .02 limit. Latest solved five.
+[F423](llm-fundamentals/00423-recsa-kernel/README.md) · F415 frozen keys. Median 1K prefill fell from 82.82 to 7.07 ms. Dense took 3.00. Both 32K timings favored Dense. No long accuracy measurement.
 
-Measure the overlap between text gains and name retention when some of the same eight branches are reserved for nearby tokens in F427.
+Check lengths beyond 32K. Separately test whether reading longer prompts preserves answers or merely allows more tokens to fit.
 
 Open work in `/tmp/recsa-1230`
 
-[F423](llm-fundamentals/00423-recsa-kernel/README.md) · [F424](llm-fundamentals/00424-subword-anchor/README.md) · [F425](llm-fundamentals/00425-subword-indirect/README.md)
-[F426](llm-fundamentals/00426-subword-indexbatch/README.md) · [F427](llm-fundamentals/00427-recsa-local/README.md) · [F428](llm-fundamentals/00428-subword-peer/README.md)
+[F424](llm-fundamentals/00424-subword-anchor/README.md) · [F425](llm-fundamentals/00425-subword-indirect/README.md) · [F426](llm-fundamentals/00426-subword-indexbatch/README.md)
+[F427](llm-fundamentals/00427-recsa-local/README.md) · [F428](llm-fundamentals/00428-subword-peer/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
