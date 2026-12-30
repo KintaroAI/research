@@ -1,0 +1,77 @@
+{
+  "id": "path-prefill",
+  "plan": "llm-fundamentals/tasks/00228-path-prefill.md",
+  "plan_sha256": "d87a6d319e4c8b01fba0ee2c8406cff078914724a95293c88e2c7e28646714b0",
+  "setup": "Run the full Key4 model on every position, verify against F236 and measure ordinary text loss and speed relative to Dense and Recent.",
+  "claim": "Can an all-token four-path attention kernel preserve F236 decisions and accelerate full prompt processing?",
+  "input": [
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "Both Dense readers are competent on the original far pairs."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 0.000001,
+      "min_count": 128,
+      "reason": "Match F230 ordinary losses of both controls on both starts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Each current block has the expected disjoint causal cover and valid heap addresses."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.00001,
+      "min_count": 2,
+      "reason": "Editing the suffix preserves all earlier logits."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "The edited suffix affects later predictions."
+    },
+    {
+      "metric": "min",
+      "group": "damage",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Omitting the path updates must produce a detectable error."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 32,
+      "reason": "Match all four spelling scores for every pilot, both starts."
+    },
+    {
+      "metric": "max",
+      "group": "row",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 48,
+      "reason": "Compare actual head outputs against F236 partitions with direct FP64 means and attention."
+    }
+  ]
+}

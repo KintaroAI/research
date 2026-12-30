@@ -1,5 +1,20 @@
 [
   {
+    "id": "path-prefill",
+    "track": "integration",
+    "title": "Can an all-token four-path attention kernel preserve F236 decisions and accelerate full prompt processing?",
+    "hypothesis": "Apply four query paths per head at every position in the final layer, and time complete prompts including selection.",
+    "test": "Run the full Key4 model on every position, verify against F236 and measure ordinary text loss and speed relative to Dense and Recent.",
+    "prerequisite": "Match native Base and Dense, independently confirm search outputs and verify causal edits.",
+    "stop": "Stop on setup, coverage, timing or audit failures as specified.",
+    "cost": "One RTX 3090, ordinary prompts and all far spelling variants on two starts.",
+    "evidence": [
+      "F230",
+      "F234",
+      "F236"
+    ]
+  },
+  {
     "id": "path-fidelity",
     "track": "integration",
     "title": "Do four paths approximate a full last-layer read outside all recent windows?",

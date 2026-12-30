@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 240 experiments listed. [F00237](00237-forest-archive/README.md). Archiving evicted children kept every leaf available with an 8.75 MiB GPU cache and 110.5 MiB of host memory.
+**State (2026-12-29)** · 241 experiments listed. [F00237](00237-forest-archive/README.md). Archiving evicted children kept every leaf available with an 8.75 MiB GPU cache and 110.5 MiB of host memory.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -412,6 +412,7 @@ pip install torch numpy
 | [00237-forest-archive](./00237-forest-archive/) | Passed archive and write checks | At 8K the host archive added 0.14% median streaming time. Fetching a leaf took 26 µs and gathering the full last layer plus one read took 2.23 ms. |
 | [00238-recent-tune](./00238-recent-tune/) | Planned | Can Recent improve ordinary loss and keep both Dense recall targets on both starts? |
 | [00239-path-fidelity](./00239-path-fidelity/) | Planned | Do four paths approximate a full last-layer read outside all recent windows? |
+| [00240-path-prefill](./00240-path-prefill/) | Planned | Can an all-token four-path attention kernel preserve F236 decisions and accelerate full prompt processing? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
