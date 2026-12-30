@@ -330,6 +330,56 @@ positions, yet none of 4,096 groups of 64 bytes was intact. Keeping
 all eight children recovered 99.50% of bytes and 76.44% of whole
 groups. Use a root as a candidate index and test opening detail.
 
+## Can the main model learn a vocabulary for its own tree?
+
+**User proposal · 29 December 2026 · deferred.** Let the main
+Transformer both write a parent token from its ordered children
+and expand a parent into those children. Repeat the same operation
+down the tree until the last expansion emits ordinary tokens.
+Train on local expansions at every level and on complete rollouts.
+Use both next-token prediction and child reconstruction so a code
+has to help the reader and retain information about its source.
+
+```text
+                parent
+              ↙        ↘
+       left summary    right summary
+          ↙    ↘          ↙    ↘
+         t0    t1        t2    t3
+```
+
+Compare a reserved vocabulary of summary IDs, reuse of ordinary
+token IDs with a depth marker, and several IDs per node. Give the
+reader child order. Try a time feature separately. Keep the original
+children in the archive so a prediction can be checked or an exact
+detail fetched. During reconstruction hide the archive, source KV
+cache and target children. Score a single expansion with the right
+parent and an entire descent using only the root and generated
+children. Errors can compound even when an individual step looks good.
+
+One ID with 256 choices carries at most 8 bits. Two unrestricted
+bytes have 65,536 possible ordered pairs. Exact expansion from one
+such ID alone cannot cover all of them. Measure actual bits stored,
+exact spans and rare details as well as average prediction loss.
+Include position and time in that budget if they encode content.
+Shuffle parent IDs at fixed depth and time and test time alone to
+detect an address shortcut. Check for collapsed codes with identical
+children predicted everywhere. Recheck old records after training.
+
+**Semantic grouping is a separate hypothesis.** For example, do
+zebras in different settings acquire related codes, and do zebras
+and horses in the same field stay distinguishable? For text, start
+with paraphrases of an event, then reverse who did what while
+keeping the words similar. Compare code reuse and nearest neighbors
+against word overlap, position and random codes on held-out events.
+Swap one child across stories and check whether only the corresponding
+answer changes. Compare pure reconstruction to an additional
+[JEPA-style prediction of a hidden representation](MASKED_PREDICTION.md).
+Clustering, reconstruction and useful compositional symbols are
+three different outcomes. [F198](llm-fundamentals/00198-summary-recursive/README.md)
+tested continuous recursive compression, leaving this discrete,
+shared-model question open.
+
 ## Which information changes the answer?
 
 [F200](llm-fundamentals/00200-summary-history/README.md) crossed
