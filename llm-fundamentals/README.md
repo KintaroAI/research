@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 363 experiments listed. [F00356](00356-subword-carriage/README.md). After two additional merges, reopening a 64-ID parent for four child keys recovered 62.50% of noun categories versus 45.31% for a direct projection.
+**State (2026-12-30)** · 363 experiments listed. [F00354](00354-subword-relative/README.md). Comparing opposite requests as one assignment reached 78.26%. Separate past and future predictors gave 86.93% independently and 92.14% together. Cross-word lookup weakened.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -528,7 +528,7 @@ pip install torch numpy
 | [00351-subword-origin](./00351-subword-origin/) | Positive | Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%. |
 | [00352-subword-storybank](./00352-subword-storybank/) | Positive | Among 6,144 passages, guarded tree retrieval saved 0.01038 bits per ID when the true record was present and cost 0.00019 when absent. Forced insertion hurt. |
 | [00353-subword-placement](./00353-subword-placement/) | Positive | Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly. |
-| [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
+| [00354-subword-relative](./00354-subword-relative/) | Positive | Separate past and future projections raised independent direction accuracy from 56.14% to 86.93%. Joint assignment reached 92.14%, versus 52.97% using the wrong visible passage. |
 | [00355-subword-hidden](./00355-subword-hidden/) | Negative | The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold. |
 | [00356-subword-carriage](./00356-subword-carriage/) | Positive | The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words. |
 | [00357-subword-bitdepth](./00357-subword-bitdepth/) | Planned | Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control? |

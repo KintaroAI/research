@@ -2355,7 +2355,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F353] repeated [F350] on seven recursive Transformers. At identical surrounding text the Paired search projection reached .436 purity and 59.38% other-set accuracy. The stored message reached .226 and 31.25% while retaining every Paired passage exactly. The projection makes useful structure easier to access.
 
-[F354] will Separate general affinity from the order of two adjacent passages.
+[F354] gave [F345] separate past and future heads. Independent direction accuracy rose from 56.14% to 86.93%. Assigning each real neighbor to a different request reached 92.14%, versus 52.97% when borrowing another passage’s query. Fresh copying reached 91.31% of whole 64-ID pieces.
 
 [F356] extended [F353] to a 64-subword message. The average of four keys from reconstructed children gave .4935 noun purity and 62.50% opposite-set hits. Applying the same projection to the parent gave .3234 and 45.31%. The relevant piece survived intact in 95.20%.
 

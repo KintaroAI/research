@@ -85,3 +85,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F346](llm-fundamentals/00346-subword-fourbits/README.md) · At 1,024 bytes per 256 IDs, four-bit training on unpredictable substitutions restored 99.70% and 276 whole passages. Reading old writes fell to 3.50%.
 
 * [F356](llm-fundamentals/00356-subword-carriage/README.md) · The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words.
+
+* [F354](llm-fundamentals/00354-subword-relative/README.md) · Separate past and future projections raised independent direction accuracy from 56.14% to 86.93%. Joint assignment reached 92.14%, versus 52.97% using the wrong visible passage.

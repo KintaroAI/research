@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F362](llm-fundamentals/00362-subword-separate/README.md) · Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F356](llm-fundamentals/00356-subword-carriage/README.md) · The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words.
+[F354](llm-fundamentals/00354-subword-relative/README.md) · Separate past and future projections raised independent direction accuracy from 56.14% to 86.93%. Joint assignment reached 92.14%, versus 52.97% using the wrong visible passage.
 
-Distill the reopened mean in F361. Check how well the same tree can recognize and order a sequence from fragments.
+Check generalization to unordered pieces in F359. Test separate search and forecast projections against the word lookup penalty.
 
 Open work in `/tmp/tree2-1230`
 
-[F354](llm-fundamentals/00354-subword-relative/README.md) · [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F358](llm-fundamentals/00358-subword-actions/README.md)
-[F359](llm-fundamentals/00359-subword-ordering/README.md) · [F360](llm-fundamentals/00360-subword-longrecall/README.md) · [F361](llm-fundamentals/00361-subword-shortcut/README.md)
+[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F358](llm-fundamentals/00358-subword-actions/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md)
+[F360](llm-fundamentals/00360-subword-longrecall/README.md) · [F361](llm-fundamentals/00361-subword-shortcut/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

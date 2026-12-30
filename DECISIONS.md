@@ -2141,3 +2141,8 @@ Many occurrences from the same domain let simple counts reveal categories. A coh
 
 **30 December 2026.** [F352](llm-fundamentals/00352-subword-storybank/README.md)
 found that the best of four retrieved passages can still be harmful among 6,144. Require an observed-prefix test against no insertion and check both source-present and source-missing cases. Report extra reader work separately from index comparisons.
+
+## Use two prediction heads when order matters
+
+**30 December 2026.** [F354](llm-fundamentals/00354-subword-relative/README.md)
+raised independent recognition of the preceding and following passages to 86.93%. Report both independent decisions and one-to-one assignment separately. Include a displaced request and naturally separated pieces before claiming more than local fluency.
