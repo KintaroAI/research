@@ -2221,6 +2221,8 @@ Every batch shares a hero. Word-ID cosine alone got 52.06% versus
 
 [F285] will test paraphrased objects and reversed actor roles on a balanced grid of explicit events.
 
+[F286] will test whether 4096-way symbols preserve learned semantic search.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4285,7 +4287,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **929 numbered reports**. The 384 recent records include replications,
+As of 2026-12-30 the toolbox links all **930 numbered reports**. The 385 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4293,7 +4295,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 286 | [F22]–[F285] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 287 | [F22]–[F286] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4745,6 +4747,7 @@ Run `./research check` after editing.
 [F283]: llm-fundamentals/00283-subword-bridge/README.md
 [F284]: llm-fundamentals/00284-subword-adapt/README.md
 [F285]: llm-fundamentals/00285-subword-handoff/README.md
+[F286]: llm-fundamentals/00286-subword-keyrate/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

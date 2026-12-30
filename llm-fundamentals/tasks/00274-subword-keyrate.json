@@ -1,0 +1,85 @@
+{
+  "id": "subword-keyrate",
+  "plan": "llm-fundamentals/tasks/00274-subword-keyrate.md",
+  "plan_sha256": "748fd2d5b0a6e1f6881d493cd3d51e1d2d9ff50e41fb2e413c65fb1d55a94f26",
+  "setup": "Freeze F284 Synopsis and Next, quantize both sides to 3, 12 or 48 bytes using 4,096-symbol product dictionaries versus sampled centers and matched random signs.",
+  "claim": "How few discrete symbols preserve a useful F284 projected search key on F278?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind verified unsplit sources, evaluation panels and terminal weights."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Distinct training fields from disjoint F281 training stories."
+    },
+    {
+      "metric": "errors",
+      "group": "calibration",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Replay F284 validation roots and projections at both lengths."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match raw F284 choices for both arms and splits."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "zero",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Known means, empty centers and low-index ties."
+    },
+    {
+      "metric": "errors",
+      "group": "ranking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Perfect choices, ties and a candidate permutation."
+    },
+    {
+      "metric": "errors",
+      "group": "erase",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Decode after erasing the source at all rates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "All symbol indices, sketch bits and byte counts."
+    },
+    {
+      "metric": "errors",
+      "group": "assignment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Deterministic sampling and CPU/GPU nearest-center checks at each width."
+    }
+  ]
+}
