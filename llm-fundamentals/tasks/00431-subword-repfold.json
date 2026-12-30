@@ -1,7 +1,7 @@
 {
   "id": "subword-repfold",
   "plan": "llm-fundamentals/tasks/00431-subword-repfold.md",
-  "plan_sha256": "286dda9d8bfc4dd3ccdd9114ea6753469d8868b663811c9b7581bb1e236438d1",
+  "plan_sha256": "5f10d289a0d7719df3e3aea82c574941d7e8a7baa87db8b0e7234630c8f7109c",
   "setup": "Repeat F439 on F376 short gaps and on 1,396 stories with enough prehistory for a 96-subword gap. Freeze ranking and readers, count eligible stories and use the paired missing-source bank.",
   "claim": "Does summing adjacent keys before grouping replicate on different stories and at longer interruptions?",
   "input": [

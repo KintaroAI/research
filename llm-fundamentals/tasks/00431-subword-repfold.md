@@ -103,7 +103,7 @@ reader's privileged estimate.
   reconstruction, counts and all paired assignments. Check all
   supplied contexts contain exactly 224 visible IDs. Change gap
   and future words and require unchanged inputs and first scores.
-* Use a single RTX 3090 for all arms. Quantify transfer from the
+* Use a single RTX 4090 for all arms. Quantify transfer from the
   archived 4090 using the first 256 F376 anchor keys at gap 96
   and first 256 query vectors, and the original Recent and
   64-ID Located controls on the first 256 measured stories.
@@ -125,3 +125,14 @@ reader's privileged estimate.
   membership, chronology, rankings, mixtures, budgets, intervals
   and decisions. Stop if setup, coverage, verification or time
   limits fail. No tuning or test substitution after scoring.
+
+
+## Hardware repair before measuring any method
+
+The original 3090 setup stopped before admission. On the first
+256 archived Recent controls the mean absolute cost difference
+was .014367 bits, above .01, even though the signed mean changed
+by only −.000273 and the 512 checked directions matched exactly.
+Keep all limits, samples, code paths and decisions fixed. Restart
+with the original 4090 instead. Check both controls before scoring.
+The original attempt and its log remain separate.

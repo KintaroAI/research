@@ -22,7 +22,7 @@
     "test": "Repeat F439 on F376 short gaps and on 1,396 stories with enough prehistory for a 96-subword gap. Freeze ranking and readers, count eligible stories and use the paired missing-source bank.",
     "prerequisite": "Require F376 disjoint from F386, both control readers, calibrated cross-device tolerances and fixed 1,396-case eligibility.",
     "stop": "Require .001 bits for each short-gap improvement and the longer overall improvement, with paired coverage and missing guards.",
-    "cost": "Shared GPU 0. Three mechanisms and two banks per gap, independent fresh verification, no training.",
+    "cost": "Shared GPU 1. Three mechanisms and two banks per gap, independent fresh verification, no training.",
     "evidence": [
       "F376",
       "F432",
