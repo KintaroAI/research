@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00330 · Single symbols followed new words in three of eight groups, below four required. Removing symbol 304 cut instrument matching by 8.47 points. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00327 · Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -452,6 +452,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F329](00329-subword-recall/README.md) Run make test, prepare, preflight, run and verify. Match the F258 and F325 settings, balance all three locations and swap suffix forecasts. Test unrelated history before using the selector.
 
 [F330](00330-subword-referent/README.md) Run make test preflight, run and verify on CPU. Select identities using only the original four words in each group. Include a matched deletion and identical-context insertion test.
+
+[F327](00327-subword-sibling/README.md) Use make test preflight, run and verify. Preserve the 3090 and F314 IDs for replay. Score missing neighbors, cross-word retrieval and old versus new packets separately.
 
 ## Build & Test Commands
 

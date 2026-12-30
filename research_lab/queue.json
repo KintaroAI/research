@@ -15,21 +15,6 @@
     ]
   },
   {
-    "id": "subword-sibling",
-    "track": "integration",
-    "title": "Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages?",
-    "hypothesis": "Test whether predicting a masked branch improves grouping while the same tree keeps copying.",
-    "test": "Match a continuous sibling vector with a moving teacher and keep exact reconstruction. Hold the start, random substitutions, optimizer, examples and training counts fixed.",
-    "prerequisite": "Check Eight and donor reads plus gradient isolation, EMA and directional scores.",
-    "stop": "Fail on sustained 90% validation breach or broken input.",
-    "cost": "Three 8192-step continuations",
-    "evidence": [
-      "F310",
-      "F314",
-      "F299"
-    ]
-  },
-  {
     "id": "subword-deepcopy",
     "track": "integration",
     "title": "Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?",

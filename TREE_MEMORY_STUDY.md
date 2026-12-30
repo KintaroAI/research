@@ -33,3 +33,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F329](llm-fundamentals/00329-subword-recall/README.md) · Forecast mass located 87.89% of earlier mentions on eligible repetitions, saving 0.221 bits vs capitalization. Unrelated histories cost 0.023 extra bits.
 
 * [F330](llm-fundamentals/00330-subword-referent/README.md) · Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%.
+
+* [F327](llm-fundamentals/00327-subword-sibling/README.md) · Masked sibling recognition reached 39.49% with 94.14% fresh whole roots. Group matching stayed at chance. Even copy alone lost old messages.

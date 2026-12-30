@@ -2513,9 +2513,9 @@
     ],
     "inputs": "Groups of passages paired with synopses or continuations and unrelated alternatives, with controlled lexical overlap.",
     "outputs": "Passage lookup, paired hard choices, changed-reader fidelity and a simple lexical reference.",
-    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback.",
+    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback. F327 39.49% eight-way sibling forecasts against 12.59% displaced, retaining 94.14% fresh whole passages.",
     "limits": "Teacher-written synopses and curated pairs supply information unavailable on a raw stream.",
-    "next": "Require recovery using the selected packet and a useful gain over exact recent context.",
+    "next": "Compare direct sibling alignment against prediction in the same copying tree.",
     "related": {
       "reading-messages-after-the-writer-changes": "Protect the old reader while fitting search.",
       "finding-related-words-across-stories": "Try raw adjacency and count controls."
@@ -2526,7 +2526,8 @@
       "F278": "The original source can be ambiguous given only the two excerpts. The sample shares 249 records with F275.",
       "F281": "The diagnostic rows came from the original language-model training stream and lexical difficulty differed across views.",
       "F283": "59.67% missed the primary test and failed to beat character trigrams. This used an explicit view of the story.",
-      "F284": "New root recovery collapsed from 98.28% to 0.58%. Using an old packet with the updated reader got only 14.41%."
+      "F284": "New root recovery collapsed from 98.28% to 0.58%. Using an old packet with the updated reader got only 14.41%.",
+      "F327": "No cross-word transfer. The 128-coordinate key had effective dimension 6.9. Zero old passages were read exactly."
     },
     "code": [
       "llm-fundamentals/dev/adapt_writer.py:Writer",
@@ -2544,7 +2545,10 @@
       "llm-fundamentals/dev/audit278.py",
       "llm-fundamentals/dev/audit281.py",
       "llm-fundamentals/dev/audit283.py",
-      "llm-fundamentals/dev/audit284.py"
+      "llm-fundamentals/dev/audit284.py",
+      "llm-fundamentals/dev/subword_sibling.py",
+      "llm-fundamentals/dev/sibling_tree.py",
+      "llm-fundamentals/dev/sibling_probe.py"
     ]
   },
   "searching-and-reopening-compact-records": {

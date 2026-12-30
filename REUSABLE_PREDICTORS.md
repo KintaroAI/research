@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F330](llm-fundamentals/00330-subword-referent/README.md) · Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%.
+[F327](llm-fundamentals/00327-subword-sibling/README.md) · Masked sibling recognition reached 39.49% with 94.14% fresh whole roots. Group matching stayed at chance. Even copy alone lost old messages.
 
-Test distributed representations against the one-ID result. Compare frozen key search with direct contrastive alignment in F332 and bound retrieval work.
+Finish contrasting neighboring branches in F332, with and without the teacher. Keep the unrelated-history test alongside the promising F329 forecast selector.
 
 Open work in `/tmp/tree2-1230`
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md) · [F332](llm-fundamentals/00332-subword-align/README.md)
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F332](llm-fundamentals/00332-subword-align/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

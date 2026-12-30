@@ -2415,7 +2415,7 @@ synopses pushed hard matching to 67.29% versus trigrams at 61.04%.
 New roots recovered 0.58% of IDs, old ones 14.41% in the updated
 reader. Even shifted training destroyed detail.
 
-[F327] will test whether predicting a masked branch improves grouping while the same tree keeps copying.
+[F327] trained the tree to copy and predict a missing sibling from an EMA teacher. It identified 39.49% of held-out neighbors versus 12.59% displaced. Exact 64-ID recovery was 94.14% vs 95.70% with copying alone. Related words stayed near chance at 12.63%. All updated readers lost compatibility with earlier roots, even the copy control. Remember to measure address quality separately from forecast accuracy.
 
 [F332] will compare direct alignment with and without teacher prediction in the same copying tree.
 

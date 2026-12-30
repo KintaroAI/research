@@ -2061,3 +2061,8 @@ Treat the next-token distribution from the suffix as a retrieval query. Keep the
 
 **30 December 2026.** [F330](llm-fundamentals/00330-subword-referent/README.md)
 An ID can affect retrieval and transfer to new examples while still appearing in unrelated contexts. Use counterfactual insertion and frequency-matched deletion to measure both.
+
+## Measure sibling forecasts separately from search
+
+**30 December 2026.** [F327](llm-fundamentals/00327-subword-sibling/README.md)
+Predicting a missing branch can work without learning an address that transfers to related words. Check old bytes even after a continuation with unchanged objectives.

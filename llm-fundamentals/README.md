@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 333 experiments listed. [F00330](00330-subword-referent/README.md). Single symbols followed new words in three of eight groups, below four required. Removing symbol 304 cut instrument matching by 8.47 points.
+**State (2026-12-30)** · 333 experiments listed. [F00327](00327-subword-sibling/README.md). Teacher prediction found 39.49% of missing siblings but 12.63% of related words. Fresh exact roots reached 94.14%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -501,7 +501,7 @@ pip install torch numpy
 | [00324-subword-deepcopy](./00324-subword-deepcopy/) | Planned | Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation? |
 | [00325-subword-suffix](./00325-subword-suffix/) | Negative | Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits. |
 | [00326-subword-lexicon](./00326-subword-lexicon/) | Positive | 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts. |
-| [00327-subword-sibling](./00327-subword-sibling/) | Planned | Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages? |
+| [00327-subword-sibling](./00327-subword-sibling/) | Negative | Masked sibling recognition reached 39.49% with 94.14% fresh whole roots. Group matching stayed at chance. Even copy alone lost old messages. |
 | [00328-subword-fresh](./00328-subword-fresh/) | Positive | With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words. |
 | [00329-subword-recall](./00329-subword-recall/) | Positive | Forecast mass located 87.89% of earlier mentions on eligible repetitions, saving 0.221 bits vs capitalization. Unrelated histories cost 0.023 extra bits. |
 | [00330-subword-referent](./00330-subword-referent/) | Negative | Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%. |
