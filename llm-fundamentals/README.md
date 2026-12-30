@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 448 experiments listed. [F00443](00443-subword-repfold/README.md). On different open stories Regroup chose 3,183 sources against 2,575 at short gaps. At gap 96 it won 513 against 398. A last-batch sensitivity check narrowly missed the missing-source guard.
+**State (2026-12-30)** · 449 experiments listed. [F00443](00443-subword-repfold/README.md). On different open stories Regroup chose 3,183 sources against 2,575 at short gaps. At gap 96 it won 513 against 398. A last-batch sensitivity check narrowly missed the missing-source guard.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -622,6 +622,7 @@ pip install torch numpy
 | [00445-recsa-reread](./00445-recsa-reread/) | Copy missed retention, neighbors helped | Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention. |
 | [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
 | [00447-subword-padfold](./00447-subword-padfold/) | Planned | Does the long-gap prediction result keep the missing-source guard with identical full batch shapes? |
+| [00448-recsa-accept](./00448-recsa-accept/) | Planned | Can a causal blend recover interrupted pairs while protecting intact predictions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

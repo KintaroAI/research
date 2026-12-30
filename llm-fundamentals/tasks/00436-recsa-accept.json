@@ -1,0 +1,61 @@
+{
+  "id": "recsa-accept",
+  "plan": "llm-fundamentals/tasks/00436-recsa-accept.md",
+  "plan_sha256": "2bef0e8b68a7b7c243d82ae9916932d108552ab05a3dfb9974dae315c5a0cfad",
+  "setup": "Ask how well each view explains 32 observed tokens and combine full vocabulary predictions from recent and retrieved contexts.",
+  "claim": "Can a causal blend recover interrupted pairs while protecting intact predictions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Require exact source and reader lineage."
+    },
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Confirm retained 32 observed IDs across all six views per question."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "parity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce F445 score arrays for recent, copied and wrong histories."
+    },
+    {
+      "metric": "errors",
+      "group": "aligned",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Confirm observed next-token indexing and future isolation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check the acceptance and added value thresholds."
+    },
+    {
+      "metric": "errors",
+      "group": "limits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check extreme and equal mixture weights."
+    }
+  ]
+}

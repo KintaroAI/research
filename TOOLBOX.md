@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F448] will check whether recent and retrieved views can be mixed safely using their fit to observed words.
+
 [F446] will give dense and chronological readers paired 4K practice with the same repeated-word loss and shift only the filler.
 
 [F445] held lookup fixed and copied 49 IDs into short context. Interrupted wins rose from 26 to 60/128 at 4K. The word alone gave eight. Intact wins fell from 85 recent to 62.
@@ -4792,7 +4794,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1091 numbered reports**. The 546 recent records include replications,
+As of 2026-12-30 the toolbox links all **1092 numbered reports**. The 547 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4800,7 +4802,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 448 | [F22]–[F447] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 449 | [F22]–[F448] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5414,6 +5416,7 @@ Run `./research check` after editing.
 [F445]: llm-fundamentals/00445-recsa-reread/README.md
 [F446]: llm-fundamentals/00446-recsa-resume/README.md
 [F447]: llm-fundamentals/00447-subword-padfold/README.md
+[F448]: llm-fundamentals/00448-recsa-accept/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
