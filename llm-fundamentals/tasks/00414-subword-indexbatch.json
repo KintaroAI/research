@@ -1,0 +1,77 @@
+{
+  "id": "subword-indexbatch",
+  "plan": "llm-fundamentals/tasks/00414-subword-indexbatch.md",
+  "plan_sha256": "1e3546597d8c11065c93f6ca13e8dd8be61984709c47ae48fca2015d2c129541",
+  "setup": "Use paired F421 names with Grouped, Time, matched five-round batched grouping on CPU and GPU, and two-round GPU grouping. Keep all downstream search and reading fixed.",
+  "claim": "Can batching preserve all Grouped predictions at a quarter of construction time and half of total time?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify both F421 panels, code and models."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 576,
+      "reason": "Require the original one-word edits, three age bands and complete panels."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baselines",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match Grouped and Time predictions at identical budgets."
+    },
+    {
+      "metric": "errors",
+      "group": "path",
+      "op": "==",
+      "limit": 0,
+      "min_count": 576,
+      "reason": "Restore full contexts by known temporal addresses and reject absent older cues."
+    },
+    {
+      "metric": "errors",
+      "group": "placement",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify ties and balanced known groups on two devices and both projection counts."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 80,
+      "reason": "Confirm all-branch rankings on real keys for every builder and match score budgets."
+    },
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check all timed orders, boundary accounting and synchronized calls."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test exact answer retention, time and quality cutoffs and interval boundaries."
+    }
+  ]
+}

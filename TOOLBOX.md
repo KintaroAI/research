@@ -2475,6 +2475,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F426] will test whether batched similarity splits preserve every Grouped answer and halve total time with unchanged search and reader work.
+
 [F421] used genuine neighboring passages after similarity search. This gave 71 older paired wins against five with unrelated predecessors. Splitting search between similarity and time gave 74, an uncertain three-win gain on the same F407 and F413 panels.
 
 [F416] found that using all 1,214 scores on the grouped tree saved .02048 bits per new subword, ahead of splitting 1,214 scores between similarity and time at .01858. Time saved .00850 with much cheaper rebuilds. The split advantage over scrambling the second tree was uncertain. The rolling bank interleaved unrelated stories.
@@ -4748,7 +4750,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1069 numbered reports**. The 524 recent records include replications,
+As of 2026-12-30 the toolbox links all **1070 numbered reports**. The 525 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4756,7 +4758,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 426 | [F22]–[F425] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 427 | [F22]–[F426] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5348,6 +5350,7 @@ Run `./research check` after editing.
 [F423]: llm-fundamentals/00423-recsa-kernel/README.md
 [F424]: llm-fundamentals/00424-subword-anchor/README.md
 [F425]: llm-fundamentals/00425-subword-indirect/README.md
+[F426]: llm-fundamentals/00426-subword-indexbatch/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

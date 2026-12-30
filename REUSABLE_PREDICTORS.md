@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F426](llm-fundamentals/00426-subword-indexbatch/README.md) · Can batching preserve all Grouped predictions at a quarter of construction time and half of total time?
+
 [F425](llm-fundamentals/00425-subword-indirect/README.md) · Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes?
 
 [F424](llm-fundamentals/00424-subword-anchor/README.md) · Giving a learned tree the final literal lets it rival averaging the reader’s embeddings.

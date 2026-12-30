@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-indexbatch",
+    "track": "integration",
+    "title": "Can batching preserve all Grouped predictions at a quarter of construction time and half of total time?",
+    "hypothesis": "Test whether batched similarity splits preserve every Grouped answer and halve total time with unchanged search and reader work.",
+    "test": "Use paired F421 names with Grouped, Time, matched five-round batched grouping on CPU and GPU, and two-round GPU grouping. Keep all downstream search and reading fixed.",
+    "prerequisite": "Require verified F421, both frozen panels and the same Grouped and Time decisions.",
+    "stop": "Require exact retained predictions, at most a quarter of construction time and half of total time, also in four of five rounds.",
+    "cost": "Two open banks on GPU 1. Five builders with one warmup and five matched timed repetitions plus independent checks.",
+    "evidence": [
+      "F339",
+      "F341",
+      "F347",
+      "F416",
+      "F421"
+    ]
+  },
+  {
     "id": "subword-indirect",
     "track": "integration",
     "title": "Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes?",
