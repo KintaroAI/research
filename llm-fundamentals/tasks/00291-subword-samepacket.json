@@ -1,0 +1,69 @@
+{
+  "id": "subword-samepacket",
+  "plan": "llm-fundamentals/tasks/00291-subword-samepacket.md",
+  "plan_sha256": "0c6912c0812e08b1da1a323d53d7085b6a07caa4ad81cfc8708bc172acca0e70",
+  "setup": "Frozen F289, F284 and F263 trees rank related animal fragments and read text from the very same 16-ID roots on the F290 panel.",
+  "claim": "Can one F289 Both packet support cross-word family matching and exact recovery of the chosen text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verified F257, F263, F284, F289 and F290 provenance and checkpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "snippets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 336,
+      "reason": "Exact F290 open IDs, byte strings, marker and intervention checks."
+    },
+    {
+      "metric": "errors",
+      "group": "galleries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 42,
+      "reason": "Balanced directions and opposite halves, complete eligible galleries."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Perfect, tied, reversed, swapped and unreadable synthetic choices."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Each reader takes only saved bytes after source erasure and follows donor delivery."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "validation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "All four adapted writers match stored validation roots, keys and decoded IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "F290 Mean, Next and Synopsis natural packet and ranking replay."
+    }
+  ]
+}

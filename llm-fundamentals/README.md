@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 303 experiments listed. [F00293](00293-subword-prefix/README.md). Direct Mean followed zero of 512 name edits in both directions. Decoding those same messages first followed 333.
+**State (2026-12-30)** · 304 experiments listed. [F00293](00293-subword-prefix/README.md). Direct Mean followed zero of 512 name edits in both directions. Decoding those same messages first followed 333.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -475,6 +475,7 @@ pip install torch numpy
 | [00300-subword-unfold](./00300-subword-unfold/) | Overall failed, held locations improved | Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%. |
 | [00301-subword-retrieve](./00301-subword-retrieve/) | Planned | Can a 16-subword query select older detail for a frozen reader, improving prediction and name recall over the same number of recent positions? |
 | [00302-subword-roletransfer](./00302-subword-roletransfer/) | Planned | Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root? |
+| [00303-subword-samepacket](./00303-subword-samepacket/) | Planned | Can one F289 Both packet support cross-word family matching and exact recovery of the chosen text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
