@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 260 experiments listed. [F00257](00257-subword-corpus/README.md). A train-only subword tokenizer restored every byte at 24.21% of the original sequence length.
+**State (2026-12-29)** · 261 experiments listed. [F00257](00257-subword-corpus/README.md). A train-only subword tokenizer restored every byte at 24.21% of the original sequence length.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -432,6 +432,7 @@ pip install torch numpy
 | [00257-subword-corpus](./00257-subword-corpus/) | Passed all splits | 10,000 text IDs restored all 1,647,312,899 open bytes. The uint16 payload occupied 48.42% of the original file size. |
 | [00258-subword-dense](./00258-subword-dense/) | Planned | Does a tied subword reader use changed names and beat unigram text cost? |
 | [00259-subword-slots](./00259-subword-slots/) | Planned | Can two learned requests and a pair of hard symbols each preserve useful details? |
+| [00260-subword-events](./00260-subword-events/) | Planned | Do nearby summaries unpack to the same event even if the same names occur in reverse order? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

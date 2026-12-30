@@ -1,0 +1,85 @@
+{
+  "id": "subword-events",
+  "plan": "llm-fundamentals/tasks/00248-subword-events.md",
+  "plan_sha256": "c049dbf1b1f989a846409c6078536f0dd0068ea6c3762625f63ec2e9933cf31b",
+  "setup": "Compare the three F259 messages and greedy decodes on 4,216 novel transfer clauses. Reverse the actor order in half the tests.",
+  "claim": "Do nearby summaries unpack to the same event even if the same names occur in reverse order?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4216,
+      "reason": "No entire clause found in F146 train, validation or report."
+    },
+    {
+      "metric": "errors",
+      "group": "tokens",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4216,
+      "reason": "Each event needs eight reversible subwords."
+    },
+    {
+      "metric": "errors",
+      "group": "bindings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check the frozen F259 states."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "The ideal event representation must recover both orders."
+    },
+    {
+      "metric": "errors",
+      "group": "lexical",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "A word bag ties and token order fails the reversed stratum."
+    },
+    {
+      "metric": "errors",
+      "group": "invalid",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect wrong actors and unparseable outputs."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "isolated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Read pilot messages without a text prefix."
+    },
+    {
+      "metric": "errors",
+      "group": "substitute",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Decode the same message after replacing a different input."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check the serialized channel."
+    }
+  ]
+}

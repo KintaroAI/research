@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-events",
+    "track": "integration",
+    "title": "Do nearby summaries unpack to the same event even if the same names occur in reverse order?",
+    "hypothesis": "Test transfer roles across phrasings with controlled word order.",
+    "test": "Compare the three F259 messages and greedy decodes on 4,216 novel transfer clauses. Reverse the actor order in half the tests.",
+    "prerequisite": "Verified checkpoints and isolated paired decoding.",
+    "stop": "Block claims on a failed oracle or unverified payload.",
+    "cost": "Frozen inference, 3 arms.",
+    "evidence": [
+      "F257",
+      "F259",
+      "F198"
+    ]
+  },
+  {
     "id": "subword-slots",
     "track": "integration",
     "title": "Can two learned requests and a pair of hard symbols each preserve useful details?",

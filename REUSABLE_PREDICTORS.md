@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F260](llm-fundamentals/00260-subword-events/README.md) · Do nearby summaries unpack to the same event even if the same names occur in reverse order?
+
 [F259](llm-fundamentals/00259-subword-slots/README.md) · Can two learned requests and a pair of hard symbols each preserve useful details?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
