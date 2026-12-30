@@ -1,0 +1,61 @@
+{
+  "id": "subword-switchboard",
+  "plan": "llm-fundamentals/tasks/00372-subword-switchboard.md",
+  "plan_sha256": "122bebce2ba766fa832fd3a012f4c54c7917569dbfd55ec2ed6e0bdd6b9df978",
+  "setup": "Use the F379 writer with the original local reader and the gapped reader on F376 stories.",
+  "claim": "A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "calibration",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Paired pilot questions disjoint from report."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Previously unused ordering comparisons with intact reads."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "readers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match the two F379 panels of original forecasts and fitted reader outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "placements",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Qualify both primary placements for intact readback."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Threshold, mixture, label independence, ties and rotation controls."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Separate success, point and bound misses."
+    }
+  ]
+}

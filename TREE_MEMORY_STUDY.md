@@ -133,3 +133,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F366](llm-fundamentals/00366-subword-distance/README.md) · Teaching prediction across a gap gained 1.29 points for Blend and 2.86 for Far. Local order lost 19.95 and 50.39 points. Fresh exact copying stayed above 89%.
 
 * [F382](llm-fundamentals/00382-subword-alias/README.md) · With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%.
+
+* [F379](llm-fundamentals/00379-subword-arrange/README.md) · A reader trained to order pairs of frozen messages reached 17.64% exact with 16 subwords missing at each join, versus 13.31% judging each separately. The original local predictor still won on touching pieces.

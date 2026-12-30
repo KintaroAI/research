@@ -12,15 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F382](llm-fundamentals/00382-subword-alias/README.md) · With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%.
+[F384](llm-fundamentals/00384-subword-switchboard/README.md) · A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs.
 
-Test whether the learned keys help on nouns with weak literal cues. Check the benefit over each individual source of evidence.
+**30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
+[F379](llm-fundamentals/00379-subword-arrange/README.md) · A reader trained to order pairs of frozen messages reached 17.64% exact with 16 subwords missing at each join, versus 13.31% judging each separately. The original local predictor still won on touching pieces.
+
+Test whether local path scores can indicate when to switch from a neighbor forecast to an ordering readout on the same stored messages.
 
 Open work in `/tmp/tree2-1230`
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md)
-[F383](llm-fundamentals/00383-subword-finalists/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F383](llm-fundamentals/00383-subword-finalists/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

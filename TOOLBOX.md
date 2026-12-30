@@ -2391,9 +2391,11 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F378] trained directly on role-preserving pairs. The readout scored 99.71% with new symbols and familiar patterns. On inverse cases with new verbs it scored 33.20% and 19.53% with the preposition fixed.
 
-[F379] will test whether predicting story order from pairs of frozen messages beats estimating story position from each independently.
+[F379] trained a small reader on fixed F354 messages using order alone. Pair comparisons raised exact order from 13.31% to 17.64% across gaps. The original local predictor got 6.18% there.
 
 [F382] used hidden verbs and adjectives to retrieve a new instruction. Four contexts gave 8.99% correct from 64 possibilities against 1.56% chance, but TF-IDF gave 9.84%.
+
+[F384] will try a confidence switch and a fixed mixture of two readers at known and unknown distances.
 
 ### Testing who did what to whom
 
@@ -4661,7 +4663,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1027 numbered reports**. The 482 recent records include replications,
+As of 2026-12-30 the toolbox links all **1028 numbered reports**. The 483 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4669,7 +4671,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 384 | [F22]–[F383] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 385 | [F22]–[F384] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5219,6 +5221,7 @@ Run `./research check` after editing.
 [F381]: llm-fundamentals/00381-subword-traverse/README.md
 [F382]: llm-fundamentals/00382-subword-alias/README.md
 [F383]: llm-fundamentals/00383-subword-finalists/README.md
+[F384]: llm-fundamentals/00384-subword-switchboard/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

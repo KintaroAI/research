@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-switchboard",
+    "track": "integration",
+    "title": "A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs.",
+    "hypothesis": "Try a confidence switch and a fixed mixture of two readers at known and unknown distances.",
+    "test": "Use the F379 writer with the original local reader and the gapped reader on F376 stories.",
+    "prerequisite": "Require F379 replay, separate calibration, and 99% exact primary readback.",
+    "stop": "Require 50% touching and 15% gap-16 order and a two-point benefit over either reader and shuffled routing.",
+    "cost": "Frozen readers, 512 calibration and 3,840 independent open stories for ordering on GPU 0.",
+    "evidence": [
+      "F379",
+      "F354",
+      "F376",
+      "F366"
+    ]
+  },
+  {
     "id": "subword-finalists",
     "track": "integration",
     "title": "Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work?",
@@ -29,21 +45,6 @@
       "F348",
       "F307",
       "F374"
-    ]
-  },
-  {
-    "id": "subword-arrange",
-    "track": "integration",
-    "title": "An interaction between consecutive messages improves order beyond scoring individual fragments by position.",
-    "hypothesis": "Test whether predicting story order from pairs of frozen messages beats estimating story position from each independently.",
-    "test": "Freeze the F354 writer and fit a small ordering readout on gapped pieces.",
-    "prerequisite": "Require faithful fragment readback, original orders and control checks.",
-    "stop": "Require 12% exact orders, 32% correct links and a gain of two points over single-fragment scoring and the frozen predictor.",
-    "cost": "Three 4,096-step readout fits on the 3090.",
-    "evidence": [
-      "F359",
-      "F354",
-      "F366"
     ]
   },
   {

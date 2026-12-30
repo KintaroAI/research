@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 384 experiments listed. [F00382](00382-subword-alias/README.md). A four-context lookup with hidden words recovered 8.99% of 64-way instructions versus 9.84% for TF-IDF. Both axes were above chance.
+**State (2026-12-30)** · 385 experiments listed. [F00379](00379-subword-arrange/README.md). Comparing pairs of frozen messages recovered 1,445/8,192 complete four-piece orders at gap 16. Stage alone got 13.31% and the original predictor 6.18%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -553,11 +553,12 @@ pip install torch numpy
 | [00376-subword-width](./00376-subword-width/) | Inconclusive | Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners. |
 | [00377-subword-handoff](./00377-subword-handoff/) | Negative | The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly. |
 | [00378-subword-seller](./00378-subword-seller/) | Negative | An explicitly taught role matcher got 99.71% on new symbols in familiar constructions. Inverse transfers reached 33.20% on new verbs and 19.53% on charged versus paid. |
-| [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |
+| [00379-subword-arrange](./00379-subword-arrange/) | Passed | A reader trained to order pairs of frozen messages reached 17.64% exact with 16 subwords missing at each join, versus 13.31% judging each separately. The original local predictor still won on touching pieces. |
 | [00380-subword-accept](./00380-subword-accept/) | Negative | Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities. |
 | [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
 | [00382-subword-alias](./00382-subword-alias/) | Negative | With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%. |
 | [00383-subword-finalists](./00383-subword-finalists/) | Planned | Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work? |
+| [00384-subword-switchboard](./00384-subword-switchboard/) | Planned | A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
