@@ -1,0 +1,61 @@
+{
+  "id": "subword-direction",
+  "plan": "llm-fundamentals/tasks/00332-subword-direction.md",
+  "plan_sha256": "00fa66183bf1d150fba5cc6c135e7362404b240ed972a879f3e834cd0c1c8de5",
+  "setup": "Compare earlier and later neighbors at equal distance from a visible fragment, flipping the direction request.",
+  "claim": "Does the forecast recognize the right side of the same passage?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Require F257 and the original F327 and F332 data streams."
+    },
+    {
+      "metric": "errors",
+      "group": "passages",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Whole windows must avoid newlines."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match all original targets and forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "swap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Reorder only the request while keeping the visible text."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "ties",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify perfect, reversed, direction-blind and tied scores."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check the decision thresholds."
+    }
+  ]
+}

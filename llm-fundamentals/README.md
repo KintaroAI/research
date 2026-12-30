@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 344 experiments listed. [F00338](00338-subword-tinyindex/README.md). 48-byte parent messages retained 98.76% of the previous recall. Direct signs retained 96.02% at 64 bytes with no parent dictionary.
+**State (2026-12-30)** · 345 experiments listed. [F00338](00338-subword-tinyindex/README.md). 48-byte parent messages retained 98.76% of the previous recall. Direct signs retained 96.02% at 64 bytes with no parent dictionary.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -518,6 +518,7 @@ pip install torch numpy
 | [00341-subword-forest](./00341-subword-forest/) | Planned | Can append-only search between merges retain 90% of full Grouped recall within 430 comparisons on 98,304 records? |
 | [00342-subword-resume](./00342-subword-resume/) | Planned | Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions? |
 | [00343-subword-breadth](./00343-subword-breadth/) | Planned | Can two eight-bit 128-ID messages exceed one 256-ID FP16 root by ten points at 90% or better? |
+| [00344-subword-direction](./00344-subword-direction/) | Planned | Does the forecast recognize the right side of the same passage? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

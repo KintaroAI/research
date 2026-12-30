@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F344](llm-fundamentals/00344-subword-direction/README.md) · Does the forecast recognize the right side of the same passage?
+
 [F343](llm-fundamentals/00343-subword-breadth/README.md) · Can two eight-bit 128-ID messages exceed one 256-ID FP16 root by ten points at 90% or better?
 
 [F342](llm-fundamentals/00342-subword-resume/README.md) · Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions?
