@@ -97,3 +97,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F359](llm-fundamentals/00359-subword-ordering/README.md) · Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar.
 
 * [F364](llm-fundamentals/00364-subword-reencode/README.md) · With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%.
+
+* [F363](llm-fundamentals/00363-subword-homographs/README.md) · Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107.

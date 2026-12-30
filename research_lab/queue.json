@@ -29,20 +29,6 @@
     ]
   },
   {
-    "id": "subword-homographs",
-    "track": "integration",
-    "title": "Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?",
-    "hypothesis": "Test words with multiple meanings without changing spelling or relative position.",
-    "test": "Compare two meanings of one noun with noun versus verb contrasts among identical single-ID markers on F358's frozen models.",
-    "prerequisite": "Bind locked cases, stem exclusions and replay F358.",
-    "stop": "Reach 62.5% on senses and qualify both directions, breadth and paired support.",
-    "cost": "Two small panels of natural fragments on frozen encoders.",
-    "evidence": [
-      "F358",
-      "F353"
-    ]
-  },
-  {
     "id": "subword-separate",
     "track": "integration",
     "title": "Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders?",

@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F364](llm-fundamentals/00364-subword-reencode/README.md) · With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%.
+[F363](llm-fundamentals/00363-subword-homographs/README.md) · Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107.
 
-Check whether better addresses help delayed story retrieval. Test gaps in story order alongside copying and matched noun groups.
+Match both competing topics and vary which one applies to the named object. Also test gaps, retained search keys and smaller messages.
 
 Open work in `/tmp/tree2-1230`
 
-[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F363](llm-fundamentals/00363-subword-homographs/README.md)
-[F365](llm-fundamentals/00365-subword-prekeys/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md)
+[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F365](llm-fundamentals/00365-subword-prekeys/README.md)
+[F366](llm-fundamentals/00366-subword-distance/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

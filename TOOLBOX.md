@@ -2367,7 +2367,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F362] will separate gradients for ordering and search across two training orders.
 
-[F363] will test words with multiple meanings without changing spelling or relative position.
+[F363] matched 94/128 noun meanings with the paired key, 78 with bags and 89 even after replacing the word. A preceding subword got 107/128 grammatical roles against 67 for the key. Situation matching can dominate interpretation of the word.
 
 [F364] re-encoded the recovered words. Parent search rose from 16.81% to 57.82%, even though 7,399 of 8,192 parents already had every word. Predicting original keys from a parent reached 43.33%. Test the address separately from the words.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 367 experiments listed. [F00364](00364-subword-reencode/README.md). Re-encoding recovered text found 57.82% of known excerpts against 16.81% from reopened messages. Teaching one projection the original key reached 43.33%.
+**State (2026-12-30)** · 367 experiments listed. [F00363](00363-subword-homographs/README.md). A paired key matched the same sense of a noun in 94/128 choices. Replacing each ambiguous noun still gave 89 and the preceding subword beat the key 107 to 67 on grammatical role.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -537,7 +537,7 @@ pip install torch numpy
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Positive | With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less. |
 | [00361-subword-shortcut](./00361-subword-shortcut/) | Positive | A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%. |
 | [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |
-| [00363-subword-homographs](./00363-subword-homographs/) | Planned | Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help? |
+| [00363-subword-homographs](./00363-subword-homographs/) | Mixed | Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107. |
 | [00364-subword-reencode](./00364-subword-reencode/) | Positive | With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%. |
 | [00365-subword-prekeys](./00365-subword-prekeys/) | Planned | Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption? |
 | [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
