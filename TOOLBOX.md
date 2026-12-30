@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F427] will force earlier or recent branches to open alongside the best scoring candidates.
+
 [F423] will time fused descent including summary construction against full attention across lengths.
 
 [F420] will test equal backbone updates with learned, mean, recent and dense attention.
@@ -4750,7 +4752,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1070 numbered reports**. The 525 recent records include replications,
+As of 2026-12-30 the toolbox links all **1071 numbered reports**. The 526 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4758,7 +4760,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 427 | [F22]–[F426] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 428 | [F22]–[F427] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5351,6 +5353,7 @@ Run `./research check` after editing.
 [F424]: llm-fundamentals/00424-subword-anchor/README.md
 [F425]: llm-fundamentals/00425-subword-indirect/README.md
 [F426]: llm-fundamentals/00426-subword-indexbatch/README.md
+[F427]: llm-fundamentals/00427-recsa-local/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

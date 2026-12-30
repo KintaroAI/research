@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F427](llm-fundamentals/00427-recsa-local/README.md) · Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins?
+
 [F426](llm-fundamentals/00426-subword-indexbatch/README.md) · Can batching preserve all Grouped predictions at a quarter of construction time and half of total time?
 
 [F425](llm-fundamentals/00425-subword-indirect/README.md) · Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes?

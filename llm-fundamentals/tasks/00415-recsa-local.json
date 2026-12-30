@@ -1,0 +1,77 @@
+{
+  "id": "recsa-local",
+  "plan": "llm-fundamentals/tasks/00415-recsa-local.md",
+  "plan_sha256": "7cbe9855ebd6c4f69ca308da2bb551d51bed4f2e810344bd8ed30437f719f493",
+  "setup": "Spend two or four of the existing eight branches on nearby tokens, with forced early branches and learned search controls.",
+  "claim": "Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check original F415 keys and F420 training and replay state."
+    },
+    {
+      "metric": "errors",
+      "group": "batches",
+      "op": "==",
+      "limit": 0,
+      "min_count": 800,
+      "reason": "Reproduce schedules and examples without changing exposure."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "select",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match unpadded ranking at every prefix with current and past branches."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Cover each prefix once with equal candidate and output counts."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Ignore edited future inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce frozen F415, F420 Dense and F420 Learned examples across bands."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Train only the backbone and receive gradients through hidden nodes."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test retention and loss decisions."
+    }
+  ]
+}

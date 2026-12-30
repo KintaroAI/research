@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-local",
+    "track": "integration",
+    "title": "Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins?",
+    "hypothesis": "Force earlier or recent branches to open alongside the best scoring candidates.",
+    "test": "Spend two or four of the existing eight branches on nearby tokens, with forced early branches and learned search controls.",
+    "prerequisite": "Recover F415 and F420, compare prefix partition and work and check updates.",
+    "stop": "Save .02 bits per subword over learned search without losing 5% of name wins.",
+    "cost": "Three matched continuations of 800 steps each on GPU 0.",
+    "evidence": [
+      "F415",
+      "F420",
+      "F248"
+    ]
+  },
+  {
     "id": "subword-indexbatch",
     "track": "integration",
     "title": "Can batching preserve all Grouped predictions at a quarter of construction time and half of total time?",
