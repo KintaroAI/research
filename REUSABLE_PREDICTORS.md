@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F312](llm-fundamentals/00312-subword-widerate/README.md) · Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap?
+
 [F311](llm-fundamentals/00311-subword-recheck/README.md) · Can independent counting reproduce the five previously observed patterns on the same open examples?
 
 [F310](llm-fundamentals/00310-subword-breadth/README.md) · Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel?

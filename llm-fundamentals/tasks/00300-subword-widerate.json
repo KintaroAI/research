@@ -1,0 +1,61 @@
+{
+  "id": "subword-widerate",
+  "plan": "llm-fundamentals/tasks/00300-subword-widerate.md",
+  "plan_sha256": "e4cf17c18701672d8b890dcb6e9da944d7940adf2f8da2023727ad322683d035",
+  "setup": "Quantize frozen projected F310 addresses with the matching F286 tables or its random sign sketch on both sides of each gallery. Score from physical bytes on CPU.",
+  "claim": "Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind both verified archives, original writer references and frozen channel files."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Recover intact and neutral F310 searches for all five writers and joint intact returns."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Perfect gallery, crossed pairing, tied scores and deliberately permuted field identities."
+    },
+    {
+      "metric": "errors",
+      "group": "bits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "All 4096 IDs, little-endian signs, nearest-center ties and zero dots."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Check every gallery, marker orientation and neutral edit."
+    },
+    {
+      "metric": "errors",
+      "group": "physical",
+      "op": "==",
+      "limit": 0,
+      "min_count": 21,
+      "reason": "Verify real source serialization, decoding and independent assignments at each writer and rate."
+    }
+  ]
+}

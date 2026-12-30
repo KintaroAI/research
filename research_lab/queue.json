@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-widerate",
+    "track": "integration",
+    "title": "Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap?",
+    "hypothesis": "Measure eight-way lexical retrieval from a short key, comparing learned fields with random signs and equal-symbol counts.",
+    "test": "Quantize frozen projected F310 addresses with the matching F286 tables or its random sign sketch on both sides of each gallery. Score from physical bytes on CPU.",
+    "prerequisite": "Require the matching writer versions and verified F286 and F310 archives.",
+    "stop": "Stop if original rankings, edited galleries, packet bytes or independent votes disagree.",
+    "cost": "20 minutes per CPU command",
+    "evidence": [
+      "F286",
+      "F290",
+      "F306",
+      "F310"
+    ]
+  },
+  {
     "id": "subword-recheck",
     "track": "integration",
     "title": "Can independent counting reproduce the five previously observed patterns on the same open examples?",
