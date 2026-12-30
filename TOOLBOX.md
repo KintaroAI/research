@@ -2227,6 +2227,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F343] held [F324] at 1,024 bytes per 256 IDs. Two 128-ID messages at 8 bits per coordinate recovered 91.68% versus 68.97% with one FP16 root. Four 64s at 4 bits restored more distinct ID types, 2,051 vs 1,613 of 3,930. At 512 IDs four eight-bit messages got 91.54% for 2,048 bytes. No exact passages. Packed source is smaller.
 
+[F346] will test training through fixed four-bit storage on two earlier F324 writers.
+
 ### Reading messages after the writer changes
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
@@ -4585,7 +4587,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **989 numbered reports**. The 444 recent records include replications,
+As of 2026-12-30 the toolbox links all **990 numbered reports**. The 445 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4593,7 +4595,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 346 | [F22]–[F345] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 347 | [F22]–[F346] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5105,6 +5107,7 @@ Run `./research check` after editing.
 [F343]: llm-fundamentals/00343-subword-breadth/README.md
 [F344]: llm-fundamentals/00344-subword-direction/README.md
 [F345]: llm-fundamentals/00345-subword-twoside/README.md
+[F346]: llm-fundamentals/00346-subword-fourbits/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

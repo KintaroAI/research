@@ -1,0 +1,109 @@
+{
+  "id": "subword-fourbits",
+  "plan": "llm-fundamentals/tasks/00334-subword-fourbits.md",
+  "plan_sha256": "d12fe5b7076d25e51ec0556327c947e72bb46bb921d5a5f6f75488324b747143",
+  "setup": "F324 Plain and Random through 64 IDs, matched four-bit and FP16 continuation. Evaluate grouped open 256-ID passages at four bits against F343 and the control.",
+  "claim": "Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes?",
+  "input": [
+    {
+      "group": "streams",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind all F257 open streams."
+    },
+    {
+      "group": "checkpoints",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify both F324 weights and retained rows."
+    },
+    {
+      "group": "schedule",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192000,
+      "reason": "Same starts and materials per pair."
+    },
+    {
+      "group": "unique",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Distinct 256-ID passages in four ordered groups."
+    },
+    {
+      "group": "common",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Positions in the top 100 vocabulary IDs."
+    },
+    {
+      "group": "remaining",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Positions outside the top 100."
+    },
+    {
+      "group": "types",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3930,
+      "reason": "First occurrences."
+    }
+  ],
+  "control": [
+    {
+      "group": "reference",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F324 FP16 and F343 four-bit reads replay for both starts."
+    },
+    {
+      "group": "donor",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Source erasure and donor read rotation."
+    },
+    {
+      "group": "gradient",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Straight-through derivative and losses reach encoder and decoder."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "packing",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Independent packing, inverse and training path agreement."
+    },
+    {
+      "group": "update",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Matched optimizer resets and zero and positive rates."
+    }
+  ]
+}

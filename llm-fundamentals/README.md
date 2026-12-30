@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 346 experiments listed. [F00343](00343-subword-breadth/README.md). At 1,024 bytes, two 8-bit 128-ID messages restored 91.68% vs 68.97% from one 256-ID root. Neither restored a whole passage.
+**State (2026-12-30)** · 347 experiments listed. [F00343](00343-subword-breadth/README.md). At 1,024 bytes, two 8-bit 128-ID messages restored 91.68% vs 68.97% from one 256-ID root. Neither restored a whole passage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -520,6 +520,7 @@ pip install torch numpy
 | [00343-subword-breadth](./00343-subword-breadth/) | Positive | Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget. |
 | [00344-subword-direction](./00344-subword-direction/) | Negative | With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%. |
 | [00345-subword-twoside](./00345-subword-twoside/) | Planned | Can explicit two-sided training teach time order while retaining search and exact copying? |
+| [00346-subword-fourbits](./00346-subword-fourbits/) | Planned | Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

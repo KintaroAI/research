@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F346](llm-fundamentals/00346-subword-fourbits/README.md) · Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F343](llm-fundamentals/00343-subword-breadth/README.md) · Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget.
 
