@@ -1,0 +1,61 @@
+{
+  "id": "subword-origin",
+  "plan": "llm-fundamentals/tasks/00339-subword-origin.md",
+  "plan_sha256": "b35074132f0784538a7828891690166fb760ce06682a91d7b48b4ee60fd908c7",
+  "setup": "Replace each noun with the same neutral ID, then compare its contexts with raw word table, isolated and literal controls.",
+  "claim": "Does a hierarchy still reveal word categories after the nouns are removed?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F350 and the F334 inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "occurrences",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "One marked position in each passage."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "primary",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce matched and natural scores."
+    },
+    {
+      "metric": "errors",
+      "group": "projection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192,
+      "reason": "Match isolated inputs to their direct projection."
+    },
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4608,
+      "reason": "Match recorded neutral packets in the three models."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Enforce the thresholds and shuffle tests."
+    }
+  ]
+}

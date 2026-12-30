@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 351 experiments listed. [F00350](00350-subword-grouping/README.md). Clustering responses to 64 nouns without labels gave 39.39% branch purity vs 18.14% after shuffling. Instruments and weather formed coherent branches.
+**State (2026-12-30)** · 352 experiments listed. [F00350](00350-subword-grouping/README.md). Clustering responses to 64 nouns without labels gave 39.39% branch purity vs 18.14% after shuffling. Instruments and weather formed coherent branches.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -525,6 +525,7 @@ pip install torch numpy
 | [00348-subword-gap](./00348-subword-gap/) | Planned | Can the observed suffix choose a useful earlier story record even across 32 missing IDs? |
 | [00349-subword-votes](./00349-subword-votes/) | Planned | Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values? |
 | [00350-subword-grouping](./00350-subword-grouping/) | Positive | Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong. |
+| [00351-subword-origin](./00351-subword-origin/) | Planned | Does a hierarchy still reveal word categories after the nouns are removed? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
