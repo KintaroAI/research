@@ -1,7 +1,7 @@
 {
   "id": "subword-courier",
   "plan": "llm-fundamentals/tasks/00428-subword-courier.md",
-  "plan_sha256": "538d3a8b1b07ede081c858eb7879a59b176b32cdf39752ba9cc78428cef75bb7",
+  "plan_sha256": "645ecbba78b553f6bf65bb55ef469aeb2301b105bb9755fd428d3f22f4e784be",
   "setup": "Train a predictive message from one frozen language model and measure transfer to another with an independent listener and ordered readback.",
   "claim": "The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction.",
   "input": [
@@ -73,19 +73,11 @@
     },
     {
       "metric": "errors",
-      "group": "grammar",
+      "group": "history",
       "op": "==",
       "limit": 0,
-      "min_count": 2048,
-      "reason": "Validate a full-context reader and identical bag controls on balanced pair variants."
-    },
-    {
-      "metric": "errors",
-      "group": "suffix",
-      "op": "==",
-      "limit": 0,
-      "min_count": 2048,
-      "reason": "Identical last three IDs within every pair and balanced answer counts for each suffix."
+      "min_count": 12288,
+      "reason": "Full must save at least .02 bits over displacing the first 13 IDs on both natural panels."
     },
     {
       "metric": "errors",

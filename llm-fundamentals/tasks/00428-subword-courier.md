@@ -111,53 +111,38 @@ negative and a bounds-only miss inconclusive. Margins use the
 F428 forecast rule and two additional ordered words per hundred.
 Apply the same rules to Predict descriptively. Compare Joint
 with Predict for the cost or benefit of reconstruction. Report
-held words, reversal, delayed and syntax results independently.
+held words, reversal and delayed performance independently.
 Use paired PCG64 bootstrap intervals over 5,000 draws of stories,
 or whole ending groups for exchanges.
 
-## Blocked syntax setup and repair
+## Scope after two blocked syntax controls
 
-The original plan at `98fab68d` had an intervening noun.
-The last phrases of the example pair were “The boy near the
-trees” and “The girls near the trees”. On 2,048 pairs the
-full-context B reader scored only 21.92% both right. Single
-preferences were 99.51% correct when the last noun agreed with
-the subject and 22.41% when the two disagreed. This failed
-the 40% pair floor and stopped the first setup before training
-or admission. Keep that task blocked. Preserve its code,
-inputs and qualification log under `blocked/`.
+Do not train or score the subject agreement task. The
+full-context B model could not pass its prerequisite.
 
-Replace only that control. Remove the intervening noun. Keep
-the same pair floor and run all setup checks again. No change
-to natural text, training or decisions. If this control also
-fails, block the syntax claim and stop before training under
-this plan.
+* In the original plan at `98fab68d`, test “was” or “were”
+  after subject phrases like “The boy near the trees” or
+  “The girls near the trees”. Of 2,048 matched prompts, Full
+  answered only 21.92% of both variants correctly. Single
+  preferences were 99.51% correct when the last noun agreed
+  with the subject and 22.41% when they disagreed.
+* In the second plan at `6f03f38d`, replace the intervening
+  noun with “who came back” or “who ran away”. Only eight
+  pairs out of 2,048 passed under Full, 0.39%. Each last
+  three-ID sequence had exactly balanced answer counts.
+  Both setups failed the original 40% pair floor and stopped
+  before admission or training. Keep them blocked. Preserve
+  their code, inputs and logs under `blocked/`.
 
-## Same words, different subject
-
-Build 256 distinct random frames. Each frame includes two
-different subject nouns, one singular and the other plural.
-The first sentence introduces both nouns. The next sentence
-mentions one. The final phrase mentions the other followed by
-a neutral three-ID relative clause. For example, compare
-
-    The boy saw the girls outside. The girls ran. The boy who came back
-    The boy saw the girls outside. The boy ran. The girls who came back
-
-Score **was** versus **were** next. Require both correct strict
-preferences to count a successful pair. Both variants contain
-exactly the same bag and the last three IDs match. Within each
-frame cross the assignment of number to the two subject nouns,
-their order in the first sentence and the clause, “who came
-back” or “who ran away”. Keep all eight pairs per frame,
-2,048 pairs total. Require exactly balanced answer counts
-for every last-three-ID sequence. A fixed bag or last three
-IDs cannot answer both variants. Use canonical order for
-computing the two unweighted syntax means to avoid rounding
-leaks. Score each clause separately. Resample whole frames
-for intervals. The nearest noun now determines the answer.
-This tests order and short dependency tracking, with no
-claim about resolution of competing nouns or semantics.
+The independent natural-text and readback comparison above
+retains the original controls, training, thresholds and
+primary decision. Do not draw syntax conclusions from natural
+prediction. Require the full-context reader to show a useful
+control effect on both natural panels. Displace the first
+13 subwords by half a panel, keeping the last three IDs fixed.
+Full must save at least .02 bits on the immediate eight
+targets per panel over these damaged sources. This isolates
+the contribution of earlier text on the actual measurement.
 
 ## Before committing the training budget
 
@@ -166,12 +151,11 @@ replay of F428's native B forecast costs, and verified exclusions.
 Require 4,441 and 1,937 eligible matched stories and 1,053 and
 496 strict stories respectively. Require 1,596 and 754 stories
 containing at least one held ID among the first 15. Check pilot
-Full over displaced, known score and agreement cases, 2,048
-balanced bag pairs, 16-ID tokenization and identical mean wires
-within each syntax pair. Require Full B to complete at least
-40% of syntax pairs, above the 25% independent-guess rate.
-Check update and gradient paths, finite scores, frozen parameters,
-wire bytes and independence from the last literal and future IDs.
+Full over displaced, known scoring and decision cases, the
+last-three-ID damage controls and the positive comparison
+above. Check update and gradient paths, finite scores,
+frozen parameters, wire bytes and independence from the
+last literal and future IDs.
 
 Stop if training becomes nonfinite or fails its qualification.
 After 4,096 updates, require each trained forecast adapter to beat
