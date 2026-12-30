@@ -2475,7 +2475,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 [F421] will test whether time is most useful during search or after choosing a passage, on banks with real consecutive records.
 
-[F416] will compare time, similarity, both and a scrambled second tree at identical search and reading budgets.
+[F416] found that using all 1,214 scores on the grouped tree saved .02048 bits per new subword, ahead of splitting 1,214 scores between similarity and time at .01858. Time saved .00850 with much cheaper rebuilds. The split advantage over scrambling the second tree was uncertain. The rolling bank interleaved unrelated stories.
 
 [Study](SUBWORD_STUDY.md#training-a-search-key-on-paired-text) · Teacher-written synopses and curated pairs supply information unavailable on a raw stream.
 

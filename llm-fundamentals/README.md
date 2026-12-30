@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 424 experiments listed. [F00419](00419-subword-datecal/README.md). Standardizing scores by writing date regained 833 original hits but lost 913 intermediate ones. Even perfect date selection reached only 15.00% on original targets versus 45.02% after rebuilding keys.
+**State (2026-12-30)** · 424 experiments listed. [F00416](00416-subword-twotrees/README.md). Similarity search saved .02048 bits per new subword on rolling banks. Dividing the same comparison budget between similarity and time saved .01858. Time alone saved .00850 and cost much less to rebuild.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -590,7 +590,7 @@ pip install torch numpy
 | [00413-subword-freshnames](./00413-subword-freshnames/) | Passed new stories | On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search. |
 | [00414-subword-indexbits](./00414-subword-indexbits/) | Both passed | Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain. |
 | [00415-recsa-pool](./00415-recsa-pool/) | Replacement failed | Frozen F258, 800 pooler updates. Learned keys saved .13957 bits per subword over mean keys but trailed Dense by 86 of 512 name pairs. |
-| [00416-subword-twotrees](./00416-subword-twotrees/) | Planned | Can two trees save another 0.001 bits per subword at the same search and reading budget? |
+| [00416-subword-twotrees](./00416-subword-twotrees/) | Dual missed. Grouped passed | Of 11,520 source-present queries, splitting search by time and similarity lost 620 true finalists and gained 189 against similarity alone. The scrambled second tree gave a similar result. |
 | [00417-subword-vintages](./00417-subword-vintages/) | Saved failed, refresh passed | After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text. |
 | [00418-subword-bridge](./00418-subword-bridge/) | Planned | Predictive training makes a writer's summary more useful to a separate frozen language model. |
 | [00419-subword-datecal](./00419-subword-datecal/) | Negative | Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild. |

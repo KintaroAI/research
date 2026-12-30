@@ -2658,9 +2658,9 @@
     ],
     "inputs": "Groups of passages paired with synopses or continuations and unrelated alternatives, with controlled lexical overlap.",
     "outputs": "Passage lookup, paired hard choices, changed-reader fidelity and a simple lexical reference.",
-    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback. F327 39.49% eight-way sibling forecasts against 12.59% displaced, retaining 94.14% fresh whole passages. F332 Paired keys reached 22.53% and 25.39%. Combining objectives recognized 52.23% of neighbors while copying 90.92% of roots. F337 Neighbor improved both panels over F327 Sibling. Visible copying of the target reached 30.34% on F328. F341 Before the final cascade of merges grouped search beat joining by 44.83 points. At 794 comparisons it recovered 71.18%. F347 Protection for three rounds gained 6.69 points on late records. The gap control gained 5.16 with little average change. F405 Hybrid top 16 reached 61.53% against 46.25% for Three and 31.85% after partially shuffled training. Only 36 of 16,575 correct first choices lost the final address. F410 Rescoring doubled passage accuracy from 25.24% to 50.10%. It added 5.17 points [4.99, 5.34] to joint recovery from one path. F412 At 382 comparisons the gain over chronological grouping was 3.56 points [3.40, 3.73]. Widening the beam to 64 recovered 69.83% of the dense count. F414 Four-bit keys kept 1,278 of 3,840 sources on the shortlist versus 1,283 full. Two-bit keys kept 86.70% of the prediction benefit and saved 86.69% of index bytes.",
+    "evidence": "F278 character triples reached 61.04% on hard pairs. F283 a projection on a frozen root reached 59.67%. F284 joint adaptation reached 67.29% with supplied synopses, losing readback. F327 39.49% eight-way sibling forecasts against 12.59% displaced, retaining 94.14% fresh whole passages. F332 Paired keys reached 22.53% and 25.39%. Combining objectives recognized 52.23% of neighbors while copying 90.92% of roots. F337 Neighbor improved both panels over F327 Sibling. Visible copying of the target reached 30.34% on F328. F341 Before the final cascade of merges grouped search beat joining by 44.83 points. At 794 comparisons it recovered 71.18%. F347 Protection for three rounds gained 6.69 points on late records. The gap control gained 5.16 with little average change. F405 Hybrid top 16 reached 61.53% against 46.25% for Three and 31.85% after partially shuffled training. Only 36 of 16,575 correct first choices lost the final address. F410 Rescoring doubled passage accuracy from 25.24% to 50.10%. It added 5.17 points [4.99, 5.34] to joint recovery from one path. F412 At 382 comparisons the gain over chronological grouping was 3.56 points [3.40, 3.73]. Widening the beam to 64 recovered 69.83% of the dense count. F414 Four-bit keys kept 1,278 of 3,840 sources on the shortlist versus 1,283 full. Two-bit keys kept 86.70% of the prediction benefit and saved 86.69% of index bytes. F416 Similarity beat arrival order by .01198 bits on the rolling bank with 1,022 summary and 192 record checks. Rebuilding 36 times cost 101.3 versus 2.7 seconds.",
     "limits": "Teacher-written synopses and curated pairs supply information unavailable on a raw stream.",
-    "next": "Compare four-bit and full keys in a growing bank. Charge maintenance, index and payload bytes, actual latency and the cost of both reader views.",
+    "next": "Compare a second time index with following neighbors after choosing a passage in a bank with real contiguous stories.",
     "related": {
       "reading-messages-after-the-writer-changes": "Protect the old reader while fitting search.",
       "finding-related-words-across-stories": "Try raw adjacency and count controls."
@@ -2680,7 +2680,8 @@
       "F405": "Dense scans price every half and can store large keys. A known half gave only 21.53% complete answers in place. Exact literal storage remained much better.",
       "F410": "Child alone reached 52.30% for location and 11.19% joint on the shortlist. Sixteen finalists still required a full initial scan. One path can only return what the stored words preserve.",
       "F412": "The primary beam missed the 50% target. The wide setting needed 1,182 scores. Summaries and layout add 2,129,408 bytes over 8 MiB of keys and 1.5 MiB of packets.",
-      "F414": "Four changed 1,078 winners in 7,680 trials. Two lost 3.02 points of source coverage. Fixed layouts, dense unpacking and reused stories limit claims about deployment."
+      "F414": "Four changed 1,078 winners in 7,680 trials. Two lost 3.02 points of source coverage. Fixed layouts, dense unpacking and reused stories limit claims about deployment.",
+      "F416": "Two trees cost 31.3% more bytes overall, lost .00191 bits versus similarity, and had no clear lead over a shuffled second tree. Only one passage per story was present."
     },
     "code": [
       "llm-fundamentals/dev/adapt_writer.py:Writer",
@@ -2721,7 +2722,10 @@
       "llm-fundamentals/dev/subword_packetbeam.py",
       "llm-fundamentals/dev/packetbeam_index.py",
       "llm-fundamentals/dev/subword_indexbits.py",
-      "llm-fundamentals/dev/indexbits_probe.py"
+      "llm-fundamentals/dev/indexbits_probe.py",
+      "llm-fundamentals/dev/twotrees_index.py",
+      "llm-fundamentals/dev/twotrees_probe.py",
+      "llm-fundamentals/dev/subword_twotrees.py"
     ]
   },
   "searching-and-reopening-compact-records": {

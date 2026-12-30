@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F423](llm-fundamentals/00423-recsa-kernel/README.md) · Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense?
-
-[F422](llm-fundamentals/00422-subword-openquota/README.md) · Can four candidates per writing date recover 80% of the original-date gain from a full rebuild while protecting intermediate hits?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F419](llm-fundamentals/00419-subword-datecal/README.md) · Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild.
+[F416](llm-fundamentals/00416-subword-twotrees/README.md) · Of 11,520 source-present queries, splitting search by time and similarity lost 620 true finalists and gained 189 against similarity alone. The scrambled second tree gave a similar result.
 
-Test targeted reopening of candidates from both writing dates. Compare a current key with exact matching of decoded text under the same budget.
+Check whether arrival order helps in search or in reading predecessors on the F407 and F413 name edits.
 
 Open work in `/tmp/recsa-1230`
 
-[F416](llm-fundamentals/00416-subword-twotrees/README.md) · [F418](llm-fundamentals/00418-subword-bridge/README.md) · [F420](llm-fundamentals/00420-recsa-adapt/README.md)
-[F421](llm-fundamentals/00421-subword-timeread/README.md)
+[F418](llm-fundamentals/00418-subword-bridge/README.md) · [F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F421](llm-fundamentals/00421-subword-timeread/README.md)
+[F422](llm-fundamentals/00422-subword-openquota/README.md) · [F423](llm-fundamentals/00423-recsa-kernel/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
