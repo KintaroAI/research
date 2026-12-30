@@ -12,22 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F360](llm-fundamentals/00360-subword-longrecall/README.md) · Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs?
-
-[F359](llm-fundamentals/00359-subword-ordering/README.md) · Can a tree recover the original order of four pieces from their summary messages?
-
-[F358](llm-fundamentals/00358-subword-actions/README.md) · Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences?
-
-[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F355](llm-fundamentals/00355-subword-hidden/README.md) · The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold.
+[F346](llm-fundamentals/00346-subword-fourbits/README.md) · At 1,024 bytes per 256 IDs, four-bit training on unpredictable substitutions restored 99.70% and 276 whole passages. Reading old writes fell to 3.50%.
 
-Check guarded passage retrieval at longer distances. Determine whether a joint contrast recovers order and if the key retains category structure after more tree merges.
+Test longer three-bit messages in F357. Verify whether order and grouping persist through the tree.
 
 Open work in `/tmp/tree2-1230`
 
-[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md) · [F356](llm-fundamentals/00356-subword-carriage/README.md)
+[F354](llm-fundamentals/00354-subword-relative/README.md) · [F356](llm-fundamentals/00356-subword-carriage/README.md) · [F357](llm-fundamentals/00357-subword-bitdepth/README.md)
+[F358](llm-fundamentals/00358-subword-actions/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md) · [F360](llm-fundamentals/00360-subword-longrecall/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

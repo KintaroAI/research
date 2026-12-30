@@ -81,3 +81,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F352](llm-fundamentals/00352-subword-storybank/README.md) · Among 6,144 passages, guarded tree retrieval saved 0.01038 bits per ID when the true record was present and cost 0.00019 when absent. Forced insertion hurt.
 
 * [F355](llm-fundamentals/00355-subword-hidden/README.md) · The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold.
+
+* [F346](llm-fundamentals/00346-subword-fourbits/README.md) · At 1,024 bytes per 256 IDs, four-bit training on unpredictable substitutions restored 99.70% and 276 whole passages. Reading old writes fell to 3.50%.

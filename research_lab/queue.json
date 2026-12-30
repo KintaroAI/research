@@ -87,21 +87,6 @@
     ]
   },
   {
-    "id": "subword-fourbits",
-    "track": "integration",
-    "title": "Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes?",
-    "hypothesis": "Test training through fixed four-bit storage on two earlier F324 writers.",
-    "test": "F324 Plain and Random through 64 IDs, matched four-bit and FP16 continuation. Evaluate grouped open 256-ID passages at four bits against F343 and the control.",
-    "prerequisite": "Reproduce F343 measurements and verify the packing and gradients.",
-    "stop": "Beat both 91.68 percent at equal bytes and the matched FP16 continuation.",
-    "cost": "Four continuations of 24k updates on a 4090",
-    "evidence": [
-      "F343",
-      "F324",
-      "F270"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

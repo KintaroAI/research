@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 361 experiments listed. [F00355](00355-subword-hidden/README.md). Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target.
+**State (2026-12-30)** · 361 experiments listed. [F00346](00346-subword-fourbits/README.md). Four-bit practice improved 64-ID messages from 92.04% to 98.78% at four bits. The pair with unpredictable substitutions reached 99.70%, 276 of 512 intact passages.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -520,7 +520,7 @@ pip install torch numpy
 | [00343-subword-breadth](./00343-subword-breadth/) | Positive | Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget. |
 | [00344-subword-direction](./00344-subword-direction/) | Negative | With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%. |
 | [00345-subword-twoside](./00345-subword-twoside/) | Negative | Training on both real neighbors improved independent requests to 56.14%. Only 13.76% of predictions correctly distinguished both directions. |
-| [00346-subword-fourbits](./00346-subword-fourbits/) | Planned | Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes? |
+| [00346-subword-fourbits](./00346-subword-fourbits/) | Positive | At 1,024 bytes per 256 IDs, four-bit training on unpredictable substitutions restored 99.70% and 276 whole passages. Reading old writes fell to 3.50%. |
 | [00347-subword-entry](./00347-subword-entry/) | Inconclusive | Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost. |
 | [00348-subword-gap](./00348-subword-gap/) | Positive | Across a 32-token gap, character triples found 90.11% among four and saved 0.06678 bits per ID. First-token likelihood fell to 29.31%. |
 | [00349-subword-votes](./00349-subword-votes/) | Negative | Adding neighbors’ next-token votes hurt across all four lookups. The pilot chose the unchanged reader for every one. |

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00355 · Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00346 · Four-bit practice improved 64-ID messages from 92.04% to 98.78% at four bits. The pair with unpredictable substitutions reached 99.70%, 276 of 512 intact passages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -500,6 +500,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F352](00352-subword-storybank/README.md) Use make test preflight, run and verify. Pair the same query with and without a true parent. Select four records before pricing any of them.
 
 [F355](00355-subword-hidden/README.md) Use make test preflight, run and verify. Reproduce F349 and check full similarity ranks and tuning from separate pilot stories.
+
+[F346](00346-subword-fourbits/README.md) Use make test preflight, run and verify. Maintain both initialization pairs, actual FP16 and four-bit readers, and old-write diagnostics.
 
 ## Build & Test Commands
 

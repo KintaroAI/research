@@ -2227,7 +2227,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F343] held [F324] at 1,024 bytes per 256 IDs. Two 128-ID messages at 8 bits per coordinate recovered 91.68% versus 68.97% with one FP16 root. Four 64s at 4 bits restored more distinct ID types, 2,051 vs 1,613 of 3,930. At 512 IDs four eight-bit messages got 91.54% for 2,048 bytes. No exact passages. Packed source is smaller.
 
-[F346] will test training through fixed four-bit storage on two earlier F324 writers.
+[F346] trained across a four-bit bottleneck on 64-ID messages. Recovery reached 98.78% vs 92.04% in the clean pair. The pair practicing unpredictable IDs reached 99.70% and 276 intact 256-ID passages, versus zero with matched FP16 practice. The complete record still costs 1,024 bytes against 448 packed.
 
 [F357] will Fit three-bit 128-ID messages and compare two smaller-than-raw roots against four shallower packets.
 

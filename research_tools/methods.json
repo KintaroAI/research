@@ -2293,9 +2293,9 @@
     ],
     "inputs": "Matched 64-ID passages and a reader that already copies short spans. Replace a few distinct positions with uniform IDs on both sides of training.",
     "outputs": "Whole clean passage accuracy and natural and synthetic tests of individual vocabulary entries.",
-    "evidence": "F296 one replacement left 274 primary vocabulary losses. F314 four and eight eliminated them, reaching 80.52% and 89.99% exact passages. F321 repeated the effect from 55.37% to 91.02% exact. F324 At 64 IDs, random replacements preserved short messages, with 351 of 512 long passages restored when keeping four such roots versus only 57 for plain continuation. F343 At fixed 1,024 bytes per 256 subwords two eight-bit messages gained 22.71 points. Four 64s at four bits recovered more rare types. F335 Intermediate generated messages looked substantially closer to their intended leaves after direct supervision.",
+    "evidence": "F296 one replacement left 274 primary vocabulary losses. F314 four and eight eliminated them, reaching 80.52% and 89.99% exact passages. F321 repeated the effect from 55.37% to 91.02% exact. F324 At 64 IDs, random replacements preserved short messages, with 351 of 512 long passages restored when keeping four such roots versus only 57 for plain continuation. F343 At fixed 1,024 bytes per 256 subwords two eight-bit messages gained 22.71 points. Four 64s at four bits recovered more rare types. F335 Intermediate generated messages looked substantially closer to their intended leaves after direct supervision. F346 Training at the deployed precision exceeded the previous 91.68% at the same cost and retained 276 of 512 entire passages with substitutions.",
     "limits": "An old recording can become unreadable even if every target remains writable. Gains can reflect frequency, missing context or an easier route to copying.",
-    "next": "Use a competing sibling when supervising a generated message. Check whether that helps token readback at the deepest level.",
+    "next": "Test 128-ID messages at three bits each under the packed-text byte count. Compare all codecs against simple lossless coding.",
     "related": {
       "reading-messages-after-the-writer-changes": "Test old packets as well as new ones.",
       "testing-who-did-what-to-whom": "Measure roles separately."
@@ -2308,7 +2308,8 @@
       "F321": "One shared leaf initialization and recurring source stories. The recording still costs more bytes than packed text.",
       "F324": "No exact 256 passages from one or two roots. Unpredictable tokens cost 4.52 points on the longest read.",
       "F343": "No intact 256 or 512 after rounding. At 1,024 bytes the best 512 read was 68.55%. The source itself takes 896 packed bytes.",
-      "F335": "Cosine to wrong siblings also rose, shrinking the margin. Readback fell 0.44 points and no whole passage returned."
+      "F335": "Cosine to wrong siblings also rose, shrinking the margin. Readback fell 0.44 points and no whole passage returned.",
+      "F346": "The new readers recovered just 3.47–3.50% of IDs from earlier writers. The procedure improves new recordings without preserving old ones."
     },
     "code": [
       "llm-fundamentals/dev/subword_dose.py:prepared",
@@ -2328,7 +2329,8 @@
       "llm-fundamentals/dev/subword_deepcopy.py",
       "llm-fundamentals/dev/subword_depth.py",
       "llm-fundamentals/dev/subword_fixedbytes.py",
-      "llm-fundamentals/dev/subword_multistep.py"
+      "llm-fundamentals/dev/subword_multistep.py",
+      "llm-fundamentals/dev/subword_fourbits.py"
     ]
   },
   "reading-messages-after-the-writer-changes": {
