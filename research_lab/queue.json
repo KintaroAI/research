@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-homographs",
+    "track": "integration",
+    "title": "Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?",
+    "hypothesis": "Test words with multiple meanings without changing spelling or relative position.",
+    "test": "Compare two meanings of one noun with noun versus verb contrasts among identical single-ID markers on F358's frozen models.",
+    "prerequisite": "Bind locked cases, stem exclusions and replay F358.",
+    "stop": "Reach 62.5% on senses and qualify both directions, breadth and paired support.",
+    "cost": "Two small panels of natural fragments on frozen encoders.",
+    "evidence": [
+      "F358",
+      "F353"
+    ]
+  },
+  {
     "id": "subword-separate",
     "track": "integration",
     "title": "Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders?",
@@ -12,20 +26,6 @@
       "F354",
       "F340",
       "F345"
-    ]
-  },
-  {
-    "id": "subword-longrecall",
-    "track": "integration",
-    "title": "Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs?",
-    "hypothesis": "Test guarded searches on different stories at larger gaps with sign, literal and mixed selection.",
-    "test": "Combine learned tree and rare literal retrieval across omissions of 0, 32 and 96 subwords. Keep the F352 four-candidate check unchanged.",
-    "prerequisite": "Bind new material, prior selection evidence and balanced missing-source comparisons.",
-    "stop": "Compare the large bank gap 96 under the registered benefit and harm limits.",
-    "cost": "Inference, selective lookup and pricing across three distances and two banks.",
-    "evidence": [
-      "F352",
-      "F348"
     ]
   },
   {

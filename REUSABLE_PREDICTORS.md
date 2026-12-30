@@ -12,15 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F361](llm-fundamentals/00361-subword-shortcut/README.md) · A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%.
+[F363](llm-fundamentals/00363-subword-homographs/README.md) · Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?
 
-Locate the loss between original and recovered search keys. Measure generalization of direction on shuffled pieces and guarded search with longer gaps.
+**30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
+[F360](llm-fundamentals/00360-subword-longrecall/README.md) · With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less.
+
+Try the original child keys in retrieval with the same banks. Retain guarded insertion and compare remaining benefits directly against rare terms.
 
 Open work in `/tmp/tree2-1230`
 
-[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md) · [F360](llm-fundamentals/00360-subword-longrecall/README.md)
-[F362](llm-fundamentals/00362-subword-separate/README.md)
+[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F359](llm-fundamentals/00359-subword-ordering/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

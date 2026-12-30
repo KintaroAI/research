@@ -91,3 +91,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F358](llm-fundamentals/00358-subword-actions/README.md) · The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%.
 
 * [F361](llm-fundamentals/00361-subword-shortcut/README.md) · A shortcut recovered the reopened search quality and passed the group screen. Computing the average from original children at write time still lifted individual retrieval from 17.48% to 58.08%.
+
+* [F360](llm-fundamentals/00360-subword-longrecall/README.md) · With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less.

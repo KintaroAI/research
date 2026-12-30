@@ -2367,6 +2367,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F362] will separate gradients for ordering and search across two training orders.
 
+[F363] will test words with multiple meanings without changing spelling or relative position.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -2553,7 +2555,7 @@ per target than the selected two read via Eight.
 
 [F355] replaced the [F349] key with the language model’s predictive hidden state. Ten neighbors contained a correct next-ID vote on 63.26% of targets versus 12.41%. The pilot chose 256 neighbors and 0.5% weight, saving 0.000893 bits per ID [0.000266, 0.001605].
 
-[F360] will test guarded searches on different stories at larger gaps with sign, literal and mixed selection.
+[F360] tested three gap sizes in larger paired memories. At 24,576 records and 96 hidden IDs the learned tree alone found 10.87% in its top four. Mixing it with a capped index of rare single IDs and pairs reached 24.09% and saved 0.00618 bits per ID with guarded insertion. Rare alone reached 25.20% and saved 0.00591.
 
 ### Offline attention replay
 
@@ -4619,7 +4621,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1006 numbered reports**. The 461 recent records include replications,
+As of 2026-12-30 the toolbox links all **1007 numbered reports**. The 462 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4627,7 +4629,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 363 | [F22]–[F362] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 364 | [F22]–[F363] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5156,6 +5158,7 @@ Run `./research check` after editing.
 [F360]: llm-fundamentals/00360-subword-longrecall/README.md
 [F361]: llm-fundamentals/00361-subword-shortcut/README.md
 [F362]: llm-fundamentals/00362-subword-separate/README.md
+[F363]: llm-fundamentals/00363-subword-homographs/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

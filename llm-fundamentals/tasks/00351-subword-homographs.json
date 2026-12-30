@@ -1,0 +1,77 @@
+{
+  "id": "subword-homographs",
+  "plan": "llm-fundamentals/tasks/00351-subword-homographs.md",
+  "plan_sha256": "pending",
+  "setup": "Compare two meanings of one noun with noun versus verb contrasts among identical single-ID markers on F358's frozen models.",
+  "claim": "Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "words",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Verify distinct spellings, one ID each and documented training exposure."
+    },
+    {
+      "metric": "errors",
+      "group": "passages",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Audit unique open documents, review labels, fixed marker position and balanced panels."
+    },
+    {
+      "metric": "errors",
+      "group": "novel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Exclude exact natural and masked repetitions from training and F358."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "sets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Confirm independent two-by-two sets with disjoint content stems."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Match F358 natural message, key and exact outputs for each model and panel."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Test perfect separation, destroyed labels and constant ties."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "recovery",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Require intact passage recovery of at least 95% for every model, panel and reading."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check direction, margin, breadth and exact permutation decisions."
+    }
+  ]
+}
