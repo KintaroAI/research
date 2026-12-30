@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 248 experiments listed. [F00245](00245-path-combined/README.md). After matched adaptation the full-prompt tree reader scored better on text and distant names than continued Dense on both starts.
+**State (2026-12-29)** · 249 experiments listed. [F00245](00245-path-combined/README.md). After matched adaptation the full-prompt tree reader scored better on text and distant names than continued Dense on both starts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -420,6 +420,7 @@ pip install torch numpy
 | [00245-path-combined](./00245-path-combined/) | Passed combined prediction and detail goals | Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed. |
 | [00246-path-coarse](./00246-path-coarse/) | Planned | Can Key4 keep paired recall and beat both controls after adding two initial averaging levels? |
 | [00247-path-stream](./00247-path-stream/) | Planned | Can a streaming reader follow four paths online? |
+| [00248-path-deploy](./00248-path-deploy/) | Planned | Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,0 +1,30 @@
+{
+  "id":"path-deploy",
+  "plan":"llm-fundamentals/tasks/00236-path-deploy.md",
+  "plan_sha256":"6a62a3f0a2230e696722b576346e39fc5dfbe758d1a8e65eea6f5315607720f9",
+  "setup":"Compare captured BF16 Flash Dense, Triton Recent and Triton Key4 on the trained F245 checkpoints and fixtures. Measure speed and isolated memory on RTX 3090 at 8K.",
+  "claim":"Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together?",
+  "input":[
+    {"metric":"errors","group":"inputs","op":"==","limit":0,"min_count":1056,"reason":"Check all F242 variants including eight pilots."},
+    {"metric":"errors","group":"hidden","op":"==","limit":0,"min_count":264,"reason":"Require pooled earlier names in all fourth-layer answers."},
+    {"metric":"errors","group":"targets","op":"==","limit":0,"min_count":32,"reason":"Confirm identical F245 windows with aligned trailing targets."},
+    {"metric":"min","group":"dense","op":">=","limit":0.5,"min_count":2,"reason":"Require qualified continued BF16 Dense readers on the whole name test."},
+    {"metric":"min","group":"median","op":">","limit":0,"min_count":2,"reason":"Both Dense controls must respond to earlier spellings."},
+    {"metric":"max","group":"text","op":"<=","limit":0.005,"min_count":2,"reason":"Both Dense graphs must reproduce average F245 Dense ordinary loss within the F244 margin."},
+    {"metric":"errors","group":"precision","op":"==","limit":0,"min_count":6,"reason":"Check BF16 projections and attention outputs, and Flash-only Dense dispatch."}
+  ],
+  "control":[
+    {"metric":"errors","group":"layout","op":"==","limit":0,"min_count":128,"reason":"Test all 64 pages at each of the two window widths."},
+    {"metric":"max","group":"future","op":"<=","limit":0.00001,"min_count":6,"reason":"Changing suffixes cannot modify earlier graph outputs."},
+    {"metric":"min","group":"visible","op":">=","limit":0.001,"min_count":6,"reason":"The same edits affect later outputs."},
+    {"metric":"min","group":"damage","op":">","limit":0.001,"min_count":2,"reason":"Omitting path updates must affect pilot attention on both starts."},
+    {"metric":"errors","group":"oracle","op":"==","limit":0,"min_count":256,"reason":"Check matching, reversed and biased answers on every story."}
+  ],
+  "measurement":[
+    {"metric":"errors","group":"decision","op":"==","limit":0,"min_count":12,"reason":"Check F245 quality thresholds, path, speed and memory boundaries."},
+    {"metric":"max","group":"graph","op":"<=","limit":0.00001,"min_count":6,"reason":"Each timed reader implementation agrees with eager on pilots."},
+    {"metric":"max","group":"rms","op":"<=","limit":0.01,"min_count":24,"reason":"Require every arm, layer and start to agree with direct FP64 readouts from rounded pages."},
+    {"metric":"min","group":"paths","op":">=","limit":0.999,"min_count":2,"reason":"Reconstruct at least 99.9 percent of pilot paths from the original BF16 projections."},
+    {"metric":"max","group":"score","op":"<=","limit":0.000001,"min_count":6,"reason":"Verify captured spelling costs against independent eager FP64 scoring on pilot variants."}
+  ]
+}

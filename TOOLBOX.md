@@ -1955,6 +1955,8 @@ still exceeded Dense by over four times on the RTX 4090.
 
 [F247] will retain last-layer children and search them on each new byte with a shared page kernel for all arms.
 
+[F248] will test trained Key4 against continued Flash Dense on paired recall, ordinary text, throughput and memory together.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -4047,7 +4049,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **891 numbered reports**. The 342 recent records include replications,
+As of 2026-12-29 the toolbox links all **892 numbered reports**. The 343 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4055,7 +4057,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 248 | [F22]–[F247] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 249 | [F22]–[F248] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4469,6 +4471,7 @@ Run `./research check` after editing.
 [F245]: llm-fundamentals/00245-path-combined/README.md
 [F246]: llm-fundamentals/00246-path-coarse/README.md
 [F247]: llm-fundamentals/00247-path-stream/README.md
+[F248]: llm-fundamentals/00248-path-deploy/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

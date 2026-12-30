@@ -1,5 +1,19 @@
 [
   {
+    "id": "path-deploy",
+    "track": "integration",
+    "title": "Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together?",
+    "hypothesis": "Test trained Key4 against continued Flash Dense on paired recall, ordinary text, throughput and memory together.",
+    "test": "Compare captured BF16 Flash Dense, Triton Recent and Triton Key4 on the trained F245 checkpoints and fixtures. Measure speed and isolated memory on RTX 3090 at 8K.",
+    "prerequisite": "Reproduce F244 dispatch and precision checks, prior controls and F245 trained weights.",
+    "stop": "Stop on failed admission, numerical verification or time cap.",
+    "cost": "Two starts on the RTX 3090 with 18 timing permutations each.",
+    "evidence": [
+      "F244",
+      "F245"
+    ]
+  },
+  {
     "id": "path-stream",
     "track": "integration",
     "title": "Can a streaming reader follow four paths online?",
