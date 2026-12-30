@@ -2643,7 +2643,7 @@ per target than the selected two read via Eight.
 
 [F406] will test current quotes against original keys, same-version keys and keys refreshed only from old roots.
 
-[F407] will test whether giving the fallback 160 subwords keeps recent names while retaining the distant wins of the original F400 route.
+[F407] kept search fixed and extended only the fallback from 96 to 160 subwords. The reader kept 114 nearby and 45 older wins. It beat Recent by 12.24 points.
 
 [F408] will measure what survives when a retrieved passage comes from a low-precision learned root.
 
