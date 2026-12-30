@@ -95,21 +95,6 @@
     ]
   },
   {
-    "id": "recsa-adapt",
-    "track": "integration",
-    "title": "Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword?",
-    "hypothesis": "Test equal backbone updates with learned, mean, recent and dense attention.",
-    "test": "Continue Dense, Latest, Mean and Learned backbones for 800 matched updates on F257, holding each attention rule fixed.",
-    "prerequisite": "Replay F415 frozen samples and check gradients through summaries.",
-    "stop": "Reach 90% of dense wins within .02 bits, improving frozen cost by .02 bits while protecting names.",
-    "cost": "Four 800-step continuations on one RTX GPU.",
-    "evidence": [
-      "F415",
-      "F258",
-      "F245"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

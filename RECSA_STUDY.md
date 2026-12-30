@@ -45,3 +45,5 @@ includes stable IDs with trainable embeddings.
 * [F418](llm-fundamentals/00418-subword-bridge/README.md) · Seven adapters on 8,192 open stories. Sibling saved .1673 bits over copying and .2829 over an exchanged message with the same two final IDs. Both predictive writers lost to pooling.
 
 * [F421](llm-fundamentals/00421-subword-timeread/README.md) · On F407 and F413, Grouped Walk won 71/384 older pairs. The time index added three wins net and missed its twelve-win target. Replacing predecessors with unrelated context cost 66 wins.
+
+* [F420](llm-fundamentals/00420-recsa-adapt/README.md) · At 800 matched updates Learned went from 285 to 377 paired wins against 377 dense. Its .0972 extra bits per token exceeded the .02 limit. Latest solved five.

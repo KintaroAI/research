@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 429 experiments listed. [F00421](00421-subword-timeread/README.md). Among 384 older paired names, following chronological neighbors after similarity search won 71 against 5 with unrelated context. A second time tree reached 74 with no clear gain.
+**State (2026-12-30)** · 429 experiments listed. [F00420](00420-recsa-adapt/README.md). After 800 updates Learned and Dense each solved 377 of 512 paired edits, sharing 329 wins. Learned still spent .0972 extra bits per subword on ordinary prose.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -594,7 +594,7 @@ pip install torch numpy
 | [00417-subword-vintages](./00417-subword-vintages/) | Saved failed, refresh passed | After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text. |
 | [00418-subword-bridge](./00418-subword-bridge/) | Transfer passed. Practical comparison missed | Seven adapters on 8,192 open stories. Sibling saved .1673 bits over copying and .2829 over an exchanged message with the same two final IDs. Both predictive writers lost to pooling. |
 | [00419-subword-datecal](./00419-subword-datecal/) | Negative | Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild. |
-| [00420-recsa-adapt](./00420-recsa-adapt/) | Planned | Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword? |
+| [00420-recsa-adapt](./00420-recsa-adapt/) | Adaptation helped. Dense gap missed | At 800 matched updates Learned went from 285 to 377 paired wins against 377 dense. Its .0972 extra bits per token exceeded the .02 limit. Latest solved five. |
 | [00421-subword-timeread](./00421-subword-timeread/) | Dual missed. Predecessor replication passed | On F407 and F413, Grouped Walk won 71/384 older pairs. The time index added three wins net and missed its twelve-win target. Replacing predecessors with unrelated context cost 66 wins. |
 | [00422-subword-openquota](./00422-subword-openquota/) | Negative | Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries. |
 | [00423-recsa-kernel](./00423-recsa-kernel/) | Planned | Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense? |

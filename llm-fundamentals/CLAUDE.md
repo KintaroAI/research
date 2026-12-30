@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00421 · Among 384 older paired names, following chronological neighbors after similarity search won 71 against 5 with unrelated context. A second time tree reached 74 with no clear gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00420 · After 800 updates Learned and Dense each solved 377 of 512 paired edits, sharing 329 wins. Learned still spent .0972 extra bits per subword on ordinary prose. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -636,6 +636,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F418](00418-subword-bridge/README.md) Freeze the tree and the listener. Adapt two positions, exchange whole messages with identical final IDs and separate repeated tokens from new ones.
 
 [F421](00421-subword-timeread/README.md) Compare direct retrieval of a cue and retrieval of a later passage from its story. Replay each chosen path with actual or unrelated predecessors and score both spellings.
+
+[F420](00420-recsa-adapt/README.md) Backpropagate through mean values and frozen key poolers after selection. Compare on the same ordered text and check training cost separately from score counts.
 
 ## Build & Test Commands
 
