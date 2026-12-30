@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-protected",
+    "track": "integration",
+    "title": "Can a fixed leaf codec support useful recursive hard messages without loss of the starting code?",
+    "hypothesis": "Protect the starting dictionary and leaf codec while training a separate copy of the composition blocks.",
+    "test": "Protect the frozen F264 dictionary and text path. Train the F272 composition and expansion blocks on the identical stream.",
+    "prerequisite": "Reproduce G4 messages and F272 initial states across the same examples.",
+    "stop": "Block on drifting protected weights or reference mismatch. Reuse F272 early stop.",
+    "cost": "One 30k continuation on the 3090.",
+    "evidence": [
+      "F264",
+      "F272"
+    ]
+  },
+  {
     "id": "subword-future",
     "track": "integration",
     "title": "Does predicting the next ordinary eight IDs improve natural word-family search?",

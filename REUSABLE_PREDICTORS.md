@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F274](llm-fundamentals/00274-subword-protected/README.md) · Can a fixed leaf codec support useful recursive hard messages without loss of the starting code?
+
 [F273](llm-fundamentals/00273-subword-future/README.md) · Does predicting the next ordinary eight IDs improve natural word-family search?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**

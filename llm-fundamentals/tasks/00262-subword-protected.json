@@ -1,0 +1,69 @@
+{
+  "id": "subword-protected",
+  "plan": "llm-fundamentals/tasks/00262-subword-protected.md",
+  "plan_sha256": "6bbdae8fdb8da0a914fa2d302be0a2a33d4716f634dc44094579306e46e7b910",
+  "setup": "Protect the frozen F264 dictionary and text path. Train the F272 composition and expansion blocks on the identical stream.",
+  "claim": "Can a fixed leaf codec support useful recursive hard messages without loss of the starting code?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "All required G4 and F272 references."
+    },
+    {
+      "metric": "errors",
+      "group": "leaf",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Identical G4 leaf codes and decoded text."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "same",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F272 and new initialization agree for all heights."
+    },
+    {
+      "metric": "errors",
+      "group": "freeze",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify immutable parameters and signal through reader."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exact recovery from packed packets."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "All levels receive gradients."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Zero and positive rates."
+    }
+  ]
+}
