@@ -1888,7 +1888,12 @@ spelling beyond the last individual key left Dense with 47 and
 agreement with exact attention from successful retrieval. No
 compressed model was scored on the report stories in this test.
 
-[F236] will follow a few high-scoring individual summaries all the way to exact leaves, keeping unchosen siblings.
+[F236] **Reopen selected means in the last layer.** Starting 32 paths per
+head, following the stronger child and retaining every sibling
+raised 85 and 87 pairs to 109 and 110. Displacing the starts gave
+87 and 88 with matched dots. Four paths already got 108 on both
+starts. Check runtime on ordinary queries and transfer beyond
+this open story set.
 
 [F237] will archive every evicted child in pinned host memory and verify exact leaf and branch reads while the active cache stays small.
 

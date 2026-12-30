@@ -1877,3 +1877,8 @@ recovered nearly all of the distant-name deficit by replacing the last attention
 
 **29 December 2026.** [F231](llm-fundamentals/00231-fold-tune/README.md)
 showed that a short adaptation could beat continued Dense on average loss and miss every long-gap retrieval target. Require both metrics at the same checkpoint. Check training throughput independently from prompt throughput.
+
+## Prefer opening individual means to whole branches for a targeted read
+
+**29 December 2026.** [F236](llm-fundamentals/00236-forest-paths/README.md)
+found 109 and 110 far pairs against 87 and 88 at equal cost with displaced addresses. Keep the fixed recent cover as the initial state, then follow especially relevant means. Test four paths before budgeting for 32.

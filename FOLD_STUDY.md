@@ -43,3 +43,5 @@ is for later.
 * [F234](llm-fundamentals/00234-forest-window/README.md) · Recent kept 85 and 87 far pairs versus Dense 109 and 114. For the 46 names compressed during scoring it kept just 12 and 14. Window cost 0.702 and 0.556 extra bits per byte.
 
 * [F235](llm-fundamentals/00235-deep-names/README.md) · Dense won 47 and 56 of 96 names beyond direct reads. One start missed the 48-win floor, so no tree comparison ran.
+
+* [F236](llm-fundamentals/00236-forest-paths/README.md) · Key32 lifted 85 and 87 pairs to 109 and 110. Four paths per head alone got 108 on both starts against 109 and 114 Dense.

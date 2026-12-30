@@ -30,21 +30,6 @@
     ]
   },
   {
-    "id": "forest-paths",
-    "track": "integration",
-    "title": "Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree?",
-    "hypothesis": "Follow a few high-scoring individual summaries all the way to exact leaves, keeping unchosen siblings.",
-    "test": "Open exact children of promising individual means in the last layer. Compare cost-matched displaced starts, recency, given locations and the complete archive.",
-    "prerequisite": "Verify full and base logits, disjoint covers, altered suffix and direct FP64 rows.",
-    "stop": "Stop on any gate failure or if scoring cannot be reproduced.",
-    "cost": "Two starts, one GPU, 128 scattered far cases with diagnostic controls.",
-    "evidence": [
-      "F228",
-      "F229",
-      "F230"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
