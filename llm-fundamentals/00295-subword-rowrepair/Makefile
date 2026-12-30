@@ -13,7 +13,7 @@ export OMP_NUM_THREADS := 3
 export MKL_NUM_THREADS := 3
 .PHONY: test preflight run verify audit
 test:
-	F257_CORPUS="$(F257)" CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_subword_rowrepair.py
+	F257_CORPUS="$(F257)" F292_PANEL="$(F292)" CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_subword_rowrepair.py
 preflight run verify:
 	timeout 900 $(PYTHON) -Bu ../dev/subword_rowrepair.py $@ $(ARGS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
