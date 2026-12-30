@@ -50,23 +50,6 @@
     ]
   },
   {
-    "id": "subword-synopsis",
-    "track": "integration",
-    "title": "Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival?",
-    "hypothesis": "Hold out natural synopsis and passage matches with balanced names and hard lexical rivals.",
-    "test": "Open natural synopsis and passage pairs, matched on source, hero and length, with tied-stem rivals.",
-    "prerequisite": "Bind open source shards, F257, F268 and all reserved documents.",
-    "stop": "Stop on any overlap check, under 64 hard or 512 random episodes, or inconsistent labels.",
-    "cost": "CPU source scan, lexical scoring and independent review.",
-    "evidence": [
-      "F235",
-      "F242",
-      "F257",
-      "F268",
-      "F269"
-    ]
-  },
-  {
     "id": "subword-protected",
     "track": "integration",
     "title": "Can a fixed leaf codec support useful recursive hard messages without loss of the starting code?",

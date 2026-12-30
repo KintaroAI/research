@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F278](llm-fundamentals/00278-subword-expanded/README.md) · Can six open shards provide at least 64 episodes with mutually tied content-stem rivals?
-
-[F277](llm-fundamentals/00277-subword-contrast/README.md) · Does contrast between adjacent spans improve natural word-family search?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F273](llm-fundamentals/00273-subword-future/README.md) · Future found 4,663 of 8,192 true successors among four choices. Natural animal search tied Raw at 25.59%. Shift nearly collapsed despite 8,113 unique keys.
+[F275](llm-fundamentals/00275-subword-synopsis/README.md) · Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs.
 
-Review F275 before scoring any natural synopses. Compare F270 and F274 terminal weights. Test direct contrastive keys on the F273 stream.
+Require F278 to qualify before F276. Check protected leaves, two-bit roots and the contrastive transfer test.
 
 Open work in `/tmp/subtree-1230`
 
-[F270](llm-fundamentals/00270-subword-binary/README.md) · [F274](llm-fundamentals/00274-subword-protected/README.md) · [F275](llm-fundamentals/00275-subword-synopsis/README.md)
-[F276](llm-fundamentals/00276-subword-open/README.md)
+[F270](llm-fundamentals/00270-subword-binary/README.md) · [F274](llm-fundamentals/00274-subword-protected/README.md) · [F276](llm-fundamentals/00276-subword-open/README.md)
+[F277](llm-fundamentals/00277-subword-contrast/README.md) · [F278](llm-fundamentals/00278-subword-expanded/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

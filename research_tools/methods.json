@@ -2176,7 +2176,7 @@
     ],
     "inputs": "A byte-reversible text stream, ordered subword spans and a tied Transformer. Keep two request IDs and a possible 4,096-symbol alphabet separate from 10,000 text IDs.",
     "outputs": "Subword counts and loss per target byte. For summaries check the decodable content, actual payload bits, symbol usage and influence of each slot.",
-    "evidence": "Compare reconstruction with shuffled messages and assess an ordinary text reader first. F257 All three splits round-tripped at 4.11–4.13 bytes per text ID. F259 Two slots learned a division of labor visible under individual replacement, despite order-insensitive decoding. F260 Role reversals isolate a position shortcut even at perfect source recovery. F258 The tied subword reader passed all paired baseline floors at 2.005 bits per target and 0.485 bits per byte. F262 All three remedies transmitted information at fixed cost. The soft usage penalty gave the best token and complete-span recovery. F261 Pretraining avoided constant messages for the original Hard estimator. Text embedding RMS increased eightfold. F265 Matching simulated consequences recovered all 4,216 opposite-order transfers. Using the same futures by mention order recovered zero. F268 64 independent cross-word episodes with opposite positions passed the leakage controls. F263 Contextual averaging recovered 98.28% of tokens after three successive merges. F266 The location of rounding mattered most at intermediate rates. Every edge required eight bits per component for either full tree to pass. F267 Across familiar grammar Vector recovered every target yet selected the related animal only 25.26% of the time. F264 Four groups per slot recovered 67.59% complete spans in twelve bytes at the same parameter count. F269 Vector recovered all 512 animal markers directly yet achieved 25.59% in four-way search. F271 On original grammar Consequence transferred to novel names even with a large gallery. F272 One-step child symbol prediction beat field modes but the original leaf was damaged. F273 Prediction beat its shuffled and constant controls for choosing the correct next span.",
+    "evidence": "Compare reconstruction with shuffled messages and assess an ordinary text reader first. F257 All three splits round-tripped at 4.11–4.13 bytes per text ID. F259 Two slots learned a division of labor visible under individual replacement, despite order-insensitive decoding. F260 Role reversals isolate a position shortcut even at perfect source recovery. F258 The tied subword reader passed all paired baseline floors at 2.005 bits per target and 0.485 bits per byte. F262 All three remedies transmitted information at fixed cost. The soft usage penalty gave the best token and complete-span recovery. F261 Pretraining avoided constant messages for the original Hard estimator. Text embedding RMS increased eightfold. F265 Matching simulated consequences recovered all 4,216 opposite-order transfers. Using the same futures by mention order recovered zero. F268 64 independent cross-word episodes with opposite positions passed the leakage controls. F263 Contextual averaging recovered 98.28% of tokens after three successive merges. F266 The location of rounding mattered most at intermediate rates. Every edge required eight bits per component for either full tree to pass. F267 Across familiar grammar Vector recovered every target yet selected the related animal only 25.26% of the time. F264 Four groups per slot recovered 67.59% complete spans in twelve bytes at the same parameter count. F269 Vector recovered all 512 animal markers directly yet achieved 25.59% in four-way search. F271 On original grammar Consequence transferred to novel names even with a large gallery. F272 One-step child symbol prediction beat field modes but the original leaf was damaged. F273 Prediction beat its shuffled and constant controls for choosing the correct next span. F275 Matched rivals make shared stems exactly uninformative.",
     "limits": "Fewer positions can require many more bits. Exact recovery, contextual prediction and meaningful neighborhoods need separate controls.",
     "negative": {
       "F257": "Tokenization alone says nothing about using remote context. The uint16 payload excludes the shared dictionary and offsets.",
@@ -2194,7 +2194,8 @@
       "F269": "Only four related word pairs. The 40-episode subset overlaps the main 64. Neither supports reliable retrieval.",
       "F271": "Five cells passed but changed syntax and new actors exposed a missing-recipient failure. Larger gallery evaluated after seeing primary outcomes.",
       "F272": "At 64 IDs, 2,048 distinct root packets gave 12.45% correct tokens. Keeping one original leaf plus common guesses would average 18.04%.",
-      "F273": "Natural animal search stayed at 25.59% and opposite-order roles remained below chance. Unconstrained mean had lower squared error."
+      "F273": "Natural animal search stayed at 25.59% and opposite-order roles remained below chance. Unconstrained mean had lower squared error.",
+      "F275": "Only 56 hard groups survived in three shards against the 64 required."
     },
     "code": [
       "llm-fundamentals/dev/subword_corpus.py",
@@ -2240,11 +2241,15 @@
       "llm-fundamentals/dev/audit272.py",
       "llm-fundamentals/dev/subword_future.py",
       "llm-fundamentals/dev/future_probe.py",
-      "llm-fundamentals/dev/audit273.py"
+      "llm-fundamentals/dev/audit273.py",
+      "llm-fundamentals/dev/subword_synopsis.py",
+      "llm-fundamentals/dev/synopsis_data.py",
+      "llm-fundamentals/dev/synopsis_gallery.py",
+      "llm-fundamentals/dev/audit275.py"
     ],
     "related": {
       "searching-a-tree-of-past-tokens": "Compare expansion from the parent alone with opening stored children for exact evidence."
     },
-    "next": "Use a direct contrastive objective on identical spans and an independent natural synopsis test."
+    "next": "Require enough matched groups before learned comparisons."
   }
 }

@@ -2177,7 +2177,10 @@ distinct keys but only 0.0000066 centered variance.
 
 [F274] will protect the starting dictionary and leaf codec while training a separate copy of the composition blocks.
 
-[F275] will hold out natural synopsis and passage matches with balanced names and hard lexical rivals.
+[F275] **Count the hard cases before running a reader.** Shared stems
+alone solved 98.37% of ordinary four-way synopsis searches. Against
+an equally overlapping rival, character trigrams still got 60.27%.
+Check that the excerpt can reveal the synopsis in the first place.
 
 [F276] will test cross-level retrieval by expanding a root to the depth of the query and comparing the best child.
 
