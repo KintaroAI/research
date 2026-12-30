@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 244 experiments listed. [F00241](00241-path-adapt/README.md). Opening four paths after ordinary text adaptation recovered distant spelling choices on both placements.
+**State (2026-12-29)** · 245 experiments listed. [F00241](00241-path-adapt/README.md). Opening four paths after ordinary text adaptation recovered distant spelling choices on both placements.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -416,6 +416,7 @@ pip install torch numpy
 | [00241-path-adapt](./00241-path-adapt/) | Passed after training on both placements | After training, Key4 lifted 81 and 85 scattered pairs to 102 and 109. Displaced search gave 81 and 85. Shifted far pairs improved by two on each start. |
 | [00242-path-transfer](./00242-path-transfer/) | Planned | Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names? |
 | [00243-path-gate](./00243-path-gate/) | Planned | Can a head tell when to search? |
+| [00244-path-precision](./00244-path-precision/) | Planned | Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

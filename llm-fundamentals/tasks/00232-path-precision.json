@@ -1,0 +1,85 @@
+{
+  "id": "path-precision",
+  "plan": "llm-fundamentals/tasks/00232-path-precision.md",
+  "plan_sha256": "a2cf81b1604db8d11b122143f73a15f8f0e721dd8e2817957c34177868793cf4",
+  "setup": "BF16 Flash Dense and direct page reads for Recent and Key4, with captured graphs and fixed inputs across prompt lengths.",
+  "claim": "Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense?",
+  "input": [
+    {
+      "metric": "min",
+      "group": "dense",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 2,
+      "reason": "F240 Dense was qualified for both far evaluations."
+    },
+    {
+      "metric": "errors",
+      "group": "precision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Require BF16 projections and attention output, plus explicit Flash for Dense."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 992,
+      "reason": "Both window widths and every timed prompt length have aligned disjoint covers."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 0.00001,
+      "min_count": 30,
+      "reason": "Every graph ignores later bytes in earlier predictions."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 30,
+      "reason": "Editing later bytes changes outputs on every graph."
+    },
+    {
+      "metric": "min",
+      "group": "damage",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "Omitting path corrections is visible on the pilots."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "graph",
+      "op": "<=",
+      "limit": 0.00001,
+      "min_count": 30,
+      "reason": "Each graph reproduces eager predictions."
+    },
+    {
+      "metric": "max",
+      "group": "rms",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 24,
+      "reason": "Every sampled arm, start and layer agrees with FP64 attention on the same BF16 pages."
+    },
+    {
+      "metric": "min",
+      "group": "paths",
+      "op": ">=",
+      "limit": 0.999,
+      "min_count": 2,
+      "reason": "Independent reconstruction matches four selected paths on pooled pilot heads."
+    }
+  ]
+}

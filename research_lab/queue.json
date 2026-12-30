@@ -1,5 +1,19 @@
 [
   {
+    "id": "path-precision",
+    "track": "integration",
+    "title": "Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense?",
+    "hypothesis": "Compare four-path inference with optimized BF16 Flash attention and measure how prompt length changes the result.",
+    "test": "BF16 Flash Dense and direct page reads for Recent and Key4, with captured graphs and fixed inputs across prompt lengths.",
+    "prerequisite": "Verify Flash dispatch, pooled precision, path fidelity, causality and graph capture.",
+    "stop": "Stop on failed setup, verification or 20 GPU minutes.",
+    "cost": "Two frozen starts, one RTX 3090 and five prompt lengths.",
+    "evidence": [
+      "F240",
+      "F236"
+    ]
+  },
+  {
     "id": "path-gate",
     "track": "integration",
     "title": "Can a head tell when to search?",
