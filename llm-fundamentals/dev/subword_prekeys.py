@@ -182,7 +182,9 @@ def compare_archive(m,paths,previous):
         assert cosine.min()>=.999, (name,cosine.min())
         stats[name] = dict(minimum=float(cosine.min()),changed=int((ref!=new).any(1).sum()))
     top = index.scan(mean,q)[:,0]
-    stats['agreement'] = int((key['ids'][:4096,0]==top).sum())
+    archived = probe.archived_first(key['ids'],1024)
+    assert archived.shape==top.shape==(4096,)
+    stats['agreement'] = int((archived==top).sum())
     assert stats['agreement']>=.99*4096
     stats['hits'] = int((top==np.arange(4096)//4).sum())
     print('Original F361 bank',stats,flush=True)

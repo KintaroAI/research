@@ -9,6 +9,12 @@ SCANS = ('Mean','Sign','Grouped','Direct')
 eq = np.testing.assert_array_equal
 
 
+def archived_first(ids,records):
+    """F361 stores four separately queried excerpts and ten ranks for each source."""
+    assert ids.ndim==3 and ids.shape[1:]==(4,10) and len(ids)>=records
+    return ids[:records,:,0].reshape(-1)
+
+
 def decision(effects):
     return old.decision(dict(coverage=effects['coverage'],saved=effects['saved'],
                              over_grouped=effects['over_rare'],harm=effects['harm']))

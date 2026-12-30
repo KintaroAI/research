@@ -13,6 +13,12 @@ eq = np.testing.assert_array_equal
 
 
 class Prekeys(unittest.TestCase):
+    def test_prior_record_and_excerpt_axes(self):
+        positions = np.arange(120).reshape(3,4,10)
+        eq(probe.archived_first(positions,2),np.arange(0,80,10))
+        with self.assertRaises(AssertionError):
+            probe.archived_first(positions.reshape(-1,10),2)
+
     def test_chunk_mean_and_permutation(self):
         rng = np.random.default_rng(73)
         for n in (4,6):
