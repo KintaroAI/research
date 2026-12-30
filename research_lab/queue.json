@@ -65,21 +65,6 @@
     ]
   },
   {
-    "id": "subword-categorical",
-    "track": "integration",
-    "title": "Does a hard categorical child prediction preserve more than keeping one leaf?",
-    "hypothesis": "Train a hard discrete tree to reconstruct child symbols and compare transmitting a single leaf.",
-    "test": "Learn a four-level tree that emits only 12-byte packets and restores the two discrete children from each parent. Compare a retained leaf at the same rate.",
-    "prerequisite": "G4 reproduces the exact starting codes and all lookup, gradient and wire checks pass.",
-    "stop": "Stop if both 5k and 10k checks are weak on intact or donor controls, or on nonfinite values or replay mismatch.",
-    "cost": "One 30k continuation on the 3090.",
-    "evidence": [
-      "F257",
-      "F263",
-      "F264"
-    ]
-  },
-  {
     "id": "subword-binary",
     "track": "integration",
     "title": "Can fine-tuning recover 64 IDs from half the original storage?",

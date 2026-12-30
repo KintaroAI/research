@@ -2163,7 +2163,11 @@ even though only 2,121 predicted returns decoded exactly. With the
 recipient immediately after “gave”, it found 0/2,112 on either
 actor panel. Isolate each role and change the sentence pattern.
 
-[F272] will train a hard discrete tree to reconstruct child symbols and compare transmitting a single leaf.
+[F272] **Protect the starting alphabet.** Shared end-to-end categorical
+training reduced held-out leaf accuracy from 93.90% to 29.45%.
+Recovering 32.07% of immediate leaf symbols gave only 0.043%
+intact child packets. Check preclip norms, near-tied dictionary
+vectors and a copy baseline using the undamaged starting model.
 
 [F273] will train a key on ordinary story continuations and test its retrieval separately from forecast skill.
 

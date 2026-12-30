@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00271 · With novel names the return key won every original-grammar reversal and 99.03% on new verbs. Double-object reversals fell to 38.30%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00272 · Recursive hard-symbol training damaged the initial leaf from 93.90% to 29.45%. A single root recovered 12.45% of 64 tokens. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -334,6 +334,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F269](00269-subword-natural/README.md) tests related words across story fragments, fixed contexts and neutral markers.
 
 [F271](00271-subword-roles/README.md) tests the F265 return key across new names, verbs and positions, then expands the gallery to 1,056 events.
+
+[F272](00272-subword-categorical/README.md) trains recursive child ID restoration with a 12-byte message at every depth.
 
 ## Build & Test Commands
 

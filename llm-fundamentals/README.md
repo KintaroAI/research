@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 277 experiments listed. [F00271](00271-subword-roles/README.md). With novel names the return key won every original-grammar reversal and 99.03% on new verbs. Double-object reversals fell to 38.30%.
+**State (2026-12-30)** · 277 experiments listed. [F00272](00272-subword-categorical/README.md). Recursive hard-symbol training damaged the initial leaf from 93.90% to 29.45%. A single root recovered 12.45% of 64 tokens.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -444,7 +444,7 @@ pip install torch numpy
 | [00269-subword-natural](./00269-subword-natural/) | Negative | Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset. |
 | [00270-subword-binary](./00270-subword-binary/) | Planned | Can fine-tuning recover 64 IDs from half the original storage? |
 | [00271-subword-roles](./00271-subword-roles/) | Five of six passed, overall negative | Original grammar transferred to new names. The altered construction “gave B the object” failed all 2,112 full searches in each actor set in a post hoc check. |
-| [00272-subword-categorical](./00272-subword-categorical/) | Planned | Does a hard categorical child prediction preserve more than keeping one leaf? |
+| [00272-subword-categorical](./00272-subword-categorical/) | Negative at 10k | The shared discrete tree stopped at 10k. Leaf recovery fell to 29.45% and 2,048 distinct roots recovered 12.45% of tokens. |
 | [00273-subword-future](./00273-subword-future/) | Planned | Does predicting the next ordinary eight IDs improve natural word-family search? |
 | [00274-subword-protected](./00274-subword-protected/) | Planned | Can a fixed leaf codec support useful recursive hard messages without loss of the starting code? |
 | [00275-subword-synopsis](./00275-subword-synopsis/) | Planned | Can we assemble held-out synopsis searches where shared content stems cannot distinguish the matched rival? |
