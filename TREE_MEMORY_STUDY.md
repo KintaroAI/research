@@ -199,3 +199,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F412](llm-fundamentals/00412-subword-packetbeam/README.md) · Grouped search at 382 comparisons kept 41.35% of dense joint answers. With 1,182 it kept 69.83%. At 382 it beat chronological grouping 2,905 to 571.
 
 * [F403](llm-fundamentals/00403-subword-generations/README.md) · The original writer read 1,946 of 2,048 oldest records against 1,757 when protecting the latest. Touching 32-ID order reached 58.25% and 58.03%.
+
+* [F414](llm-fundamentals/00414-subword-indexbits/README.md) · Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain.

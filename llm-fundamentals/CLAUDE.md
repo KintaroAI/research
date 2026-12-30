@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00403 · Practicing with just the latest writer broke 199 of 1,920 previously readable oldest records. Keeping the original writer broke 19, repaired 45 and preserved the middle archive as well. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00414 · Packing FP16 keys and parent summaries to four bits saved 74.30% of index bytes and 63.18% overall with exact text. Two bits saved 86.69% of the index and kept 86.70% of the prediction gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -618,6 +618,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F412](00412-subword-packetbeam/README.md) Replace a full key scan with a balanced grouped or chronological beam. Compare 65,536 routes with child scoring and one decoded answer.
 
 [F403](00403-subword-generations/README.md) Continue forecast training with an extra read of each current example, using a frozen writer from either the original or most recent generation.
+
+[F414](00414-subword-indexbits/README.md) Round and pack both levels of the grouped index. Keep queries and stored text exact, then price two competing views on identical stories.
 
 ## Build & Test Commands
 

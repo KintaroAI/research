@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 415 experiments listed. [F00403](00403-subword-generations/README.md). Practicing with just the latest writer broke 199 of 1,920 previously readable oldest records. Keeping the original writer broke 19, repaired 45 and preserved the middle archive as well.
+**State (2026-12-30)** · 415 experiments listed. [F00414](00414-subword-indexbits/README.md). Packing FP16 keys and parent summaries to four bits saved 74.30% of index bytes and 63.18% overall with exact text. Two bits saved 86.69% of the index and kept 86.70% of the prediction gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -588,7 +588,7 @@ pip install torch numpy
 | [00411-subword-pairpractice](./00411-subword-pairpractice/) | Planned | Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest? |
 | [00412-subword-packetbeam](./00412-subword-packetbeam/) | Negative at small budget | Grouped search at 382 comparisons kept 41.35% of dense joint answers. With 1,182 it kept 69.83%. At 382 it beat chronological grouping 2,905 to 571. |
 | [00413-subword-freshnames](./00413-subword-freshnames/) | Passed new stories | On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search. |
-| [00414-subword-indexbits](./00414-subword-indexbits/) | Planned | Can a four-bit tree index save 70% of index bytes and keep 80% of useful context gain with at most five points of lost coverage? |
+| [00414-subword-indexbits](./00414-subword-indexbits/) | Both passed | Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

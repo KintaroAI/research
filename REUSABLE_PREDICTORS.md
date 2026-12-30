@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F403](llm-fundamentals/00403-subword-generations/README.md) · The original writer read 1,946 of 2,048 oldest records against 1,757 when protecting the latest. Touching 32-ID order reached 58.25% and 58.03%.
+[F414](llm-fundamentals/00414-subword-indexbits/README.md) · Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain.
 
-Check whether dividing the same practice budget between two old writers improves retention. Compress the search index while keeping the exact stored text.
+Check whether splitting practice across two writer versions helps retention. Consolidate the four objectives and verify the offline guide.
 
 Open work in `/tmp/tree2-1230`
 
-[F411](llm-fundamentals/00411-subword-pairpractice/README.md) · [F414](llm-fundamentals/00414-subword-indexbits/README.md)
+[F411](llm-fundamentals/00411-subword-pairpractice/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
