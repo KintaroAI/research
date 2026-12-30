@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00408 · A 96-byte learned message retained 45.65% of the exact reader benefit against 85.66% for the literal 95-byte tail. Lossless payloads averaged about 76 bytes. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00409 · One affine map of new quote keys raised old index retrieval from 11.58% to 19.48% using current training fragments. Full refresh reached 39.38%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -608,6 +608,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F405](00405-subword-bankread/README.md) Widen the bank to 8,192 stories. Compare trained and damaged search keys, exact words and a supplied address. Recount ties and duplicate quotes.
 
 [F408](00408-subword-payload/README.md) Keep both search addresses fixed. Read and reprice the two candidates using 96-byte roots or 54 literal IDs. Check selection separately from payload damage.
+
+[F409](00409-subword-keymap/README.md) Encode current text with two frozen writers and fit a ridge map for new queries. Compare damaged pairs, rotation, updating stored means and reindexing.
 
 ## Build & Test Commands
 

@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F408](llm-fundamentals/00408-subword-payload/README.md) · A 96-byte learned root kept 45.65% of the prediction benefit. A literal 95-byte tail kept 85.66%. All 64 IDs fit in about 76 bytes on average with variable-length coding.
+[F409](llm-fundamentals/00409-subword-keymap/README.md) · Pairs of old and new keys from current text let a ridge map recover 59.74% of the decline against the original index. It raised retrieval to 19.48%, still below a full refresh.
 
-Test archive compatibility across generations and limit the overhead of searching compressed records.
+Test three versions of archived memory. Separate search compatibility, message compatibility and next-token prediction.
 
 Open work in `/tmp/tree2-1230`
 
-[F403](llm-fundamentals/00403-subword-generations/README.md) · [F409](llm-fundamentals/00409-subword-keymap/README.md) · [F410](llm-fundamentals/00410-subword-rerank/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F410](llm-fundamentals/00410-subword-rerank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

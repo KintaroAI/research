@@ -14,22 +14,6 @@
     ]
   },
   {
-    "id": "subword-keymap",
-    "track": "integration",
-    "title": "Can a linear map from current training text restore old search keys without reopening the archive?",
-    "hypothesis": "Test whether paired training text can restore access to earlier keys without reopening the roots.",
-    "test": "Fit fixed linear maps from paired training passages, then use F406 to test current quotes against older search keys.",
-    "prerequisite": "Reproduce the four F406 references and verify that only current training text reaches the fit.",
-    "stop": "Centered ridge gains five points over incompatible keys, recovers half the gap to the original and beats mismatched anchors with paired bounds.",
-    "cost": "Two frozen writers on 24,576 anchors and two banks of 1,024 per scan.",
-    "evidence": [
-      "F354",
-      "F373",
-      "F396",
-      "F406"
-    ]
-  },
-  {
     "id": "subword-generations",
     "track": "integration",
     "title": "Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions?",

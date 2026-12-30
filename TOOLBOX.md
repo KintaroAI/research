@@ -2649,7 +2649,7 @@ per target than the selected two read via Eight.
 
 [F408] found a literal tail retained 85.66% of the original predictive gain against 45.65% for a learned root. Exact variable-length storage averaged 76 bytes per passage including direct offsets.
 
-[F409] will test whether paired training text can restore access to earlier keys without reopening the roots.
+[F409] used a 128 by 128 matrix and offset on new queries. It raised first-place retrieval from 11.58% to 19.48% on the unchanged old bank.
 
 ### Offline attention replay
 
