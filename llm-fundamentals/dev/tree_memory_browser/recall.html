@@ -1,0 +1,171 @@
+<style>
+#controls{display:grid;grid-template-columns:auto 1fr 1fr;gap:.8rem;align-items:end}
+#controls label,.cases label{display:grid;gap:.25rem;min-width:0}
+#controls select,.cases select{width:100%;min-width:0}
+#controls select{font-size:1rem}
+#controls label,.cases label{color:var(--faint);font-size:.85rem}
+select{color:var(--ink)}
+h2{scroll-margin-top:1rem}
+.eyebrow{display:block;color:var(--faint);font-size:.78rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+.good,.big.good{color:#006753}
+.bad,.big.bad{color:#994021}
+#stats .big{display:block;margin:.4rem 0}
+#stats .block{border-top-width:3px}
+#stats .block:first-child{border-top-color:#217565}
+#stats .block:last-child{border-top-color:#72839e}
+#stats p{font-size:.94rem;margin-bottom:.4rem}
+#stats .bar{display:flex;border-radius:4px;background:#e7ecec;height:10px;margin:.7rem 0;overflow:hidden}
+.bar span:first-child{background:#1b8169}
+.bar span:last-child{background:#ce7047}
+#path{margin:.85rem 0}#work,#path,#stats+p{max-width:none}#stats+p{margin-top:.6rem}
+#path strong{font-weight:600}
+.cases{align-items:end}
+.cases select{font-size:1rem}
+#presence{display:flex;gap:.4rem;flex-wrap:wrap}
+#stage{margin-top:.7rem}
+#stage p{margin:0}
+#stage blockquote,#quote{white-space:pre-wrap}
+blockquote{font-size:1.13rem}
+.winner{border-left:4px solid var(--green);padding-left:.85rem}
+#summary{font-size:.88rem;line-height:1.4;margin:.55rem 0 1rem}
+#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;align-items:stretch;margin:.7rem 0}
+#list button{text-align:left;line-height:1.35;font-size:.91rem}
+#list button span{display:block;font-size:.84rem}
+#list button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+details{margin-top:1rem}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+#reveal[open]{padding:.75rem;background:#f2f5f5;border-radius:6px}
+#reveal blockquote{font-size:1rem}
+#stage h3{margin-top:1rem}
+#outcome{font-size:1.02rem}
+#surprise{font-variant-numeric:tabular-nums;font-size:.93rem;min-height:2.8em}
+#tape{font:1.19rem/1.7 Georgia,serif;margin:.7rem 0;overflow-wrap:anywhere}
+#tape button{font:inherit;min-height:32px;padding:.08rem .2rem;white-space:pre-wrap;margin:.1rem;max-width:100%;border-radius:3px;line-height:1.3;color:#142f36;border:1px solid transparent;vertical-align:middle;background:#edf0ef}
+#tape button.good{background:#c8eee2}
+#tape button.bad{background:#f8d9ca}
+#tape button[aria-pressed=true]{border-color:#142f36;outline:2px solid #142f36}
+#preview{margin:.6rem 0}
+#span{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+#adjacency .row{display:grid;grid-template-columns:11.5rem 1fr 5.2rem;align-items:center;gap:.6rem;margin:.5rem 0}
+#adjacency .track{border-radius:4px;overflow:hidden;background:#e5eae9}
+#adjacency .fill{height:.92rem;background:#5f799b}
+#adjacency .row:last-child .fill{background:var(--green)}
+#adjacency b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#joincase{margin-top:.7rem}
+#work{margin:.4rem 0 0}
+#caption{margin:0}
+section{margin-bottom:1.1rem}
+@media(max-width:740px){
+#controls{grid-template-columns:1fr 1fr}
+#controls label:last-child{grid-column:1/-1}
+#list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+#controls{grid-template-columns:1fr}
+#adjacency .row{grid-template-columns:1fr 5.2rem;gap:.15rem}
+#adjacency .track{grid-row:2;grid-column:1/-1}
+#presence button{font-size:.9rem}
+#stats .big{font-size:1.7rem}
+#stage blockquote{font-size:1.02rem}
+}
+</style>
+<p class="lead">A story resumes after 32 missing subwords. Can the reader find the right
+earlier passage, then decide whether to trust it? Try the same question with and without
+the original passage in memory.</p>
+<section aria-labelledby="compare">
+<h2 id="compare">Find four passages, then decide</h2>
+<div id="controls" class="controls">
+<label>Stored passages<select id="size"><option value="6144">6,144</option><option value="384">384</option></select></label>
+<label>Search<select id="lookup">
+<option value="Grouped">Tree · similar groups</option>
+<option value="Order">Tree · storage order</option>
+<option value="Sign">All · 384 signs</option>
+<option value="Float">All · 512 coordinates</option>
+<option value="Trigram">All · character triples</option>
+</select></label>
+<label>Decision<select id="mode">
+<option value="Guard">Check before opening</option>
+<option value="Price">Open best continuation</option>
+<option value="First">Open first match</option>
+</select></label>
+</div>
+<p id="work" class="sub"></p>
+<p id="path"></p>
+<div class="grid" id="stats" aria-live="polite">
+<div class="block" id="present"></div>
+<div class="block" id="absent"></div>
+</div>
+<p class="sub">F352 · Each side uses the same 4,096 queries. The bars count
+<span class="good">helped</span>, <span class="bad">hurt</span> and unchanged predictions
+by story. Costs are average bits per future subword against reading the 96 observed
+subwords alone. Lower cost is better. All scores include refusals.</p>
+</section>
+
+<section aria-labelledby="inspect">
+<h2 id="inspect">Read a decision</h2>
+<p>Select a saved outcome to restore the 6,144-record grouped tree and its decision check.
+Then change the <a href="#compare">memory, search or decision</a> while keeping this story fixed.</p>
+<div class="controls cases">
+<label>Starting example<select id="example"></select></label>
+<div id="presence" role="group" aria-label="Original passage in memory">
+<button id="yes" aria-pressed="true">Source available</button>
+<button id="no" aria-pressed="false">Source missing</button>
+</div>
+</div>
+<p id="caption" class="sub"></p>
+<div class="block" id="stage">
+<small class="eyebrow">What the reader sees · 96 subwords</small>
+<blockquote id="query"></blockquote>
+<h3>Four finalists in search order</h3>
+<p class="sub">Each number is the total bits to predict the <em>already visible</em> text
+above from that passage. Lower fits better. Select a passage to inspect it.
+The prediction below keeps the measured decision.</p>
+<div id="list" role="group" aria-label="Inspect a passage"></div>
+<div class="winner">
+<small id="view"></small>
+<blockquote id="quote"></blockquote>
+</div>
+<p id="summary"></p>
+<details id="reveal"><summary>Reveal the actual earlier passage and missing span</summary>
+<h3>Original 64 subwords</h3><blockquote id="original"></blockquote>
+<h3>Next 32, always hidden from this reader</h3><blockquote id="gap"></blockquote>
+</details>
+<h3>Predict the next 32 subwords</h3>
+<p id="outcome" aria-live="polite"></p>
+<div id="preview" hidden><label><input id="forced" type="checkbox">
+Show what opening the refused passage would have done</label></div>
+<div id="tape" role="group" aria-label="True next subwords"></div>
+<div id="surprise" aria-live="polite"></div>
+<p class="sub">Select a subword to compare its probability with the suffix alone.
+The text is the actual continuation. At each step the model saw earlier true subwords.
+<span class="good">Green</span> increased the probability,
+<span class="bad">orange</span> decreased it. A ↵ indicates a line break.</p>
+</div>
+<p class="sub">Examples use the first shuffled F348 arrival for each of seven outcomes,
+chosen to illustrate different decisions. Their frequency in this menu is arbitrary.
+Passages can start and end in the middle of a word.</p>
+</section>
+
+<section aria-labelledby="why">
+<h2 id="why">Why hide 32 subwords?</h2>
+<p>With only four stories in memory, try identifying the original passage by how well
+it predicts the beginning of the visible text. A single subword can reveal where
+a story continues. Removing the intervening text weakens this clue.</p>
+<div id="span" role="group" aria-label="How many observed subwords to score">
+<button data-n="1" aria-pressed="true">First subword</button>
+<button data-n="32" aria-pressed="false">First 32</button>
+<button data-n="96" aria-pressed="false">All 96</button>
+</div>
+<div class="block">
+<small class="eyebrow">Correct passage among four · 8,192 queries per row</small>
+<div id="adjacency" aria-live="polite"></div>
+<div id="joincase" class="sub"></div>
+</div>
+<p class="sub">F342 used separate stories. F348 paired both versions of each query
+by moving the 64-subword record earlier. F352 reused 4,096 queries from the gap version and added
+many more distractors. Its correct-source coverage is a different measure from
+<a href="search.html">finding the nearest ten keys</a>.</p>
+<p class="sub">The check costs twelve reader passes to score the finalists and two for comparison,
+before predicting the continuation. It uses some of the same observations for ranking and
+acceptance. The thresholds above are heuristics.</p>
+</section>
