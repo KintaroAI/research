@@ -33,6 +33,17 @@ async function go(){
   await tab.selectOption('#panel','Contiguous');await tab.selectOption('#model','Ordered');
   await tab.click('#correct');assert.match(await tab.innerText('#solution'),/Exact match/);
   await tab.click('#incorrect');assert.match(await tab.innerText('#solution'),/Different order/);
+  await tab.selectOption('#family','dense');
+  for(let p of ['Gap','Sentence','Contiguous']){
+    await tab.selectOption('#panel',p);await tab.click('#predict');
+    for(let k of ['Full','Inside','Boundary','Pairs','PairsInside']){
+      await tab.selectOption('#model',k);
+      assert.match(await tab.innerText('#solution'),/0.00 above the lowest/);
+      assert.match(await tab.innerText('#solution'),/Tree · Split/);
+    }
+  }
+  await tab.selectOption('#family','tree');
+  assert.match(await tab.innerText('#solution'),/Dense · Full/);
   for(const width of [320,375,480,700,920,1440]){
     await tab.setViewportSize({width,height:720});
     assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));

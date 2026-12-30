@@ -20,9 +20,9 @@
 #trace{font-family:ui-monospace,monospace}
 @media(max-width:600px){#tiles li{grid-template-columns:1.2rem 1fr 2.7rem;padding:.5rem}#tiles blockquote{font-size:1rem}}
 </style>
-<p class="lead">We shuffled four pieces of the same story. Each was reduced to two vectors.
-The model scored how well each piece follows each other piece using only those vectors.
-Try the order yourself or reveal the model’s choice.</p>
+<p class="lead">We shuffled four pieces of the same story. Try putting them in order yourself.
+Compare a tree that sees two vectors per piece with a language model that reads all
+four pieces of text in each possible order.</p>
 <div class="controls">
 <label>Pieces <select id="panel"><option value="Contiguous">Touching</option>
 <option value="Gap">Gaps of 16</option><option value="Sentence">Sentence openings</option></select></label>
@@ -40,6 +40,8 @@ Try the order yourself or reveal the model’s choice.</p>
 <div id="solution" class="block" aria-live="polite"></div>
 <h2>What the model used</h2>
 <div class="controls">
+<label>Compare <select id="family"><option value="tree">Tree summaries</option>
+<option value="dense">Full text</option></select></label>
 <label>Model <select id="model"><option>Ordered</option><option>Split</option><option>Mixed</option>
 <option>Sibling</option><option>Coin</option><option>Noise</option></select></label>
 <label>Candidate vectors <select id="vectors"><option>Teacher</option><option>Student</option></select></label>
@@ -57,10 +59,19 @@ links on average. The table uses every eligible story. The explorer shows the fi
 Taking away a stretch of text makes these clues much less useful. The last panel tries
 to keep four sentence beginnings. Its punctuation rule is approximate. Several orders
 can make sense. Only the original text scores as an exact match.</p>
-<p>The model predicts a future and a past vector from each fragment. We score a proposed
+<p>The tree predicts a future and a past vector from each fragment. We score a proposed
 link using the first fragment's future and the second fragment's past against the opposing
 target. “Direction only” subtracts the opposite request from each forecast. We compare
 the totals for all 24 possible orders, without using the text or the true order for scoring.</p>
 <p>Teacher uses a second encoder to produce target vectors. Student reuses the same encoder
 for predictions and targets. <a href="direction.html">Compare the training methods</a>
 on two simpler questions.</p>
+<h2>How the full reader scores a story</h2>
+<p>Full adds up the cost of predicting each subword given all preceding ones.
+The first subword is priced by its frequency in the training text.
+Lower costs win. Boundary counts only the first four subwords in each piece.
+Inside counts the other twelve, while still letting the reader see the first four.</p>
+<p>Pairs gives the reader just the previous piece at each join. PairsInside
+uses this shorter context and counts only the last twelve predictions in each
+piece. The reader always sees the fragments joined directly, even when some text
+was left out. The two models learned different tasks and did different amounts of work.</p>

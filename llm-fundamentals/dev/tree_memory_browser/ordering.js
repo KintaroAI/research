@@ -1,6 +1,9 @@
-const modes=['Ordered','Split','Mixed','Sibling','Coin','Noise'];
+const dense=['Full','Boundary','Inside','Pairs','PairsInside'];
+const tree=['Ordered','Split','Mixed','Sibling','Coin','Noise'];
 const panel=$('#panel'),model=$('#model'),vectors=$('#vectors'),policy=$('#policy');
-const data=()=>D.panels[panel.value], key=k=>vectors.value+k+policy.value;
+const family=$('#family');
+const usingReader=()=>family.value==='dense';
+const data=()=>D.panels[panel.value], key=k=>usingReader()?k:vectors.value+k+policy.value;
 const stats=k=>data().path[key(k)];
 const m=()=>stats(model.value);
 let i=0,order=[0,1,2,3],mode='blind';
@@ -40,20 +43,28 @@ function draw(){
   else {
     let ok=same(truth,order),explain=mode==='model'?model.value+' chose ':mode==='original'?'Original order · ':'You chose ';
     info.append(elt('strong',explain+letters(order)+(ok?' · Exact match':' · Different order')));
-    let scores=m().scores[i];
-    const link=order.slice(1).map((x,j)=>scores[order[j]][x]);
-    info.append(elt('div','Link scores for this order · '+link.map(v=>v.toFixed(3)).join('  /  '),'sub'));
+    if(usingReader()){
+      const costs=m().cost[i],index=D.paths.findIndex(p=>same(order,p));
+      const total=costs[index],best=Math.min(...costs);
+      info.append(elt('div','Cost of this order · '+total.toFixed(2)+' bits · '+(total-best).toFixed(2)+' above the lowest','sub'));
+    }else{
+      const scores=m().scores[i];
+      const link=order.slice(1).map((x,j)=>scores[order[j]][x]);
+      info.append(elt('div','Link scores for this order · '+link.map(v=>v.toFixed(3)).join('  /  '),'sub'));
+    }
+    const twin=usingReader()?'StudentSplit':'Full';
+    info.append(elt('div',(usingReader()?'Tree · Split with student targets':'Dense · Full')+' chose '+letters(D.paths[d.path[twin].paths[i]]),'sub'));
     if(mode==='original')info.append(elt('div','Start positions · '+d.origins[i].map(x=>x+1).join(', '),'sub'));
   }
   const bars=$('#bars'),r=m().rates;bars.replaceChildren();
   for(const [field,label] of [['exact','All four in order'],['edges','Correct links'],['precedence','Pairwise order']]){
     const t=elt('div');t.append(elt('div',pct(r[field]),'big'),elt('small',label));bars.append(t);
   }
-  $('#note').textContent='All '+d.n.toLocaleString('en-US')+' stories · '+vectors.value+' targets · '+policy.selectedOptions[0].text;
+  $('#note').textContent='All '+d.n.toLocaleString('en-US')+' stories · '+(usingReader()?'Dense language model · '+model.value:vectors.value+' targets · '+policy.selectedOptions[0].text);
   let table=elt('table'),tr=elt('tr');
   for(let h of ['Model','Exact order','Links','First piece','Last piece'])tr.append(elt('th',h));
   table.append(tr);
-  for(let k of modes){
+  for(let k of (usingReader()?dense:tree)){
     const rates=stats(k).rates;
     tr=elt('tr',null,k===model.value?'selected':'');
     tr.append(elt('td',k));
@@ -77,5 +88,11 @@ for(let [id,state] of [['check','mine'],['real','original'],['predict','model']]
 }
 $('#prev').onclick=()=>story(i-1);$('#next').onclick=()=>story(i+1);$('#shuffle').onclick=()=>story(i);
 $('#correct').onclick=()=>find(true);$('#incorrect').onclick=()=>find(false);
+family.onchange=()=>{
+  for(const s of [policy,vectors])s.parentElement.style.display=usingReader()?'none':'';
+  model.replaceChildren(...(usingReader()?dense:tree).map(k=>new Option(k,k)));
+  model.value=usingReader()?'Full':'Split';
+  draw();
+};
 panel.onchange=()=>story(0);model.onchange=vectors.onchange=policy.onchange=draw;
 draw();

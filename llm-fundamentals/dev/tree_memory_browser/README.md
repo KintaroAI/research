@@ -87,7 +87,7 @@ NODE_PATH="$HOME/node_modules" node qa-recall.js "$P/recall.html"
 
 ## Put the pieces back in order
 
-Recount all 24 candidate orders on three panels. The browser lets you
+Recount all 24 candidate orders on three panels for both F359 and F369. The browser lets you
 reorder the first 192 examples for each panel, then reveal the answer
 or compare model forecasts. The scores use all eligible passages.
 

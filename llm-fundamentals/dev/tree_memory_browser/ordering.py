@@ -7,6 +7,7 @@ import numpy as np
 from site_core import HERE,experiment,checked,require,read,layout
 
 F359='00a767b8e527f9ec2c0ff93ee8e652a22d76118d939fdc69f130846dbb50bf72'
+F369='26466e52a006f2fb5b4648f28a9f362c549996380ab68fb0c98acc35aae4cde9'
 N=192
 PATHS=np.asarray(list(permutations(range(4))))
 
@@ -26,6 +27,8 @@ def build(root):
     src,_,meta=experiment(root,257,'corpus',c['f257'])
     pieces=[bytes.fromhex(x) for x in read(checked(src/'pieces.json',meta['artifacts']['pieces.json']))]
     def text(ids):return b''.join(pieces[j] for j in ids).decode(errors='replace')
+    q,lm,setup=experiment(root,369,'chronology',F369)
+    require(setup['f359']==F359,'Dense comparison used a different panel')
     output={}
     for name,records in r['results'].items():
         a=np.load(checked(p/(name+'.npz'),r['raw'][name]))
@@ -41,11 +44,30 @@ def build(root):
                     ref=records[t[:7]]['views'][t[7:]]
                     data['path'][t]=rank(z[t],a['perm'],ref)
         require(len(data['path'])==30,'Missing forecasts')
+        # Recompute all dense choices directly from per-ID costs.
+        with np.load(checked(q/(name+'.npz'),lm['raw'][name])) as z:
+            ids=a['perm']
+            v=z['cost'].astype(float).reshape(-1,24,4,16)
+            pairs=v.copy()
+            for j,order in enumerate(PATHS):
+                for t in (2,3):
+                    prefix=(PATHS[:,:2]==order[t-1:t+1]).all(1)
+                    pairs[:,j,t]=v[:,np.flatnonzero(prefix)[0],1]
+            for field,price in [('Full',v),('Boundary',v[:,:,:,:4]),('Inside',v[:,:,:,4:]),
+                                ('Pairs',pairs),('PairsInside',pairs[:,:,:,4:])]:
+                cost=price.sum((2,3))
+                ix=cost.argmin(1)
+                np.testing.assert_array_equal(PATHS[ix],z[field])
+                correct=(np.take_along_axis(ids,z[field],1)==np.arange(4)).all(1)
+                ref=lm['panels'][name]['methods'][field]
+                require(int(correct.sum())==ref['count'],'Reader total mismatch')
+                data['path'][field]=dict(paths=ix[:N].tolist(),rates=ref['rates'],
+                                         cost=cost[:N].round(4).tolist())
         output[name]=data
     return dict(panels=output,paths=PATHS.tolist())
 
 
 if __name__=='__main__':
-    result=layout('Can the tree put a story back in order?','F359 · Ordered fragments',
+    result=layout('Can the tree put a story back in order?','F359 and F369 · Ordered fragments',
          (HERE/'ordering.html').read_text(),build(Path(sys.argv[1])),(HERE/'ordering.js').read_text())
     Path(sys.argv[2]).write_text(result,encoding='utf-8')
