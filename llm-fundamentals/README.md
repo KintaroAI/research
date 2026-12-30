@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 324 experiments listed. [F00321](00321-subword-repeat/README.md). On new offsets a second paired training run raised complete reads from 1,134 to 1,864 of 2,048. Both started from the original F259 leaf.
+**State (2026-12-30)** · 324 experiments listed. [F00323](00323-subword-deploy/README.md). A stronger copier restored 372/512 name choices after opening every block. Full text got 374. Search with two blocks got 146 versus 414 with the location supplied.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -495,7 +495,7 @@ pip install torch numpy
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Old markers restored | Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points. |
 | [00321-subword-repeat](./00321-subword-repeat/) | Copying gain repeated | A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28. |
 | [00322-subword-backread](./00322-subword-backread/) | Old phrases restored | Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s. |
-| [00323-subword-deploy](./00323-subword-deploy/) | Planned | Can better copying recover the full reader's name choices after unpacking earlier text? |
+| [00323-subword-deploy](./00323-subword-deploy/) | Full read passed, search missed | Opening all Eight messages recovered 372/512 names. Searching for two got 146 and hurt story loss. Providing the location gave 414. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

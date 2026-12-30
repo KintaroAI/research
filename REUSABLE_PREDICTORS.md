@@ -13,13 +13,9 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F321](llm-fundamentals/00321-subword-repeat/README.md) · A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28.
+[F323](llm-fundamentals/00323-subword-deploy/README.md) · Opening all Eight messages recovered 372/512 names. Searching for two got 146 and hurt story loss. Providing the location gave 414.
 
-F323 checks what changes when the frozen language model predicts the next word from these reopened passages.
-
-Open work in `/tmp/subtree-1230`
-
-[F323](llm-fundamentals/00323-subword-deploy/README.md)
+All 67 records are complete. Consolidate the report, offline examples and searchable methods before handing off.
 
 Keep the closed exam sealed. Count positions and bits separately.
 

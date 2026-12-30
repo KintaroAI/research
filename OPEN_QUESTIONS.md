@@ -1206,3 +1206,8 @@ showed that reconstruction and ordinary cosine come apart. Starting with languag
 
 **30 December 2026.** [F322](llm-fundamentals/00322-subword-backread/README.md)
 Keep real recordings from each of several model versions and check them separately at every depth. Test whether practicing only the immediately preceding writer leaves still older messages readable.
+
+## When should a query reach beyond a protected suffix?
+
+**30 December 2026.** [F323](llm-fundamentals/00323-subword-deploy/README.md)
+Keep a recent exact suffix. Spend the remaining positions on a local block or a remotely selected block. Balance the cue locations, include examples that need no remote read and charge the search against the same time and storage budget. Require useful changes on both ordinary loss and edited names.

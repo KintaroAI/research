@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00321 · On new offsets a second paired training run raised complete reads from 1,134 to 1,864 of 2,048. Both started from the original F259 leaf. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00323 · A stronger copier restored 372/512 name choices after opening every block. Full text got 374. Search with two blocks got 146 versus 414 with the location supplied. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -438,6 +438,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F322](00322-subword-backread/README.md) crosses old and current leaf readers on whole phrases, split by prior exposure.
 
 [F321](00321-subword-repeat/README.md) repeats the strongest copying result with new tree rows, training order and report offsets.
+
+[F323](00323-subword-deploy/README.md) holds the F301 search choices fixed and changes only the messages used for prediction.
 
 ## Build & Test Commands
 

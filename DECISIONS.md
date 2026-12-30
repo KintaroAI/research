@@ -2031,3 +2031,8 @@ Compare supervised and unsupervised addresses with counts from the same offsets.
 
 **30 December 2026.** [F320](llm-fundamentals/00320-subword-tworeaders/README.md)
 Keep a frozen writer available for training when earlier messages must remain readable. Measure archive and new data separately. Charge for the frozen model and the extra forward passes.
+
+## Keep text reachable and measure the address
+
+**30 December 2026.** [F323](llm-fundamentals/00323-subword-deploy/README.md)
+A more reliable writer preserved most decisions once every older passage was opened. Search still failed the comparison with a recent suffix. Keep the original text when feasible and evaluate the index at a fixed total cost before increasing the size of the writer.

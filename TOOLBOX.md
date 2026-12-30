@@ -2435,7 +2435,13 @@ stream, Dual decoded 8,733 original recordings. Old decoded
 A versatile newer reader need not preserve the old coordinate
 system.
 
-[F323] will check whether copying arbitrary subwords improves actual predictions on earlier edits.
+[F323] **Separate address quality from information survival.**
+Opening all eight roots after improved copy training gave
+372/512 paired name wins versus 374 with full text. The same
+copier with two selected blocks got 146. Providing the clue
+location gave 414. Even exact text at the selected locations
+got just 149. Two recent exact blocks cost 0.141 fewer bits
+per target than the selected two read via Eight.
 
 ### Offline attention replay
 

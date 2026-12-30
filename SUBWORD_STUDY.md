@@ -161,3 +161,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F322](llm-fundamentals/00322-subword-backread/README.md) · Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s.
 
 * [F321](llm-fundamentals/00321-subword-repeat/README.md) · A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28.
+
+* [F323](llm-fundamentals/00323-subword-deploy/README.md) · Opening all Eight messages recovered 372/512 names. Searching for two got 146 and hurt story loss. Providing the location gave 414.
