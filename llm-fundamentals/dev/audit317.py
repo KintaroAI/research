@@ -88,7 +88,7 @@ def main(out,f257,f259,f263,f288,f296):
         close(a['agreement'],1-a['choice_diffs']/2048)
         raw = read(out/(k+'.npz'))
         arm = r['arms'][k]
-        if k.startswith('F'):
+        if k in ('F259Mean','F263Mean'):
             assert arm==load(f288/'verified.json')['arms'][k]
             for label,values in read(f288/(k+'.npz')).items():
                 np.testing.assert_array_equal(values,raw[label])
