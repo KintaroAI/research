@@ -60,3 +60,15 @@ for each middle piece and count correct and reversed selections.
 NODE_PATH="$HOME/node_modules" node qa-direction.js "$P/direction.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Word trees
+
+The F350 and F351 page checks every group and both directions
+of cross-bank retrieval from the saved word representations. Explore
+the tree with the word selector or click on a leaf.
+
+```sh
+../venv/bin/python -B clusters.py "$D" "$P/clusters.html"
+NODE_PATH="$HOME/node_modules" node qa-clusters.js "$P/clusters.html"
+../venv/bin/python -B overview.py "$P"
+```

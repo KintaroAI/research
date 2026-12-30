@@ -1,0 +1,57 @@
+<style>
+#explorer{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);gap:1rem}
+#window{position:relative;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;height:min(74vh,730px)}
+#window svg{display:block;min-width:390px;width:100%;height:auto}
+.node{cursor:pointer}.node:hover text{fill:#007765;text-decoration:underline}
+#explorer .block{align-self:start}
+#chips{display:flex;gap:.4em;flex-wrap:wrap}
+#chips button{padding:.16rem .45rem;font-size:.9rem}
+#chips button.current{font-weight:bold;background:var(--soft);border-color:var(--green)}
+#freq{display:flex;flex-wrap:wrap;margin-top:1em;gap:.6em 1.5em}
+#freq small{display:block}
+#legend{display:flex;flex-wrap:wrap;font-size:.8rem;gap:.25rem 1rem;margin:1rem 0}
+#legend b{font-size:1rem}
+#explorer h2{margin-top:.1rem}
+#source{margin-bottom:.65rem}
+@media(max-width:750px){#explorer{grid-template-columns:1fr}#window{height:48vh}#explorer .block{grid-row:1}#window svg{min-width:340px}}
+</style>
+<p class="lead">The algorithm starts with 64 nouns. It joins the two most similar groups,
+one pair at a time, without seeing the human categories. Colors show the categories afterward.
+Try the same words with different information available.</p>
+<div class="controls">
+<label>Encoder <select id="writer"><option>Adjacent</option><option>Initial</option>
+<option>Rotated</option><option value="Bag">Simple counts</option></select></label>
+<label>Representation <select id="variant"></select></label>
+<label>Word <select id="noun"></select></label>
+</div>
+<p id="description"></p>
+<div id="legend"></div>
+<div id="explorer">
+<div id="window" tabindex="0" aria-label="Scrollable tree of 64 nouns"></div>
+<div class="block">
+<small id="source"></small><h2 id="focus"></h2>
+<p id="nearest"></p>
+<label for="depth">Expand this branch</label>
+<div class="controls"><button id="shrink">−</button><input type="range" id="depth" min="0" step="1"><button id="grow">+</button></div>
+<p class="sub" id="details"></p><div id="chips"></div>
+<div id="freq">
+<div><span id="purity" class="big"></span><small>Whole tree purity</small></div>
+<div><span id="right" class="big"></span><small>Other set correct</small></div>
+</div>
+<p class="sub" id="null"></p>
+</div>
+</div>
+<p class="sub">Select a word in the tree or choose it above. The slider follows the
+branch from one noun to all 64. Horizontal position shows the order in which groups
+formed, with the root on the left.</p>
+<h2>What the scores mean</h2>
+<p>For each pair of nouns in the same category, find the smallest branch containing
+both. Its purity is the fraction of that branch in their category. Average over 224
+pairs. A branch mixing several categories can still have a sensible theme.</p>
+<p>The two sets contain different nouns, four in each category. The second score
+asks whether a word’s closest match in the other set belongs to the same category.
+Chance averages 12.5%. Ties split the vote.</p>
+<p>Adjacent learned to match neighboring passages. Initial uses the untrained encoder.
+Rotated broke the pairing in training. The bag uses only subword presence.
+The vocabulary and occurrence groups were supplied by people. These results concern
+known words in TinyStories, averaged across many passages.</p>
