@@ -1,0 +1,85 @@
+{
+  "id": "subword-compact",
+  "plan": "llm-fundamentals/tasks/00292-subword-compact.md",
+  "plan_sha256": "76e7f3cb699e96b600eeb1f782f8a534d534d780b6d19c0247f20de67812585c",
+  "setup": "Use the F280 Hybrid packet on both sides of F283's three matched projection fits. Read the same selected packets on F278 stories and F290 animal snippets.",
+  "claim": "Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F257, F278, F280, F281, F283 and F290 archives."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Reproduce the F283 batch order, Shift and held-out exclusion."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 682,
+      "reason": "Lock 128 hard, 512 random and 42 animal galleries."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "packet",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Check F280 report serialization and greedy opening."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both lengths under source erasure and donor substitution."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recover F283 and F290 stored choices from terminal key bytes for all maps."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Known perfect, tied, reversed, wrong packet and unreadable examples."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Fresh maps, both gradients, positive and zero steps."
+    },
+    {
+      "metric": "errors",
+      "group": "rates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "96-byte actual packets at 16 and 64 IDs, no key or FP16 input to decoder."
+    }
+  ]
+}
