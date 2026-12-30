@@ -47,3 +47,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F339](llm-fundamentals/00339-subword-indexscale/README.md) · Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%.
 
 * [F338](llm-fundamentals/00338-subword-tinyindex/README.md) · At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes.
+
+* [F333](llm-fundamentals/00333-subword-wordindex/README.md) · With no repeat filter the guard saved only 0.000063 bits per target. Just 210/65,536 predictions met the repetition criterion.

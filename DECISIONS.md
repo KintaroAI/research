@@ -2091,3 +2091,8 @@ Four short packets were substantially better than two or one. Their total is 409
 
 **30 December 2026.** [F339](llm-fundamentals/00339-subword-indexscale/README.md)
 Keep the last comparisons against a full scan and chronological order. Price interior vectors, leaf access, payloads and any regrouping separately.
+
+## Check the base rate of helpful retrieval
+
+**30 December 2026.** [F333](llm-fundamentals/00333-subword-wordindex/README.md)
+A selected-repetition advantage can vanish when scored on every target. Include the cost of disrupting recent context even when a remembered word is plausible.

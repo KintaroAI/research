@@ -2515,7 +2515,7 @@ per target than the selected two read via Eight.
 
 [F329] used the frozen next-token probabilities over words unique to each record. In 768 continuous histories with a guaranteed earlier mention this found 87.89% and saved 0.221 bits over the strongest cheap rule. On [F325] just reading the story start won 318/384 name pairs, better than the 204 from probabilities. On unrelated stories the probability selector cost 0.023 extra bits. Keep the boundary and no-clue checks.
 
-[F333] will bound index probes and permit declining to retrieve when a forecast gives weak evidence.
+[F333] used six probes for 32 older records. On 65,536 ordinary targets a conservative policy saved 41.40 bits on 210 opportunities but lost 37.29 elsewhere. Net gain 0.000063 bits per ID, interval spanning zero. Taking every hit hurt. Separate rare read quality from frequency and cost.
 
 [F342] will test the value of retrieval for four interleaved stories, preserving the same recent text.
 

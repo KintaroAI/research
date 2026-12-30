@@ -99,20 +99,6 @@
     ]
   },
   {
-    "id": "subword-wordindex",
-    "track": "integration",
-    "title": "Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases?",
-    "hypothesis": "Bound index probes and permit declining to retrieve when a forecast gives weak evidence.",
-    "test": "Open TinyStories histories ending at identical natural cuts. Probe at most 1 + ceil(log2 N) literal IDs by frozen reader probabilities. Reject weak or cross-boundary hits.",
-    "prerequisite": "Verify that observing a supplied cue helps on pilot cases. Check blanks and matched replay.",
-    "stop": "Evaluate target loss across all histories and opportunity costs versus recent text at the same length.",
-    "cost": "Frozen reader over 65536 ordinary targets at six history lengths with conditional transfer probes.",
-    "evidence": [
-      "F329",
-      "F325"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

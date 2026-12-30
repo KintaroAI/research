@@ -19,4 +19,4 @@ preflight run verify:
 	timeout 1800 $(PYTHON) -Bu ../dev/subword_wordindex.py $@ $(ARGS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
-	CUDA_VISIBLE_DEVICES="" timeout 1800 $(PYTHON) -B ../dev/audit333.py $(ARGS)
+	CUDA_VISIBLE_DEVICES="" timeout 1800 $(PYTHON) -B ../dev/recount333.py $(ARGS)

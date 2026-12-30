@@ -12,23 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F344](llm-fundamentals/00344-subword-direction/README.md) · Does the forecast recognize the right side of the same passage?
-
-[F343](llm-fundamentals/00343-subword-breadth/README.md) · Can two eight-bit 128-ID messages exceed one 256-ID FP16 root by ten points at 90% or better?
-
-[F342](llm-fundamentals/00342-subword-resume/README.md) · Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions?
-
-[F341](llm-fundamentals/00341-subword-forest/README.md) · Can append-only search between merges retain 90% of full Grouped recall within 430 comparisons on 98,304 records?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes.
+[F333](llm-fundamentals/00333-subword-wordindex/README.md) · With no repeat filter the guard saved only 0.000063 bits per target. Just 210/65,536 predictions met the repetition criterion.
 
-Test grouped immutable runs against cheap joins. Continue the competition between teacher prediction and search.
+Check whether natural interleaved stories have enough prediction opportunity. Test direction in the hidden-neighbor forecast.
 
 Open work in `/tmp/tree2-1230`
 
-[F333](llm-fundamentals/00333-subword-wordindex/README.md) · [F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md)
-[F340](llm-fundamentals/00340-subword-fork/README.md)
+[F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md)
+[F341](llm-fundamentals/00341-subword-forest/README.md) · [F342](llm-fundamentals/00342-subword-resume/README.md) · [F343](llm-fundamentals/00343-subword-breadth/README.md)
+[F344](llm-fundamentals/00344-subword-direction/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

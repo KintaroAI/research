@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 345 experiments listed. [F00338](00338-subword-tinyindex/README.md). 48-byte parent messages retained 98.76% of the previous recall. Direct signs retained 96.02% at 64 bytes with no parent dictionary.
+**State (2026-12-30)** · 345 experiments listed. [F00333](00333-subword-wordindex/README.md). At 32 records, the guard saved 41.40 bits on 210 opportunities but lost 37.29 elsewhere across 65,536 predictions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -507,7 +507,7 @@ pip install torch numpy
 | [00330-subword-referent](./00330-subword-referent/) | Negative | Only three of eight symbols transferred broadly. Removing 304 reduced instrument retrieval from 26.21% to 17.74%. |
 | [00331-subword-neighborhood](./00331-subword-neighborhood/) | Positive | Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%. |
 | [00332-subword-align](./00332-subword-align/) | Negative | Direct comparison found 22.53% and 25.39% on two galleries. Adding teacher prediction hurt both while recognizing 52.23% of hidden neighbors. |
-| [00333-subword-wordindex](./00333-subword-wordindex/) | Planned | Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases? |
+| [00333-subword-wordindex](./00333-subword-wordindex/) | Inconclusive | With no repeat filter the guard saved only 0.000063 bits per target. Just 210/65,536 predictions met the repetition criterion. |
 | [00334-subword-signatures](./00334-subword-signatures/) | Positive | Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories. |
 | [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |
 | [00336-subword-beam](./00336-subword-beam/) | Positive | Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger. |
