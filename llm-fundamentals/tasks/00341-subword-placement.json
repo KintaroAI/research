@@ -1,0 +1,53 @@
+{
+  "id": "subword-placement",
+  "plan": "llm-fundamentals/tasks/00341-subword-placement.md",
+  "plan_sha256": "6e9ed9be1b8f20f8b69b374440227910c3c110434e23a4bccfff257b0c2fee1b",
+  "setup": "Compare token rows, raw recursive messages and search projections for 64 nouns in the F350 hierarchy.",
+  "claim": "Does one shared copying tree form branches organized by word category?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49152,
+      "reason": "Match original substitutions and both sets of word positions."
+    },
+    {
+      "metric": "errors",
+      "group": "models",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Verify the F340 models including both heads."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "originals",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5376,
+      "reason": "Require F340 raw keys, reads and projections before scoring."
+    },
+    {
+      "metric": "errors",
+      "group": "earlier",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce F350 and F351 hierarchy controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check linkage, votes and decision thresholds."
+    }
+  ]
+}

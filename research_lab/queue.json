@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-placement",
+    "track": "integration",
+    "title": "Does one shared copying tree form branches organized by word category?",
+    "hypothesis": "Test matched category structure at the table, stored message and head of seven F340 models.",
+    "test": "Compare token rows, raw recursive messages and search projections for 64 nouns in the F350 hierarchy.",
+    "prerequisite": "Replay F350, verify F340 raw and projected messages and verify F351 neutral passages.",
+    "stop": "Recover the category on 37.5 percent with 95 percent intact reads and strong tree purity.",
+    "cost": "GPU0 frozen inference plus CPU audit",
+    "evidence": [
+      "F340",
+      "F350",
+      "F351"
+    ]
+  },
+  {
     "id": "subword-storybank",
     "track": "integration",
     "title": "Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing?",

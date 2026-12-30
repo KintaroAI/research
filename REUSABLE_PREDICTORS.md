@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F353](llm-fundamentals/00353-subword-placement/README.md) · Does one shared copying tree form branches organized by word category?
+
 [F352](llm-fundamentals/00352-subword-storybank/README.md) · Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

@@ -2351,6 +2351,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F351] replaced the target noun with “thing” in all 1,536 excerpts. Grouping 24 occurrences by original word yielded 43/64 related neighbors and 52.03% purity using [F326] binary outputs. Plain surrounding word counts reached 48/64 and 61.07%. Input table rows alone found 28/64. Context and individual words both carry structure.
 
+[F353] will test matched category structure at the table, stored message and head of seven F340 models.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4599,7 +4601,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **996 numbered reports**. The 451 recent records include replications,
+As of 2026-12-30 the toolbox links all **997 numbered reports**. The 452 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4607,7 +4609,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 353 | [F22]–[F352] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 354 | [F22]–[F353] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5126,6 +5128,7 @@ Run `./research check` after editing.
 [F350]: llm-fundamentals/00350-subword-grouping/README.md
 [F351]: llm-fundamentals/00351-subword-origin/README.md
 [F352]: llm-fundamentals/00352-subword-storybank/README.md
+[F353]: llm-fundamentals/00353-subword-placement/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
