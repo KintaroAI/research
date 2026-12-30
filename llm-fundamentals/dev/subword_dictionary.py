@@ -76,6 +76,11 @@ def check(model,val):
     abc = transmit(model,levels[-1])
     xx = model.lookup(model.chunks(),torch.as_tensor(metrics.unpack(abc),device='cuda'))
     assert torch.equal(xx,y) and model.queries.grad.norm()>0
+    # The autograd check above owns default-stream gradient accumulators.
+    # Use an independent copy for the CUDA graph, as for the scalar control.
+    clone = root.Dictionary(model.policy)
+    clone.load_state_dict(model.state_dict())
+    model = clone.cuda()
     start = vector(model)
     step = Step(model,ids,objective)
     assert torch.equal(start,vector(model))
