@@ -1,0 +1,117 @@
+{
+  "id": "subword-lexicon",
+  "plan": "llm-fundamentals/tasks/00314-subword-lexicon.md",
+  "plan_sha256": "cfe8c7f1fcc651e565d7d5fa204ddc06327ac8edd06086961a82f49e05217eb5",
+  "setup": "F299 batches with common CPU vocabulary, F313 markers in the F310 galleries and saved Both returns.",
+  "claim": "Can literal intersections transfer across words and approach the performance of simple counts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind the six prior records and all referenced bytes."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Original F299 pairs and no true partners left by rotation."
+    },
+    {
+      "metric": "errors",
+      "group": "ordering",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Full eight-pass schedule."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Balanced markers and no original training matches."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Pack and recover the privileged address in both directions."
+    },
+    {
+      "metric": "errors",
+      "group": "displace",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Move target markers and reject the old category."
+    },
+    {
+      "metric": "errors",
+      "group": "tied",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Neutral oracle must tie fully."
+    },
+    {
+      "metric": "errors",
+      "group": "separated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Drop shared tokens, retain all markers and at least five IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Learn and read a synthetic association, check updates and hard scores."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Exercise all nine-bit symbols and malformed inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check earlier search rates and copied text."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Leave two words out from each group."
+    },
+    {
+      "metric": "errors",
+      "group": "terms",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Known positives, competitors, multiplicity and ties."
+    }
+  ]
+}
