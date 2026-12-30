@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F352](llm-fundamentals/00352-subword-storybank/README.md) · Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F351](llm-fundamentals/00351-subword-origin/README.md) · Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%.
 

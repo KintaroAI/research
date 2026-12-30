@@ -1,0 +1,109 @@
+{
+  "id": "subword-storybank",
+  "plan": "llm-fundamentals/tasks/00340-subword-storybank.md",
+  "plan_sha256": "eca70861003ba37c2dab8bcb1a478387c2229ff81ea64f642a31f43c5023d5be",
+  "setup": "Apply the F339 search tree to F348 Gap32 sign keys. Price four finalists and use the earlier passage only if it improves prediction of the observed suffix.",
+  "claim": "Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify F348, the reader, learned key encoder and code identities."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify all separate pilot records and query positions."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Bind all report stories and both assignment sizes to the F348 panel."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Require precisely one available and one missing source per query at both sizes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require Located to beat Suffix by 0.02 bits or more on pilot queries."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F348 feature bytes and reader outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check an exhaustive-width pilot tree against direct ranking."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Verify an altered query changes a known-good self search."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require anonymous retrieval to survive permutations of unrelated queries."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Bound actual branch and leaf comparisons in the pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "refusal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Recompute observed price, refusal and fallback on actual inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check ties and all primary decision thresholds."
+    }
+  ]
+}

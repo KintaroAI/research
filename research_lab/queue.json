@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-storybank",
+    "track": "integration",
+    "title": "Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing?",
+    "hypothesis": "Compare bounded search and reranking with full lookup on interrupted stories.",
+    "test": "Apply the F339 search tree to F348 Gap32 sign keys. Price four finalists and use the earlier passage only if it improves prediction of the observed suffix.",
+    "prerequisite": "Match F348 and test the assigned queries with and without the source available.",
+    "stop": "Check reader loss and true passage recall under the declared search budget.",
+    "cost": "GPU1 and CPU, frozen inference",
+    "evidence": [
+      "F348",
+      "F339",
+      "F342"
+    ]
+  },
+  {
     "id": "subword-votes",
     "track": "integration",
     "title": "Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?",

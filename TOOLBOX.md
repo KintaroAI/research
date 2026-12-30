@@ -2533,6 +2533,8 @@ per target than the selected two read via Eight.
 
 [F349] will test whether archived continuations can improve frozen next-token probabilities without prompting.
 
+[F352] will compare bounded search and reranking with full lookup on interrupted stories.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4597,7 +4599,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **995 numbered reports**. The 450 recent records include replications,
+As of 2026-12-30 the toolbox links all **996 numbered reports**. The 451 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4605,7 +4607,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 352 | [F22]–[F351] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 353 | [F22]–[F352] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5123,6 +5125,7 @@ Run `./research check` after editing.
 [F349]: llm-fundamentals/00349-subword-votes/README.md
 [F350]: llm-fundamentals/00350-subword-grouping/README.md
 [F351]: llm-fundamentals/00351-subword-origin/README.md
+[F352]: llm-fundamentals/00352-subword-storybank/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
