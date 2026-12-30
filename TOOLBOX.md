@@ -2584,6 +2584,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F428] will cross two language models and compare their pooled embeddings to Split.
+
 [F424] will isolate the embedding table and the last literal ID across two-position messages.
 
 [F418] found a forecast-trained tree saved .1673 bits per subword over copying when read by a separate frozen Transformer. With no target ID in the source it saved .1512. A mean of 15 reader embeddings plus the last one separately beat even the strongest tree by .4055.
@@ -4752,7 +4754,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1071 numbered reports**. The 526 recent records include replications,
+As of 2026-12-30 the toolbox links all **1072 numbered reports**. The 527 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4760,7 +4762,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 428 | [F22]–[F427] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 429 | [F22]–[F428] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5354,6 +5356,7 @@ Run `./research check` after editing.
 [F425]: llm-fundamentals/00425-subword-indirect/README.md
 [F426]: llm-fundamentals/00426-subword-indexbatch/README.md
 [F427]: llm-fundamentals/00427-recsa-local/README.md
+[F428]: llm-fundamentals/00428-subword-peer/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

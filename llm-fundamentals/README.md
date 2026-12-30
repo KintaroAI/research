@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 428 experiments listed. [F00421](00421-subword-timeread/README.md). Among 384 older paired names, following chronological neighbors after similarity search won 71 against 5 with unrelated context. A second time tree reached 74 with no clear gain.
+**State (2026-12-30)** · 429 experiments listed. [F00421](00421-subword-timeread/README.md). Among 384 older paired names, following chronological neighbors after similarity search won 71 against 5 with unrelated context. A second time tree reached 74 with no clear gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -602,6 +602,7 @@ pip install torch numpy
 | [00425-subword-indirect](./00425-subword-indirect/) | Planned | Can refreshing the index restore indirect retrieval and improve next-word prediction after two writer changes? |
 | [00426-subword-indexbatch](./00426-subword-indexbatch/) | Planned | Can batching preserve all Grouped predictions at a quarter of construction time and half of total time? |
 | [00427-recsa-local](./00427-recsa-local/) | Planned | Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins? |
+| [00428-subword-peer](./00428-subword-peer/) | Planned | A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

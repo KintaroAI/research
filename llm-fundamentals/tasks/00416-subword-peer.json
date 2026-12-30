@@ -1,0 +1,117 @@
+{
+  "id": "subword-peer",
+  "plan": "llm-fundamentals/tasks/00416-subword-peer.md",
+  "plan_sha256": "cf3509abf47d7ed66f90abe0f807bfe6803db6c1411dd62d488b319c4e86eb87",
+  "setup": "Train a separate language model on the same schedule and cross the summary source and recipient.",
+  "claim": "A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Reuse F379 training windows and four passes."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Read distinct aligned records in report order."
+    },
+    {
+      "metric": "errors",
+      "group": "exclusive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Test stories with no IDs shared across the join."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4000,
+      "reason": "Compare donors with identical final two IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "endings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Retain enough distinct ending groups for paired analysis."
+    },
+    {
+      "metric": "errors",
+      "group": "absent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16000,
+      "reason": "Exclude targets seen in either source on the matched exchanges."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce F418 Pool readout and bind F424."
+    },
+    {
+      "metric": "errors",
+      "group": "start",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Distinct model initializations with tied projections."
+    },
+    {
+      "metric": "errors",
+      "group": "update",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Disposable language update changes only the intended model."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48421,
+      "reason": "Same sequence order and learning rates as F258."
+    },
+    {
+      "metric": "errors",
+      "group": "logits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Check analytic costs and prediction alignment."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Future targets cannot change the first forecast."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Separate pass, point miss and interval miss."
+    }
+  ]
+}
