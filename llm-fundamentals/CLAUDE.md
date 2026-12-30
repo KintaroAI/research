@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00306 · The 48-byte key worked through different dictionary entries. Equal IDs alone got 26.12% versus 50.30% full and 25.07% scrambled. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00307 · Opening one root into four predicted snippets preserved family search at 50.31%. Early branch choice dropped it to 44.16%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -392,6 +392,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F303](00303-subword-samepacket/README.md) measures address and exact text from one saved packet on natural stories.
 
 [F306](00306-subword-symbols/README.md) decomposes discrete search by literal overlap and dictionary vectors.
+
+[F307](00307-subword-descent/README.md) tests early and late branching after merging four candidate snippets into one packet.
 
 ## Build & Test Commands
 

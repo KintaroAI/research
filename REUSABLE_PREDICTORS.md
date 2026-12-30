@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F308](llm-fundamentals/00308-subword-second/README.md) · Does the first score gap identify enough worthwhile second reads to beat equal-work random openings?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F306](llm-fundamentals/00306-subword-symbols/README.md) · Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words.
+[F307](llm-fundamentals/00307-subword-descent/README.md) · One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%.
 
-Test branch descent from one stored message in F307. Keep F299 raw adjacency, F304 compact roots and F305 long-run fidelity separate.
+F308 tests uncertainty and second reads. F299 checks meaning from unsorted adjacent text. F305 tests repeated copies.
 
 Open work in `/tmp/subtree-1230`
 
 [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
 [F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md)
-[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F307](llm-fundamentals/00307-subword-descent/README.md)
+[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F308](llm-fundamentals/00308-subword-second/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

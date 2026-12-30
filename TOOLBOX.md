@@ -2325,7 +2325,11 @@ Keep exact symbol matches while permuting each field dictionary.
 The 48-byte Synopsis address fell from 50.30% to 25.07%. Zeroing
 all equal-field cosine contributions retained 50.30%.
 
-[F307] will recover neighbors by descending into one merged root, with early or late branch choice.
+[F307] **Search generated descendants.** Pack all four possible
+answers into one root. Predict and compare all four children.
+Related animal lookup held at 50.31%, but exact returns fell
+from 44.64% to 31.72%. Choosing a half first lost 6.15 points
+of address accuracy.
 
 [F308] will test whether a small gap between branches predicts when another expansion helps.
 
