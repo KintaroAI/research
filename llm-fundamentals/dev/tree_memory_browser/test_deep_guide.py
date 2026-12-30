@@ -192,6 +192,17 @@ class Checks(unittest.TestCase):
         self.assertEqual(data['models']['F279']['counts'][5][0],93379)
         self.assertEqual(data['models']['F279']['counts'][5][1],0)
         self.assertEqual(data['models']['F279']['counts'][4][1],2)
+        self.assertIn('packed',doc.ids)
+        self.assertEqual(data['storage']['source'],g.F357_SHA)
+        self.assertEqual(len(data['storage']['rows']),16)
+        self.assertEqual(data['storage']['short'],g.F367_SHA)
+        self.assertEqual(len(data['storage']['effects']),2)
+        self.assertIn('shorter',doc.ids)
+        for item in data['storage']['rows'].values():
+            predicted = recover(truth,item['edits'])
+            self.assertLess(predicted.max(),10000)
+            self.assertEqual(int((predicted==truth).sum()),item['correct'])
+            self.assertEqual(int((predicted==truth).all(1).sum()),item['whole'])
         for model,records in data['models'].items():
             for width,counts,packed in zip(g.SIZES,records['counts'],records['edits'],strict=True):
                 pred = recover(truth,packed)

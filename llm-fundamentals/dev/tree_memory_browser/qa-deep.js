@@ -65,8 +65,8 @@ async function inspect(page){
   };
   assert.deepEqual(await data(),['Plain','Random',5,0,0]);
   if(await by('budget').count()){
-    assert.equal(await by('budget').locator('table').count(),5);
-    assert.equal(await by('budget').locator('tbody tr').count(),22);
+    assert.equal(await by('budget').locator('table').count(),7);
+    assert.equal(await by('budget').locator('tbody tr').count(),27);
     assert.match(await text('budget'),/91\.68%/);
     await by('long').locator('summary').click();
     assert.equal(await by('long').locator('table').first().isVisible(),true);
@@ -76,6 +76,34 @@ async function inspect(page){
     assert.equal(await by('trajectory').locator('table').isVisible(),true);
     await layout(page);
     await by('trajectory').locator('summary').click();
+  }
+  if(await by('packed').count()){
+    await by('rounds').locator('summary').click();
+    await layout(page);
+    assert.equal(await by('rounds').locator('tbody tr').count(),3);
+    await by('rounds').locator('summary').click();
+    await by('packed-prev').click();
+    assert.equal(await text('packed-index'),'512 of 512');
+    await by('packed-next').click();
+    assert.equal(await text('packed-index'),'1 of 512');
+    await by('packed-next').click();
+    assert.equal(await text('packed-index'),'2 of 512');
+    const keys=await by('packed-choice').locator('option').evaluateAll(list=>list.map(x=>x.value));
+    assert.equal(keys.length,16);
+    for(const [i,key] of keys.entries()){
+      await by('packed-choice').selectOption(key);
+      await by('packed-chunk').selectOption({index:i%4});
+      const score=await page.evaluate(([k,part])=>{
+        const first=256+part*64, ids=unpack(source.storage.rows[k].edits);
+        const x=truth.slice(first,first+64), y=ids.slice(first,first+64);
+        const join=row=>Array.from(row,t=>pieces[t]).join('');
+        return [join(x),join(y),x.filter((t,j)=>t!==y[j]).length];
+      },[key,i%4]);
+      assert.equal(await text('packed-in'),score[0]);
+      assert.equal(await text('packed-out'),score[1]);
+      assert.equal(await by('packed-out').locator('.miss').count(),score[2]);
+      await layout(page);
+    }
   }
   if(await by('multi').count()){
     await by('multi').click();

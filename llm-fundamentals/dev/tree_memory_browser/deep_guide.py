@@ -1,4 +1,4 @@
-"""Build the offline F324, F335, F343 and F346 guide from published numeric evidence.
+"""Build the offline F324, F335, F343, F346, F357 and F367 guide from published numeric evidence.
 
 python -B deep_guide.py --data ~/data/research -o deep.html
 
@@ -187,6 +187,158 @@ def practice(base,truth,first):
     return dict(source=F346_SHA,rows=output)
 
 
+F357_SHA = '9f98133bb25319d7cbb1b98e4b6a68e6732498313f7c6fca1544e1ddfed2f511'
+FITS = {'Three':'3 bits','Control':'FP16','Four':'4 bits'}
+POLICIES = {f'{k}{b}':f'Train {label} · read '+('FP16' if b==16 else f'{b} bits')
+            for k,label in FITS.items() for b in (3,4,16)}
+POLICIES.update(Hybrid='Hybrid · F280',Learned='Dictionary · F319')
+F367_SHA = '51a486cf6ee6ae4128475c7e411995b04b658e16df8a615d9275416e66a7a5ec'
+SHORT = {'Hybrid-Hybrid':'Hybrid · F367', 'Two-Two':'Two bits · F367',
+         'Hybrid-Two':'Train Hybrid · read 2 bits · F367',
+         'Two-Hybrid':'Train 2 bits · read Hybrid · F367', 'F270-Two':'Two bits · F270'}
+
+
+def storage(base,truth,first):
+    """Compare actual F357 file lengths and full predictions, including the four-root baselines."""
+    folder = base/'exp_00357/001_bitdepth'
+    scores,settings = read(folder,F357_SHA)
+    require(settings['f324']==F324_SHA and settings['f343']==F343_SHA,'F357 writer mismatch')
+    require(settings['f257']==PINS[257],'F357 corpus mismatch')
+    phase = scores['training']
+    require(set(phase)==set(FITS) and all(row['reason']=='complete' and row['steps']==30000
+                                         for row in phase.values()),'Incomplete F357')
+    totals = scores['literal']['bytes']
+    frames = np.asarray(scores['literal']['sizes'])
+    require(frames.shape==(ROWS,2) and scores['literal']['book']==VOCAB,'F357 codebook')
+    require(totals['literal']==ROWS*448 and totals['deflate']==frames[:,1].sum()
+            and totals['huffman']==frames[:,0].sum()+VOCAB,'F357 framing')
+    for key,size in totals.items():
+        file = key+'.bin'
+        path = checked(folder/file,scores['raw'][file])
+        require(path.stat().st_size==size,'F357 length')
+    rows = readouts(folder,scores,POLICIES,'F357',truth,first)
+    second = base/'exp_00367/001_shortbits'
+    earlier,cfg = read(second,F367_SHA)
+    require(cfg['f357']==F357_SHA and cfg['draws']==settings['draws'],'F367 provenance')
+    require(earlier['decision']!='inconclusive','F367 stopped')
+    require(earlier['training']['Hybrid']['steps']==earlier['training']['Two']['steps']==30000,'F367 fits')
+    rows.update(readouts(second,earlier,SHORT,'F367',truth,first))
+    effects = {}
+    for new,old in [('Hybrid-Hybrid','Three3'),('Two-Two','Four4')]:
+        require(rows[new]['size']==rows[old]['size'],'F367 byte mismatch')
+        change = (rows[new]['correct']-rows[old]['correct'])/(ROWS*WIDTH)
+        measured = earlier['paired'][new+'/'+old]
+        require(change==measured['estimate'],'F367 difference')
+        effects[new] = measured
+    return dict(source=F357_SHA,short=F367_SHA,totals=totals,frames=frames.tolist(),rows=rows,effects=effects)
+
+
+def readouts(folder,scores,group,label,truth,first):
+    rows = {}
+    require(set(scores['arms'])==set(group),label+' all readers')
+    for key in group:
+        stats = scores['arms'][key]
+        path = checked(folder/(key+'.npz'),scores['raw'][key+'.npz'])
+        wire = checked(folder/(key+'.bin'),scores['raw'][key+'.bin'])
+        with np.load(path,allow_pickle=False) as data:
+            require(data['wire'].tobytes()==wire.read_bytes(),label+' saved bytes')
+            pred = ids(data['pred'].reshape(ROWS,WIDTH),truth.shape)
+            hit = pred==truth
+            require(hit.mean()==stats['acc'] and hit.ravel()[first].sum()==stats['first'],label+' readback')
+            require(hit.all(1).sum()==stats['whole'],label+' exact')
+            require(np.array_equal(np.roll(pred,256,axis=0),data['donor'].reshape(ROWS,WIDTH)),label+' donor')
+            require(wire.stat().st_size==stats['bytes']*ROWS and
+                    stats['total']==wire.stat().st_size+stats['weights'],label+' total size')
+            rows[key] = dict(size=stats['bytes'],weights=stats['weights'],first=stats['first'],
+                             correct=int(hit.sum()),whole=stats['whole'],edits=edits(truth,pred))
+    return rows
+
+
+def packed(stats):
+    require(stats['source']==F357_SHA,'Unexpected F357 digest')
+    require(stats['short']==F367_SHA,'Unexpected F367 digest')
+    records = stats['rows']
+    def percent(key):
+        return f'{100*records[key]["correct"]/(WIDTH*ROWS):.2f}%'
+    rows = []
+    for name in ('Three','Four','Control'):
+        cells = ''.join(f'<td>{percent(name+str(b))}</td>' for b in (3,4,16))
+        rows.append(f'<tr><th scope="row">{FITS[name]}</th>{cells}</tr>')
+    totals = stats['totals']
+    huff = totals['huffman']/ROWS
+    labels = [('Huffman',huff,'Exact'),('3 bits × 128',384,percent('Three3')),
+              ('F367 Hybrid',384,percent('Hybrid-Hybrid')),('F280 Hybrid',384,percent('Hybrid')),
+              ('F319 Dictionary',384,percent('Learned')),
+              ('Deflate',totals['deflate']/ROWS,'Exact'),('Packed IDs',448,'Exact')]
+    storage = []
+    for label,cost,rate in labels:
+        size = f'{cost:.1f}' if cost%1 else str(int(cost))
+        bar = f'<i style="width:{cost/448*100:.3f}%"></i>'
+        ink = 'lossless' if rate=='Exact' else 'lossy'
+        storage.append(f'<li class="{ink}"><b>{label}</b><span>{bar}</span><b>{size} B</b><b>{rate}</b></li>')
+    original = records['Three3']
+    comparisons = []
+    for a,b in [('Hybrid-Hybrid','Three3'),('Two-Two','Four4')]:
+        change = stats['effects'][a]
+        low,high = change['ci95']
+        comparisons.append(f'<tr><th scope="row">{records[a]["size"]} B</th><td>{percent(b)}</td>'
+                           f'<td>{percent(a)}</td><td>{signed(change["estimate"])}'
+                           f'<small>{signed(low)} to {signed(high)}</small></td></tr>')
+    options = ''.join('<option value="'+k+'">'+v+'</option>' for k,v in {**POLICIES,**SHORT}.items())
+    return f"""<div id="packed">
+      <div class="tag">F357 &nbsp; / &nbsp; Two roots of 128 subwords</div>
+      <h3>What fits beneath 448 bytes?</h3>
+      <p>The original 256 subwords take 448 bytes as packed IDs. Cutting the learned messages
+      to 384 bytes recovered <b>{percent('Three3')}</b> and left <b>{original['whole']} of 512</b>
+      passages intact. With a shared table of code lengths, a lossless Huffman code
+      stored the same passages in <b>{huff:.1f} bytes each</b> on average.</p>
+      <ul class="prices">{''.join(storage)}</ul>
+      <p class="small">All entries cover 256 subwords. Three bits stores two roots of 128,
+      Hybrid and Dictionary four roots of 64. The lossless methods include stream headers or
+      shared tables and lengths as needed. These prices exclude model files. The three-bit
+      writer and reader share a file of {original['weights']:,} bytes.</p>
+      <details id="rounds"><summary>Change training precision or reading precision</summary>
+        <p>Start all three fits from F324 Random. Continue with 30,000 matching batches including
+        eight random replacements per 64 subwords. Read out new short messages at each precision.
+        FP16 stores 2,048 bytes per passage, four bits 512 and three bits 384.</p>
+        <table><thead><tr><th>Training</th><th>3-bit read</th><th>4-bit read</th><th>FP16 read</th></tr></thead>
+        <tbody>{''.join(rows)}</tbody></table>
+      </details>
+      <div id="shorter">
+        <div class="tag">F367 &nbsp; / &nbsp; Matching the byte budget</div>
+        <h3>Keep four shorter messages or two longer ones?</h3>
+        <p>Both designs saw the same batches in the same order. Splitting 256 subwords into
+        four messages trades one fewer expansion step for twice as many saved vectors.
+        To keep storage equal, each component now receives half the bits on average.</p>
+        <table><thead><tr><th>Cost</th><th>2 × 128</th><th>4 × 64</th><th>Change</th></tr></thead>
+        <tbody>{''.join(comparisons)}</tbody></table>
+        <p class="small">Change shows percentage points with a paired 95% interval.
+        At 384 bytes the shorter writer alternates one and two bits per component.
+        At 512 bytes it uses two bits each. F280, F319 and F270 are earlier comparisons with
+        different training. The menu below also lets you change readout precision.</p>
+      </div>
+      <div id="receipts" hidden>
+        <div class="receipt-top"><h3>Read a stored passage</h3>
+        <div><button id="packed-prev" type="button" aria-label="Previous saved passage">←</button>
+        <span id="packed-index"></span>
+        <button id="packed-next" type="button" aria-label="Next saved passage">→</button></div></div>
+        <div class="receipt-options"><label>Writer and reader
+          <select id="packed-choice">{options}</select></label>
+          <label>64-subword excerpt<select id="packed-chunk"><option>1–64</option><option>65–128</option>
+          <option>129–192</option><option>193–256</option></select></label>
+        </div>
+        <p id="packed-cost" aria-live="polite"></p>
+        <div class="texts">
+          <article><h3>Original<span id="packed-original"></span></h3><div class="text" id="packed-in"></div></article>
+          <article><h3>Readback<span id="packed-errors"></span></h3><div class="text" id="packed-out"></div></article>
+        </div>
+        <p class="small">Underlines mark changed subwords. Hover for the original ID and the readout.
+        Arrow buttons move through all 512 passages independently of the filters above.
+        Per-passage Huffman lengths exclude the shared 10,000-byte codebook.</p>
+      </div>
+    </div>"""
+
+
 def collect(data,pin,experiment=None,follow=None):
     base = Path(data).expanduser()
     if base.name!='llm-fundamentals' and not (base/'exp_00257').is_dir():
@@ -241,6 +393,7 @@ def collect(data,pin,experiment=None,follow=None):
         output['follow'] = dict(source=F335_SHA,leaf=leaf,**results335)
         output['budget'] = costs(base,output['source'],stream)
         output['practice'] = practice(base,truth,first)
+        output['storage'] = storage(base,truth,first)
     return output
 
 
@@ -565,6 +718,37 @@ table{width:100%;border-collapse:collapse}
 #budget .primary{background:#e7f1eb;font-weight:720}
 #budget details{margin-top:.85rem}
 #budget summary{padding:.22rem 0}
+#packed{margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--rule)}
+#shorter{border-top:1px solid var(--rule);padding-top:1.25rem;margin-top:1.8rem}
+#shorter small{display:block;font-size:.85em;line-height:1.35;color:var(--muted)}
+#packed>h3,#packed .receipt-top h3,#shorter h3{font-size:clamp(1.2rem,2.4vw,1.65rem);margin:.6rem 0}
+#packed table{table-layout:fixed}
+#packed tr>*:first-child{text-align:left}
+#packed td:nth-last-child(-n+2){width:auto}
+#packed select{display:block;margin-top:.35rem;width:100%;max-width:26rem}
+#packed .prices{padding:1.1rem;list-style:none;background:var(--paper);border:1px solid var(--rule)}
+#packed .prices li{display:grid;grid-template-columns:10rem 1fr 5.8rem 5.1rem;align-items:center;gap:.65rem;font-size:.95rem}
+#packed .prices li+li{margin-top:.85rem}
+#packed .prices span{display:block;background:#e8efed;border-right:1px solid #718879}
+#packed .prices i{display:block;background:var(--blues);height:.8rem}
+#packed .prices .lossless i{background:var(--greens)}
+#packed .prices b{font-weight:540}
+#packed .prices .lossless b:last-child{color:var(--sea)}
+#packed .prices b:not(:first-child){text-align:right;font-family:var(--mono);font-size:.9rem}
+#receipts{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+#packed .text span{cursor:help}
+.receipt-top,.receipt-options,.receipt-top div{display:flex;justify-content:space-between;
+ align-items:center;gap:.6rem;flex-wrap:wrap}
+.receipt-options{justify-content:flex-start;gap:.85rem 1.8rem;margin-top:1.2rem}
+#packed-index,#packed-cost{font-size:.89rem}
+@media(max-width:640px){
+ #packed .prices li{grid-template-columns:1fr 4.45rem 4.1rem;gap:.4rem;font-size:.8rem}
+ #packed .prices span{grid-column:1 / -1;grid-row:2}
+ #packed .prices b:not(:first-child){font-size:.77rem}
+ #packed .prices{padding:.85rem}
+ .receipt-options label{width:100%}
+ #packed th,#packed td{padding:.5rem .1rem}
+}
 #practice{margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--rule)}
 #practice h3{font-size:clamp(1.2rem,2.4vw,1.65rem)}
 #practice td:nth-last-child(-n+2){width:auto}
@@ -967,6 +1151,48 @@ $('workspace').addEventListener('click',e=>{
   const word=e.target.closest('[data-pos]');
   if(word){state.pos=Number(word.dataset.pos);detail()}
 });
+function prices(){
+  if(!$('receipts')) return;
+  const stored=source.storage, menu=$('packed-choice'), chunk=$('packed-chunk');
+  const cache={};
+  let current=0;
+  function display(){
+    const key=menu.value, item=stored.rows[key], here=current*256;
+    if(!cache[key]) cache[key]=unpack(item.edits);
+    const found=cache[key];
+    const first=here+chunk.selectedIndex*64;
+    const inline=$('packed-in'), output=$('packed-out');
+    inline.replaceChildren();
+    output.replaceChildren();
+    let missed=0,total=0;
+    for(let i=here;i<here+256;i++){
+      const known=truth[i], read=found[i];
+      total+=Number(known!==read);
+      if(i<first||i>=first+64) continue;
+      const changed=known!==read;
+      missed+=Number(changed);
+      for(const [id,node] of [[known,inline],[read,output]]){
+        const token=document.createElement('span');
+        token.textContent=pieces[id];
+        token.title='Position '+(i-here+1)+' · '+nameOf(known)+' ('+known+') → '+nameOf(read)+' ('+read+')';
+        if(changed) token.className='miss';
+        node.append(token);
+      }
+    }
+    const [huffman,deflate]=stored.frames[current];
+    set('packed-cost',item.size.toLocaleString('en-US')+' bytes for all 256 subwords · '+(256-total)+
+      ' correct · Huffman '+huffman+' bytes · Deflate '+deflate+' bytes');
+    set('packed-index',(current+1)+' of 512');
+    set('packed-original','64 subwords');
+    set('packed-errors',missed===1?'1 change':missed+' changes');
+  }
+  menu.onchange=chunk.onchange=display;
+  $('packed-prev').onclick=()=>{current=(current+511)%512;display()};
+  $('packed-next').onclick=()=>{current=(current+1)%512;display()};
+  display();
+  $('receipts').hidden=false;
+}
+prices();
 init();
 drawTable();
 selectRow(0);
@@ -1101,6 +1327,11 @@ def html(data):
         if 'practice' in data:
             budget = budget.replace('</section>',learned(data['practice'])+'</section>')
             pin2 += '<p>F346 verified result SHA-256</p><code>'+escape(data['practice']['source'])+'</code>'
+        if 'storage' in data:
+            budget = budget.replace('</section>',packed(data['storage'])+'</section>')
+            study += ' + F346 + F357 + F367'
+            pin2 += '<p>F357 verified result SHA-256</p><code>'+escape(data['storage']['source'])+'</code>'
+            pin2 += '<p>F367 verified result SHA-256</p><code>'+escape(data['storage']['short'])+'</code>'
         link = '<a href="#budget">Storage</a>'
         last = '04'
         pin2 += '<p>F343 verified result SHA-256</p><code>'+escape(data['budget']['source'])+'</code>'
