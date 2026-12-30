@@ -1,0 +1,53 @@
+{
+  "id": "bridge-blend",
+  "plan": "llm-fundamentals/tasks/00214-bridge-blend.md",
+  "plan_sha256": "b7350f16facd8506cfd6938631423517db4d00660bda1ce5eb2afb80c54aac26",
+  "setup": "Mix F225 Base with 10% Last4 per predicted byte. Check medium preservation, far recovery and a swapped-source control.",
+  "claim": "Can a small full-prefix contribution preserve the local answer?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce F225 traces and zero padding in both arms on both starts."
+    },
+    {
+      "metric": "min",
+      "group": "far",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Last4 and Dense have positive far counts on each start."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "endpoints",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exact Base and Last4 full-name scores."
+    },
+    {
+      "metric": "errors",
+      "group": "swap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Only the earlier source of Last4 changes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "hand",
+      "op": "<=",
+      "limit": 1e-12,
+      "min_count": 4,
+      "reason": "Explicit probability examples including padding."
+    }
+  ]
+}

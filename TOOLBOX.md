@@ -1826,6 +1826,8 @@ pairs, they lost 99 and 96 previously correct answers and gained
 only one and zero. Keep the original local answer as a separate
 control when deciding whether to use remote evidence.
 
+[F226] will check a fixed 10% contribution from full-prefix predictions to a local answer.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3910,7 +3912,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **869 numbered reports**. The 320 recent records include replications,
+As of 2026-12-29 the toolbox links all **870 numbered reports**. The 321 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3918,7 +3920,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 226 | [F22]–[F225] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 227 | [F22]–[F226] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4310,6 +4312,7 @@ Run `./research check` after editing.
 [F223]: llm-fundamentals/00223-fold-front/README.md
 [F224]: llm-fundamentals/00224-last-retry/README.md
 [F225]: llm-fundamentals/00225-bridge-retry/README.md
+[F226]: llm-fundamentals/00226-bridge-blend/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
