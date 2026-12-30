@@ -2231,6 +2231,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F357] will Fit three-bit 128-ID messages and compare two smaller-than-raw roots against four shallower packets.
 
+[F367] will test whether four 64-ID messages beat two 128-ID messages at equal cost on matching data.
+
 ### Reading messages after the writer changes
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.
@@ -4627,7 +4629,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1010 numbered reports**. The 465 recent records include replications,
+As of 2026-12-30 the toolbox links all **1011 numbered reports**. The 466 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4635,7 +4637,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 367 | [F22]–[F366] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 368 | [F22]–[F367] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5168,6 +5170,7 @@ Run `./research check` after editing.
 [F364]: llm-fundamentals/00364-subword-reencode/README.md
 [F365]: llm-fundamentals/00365-subword-prekeys/README.md
 [F366]: llm-fundamentals/00366-subword-distance/README.md
+[F367]: llm-fundamentals/00367-subword-shortbits/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

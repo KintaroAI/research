@@ -1,0 +1,109 @@
+{
+  "id": "subword-shortbits",
+  "plan": "llm-fundamentals/tasks/00355-subword-shortbits.md",
+  "plan_sha256": "dab2f63f70ca471bebcaabb38045b49f9a28404dd46997674074fb62ee9f4065",
+  "setup": "Truncate F324 Random at 64 instead of 128 and train through matched-budget 96- and 128-byte roots on F357 exact training draws.",
+  "claim": "Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets?",
+  "input": [
+    {
+      "group": "streams",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F257 and tokenizer."
+    },
+    {
+      "group": "finished",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "F357 negative with all fits complete."
+    },
+    {
+      "group": "schedule",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 240000,
+      "reason": "Same draws and learning rates."
+    },
+    {
+      "group": "report",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Distinct and aligned 256-ID passages."
+    },
+    {
+      "group": "common",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Top 100 positions."
+    },
+    {
+      "group": "tail",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Other positions."
+    },
+    {
+      "group": "types",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3930,
+      "reason": "First occurrence of every ID."
+    }
+  ],
+  "control": [
+    {
+      "group": "reference",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce F324, F280 and F270 packets and choices."
+    },
+    {
+      "group": "donor",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Erased source and donor swaps."
+    },
+    {
+      "group": "gradients",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Identity and through-tree gradients."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "wire",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Independent packet checks for both channel types."
+    },
+    {
+      "group": "update",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Optimizer state, zero and positive steps."
+    }
+  ]
+}

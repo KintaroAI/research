@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F367](llm-fundamentals/00367-subword-shortbits/README.md) · Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F363](llm-fundamentals/00363-subword-homographs/README.md) · Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107.
 
