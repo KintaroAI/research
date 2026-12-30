@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00291 · Learning a 96-byte dictionary improved by 0.55 percentage points over matched rounding, reaching 86.06% and 14/2,048 exact passages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00311 · Of 16,384 short test phrases, 7,637 occurred in training. G4 recovered 51.26% of absent phrases exactly and Mean recovered 96.91%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -398,6 +398,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F308](00308-subword-second/README.md) compares an uncertain early choice with always opening both halves and a matched lottery.
 
 [F291](00291-subword-dictionary/README.md) compares a fixed and trained dictionary against matched scalar rounding.
+
+[F311](00311-subword-recheck/README.md) recounts phrase reuse, slot swaps, changing answers, family variation and rare code overlaps.
 
 ## Build & Test Commands
 

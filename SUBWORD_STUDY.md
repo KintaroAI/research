@@ -121,3 +121,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F308](llm-fundamentals/00308-subword-second/README.md) · At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain.
 
 * [F291](llm-fundamentals/00291-subword-dictionary/README.md) · At 96 bytes Learned reached 86.06%, Fixed 85.57% and Hybrid 85.51%. Only 14/2,048 Learned passages survived intact.
+
+* [F311](llm-fundamentals/00311-subword-recheck/README.md) · G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions.

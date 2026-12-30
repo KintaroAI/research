@@ -12,23 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F312](llm-fundamentals/00312-subword-widerate/README.md) · Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap?
-
-[F311](llm-fundamentals/00311-subword-recheck/README.md) · Can independent counting reproduce the five previously observed patterns on the same open examples?
-
-[F310](llm-fundamentals/00310-subword-breadth/README.md) · Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel?
-
-[F309](llm-fundamentals/00309-subword-categories/README.md) · Can 768 fresh excerpts support eight-way cross-word comparisons under changed marker positions and disjoint content stems?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F291](llm-fundamentals/00291-subword-dictionary/README.md) · At 96 bytes Learned reached 86.06%, Fixed 85.57% and Hybrid 85.51%. Only 14/2,048 Learned passages survived intact.
+[F311](llm-fundamentals/00311-subword-recheck/README.md) · G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions.
 
-F298 checks all-edge hard messages. F299 learns from raw adjacency. F296 measures lost words and F304 tests joint access to a compact packet.
+Check prevention in F296, then compare F299 and F310 on the F309 open panel. Keep F312 as a discrete address test.
 
 Open work in `/tmp/subtree-1230`
 
 [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md)
 [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
+[F309](llm-fundamentals/00309-subword-categories/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

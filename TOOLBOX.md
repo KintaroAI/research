@@ -2343,7 +2343,10 @@ location advantage remained uncertain. Count extra comparisons.
 
 [F310] will measure generality on new word groups and distinguish search from reading.
 
-[F311] will reproduce five post hoc caveats on the frozen archives.
+[F311] **Split by phrase exposure.** Of 16,384 short test windows,
+46.61% occurred in training. Among absent phrases G4 scored
+51.26% exact and Mean 96.91%. The 64- and 256-ID passages
+had zero full matches. Count lost perfect answers alongside gains.
 
 [F312] will measure eight-way lexical retrieval from a short key, comparing learned fields with random signs and equal-symbol counts.
 
