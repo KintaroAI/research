@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F345](llm-fundamentals/00345-subword-twoside/README.md) · Can explicit two-sided training teach time order while retaining search and exact copying?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F344](llm-fundamentals/00344-subword-direction/README.md) · With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%.
 

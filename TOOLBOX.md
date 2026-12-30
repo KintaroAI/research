@@ -2343,6 +2343,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F344] asked for the past and future of the same passage. With equally near alternatives [F332] Mixed scored 50.70% and got both right 2.93% of the time, despite 84.79% against another record. Sibling did better at 54.99%. Keep the reversed request and both same-story neighbors.
 
+[F345] will contrast two true neighboring spans with reliable or randomized direction labels.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4583,7 +4585,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **988 numbered reports**. The 443 recent records include replications,
+As of 2026-12-30 the toolbox links all **989 numbered reports**. The 444 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4591,7 +4593,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 345 | [F22]–[F344] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 346 | [F22]–[F345] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5102,6 +5104,7 @@ Run `./research check` after editing.
 [F342]: llm-fundamentals/00342-subword-resume/README.md
 [F343]: llm-fundamentals/00343-subword-breadth/README.md
 [F344]: llm-fundamentals/00344-subword-direction/README.md
+[F345]: llm-fundamentals/00345-subword-twoside/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

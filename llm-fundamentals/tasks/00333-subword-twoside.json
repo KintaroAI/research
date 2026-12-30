@@ -1,0 +1,61 @@
+{
+  "id": "subword-twoside",
+  "plan": "llm-fundamentals/tasks/00333-subword-twoside.md",
+  "plan_sha256": "e92631ddde2f2cbcec087415af13f4c7197511182f6b5d491c9be15e37624424",
+  "setup": "Train on two real directions with correct or random assignment, holding the F332 objective and inputs fixed.",
+  "claim": "Can explicit two-sided training teach time order while retaining search and exact copying?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Bind F332 and F344 data and teacher controls."
+    },
+    {
+      "metric": "errors",
+      "group": "passages",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1348,
+      "reason": "Use the same window and seam exclusions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "teacher",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce Mixed and Sibling on frozen weights."
+    },
+    {
+      "metric": "errors",
+      "group": "coin",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Confirm fair and independent random bit schedule."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify reset, gradients, original loss and EMA."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "scenarios",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check synthetic direction cases and thresholds."
+    }
+  ]
+}
