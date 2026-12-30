@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 264 experiments listed. [F00260](00260-subword-events/README.md). Both continuous channels decoded all 4,216 transfers correctly. Nearest neighbors reversed the event on every changed name order.
+**State (2026-12-29)** · 265 experiments listed. [F00260](00260-subword-events/README.md). Both continuous channels decoded all 4,216 transfers correctly. Nearest neighbors reversed the event on every changed name order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -436,6 +436,7 @@ pip install torch numpy
 | [00261-subword-prior](./00261-subword-prior/) | Planned | Does a language-model start improve transfer-role similarity while keeping reconstruction? |
 | [00262-subword-bits](./00262-subword-bits/) | Planned | Can a change to encoding preserve useful content in exactly three bytes? |
 | [00263-subword-recursion](./00263-subword-recursion/) | Planned | Can a two-slot root recover its descendants through three binary merges? |
+| [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

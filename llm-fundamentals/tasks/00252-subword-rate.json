@@ -1,0 +1,77 @@
+{
+  "id": "subword-rate",
+  "plan": "llm-fundamentals/tasks/00252-subword-rate.md",
+  "plan_sha256": "5f1cce497313c30948797ae5fefcf9c2bd6902bc2d452ff0f365f0b512e44abd",
+  "setup": "Compare one, two and four code groups per slot with the same two 256-wide requests and the same dictionary parameter count.",
+  "claim": "Can a payload smaller than 16 bytes recover most complete eight-subword spans?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "F262 passes."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Reproduce the frozen 24-bit channel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "All symbols round trip."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Event scoring and role reversal controls."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Replays consume actual hard IDs."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "equal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Equal total parameter count."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Writer and all chunks receive gradients."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Exercise two rates with new inputs."
+    }
+  ]
+}

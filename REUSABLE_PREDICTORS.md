@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F264](llm-fundamentals/00264-subword-rate/README.md) · Can a payload smaller than 16 bytes recover most complete eight-subword spans?
+
 [F263](llm-fundamentals/00263-subword-recursion/README.md) · Can a two-slot root recover its descendants through three binary merges?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
