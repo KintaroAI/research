@@ -1,0 +1,31 @@
+# What can a tree of learned summaries remember?
+
+**Six-hour study, 29–30 December 2026 · 22:50–04:50 Chicago**
+· [Motivation](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors)
+· [Earlier tree](FOLD_STUDY.md)
+· [Previous recursive test](llm-fundamentals/00198-summary-recursive/README.md)
+
+## Goals
+
+Give one tied Transformer 10,000 subwords, two summary requests and
+a shared 4,096-entry internal alphabet, with text and symbol output
+ranges selected by task. Compare continuous vectors, hard symbol IDs
+and simple averaging. Distinguish fewer positions, fewer bits, useful
+context and meaning.
+
+1. Qualify the text path and its ability to use a changed name.
+2. Pack and unpack short spans without any other path to the source.
+   Measure how much a wrong message hurts.
+3. Merge ordered children and expand from the root. Score each depth
+   given true parents and after recursive expansion.
+4. Check for ignored slots, collapsed symbols, overloaded codes and
+   unused dimensions. Track whether symbols remain useful over training.
+5. Test close messages on unseen examples. Check meaning after decoding,
+   swapped roles, similar wording with different meaning and different
+   wording for the same event. Compare with word overlap and random matches.
+
+Use one or two starts. Decide from open probes. Keep the closed exam
+sealed. The previous byte reader and its 8K throughput apply to a different
+vocabulary. Recheck each baseline before drawing conclusions.
+
+## Findings

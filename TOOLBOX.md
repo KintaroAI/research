@@ -24,7 +24,7 @@ The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and 
 
 ## Find a tool
 
-149 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+150 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -2066,6 +2066,17 @@ the mean. Save half the difference and add or subtract on descent.
 With exact keys and 68 bytes per difference, Detail8 used 13.28%
 of the retired FP32 value bytes and matched all 512 Key4 pair
 decisions. Test deeper descents and streaming speed separately.
+
+### Packing subwords into learned summaries
+
+[Study](SUBWORD_STUDY.md) · [Design](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors)
+
+Start with the source text. Recheck names and distances after
+tokenization. Use a separate decoder invocation with no access to
+source tokens when testing what the summary carries. Compare the
+number of positions and the actual bits in the message separately.
+
+[F257] will verify the complete train-only subword conversion and text ID boundaries.
 
 ### Offline attention replay
 
@@ -4131,7 +4142,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **900 numbered reports**. The 351 recent records include replications,
+As of 2026-12-29 the toolbox links all **897 numbered reports**. The 352 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4139,7 +4150,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 257 | [F22]–[F256] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 258 | [F22]–[F257] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4562,6 +4573,7 @@ Run `./research check` after editing.
 [F254]: llm-fundamentals/00254-path-learn/README.md
 [F255]: llm-fundamentals/00255-path-values/README.md
 [F256]: llm-fundamentals/00256-path-detail/README.md
+[F257]: llm-fundamentals/00257-subword-corpus/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -12,6 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F257](llm-fundamentals/00257-subword-corpus/README.md) · Can 10,000 text IDs preserve every byte of all three open streams and halve the number of positions?
+
+**In progress · [Subword tree](SUBWORD_STUDY.md) through 04:50 Chicago
+on 30 December.** Use a tied 10,000 + 2 + 4,096 table. Qualify tokenization
+and paired-name recall, then compare mean, continuous and hard discrete
+messages. Test recursive unpacking, collapse, and meaning after decoding.
+Temporary work is in `/tmp/subtree-1230`. Keep the closed exam sealed.
+
+## Context for the subword study
+
 **29 December · [Fold and tree study complete](FOLD_STUDY.md)** · [Explore the paths](/home/user/data/research/2026-12-29-fold/index.html)
 · [Recheck the saved results](FOLD_STUDY.md#reproduction).
 [F248](llm-fundamentals/00248-path-deploy/README.md) is the 8K reference.

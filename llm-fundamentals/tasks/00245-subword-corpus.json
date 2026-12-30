@@ -1,0 +1,61 @@
+{
+  "id": "subword-corpus",
+  "plan": "llm-fundamentals/tasks/00245-subword-corpus.md",
+  "plan_sha256": "226e7b52f04814d7c3871c9b0277ed67e3bdd420dd6814278af3d925e7b9ae63",
+  "setup": "ByteLevel BPE on 16 MiB of open F146 training text. Verify the saved IDs on every split.",
+  "claim": "Can 10,000 text IDs preserve every byte of all three open streams and halve the number of positions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Pin all input and code hashes."
+    },
+    {
+      "metric": "size",
+      "group": "vocabulary",
+      "op": "==",
+      "limit": 10000,
+      "min_count": 2,
+      "reason": "Two matching fits must reserve every other index."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "roundtrip",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "No information loss on multilingual and natural text."
+    },
+    {
+      "metric": "detected",
+      "group": "corruption",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Reject altered text and out-of-range IDs."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "byte map",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Each byte needs a fallback."
+    },
+    {
+      "metric": "errors",
+      "group": "repeat",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Tokenization must be repeatable."
+    }
+  ]
+}
