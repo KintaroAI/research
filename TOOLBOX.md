@@ -2337,6 +2337,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F334] found 38.16% classification with four IDs per group against 26.15% for one. The simpler four by prevalence reached 38.07%. Full binary and continuous prototypes gave 50.26% and 53.52%, respectively. With the noun inserted into the same contexts the binary prototype led slightly. Targeted deletion hurt the intended group more than matched removal, concentrated in two groups. These probes use labels and a reused panel.
 
+[F340] will check whether separate prediction and retrieval heads reduce interference in one copying tree.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4573,7 +4575,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **983 numbered reports**. The 438 recent records include replications,
+As of 2026-12-30 the toolbox links all **984 numbered reports**. The 439 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4581,7 +4583,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 340 | [F22]–[F339] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 341 | [F22]–[F340] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5087,6 +5089,7 @@ Run `./research check` after editing.
 [F337]: llm-fundamentals/00337-subword-mentor/README.md
 [F338]: llm-fundamentals/00338-subword-tinyindex/README.md
 [F339]: llm-fundamentals/00339-subword-indexscale/README.md
+[F340]: llm-fundamentals/00340-subword-fork/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
