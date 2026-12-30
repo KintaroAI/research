@@ -79,3 +79,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F353](llm-fundamentals/00353-subword-placement/README.md) · Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly.
 
 * [F352](llm-fundamentals/00352-subword-storybank/README.md) · Among 6,144 passages, guarded tree retrieval saved 0.01038 bits per ID when the true record was present and cost 0.00019 when absent. Forced insertion hurt.
+
+* [F355](llm-fundamentals/00355-subword-hidden/README.md) · The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold.

@@ -2541,7 +2541,7 @@ per target than the selected two read via Eight.
 
 [F352] compared the same 4,096 interrupted stories with their source present or missing. At 6,144 records, grouping by signs put the right one in the first four 27.71% of the time versus 6.81% by order. Requiring a log₂(bank size) gain on the last 64 observed IDs before insertion saved 0.01038 bits per ID when present and cost 0.00019 when absent.
 
-[F355] will Test the frozen reader’s hidden states as keys for next-ID votes.
+[F355] replaced the [F349] key with the language model’s predictive hidden state. Ten neighbors contained a correct next-ID vote on 63.26% of targets versus 12.41%. The pilot chose 256 neighbors and 0.5% weight, saving 0.000893 bits per ID [0.000266, 0.001605].
 
 ### Offline attention replay
 

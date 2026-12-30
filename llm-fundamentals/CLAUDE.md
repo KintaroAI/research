@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00352 · At 6,144 passages the grouped tree put the source in four finalists 27.71% of the time. Accepting only when the observed text improved saved 0.01038 bits per ID when present. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00355 · Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -498,6 +498,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F353](00353-subword-placement/README.md) Use make test preflight, run and verify. Require the F340 controls and F350 words. Compare the message with its projection under identical substitutions.
 
 [F352](00352-subword-storybank/README.md) Use make test preflight, run and verify. Pair the same query with and without a true parent. Select four records before pricing any of them.
+
+[F355](00355-subword-hidden/README.md) Use make test preflight, run and verify. Reproduce F349 and check full similarity ranks and tuning from separate pilot stories.
 
 ## Build & Test Commands
 

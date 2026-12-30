@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 357 experiments listed. [F00352](00352-subword-storybank/README.md). At 6,144 passages the grouped tree put the source in four finalists 27.71% of the time. Accepting only when the observed text improved saved 0.01038 bits per ID when present.
+**State (2026-12-30)** · 357 experiments listed. [F00355](00355-subword-hidden/README.md). Replacing the lookup key with the frozen reader’s final state raised top-ten coverage to 63.26%. Tuned voting saved 0.000893 bits per ID, below the 0.005 target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -529,7 +529,7 @@ pip install torch numpy
 | [00352-subword-storybank](./00352-subword-storybank/) | Positive | Among 6,144 passages, guarded tree retrieval saved 0.01038 bits per ID when the true record was present and cost 0.00019 when absent. Forced insertion hurt. |
 | [00353-subword-placement](./00353-subword-placement/) | Positive | Matched noun retrieval across sets reached 59.38% using the key versus 31.25% for the message. All 50,688 Paired passages decoded exactly. |
 | [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
-| [00355-subword-hidden](./00355-subword-hidden/) | Planned | Can predictive hidden keys save 0.005 bits per ID over the fixed reader and beat shuffled continuations? |
+| [00355-subword-hidden](./00355-subword-hidden/) | Negative | The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold. |
 | [00356-subword-carriage](./00356-subword-carriage/) | Planned | Does the average search key from a reopened root still expose the inserted noun category? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F352](llm-fundamentals/00352-subword-storybank/README.md) · Among 6,144 passages, guarded tree retrieval saved 0.01038 bits per ID when the true record was present and cost 0.00019 when absent. Forced insertion hurt.
+[F355](llm-fundamentals/00355-subword-hidden/README.md) · The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold.
 
-Test selective retrieval beyond one gap size. Check directional assignment and what word grouping survives larger recursive merges.
+Check guarded passage retrieval at longer distances. Determine whether a joint contrast recovers order and if the key retains category structure after more tree merges.
 
 Open work in `/tmp/tree2-1230`
 
-[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md) · [F355](llm-fundamentals/00355-subword-hidden/README.md)
-[F356](llm-fundamentals/00356-subword-carriage/README.md)
+[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md) · [F356](llm-fundamentals/00356-subword-carriage/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
