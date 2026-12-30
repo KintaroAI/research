@@ -1,0 +1,61 @@
+{
+  "id": "subword-holdout",
+  "plan": "llm-fundamentals/tasks/00256-subword-holdout.md",
+  "plan_sha256": "2dff172bf628415df837fb5de3081cda631cd1fd259fd564d5a946dc5d97f32a",
+  "setup": "Construct 64 independent eight-story episodes with four animal aliases at different token positions. No model outcomes.",
+  "claim": "Can the open stories support balanced cross-word searches without repeated context?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "manifests",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "F235, F242 and F257 source hashes."
+    },
+    {
+      "metric": "errors",
+      "group": "markers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "One text ID per marker."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "copies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect duplicates and nearby repeats."
+    },
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect same stem and wrong group."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "orders",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify side and position logic independently."
+    },
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Recover all known ID bytes."
+    }
+  ]
+}

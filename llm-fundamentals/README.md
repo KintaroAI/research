@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 268 experiments listed. [F00261](00261-subword-prior/README.md). A language start rescued the original hard channel but left continuous retrieval tied to name order.
+**State (2026-12-29)** · 269 experiments listed. [F00261](00261-subword-prior/README.md). A language start rescued the original hard channel but left continuous retrieval tied to name order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -440,6 +440,7 @@ pip install torch numpy
 | [00265-subword-consequence](./00265-subword-consequence/) | Planned | Can a retrieval key predicting a consequence recover role direction while preserving exact text? |
 | [00266-subword-precision](./00266-subword-precision/) | Planned | Can we preserve most of the recursive result at less storage than the original IDs? |
 | [00267-subword-animals](./00267-subword-animals/) | Planned | Do untreated vector summaries retrieve the right animal across passive voice and switched halves? |
+| [00268-subword-holdout](./00268-subword-holdout/) | Planned | Can the open stories support balanced cross-word searches without repeated context? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
