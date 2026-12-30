@@ -39,3 +39,5 @@ is for later.
 * [F233](llm-fundamentals/00233-fold-depth/README.md) · Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss.
 
 * [F231](llm-fundamentals/00231-fold-tune/README.md) · Fold128 beat continued Dense by 0.00372 and 0.00357 bits per byte. Scattered far pairs were 52 and 68 versus 101 and 116 for Dense.
+
+* [F234](llm-fundamentals/00234-forest-window/README.md) · Recent kept 85 and 87 far pairs versus Dense 109 and 114. For the 46 names compressed during scoring it kept just 12 and 14. Window cost 0.702 and 0.556 extra bits per byte.

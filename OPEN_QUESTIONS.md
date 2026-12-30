@@ -1162,3 +1162,8 @@ Check recall against exhaustive lookup as the archive grows and
 verify that retrieved evidence changes answers correctly. Distinguish
 a bounded approximate search from a guarantee of exact neighbors.
 A full scan on every step costs quadratic work even if insertion is cheap.
+
+## Does remote memory help through content or attention normalization?
+
+**29 December 2026.** [F234](llm-fundamentals/00234-forest-window/README.md)
+measured severe damage after removing pooled entries. Compare a pinned prefix and a fixed substitute for the removed keys and values. Check ordinary probabilities and changed details separately.

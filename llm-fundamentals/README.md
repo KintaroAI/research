@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 239 experiments listed. [F00231](00231-fold-tune/README.md). Matching 5,000 more steps flipped the ordinary loss comparison but left a large gap on distant names.
+**State (2026-12-29)** · 239 experiments listed. [F00234](00234-forest-window/README.md). A recent-first tree preserved much lower ordinary loss than a same-size sliding window, while missing far recall.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -406,7 +406,7 @@ pip install torch numpy
 | [00231-fold-tune](./00231-fold-tune/) | Negative for far details | Fold128 beat continued Dense by 0.00372 and 0.00357 bits per byte. Scattered far pairs were 52 and 68 versus 101 and 116 for Dense. |
 | [00232-forest-stream](./00232-forest-stream/) | Passed for fixed cached decoding | Recent used 8.75 MiB versus 64 MiB at 8K and ran at 3.67× cached Dense speed on one RTX 3090. This active-only implementation drops merged children. |
 | [00233-fold-depth](./00233-fold-depth/) | Passed layer diagnosis | Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss. |
-| [00234-forest-window](./00234-forest-window/) | Planned | Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately. |
+| [00234-forest-window](./00234-forest-window/) | Negative on distant names | Recent kept 85 and 87 far pairs versus Dense 109 and 114. For the 46 names compressed during scoring it kept just 12 and 14. Window cost 0.702 and 0.556 extra bits per byte. |
 | [00235-deep-names](./00235-deep-names/) | Planned | Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry? |
 | [00236-forest-paths](./00236-forest-paths/) | Planned | Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree? |
 | [00237-forest-archive](./00237-forest-archive/) | Planned | Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads? |

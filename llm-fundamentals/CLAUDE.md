@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00231 · Matching 5,000 more steps flipped the ordinary loss comparison but left a large gap on distant names. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00234 · A recent-first tree preserved much lower ordinary loss than a same-size sliding window, while missing far recall. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -260,6 +260,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F233](00233-fold-depth/README.md) swaps each Fold128 layer back to Dense and checks the reciprocal early-stack intervention.
 
 [F231](00231-fold-tune/README.md) continues Fold128 and Dense on identical stories and compares both ordinary probability and paired retrieval across four checkpoints.
+
+[F234](00234-forest-window/README.md) compares recent-first tree memory with a same-cost recent window and masking all non-singletons.
 
 ## Build & Test Commands
 

@@ -1876,7 +1876,11 @@ yet closed most of the ordinary text gap. A single Dense layer
 is still quadratic. Use this as a diagnosis before spending extra
 reads on the entire network.
 
-[F234] will compare an immutable tree with an equally costly sliding window on scattered prompts and mask the merged nodes as a second control.
+[F234] **Check both truncated and compressed histories.** Against an exact
+window at the same score count, Recent saved 0.702 and 0.556 bits
+per byte. Dropping all pooled nodes hurt even more. Of 46 far
+names actually pooled at answer time, Recent kept just 12 and
+14 versus Dense 36 and 38. Inspect which entries remain intact.
 
 [F235] will put the first spelling beyond every direct read in a fresh set of natural stories before comparing pooled and truncated memory.
 
