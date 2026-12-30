@@ -1971,3 +1971,8 @@ found that a learned reader of contextual half-means retained more exact passage
 
 **29 December 2026.** [F264](llm-fundamentals/00264-subword-rate/README.md)
 reached useful short-span reconstruction with two slots by selecting four row indices per slot. Always report the number of choices as well as the number of slots.
+
+## Separate forecast agreement from exact prediction
+
+**30 December 2026.** [F271](llm-fundamentals/00271-subword-roles/README.md)
+found matching predicted consequences could identify an event despite errors in the generated return. Include distractors that change a single role. A post hoc full gallery exposed a failure that a reversal alone can miss.

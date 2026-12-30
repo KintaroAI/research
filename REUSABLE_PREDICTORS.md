@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F274](llm-fundamentals/00274-subword-protected/README.md) · Can a fixed leaf codec support useful recursive hard messages without loss of the starting code?
-
-[F273](llm-fundamentals/00273-subword-future/README.md) · Does predicting the next ordinary eight IDs improve natural word-family search?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F269](llm-fundamentals/00269-subword-natural/README.md) · Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset.
+[F271](llm-fundamentals/00271-subword-roles/README.md) · Original grammar transferred to new names. The altered construction “gave B the object” failed all 2,112 full searches in each actor set in a post hoc check.
 
-Compare the F265 role result with F271 unfamiliar words. Test natural predictive search and continue F270 and F272 on the two GPUs.
+Check F273 natural continuations, F270 binary learning and F272 recursive symbols. Compare F274 with the unstable early F272 leaf.
 
 Open work in `/tmp/subtree-1230`
 
-[F270](llm-fundamentals/00270-subword-binary/README.md) · [F271](llm-fundamentals/00271-subword-roles/README.md) · [F272](llm-fundamentals/00272-subword-categorical/README.md)
+[F270](llm-fundamentals/00270-subword-binary/README.md) · [F272](llm-fundamentals/00272-subword-categorical/README.md) · [F273](llm-fundamentals/00273-subword-future/README.md)
+[F274](llm-fundamentals/00274-subword-protected/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

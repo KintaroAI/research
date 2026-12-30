@@ -55,3 +55,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F264](llm-fundamentals/00264-subword-rate/README.md) · With the same parameter count, four groups per slot recovered 11,074/16,384 full spans. Opposite-order transfer search reached only 11.57%.
 
 * [F269](llm-fundamentals/00269-subword-natural/README.md) · Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset.
+
+* [F271](llm-fundamentals/00271-subword-roles/README.md) · Original grammar transferred to new names. The altered construction “gave B the object” failed all 2,112 full searches in each actor set in a post hoc check.

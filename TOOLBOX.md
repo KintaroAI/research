@@ -2157,7 +2157,11 @@ success independently of the chosen address.
 
 [F270] will train through a 64-byte root to quantify how much of the frozen sign loss the model can learn to repair.
 
-[F271] will test whether F265 predictive search transfers to withheld names, verbs and syntax.
+[F271] **Challenge a learned search key with a full gallery.** The F265
+return key found 4,224/4,224 new-name events in familiar grammar
+even though only 2,121 predicted returns decoded exactly. With the
+recipient immediately after “gave”, it found 0/2,112 on either
+actor panel. Isolate each role and change the sentence pattern.
 
 [F272] will train a hard discrete tree to reconstruct child symbols and compare transmitting a single leaf.
 

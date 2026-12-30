@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00269 · Across independent stories Vector retrieved 25.59% of animal families despite perfect marker recovery. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00271 · With novel names the return key won every original-grammar reversal and 99.03% on new verbs. Double-object reversals fell to 38.30%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -332,6 +332,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F264](00264-subword-rate/README.md) measures recovery with one, two or four independently chosen rows per slot at fixed parameter count.
 
 [F269](00269-subword-natural/README.md) tests related words across story fragments, fixed contexts and neutral markers.
+
+[F271](00271-subword-roles/README.md) tests the F265 return key across new names, verbs and positions, then expands the gallery to 1,056 events.
 
 ## Build & Test Commands
 

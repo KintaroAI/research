@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 275 experiments listed. [F00269](00269-subword-natural/README.md). Across independent stories Vector retrieved 25.59% of animal families despite perfect marker recovery.
+**State (2026-12-30)** · 275 experiments listed. [F00271](00271-subword-roles/README.md). With novel names the return key won every original-grammar reversal and 99.03% on new verbs. Double-object reversals fell to 38.30%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -443,7 +443,7 @@ pip install torch numpy
 | [00268-subword-holdout](./00268-subword-holdout/) | Balanced word panel | 64 disjoint episodes passed the automated word screen. A blinded reading flagged 21 for possible indirect mentions and reserved a balanced 40 for sensitivity. |
 | [00269-subword-natural](./00269-subword-natural/) | Negative | Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset. |
 | [00270-subword-binary](./00270-subword-binary/) | Planned | Can fine-tuning recover 64 IDs from half the original storage? |
-| [00271-subword-roles](./00271-subword-roles/) | Planned | Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order? |
+| [00271-subword-roles](./00271-subword-roles/) | Five of six passed, overall negative | Original grammar transferred to new names. The altered construction “gave B the object” failed all 2,112 full searches in each actor set in a post hoc check. |
 | [00272-subword-categorical](./00272-subword-categorical/) | Planned | Does a hard categorical child prediction preserve more than keeping one leaf? |
 | [00273-subword-future](./00273-subword-future/) | Planned | Does predicting the next ordinary eight IDs improve natural word-family search? |
 | [00274-subword-protected](./00274-subword-protected/) | Planned | Can a fixed leaf codec support useful recursive hard messages without loss of the starting code? |
