@@ -2643,6 +2643,8 @@ per target than the selected two read via Eight.
 
 [F406] will test current quotes against original keys, same-version keys and keys refreshed only from old roots.
 
+[F407] will test whether giving the fallback 160 subwords keeps recent names while retaining the distant wins of the original F400 route.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4707,7 +4709,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1050 numbered reports**. The 505 recent records include replications,
+As of 2026-12-30 the toolbox links all **1051 numbered reports**. The 506 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4715,7 +4717,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 407 | [F22]–[F406] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 408 | [F22]–[F407] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5288,6 +5290,7 @@ Run `./research check` after editing.
 [F404]: llm-fundamentals/00404-subword-protected/README.md
 [F405]: llm-fundamentals/00405-subword-bankread/README.md
 [F406]: llm-fundamentals/00406-subword-keydrift/README.md
+[F407]: llm-fundamentals/00407-subword-fallback/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,0 +1,77 @@
+{
+  "id": "subword-fallback",
+  "plan": "llm-fundamentals/tasks/00395-subword-fallback.md",
+  "plan_sha256": "548bfab5b1cca736844f36018db281c19966b721dbd2f8fd9be993203c37b18c",
+  "setup": "Replay F400 and F404 open pairs with each archived long prediction and both 96 and 160 subword fallbacks.",
+  "claim": "Does changing just the F400 short view retain at least 111 nearby wins, restore 23 older ones and add five points over Recent?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify frozen models, data, code and score hashes."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Align edits, labels, positions and coin spelling across both archives."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "diagonals",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Reproduce both original cells for two searches, three reads, three policies and two routing settings."
+    },
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 46,
+      "reason": "Confirm all 46 older F400 wins, six shared and one additional near."
+    },
+    {
+      "metric": "errors",
+      "group": "short",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Neither fallback changes across the older edits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "policies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check ties, gate logic, mixtures and live routing."
+    },
+    {
+      "metric": "errors",
+      "group": "budgets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Equal Soft costs at matched fallback lengths for Walk, and no extra Force cost."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test boundaries of the three point conditions and paired intervals."
+    }
+  ]
+}

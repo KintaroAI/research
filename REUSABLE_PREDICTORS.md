@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F407](llm-fundamentals/00407-subword-fallback/README.md) · Does changing just the F400 short view retain at least 111 nearby wins, restore 23 older ones and add five points over Recent?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F404](llm-fundamentals/00404-subword-protected/README.md) · Protecting 160 subwords retained all 116 near wins and added 28 distant wins. Just 8 repeated the earlier 46. Literal lookup added 29.
 
