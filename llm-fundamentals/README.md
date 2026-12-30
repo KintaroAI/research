@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 365 experiments listed. [F00360](00360-subword-longrecall/README.md). At gap 96 and 24,576 records, adding rare lexical matches to four finalists saved 0.00618 bits per ID compared with the recent text. Rare alone saved 0.00591 and was faster.
+**State (2026-12-30)** · 366 experiments listed. [F00360](00360-subword-longrecall/README.md). At gap 96 and 24,576 records, adding rare lexical matches to four finalists saved 0.00618 bits per ID compared with the recent text. Rare alone saved 0.00591 and was faster.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -539,6 +539,7 @@ pip install torch numpy
 | [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |
 | [00363-subword-homographs](./00363-subword-homographs/) | Planned | Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help? |
 | [00364-subword-reencode](./00364-subword-reencode/) | Planned | Does recovering text and re-encoding it restore the search behavior of the original child keys? |
+| [00365-subword-prekeys](./00365-subword-prekeys/) | Planned | Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

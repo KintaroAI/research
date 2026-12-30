@@ -2559,6 +2559,8 @@ per target than the selected two read via Eight.
 
 [F360] tested three gap sizes in larger paired memories. At 24,576 records and 96 hidden IDs the learned tree alone found 10.87% in its top four. Mixing it with a capped index of rare single IDs and pairs reached 24.09% and saved 0.00618 bits per ID with guarded insertion. Rare alone reached 25.20% and saved 0.00591.
 
+[F365] will combine rare text matches with learned averages of the original child keys in F360.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4623,7 +4625,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1008 numbered reports**. The 463 recent records include replications,
+As of 2026-12-30 the toolbox links all **1009 numbered reports**. The 464 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4631,7 +4633,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 365 | [F22]–[F364] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 366 | [F22]–[F365] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5162,6 +5164,7 @@ Run `./research check` after editing.
 [F362]: llm-fundamentals/00362-subword-separate/README.md
 [F363]: llm-fundamentals/00363-subword-homographs/README.md
 [F364]: llm-fundamentals/00364-subword-reencode/README.md
+[F365]: llm-fundamentals/00365-subword-prekeys/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

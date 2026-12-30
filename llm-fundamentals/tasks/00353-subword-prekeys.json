@@ -1,0 +1,125 @@
+{
+  "id": "subword-prekeys",
+  "plan": "llm-fundamentals/tasks/00353-subword-prekeys.md",
+  "plan_sha256": "32b4ba9259e4afd755bed96ecb066548eeeaae45c6c9679e74625bbcb581fb46",
+  "setup": "Project independent Paired excerpts before pooling on F360, then compare two 16-wide guarded trees with a capped literal index.",
+  "claim": "Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify F332, F360, F361 and F348 inputs plus the tokenizer, reader, code bindings and frozen state."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Check the same histories and opposite support on both F360 banks."
+    },
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 25344,
+      "reason": "Check document and passage alignment against the authenticated F360 panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "keys",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Paired query, direct and original vectors must match F361 to at least 0.999 cosine."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "At least 99 percent of pooled top-one answers must agree on the first F361 bank."
+    },
+    {
+      "metric": "errors",
+      "group": "rare",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify prior observed selection, openings and read costs."
+    },
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce pilot benefits of at least 0.02 bits on Full and both supplied locations."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check full-width tree scores against scans on known matches for both packet types."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Rotate the known queries and require corresponding changes of first choice."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check anonymous rows under permutation and changed peers."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Perturbing future inputs cannot affect the first target prediction."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check width, traversed nodes, capped postings and candidate indices."
+    },
+    {
+      "metric": "errors",
+      "group": "refusal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify conditional reads and fallback on actual pilot questions."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test all primary decision margins and intervals."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F365](llm-fundamentals/00365-subword-prekeys/README.md) · Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption?
+
 [F364](llm-fundamentals/00364-subword-reencode/README.md) · Does recovering text and re-encoding it restore the search behavior of the original child keys?
 
 [F363](llm-fundamentals/00363-subword-homographs/README.md) · Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?
