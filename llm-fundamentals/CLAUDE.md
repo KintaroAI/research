@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00332 · Comparing siblings directly reached 22.53% and 25.39% on two word panels. Adding prediction raised forecast to 52.23% and reduced both searches. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00324 · At 256 subwords, 64.45% with substitutions versus 68.97% clean. At 64 they protected exact spans, 89.99% versus 51.76%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -460,6 +460,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F336](00336-subword-beam/README.md) Run make test preflight, run and verify on CPU. Count internal scores, leaf reads, stored bytes and offline sorting. Apply the word exclusion only after routing.
 
 [F332](00332-subword-align/README.md) Use make test preflight, run and verify. Preserve F327 Copy and Sibling as matched controls. Restrict hidden mate claims to models trained with the predictor.
+
+[F324](00324-subword-deepcopy/README.md) Use make test preflight, run and verify. Use the 4090, F314 Eight and F279 schedule. Count complete passages per root size, including two 128s and four 64s.
 
 ## Build & Test Commands
 

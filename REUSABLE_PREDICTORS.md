@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F332](llm-fundamentals/00332-subword-align/README.md) · Direct comparison found 22.53% and 25.39% on two galleries. Adding teacher prediction hurt both while recognizing 52.23% of hidden neighbors.
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · Continuing random replacements kept 89.99% exact 64-ID messages and hurt 256-token accuracy by 4.52 points versus clean training.
 
-Compare F337 teacher targets and test a split between the predictive and retrieval projections. Measure F339 recall at scale.
+Test F335 multi-step child predictions and compare short and long readouts. Continue the F337 target and F339 search experiments.
 
 Open work in `/tmp/tree2-1230`
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F333](llm-fundamentals/00333-subword-wordindex/README.md) · [F335](llm-fundamentals/00335-subword-multistep/README.md)
-[F337](llm-fundamentals/00337-subword-mentor/README.md) · [F338](llm-fundamentals/00338-subword-tinyindex/README.md) · [F339](llm-fundamentals/00339-subword-indexscale/README.md)
+[F333](llm-fundamentals/00333-subword-wordindex/README.md) · [F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md)
+[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · [F339](llm-fundamentals/00339-subword-indexscale/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2221,7 +2221,7 @@ passages without substitutions and 1,864 with eight. Both
 copied the changed text. Their starting leaf checkpoint,
 corpus and tokenizer were shared with the earlier experiment.
 
-[F324] will test whether copying random replacements still helps at 256 subwords.
+[F324] continued [F314] with or without replacements through two more levels. Random preserved 89.99% of 64-ID spans exactly, versus 51.76% clean. At 256 IDs it lost 4.52 points of token accuracy, 64.45% versus 68.97%. One 256 or two 128 messages never recovered a passage exactly. Four 64s restored 351/512 versus 57/512, at four times the root cost. Keep shorter children available.
 
 [F335] will test a multi-step prediction target through the deep tree and compare the price of storing both children.
 

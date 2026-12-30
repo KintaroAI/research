@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 340 experiments listed. [F00332](00332-subword-align/README.md). Comparing siblings directly reached 22.53% and 25.39% on two word panels. Adding prediction raised forecast to 52.23% and reduced both searches.
+**State (2026-12-30)** · 340 experiments listed. [F00324](00324-subword-deepcopy/README.md). At 256 subwords, 64.45% with substitutions versus 68.97% clean. At 64 they protected exact spans, 89.99% versus 51.76%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -498,7 +498,7 @@ pip install torch numpy
 | [00321-subword-repeat](./00321-subword-repeat/) | Copying gain repeated | A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28. |
 | [00322-subword-backread](./00322-subword-backread/) | Old phrases restored | Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s. |
 | [00323-subword-deploy](./00323-subword-deploy/) | Full read passed, search missed | Opening all Eight messages recovered 372/512 names. Searching for two got 146 and hurt story loss. Providing the location gave 414. |
-| [00324-subword-deepcopy](./00324-subword-deepcopy/) | Planned | Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation? |
+| [00324-subword-deepcopy](./00324-subword-deepcopy/) | Negative | Continuing random replacements kept 89.99% exact 64-ID messages and hurt 256-token accuracy by 4.52 points versus clean training. |
 | [00325-subword-suffix](./00325-subword-suffix/) | Negative | Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits. |
 | [00326-subword-lexicon](./00326-subword-lexicon/) | Positive | 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts. |
 | [00327-subword-sibling](./00327-subword-sibling/) | Negative | Masked sibling recognition reached 39.49% with 94.14% fresh whole roots. Group matching stayed at chance. Even copy alone lost old messages. |

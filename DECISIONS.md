@@ -2081,3 +2081,8 @@ Grouping similar keys improves selective search on the frozen F331 bank. Full pr
 
 **30 December 2026.** [F332](llm-fundamentals/00332-subword-align/README.md)
 Both tasks can improve over copying, yet the strongest forecast can be a worse search key. Check each on both word panels before combining.
+
+## Preserve short details separately in deep trees
+
+**30 December 2026.** [F324](llm-fundamentals/00324-subword-deepcopy/README.md)
+Four short packets were substantially better than two or one. Their total is 4096 bytes versus 448 for the 256 original IDs. Use exact leaves as a practical reference.
