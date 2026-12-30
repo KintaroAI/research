@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F241](llm-fundamentals/00241-path-adapt/README.md) · Can four paths restore distant recall after continued training while preserving medium choices?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F239](llm-fundamentals/00239-path-fidelity/README.md) · Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked.
+[F238](llm-fundamentals/00238-recent-tune/README.md) · After 5,000 updates Recent reached 0.75349 and 0.74420 bits per byte. Scattered far pairs fell to 81 and 85 against targets of 88 and 93.
 
-Finish all-position timing and check whether the same four search paths help after 5,000 tree training steps.
+Measure all-token Key4 speed and test how well it transfers to the two trained readers and independent stories.
 
 Open work in `/tmp/ftree-1229`
 
-[F238](llm-fundamentals/00238-recent-tune/README.md) · [F240](llm-fundamentals/00240-path-prefill/README.md)
+[F240](llm-fundamentals/00240-path-prefill/README.md) · [F241](llm-fundamentals/00241-path-adapt/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

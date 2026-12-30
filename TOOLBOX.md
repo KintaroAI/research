@@ -1901,7 +1901,12 @@ write overhead. One leaf cost 26 µs to fetch. Count 110.5 MiB of
 pinned host storage plus 8.75 MiB of GPU history. The 2.23 ms
 full last-layer read exceeds one ordinary streamed byte.
 
-[F238] will adapt the recent-first tree on matched story streams and check full final reads before and after training.
+[F238] **Evaluate selective access again after learning.** Training
+all four Recent layers on ordinary text brought down average
+loss, while scattered far pairs fell from 85 and 87 to 81 and
+85. A full last layer at the end gave 93 and 107 but cost 13
+and 17 pairs on the shifted prompts. Monitor both placements
+for changes in the usefulness of old detail.
 
 [F239] **Separate approximation from answer quality.** On 96 long
 contexts, four paths reduced divergence to an exact fourth-layer

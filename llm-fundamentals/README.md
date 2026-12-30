@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 242 experiments listed. [F00239](00239-path-fidelity/README.md). Four selective paths reduced divergence to a full last-layer read by 77.7% and 85.6% on long contexts.
+**State (2026-12-29)** · 242 experiments listed. [F00238](00238-recent-tune/README.md). Recent improved average byte prediction and beat Fold128 on names, but still missed the scattered recall goal.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -410,7 +410,7 @@ pip install torch numpy
 | [00235-deep-names](./00235-deep-names/) | Blocked at setup | Dense won 47 and 56 of 96 names beyond direct reads. One start missed the 48-win floor, so no tree comparison ran. |
 | [00236-forest-paths](./00236-forest-paths/) | Passed bounded search on scattered stories | Key32 lifted 85 and 87 pairs to 109 and 110. Four paths per head alone got 108 on both starts against 109 and 114 Dense. |
 | [00237-forest-archive](./00237-forest-archive/) | Passed archive and write checks | At 8K the host archive added 0.14% median streaming time. Fetching a leaf took 26 µs and gathering the full last layer plus one read took 2.23 ms. |
-| [00238-recent-tune](./00238-recent-tune/) | Planned | Can Recent improve ordinary loss and keep both Dense recall targets on both starts? |
+| [00238-recent-tune](./00238-recent-tune/) | Negative for distant names after training | After 5,000 updates Recent reached 0.75349 and 0.74420 bits per byte. Scattered far pairs fell to 81 and 85 against targets of 88 and 93. |
 | [00239-path-fidelity](./00239-path-fidelity/) | Passed distribution fidelity | Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked. |
 | [00240-path-prefill](./00240-path-prefill/) | Planned | Can an all-token four-path attention kernel preserve F236 decisions and accelerate full prompt processing? |
 | [00241-path-adapt](./00241-path-adapt/) | Planned | Can four paths restore distant recall after continued training while preserving medium choices? |

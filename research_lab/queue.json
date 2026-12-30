@@ -30,22 +30,6 @@
     ]
   },
   {
-    "id": "recent-tune",
-    "track": "integration",
-    "title": "Can Recent improve ordinary loss and keep both Dense recall targets on both starts?",
-    "hypothesis": "Adapt the recent-first tree on matched story streams and check full final reads before and after training.",
-    "test": "Match F231 schedules and F230 and F234 initial results. Verify differentiable tree and unrestricted final read.",
-    "prerequisite": "Require native reference agreement, verified data order, derivative checks and a responsive full-read diagnostic.",
-    "stop": "Stop for a failed setup check, nonfinite update, elapsed limit or irreproducible score.",
-    "cost": "Two 5,000-update continuations on one RTX 4090, reusing the Dense and Fold128 curves.",
-    "evidence": [
-      "F230",
-      "F231",
-      "F233",
-      "F234"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

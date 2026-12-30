@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00239 · Four selective paths reduced divergence to a full last-layer read by 77.7% and 85.6% on long contexts. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00238 · Recent improved average byte prediction and beat Fold128 on names, but still missed the scattered recall goal. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -270,6 +270,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F237](00237-forest-archive/README.md) backs the compact live cache with a separate store and verifies every path, leaf, parent and last-layer read.
 
 [F239](00239-path-fidelity/README.md) measures agreement with a full last-layer read on every long prefix, including cases where a teacher may be wrong.
+
+[F238](00238-recent-tune/README.md) continues the recent-first tree from both Dense starts, matching F231 schedules and checking a full last layer before and after.
 
 ## Build & Test Commands
 
