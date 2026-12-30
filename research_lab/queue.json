@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-longpieces",
+    "track": "integration",
+    "title": "Can a frozen 16-subword directional head order 32-subword pieces when their summaries are expanded?",
+    "hypothesis": "Try forecasting across 32-ID boundaries using the parent, children, recovered messages and restored text.",
+    "test": "Take F359's exact writer and increase each fragment to one depth-two message. Check child forecasts and recovered IDs separately.",
+    "prerequisite": "Match F359 Split and F356 routes. Require exact isolation between nearby pieces.",
+    "stop": "Keep recovered children within five points of original and gain ten over the closed parent after control floors.",
+    "cost": "Frozen F354 Split on GPU 0.",
+    "evidence": [
+      "F359",
+      "F354",
+      "F364",
+      "F369"
+    ]
+  },
+  {
     "id": "subword-offset",
     "track": "integration",
     "title": "Does contrastive training across the target delay beat Rare on retrieval and guarded prediction?",

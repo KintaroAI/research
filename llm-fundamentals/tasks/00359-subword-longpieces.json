@@ -1,0 +1,61 @@
+{
+  "id": "subword-longpieces",
+  "plan": "llm-fundamentals/tasks/00359-subword-longpieces.md",
+  "plan_sha256": "75569ddbb25f0390f2367e97236408b9e97af24b2052c31dfe5b513a49762049",
+  "setup": "Take F359's exact writer and increase each fragment to one depth-two message. Check child forecasts and recovered IDs separately.",
+  "claim": "Can a frozen 16-subword directional head order 32-subword pieces when their summaries are expanded?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match the F359 inputs and Split student path scores"
+    },
+    {
+      "metric": "errors",
+      "group": "validation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 65536,
+      "reason": "Bind the original and new normalization records"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "methods",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check the input paths and child link orientation"
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Verify 32-ID position isolation and compatibility with F356"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Rehearse opportunity floors, differences, thresholds and tied scores"
+    },
+    {
+      "metric": "errors",
+      "group": "shapes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Check shuffled 32-ID placements on every source story"
+    }
+  ]
+}
