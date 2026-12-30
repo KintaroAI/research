@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F391](llm-fundamentals/00391-subword-hedge/README.md) · Can mixing predictions retain 90% of retrieval savings and halve absent-source harm on both panels?
+
 [F390](llm-fundamentals/00390-subword-reassemble/README.md) · Can combining child and parent forecasts add two points to exact eight-piece order?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

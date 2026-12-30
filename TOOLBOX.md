@@ -2611,6 +2611,8 @@ per target than the selected two read via Eight.
 
 [F389] will test a fixed two-passage rule at three unannounced distances with intervening writes.
 
+[F391] will test whether mixing accepted memory predictions with a second view of recent text reduces the harm of wrong passages.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4675,7 +4677,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1034 numbered reports**. The 489 recent records include replications,
+As of 2026-12-30 the toolbox links all **1035 numbered reports**. The 490 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4683,7 +4685,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 391 | [F22]–[F390] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 392 | [F22]–[F391] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5240,6 +5242,7 @@ Run `./research check` after editing.
 [F388]: llm-fundamentals/00388-subword-transferread/README.md
 [F389]: llm-fundamentals/00389-subword-streambank/README.md
 [F390]: llm-fundamentals/00390-subword-reassemble/README.md
+[F391]: llm-fundamentals/00391-subword-hedge/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
