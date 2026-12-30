@@ -1,0 +1,33 @@
+# Can a small language model keep an addressable past?
+
+**30 December 2026 · Six hours, 16:02–22:02 Chicago** · [Prior work](TREE_MEMORY_STUDY.md) · [Resume](REUSABLE_PREDICTORS.md#where-to-resume)
+
+The [RecSA paper](https://arxiv.org/html/2611.07232v1) builds a chronological
+tree inside attention. Each query decides which branches to open. Unopened
+branches still contribute a summary. [Latent Sparse Attention](https://arxiv.org/html/2610.42147v2)
+motivates a different question about grouping by content. Our earlier
+[F386](llm-fundamentals/00386-subword-confirm/README.md) looks up whole
+passages outside the reader. Keep these two levels of comparison distinct.
+
+## Questions for this session
+
+1. Replace dense attention in the small [F258](llm-fundamentals/00258-subword-dense/README.md)
+   Transformer. Test ordinary text and paired edits to earlier names. Check
+   whether learning to summarize helps more than averaging.
+2. At matched search work, which evidence do trees ordered by time and by
+   similarity actually find?
+3. Can one query divide its budget across both trees and predict text better
+   than either alone? Count duplicate work, index space and maintenance.
+4. As the writer learns, can current queries still find old records, and can
+   the current reader use them? Cross writing dates with reading dates.
+5. Can a second Transformer use messages from a first one to predict
+   unseen text? Compare reconstruction and predictive training, broken
+   messages and literal text. Useful communication alone cannot establish
+   the emergence of a shared language.
+
+Use the open TinyStories material only. Each experiment has its own plan
+and admission tests. Treat overlapping panels as development evidence.
+[Future work on maintaining meaning](LEARNED_SUMMARIES.md#keeping-old-summaries-useful-as-the-model-learns)
+includes stable IDs with trainable embeddings.
+
+## Experiments

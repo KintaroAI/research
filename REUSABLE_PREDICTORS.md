@@ -12,6 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**30 December · [Recursive attention study](RECSA_STUDY.md), until 22:02 Chicago.**
+Start with a small RecSA reader and controls on F258. Compare chronological,
+content and combined passage indexes at fixed work, then check search
+after two updates and transfer of messages to another Transformer.
+[Future ideas](LEARNED_SUMMARIES.md#keeping-old-summaries-useful-as-the-model-learns)
+cover migration and stable IDs. Open probes only.
+
+## Earlier tree memory results
+
 **30 December · [Tree memory study complete](TREE_MEMORY_STUDY.md) ·
 [Browse results](/home/user/data/research/2026-12-30-tree/index.html)**
 

@@ -296,6 +296,37 @@ Retire a version only once its records are gone or a checked migration
 has preserved details, order and downstream use. Charge retained weights,
 version metadata and migration work to the memory budget.
 
+### Keeping old summaries useful as the model learns
+
+**Future research · 30 December 2026.** Separate the address, the stored
+message and the model's interpretation. [F411](llm-fundamentals/00411-subword-pairpractice/README.md)
+preserved old messages given their addresses. [F406](llm-fundamentals/00406-subword-keydrift/README.md)
+shows how search can fail first.
+
+* **Refresh a tree as its writer evolves.** Record the writer version.
+  Sample old branches across ages and usage frequencies. When search,
+  reconstruction or prediction degrades, first try rebuilding the index
+  from the stored records. If the content itself needs migration, rebuild
+  children before parents using original tokens where available. Keep
+  old and new versions side by side until held queries confirm that rare
+  details, order and access survive. Budget repairs per update, defer
+  the rest to idle time, and keep a rollback path. Compare with no
+  refresh and a complete rebuild. Track the oldest unrefreshed branch.
+* **Keep a discrete summary ID and train its embedding.** Store the same
+  ID sequence permanently. Update the lookup table and reader as new
+  material arrives. A stable number can silently acquire a different
+  meaning, especially when shared by many old records. Compare frozen,
+  trainable and slowly updated rows at equal capacity. Log collisions,
+  reuse, drift and unused IDs. Never silently reassign a live code.
+  Cross old and new tables with old and new readers on the original
+  bytes to locate where meaning was lost.
+
+For both options, measure catastrophic forgetting by age and frequency
+on unchanged old queries and newly phrased queries. First supply the
+correct address to isolate reading, then require search. Track new
+learning as well. Count reference examples, retained versions, bytes
+moved, latency and any replay. Do not train on the evaluation panel.
+
 ### Could a small Transformer store a branch in its weights?
 
 **Deferred, 29 December 2026.** Let the main model teach a small
