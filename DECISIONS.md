@@ -2026,3 +2026,8 @@ For the full two-vector recursive tree use four or eight replacements per 64 IDs
 
 **30 December 2026.** [F315](llm-fundamentals/00315-subword-countwords/README.md)
 Compare supervised and unsupervised addresses with counts from the same offsets. Include neutral markers and changed relationships. Give the method an informed word position only as an explicitly privileged control.
+
+## Practice the old interface during a change
+
+**30 December 2026.** [F320](llm-fundamentals/00320-subword-tworeaders/README.md)
+Keep a frozen writer available for training when earlier messages must remain readable. Measure archive and new data separately. Charge for the frozen model and the extra forward passes.

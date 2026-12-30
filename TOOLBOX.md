@@ -2413,7 +2413,11 @@ sentences. Direction agreement alone is insufficient.
 
 [F319] will test the 96-byte learned root with stronger vocabulary practice in the initial checkpoint.
 
-[F320] will teach the growing reader to open earlier leaf messages on the same new data.
+[F320] **Keep the original writer for practice.** Encode each
+new training block with the old writer as well. Give the
+same live leaf reader both formats. Old markers rose from
+36/7,808 to 7,727 with no experience log. A frozen model,
+extra training work and 56 fewer exact passages were costs.
 
 [F321] will repeat the largest copying gain with a second training order, initialization and report offsets.
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00318 · 16,384 paired fragments transferred zero exact edits or messages into Uniform. Rigid transfer to Freeze gave 76.02% edits and 0.12% full messages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00320 · With a frozen original writer on current training text the new decoder read 7,727/7,808 old markers. Exact passage recovery fell from 89.99% to 87.26%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -430,6 +430,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F316](00316-subword-doseroles/README.md) checks whether additional word-copy practice also improves relationship retrieval.
 
 [F318](00318-subword-align/README.md) fits paired maps across versions excluding all twenty test nouns and scores edit and full message transfer separately.
+
+[F320](00320-subword-tworeaders/README.md) practices reading original leaf messages while learning to merge.
 
 ## Build & Test Commands
 

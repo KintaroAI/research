@@ -153,3 +153,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F316](llm-fundamentals/00316-subword-doseroles/README.md) · Four reached 78.07% in supervised handoff matching and 60.59% jointly. Eight copied more but missed the role interval.
 
 * [F318](llm-fundamentals/00318-subword-align/README.md) · A 512-dimensional linear map transferred no exact edits into Uniform. Rigid transfer to Freeze reached 76.02% edits and only 0.12% full messages.
+
+* [F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points.

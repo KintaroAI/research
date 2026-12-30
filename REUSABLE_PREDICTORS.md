@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F322](llm-fundamentals/00322-subword-backread/README.md) · Does Dual recover at least 90% of complete old phrases absent from the original training stream?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F318](llm-fundamentals/00318-subword-align/README.md) · A 512-dimensional linear map transferred no exact edits into Uniform. Rigid transfer to Freeze reached 76.02% edits and only 0.12% full messages.
+[F320](llm-fundamentals/00320-subword-tworeaders/README.md) · Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points.
 
-F319 tests 96-byte storage, F320 old leaf practice. F321 repeats the copying result with a new seed and new open offsets.
+F319 tests real compression. F321 repeats the copy effect. F322 checks full phrases from the archive.
 
 Open work in `/tmp/subtree-1230`
 
-[F319](llm-fundamentals/00319-subword-tight/README.md) · [F320](llm-fundamentals/00320-subword-tworeaders/README.md) · [F321](llm-fundamentals/00321-subword-repeat/README.md)
+[F319](llm-fundamentals/00319-subword-tight/README.md) · [F321](llm-fundamentals/00321-subword-repeat/README.md) · [F322](llm-fundamentals/00322-subword-backread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
