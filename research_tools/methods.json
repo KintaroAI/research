@@ -1985,7 +1985,7 @@
     ],
     "inputs": "Chronological keys and values in 128-byte blocks. Keep the current prefix and one or four previous blocks exact. Each older node holds 128 ordered means. Keep both children accessible for final-layer search.",
     "outputs": "A causal attention result. Each head opens four pooled entries, descends to individual keys and keeps every sibling. Report whole-name pairs, next-byte loss, live and archived bytes, prompt throughput and streaming latency separately.",
-    "evidence": "F248 Key4 rescued 121 and 132 of 256 pairs over the same trained Recent weights at 8K with no lost wins. Throughput reached 1.26× BF16 Flash Dense on the 3090. F247 matched online kernels gave 1.15× in FP32. F253 restricted repeated ranking to descendants. F256 used 13.28% of archived value bytes with full keys and no paired changes on the original frozen starts. F415 Learned keys reduced teacher KL from 1.340 to .903 and saved .13957 bits per subword over Mean. The name gain over Mean touched zero at its lower bound. F420 Learned improved .29114 bits over its frozen start with 92 more paired wins. Access to the exact token barely changed. Against Mean, Learned saved .03176 bits. F423 Measured both orders. The tree used 210 valid scores per head on average at 32K versus 16,384.5 for Dense. Gates on 1K prediction changes held. F427 Nearby reservations improved text prediction over unrestricted ranking and mandatory early coverage at identical candidate work. F429 Both passes through four width-256 layers beat dense by 10% or more from 65,536 positions through 262,144. The largest prefill was about half a second. F431 The adapted tree retained 73 of 88 original wins with 64,512 extra tokens preceding the story, adding three. It opened the edited token for 241 of 256 prompts. F433 Training a tree fell to about 21 seconds for 800 matched updates at 1,024, preserving validation and terminal predictions within tolerance. FP32 gradients agreed on the same routes. F438 Access recovered 54 [43, 65] interrupted pairs net at 4,096, preserving nearby recall. The answer site alone made a material difference. F441 The learned locator found 60/128 groups at 4K and 42 at 16K. Interrupted recall rose by 25 [17, 34] and 16 [9, 24] over free routing. F444 At 16K the similarity index found 32 groups against 20 with chronological grouping [gain 2, 22]. F445 Rereading lifted strict interrupted wins by 34 [24, 44] at 4K and 21 [12, 30] at 16K over forced access.",
+    "evidence": "F248 Key4 rescued 121 and 132 of 256 pairs over the same trained Recent weights at 8K with no lost wins. Throughput reached 1.26× BF16 Flash Dense on the 3090. F247 matched online kernels gave 1.15× in FP32. F253 restricted repeated ranking to descendants. F256 used 13.28% of archived value bytes with full keys and no paired changes on the original frozen starts. F415 Learned keys reduced teacher KL from 1.340 to .903 and saved .13957 bits per subword over Mean. The name gain over Mean touched zero at its lower bound. F420 Learned improved .29114 bits over its frozen start with 92 more paired wins. Access to the exact token barely changed. Against Mean, Learned saved .03176 bits. F423 Measured both orders. The tree used 210 valid scores per head on average at 32K versus 16,384.5 for Dense. Gates on 1K prediction changes held. F427 Nearby reservations improved text prediction over unrestricted ranking and mandatory early coverage at identical candidate work. F429 Both passes through four width-256 layers beat dense by 10% or more from 65,536 positions through 262,144. The largest prefill was about half a second. F431 The adapted tree retained 73 of 88 original wins with 64,512 extra tokens preceding the story, adding three. It opened the edited token for 241 of 256 prompts. F433 Training a tree fell to about 21 seconds for 800 matched updates at 1,024, preserving validation and terminal predictions within tolerance. FP32 gradients agreed on the same routes. F438 Access recovered 54 [43, 65] interrupted pairs net at 4,096, preserving nearby recall. The answer site alone made a material difference. F441 The learned locator found 60/128 groups at 4K and 42 at 16K. Interrupted recall rose by 25 [17, 34] and 16 [9, 24] over free routing. F444 At 16K the similarity index found 32 groups against 20 with chronological grouping [gain 2, 22]. F445 Rereading lifted strict interrupted wins by 34 [24, 44] at 4K and 21 [12, 30] at 16K over forced access. F435 Dense Long gained 52 [41, 63] intact 4K pairs and saved 2.57819 bits on late text. Tree Short already held 72/128 intact pairs at 16K.",
     "limits": "At fixed width and search budget, O(n log n) context work and O(n) archive storage. No reader carried records across weight changes. F249 and F254 failed longer Dense checks. F248 used more graph memory and tested open TinyStories development prompts.",
     "negative": {
       "F227": "Fold128 kept 78% and 76% of Dense far counts after a long prefix, below 80% despite hitting the speed target.",
@@ -2027,7 +2027,8 @@
       "F438": "The correct location was supplied to every head. Even then 73/128 pairs failed. A nearby address also tells the system which broader region to inspect.",
       "F441": "A full scan for every word would be quadratic. The name filter used development coverage. Only 24/60 correct 4K addresses resulted in correct answers and unrelated searches lost eight intact wins.",
       "F444": "Group beat Shuffle by only two hits [−8, 13] at 16K and missed both scan retention targets. Construction occurred once per question.",
-      "F445": "Always overwriting nearby evidence missed retention. Copy changed input length and readout as well as context placement. No generalization past a name-specific locator."
+      "F445": "Always overwriting nearby evidence missed retention. Copy changed input length and readout as well as context placement. No generalization past a name-specific locator.",
+      "F435": "The 4K-trained tree solved 1/128 interrupted pairs. Dense solved none. Long natural language modeling alone missed both interruption tests."
     },
     "code": [
       "llm-fundamentals/dev/fold_placement.py",
@@ -2125,13 +2126,15 @@
       "llm-fundamentals/dev/recsa_partition.py",
       "llm-fundamentals/dev/recsa_index.py",
       "llm-fundamentals/dev/recsa_splice.py",
-      "llm-fundamentals/dev/recsa_reread.py"
+      "llm-fundamentals/dev/recsa_reread.py",
+      "llm-fundamentals/dev/recsa_length.py",
+      "llm-fundamentals/dev/recsa_continue.py"
     ],
     "related": {
       "causal-block-summaries-and-crossed-channels": "Compare immutable intervals against shifting age bands while holding channel projections fixed.",
       "offline-attention-replay": "Screen entry selection and score counts with recorded queries before measuring the full reader."
     },
-    "next": "Protect recent text when reading a retrieved fragment and test for unnecessary retrieval."
+    "next": "Practice actually resuming a story and check ordinary language retention against a matched intact loss."
   },
   "offline-attention-replay": {
     "aliases": [

@@ -87,3 +87,5 @@ includes stable IDs with trainable embeddings.
 * [F445](llm-fundamentals/00445-recsa-reread/README.md) · Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention.
 
 * [F443](llm-fundamentals/00443-subword-repfold/README.md) · Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032.
+
+* [F435](llm-fundamentals/00435-recsa-length/README.md) · Dense recovered 52 intact 4K pairs with longer training but solved zero across a break. The 4K-trained tree solved one interrupted pair and lost nine intact wins.

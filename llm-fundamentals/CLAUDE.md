@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00443 · On different open stories Regroup chose 3,183 sources against 2,575 at short gaps. At gap 96 it won 513 against 398. A last-batch sensitivity check narrowly missed the missing-source guard. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00435 · Long ordinary practice took Dense from 26 to 78 intact 4K wins. No interrupted wins for Dense and just one of 128 for the longer tree. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -678,6 +678,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F445](00445-recsa-reread/README.md) Compare reading a selected phrase in short context against giving it a forced route. Include the retrieved word alone, a wrong passage and unchanged recent context.
 
 [F443](00443-subword-repfold/README.md) Replicate on separate story documents using exactly the same observed and future words at different gaps. Check both GPU transfer and partial batch consistency.
+
+[F435](00435-recsa-length/README.md) Keep training targets fixed and vary only context resets. Test long intact text separately from a break between relevant facts.
 
 ## Build & Test Commands
 

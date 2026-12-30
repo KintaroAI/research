@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F448](llm-fundamentals/00448-recsa-accept/README.md) · Can a causal blend recover interrupted pairs while protecting intact predictions?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F443](llm-fundamentals/00443-subword-repfold/README.md) · Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032.
+[F435](llm-fundamentals/00435-recsa-length/README.md) · Dense recovered 52 intact 4K pairs with longer training but solved zero across a break. The 4K-trained tree solved one interrupted pair and lost nine intact wins.
 
-Pad final batches and repeat the same 1,396 longer histories before drawing a stronger conclusion on missing-source behavior.
+Run F446 with intact versus interrupted practice for both F435 readers. Retain F448 as the frozen alternative.
 
 Open work in `/tmp/recsa-1230`
 
-[F435](llm-fundamentals/00435-recsa-length/README.md) · [F440](llm-fundamentals/00440-subword-courier/README.md) · [F442](llm-fundamentals/00442-subword-lifespan/README.md)
-[F446](llm-fundamentals/00446-recsa-resume/README.md) · [F447](llm-fundamentals/00447-subword-padfold/README.md)
+[F440](llm-fundamentals/00440-subword-courier/README.md) · [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md)
+[F447](llm-fundamentals/00447-subword-padfold/README.md) · [F448](llm-fundamentals/00448-recsa-accept/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

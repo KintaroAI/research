@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 449 experiments listed. [F00443](00443-subword-repfold/README.md). On different open stories Regroup chose 3,183 sources against 2,575 at short gaps. At gap 96 it won 513 against 398. A last-batch sensitivity check narrowly missed the missing-source guard.
+**State (2026-12-30)** · 449 experiments listed. [F00435](00435-recsa-length/README.md). Long ordinary practice took Dense from 26 to 78 intact 4K wins. No interrupted wins for Dense and just one of 128 for the longer tree.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -609,7 +609,7 @@ pip install torch numpy
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Adaptive missed. Checking predecessors passed | Back saved .031568 bits per new subword against .029514 for Wide and .031054 for a margin switch. Checking predecessors costs 6 MiB extra per bank. A broken supplied reference stopped the first attempt. |
 | [00433-recsa-backward](./00433-recsa-backward/) | Training fidelity and speed passed | Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds. |
 | [00434-subword-lexmap](./00434-subword-lexmap/) | Negative | A ridge fit on 2,048 aligned words removed 64.39% and 70.27% of the frozen penalty. Orthogonal identified 17.66% and 18.20% of held-out words but missed 80% recovery. Blind matching lost to a constant. |
-| [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
+| [00435-recsa-length](./00435-recsa-length/) | Interrupted recall missed, Dense local passed | Dense recovered 52 intact 4K pairs with longer training but solved zero across a break. The 4K-trained tree solved one interrupted pair and lost nine intact wins. |
 | [00436-subword-backoff](./00436-subword-backoff/) | All three policies passed on replay | Strict refusal retained 94.50–94.57% of savings, harming only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36%, with more small losses and a two-bit cap. Same F430 stories. |
 | [00437-subword-backtest](./00437-subword-backtest/) | Fixed and Soft confirmed. Strict inconclusive | Both blends confirmed on 1,536 different stories without recalibration. Updating weights retained 100.07–102.49% of present savings. Strict missed the retention bound on Mixed. |
 | [00438-recsa-force](./00438-recsa-force/) | Privileged access passed | The correct address raised 4K interrupted wins from 1 to 55, versus 15 for a neighboring group. At 16K the counts were 1, 45 and 5. This intervention needs a supplied address. |

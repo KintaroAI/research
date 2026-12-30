@@ -1882,7 +1882,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F438] forced the earlier name group to open at the query. At 4K it solved 55/128 interrupted pairs versus 1 freely and 15 with a neighboring hint. At 16K it solved 45 versus 1 and 5.
 
-[F435] will train on identical sets of 67 million targets at two sequence lengths to test recovery after interruptions.
+[F435] reset the same stream every 1K or 4K. Dense gained 52 intact 4K wins with fewer resets, the tree lost nine. Longer training recovered zero and one interrupted pairs respectively.
 
 [F433] recomputed the fused tree during backward. Both 800-step runs were over 9× faster than the original gathered tree with 8.98% of its peak memory and within two paired wins. Dense still trained faster at 1,024.
 
