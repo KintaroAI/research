@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F420](llm-fundamentals/00420-recsa-adapt/README.md) · Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword?
+
 [F419](llm-fundamentals/00419-subword-datecal/README.md) · Can within-date score standardization recover old hits without losing more than five points on newer targets?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

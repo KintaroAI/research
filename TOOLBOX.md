@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F420] will test equal backbone updates with learned, mean, recent and dense attention.
+
 [F415] will test learned and mean keys at equal recursive attention budgets in the same small frozen Transformer.
 
 [Study and reproduction](FOLD_STUDY.md) · [Inspect a query](/home/user/data/research/2026-12-29-fold/index.html)
@@ -4736,7 +4738,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1063 numbered reports**. The 518 recent records include replications,
+As of 2026-12-30 the toolbox links all **1064 numbered reports**. The 519 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4744,7 +4746,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 420 | [F22]–[F419] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 421 | [F22]–[F420] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5330,6 +5332,7 @@ Run `./research check` after editing.
 [F417]: llm-fundamentals/00417-subword-vintages/README.md
 [F418]: llm-fundamentals/00418-subword-bridge/README.md
 [F419]: llm-fundamentals/00419-subword-datecal/README.md
+[F420]: llm-fundamentals/00420-recsa-adapt/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

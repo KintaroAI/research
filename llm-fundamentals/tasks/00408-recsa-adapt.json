@@ -1,0 +1,77 @@
+{
+  "id": "recsa-adapt",
+  "plan": "llm-fundamentals/tasks/00408-recsa-adapt.md",
+  "plan_sha256": "b2e15b49a46be1bbe73d5ebf442be40b9fe0887bf2a06ba0881db46e030fd0f5",
+  "setup": "Continue Dense, Latest, Mean and Learned backbones for 800 matched updates on F257, holding each attention rule fixed.",
+  "claim": "Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm all prior arrays and the F415 fitted keys."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 800,
+      "reason": "Recreate batch order and warmup including final rate."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "dense",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match F258 spelling bands and report loss."
+    },
+    {
+      "metric": "errors",
+      "group": "prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 166,
+      "reason": "Test unpadded coverage, dense expansion, damaged inputs and causal invariance."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match one early sample from every distance band per arm."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "update",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require actual parameter movement but no pool or extra row updates."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm gradient flow through hidden keys and values."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Exercise replacement and adaptation decision boundaries."
+    }
+  ]
+}
