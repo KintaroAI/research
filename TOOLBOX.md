@@ -2235,7 +2235,10 @@ It found 59.67% of close rivals and opened the right text intact
 
 [F286] will test whether 4096-way symbols preserve learned semantic search.
 
-[F287] will score real future tokens conditioned on text restored from single roots.
+[F287] **Keep the recent suffix as a baseline.** Replacing the last
+eight decoded IDs with real text improved future loss by 0.262 bits.
+The 110-byte result still trailed the 109-byte exact suffix by 0.158
+bits per subword.
 
 [F288] **Edit a frozen packet.** Add a paired difference from other
 sentences and demand exact readback including the other seven words.

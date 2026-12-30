@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 296 experiments listed. [F00282](00282-subword-repair/README.md). Exact Sign with repairs used 221,042 bytes, below bare 14-bit IDs but above radix at 219,152 and Huffman at 157,084.
+**State (2026-12-30)** · 296 experiments listed. [F00287](00287-subword-context/README.md). An exact eight-ID tail improved a Hybrid history to 2.241 bits per future subword. Spending fewer bytes on the real 62-ID suffix got 2.083.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -459,7 +459,7 @@ pip install torch numpy
 | [00284-subword-adapt](./00284-subword-adapt/) | Planned | Can a trainable recursive writer improve synopsis matching while retaining old and new root readability? |
 | [00285-subword-handoff](./00285-subword-handoff/) | Planned | Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses? |
 | [00286-subword-keyrate](./00286-subword-keyrate/) | Planned | How few discrete symbols preserve a useful F284 projected search key on F278? |
-| [00287-subword-context](./00287-subword-context/) | Planned | Does a 96-byte root plus an exact eight-ID tail preserve future likelihood within 0.05 bits and improve on local evidence? |
+| [00287-subword-context](./00287-subword-context/) | Below target | Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix. |
 | [00288-subword-edits](./00288-subword-edits/) | Inconclusive | Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout. |
 | [00289-subword-preserve](./00289-subword-preserve/) | Planned | Does restoring active examples while fitting synopsis search preserve both existing and newly written packets? |
 | [00290-subword-neighbors](./00290-subword-neighbors/) | Planned | Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions? |

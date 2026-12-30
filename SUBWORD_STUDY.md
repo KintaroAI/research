@@ -87,3 +87,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F292](llm-fundamentals/00292-subword-integrity/README.md) · F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses.
 
 * [F282](llm-fundamentals/00282-subword-repair/README.md) · Sign plus exact corrections beat bare 14-bit IDs. Simpler radix and Huffman files beat it even without charging its learned reader.
+
+* [F287](llm-fundamentals/00287-subword-context/README.md) · Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix.

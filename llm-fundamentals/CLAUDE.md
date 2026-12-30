@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00282 · Exact Sign with repairs used 221,042 bytes, below bare 14-bit IDs but above radix at 219,152 and Huffman at 157,084. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00287 · An exact eight-ID tail improved a Hybrid history to 2.241 bits per future subword. Spending fewer bytes on the real 62-ID suffix got 2.083. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -364,6 +364,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F292](00292-subword-integrity/README.md) compares equal-token marker tests against first natural occurrences for every reader.
 
 [F282](00282-subword-repair/README.md) counts corrections, headers, index costs and per-passage fallback in actual files.
+
+[F287](00287-subword-context/README.md) tests future likelihood on reconstructed context with an exact tail and matched suffixes.
 
 ## Build & Test Commands
 

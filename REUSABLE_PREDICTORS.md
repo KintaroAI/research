@@ -13,16 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F282](llm-fundamentals/00282-subword-repair/README.md) · Sign plus exact corrections beat bare 14-bit IDs. Simpler radix and Huffman files beat it even without charging its learned reader.
+[F287](llm-fundamentals/00287-subword-context/README.md) · Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix.
 
-Review F287 context use and F294 selective opening. Check F284 for improvement in natural search and loss of detail.
+Check F294 routing against static coverage and F284 retention. F293 will feed summaries directly to the reader.
 
 Open work in `/tmp/subtree-1230`
 
 [F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
-[F287](llm-fundamentals/00287-subword-context/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md)
-[F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md) · [F294](llm-fundamentals/00294-subword-reopen/README.md)
-[F295](llm-fundamentals/00295-subword-rowrepair/README.md)
+[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
+[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F294](llm-fundamentals/00294-subword-reopen/README.md) · [F295](llm-fundamentals/00295-subword-rowrepair/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
