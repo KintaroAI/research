@@ -65,3 +65,5 @@ includes stable IDs with trainable embeddings.
 * [F430](llm-fundamentals/00430-subword-trust/README.md) · Compared with Recent, gating six lexical plus two learned candidates saved .15710 bits per predicted subword on adjacent continuations. Missing cost .00685, over .005. Gated lexical alone saved .16069.
 
 * [F431](llm-fundamentals/00431-recsa-distance/README.md) · At 65,536 the tree won 76/128 when the extra stories preceded the name and zero when they interrupted the passage. Dense scored one and zero. The tree never opened the distant name in Gap.
+
+* [F433](llm-fundamentals/00433-recsa-backward/README.md) · Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds.

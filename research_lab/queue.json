@@ -77,21 +77,6 @@
     ]
   },
   {
-    "id": "recsa-backward",
-    "track": "integration",
-    "title": "Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory?",
-    "hypothesis": "Recompute the backward pass on the fused forward paths to reduce the cost of long-context training.",
-    "test": "Use the F423 forward on the F420 batches and recompute weights during the backward pass.",
-    "prerequisite": "Match the gradient against autograd through exactly the same branches.",
-    "stop": "Train twice as fast with 30% less memory and preserve F420 quality.",
-    "cost": "Up to two 800 update continuations on GPU 0.",
-    "evidence": [
-      "F420",
-      "F423",
-      "F415"
-    ]
-  },
-  {
     "id": "subword-neighbor",
     "track": "integration",
     "title": "Does checking chronological neighbors on uncertain matches improve the next 32 subwords?",

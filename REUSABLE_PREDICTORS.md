@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F438](llm-fundamentals/00438-recsa-force/README.md) · Will exact access restore at least 32 paired answers across the 4,096-position interruption?
-
-[F437](llm-fundamentals/00437-subword-backtest/README.md) · Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F431](llm-fundamentals/00431-recsa-distance/README.md) · At 65,536 the tree won 76/128 when the extra stories preceded the name and zero when they interrupted the passage. Dense scored one and zero. The tree never opened the distant name in Gap.
+[F433](llm-fundamentals/00433-recsa-backward/README.md) · Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds.
 
-Verify training cost in F433. In F435 give Short and Long the same ordered targets before assessing interrupted and nearby evidence again.
+Use this training kernel for the matched F435 continuations and compare access with actual use in F438.
 
 Open work in `/tmp/recsa-1230`
 
-[F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F433](llm-fundamentals/00433-recsa-backward/README.md) · [F434](llm-fundamentals/00434-subword-lexmap/README.md)
-[F435](llm-fundamentals/00435-recsa-length/README.md) · [F436](llm-fundamentals/00436-subword-backoff/README.md)
+[F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F434](llm-fundamentals/00434-subword-lexmap/README.md) · [F435](llm-fundamentals/00435-recsa-length/README.md)
+[F436](llm-fundamentals/00436-subword-backoff/README.md) · [F437](llm-fundamentals/00437-subword-backtest/README.md) · [F438](llm-fundamentals/00438-recsa-force/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

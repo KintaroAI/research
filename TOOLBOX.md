@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F435] will train on identical sets of 67 million targets at two sequence lengths to test recovery after interruptions.
 
-[F433] will recompute the backward pass on the fused forward paths to reduce the cost of long-context training.
+[F433] recomputed the fused tree during backward. Both 800-step runs were over 9× faster than the original gathered tree with 8.98% of its peak memory and within two paired wins. Dense still trained faster at 1,024.
 
 [F431] kept 76/128 tree wins against one Dense when filling before the story at 65,536. Both scored zero interrupted pairs. No answer query opened the distant name at any inserted length.
 

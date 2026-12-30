@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00431 · At 65,536 positions the adapted tree solved 76 of 128 name pairs if the filler came before the story, versus one Dense. Putting the same filler inside the story yielded zero wins for both. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00433 · Fused training of the tree took 20.66 and 20.82 seconds versus 187.53 eager with 8.98% of the peak memory. It solved 379 and 375 paired edits against 377 eager. Dense took 9.56 seconds. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -656,6 +656,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F430](00430-subword-trust/README.md) Check eight slots against a lexical index and shifted suggestions. Calibrate the gap between the two lowest observed costs on independent missing examples. Charge wrong acceptances on paired missing queries.
 
 [F431](00431-recsa-distance/README.md) Match filler across placements and edits. Keep local evidence near the query or insert the same distractors after the evidence. Measure exact access and strict paired wins separately.
+
+[F433](00433-recsa-backward/README.md) Retain selected addresses and recompute mixture weights during differentiation. Compare against autograd on the exact same paths and repeat matched training.
 
 ## Build & Test Commands
 

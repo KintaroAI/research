@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 439 experiments listed. [F00431](00431-recsa-distance/README.md). At 65,536 positions the adapted tree solved 76 of 128 name pairs if the filler came before the story, versus one Dense. Putting the same filler inside the story yielded zero wins for both.
+**State (2026-12-30)** · 439 experiments listed. [F00433](00433-recsa-backward/README.md). Fused training of the tree took 20.66 and 20.82 seconds versus 187.53 eager with 8.98% of the peak memory. It solved 379 and 375 paired edits against 377 eager. Dense took 9.56 seconds.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -607,7 +607,7 @@ pip install torch numpy
 | [00430-subword-trust](./00430-subword-trust/) | Both criteria missed | Compared with Recent, gating six lexical plus two learned candidates saved .15710 bits per predicted subword on adjacent continuations. Missing cost .00685, over .005. Gated lexical alone saved .16069. |
 | [00431-recsa-distance](./00431-recsa-distance/) | Distant recall failed | At 65,536 the tree won 76/128 when the extra stories preceded the name and zero when they interrupted the passage. Dense scored one and zero. The tree never opened the distant name in Gap. |
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Planned | Does checking chronological neighbors on uncertain matches improve the next 32 subwords? |
-| [00433-recsa-backward](./00433-recsa-backward/) | Planned | Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory? |
+| [00433-recsa-backward](./00433-recsa-backward/) | Training fidelity and speed passed | Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds. |
 | [00434-subword-lexmap](./00434-subword-lexmap/) | Planned | A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows. |
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
 | [00436-subword-backoff](./00436-subword-backoff/) | Planned | Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present? |
