@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00366 · Blend raised interrupted order from 6.27% to 7.57% but dropped touching order from 60.79% to 40.84%. Far reached 9.13% and 10.40%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00382 · A four-context lookup with hidden words recovered 8.99% of 64-way instructions versus 9.84% for TF-IDF. Both axes were above chance. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -550,6 +550,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F380](00380-subword-accept/README.md) Use make test preflight, run and verify. Match F376 choices, fit on F360 and check true, false and missing-source insertions separately.
 
 [F366](00366-subword-distance/README.md) Run make test preflight, run and verify. Check four distances, sentence openings, and the overlap of the restricted training draws.
+
+[F382](00382-subword-alias/README.md) Run make test preflight, run and verify. Check reassignment and compare per-axis scores and conditional word intervals before interpreting a two-key lookup.
 
 ## Build & Test Commands
 

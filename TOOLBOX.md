@@ -2393,7 +2393,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F379] will test whether predicting story order from pairs of frozen messages beats estimating story position from each independently.
 
-[F382] will test retrieval by unseen aliases on two independent axes with masked words and changing values.
+[F382] used hidden verbs and adjectives to retrieve a new instruction. Four contexts gave 8.99% correct from 64 possibilities against 1.56% chance, but TF-IDF gave 9.84%.
 
 ### Testing who did what to whom
 

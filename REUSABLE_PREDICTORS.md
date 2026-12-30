@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F366](llm-fundamentals/00366-subword-distance/README.md) · Teaching prediction across a gap gained 1.29 points for Blend and 2.86 for Far. Local order lost 19.95 and 50.39 points. Fresh exact copying stayed above 89%.
+[F382](llm-fundamentals/00382-subword-alias/README.md) · With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%.
 
-Check if a separate gapped reader works beside the frozen local predictor and how far the same forecasts transfer up the tree.
+Test whether the learned keys help on nouns with weak literal cues. Check the benefit over each individual source of evidence.
 
 Open work in `/tmp/tree2-1230`
 
 [F373](llm-fundamentals/00373-subword-scales/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md)
-[F382](llm-fundamentals/00382-subword-alias/README.md) · [F383](llm-fundamentals/00383-subword-finalists/README.md)
+[F383](llm-fundamentals/00383-subword-finalists/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

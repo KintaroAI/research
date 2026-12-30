@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 384 experiments listed. [F00366](00366-subword-distance/README.md). Blend raised interrupted order from 6.27% to 7.57% but dropped touching order from 60.79% to 40.84%. Far reached 9.13% and 10.40%.
+**State (2026-12-30)** · 384 experiments listed. [F00382](00382-subword-alias/README.md). A four-context lookup with hidden words recovered 8.99% of 64-way instructions versus 9.84% for TF-IDF. Both axes were above chance.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -556,7 +556,7 @@ pip install torch numpy
 | [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |
 | [00380-subword-accept](./00380-subword-accept/) | Negative | Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities. |
 | [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
-| [00382-subword-alias](./00382-subword-alias/) | Planned | Can Paired retrieve both arbitrary addresses and improve exact instruction lookup over lexical and trained controls? |
+| [00382-subword-alias](./00382-subword-alias/) | Negative | With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%. |
 | [00383-subword-finalists](./00383-subword-finalists/) | Planned | Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
