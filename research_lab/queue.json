@@ -16,22 +16,6 @@
     ]
   },
   {
-    "id": "subword-filtered",
-    "track": "integration",
-    "title": "Can the frozen schedule supply 768 valid windows with no exact training matches in at most seven replacement rounds?",
-    "hypothesis": "Filter exact overlaps and rescan the resulting eight-way panel before scoring.",
-    "test": "Keep F309 unchanged except for cumulative global removal of exact 16-ID training matches. No model scoring.",
-    "prerequisite": "Require the verified F309 negative and the same schedule and open shards.",
-    "stop": "Block all scoring if the seventh replacement still has hits or any controls fail.",
-    "cost": "CPU only, no model scoring",
-    "evidence": [
-      "F268",
-      "F278",
-      "F281",
-      "F309"
-    ]
-  },
-  {
     "id": "subword-widerate",
     "track": "integration",
     "title": "Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap?",

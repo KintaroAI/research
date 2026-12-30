@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00309 · The 768 excerpts passed story and stem checks but 25 matched training verbatim. No model ran on this panel. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00313 · After three replacement rounds the fixed 768-excerpt schedule had zero exact 16-ID matches in the checked training sources. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -402,6 +402,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F311](00311-subword-recheck/README.md) recounts phrase reuse, slot swaps, changing answers, family variation and rare code overlaps.
 
 [F309](00309-subword-categories/README.md) checks vocabulary, order, stem separation, unique documents and exact text overlap before scoring.
+
+[F313](00313-subword-filtered/README.md) qualifies a wider lexical panel before F310 inference by rechecking replacements.
 
 ## Build & Test Commands
 

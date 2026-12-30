@@ -2353,7 +2353,10 @@ had zero full matches. Count lost perfect answers alongside gains.
 
 [F312] will measure eight-way lexical retrieval from a short key, comparing learned fields with random signs and equal-symbol counts.
 
-[F313] will filter exact overlaps and rescan the resulting eight-way panel before scoring.
+[F313] **Repeat overlap checks after replacement.** Three rounds
+were needed under fixed word and position constraints.
+Twenty-eight distinct training windows accounted for 224
+candidates. Keep all selection independent of reader scores.
 
 [F314] will increase arbitrary-ID practice to four and eight replacements per 64 while retaining the same supervised task.
 

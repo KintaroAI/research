@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F314](llm-fundamentals/00314-subword-dose/README.md) · Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F309](llm-fundamentals/00309-subword-categories/README.md) · Twenty-five of 768 excerpts from different stories matched 16-ID training windows. The eight-way panel failed before scoring.
+[F313](llm-fundamentals/00313-subword-filtered/README.md) · Excluding exact matches and resampling found another two matches, then one, then zero. All 768 excerpts qualified for eight-way search.
 
-F309 blocked F310 before evaluation. Build a clean eight-group panel with deterministic exclusions and the same positions. F296, F298 and F299 are running.
+F313 cleared the panel gate. Wait for F299 before F310 and F312. F314 will test higher rates of uniform substitution.
 
 Open work in `/tmp/subtree-1230`
 
 [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md)
 [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
-[F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md) · [F313](llm-fundamentals/00313-subword-filtered/README.md)
+[F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

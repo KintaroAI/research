@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 315 experiments listed. [F00309](00309-subword-categories/README.md). The 768 excerpts passed story and stem checks but 25 matched training verbatim. No model ran on this panel.
+**State (2026-12-30)** · 315 experiments listed. [F00313](00313-subword-filtered/README.md). After three replacement rounds the fixed 768-excerpt schedule had zero exact 16-ID matches in the checked training sources.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -485,7 +485,7 @@ pip install torch numpy
 | [00310-subword-breadth](./00310-subword-breadth/) | Planned | Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel? |
 | [00311-subword-recheck](./00311-subword-recheck/) | Recount passed | G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions. |
 | [00312-subword-widerate](./00312-subword-widerate/) | Planned | Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap? |
-| [00313-subword-filtered](./00313-subword-filtered/) | Planned | Can the frozen schedule supply 768 valid windows with no exact training matches in at most seven replacement rounds? |
+| [00313-subword-filtered](./00313-subword-filtered/) | Panel qualified | Excluding exact matches and resampling found another two matches, then one, then zero. All 768 excerpts qualified for eight-way search. |
 | [00314-subword-dose](./00314-subword-dose/) | Planned | Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
