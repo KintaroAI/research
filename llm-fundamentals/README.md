@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 440 experiments listed. [F00434](00434-subword-lexmap/README.md). With 2,048 word pairs, ridge recovered 64.39% and 70.27% of the penalty for changing writers. Orthogonal recovered 70.79% and 73.82%, still short of 80%. Matching without labels lost to a constant.
+**State (2026-12-30)** · 441 experiments listed. [F00434](00434-subword-lexmap/README.md). With 2,048 word pairs, ridge recovered 64.39% and 70.27% of the penalty for changing writers. Orthogonal recovered 70.79% and 73.82%, still short of 80%. Matching without labels lost to a constant.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -614,6 +614,7 @@ pip install torch numpy
 | [00437-subword-backtest](./00437-subword-backtest/) | Planned | Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration? |
 | [00438-recsa-force](./00438-recsa-force/) | Planned | Will exact access restore at least 32 paired answers across the 4,096-position interruption? |
 | [00439-subword-timefold](./00439-subword-timefold/) | Planned | Can one stored sum of two passage keys retain the prediction gain at the original search budget? |
+| [00440-subword-courier](./00440-subword-courier/) | Planned | The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

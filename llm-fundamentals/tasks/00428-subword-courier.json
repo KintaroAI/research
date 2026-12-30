@@ -1,0 +1,117 @@
+{
+  "id": "subword-courier",
+  "plan": "llm-fundamentals/tasks/00428-subword-courier.md",
+  "plan_sha256": "6097ddcde6be369f65a7337989359006bba769949b8d574faa338996844d2402",
+  "setup": "Train a predictive message from one frozen language model and measure transfer to another with an independent listener and ordered readback.",
+  "claim": "The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Require the exact source windows and 24 future targets on both panels."
+    },
+    {
+      "metric": "errors",
+      "group": "writer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8388608,
+      "reason": "Use eligible writer offsets and remove open evaluation prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "listener",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4194304,
+      "reason": "Exclude held types and writer offsets during listener training."
+    },
+    {
+      "metric": "errors",
+      "group": "strict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1549,
+      "reason": "No overlap between current words and the first eight targets."
+    },
+    {
+      "metric": "errors",
+      "group": "ending",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6378,
+      "reason": "Verify each donor matches the last two IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "held",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2350,
+      "reason": "Count cases where an excluded type appears among the first 15 IDs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Require F428 replay with the native frozen B adapter."
+    },
+    {
+      "metric": "errors",
+      "group": "exchanged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Full context must beat displaced context on pilot stories."
+    },
+    {
+      "metric": "errors",
+      "group": "grammar",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Validate a full-context reader and identical bag controls on balanced pair variants."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check both writers and all five listeners and their respective gradient paths."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check scoring and decision boundaries."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "The first vector is independent of the final literal and future IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check a change of future IDs cannot affect the initial forecast."
+    }
+  ]
+}
