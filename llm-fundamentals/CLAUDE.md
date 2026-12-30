@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00439 · Adding the two passage keys and rebuilding the hierarchy gave 3,212 true choices versus 2,565 for anchor keys and saved another .006754 bits per subword at the same stored size and scores. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00441 · Learned lookup solved 26/128 interrupted pairs at 4K versus one freely, six with weighted word counts and 55 with a supplied address. It lost eight intact wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -670,6 +670,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F438](00438-recsa-force/README.md) Open a known group at the answer position only and keep the attention weights untouched. Force a nearby group in the same parent as a region control.
 
 [F439](00439-subword-timefold/README.md) Add both unit keys in FP64, store their sum in FP16 and keep its magnitude for the final dot product. Test changes to ranking separately from rebuilding the hierarchy.
+
+[F441](00441-recsa-locate/README.md) Train a locator from masked repetitions and open one group in the ordinary tree. Count both the hits that help and the intact stories hurt by unrelated retrieval.
 
 ## Build & Test Commands
 

@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F444](llm-fundamentals/00444-recsa-index/README.md) · Can a bounded content tree recover the full locator's interrupted recall on 16K histories?
-
-[F443](llm-fundamentals/00443-subword-repfold/README.md) · Does summing adjacent keys before grouping replicate on different stories and at longer interruptions?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F439](llm-fundamentals/00439-subword-timefold/README.md) · Regroup used one summed key and chose 3,212 of 7,680 sources versus 2,565 with anchor keys. It saved .036267 bits per subword over recent input on the two F432 banks.
+[F441](llm-fundamentals/00441-recsa-locate/README.md) · Learned retrieval raised interrupted wins from 1 to 26 at 4K and from 1 to 17 at 16K. It cost eight and five intact stories. Even correct first addresses still failed often.
 
-Confirm summing adjacent passage keys on different stories, keeping the byte budget, price count, reader and no-source controls fixed.
+Compare bounded address search in F444 and longer training in F435. Check whether the reader can use retrieved text more reliably.
 
 Open work in `/tmp/recsa-1230`
 
-[F435](llm-fundamentals/00435-recsa-length/README.md) · [F440](llm-fundamentals/00440-subword-courier/README.md) · [F441](llm-fundamentals/00441-recsa-locate/README.md)
-[F442](llm-fundamentals/00442-subword-lifespan/README.md)
+[F435](llm-fundamentals/00435-recsa-length/README.md) · [F440](llm-fundamentals/00440-subword-courier/README.md) · [F442](llm-fundamentals/00442-subword-lifespan/README.md)
+[F443](llm-fundamentals/00443-subword-repfold/README.md) · [F444](llm-fundamentals/00444-recsa-index/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

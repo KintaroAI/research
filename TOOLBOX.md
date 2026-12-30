@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F444] will test a search tree over masked name contexts alongside chronological RecSA attention.
 
-[F441] will locate a single earlier name from masked nearby context, without access to the edited position.
+[F441] trained a separate locator on 131,072 masked repetitions. It raised interrupted 4K pairs from 1 to 26/128 versus six with word counts, losing eight intact wins.
 
 [F438] forced the earlier name group to open at the query. At 4K it solved 55/128 interrupted pairs versus 1 freely and 15 with a neighboring hint. At 16K it solved 45 versus 1 and 5.
 
