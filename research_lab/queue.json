@@ -15,21 +15,6 @@
     ]
   },
   {
-    "id": "path-fidelity",
-    "track": "integration",
-    "title": "Do four paths approximate a full last-layer read outside all recent windows?",
-    "hypothesis": "Test whether four paths approximate full final-layer probabilities on all long contexts. Keep the original name test blocked.",
-    "test": "Use both versions of the original context up to one query, compare complete probability distributions to a full fourth-layer read. No name scoring.",
-    "prerequisite": "Require measurable teacher discrepancy, input digests, verified partitions and exact baselines.",
-    "stop": "Stop on failed setup or audit and leave name correctness untested.",
-    "cost": "One RTX 3090, two starts, a single query for each version of every context.",
-    "evidence": [
-      "F230",
-      "F235",
-      "F236"
-    ]
-  },
-  {
     "id": "recent-tune",
     "track": "integration",
     "title": "Can Recent improve ordinary loss and keep both Dense recall targets on both starts?",

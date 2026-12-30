@@ -1903,7 +1903,11 @@ full last-layer read exceeds one ordinary streamed byte.
 
 [F238] will adapt the recent-first tree on matched story streams and check full final reads before and after training.
 
-[F239] will test whether four paths approximate full final-layer probabilities on all long contexts. Keep the original name test blocked.
+[F239] **Separate approximation from answer quality.** On 96 long
+contexts, four paths reduced divergence to an exact fourth-layer
+read by 77.7% and 85.6%. Displacing those paths lost nearly
+all of the benefit. Queries were chosen just before names.
+F235 stays blocked for recall.
 
 [F240] will apply four query paths per head at every position in the final layer, and time complete prompts including selection.
 

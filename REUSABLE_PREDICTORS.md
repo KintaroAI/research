@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F240](llm-fundamentals/00240-path-prefill/README.md) · Can an all-token four-path attention kernel preserve F236 decisions and accelerate full prompt processing?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F237](llm-fundamentals/00237-forest-archive/README.md) · At 8K the host archive added 0.14% median streaming time. Fetching a leaf took 26 µs and gathering the full last layer plus one read took 2.23 ms.
+[F239](llm-fundamentals/00239-path-fidelity/README.md) · Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked.
 
-Verify tree training, test four paths on new long prompts and measure a real implementation that searches at every position.
+Finish all-position timing and check whether the same four search paths help after 5,000 tree training steps.
 
 Open work in `/tmp/ftree-1229`
 
-[F238](llm-fundamentals/00238-recent-tune/README.md) · [F239](llm-fundamentals/00239-path-fidelity/README.md)
+[F238](llm-fundamentals/00238-recent-tune/README.md) · [F240](llm-fundamentals/00240-path-prefill/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 
