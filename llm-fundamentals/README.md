@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 299 experiments listed. [F00290](00290-subword-neighbors/README.md). Next found the same animal family in another story 60.42% of the time. Synopsis got 47.92% and its 48-byte version got 50.30%.
+**State (2026-12-30)** · 300 experiments listed. [F00290](00290-subword-neighbors/README.md). Next found the same animal family in another story 60.42% of the time. Synopsis got 47.92% and its 48-byte version got 50.30%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -471,6 +471,7 @@ pip install torch numpy
 | [00296-subword-prevention](./00296-subword-prevention/) | Planned | Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading? |
 | [00297-subword-roleprobe](./00297-subword-roleprobe/) | Planned | Can supervised compatibility between frozen F284 Synopsis keys distinguish handoff roles for actors and objects absent from fitting? |
 | [00298-subword-edges](./00298-subword-edges/) | Planned | Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root? |
+| [00299-subword-adjacent](./00299-subword-adjacent/) | Planned | Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

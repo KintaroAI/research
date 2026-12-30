@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F290](llm-fundamentals/00290-subword-neighbors/README.md) · Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements.
 

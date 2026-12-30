@@ -1,0 +1,85 @@
+{
+  "id": "subword-adjacent",
+  "plan": "llm-fundamentals/tasks/00287-subword-adjacent.md",
+  "plan_sha256": "0f9ef8de515c82d79b69bf8993e37384bbc98ceb1d0a180c28cc30582403b729",
+  "setup": "From F263 learn adjacent matching on raw F257 training offsets. Rotate partners as a control. Add F289 old and new reconstruction to the matched setup.",
+  "claim": "Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F257, F263, F278, F290 data, weights and panel hashes."
+    },
+    {
+      "metric": "errors",
+      "group": "batches",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Source offsets and true following spans without metadata."
+    },
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "At least 99% agreement of base F263 choices with saved reference."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 42,
+      "reason": "Reproduce same animal rankings from archived F290 key bytes."
+    },
+    {
+      "metric": "errors",
+      "group": "rotate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "All 256-way batches have different true and rotated assignments and different next IDs as sequences."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Known, tied and reversed cases on both tests."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "first",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Equal matched losses at initialization and equal projection gradients."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Fresh zero and nonzero updates for all arms."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Original reader frozen and packet donor intervention."
+    }
+  ]
+}
