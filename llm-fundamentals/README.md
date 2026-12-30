@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 329 experiments listed. [F00326](00326-subword-lexicon/README.md). Literal overlap of 16 learned symbols found 29.30% of related passages across words. Comparable to counts on one familiar panel.
+**State (2026-12-30)** · 330 experiments listed. [F00326](00326-subword-lexicon/README.md). Literal overlap of 16 learned symbols found 29.30% of related passages across words. Comparable to counts on one familiar panel.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -503,6 +503,7 @@ pip install torch numpy
 | [00326-subword-lexicon](./00326-subword-lexicon/) | Positive | 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts. |
 | [00327-subword-sibling](./00327-subword-sibling/) | Planned | Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages? |
 | [00328-subword-fresh](./00328-subword-fresh/) | Planned | Can co-occurrence alone find cross-word neighborhoods in a new panel? |
+| [00329-subword-recall](./00329-subword-recall/) | Planned | Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

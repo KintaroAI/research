@@ -1,0 +1,125 @@
+{
+  "id": "subword-recall",
+  "plan": "llm-fundamentals/tasks/00317-subword-recall.md",
+  "plan_sha256": "aa4379fc7e5e7896663c4ad55d7e02e0c61624f58d31431815010076a03b6405",
+  "setup": "Keep a 96-ID suffix, rank three exact older 64-ID records by the frozen F258 next-token probability of their distinct eligible words, and measure addresses and reader predictions.",
+  "claim": "Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9,
+      "reason": "Check F325 and F257/F258 identities, raw histories, token identities and source records."
+    },
+    {
+      "metric": "errors",
+      "group": "gap0",
+      "op": "==",
+      "limit": 0,
+      "min_count": 288,
+      "reason": "Verify nearest cases, one earlier occurrence, no boundary or training hit."
+    },
+    {
+      "metric": "errors",
+      "group": "gap1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 288,
+      "reason": "Verify middle cases, one earlier occurrence, no boundary or training hit."
+    },
+    {
+      "metric": "errors",
+      "group": "gap2",
+      "op": "==",
+      "limit": 0,
+      "min_count": 288,
+      "reason": "Verify far cases, one earlier occurrence, no boundary or training hit."
+    },
+    {
+      "metric": "errors",
+      "group": "transfer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2432,
+      "reason": "Verify 384 edited pairs and both 1,024-case ordinary panels."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F325 reader estimates and model identity."
+    },
+    {
+      "metric": "errors",
+      "group": "useful0",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require a 0.10 bit benefit from the supplied address against random in the nearest band."
+    },
+    {
+      "metric": "errors",
+      "group": "useful1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require a 0.10 bit benefit from the supplied address against random in the middle band."
+    },
+    {
+      "metric": "errors",
+      "group": "useful2",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require a 0.10 bit benefit from the supplied address against random in the far band."
+    },
+    {
+      "metric": "errors",
+      "group": "onehot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Require exact supplied-token lookup with real masks."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require unchanged suffix forecasts when older records change."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "exchange",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Require exchange pairs with no fixed point or target dependence."
+    },
+    {
+      "metric": "errors",
+      "group": "read",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Check mixed reads against the same choices gathered from fixed predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check strict thresholds for each metric and all outcomes."
+    }
+  ]
+}

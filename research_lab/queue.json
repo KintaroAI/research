@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-recall",
+    "track": "integration",
+    "title": "Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary?",
+    "hypothesis": "Use a suffix-only forecast to find a past mention within continuous stories.",
+    "test": "Keep a 96-ID suffix, rank three exact older 64-ID records by the frozen F258 next-token probability of their distinct eligible words, and measure addresses and reader predictions.",
+    "prerequisite": "F325 separated reading from selection. Require useful supplied addresses without boundary cues.",
+    "stop": "Check for improved address accuracy and lower loss versus cheap selectors and mismatched forecasts.",
+    "cost": "One frozen reader plus CPU controls.",
+    "evidence": [
+      "F325",
+      "F258"
+    ]
+  },
+  {
     "id": "subword-fresh",
     "track": "integration",
     "title": "Can co-occurrence alone find cross-word neighborhoods in a new panel?",
