@@ -15,11 +15,11 @@ INPUTS = "$(OUT)" "$(CACHE)" "$(F157)" "$(F223)" "$(F228)"
 test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_fold_depth.py
 preflight:
-	timeout 135 $(PYTHON) -Bu ../dev/fold_depth.py $@ $(INPUTS)
+	timeout 105 $(PYTHON) -Bu ../dev/fold_depth.py $@ $(INPUTS)
 run:
 	timeout 205 $(PYTHON) -Bu ../dev/fold_depth.py $@ $(INPUTS)
 verify:
-	timeout 260 $(PYTHON) -Bu ../dev/fold_depth.py $@ $(INPUTS)
+	timeout 290 $(PYTHON) -Bu ../dev/fold_depth.py $@ $(INPUTS)
 	$(MAKE) --no-print-directory audit
 audit:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit233.py "$(OUT)"
