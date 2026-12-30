@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 308 experiments listed. [F00303](00303-subword-samepacket/README.md). One protected packet located 49.70% of related animal stories and returned the entire correct text in 44.64%.
+**State (2026-12-30)** · 308 experiments listed. [F00306](00306-subword-symbols/README.md). The 48-byte key worked through different dictionary entries. Equal IDs alone got 26.12% versus 50.30% full and 25.07% scrambled.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -478,7 +478,7 @@ pip install torch numpy
 | [00303-subword-samepacket](./00303-subword-samepacket/) | Same packet passed | Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact. |
 | [00304-subword-compact](./00304-subword-compact/) | Planned | Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection? |
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
-| [00306-subword-symbols](./00306-subword-symbols/) | Planned | Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values? |
+| [00306-subword-symbols](./00306-subword-symbols/) | Literal matches failed | Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words. |
 | [00307-subword-descent](./00307-subword-descent/) | Planned | Can one merged message still support locating and reading a related animal snippet among its four predicted children? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F307](llm-fundamentals/00307-subword-descent/README.md) · Can one merged message still support locating and reading a related animal snippet among its four predicted children?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F303](llm-fundamentals/00303-subword-samepacket/README.md) · Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact.
+[F306](llm-fundamentals/00306-subword-symbols/README.md) · Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words.
 
-F304 tests search and recovery from a compact packet. F305 tests repeated rewriting. F306 separates symbol matches from dictionary similarities.
+Test branch descent from one stored message in F307. Keep F299 raw adjacency, F304 compact roots and F305 long-run fidelity separate.
 
 Open work in `/tmp/subtree-1230`
 
 [F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
 [F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md)
-[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F306](llm-fundamentals/00306-subword-symbols/README.md)
+[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F307](llm-fundamentals/00307-subword-descent/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

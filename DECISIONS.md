@@ -2011,3 +2011,8 @@ When learning to search, write the current training examples twice. Have the liv
 
 **30 December 2026.** [F303](llm-fundamentals/00303-subword-samepacket/README.md)
 Search and text need separate measurements plus their joint result on every query. Hold the stored representation common to both uses. Compare against the same reader with uniform addresses.
+
+## Compare dictionary coordinates before calling a symbol a word
+
+**30 December 2026.** [F306](llm-fundamentals/00306-subword-symbols/README.md)
+A learned product code can retain useful similarities even when most related examples share zero literal field IDs. Preserve identity and intervene on dictionary geometry separately.

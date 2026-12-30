@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00303 · One protected packet located 49.70% of related animal stories and returned the entire correct text in 44.64%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00306 · The 48-byte key worked through different dictionary entries. Equal IDs alone got 26.12% versus 50.30% full and 25.07% scrambled. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -390,6 +390,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F301](00301-subword-retrieve/README.md) separates location, reconstruction and name errors when reopening only two older blocks.
 
 [F303](00303-subword-samepacket/README.md) measures address and exact text from one saved packet on natural stories.
+
+[F306](00306-subword-symbols/README.md) decomposes discrete search by literal overlap and dictionary vectors.
 
 ## Build & Test Commands
 

@@ -2320,7 +2320,10 @@ intact. Compare to uniform search using the same reader.
 
 [F305] will measure what survives sixteen successive copies through the tree.
 
-[F306] will distinguish shared symbol identity from dictionary geometry in animal retrieval.
+[F306] **Separate shared symbols from vector similarity.**
+Keep exact symbol matches while permuting each field dictionary.
+The 48-byte Synopsis address fell from 50.30% to 25.07%. Zeroing
+all equal-field cosine contributions retained 50.30%.
 
 [F307] will recover neighbors by descending into one merged root, with early or late branch choice.
 
