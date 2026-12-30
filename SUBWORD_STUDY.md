@@ -159,3 +159,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F319](llm-fundamentals/00319-subword-tight/README.md) · Eight improved 96-byte root recovery from 86.06% to 86.55%. Only 12 of 2,048 passages were exact.
 
 * [F322](llm-fundamentals/00322-subword-backread/README.md) · Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s.
+
+* [F321](llm-fundamentals/00321-subword-repeat/README.md) · A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28.

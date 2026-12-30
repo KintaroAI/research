@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F322](llm-fundamentals/00322-subword-backread/README.md) · Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s.
+[F321](llm-fundamentals/00321-subword-repeat/README.md) · A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28.
 
-F321 repeats the copying gain on new offsets and F323 checks next-token prediction after reopening.
+F323 checks what changes when the frozen language model predicts the next word from these reopened passages.
 
 Open work in `/tmp/subtree-1230`
 
-[F321](llm-fundamentals/00321-subword-repeat/README.md) · [F323](llm-fundamentals/00323-subword-deploy/README.md)
+[F323](llm-fundamentals/00323-subword-deploy/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

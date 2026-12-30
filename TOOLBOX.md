@@ -2422,7 +2422,11 @@ same live leaf reader both formats. Old markers rose from
 36/7,808 to 7,727 with no experience log. A frozen model,
 extra training work and 56 fewer exact passages were costs.
 
-[F321] will repeat the largest copying gain with a second training order, initialization and report offsets.
+[F321] **Repeat the change with different passages.** A
+second identically initialized pair got 1,134/2,048 complete
+passages without substitutions and 1,864 with eight. Both
+copied the changed text. Their starting leaf checkpoint,
+corpus and tokenizer were shared with the earlier experiment.
 
 [F322] **Cross old and new writers in both directions.**
 On 8,747 eight-ID phrases absent from the original training

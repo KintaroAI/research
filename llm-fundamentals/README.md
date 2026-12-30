@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 324 experiments listed. [F00322](00322-subword-backread/README.md). Dual read 8,733/8,747 old phrases absent from the training stream. The original decoder read 8,477. Reading in reverse failed entirely.
+**State (2026-12-30)** · 324 experiments listed. [F00321](00321-subword-repeat/README.md). On new offsets a second paired training run raised complete reads from 1,134 to 1,864 of 2,048. Both started from the original F259 leaf.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -493,7 +493,7 @@ pip install torch numpy
 | [00318-subword-align](./00318-subword-align/) | Linear transfer missed | A 512-dimensional linear map transferred no exact edits into Uniform. Rigid transfer to Freeze reached 76.02% edits and only 0.12% full messages. |
 | [00319-subword-tight](./00319-subword-tight/) | 96-byte target missed | Eight improved 96-byte root recovery from 86.06% to 86.55%. Only 12 of 2,048 passages were exact. |
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Old markers restored | Old markers rose from 36 to 7,727 of 7,808 with original writes on current data. Clean passage recovery fell 2.73 points. |
-| [00321-subword-repeat](./00321-subword-repeat/) | Planned | Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets? |
+| [00321-subword-repeat](./00321-subword-repeat/) | Copying gain repeated | A second pair improved exact 64-ID recovery from 55.37% to 91.02%, fixing 758 passages and breaking 28. |
 | [00322-subword-backread](./00322-subword-backread/) | Old phrases restored | Dual decoded 8,733 of 8,747 absent old phrases, fixing 258 and breaking two. The original reader decoded none of Dual’s. |
 | [00323-subword-deploy](./00323-subword-deploy/) | Planned | Can better copying recover the full reader's name choices after unpacking earlier text? |
 
