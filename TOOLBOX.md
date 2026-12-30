@@ -2566,6 +2566,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F339] scaled grouped search to 98,304 ordinary TinyStories passages. At 430 vector scores per query it recovered 72.34% of the flat top ten, versus 10.68% in source order. Width 64 recovered 89.74% with 1,470 scores. Stored parents cost 67.1 MB versus 4.72 MB of addresses. Matching a reference neighborhood does not imply useful prediction.
 
+[F418] will compare messages from frozen trees using the same two-position adapter into a separate language model.
+
 ### Reading compressed history for prediction
 
 [Study](SUBWORD_STUDY.md#reading-compressed-history-for-prediction) · Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.
@@ -4732,7 +4734,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1061 numbered reports**. The 516 recent records include replications,
+As of 2026-12-30 the toolbox links all **1062 numbered reports**. The 517 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4740,7 +4742,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 418 | [F22]–[F417] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 419 | [F22]–[F418] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5324,6 +5326,7 @@ Run `./research check` after editing.
 [F415]: llm-fundamentals/00415-recsa-pool/README.md
 [F416]: llm-fundamentals/00416-subword-twotrees/README.md
 [F417]: llm-fundamentals/00417-subword-vintages/README.md
+[F418]: llm-fundamentals/00418-subword-bridge/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-bridge",
+    "track": "integration",
+    "title": "Predictive training makes a writer's summary more useful to a separate frozen language model.",
+    "hypothesis": "Compare messages from frozen trees using the same two-position adapter into a separate language model.",
+    "test": "Bridge two frozen Transformers through two input positions and predict the next eight real subwords.",
+    "prerequisite": "Require intact messages and causal, source-sensitive continuation on F348.",
+    "stop": "Save .02 bits over copying, shifted targets, blank and a donor with the same two final words. Check for gains without copied IDs.",
+    "cost": "Seven adapters on one RTX 4090.",
+    "evidence": [
+      "F258",
+      "F327",
+      "F354",
+      "F388",
+      "F348"
+    ]
+  },
+  {
     "id": "subword-vintages",
     "track": "integration",
     "title": "Does practice with both old writers preserve search as well as reading after the second change?",

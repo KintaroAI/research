@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F418](llm-fundamentals/00418-subword-bridge/README.md) · Predictive training makes a writer's summary more useful to a separate frozen language model.
+
 [F417](llm-fundamentals/00417-subword-vintages/README.md) · Does practice with both old writers preserve search as well as reading after the second change?
 
 [F416](llm-fundamentals/00416-subword-twotrees/README.md) · Can two trees save another 0.001 bits per subword at the same search and reading budget?

@@ -1,0 +1,109 @@
+{
+  "id": "subword-bridge",
+  "plan": "llm-fundamentals/tasks/00406-subword-bridge.md",
+  "plan_sha256": "71f29f0299ae83cb713f825bd168796da1e506e07a63967bf8176e28119a2526",
+  "setup": "Bridge two frozen Transformers through two input positions and predict the next eight real subwords.",
+  "claim": "Predictive training makes a writer's summary more useful to a separate frozen language model.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Reuse F379 training windows and four passes."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Read distinct aligned records in report order."
+    },
+    {
+      "metric": "errors",
+      "group": "exclusive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Test stories with no IDs shared across the join."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4000,
+      "reason": "Compare donors with identical final two IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "endings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Retain enough distinct ending groups for paired analysis."
+    },
+    {
+      "metric": "errors",
+      "group": "absent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16000,
+      "reason": "Exclude targets seen in either source on the matched exchanges."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "writers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reconstruct at least 99% of every writer's source messages."
+    },
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Only the identically initialized adapters can learn."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "True prefixes must beat exchanged ones before training."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "logits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Match direct reader scores and protect the first prediction."
+    },
+    {
+      "metric": "errors",
+      "group": "swaps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify interchanges with and without a fixed ending."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Separate negative, inconclusive and passing decisions."
+    }
+  ]
+}
