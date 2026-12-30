@@ -1,19 +1,5 @@
 [
   {
-    "id": "subword-pairpractice",
-    "track": "integration",
-    "title": "Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest?",
-    "hypothesis": "Test two frozen snapshots at one practice root per current example.",
-    "test": "Continue generation one on the F403 stream. Split each practice batch across the original and last frozen writer, keeping one extra root per altered input.",
-    "prerequisite": "Require verified F403 arms and reproducible training inputs.",
-    "stop": "Pass F403, gain five points on the oldest archive and stay within two on the middle archive with paired bounds.",
-    "cost": "One 12,288-update continuation on GPU 0.",
-    "evidence": [
-      "F396",
-      "F403"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

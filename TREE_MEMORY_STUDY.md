@@ -201,3 +201,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F403](llm-fundamentals/00403-subword-generations/README.md) · The original writer read 1,946 of 2,048 oldest records against 1,757 when protecting the latest. Touching 32-ID order reached 58.25% and 58.03%.
 
 * [F414](llm-fundamentals/00414-subword-indexbits/README.md) · Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain.
+
+* [F411](llm-fundamentals/00411-subword-pairpractice/README.md) · Practicing with both writers preserved 1,942 original, 1,931 intermediate and 1,943 fresh records of 2,048 each. It broke 15 previously correct original reads.

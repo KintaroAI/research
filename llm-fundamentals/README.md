@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 415 experiments listed. [F00414](00414-subword-indexbits/README.md). Packing FP16 keys and parent summaries to four bits saved 74.30% of index bytes and 63.18% overall with exact text. Two bits saved 86.69% of the index and kept 86.70% of the prediction gain.
+**State (2026-12-30)** · 415 experiments listed. [F00411](00411-subword-pairpractice/README.md). Dividing current examples between both frozen writers raised oldest reads by 9.03 points over latest-only practice. It gained 0.83 points on intermediate roots over original-only.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -585,7 +585,7 @@ pip install torch numpy
 | [00408-subword-payload](./00408-subword-payload/) | Negative learned payload | A 96-byte learned root kept 45.65% of the prediction benefit. A literal 95-byte tail kept 85.66%. All 64 IDs fit in about 76 bytes on average with variable-length coding. |
 | [00409-subword-keymap](./00409-subword-keymap/) | Passed query map | Pairs of old and new keys from current text let a ridge map recover 59.74% of the decline against the original index. It raised retrieval to 19.48%, still below a full refresh. |
 | [00410-subword-rerank](./00410-subword-rerank/) | Passed reranking | Scoring child keys on 16 candidates before opening one path raised correct passage from 25.24% to 50.10% and complete answers in place from 5.55% to 10.72%. |
-| [00411-subword-pairpractice](./00411-subword-pairpractice/) | Planned | Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest? |
+| [00411-subword-pairpractice](./00411-subword-pairpractice/) | Passed on three formats | Practicing with both writers preserved 1,942 original, 1,931 intermediate and 1,943 fresh records of 2,048 each. It broke 15 previously correct original reads. |
 | [00412-subword-packetbeam](./00412-subword-packetbeam/) | Negative at small budget | Grouped search at 382 comparisons kept 41.35% of dense joint answers. With 1,182 it kept 69.83%. At 382 it beat chronological grouping 2,905 to 571. |
 | [00413-subword-freshnames](./00413-subword-freshnames/) | Passed new stories | On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search. |
 | [00414-subword-indexbits](./00414-subword-indexbits/) | Both passed | Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain. |

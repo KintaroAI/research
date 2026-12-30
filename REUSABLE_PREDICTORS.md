@@ -13,13 +13,9 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F414](llm-fundamentals/00414-subword-indexbits/README.md) · Four-bit search kept 1,278 sources among two finalists against 1,283 at full precision and saved 74.30% of index bytes. Two bits retained 86.70% of prediction gain.
+[F411](llm-fundamentals/00411-subword-pairpractice/README.md) · Practicing with both writers preserved 1,942 original, 1,931 intermediate and 1,943 fresh records of 2,048 each. It broke 15 previously correct original reads.
 
-Check whether splitting practice across two writer versions helps retention. Consolidate the four objectives and verify the offline guide.
-
-Open work in `/tmp/tree2-1230`
-
-[F411](llm-fundamentals/00411-subword-pairpractice/README.md)
+Check archived data and finalize the offline findings. Then test four-bit keys and exact passages in a rolling bank at equal total cost.
 
 Keep the closed exam sealed. Count positions and bits separately.
 

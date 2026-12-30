@@ -2237,7 +2237,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F403] found that protecting the original format for a second extension kept 1,946 of 2,048 oldest records readable. Protecting only the latest kept 1,757 despite 99.742% ID accuracy.
 
-[F411] will test two frozen snapshots at one practice root per current example.
+[F411] recovered 185 more original records than latest-only practice and 17 more intermediate records than original-only. The two frozen writers split each batch, keeping one practice loss per input.
 
 ### Reading messages after the writer changes
 
