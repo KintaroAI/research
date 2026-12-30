@@ -1,0 +1,69 @@
+{
+  "id": "subword-trust",
+  "plan": "llm-fundamentals/tasks/00418-subword-trust.md",
+  "plan_sha256": "b8d8a82cfe5b54578fc86c0280fba324cae2094b103d30dd9f4e8f84ecc44619",
+  "setup": "Freeze four mixed banks of 1,024 stories. Calibrate on the first pair, compare eight-way lexical, learned, mixed and shifted lists on the second with and without refusal.",
+  "claim": "Can a six-plus-two list and the option to decline an uncertain result improve prediction at fixed reader cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "windows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Match disjoint windows, no literal quote and at least 16,000 absent future IDs per bank."
+    },
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Each bank and date must have 512 passages and at least 85% exact Pair reads."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require at least 10% and 40% source coverage with learned and lexical indexes by date and bank. Require less than 5% displaced."
+    },
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Located must beat Recent by .10 bits and Wrong by .20 bits in every date and bank."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify neighboring-text isolation, frozen parameters and causal pricing."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check quota, duplicate suppression, bank boundaries and shift."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Exercise strict calibration cutoffs and both decision rules."
+    }
+  ]
+}
