@@ -1,0 +1,93 @@
+{
+  "id": "subword-signatures",
+  "plan": "llm-fundamentals/tasks/00322-subword-signatures.md",
+  "plan_sha256": "5b2ba04a39d0f833e72d126f4dd1acf08fd3b3ed281f4befd7b4608ad61787da",
+  "setup": "Select 1, 2, 4 and 8 IDs per group on F313. Test F330 classification, matched word substitutions, selective deletion and full prototypes.",
+  "claim": "Can a small set of F326 symbols transfer more selectively across words than a single ID?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind F257, F313, F326 and F330."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2304,
+      "reason": "Match all F326 intact support addresses for three arms."
+    },
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49920,
+      "reason": "Check the neutral and all 64 edits of 768 windows."
+    },
+    {
+      "metric": "errors",
+      "group": "packets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 152064,
+      "reason": "Reproduce every natural, neutral and edited F330 address in all three arms."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recover one-ID classification, activations and intervention evidence from F330."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Classify and retrieve known groups, recover perfect controlled comparisons."
+    },
+    {
+      "metric": "errors",
+      "group": "null",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Confirm chance for a constant response and split ties."
+    },
+    {
+      "metric": "errors",
+      "group": "ablation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Erase evidence and contrast intended queries with other queries and matched controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Verify old and fresh words with positions and order."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check rankings, word-pair ties, an unrelated distractor, prototypes, matching and interval signs."
+    }
+  ]
+}

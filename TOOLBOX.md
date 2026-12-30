@@ -2333,6 +2333,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F331] confirmed [F326] on 32 new words. Literal 18-byte intersection found 35.27% among eight vs 27.21% for counts. Among 372 choices, precision in the nearest ten was 35.94%, versus 45.77% for [F312] dictionary geometry and 19.82% for dictionary ID matches alone. Averaging contexts revealed several clean groups but toys and plants were weak. Aggregation uses known word identities.
 
+[F334] will test groups of symbols for more consistent transfer to new words.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4561,7 +4563,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **977 numbered reports**. The 432 recent records include replications,
+As of 2026-12-30 the toolbox links all **978 numbered reports**. The 433 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4569,7 +4571,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 334 | [F22]–[F333] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 335 | [F22]–[F334] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5069,6 +5071,7 @@ Run `./research check` after editing.
 [F331]: llm-fundamentals/00331-subword-neighborhood/README.md
 [F332]: llm-fundamentals/00332-subword-align/README.md
 [F333]: llm-fundamentals/00333-subword-wordindex/README.md
+[F334]: llm-fundamentals/00334-subword-signatures/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F334](llm-fundamentals/00334-subword-signatures/README.md) · Can a small set of F326 symbols transfer more selectively across words than a single ID?
+
 [F333](llm-fundamentals/00333-subword-wordindex/README.md) · Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

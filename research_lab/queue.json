@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-signatures",
+    "track": "integration",
+    "title": "Can a small set of F326 symbols transfer more selectively across words than a single ID?",
+    "hypothesis": "Test groups of symbols for more consistent transfer to new words.",
+    "test": "Select 1, 2, 4 and 8 IDs per group on F313. Test F330 classification, matched word substitutions, selective deletion and full prototypes.",
+    "prerequisite": "Require selected IDs from F330 and exact matched contexts.",
+    "stop": "Assess transfer with precision and deletion controls and compare multiple IDs to one.",
+    "cost": "CPU reads of fixed symbol tables.",
+    "evidence": [
+      "F330",
+      "F326"
+    ]
+  },
+  {
     "id": "subword-wordindex",
     "track": "integration",
     "title": "Can a bounded exact word index improve natural prediction over all 160 recent IDs while protecting unrelated cases?",
