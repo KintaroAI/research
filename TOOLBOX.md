@@ -2291,7 +2291,11 @@ all old rows after learning destroyed ordinary readback. Restoring
 only input lengths fixed 22 markers and broke 68. Preventing drift
 during training is a different intervention.
 
-[F296] will test whether one uniform token per training passage preserves more vocabulary than a locked text table or the original run.
+[F296] **Include infrequent inputs in reconstruction practice.**
+Replacing one subword in 64 on both sides cut losses from 813
+to 274 and raised exact passage reading from 49.95% to 57.08%.
+Freezing the text table preserved more words at eight but
+only 21.34% of complete passages.
 
 [F297] **Check where a probe works.** Withhold both people and
 two locations when fitting a role comparison. The F263 readout got

@@ -127,22 +127,6 @@
     ]
   },
   {
-    "id": "subword-prevention",
-    "track": "integration",
-    "title": "Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading?",
-    "hypothesis": "Test whether one uniform token per training passage preserves more vocabulary than a locked text table or the original run.",
-    "test": "Two independent F263 Mean continuations from F259 Mean on the 4090, changing only sampling or text-row updates, against archived unprotected F263.",
-    "prerequisite": "Match the original F263 data order and reader. Reproduce F292 losses on the 4090.",
-    "stop": "Stop for failed evidence, nonfinite values or practical limits in the plan.",
-    "cost": "Two matched 30k fits with frozen checkpoints and evaluation.",
-    "evidence": [
-      "F259",
-      "F263",
-      "F292",
-      "F295"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

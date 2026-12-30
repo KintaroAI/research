@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 315 experiments listed. [F00313](00313-subword-filtered/README.md). After three replacement rounds the fixed 768-excerpt schedule had zero exact 16-ID matches in the checked training sources.
+**State (2026-12-30)** · 315 experiments listed. [F00296](00296-subword-prevention/README.md). One random replacement per 64 cut losses from 813 to 274 and raised full passage recovery to 57.08%. Freezing the table left 144 losses but only 21.34% exact.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -468,7 +468,7 @@ pip install torch numpy
 | [00293-subword-prefix](./00293-subword-prefix/) | Direct prefixes failed | Each direct prefix lost to 48 recent IDs. Mean as a prefix followed 0/512 name edits in both directions and its reopened text followed 333. |
 | [00294-subword-reopen](./00294-subword-reopen/) | Routing pass | Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost. |
 | [00295-subword-rowrepair](./00295-subword-rowrepair/) | Rollback failed | Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68. |
-| [00296-subword-prevention](./00296-subword-prevention/) | Planned | Does one uniform replacement per block prevent at least 80% of primary losses while keeping natural leaves and ordinary 64-ID reading? |
+| [00296-subword-prevention](./00296-subword-prevention/) | Partial protection | Uniform cut vocabulary losses from 813 to 274. Freeze left 144 but cut exact passages to 21.34%. Neither read old leaf packets well. |
 | [00297-subword-roleprobe](./00297-subword-roleprobe/) | Adapted role probe failed | The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events. |
 | [00298-subword-edges](./00298-subword-edges/) | Planned | Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root? |
 | [00299-subword-adjacent](./00299-subword-adjacent/) | Planned | Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata? |
