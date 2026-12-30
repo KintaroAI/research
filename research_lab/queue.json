@@ -31,20 +31,6 @@
     ]
   },
   {
-    "id": "subword-bits",
-    "track": "integration",
-    "title": "Can a change to encoding preserve useful content in exactly three bytes?",
-    "hypothesis": "Test three ways to keep hard messages useful at 24 bits.",
-    "test": "Compare direct code updates, a spread penalty and twelve binary decisions per request on F259 batches.",
-    "prerequisite": "Original collapse and schedule verified.",
-    "stop": "Stop a constant arm at 5k after two checks.",
-    "cost": "3 short runs on the 3090.",
-    "evidence": [
-      "F257",
-      "F259"
-    ]
-  },
-  {
     "id": "subword-prior",
     "track": "integration",
     "title": "Does a language-model start improve transfer-role similarity while keeping reconstruction?",

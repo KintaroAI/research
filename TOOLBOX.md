@@ -2103,7 +2103,11 @@ did the same. Split by word order before interpreting neighbors.
 
 [F261] will isolate the effect of initializing the codecs with a trained language model.
 
-[F262] will test three ways to keep hard messages useful at 24 bits.
+[F262] **Check discrete collapse at fixed bits.** Training the selected
+symbols from the reader avoided the constant pair seen in F259.
+Adding a mild penalty on uneven soft usage raised 5k validation
+accuracy from 35.38% to 50.41%. Spread recovered 52.81% of report
+tokens at 24 bits, yet only 6.25% of complete spans.
 
 [F263] will merge and expand two-slot messages through three binary levels.
 

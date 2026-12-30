@@ -37,3 +37,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F260](llm-fundamentals/00260-subword-events/README.md) · Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm.
 
 * [F258](llm-fundamentals/00258-subword-dense/README.md) · The reader won 118/128 nearby, 93/128 farther and 160/256 transfer pairs. The FP64 measurement passed after an FP32 reduction failed.
+
+* [F262](llm-fundamentals/00262-subword-bits/README.md) · Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies.

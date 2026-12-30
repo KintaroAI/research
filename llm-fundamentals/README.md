@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 265 experiments listed. [F00258](00258-subword-dense/README.md). An ordinary subword model won both changed-name variants in 118, 93 and 160 pairs across three cohorts at 2.005 bits per token.
+**State (2026-12-29)** · 265 experiments listed. [F00262](00262-subword-bits/README.md). Direct gradients avoided the constant pair. A mild penalty on uneven use reached 52.81% token recovery in three bytes.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -434,7 +434,7 @@ pip install torch numpy
 | [00259-subword-slots](./00259-subword-slots/) | Negative on hard symbols | Vector recovered 97.96% of eight-ID spans, Mean 98.10%. Vector slot one carried the back half. Hard sent the same pair for every input. |
 | [00260-subword-events](./00260-subword-events/) | Negative on event retrieval | Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm. |
 | [00261-subword-prior](./00261-subword-prior/) | Planned | Does a language-model start improve transfer-role similarity while keeping reconstruction? |
-| [00262-subword-bits](./00262-subword-bits/) | Planned | Can a change to encoding preserve useful content in exactly three bytes? |
+| [00262-subword-bits](./00262-subword-bits/) | Passed at three bytes | Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies. |
 | [00263-subword-recursion](./00263-subword-recursion/) | Planned | Can a two-slot root recover its descendants through three binary merges? |
 | [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
 

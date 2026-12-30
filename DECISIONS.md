@@ -1946,3 +1946,8 @@ and vocabulary sizes remain open.
 
 **29 December 2026.** [F259](llm-fundamentals/00259-subword-slots/README.md)
 showed no material gain from learned requests on eight-ID reconstruction. Keep Mean in the next level comparison. Require intervention evidence before interpreting distinct hard symbols.
+
+## Keep a direct learning signal to hard symbols
+
+**29 December 2026.** [F262](llm-fundamentals/00262-subword-bits/README.md)
+avoided the original collapse with three different updates. Keep the direct table gradient with the mild usage penalty for the rate comparison. Check whole spans and transmitted IDs, since usage alone can mislead.

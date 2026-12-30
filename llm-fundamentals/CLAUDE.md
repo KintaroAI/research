@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00258 · An ordinary subword model won both changed-name variants in 118, 93 and 160 pairs across three cohorts at 2.005 bits per token. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00262 · Direct gradients avoided the constant pair. A mild penalty on uneven use reached 52.81% token recovery in three bytes. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -314,6 +314,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F260](00260-subword-events/README.md) contrasts an event with its reversal using identical candidate words, varied verb and both name orders. Check the decoded roles independently.
 
 [F258](00258-subword-dense/README.md) trains and verifies a tied 10,000-subword reader with ordinary causal text examples and full-spelling paired checks.
+
+[F262](00262-subword-bits/README.md) compares decoder updates to selected codes, a marginal usage penalty and twelve binary choices per slot.
 
 ## Build & Test Commands
 

@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F258](llm-fundamentals/00258-subword-dense/README.md) · The reader won 118/128 nearby, 93/128 farther and 160/256 transfer pairs. The FP64 measurement passed after an FP32 reduction failed.
+[F262](llm-fundamentals/00262-subword-bits/README.md) · Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies.
 
-Use the verified F258 language prior for F261. Check the 24-bit remedies and the F263 free recursive rollout independently.
+Compare F264 grouped discrete messages at three rates. Check F261 event retrieval and F263 recursive expansion. Keep separate measures of local fidelity, event similarity and bytes.
 
 Open work in `/tmp/subtree-1230`
 
-[F261](llm-fundamentals/00261-subword-prior/README.md) · [F262](llm-fundamentals/00262-subword-bits/README.md) · [F263](llm-fundamentals/00263-subword-recursion/README.md)
-[F264](llm-fundamentals/00264-subword-rate/README.md)
+[F261](llm-fundamentals/00261-subword-prior/README.md) · [F263](llm-fundamentals/00263-subword-recursion/README.md) · [F264](llm-fundamentals/00264-subword-rate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
