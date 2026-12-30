@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 389 experiments listed. [F00386](00386-subword-confirm/README.md). Two reader checks retained 95.21% of four-check savings using 41.92% fewer positions. The learned tree found 411 more than Rare2, with an uncertain prediction gain.
+**State (2026-12-30)** · 390 experiments listed. [F00386](00386-subword-confirm/README.md). Two reader checks retained 95.21% of four-check savings using 41.92% fewer positions. The learned tree found 411 more than Rare2, with an uncertain prediction gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -563,6 +563,7 @@ pip install torch numpy
 | [00386-subword-confirm](./00386-subword-confirm/) | Passed | Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain. |
 | [00387-subword-sidecue](./00387-subword-sidecue/) | Planned | Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup? |
 | [00388-subword-transferread](./00388-subword-transferread/) | Planned | Predictive practice makes a message more useful for ordering with a different reader. |
+| [00389-subword-streambank](./00389-subword-streambank/) | Planned | Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

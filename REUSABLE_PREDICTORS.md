@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F389](llm-fundamentals/00389-subword-streambank/README.md) · Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F386](llm-fundamentals/00386-subword-confirm/README.md) · Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain.
 

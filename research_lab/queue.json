@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-streambank",
+    "track": "integration",
+    "title": "Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap?",
+    "hypothesis": "Test a fixed two-passage rule at three unannounced distances with intervening writes.",
+    "test": "Freeze F386 at three unannounced gaps in rolling memory with paired absent-source trials and intervening writes.",
+    "prerequisite": "Check previous choices, disjoint histories, isolated rotations and all three pilot gaps.",
+    "stop": "At each gap save at least .010 bits per ID with positive lower bound and missing harm below .005 including the upper bound.",
+    "cost": "GPU 1 for a fixed reader over rolling histories and CPU for rebuilding and verification.",
+    "evidence": [
+      "F386",
+      "F383",
+      "F376"
+    ]
+  },
+  {
     "id": "subword-transferread",
     "track": "integration",
     "title": "Predictive practice makes a message more useful for ordering with a different reader.",

@@ -1,0 +1,125 @@
+{
+  "id": "subword-streambank",
+  "plan": "llm-fundamentals/tasks/00377-subword-streambank.md",
+  "plan_sha256": "ae1cad8f2c4c9cf46cfe12a34a806bd97cfc9af6905cfcc7584cee762ed399ef",
+  "setup": "Freeze F386 at three unannounced gaps in rolling memory with paired absent-source trials and intervening writes.",
+  "claim": "Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Authenticate F376, F386 and frozen rules."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 46848,
+      "reason": "Check all report queries, distractors, training exclusions and document separation."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 736,
+      "reason": "Check independent pilot sources and records."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 36,
+      "reason": "Verify chronological order, live records, eviction and independent resets for all pilot and report snapshots."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11520,
+      "reason": "Each report story appears once per gap on both banks."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F386 ranks, decisions and costs on archived trials."
+    },
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Located and Full must save at least 0.02 bits over Suffix at each gap."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Reproduce lexical self-matches and verify full-width tree retrieval."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Identify displaced queries."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Test query order changes without moving any record."
+    },
+    {
+      "metric": "errors",
+      "group": "causality",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Earlier predictions must be invariant to later target changes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "price",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check direct per-candidate prices, ranks and decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Verify every direct pilot read against a forced or Suffix reference and check search budgets."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check strict boundaries for all three gaps."
+    }
+  ]
+}
