@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F377](llm-fundamentals/00377-subword-handoff/README.md) · Does F375 match the same direction of transfer when the people must reverse their order of mention?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F375](llm-fundamentals/00375-subword-actors/README.md) · Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed.
 

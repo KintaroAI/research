@@ -1,0 +1,101 @@
+{
+  "id": "subword-handoff",
+  "plan": "llm-fundamentals/tasks/00365-subword-handoff.md",
+  "plan_sha256": "6b3536b38cf0bd87b63a5f61303f1e5b87828df02fd69bd42a7c80a61503e30f",
+  "setup": "Balanced eight-ID transfers. Cross both name positions with the direction of the verb. No training.",
+  "claim": "Does F375 match the same direction of transfer when the people must reverse their order of mention?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "texts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1792,
+      "reason": "Require unique eight-ID texts and verify actor exposure."
+    },
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3328,
+      "reason": "Check both assignments, placement, bags and balance."
+    },
+    {
+      "metric": "rate",
+      "group": "one",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 32,
+      "reason": "Use complete one-person blocks."
+    },
+    {
+      "metric": "rate",
+      "group": "all",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 96,
+      "reason": "Use complete transfer blocks."
+    },
+    {
+      "metric": "rate",
+      "group": "gave",
+      "op": ">=",
+      "limit": 0.8,
+      "min_count": 32,
+      "reason": "Require complete blocks within the relation."
+    },
+    {
+      "metric": "rate",
+      "group": "sold",
+      "op": ">=",
+      "limit": 0.8,
+      "min_count": 32,
+      "reason": "Require complete blocks within the relation."
+    },
+    {
+      "metric": "rate",
+      "group": "lent",
+      "op": ">=",
+      "limit": 0.8,
+      "min_count": 32,
+      "reason": "Require complete blocks within the relation."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4608,
+      "reason": "Verify F375 projected addresses and choices."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Qualify the role oracle, inversion, ties and mention traps."
+    },
+    {
+      "metric": "errors",
+      "group": "language",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check the shift and score and apply the opportunity rule before LM comparisons."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test the score gates and shortcuts."
+    }
+  ]
+}
