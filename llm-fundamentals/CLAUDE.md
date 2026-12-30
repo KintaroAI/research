@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00407 · Changing the fallback to 160 recent IDs while leaving the search alone raised strict Tree Soft wins from 53 to 163 of 384, keeping 114 near and 45 prior older wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00406 · Practice kept the old texts readable, but new queries against the old index fell from 24.80% to 11.58% top one. Index refresh recovered 39.38%, near 39.51% from fresh text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -602,6 +602,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F404](00404-subword-protected/README.md) Keep 160 recent IDs. Choose one older record from the preceding bank and read it together with its predecessor. Check the same distant name edits.
 
 [F407](00407-subword-fallback/README.md) Replay the same old memories and choices against two lengths of protected recent text. Test both fixed addresses and independent routes.
+
+[F406](00406-subword-keydrift/README.md) Freeze the post-update writers. Pass the same quotes to the stored and current index and rebuild a third index using only the original roots.
 
 ## Build & Test Commands
 

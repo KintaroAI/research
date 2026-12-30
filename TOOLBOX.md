@@ -2641,7 +2641,7 @@ per target than the selected two read via Eight.
 
 [F404] retained all 116 nearby wins and gained 28 distant ones. Only 8 were among the 46 earlier distant wins. The route reached only 10 of those 46.
 
-[F406] will test current quotes against original keys, same-version keys and keys refreshed only from old roots.
+[F406] showed that preserving old text does not guarantee searchable keys. Rebuilding keys from the old messages restored 39.38%, close to 39.51% from original text.
 
 [F407] kept search fixed and extended only the fallback from 96 to 160 subwords. The reader kept 114 nearby and 45 older wins. It beat Recent by 12.24 points.
 

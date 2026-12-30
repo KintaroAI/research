@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F407](llm-fundamentals/00407-subword-fallback/README.md) · Extending only the recent fallback raised Tree Soft wins from 53 to 163 of 384. It kept 114/116 near wins and 45/46 earlier distant wins. Rare scored 157.
+[F406](llm-fundamentals/00406-subword-keydrift/README.md) · Practice read 1,920 old records exactly but retrieval fell from 24.80% to 11.58%. Rebuilding the keys from those roots restored 39.38%, near 39.51% from fresh originals.
 
-Test if a retrieved passage helps prediction after low-precision storage. Check agreement between old records and new keys.
+Check whether aligned queries restore access cheaply, and measure compatibility after the next change to the writer.
 
 Open work in `/tmp/tree2-1230`
 
-[F403](llm-fundamentals/00403-subword-generations/README.md) · [F405](llm-fundamentals/00405-subword-bankread/README.md) · [F406](llm-fundamentals/00406-subword-keydrift/README.md)
-[F408](llm-fundamentals/00408-subword-payload/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F405](llm-fundamentals/00405-subword-bankread/README.md) · [F408](llm-fundamentals/00408-subword-payload/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
