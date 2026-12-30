@@ -63,3 +63,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F342](llm-fundamentals/00342-subword-resume/README.md) · Character triples located 92.02% among four stories and saved 0.08247 bits over the suffix alone. Learned signs reached 92.93%. Likelihood reached 100% on contiguous resumes.
 
 * [F347](llm-fundamentals/00347-subword-entry/README.md) · Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost.
+
+* [F340](llm-fundamentals/00340-subword-fork/README.md) · Fork raised eight-way forecast recognition to 56.15%. Detach kept search closer to Paired and recognized 52.94%, but both missed 25% on the first word panel.

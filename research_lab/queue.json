@@ -72,20 +72,6 @@
     ]
   },
   {
-    "id": "subword-fork",
-    "track": "integration",
-    "title": "Can two projections preserve retrieval and missing-neighbor prediction in one tree?",
-    "hypothesis": "Check whether separate prediction and retrieval heads reduce interference in one copying tree.",
-    "test": "Compare a duplicated prediction projection with shared or detached gradients using F332’s exact training stream.",
-    "prerequisite": "Replay the two F332 controls on the same panels and isolate the gradients.",
-    "stop": "Recover paired search within two points and exceed Mixed on both panels while keeping its prediction and copy performance.",
-    "cost": "Two 8192-step continuations on one 3090",
-    "evidence": [
-      "F332",
-      "F327"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

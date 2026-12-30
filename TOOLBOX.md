@@ -2341,7 +2341,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F334] found 38.16% classification with four IDs per group against 26.15% for one. The simpler four by prevalence reached 38.07%. Full binary and continuous prototypes gave 50.26% and 53.52%, respectively. With the noun inserted into the same contexts the binary prototype led slightly. Targeted deletion hurt the intended group more than matched removal, concentrated in two groups. These probes use labels and a reused panel.
 
-[F340] will check whether separate prediction and retrieval heads reduce interference in one copying tree.
+[F340] separated [F332] retrieval and prediction heads, improving the eight-way forecast to 56.15% with uncertain lookup gains. Blocking the predictive gradient before the tree scored 23.18% and 25.13% search and 52.94% on the forecast, passing the relative rule only as a diagnostic. No entire old roots were readable.
 
 [F344] asked for the past and future of the same passage. With equally near alternatives [F332] Mixed scored 50.70% and got both right 2.93% of the time, despite 84.79% against another record. Sibling did better at 54.99%. Keep the reversed request and both same-story neighbors.
 

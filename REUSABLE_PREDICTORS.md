@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F347](llm-fundamentals/00347-subword-entry/README.md) · Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost.
+[F340](llm-fundamentals/00340-subword-fork/README.md) · Fork raised eight-way forecast recognition to 56.15%. Detach kept search closer to Paired and recognized 52.94%, but both missed 25% on the first word panel.
 
-Continue the gap and voting tests on the reader. Separate lookup scores from predictive value.
+Continue F345 with real alternatives and F350 on categories without labeled detectors. Check the 32-subword gap in F348.
 
 Open work in `/tmp/tree2-1230`
 
-[F340](llm-fundamentals/00340-subword-fork/README.md) · [F345](llm-fundamentals/00345-subword-twoside/README.md) · [F346](llm-fundamentals/00346-subword-fourbits/README.md)
-[F348](llm-fundamentals/00348-subword-gap/README.md) · [F349](llm-fundamentals/00349-subword-votes/README.md) · [F350](llm-fundamentals/00350-subword-grouping/README.md)
+[F345](llm-fundamentals/00345-subword-twoside/README.md) · [F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F348](llm-fundamentals/00348-subword-gap/README.md)
+[F349](llm-fundamentals/00349-subword-votes/README.md) · [F350](llm-fundamentals/00350-subword-grouping/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

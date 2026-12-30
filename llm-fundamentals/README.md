@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 351 experiments listed. [F00347](00347-subword-entry/README.md). Three rounds of protection raised late recall 21.88% to 28.56% but risked a 1.09-point overall loss. Comparing sibling scores is promising.
+**State (2026-12-30)** · 351 experiments listed. [F00340](00340-subword-fork/README.md). Separate projections reached 56.15% forecast, but both lookup improvements were uncertain. Blocking the prediction gradient at the tree passed the relative criterion as a diagnostic.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -514,7 +514,7 @@ pip install torch numpy
 | [00337-subword-mentor](./00337-subword-mentor/) | Negative | Predicting an association teacher reached 16.41% and 23.70%. Visible imitation did better at 20.70% and 30.34%, but missed the first panel and copy tolerance. |
 | [00338-subword-tinyindex](./00338-subword-tinyindex/) | Positive | At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes. |
 | [00339-subword-indexscale](./00339-subword-indexscale/) | Positive | Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%. |
-| [00340-subword-fork](./00340-subword-fork/) | Planned | Can two projections preserve retrieval and missing-neighbor prediction in one tree? |
+| [00340-subword-fork](./00340-subword-fork/) | Inconclusive | Fork raised eight-way forecast recognition to 56.15%. Detach kept search closer to Paired and recognized 52.94%, but both missed 25% on the first word panel. |
 | [00341-subword-forest](./00341-subword-forest/) | Negative | During background merges recall reached 58.32% with 430 comparisons. Widening to 794 scores recovered 71.18%. Small runs suffered. |
 | [00342-subword-resume](./00342-subword-resume/) | Positive | Character triples located 92.02% among four stories and saved 0.08247 bits over the suffix alone. Learned signs reached 92.93%. Likelihood reached 100% on contiguous resumes. |
 | [00343-subword-breadth](./00343-subword-breadth/) | Positive | Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget. |

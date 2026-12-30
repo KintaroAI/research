@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00347 · Three rounds of protection raised late recall 21.88% to 28.56% but risked a 1.09-point overall loss. Comparing sibling scores is promising. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00340 · Separate projections reached 56.15% forecast, but both lookup improvements were uncertain. Blocking the prediction gradient at the tree passed the relative criterion as a diagnostic. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -482,6 +482,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F342](00342-subword-resume/README.md) Use make test prepare preflight, run and verify. Check the transition audit and charge all reader passes. Shuffle arrival order, trial order and exchanged queries separately.
 
 [F347](00347-subword-entry/README.md) Use make test preflight, run and verify. Rotate the same records into old and new positions. Require the whole 430-score budget and compare against the sibling gap.
+
+[F340](00340-subword-fork/README.md) Use make test preflight, run and verify. Reproduce F332. Check the cloned projections, their gradient paths and the original first losses before comparing.
 
 ## Build & Test Commands
 
