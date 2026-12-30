@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F387](llm-fundamentals/00387-subword-sidecue/README.md) · Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup?
+
 [F386](llm-fundamentals/00386-subword-confirm/README.md) · Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

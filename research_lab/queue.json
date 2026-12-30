@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-sidecue",
+    "track": "integration",
+    "title": "Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup?",
+    "hypothesis": "Check whether the supplied quote can repair the neighboring leaf after F381 search.",
+    "test": "After one-path F381 descent, correct a recovered answer leaf using the known eight-ID query or its own regenerated neighbor. Hold the root, router and decoder fixed.",
+    "prerequisite": "Require F381 success and reproduce its pilot choices, frozen decoder and exact opportunities.",
+    "stop": "Lower bounds of at least one joint point over both controls, positive ID gain and donor checks.",
+    "cost": "Two matched 16,384-update heads. Up to 3,200 s with preparation plus verification.",
+    "evidence": [
+      "F357",
+      "F381"
+    ]
+  },
+  {
     "id": "subword-confirm",
     "track": "integration",
     "title": "Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories?",

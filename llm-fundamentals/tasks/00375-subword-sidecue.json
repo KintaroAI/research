@@ -1,0 +1,109 @@
+{
+  "id": "subword-sidecue",
+  "plan": "llm-fundamentals/tasks/00375-subword-sidecue.md",
+  "plan_sha256": "ddf5fc04caf2d36bc096685fca03c02f3a334848e712ec7a3e6f5056b5141d71",
+  "setup": "After one-path F381 descent, correct a recovered answer leaf using the known eight-ID query or its own regenerated neighbor. Hold the root, router and decoder fixed.",
+  "claim": "Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup?",
+  "input": [
+    {
+      "group": "sources",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F257, F348, F357 and F381."
+    },
+    {
+      "group": "starts",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "Matched training records."
+    },
+    {
+      "group": "schedule",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Updates per head."
+    },
+    {
+      "group": "stories",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8704,
+      "reason": "Distinct F348 pilot and report records."
+    }
+  ],
+  "control": [
+    {
+      "group": "location",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "F381 pilot choices."
+    },
+    {
+      "group": "oracle",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 511,
+      "reason": "All known-address exact pilot answers."
+    },
+    {
+      "group": "grad",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Captured gradient, unchanged frozen tree and matched start."
+    },
+    {
+      "group": "donor",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Query intervention affects only Side inputs."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "wire",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "F357 root bytes."
+    },
+    {
+      "group": "path",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Selected parents and both leaves."
+    },
+    {
+      "group": "identity",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Zero correction leaves answers unchanged."
+    },
+    {
+      "group": "decision",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Decision and schedule tests."
+    }
+  ]
+}
