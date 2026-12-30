@@ -1,5 +1,23 @@
 [
   {
+    "id": "subword-context",
+    "track": "integration",
+    "title": "Does a 96-byte root plus an exact eight-ID tail preserve future likelihood within 0.05 bits and improve on local evidence?",
+    "hypothesis": "Score real future tokens conditioned on text restored from single roots.",
+    "test": "Use frozen F258 to read the unrepaired text from ten archived recursive roots. Score the next 16 IDs after each 64-ID block against real tails at the same byte allowance.",
+    "prerequisite": "Exact F258 replay, alignment, suffix packing and causal controls.",
+    "stop": "Stop on replay or audit discrepancies or more than 25 minutes per command.",
+    "cost": "Frozen 4090 scoring, 2048 original cases and controls.",
+    "evidence": [
+      "F258",
+      "F263",
+      "F266",
+      "F270",
+      "F280",
+      "F282"
+    ]
+  },
+  {
     "id": "subword-keyrate",
     "track": "integration",
     "title": "How few discrete symbols preserve a useful F284 projected search key on F278?",

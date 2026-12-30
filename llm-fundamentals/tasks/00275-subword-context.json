@@ -1,0 +1,77 @@
+{
+  "id": "subword-context",
+  "plan": "llm-fundamentals/tasks/00275-subword-context.md",
+  "plan_sha256": "00bdcf9f7f3004bf9b74fdc1cb899260dea4d3864c43477003e44607724b6946",
+  "setup": "Use frozen F258 to read the unrepaired text from ten archived recursive roots. Score the next 16 IDs after each 64-ID block against real tails at the same byte allowance.",
+  "claim": "Does a 96-byte root plus an exact eight-ID tail preserve future likelihood within 0.05 bits and improve on local evidence?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Verified greedy decodes and aligned histories."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "F258 replay."
+    },
+    {
+      "metric": "errors",
+      "group": "targets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Exact future boundaries."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Perturb future IDs and require earlier choices unchanged."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Uniform logits and second loss reduction."
+    },
+    {
+      "metric": "errors",
+      "group": "donor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Swap a root and preserve the intended exact tail."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "pack",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Fixed width, padding, cost and actual suffixes."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Identical, improved and harmed controls."
+    }
+  ]
+}

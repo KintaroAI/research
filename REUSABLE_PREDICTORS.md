@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F287](llm-fundamentals/00287-subword-context/README.md) · Does a 96-byte root plus an exact eight-ID tail preserve future likelihood within 0.05 bits and improve on local evidence?
+
 [F286](llm-fundamentals/00286-subword-keyrate/README.md) · How few discrete symbols preserve a useful F284 projected search key on F278?
 
 [F285](llm-fundamentals/00285-subword-handoff/README.md) · Can a frozen synopsis key recognize both paraphrased objects and transfer roles when mention order reverses?
