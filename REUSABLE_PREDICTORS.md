@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F408](llm-fundamentals/00408-subword-payload/README.md) · Do 96-byte learned records retain at least 80% of the prediction gain of reading exact retrieved text?
+
 [F407](llm-fundamentals/00407-subword-fallback/README.md) · Does changing just the F400 short view retain at least 111 nearby wins, restore 23 older ones and add five points over Recent?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

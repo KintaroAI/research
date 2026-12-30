@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-payload",
+    "track": "integration",
+    "title": "Do 96-byte learned records retain at least 80% of the prediction gain of reading exact retrieved text?",
+    "hypothesis": "Measure what survives when a retrieved passage comes from a low-precision learned root.",
+    "test": "Use the F386 tree shortlist and F392 reader. Decode 96-byte F367 roots before selection. Compare with 54 exact IDs, the full passage and lossless variable length coding.",
+    "prerequisite": "Recover the original reader and message bytes.",
+    "stop": "Keep 80% of savings and protect missing trials with paired bounds.",
+    "cost": "GPU 1, frozen models, 7680 queries per arm.",
+    "evidence": [
+      "F367",
+      "F374",
+      "F386",
+      "F392",
+      "F398"
+    ]
+  },
+  {
     "id": "subword-fallback",
     "track": "integration",
     "title": "Does changing just the F400 short view retain at least 111 nearby wins, restore 23 older ones and add five points over Recent?",

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 408 experiments listed. [F00404](00404-subword-protected/README.md). With 160 recent subwords, Tree kept all 116 recent wins and gained 28 older ones. It recovered just 8 of 46 earlier distant wins. Rare gained 29.
+**State (2026-12-30)** · 409 experiments listed. [F00404](00404-subword-protected/README.md). With 160 recent subwords, Tree kept all 116 recent wins and gained 28 older ones. It recovered just 8 of 46 earlier distant wins. Rare gained 29.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -582,6 +582,7 @@ pip install torch numpy
 | [00405-subword-bankread](./00405-subword-bankread/) | Planned | Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories? |
 | [00406-subword-keydrift](./00406-subword-keydrift/) | Planned | Does preserving the old reading format keep the original search keys useful after learning? |
 | [00407-subword-fallback](./00407-subword-fallback/) | Planned | Does changing just the F400 short view retain at least 111 nearby wins, restore 23 older ones and add five points over Recent? |
+| [00408-subword-payload](./00408-subword-payload/) | Planned | Do 96-byte learned records retain at least 80% of the prediction gain of reading exact retrieved text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

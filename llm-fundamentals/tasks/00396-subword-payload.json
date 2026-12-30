@@ -1,0 +1,69 @@
+{
+  "id": "subword-payload",
+  "plan": "llm-fundamentals/tasks/00396-subword-payload.md",
+  "plan_sha256": "9982cc4e19c9c8c236d8ed90230123f213965648c012e66c45916348f850e1e0",
+  "setup": "Use the F386 tree shortlist and F392 reader. Decode 96-byte F367 roots before selection. Compare with 54 exact IDs, the full passage and lossless variable length coding.",
+  "claim": "Do 96-byte learned records retain at least 80% of the prediction gain of reading exact retrieved text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "F367, F386, F392, F258 weights and archive checks."
+    },
+    {
+      "metric": "errors",
+      "group": "queries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7680,
+      "reason": "Same paired questions with present and missing sources."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "roots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Reproduce F367 bytes and output tokens."
+    },
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce exact prices, decisions and reader costs."
+    },
+    {
+      "metric": "errors",
+      "group": "literals",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check the exact payload serializations."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Earlier prediction costs invariant to later targets."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Point and uncertainty boundary checks."
+    }
+  ]
+}
