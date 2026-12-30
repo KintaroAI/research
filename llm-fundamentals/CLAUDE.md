@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00242 · Four paths transferred to 256 unfamiliar stories where all earlier name bytes had been pooled in layer four. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00243 · Gating search on a strong pooled key retained most of the name improvement and less than half the gain in ordinary distribution fidelity. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -278,6 +278,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F241](00241-path-adapt/README.md) tests a fixed four-path read and matched displaced starts on both F238 trajectories before and after training.
 
 [F242](00242-path-transfer/README.md) holds out new stories and moves the question to pages where no part of the earlier spelling has an individual entry in the fourth layer.
+
+[F243](00243-path-gate/README.md) calibrates a per-head search threshold on separate passages and checks rotating decisions to other heads at the same positions.
 
 ## Build & Test Commands
 

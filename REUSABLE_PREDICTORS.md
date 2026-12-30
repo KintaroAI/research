@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F246](llm-fundamentals/00246-path-coarse/README.md) · Can Key4 keep paired recall and beat both controls after adding two initial averaging levels?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F242](llm-fundamentals/00242-path-transfer/README.md) · Key4 got 203 and 199 of 256 pairs against Base 79 and 79, shifted starts 79 and 80, Dense 178 and 206. Gaps were 800–1,279 bytes.
+[F243](llm-fundamentals/00243-path-gate/README.md) · At 10% of eligible head queries on text and 21% on names, Peak won 106 and 104 pairs. It retained 42% and 34% of the ordinary fidelity gain.
 
-Check when the reader should pay for search, compare precision, and evaluate trained Key4 on these cases with independent ordinary passages.
+Measure BF16, trained full-prompt quality, deeper compression and online single-byte search with all children retained.
 
 Open work in `/tmp/ftree-1229`
 
-[F243](llm-fundamentals/00243-path-gate/README.md) · [F244](llm-fundamentals/00244-path-precision/README.md) · [F245](llm-fundamentals/00245-path-combined/README.md)
+[F244](llm-fundamentals/00244-path-precision/README.md) · [F245](llm-fundamentals/00245-path-combined/README.md) · [F246](llm-fundamentals/00246-path-coarse/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

@@ -1935,7 +1935,12 @@ fixed tree. Displaced paths gained zero and one at the same
 dot count. The first letter lay in groups of just two or
 four in 255 cases. Test larger groups separately.
 
-[F243] will budget four-path searches using the strongest pooled score before opening children.
+[F243] **Budget extra reads from the strongest pooled score.**
+Subtract the initial log normalizer from the best unweighted
+pooled logit. Searching on the highest tenth of calibrated
+scores retained 91% and 81% of the name gain but just 42%
+and 34% of the ordinary reduction in JS divergence to Full.
+Check the actual rate separately on each kind of traffic.
 
 [F244] will compare four-path inference with optimized BF16 Flash attention and measure how prompt length changes the result.
 

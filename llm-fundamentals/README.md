@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 247 experiments listed. [F00242](00242-path-transfer/README.md). Four paths transferred to 256 unfamiliar stories where all earlier name bytes had been pooled in layer four.
+**State (2026-12-29)** · 247 experiments listed. [F00243](00243-path-gate/README.md). Gating search on a strong pooled key retained most of the name improvement and less than half the gain in ordinary distribution fidelity.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -415,7 +415,7 @@ pip install torch numpy
 | [00240-path-prefill](./00240-path-prefill/) | Passed all-position FP32 search | Key4 kept 108 of 128 far pairs twice at 1.75× Dense prompt speed on the 3090. Peak memory was 1,210 and 1,222 MiB against 262 and 274. |
 | [00241-path-adapt](./00241-path-adapt/) | Passed after training on both placements | After training, Key4 lifted 81 and 85 scattered pairs to 102 and 109. Displaced search gave 81 and 85. Shifted far pairs improved by two on each start. |
 | [00242-path-transfer](./00242-path-transfer/) | Passed on fresh pooled cases | Key4 got 203 and 199 of 256 pairs against Base 79 and 79, shifted starts 79 and 80, Dense 178 and 206. Gaps were 800–1,279 bytes. |
-| [00243-path-gate](./00243-path-gate/) | Planned | Can a head tell when to search? |
+| [00243-path-gate](./00243-path-gate/) | Negative on ordinary fidelity | At 10% of eligible head queries on text and 21% on names, Peak won 106 and 104 pairs. It retained 42% and 34% of the ordinary fidelity gain. |
 | [00244-path-precision](./00244-path-precision/) | Planned | Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense? |
 | [00245-path-combined](./00245-path-combined/) | Planned | Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense? |
 | [00246-path-coarse](./00246-path-coarse/) | Planned | Can Key4 keep paired recall and beat both controls after adding two initial averaging levels? |
