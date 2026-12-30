@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 405 experiments listed. [F00396](00396-subword-stableforecast/README.md). A frozen writer on current text kept 1,920 of 2,048 old reads exact against zero for the live control. Touching order at 32 IDs reached 50.38% against 38.16% for a frozen tree.
+**State (2026-12-30)** · 405 experiments listed. [F00402](00402-subword-pinned/README.md). Given the true last piece, sorting seven more saved .07425 bits per target and recovered 71.15% of the available benefit. Greedy recovered 66.03% of that saving.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -576,7 +576,7 @@ pip install torch numpy
 | [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |
 | [00400-subword-backtrack](./00400-subword-backtrack/) | Negative on names | Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They gained 46 distant wins and one nearby but gave up 110 near wins relative to the recent window. |
 | [00401-subword-weightupdate](./00401-subword-weightupdate/) | Negative on universal gain | A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates. |
-| [00402-subword-pinned](./00402-subword-pinned/) | Planned | Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain? |
+| [00402-subword-pinned](./00402-subword-pinned/) | Passed earlier order | Given the latest 16 subwords, ordering the other seven pieces saved .07425 bits per target, 71.15% of the remaining opportunity. Walking greedily got 66.03% of that saving. |
 | [00403-subword-generations](./00403-subword-generations/) | Planned | Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions? |
 | [00404-subword-protected](./00404-subword-protected/) | Planned | Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent? |
 

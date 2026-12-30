@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · Practicing the old format on current text restored 1,920/2,048 earlier roots against zero for ordinary two-level training. Of 1,870 correct earlier reads, 26 broke. Parent order reached 50.38%.
+[F402](llm-fundamentals/00402-subword-pinned/README.md) · Given the latest 16 subwords, ordering the other seven pieces saved .07425 bits per target, 71.15% of the remaining opportunity. Walking greedily got 66.03% of that saving.
 
-Check retention across three generations and retrieval with protected recent text. Separate gains from using two predictions and gains from online updates.
+Test how a second writer update affects archived messages and whether preserved records are still searchable.
 
 Open work in `/tmp/tree2-1230`
 
-[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F402](llm-fundamentals/00402-subword-pinned/README.md) · [F403](llm-fundamentals/00403-subword-generations/README.md)
-[F404](llm-fundamentals/00404-subword-protected/README.md)
+[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F403](llm-fundamentals/00403-subword-generations/README.md) · [F404](llm-fundamentals/00404-subword-protected/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

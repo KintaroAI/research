@@ -2635,7 +2635,7 @@ per target than the selected two read via Eight.
 
 [F401] found that mixing both predictions accounts for 73% of the improvement at gap 96. Updating helped at gaps 32 and 96. The worst excess fell from 6.42 to two bits per trial.
 
-[F402] will compare searching all 5,040 orders with a backward walk when the last piece is known.
+[F402] found a use for ordering even with known recency. Optimizing earlier order recovered 71.15% of the available benefit. A single extra link saved half as much.
 
 [F404] will test whether protecting 160 recent subwords preserves nearby names while a passage and its predecessor recover older names.
 
