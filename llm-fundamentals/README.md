@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 399 experiments listed. [F00373](00373-subword-scales/README.md). One shared forecaster trained at both lengths got 49.01% direct order at 32 and 62.83% at 16. Complete new roots reached 91.85%, earlier writes zero.
+**State (2026-12-30)** · 400 experiments listed. [F00373](00373-subword-scales/README.md). One shared forecaster trained at both lengths got 49.01% direct order at 32 and 62.83% at 16. Complete new roots reached 91.85%, earlier writes zero.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -573,6 +573,7 @@ pip install torch numpy
 | [00396-subword-stableforecast](./00396-subword-stableforecast/) | Planned | Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts? |
 | [00397-subword-unitread](./00397-subword-unitread/) | Planned | Does restoring unit length recover half the loss in both whole answers and subword accuracy for the stopped hidden-only head? |
 | [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |
+| [00399-subword-ordercost](./00399-subword-ordercost/) | Planned | Child improves continuation cost over presentation order by at least 0.010 bits and recovers a quarter of the benefit of source order. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

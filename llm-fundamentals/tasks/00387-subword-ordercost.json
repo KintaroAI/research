@@ -1,0 +1,69 @@
+{
+  "id": "subword-ordercost",
+  "plan": "llm-fundamentals/tasks/00387-subword-ordercost.md",
+  "plan_sha256": "9583e840a5f8321ff10ab74755746ff24b175b54f06a4e0563b8bf174bcbb6e4",
+  "setup": "Evaluate frozen F258 on the exact text arranged by each verified F390 touching order.",
+  "claim": "Child improves continuation cost over presentation order by at least 0.010 bits and recovers a quarter of the benefit of source order.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "fragments",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30720,
+      "reason": "Recover all F386 report pieces from F390."
+    },
+    {
+      "metric": "errors",
+      "group": "orders",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11520,
+      "reason": "Bind all three path choices without future or rank hints."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match archived Full and Suffix costs."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify isolation from later labels and future inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "True beats Shuffle by 0.02 bits or more on separate pilot stories."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "controls",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check known and displaced orders, last-slot alignment and intervention identity."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check point and lower-bound gates on fixtures."
+    }
+  ]
+}

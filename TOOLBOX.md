@@ -2627,6 +2627,8 @@ per target than the selected two read via Eight.
 
 [F398] will compare two 96-byte F367 roots with the original 192-byte F381 read.
 
+[F399] will test whether the order inferred by F390 helps predict new subwords beyond identifying the final fragment.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4691,7 +4693,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1042 numbered reports**. The 497 recent records include replications,
+As of 2026-12-30 the toolbox links all **1043 numbered reports**. The 498 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4699,7 +4701,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 399 | [F22]–[F398] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 400 | [F22]–[F399] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5264,6 +5266,7 @@ Run `./research check` after editing.
 [F396]: llm-fundamentals/00396-subword-stableforecast/README.md
 [F397]: llm-fundamentals/00397-subword-unitread/README.md
 [F398]: llm-fundamentals/00398-subword-twinroots/README.md
+[F399]: llm-fundamentals/00399-subword-ordercost/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

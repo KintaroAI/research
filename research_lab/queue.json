@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-ordercost",
+    "track": "integration",
+    "title": "Child improves continuation cost over presentation order by at least 0.010 bits and recovers a quarter of the benefit of source order.",
+    "hypothesis": "Test whether the order inferred by F390 helps predict new subwords beyond identifying the final fragment.",
+    "test": "Evaluate frozen F258 on the exact text arranged by each verified F390 touching order.",
+    "prerequisite": "Require verified F390 forecasts, complete isolation from continuation targets and correct F258 reads.",
+    "stop": "Save .010 bits and recover 25 percent of the available order benefit, with positive bounds.",
+    "cost": "Frozen F258 scored on GPU 1.",
+    "evidence": [
+      "F390",
+      "F386",
+      "F373"
+    ]
+  },
+  {
     "id": "subword-twinroots",
     "track": "integration",
     "title": "Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?",
