@@ -2307,7 +2307,11 @@ of 96 bytes per 64 subwords, trained root-only rounding gave
 85.45%, hard writes 70.49% and hard writes and expansions
 60.20%. No exact children emerged from the last path.
 
-[F299] will learn cross-word neighborhoods solely by predicting which span follows a raw text fragment.
+[F299] **Pair adjacent text without labels.** The next 16 IDs helped
+a key match dog to puppy across unrelated contexts. Four-way choices
+reached 49.70% against 28.27% with rotated partners. Distracting names
+reversed that advantage. Practice reading both old and current writes
+to keep over 97% token fidelity.
 
 [F300] **Reuse a local readout after expansion.** Compare its
 child scores before taking a decision. Held-location accuracy rose

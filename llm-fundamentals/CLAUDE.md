@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00317 · With stronger copying the Uniform reader changed the requested noun in 99.57% of sentences with its own edit. Borrowing F259 edits gave 3.20%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00299 · Ordinary adjacency gave 49.70% four-way family accuracy. Adding old and new readback gave 46.73% while keeping both over 97% readable. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -416,6 +416,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F305](00305-subword-roundtrip/README.md) tests accuracy and convergence through 16 rounds of readback and rewriting.
 
 [F317](00317-subword-borrow/README.md) tests carrying the same literal noun edit across readers after vocabulary protection.
+
+[F299](00299-subword-adjacent/README.md) removes label and story selection from training while testing four pairs of related animal words.
 
 ## Build & Test Commands
 

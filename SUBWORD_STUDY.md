@@ -139,3 +139,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F305](llm-fundamentals/00305-subword-roundtrip/README.md) · Mean stayed at 98.00% correct after 16 rewrites, with 1,025 wrong fixed points. Hybrid fell to 73.65% and Edges to 22.28%.
 
 * [F317](llm-fundamentals/00317-subword-borrow/README.md) · Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed.
+
+* [F299](llm-fundamentals/00299-subword-adjacent/README.md) · Training on raw consecutive text reached 49.70% four-way animal retrieval. Protected got 46.73% and preserved old and new reads.

@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F317](llm-fundamentals/00317-subword-borrow/README.md) · Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed.
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · Training on raw consecutive text reached 49.70% four-way animal retrieval. Protected got 46.73% and preserved old and new reads.
 
-F318 tests alignment without the twenty nouns. F299 feeds F310 on the qualified F313 panel, then F312 and F315. F314 feeds F316.
+F310, F312 and F315 broaden the word panel and compare costs. F314 feeds F316. F318 tests edit transport.
 
 Open work in `/tmp/subtree-1230`
 
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md)
-[F314](llm-fundamentals/00314-subword-dose/README.md) · [F315](llm-fundamentals/00315-subword-countwords/README.md) · [F316](llm-fundamentals/00316-subword-doseroles/README.md)
-[F318](llm-fundamentals/00318-subword-align/README.md)
+[F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md)
+[F315](llm-fundamentals/00315-subword-countwords/README.md) · [F316](llm-fundamentals/00316-subword-doseroles/README.md) · [F318](llm-fundamentals/00318-subword-align/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -95,21 +95,6 @@
     ]
   },
   {
-    "id": "subword-adjacent",
-    "track": "integration",
-    "title": "Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?",
-    "hypothesis": "Learn cross-word neighborhoods solely by predicting which span follows a raw text fragment.",
-    "test": "From F263 learn adjacent matching on raw F257 training offsets. Rotate partners as a control. Add F289 old and new reconstruction to the matched setup.",
-    "prerequisite": "Reproduce animal decisions and held F263 choices with only offsets fed to training.",
-    "stop": "Stop on source, setup or replay failure or timeout.",
-    "cost": "Three 8192-step fits and comparison on the 3090.",
-    "evidence": [
-      "F284",
-      "F289",
-      "F290"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

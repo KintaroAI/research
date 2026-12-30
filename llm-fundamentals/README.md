@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 319 experiments listed. [F00317](00317-subword-borrow/README.md). With stronger copying the Uniform reader changed the requested noun in 99.57% of sentences with its own edit. Borrowing F259 edits gave 3.20%.
+**State (2026-12-30)** · 319 experiments listed. [F00299](00299-subword-adjacent/README.md). Ordinary adjacency gave 49.70% four-way family accuracy. Adding old and new readback gave 46.73% while keeping both over 97% readable.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -471,7 +471,7 @@ pip install torch numpy
 | [00296-subword-prevention](./00296-subword-prevention/) | Partial protection | Uniform cut vocabulary losses from 813 to 274. Freeze left 144 but cut exact passages to 21.34%. Neither read old leaf packets well. |
 | [00297-subword-roleprobe](./00297-subword-roleprobe/) | Adapted role probe failed | The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events. |
 | [00298-subword-edges](./00298-subword-edges/) | Hard edges hurt | Four hard writes and three hard expansions restored 60.20% of subwords, with 2,048 distinct roots and zero exact children. |
-| [00299-subword-adjacent](./00299-subword-adjacent/) | Planned | Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata? |
+| [00299-subword-adjacent](./00299-subword-adjacent/) | Family test passed | Training on raw consecutive text reached 49.70% four-way animal retrieval. Protected got 46.73% and preserved old and new reads. |
 | [00300-subword-unfold](./00300-subword-unfold/) | Overall failed, held locations improved | Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%. |
 | [00301-subword-retrieve](./00301-subword-retrieve/) | Two-block search failed | Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins. |
 | [00302-subword-roletransfer](./00302-subword-roletransfer/) | Copy gain only | Uniform fixed 688 and damaged 78 argument triples. Expanded role accuracy stayed around 68%. Freezing the word table hurt both. |
