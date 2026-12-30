@@ -6,9 +6,11 @@ import sys
 from site_core import layout,require
 
 CARDS=[
+    ('findings','Start here · Six-hour study','What to build next',
+     'Read the main results, the comparisons that failed and the proposed next test. Follow each claim to its original experiment.'),
     ('reports','All experiments · Evidence','Browse plans and results',
      'Filter the tagged studies by topic and outcome. Read their original plans, compare results and find source revisions.'),
-    ('versions','F396 and F403 · Continual learning','Can a new reader open old memories?',
+    ('versions','F396, F403 and F411 · Continual learning','Can a new reader open old memories?',
      'Read the original bytes after one or two rounds of training. Inspect every damaged or repaired record, then try writing it afresh.'),
     ('storage','F408 and F414 · Storage','Where should we save bytes?',
      'Switch between 16-, 4- and 2-bit keys. See which passages won and how they affected predictions on all 3,840 stories.'),
@@ -56,8 +58,9 @@ def home(root):
         require(page.is_file() and page.stat().st_size>1000,'Missing '+name)
         links.append(f'''<a class="block" href="{name}.html"><small>{escape(kicker)}</small>
           <h2>{escape(title)} →</h2><p>{escape(detail)}</p></a>''')
-    body='''<p class="lead">One tree groups short pieces of text into longer passages.
-    What can a compact message preserve? Can we use it to find a useful passage later?</p>
+    body='''<p class="lead">One tree merges short pieces of text into longer messages.
+    A second tree helps a reader find old passages. How much should each one remember,
+    and what happens when the writer keeps learning?</p>
     <div class="grid">'''+''.join(links)+'''</div>
     <h2>How to read these results</h2>
     <p><strong>Copying</strong> counts the original subwords recovered exactly.
@@ -70,7 +73,7 @@ def home(root):
     can be a complete word, part of a word or punctuation. Each separate page
     contains its own examples. No model or web connection is required.</p>'''
     if (root/'checks.zip').is_file():
-        body+='<p><a href="checks.zip" download>Source hashes and audit logs</a> · <a href="experiments.tsv" download>Experiment table</a> · <a href="SHA256SUMS">File checksums</a></p>'
+        body+='<p><a href="sources.zip" download>Experiment source files</a> · <a href="checks.zip" download>Source hashes and audit logs</a> · <a href="experiments.tsv" download>Experiment table</a> · <a href="SHA256SUMS">File checksums</a></p>'
     css='''.block{display:block;color:var(--ink);text-decoration:none}
     .block h2{color:var(--green);margin-top:.8rem}
     .block p{margin:0}.block:hover{border-color:var(--green)}

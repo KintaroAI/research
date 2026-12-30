@@ -16,7 +16,9 @@ function reading(row){
  });
  const code=elt('a','Source at '+row.tag);
  code.href=row.url;code.target='_blank';code.rel='noopener';
- $('#where').replaceChildren(code,elt('div',row.commit),elt('div','Under ~/data/research/ · '+row.file),elt('div','SHA-256 · '+row.sha256));
+ const offline=elt('a','Download tagged sources');
+ offline.href='sources.zip';offline.download='sources.zip';
+ $('#where').replaceChildren(code,elt('span',' · '),offline,elt('div',row.commit),elt('div','Under ~/data/research/ · '+row.file),elt('div','SHA-256 · '+row.sha256));
 }
 function clearForm(){
  for(const id of ['find','state','topic'])$('#'+id).value='';

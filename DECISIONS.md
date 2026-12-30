@@ -2156,3 +2156,28 @@ found that the same model can solve 56.73% of complete four-piece orders with ne
 
 **30 December 2026.** [F364](llm-fundamentals/00364-subword-reencode/README.md)
 found a 41-point change in exact-excerpt lookup just by re-encoding the recovered text. Preserve original addresses when possible. Test later queries independently of address reconstruction.
+
+## Use exact passages behind a compact index for the next reader
+
+**30 December 2026.** [F408](llm-fundamentals/00408-subword-payload/README.md)
+found that a learned 96-byte record kept 45.65% of the gain from
+the original text. A literal tail kept 85.66%. Lossless storage
+averaged 76 bytes including offsets and dictionary.
+[F414](llm-fundamentals/00414-subword-indexbits/README.md) reduced
+the index by 74.30% with four-bit keys and summaries and kept the
+prediction benefit on fixed banks. Begin there. Require a matched
+time comparison with literal search and recent-only text before
+adopting this for a stream.
+
+## Separate the writer, search projection and reader tests
+
+**30 December 2026.** [F388](llm-fundamentals/00388-subword-transferread/README.md)
+showed that predicting a hidden neighbor improved the stored
+representation for local ordering. [F332](llm-fundamentals/00332-subword-align/README.md)
+lost related-word retrieval when adding that objective. Use separate
+readouts and test a new reader. Test exact archive reads from fixed
+bytes and retrieval against fixed keys after every format change.
+[F411](llm-fundamentals/00411-subword-pairpractice/README.md)
+divided practice over both frozen writers with the same number
+of exercises. If keeping only one writer across these two updates,
+prefer the first, as in [F403](llm-fundamentals/00403-subword-generations/README.md).

@@ -2509,6 +2509,9 @@ reader. Even shifted training destroyed detail.
 
 [F412] used 382 comparisons per quote to recover 2,905 answers, 41.35% of dense. An arrival index at the same budget recovered 571.
 
+[Follow-up synthesis](TREE_MEMORY_STUDY.md) ·
+[Try the index and fallback comparisons](/home/user/data/research/2026-12-30-tree/index.html).
+
 [F414] cut index bytes by 74.30% with four-bit keys and nodes. Keeping exact words took 186 bytes per indexed passage versus 506. The reader saved .01929 bits per new subword versus .01876 with full keys.
 
 ### Searching and reopening compact records

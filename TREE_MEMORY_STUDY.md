@@ -1,26 +1,409 @@
 # What should a tree remember, and what should it predict?
 
-**30 December 2026 · In progress · 12:43–18:43 UTC**
+**30 December 2026 · [Earlier study](SUBWORD_STUDY.md) · [Interactive results](/home/user/data/research/2026-12-30-tree/index.html) · [Offline guide and source](/home/user/data/research/2026-12-30-tree.zip)**
 
-This [follow-up to the subword experiments](SUBWORD_STUDY.md) uses TinyStories and
-the existing 10,000-subword tokenizer. The closed exam stays sealed. We measure
-four different abilities separately before combining them.
+[Ordering](#why-combine-copying-and-hidden-prediction) ·
+[Continual learning](#can-we-preserve-old-memories-during-learning) ·
+[Retrieval and bytes](#how-should-a-reader-use-its-past) ·
+[Depth](#how-deep-should-we-go) ·
+[Meaning](#did-an-internal-vocabulary-appear) ·
+[Next step](#what-would-justify-the-next-step) ·
+[Evidence](#experiments)
 
-* Preserve the recent suffix and compare a selected old passage against more recent
-  text at equal reader length. Include stories without an informative remote cue.
-* Test whether unpredictable training inputs protect detail at 128 and 256 subwords.
-  Escalate depth only after checking whether the child messages still work.
-* Test whether related phrases start sharing individual symbols without category
-  labels. Check lexical overlap, inactive symbols and dictionary collapse.
-* Train a tree both to reconstruct its source and to predict a missing branch in a
-  slowly updated encoder's embedding space. Check whether shuffling the missing
-  branch erases any gain and how much copy accuracy changes.
+## What to build next
 
-The comparisons are adaptive and share several starting checkpoints. Keep address
-selection, exact recovery, memory cost and next-token quality separate. Individual
-plans define their own decision thresholds and tests before implementation.
+**Keep the words exact and shrink the search index first.** Four-bit
+keys and summaries kept the prediction value of the original index at
+about a quarter of its size. The reader benefited from keeping a recent-only
+prediction available alongside one conditioned on an older passage.
+
+**Train the tree to predict a hidden neighbor as well as reconstruct
+its input when local order matters.** This helped a new reader put
+fragments back in order. It hurt another test of related words. The
+retrieval system used a separately trained key. Keeping old records
+readable and keeping them findable also took separate work.
+
+These results come from separate probes. No single
+model ran this entire pipeline. The tests used open TinyStories text
+and a 10,000-entry subword tokenizer. A subword can be a whole word,
+part of a word or punctuation. The closed exam stayed sealed.
+
+### Why combine copying and hidden prediction?
+
+Two trees serve different purposes in these tests.
+
+* A **writer** encodes each group of eight subwords into two vectors.
+  A shared Transformer merges pairs of messages repeatedly. Opening a
+  parent predicts its children, then their children, down to the words.
+  A narrow root can lose information at every merge.
+* A **search index** groups records by their learned keys. It compares a
+  query to branch summaries and follows promising paths. Each leaf can
+  point to exact words. Misrouting and losing a detail during decoding
+  have different remedies.
+
+Imagine four shuffled pieces of a sentence. A copier trained on
+altered inputs can store each piece in isolation. Predicting a hidden
+neighbor gives the writer a second reason to encode how pieces fit.
+The target is a continuous representation from a slowly updated
+encoder. We tested the forecast itself, then asked what a new
+reader could learn from the stored messages.
+
+[F327](llm-fundamentals/00327-subword-sibling/README.md) combined
+two losses. On a copying pass, replace eight IDs in each 64 and
+recover the **altered** passage. On clean text, show only one of two
+neighboring 16-subword pieces plus the direction. Predict the hidden
+piece's normalized vector. After each update the target encoder moved
+0.4% of the distance toward the live encoder. Given eight standardized
+teacher targets as candidates, the model recognized the missing
+neighbor in 39.49% of trials.
+A target from another passage gave 12.59%, close to chance. All 768
+evaluated keys were distinct, but their effective dimension fell
+from 24.2 with copying alone to 6.9. The signal became narrower.
+
+[F388](llm-fundamentals/00388-subword-transferread/README.md) discarded
+the original forecasting heads, froze each writer, and trained the
+same kind of new reader on each set of messages. These readers saw
+only four messages at test time, with no access to the teacher or
+original text. Training used known orders and gap labels. The score requires all four
+16-subword pieces to be in the right order.
+
+| Writer training | Touching pieces | Missing 16 subwords at each join |
+|---|---:|---:|
+| Copy the altered input | 37.34% | 5.76% |
+| Also predict a hidden neighbor | **61.22%** | 5.86% |
+| Also train for direction and contrast | **68.91%** | 9.71% |
+| Strongest writer, reader trained on random orders | 4.87% | 4.56% |
+| Uniform chance | 4.17% | 4.17% |
+
+The second row isolates the extra objective, including its extra
+training work. The third changes
+several things together. Much of the gain depends on local continuity.
+Training across interruptions cost 7.37 points on touching pieces and
+gave no clear gain on separated ones in [F394](llm-fundamentals/00394-subword-gaptransfer/README.md).
+
+This effect did not transfer to every task. In [F332](llm-fundamentals/00332-subword-align/README.md),
+adding hidden prediction to a model already trained to pair neighbors
+reduced related-word lookup from 22.53% to 18.36% and from 25.39%
+to 21.61% on two different panels. Test the intended use separately.
+
+**Keep timestamps.** Moving the predicted last piece to the end of
+eight shuffled pieces accounted for 93.84% of the improvement in
+continuation loss in [F399](llm-fundamentals/00399-subword-ordercost/README.md).
+Once the latest piece was known, sorting the other seven still
+recovered 71.15% of the *remaining* opportunity. This used 5,040
+candidate orders on exact fragments. A backward greedy walk kept
+66.03% of that saving in [F402](llm-fundamentals/00402-subword-pinned/README.md).
+
+### Can we preserve old memories during learning?
+
+[F373](llm-fundamentals/00373-subword-scales/README.md) shared one pair
+of forecast heads across both 16- and 32-subword pieces. Exact order
+of four touching 32-subword pieces reached 49.01% versus 5.19%
+when training only on 16-subword pieces. Short-piece accuracy fell
+from 68.64% to 62.83%. There was a hidden failure. Almost all newly written text came back, but
+the same decoder could no longer read a single complete old record.
+
+[F396](llm-fundamentals/00396-subword-stableforecast/README.md) kept
+a frozen copy of the original writer. During training it encoded
+the **current** text a second time. The live decoder got an extra
+loss for reading that root. There was no archive replay. We tested
+the original bytes and fresh writes of the same 2,048 passages.
+
+| Training | Old records read exactly | Fresh records read exactly | 16-subword order | 32-subword order |
+|---|---:|---:|---:|---:|
+| Continue copying and forecasting | 0 | 1,881 | 62.83% | 49.01% |
+| Freeze the whole tree | 1,870 | 1,870 | 59.27% | 38.16% |
+| Practice the earlier format | **1,920** | **1,900** | **62.93%** | **50.38%** |
+
+Of the 1,870 initially correct messages, practice kept 1,844 and lost
+26. Fixing 76 other messages more than covered those losses in the
+total. It also cost extra computation and lost 1.39 points on
+interrupted 32-subword order. Each root took 1,024 bytes for only
+64 subwords. This is a compatibility test at high precision.
+
+**Which writer should we keep?** After a further 12,288 training
+steps, [F403](llm-fundamentals/00403-subword-generations/README.md)
+found a large difference between practicing with the latest writer
+and keeping the first writer available. The latest-only method still
+read 99.742% of individual subwords correctly from the oldest
+archive, yet it broke 199 previously correct records.
+
+| Practice source | Original archive | Intermediate archive | New records | Old reads broken |
+|---|---:|---:|---:|---:|
+| Before further training | 1,920 | 1,900 | 1,900 | — |
+| Latest writer | 1,757 | 1,935 | 1,930 | 199 |
+| Original writer | 1,946 | 1,914 | 1,949 | 19 |
+| Split each batch equally | 1,942 | 1,931 | 1,943 | 15 |
+
+[F411](llm-fundamentals/00411-subword-pairpractice/README.md)
+gave each example to just one frozen writer. The two writers
+together improved the oldest archive by **9.03 points [7.76, 10.40]**
+over the latest writer alone. Compared with keeping only the first,
+the change was −0.20 [−0.78, 0.39] there and +0.83 [0.15, 1.51]
+on the intermediate archive. This modest extra benefit costs another
+frozen tree. We tested only two extensions on similar text.
+
+**Track the index separately.** For 8,192 exact quotations, retrieving
+the right record from 1,024 choices fell from 24.80% to 11.58%
+after 12,288 practice steps. Rebuilding keys from old roots reached
+39.38%, near 39.51% with the original words. Even freezing the tree
+left retrieval at 16.96% if the projection changed. Rebuilding
+depended on retaining the ability to decode old roots. For the
+unprotected model it made search worse, dropping from 11.52%
+to 3.75%.
+[F406](llm-fundamentals/00406-subword-keydrift/README.md) measured
+the drift. [F409](llm-fundamentals/00409-subword-keymap/README.md)
+mapped new queries to old keys using pairs of current inputs. That
+mapping reached 19.48%. Both writers were needed to fit it. These
+search results cover the first continuation only. We have not
+tested the index after the second continuation in F411.
+
+### How should a reader use its past?
+
+1. **Preserve a recent exact view.** Search earlier records with
+   the [F370](llm-fundamentals/00370-subword-offset/README.md)
+   key, then check how well each of two candidates explains the
+   visible text. On 3,840 new stories, two checks kept 95.21% of the
+   gain from four in [F386](llm-fundamentals/00386-subword-confirm/README.md).
+   The same policy helped in a rolling bank, although the fraction
+   retained fell to 83.31% for touching passages and rebuilding
+   indexes cost more than all reads in [F389](llm-fundamentals/00389-subword-streambank/README.md).
+2. **Keep both predictions available.** Combine a recent-only
+   prediction with one using the retrieved text. Start the latter
+   at 75% weight if accepted and 6.25% if declined. Reweight by
+   the likelihood of each newly observed subword. With the source
+   present and a gap of 96 subwords, savings over recent text
+   alone were .01353 bits per subword for choosing one view,
+   .01852 for fixed mixing and .02041 for updating. Two views beat hard selection in all six
+   conditions for about 17% more logical reader positions. Updating
+   beat the same fixed mixture clearly only at gaps 32 and 96
+   with the source available. See [F395](llm-fundamentals/00395-subword-streammix/README.md)
+   and [F401](llm-fundamentals/00401-subword-weightupdate/README.md).
+3. **Allow a useful match to point to its neighbors.** On 384
+   paired stories with an edited name, searching for a record,
+   reading its two predecessors and keeping 160 recent subwords
+   as a fallback produced 163 strict paired wins. The recent view
+   alone gave 116. This kept 114 of 116 nearby and 45 of 46
+   previously recovered distant names. Each win requires the
+   preferred spelling to follow both versions of the edit. Literal
+   search reached 157, so the learned advantage is uncertain.
+   [F407](llm-fundamentals/00407-subword-fallback/README.md) reuses
+   earlier queries and scores. The 96-subword search and the longer
+   fallback are separate views. Both spellings used the same
+   retrieval decision. Each trial scored just the next name, so
+   the initial weights applied throughout.
+
+[F413](llm-fundamentals/00413-subword-freshnames/README.md)
+repeated the last test on 192 disjoint stories. The tree kept all
+59 recent wins and reached **82/192** versus **75/192** with literal
+search. The gain over recent context was 11.98 points [7.81, 16.67].
+The difference between indexes remained uncertain. Only eight name
+pairs were used, 177 histories needed padding, and the extra 64
+fallback subwords overlapped an indexed passage.
+
+**That gain cost extra work.** The tree used 1,368 logical reader
+positions against 160 for recent context. In the earlier matched
+160-position final context test, [F325](llm-fundamentals/00325-subword-suffix/README.md)
+got only 108/384 versus 116 for recent text. An advantage at equal
+total time is still an open question.
+
+**Price what gets stored.** [F408](llm-fundamentals/00408-subword-payload/README.md)
+kept the learned shortlist fixed and changed the bytes a reader
+actually opened. The two fixed-budget contestants received less
+than the 112 bytes needed for 64 literal 14-bit IDs. The gains below
+are relative to a 96-subword recent view with the source available.
+
+| Payload | Bytes per passage | Bits saved per new subword | Share of full benefit |
+|---|---:|---:|---:|
+| Original 64 IDs | 112 | .01876 | 100% |
+| Reconstructed from one root | 96 | .00856 | 45.65% |
+| Last 54 IDs stored literally | 95 | .01607 | 85.66% |
+| Lossless Huffman, variable length | about 76 on average | .01876 | 100% |
+
+Only seven of 24,576 lossless rows per bank exceeded 96 bytes
+including a four-byte offset, before charging the shared codebook.
+The 76-byte average includes that dictionary. Every method also
+used **256 bytes for the search key** per passage, plus tree nodes.
+The learned payload got 78.96% of subwords right and only five of
+26,496 distinct passages completely right.
+
+**Shrink the keys instead.** [F414](llm-fundamentals/00414-subword-indexbits/README.md)
+kept the same exact words, FP16 queries and tree layout.
+It rounded both the passage keys and the internal nodes. It then
+searched, checked the top two and predicted again on the same stories.
+
+| Stored coordinates | Index bytes per passage | Total with exact words | Source among top two / 3,840 | Bits saved per new subword |
+|---|---:|---:|---:|---:|
+| 16 bits | 430.6 | 506.4 | 1,283 | .01876 |
+| 4 bits | 110.7 | 186.5 | 1,278 | .01929 |
+| 2 bits | 57.3 | 133.1 | 1,167 | .01626 |
+
+Four bits saved 74.30% of the index and 63.18% of serialized
+storage for the index plus lossless text. This excludes model
+weights and workspace.
+Both compressed versions passed the 80% prediction-benefit criterion
+with paired bounds. The higher average at four bits does not
+establish an improvement over full precision. Four bits changed
+1,078 winners across 7,680 trials. This is serialized size only.
+The reference code unpacks all keys before use.
+
+### How deep should we go?
+
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md)
+extended random replacement training up the tree. It kept 1,843
+of 2,048 complete 64-subword records versus 1,060 for ordinary
+continuation. But at 128 subwords, per-token recovery fell from
+91.84% to 90.43%, and at 256 it fell from 68.97% to 64.45%.
+Neither recovered a complete 256-subword passage from one root.
+
+**Keep several shallower messages.** On 256 subwords, four 64-subword roots
+beat two 128-subword roots by 5.70 points at 384 bytes and 6.21 at
+512 bytes. At the higher price 90.75% of subwords survived. Exact
+Huffman needed 291 bytes on average. See [F367](llm-fundamentals/00367-subword-shortbits/README.md).
+In [F343](llm-fundamentals/00343-subword-breadth/README.md),
+doubling storage from 1,024 to 2,048 bytes to cover 512 subwords
+with four 128-subword messages preserved 91.54% of individual IDs.
+This was a wider set of records, leaving a single 512-subword root
+untested. Explicit training with rounded messages mattered too.
+[F346](llm-fundamentals/00346-subword-fourbits/README.md) restored
+99.70% of IDs using four 64-subword messages and 1,024 bytes with
+random replacements, but only 276/512 complete passages.
+
+A different test gave a quotation and asked for the next eight
+subwords. At the same 192 bytes for a known 128-subword passage,
+two smaller roots raised complete answers in the right location
+from 12.24% to 21.31%. Location reached 98.46%. Even with
+the correct address supplied, the decoder got 78.99% of individual
+IDs and just 21.56% of eight-ID answers completely right.
+[F398](llm-fundamentals/00398-subword-twinroots/README.md) separates
+the two failures. [F393](llm-fundamentals/00393-subword-repairloss/README.md)
+also shows why a cosine near .97 is insufficient evidence for
+a readable representation. Its latent-only run stopped early.
+
+With **8,192 stories** competing, the initial search became a
+second bottleneck. For 65,536 quotations the right half appeared
+first 25.29% of the time and among the top 16 on 61.53%.
+Only 5.55% returned all eight subwords at the right address.
+[F405](llm-fundamentals/00405-subword-bankread/README.md) used
+a full scan. [F410](llm-fundamentals/00410-subword-rerank/README.md)
+rescored those 16 candidates using their child keys before opening
+one path. This raised complete answers at the right address to
+10.72%. Scoring those same 16 finalists on child keys alone
+reached 11.19%. Both required the initial full scan.
+
+[F412](llm-fundamentals/00412-subword-packetbeam/README.md)
+replaced the dense shortlist search with a bounded tree walk.
+At 382 comparisons it gave 2,905 correct answers at the right
+address, versus 571 for chronological grouping. That reached just
+41.35% of the dense count of 7,026 and failed the 50% target.
+At 1,182 comparisons it reached 69.83%, exceeding the 512-comparison
+budget.
+
+For aligned verbatim quotes, a simple control was far stronger.
+At the same 192 payload bytes, storing six literal prefix IDs
+and the eight answer IDs for each of eight positions gave 99.97%
+locally in F398 and 94.09% across the bank in F405. That control
+knows which fields the query will ask about. It cannot recover every
+other word. Learned memory still has to earn its cost on queries
+where the wording changes.
+
+### Did an internal vocabulary appear?
+
+**Related words share useful patterns.** In [F331](llm-fundamentals/00331-subword-neighborhood/README.md),
+sets of 16 discrete IDs taking 18 bytes picked a related passage
+from eight choices 35.27% of the time on 32 fresh words. Exact
+matches to the query word were excluded. Simple counts got
+27.21%, chance 12.5%. A different dictionary reached 41.41%
+using vector similarity but just 15.45% matching its IDs.
+Comparing vectors and matching literal IDs can lead to different
+conclusions about the same vocabulary.
+
+**The clearest grouping was in a separate search projection.**
+Put each word into the same 768 contexts and average the resulting
+keys. With no group labels during representation training, nearest
+neighbors across word sets matched the intended group for 38/64
+nouns, 30/64 verbs and 45/64 adjectives. Stored messages scored
+20, 18 and 23. Chance averaged eight. These are familiar words in
+many controlled contexts. Single occurrences are much harder. See
+[F353](llm-fundamentals/00353-subword-placement/README.md) and
+[F358](llm-fundamentals/00358-subword-actions/README.md).
+
+**A related topic is insufficient for a fact.** With both names in fixed positions,
+a matcher picked 768 of 768 correct transfers when name order carried the answer and
+zero of 768 when the same event required reversing the mentions.
+Every sentence decoded exactly. Even an explicitly trained matcher
+struggled to reverse unfamiliar verbs. See [F377](llm-fundamentals/00377-subword-handoff/README.md)
+and [F378](llm-fundamentals/00378-subword-seller/README.md).
+This is evidence for grouping, with a clear counterexample to
+general role understanding. No test demonstrated an independent
+vocabulary of reusable concepts.
+
+### What would justify the next step?
+
+**Start with a moving index of immutable records.** Write exact
+64-subword passages and four-bit search keys. Keep the most recent
+passages in a small searchable buffer. Seal complete groups into
+trees. Track how much time goes into building, merging and querying
+them. Spend a fixed total number of comparisons across the trees.
+Preserve repeated occurrences and their times.
+
+1. Reproduce [F389](llm-fundamentals/00389-subword-streambank/README.md)
+   with full rebuilds and full keys, then change only key precision.
+   Require the lower bound on retained prediction gain to exceed 80%
+   at each gap and check missing-source loss separately.
+2. Change only index maintenance. Freeze the writer and compare
+   incremental updates with rebuilding at every wave. Charge all
+   work, including compaction, querying, candidate checks and fallback
+   reads. Include exact local context and literal search at the same
+   total time, and count bytes during a merge.
+3. Only after that works, replace the writer once. Compare saved
+   keys, a fitted query map and rebuilding from exact text. Test
+   exact quotes, edited names, changed wording and ordinary loss
+   separately. Include times when there is nothing useful to retrieve.
+
+For a fixed beam in one balanced tree, the number of nodes visited
+per query grows logarithmically with bank size. A reader may still
+spend most of its time maintaining the index or running two language
+model predictions. We have no end-to-end speed result for this
+proposed system.
+
+All confidence intervals here describe variation on the indicated
+open examples. Reusing panels to choose later tests, running one
+training stream in many comparisons and checking multiple outcomes
+limit generalization. The study does not settle performance across
+seeds, large vocabularies, real-time continual learning or other
+domains.
 
 ## Experiments
+
+The six-hour follow-up covered F324–F414. Of 91 registered studies,
+46 passed their primary test, 39 were negative and five inconclusive.
+[F372](llm-fundamentals/00372-subword-binding/README.md) stopped at
+setup when two of 4,608 child reads failed an exactness requirement.
+These counts include frozen probes and reanalyses. They are neither
+independent replications nor 91 model training runs.
+
+Use the [offline register](/home/user/data/research/2026-12-30-tree/reports.html)
+to filter by topic or decision. Open each report for the plan,
+controls, source code, exact comparison and limitations. The
+[guide source](llm-fundamentals/dev/tree_memory_browser/README.md)
+explains how to rebuild it from the archived data. The package includes
+the guide, a TSV, [tagged source](/home/user/data/research/2026-12-30-tree/sources.zip),
+source hashes, test logs and audit logs. The 521 Python files include
+the code named in each setup, the scripts in each tagged Makefile and
+their local imports. All 91 unit test targets also ran from an extracted
+copy of the source. Models, raw arrays and the runtime are separate.
+
+The [F333](llm-fundamentals/00333-subword-wordindex/README.md) recount
+now handles empty subgroups. [F342](llm-fundamentals/00342-subword-resume/README.md)
+separates two diagnostic fields. [F345](llm-fundamentals/00345-subword-twoside/README.md)
+disambiguates two voting functions. [F381](llm-fundamentals/00381-subword-traverse/README.md)
+separates raw logits from accumulated scores. [F411](llm-fundamentals/00411-subword-pairpractice/README.md)
+checks the ordering data through two parent manifests. These repairs
+left training and measured results unchanged. The [F400 report](llm-fundamentals/00400-subword-backtrack/README.md)
+uses the corrected overlap count at tag `exp/00400-r1`.
+Tag `exp/00411-r1` clarifies which earlier measurements the preflight
+in F411 reproduced.
 
 * [F325](llm-fundamentals/00325-subword-suffix/README.md) · Protecting 96 recent positions left 108/384 paired wins versus 116 for Recent and 329 with the cue supplied. Ordinary cost rose 0.006 bits.
 

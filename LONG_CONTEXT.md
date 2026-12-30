@@ -2,6 +2,10 @@
 
 **29 December 2026** · [Research handoff](REUSABLE_PREDICTORS.md#where-to-resume) · [Our text experiments](TOOLBOX.md#causal-block-summaries-and-crossed-channels)
 
+[30 December · Tree memory study](TREE_MEMORY_STUDY.md) ·
+[Storage comparison](/home/user/data/research/2026-12-30-tree/storage.html)
+· [Reading across updates](/home/user/data/research/2026-12-30-tree/versions.html#second)
+
 [Test a new attention algorithm offline](ATTENTION_REPLAY.md) using real saved queries.
 
 **The important distinction is between accepting a long prompt and using its details.**

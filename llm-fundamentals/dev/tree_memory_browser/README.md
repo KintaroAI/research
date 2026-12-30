@@ -122,18 +122,24 @@ cp "$D/llm-fundamentals/exp_00368/001_attachments/examples.html" "$P/attachments
 ## Tagged study index and CPU verification
 
 Use the project's Python environment with markdown-it-py. Pass a list
-of finished experiment numbers. For example, to include F324 through
-F365 plus six other completed experiments, run the following in Bash.
+of finished experiment numbers. For the full F324 through F414
+study, run the following in Bash.
 Choose a new directory for the verification logs. The test does not
-fit a model. The cache holds the open TinyStories shards used by the
-original measurements. The F372 audit checks its blocked setup.
+fit a model. The F372 audit checks its blocked setup. Supply the
+original TinyStories JSON directory under
+`llm-fundamentals/dev/data/tinystories/TinyStories_all_data` as well
+as the F146 byte cache. Some audits verify the JSON files directly.
+Set `CACHE` to the absolute cache path. To recreate the cache from
+here, run `../venv/bin/python -B ../story_corpus.py "$CACHE"` as in
+[F257](../../00257-subword-corpus/README.md#reproduce).
 
 ```sh
-numbers=({324..365} 368 369 370 371 372 375)
+numbers=({324..414})
+LAST=414
 ../venv/bin/python -B reports.py "$D" "$P" "${numbers[@]}"
 NODE_PATH="$HOME/node_modules" node qa-reports.js "$P/reports.html"
-../venv/bin/python -B overview.py "$P"
 ../venv/bin/python -B recheck.py "$D" "$CACHE" "$LOGS" "${numbers[@]}"
+CHECK_LOGS="$LOGS"
 ```
 
 The HTML file contains every included plan and report. Cross-links
@@ -238,13 +244,43 @@ This compares the code hashes in each setup with the Git objects at the
 corresponding tag. It checks the registered plan and specification, current
 Makefile and report, the recorded result digest and the recheck status.
 The resulting checks.zip includes those source hashes and the test and
-audit logs. The outer package includes all the pages and the TSV. Open
-index.html after unpacking. The data, models and Python environment
-remain separate.
+audit logs. The outer package includes all the pages, the TSV and a
+sources.zip with the tagged study files. Open index.html after unpacking.
+The data, models and Python environment remain separate. After extraction,
+`python3 check_release.py` checks every registered result reference,
+source pin, plan and file checksum without a repository checkout or
+third-party packages. This checks internal consistency. Compare the
+listed commits with the remote tags to establish the source revision.
+
+For each study, the source packer starts with the original module hashes
+and the Python commands in its tagged Makefile. It adds local Python
+imports recursively, includes the registered plan and report and refuses
+to combine conflicting versions of a shared file. To check the extracted
+source, unzip sources.zip into an empty directory and run the following
+from there with the original Python environment active.
+
+```sh
+sha256sum -c SHA256SUMS
+for dir in llm-fundamentals/[0-9]*-subword-*; do
+    make --no-print-directory -C "$dir" test PYTHON="$(command -v python)" || exit 1
+done
+```
+
+These are local unit tests. For an independent CPU audit, use
+the same environment and supply the archived data, F146 cache
+and raw JSON directory described above. For example, from the
+extracted source directory with the environment active, run
+
+```sh
+DATA="$HOME/data/research/llm-fundamentals"
+make -C llm-fundamentals/00414-subword-indexbits audit \
+    PYTHON="$(command -v python)" CACHE="$CACHE" DATA="$DATA" \
+    OUT="$DATA/exp_00414/001_indexbits"
+```
 
 ## Reading messages after a writer update
 
-Use F257, F396 and F403. The browser recounts the lost and repaired
+Use F257, F396, F403 and F411. The browser recounts the lost and repaired
 records from every saved read. Switch between archive and fresh
 examples for all 2,048 passages. Rebuild the overview after
 generating the new page.
@@ -282,3 +318,21 @@ each precision. The query filter changes the examples alone.
 NODE_PATH="$HOME/node_modules" node qa-storage.js "$P/storage.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Read the study as a whole
+
+After building all the pages and the complete F324–F414 register,
+render the findings directly from the repository study. The builder
+resolves each experiment link through the checked TSV. The browser
+test checks the citations, small-screen layout and links to the
+offline register. Rebuild the landing page last.
+
+```sh
+../venv/bin/python -B findings.py "$P"
+NODE_PATH="$HOME/node_modules" node qa-findings.js "$P/findings.html"
+../venv/bin/python -B overview.py "$P"
+```
+
+Then use the [package instructions](#verify-tagged-code-and-make-the-offline-package).
+F333, F342, F345, F381 and F411 also include the separate CPU
+recount files in their tagged Makefiles.

@@ -30,9 +30,10 @@ async function verify(){
   if(await tab.isVisible('#two')){
    await tab.click('#two');
    assert.equal(await tab.locator('#readers .block').count(),5);
-   for(const n of ['Latest','First']){
+   for(const n of ['Latest','First','Pair']){
     await tab.getByRole('button',{name:n,exact:true}).click();
-    const expected=await tab.evaluate(k=>D.methods[k].read.old.lost,n);
+    const expected={Latest:199,First:19,Pair:15}[n];
+    assert.equal(await tab.evaluate(k=>D.methods[k].read.old.lost,n),expected);
     await tab.selectOption('#filter','lost');
     assert.equal(await count(),expected?'1 of '+expected:'No matching records');
    }

@@ -8,6 +8,7 @@ from site_core import HERE,checked,experiment,layout,read,require
 F257='3b37f8b44f39fb6dbdca7bf8cd12cef60cc5f3bc0d63ba89aa79bff6596d971b'
 F396='4fd69201b3e249bc7c80782684fd888720c8a05d498fedc85eb699ee24438788'
 F403='2d1759da8a0c42eab8db60504d809121a9d92fa22af59f93fba0308906e71a5e'
+F411='0400babbae207f79c61962cbd438fbe2cc3ee12f9afad6498164200e7b9f5f0f'
 N=2048
 
 
@@ -54,11 +55,13 @@ def collect(root,with_second):
         stage=experiment(root,403,'generations',F403)
         require(stage[2]['f396']==F396,'Wrong first update')
         ref=dict(old=initial['old'],middle=initial['new'],new=initial['new'])
-        for name in ['Latest','First']:
-            a=load_arrays(stage,name)
+        pair=experiment(root,411,'pairpractice',F411)
+        require(pair[2]['f403']==F403 and pair[2]['f396']==F396,'Wrong comparison')
+        for name,study in [('Latest',stage),('First',stage),('Pair',pair)]:
+            a=load_arrays(study,name)
             for k in ['ids','oldwire']:np.testing.assert_array_equal(a[k],initial[k])
             np.testing.assert_array_equal(a['middlewire'],initial['wire'])
-            methods[name]=card(a,ref,stage[1]['results'][name],('old','middle','new'))
+            methods[name]=card(a,ref,study[1]['results'][name],('old','middle','new'))
     return dict(vocab=vocab,ids=ids.tolist(),methods=methods,second=with_second)
 
 

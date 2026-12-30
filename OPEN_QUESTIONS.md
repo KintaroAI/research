@@ -1212,12 +1212,38 @@ word two senses. Keep the alternative actors balanced and check
 both fresh and frozen readouts. Include [word counts](llm-fundamentals/00315-subword-countwords/README.md)
 on the category test.
 
+[F377](llm-fundamentals/00377-subword-handoff/README.md) found a
+reversal failure even when every word was recovered. With the
+same name positions, it got 768/768 matched orders and 0/768 inverse
+orders. [F378](llm-fundamentals/00378-subword-seller/README.md)
+left transfer to unfamiliar verbs open. Test exact text and learned
+representations on the same balanced actors and held-out grammar.
+
 ## How long does preserving a reader last?
 
-**30 December 2026.** [F322](llm-fundamentals/00322-subword-backread/README.md)
-Keep real recordings from each of several model versions and check them separately at every depth. Test whether practicing only the immediately preceding writer leaves still older messages readable.
+**30 December 2026.** [F403](llm-fundamentals/00403-subword-generations/README.md)
+found that practicing with the latest writer alone broke 199
+previously correct original reads. Keeping the first broke 19.
+[F411](llm-fundamentals/00411-subword-pairpractice/README.md)
+broke 15 with two frozen writers. How well does one early writer
+or a bounded set cover many changes and a shift in domain?
+Measure [search drift](llm-fundamentals/00406-subword-keydrift/README.md)
+and total writer storage alongside every archive's exact read rate.
 
 ## When should a query reach beyond a protected suffix?
 
-**30 December 2026.** [F323](llm-fundamentals/00323-subword-deploy/README.md)
-Keep a recent exact suffix. Spend the remaining positions on a local block or a remotely selected block. Balance the cue locations, include examples that need no remote read and charge the search against the same time and storage budget. Require useful changes on both ordinary loss and edited names.
+**30 December 2026.** [F413](llm-fundamentals/00413-subword-freshnames/README.md)
+preserved all 59 recent wins and reached 82/192 with the older view
+available. It needed 1,368 logical reader positions versus 160.
+How much of that gain survives at matched elapsed time? Compare exact
+overlap lookup, learned search and a recent-only reader. Use ordinary
+text and fresh names with near, distant and absent cues.
+
+## Can compact search pay for maintenance?
+
+**30 December 2026.** [F414](llm-fundamentals/00414-subword-indexbits/README.md)
+saved 63.18% of serialized bytes with exact passages and a four-bit
+index on a fixed bank. [F389](llm-fundamentals/00389-subword-streambank/README.md)
+identified rebuild time as a separate bottleneck. Start from the
+[rolling comparison](TREE_MEMORY_STUDY.md#what-would-justify-the-next-step)
+before changing how the index is maintained.

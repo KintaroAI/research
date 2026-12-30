@@ -12,12 +12,29 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F411](llm-fundamentals/00411-subword-pairpractice/README.md) · Practicing with both writers preserved 1,942 original, 1,931 intermediate and 1,943 fresh records of 2,048 each. It broke 15 previously correct original reads.
+**30 December · [Tree memory study complete](TREE_MEMORY_STUDY.md) ·
+[Browse results](/home/user/data/research/2026-12-30-tree/index.html)**
 
-Check archived data and finalize the offline findings. Then test four-bit keys and exact passages in a rolling bank at equal total cost.
+* [F414](llm-fundamentals/00414-subword-indexbits/README.md) kept exact
+  text, rounded search keys and internal summaries to four bits and
+  saved 63.18% of index and text bytes. It passed the 80% prediction
+  benefit test on fixed banks. Speed remains unmeasured.
+* [F388](llm-fundamentals/00388-subword-transferread/README.md)
+  raised exact ordering of touching pieces from 37.34% to 61.22%
+  with hidden prediction. It barely helped when words were missing.
+* [F411](llm-fundamentals/00411-subword-pairpractice/README.md)
+  preserved 1,942 original and 1,931 intermediate reads of 2,048 each
+  by splitting current examples between two frozen writers.
+  [F406](llm-fundamentals/00406-subword-keydrift/README.md) shows why
+  the old search index needs its own check.
 
-Keep the closed exam sealed. Count positions and bits separately.
+**Next test** · Repeat [F389](llm-fundamentals/00389-subword-streambank/README.md)
+on the rolling bank with full versus four-bit keys, preserving
+the same words and reader. Then change only how the index is built.
+Charge writes, refresh, query, both reader views and bytes. Compare
+literal search and recent text at matched time. See the
+[decision gates](TREE_MEMORY_STUDY.md#what-would-justify-the-next-step).
+Keep the closed exam sealed. No study is running.
 
 ## Earlier subword results
 
@@ -37,12 +54,12 @@ Keep the closed exam sealed. Count positions and bits separately.
   full text. Searching for two gave 146 and hurt ordinary loss. Providing
   the location gave 414. Even exact text at the searched locations gave 149.
 
-**F323 follow-up** · Preserve a recent suffix and spend the remaining reader
-positions on either the next local block or an older exact block selected
-by a compact address. Start with the frozen F258 reader and [F323 controls](llm-fundamentals/tasks/00311-subword-deploy.md).
-Balance clue locations on fresh open stories, include cases without
-useful remote evidence, measure both edited names and ordinary loss and
-count time, keys and payload. Keep the closed exam sealed.
+**F323 follow-up completed.** [F325](llm-fundamentals/00325-subword-suffix/README.md)
+lost at equal final context length. [F413](llm-fundamentals/00413-subword-freshnames/README.md)
+kept the recent view alongside retrieved evidence and reached 82/192
+versus 59 for recent alone. It used 1,368 logical reader positions
+against 160. The difference from literal search at 75/192 remains
+uncertain.
 
 ## Context for the subword study
 

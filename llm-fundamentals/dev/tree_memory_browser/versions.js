@@ -5,10 +5,11 @@ const details={
  Both:'Both trains the live reader and writer on copying and two scales of forecasts. Every earlier record becomes unreadable in full, even though the fresh messages look healthy.',
  Fixed:'Fixed keeps the original tree unchanged and trains the forecast heads. All original reads survive, including the original errors.',
  Latest:'Latest starts from Practice and uses a snapshot of Practice to generate new exercises. Can the reader still recover messages from the original writer?',
+ Pair:'Pair starts from Practice. The original and latest writers each encode half the current batch. This keeps one extra reading exercise per example.',
  First:'First starts from Practice but keeps using the original writer to generate exercises. Does that protect records written between the two updates?'
 };
 let second=false,choice='Practice',rows=[],pos=0;
-const items=()=>second?['Latest','First']:['Practice','Both','Fixed'];
+const items=()=>second?['Latest','First','Pair']:['Practice','Both','Fixed'];
 const base=()=>D.methods[second?'Practice':'Fixed'].read.old;
 const model=()=>D.methods[choice];
 const fmt=n=>(100*n).toFixed(2)+'%';
