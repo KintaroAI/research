@@ -2359,6 +2359,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F356] will Test the word groups inside two more layers of recursive summarization.
 
+[F358] will Test F353 word grouping on held-out passages with new verb and adjective markers.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4609,7 +4611,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1001 numbered reports**. The 456 recent records include replications,
+As of 2026-12-30 the toolbox links all **1002 numbered reports**. The 457 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4617,7 +4619,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 358 | [F22]–[F357] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 359 | [F22]–[F358] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5141,6 +5143,7 @@ Run `./research check` after editing.
 [F355]: llm-fundamentals/00355-subword-hidden/README.md
 [F356]: llm-fundamentals/00356-subword-carriage/README.md
 [F357]: llm-fundamentals/00357-subword-bitdepth/README.md
+[F358]: llm-fundamentals/00358-subword-actions/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

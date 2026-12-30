@@ -1,0 +1,77 @@
+{
+  "id": "subword-actions",
+  "plan": "llm-fundamentals/tasks/00346-subword-actions.md",
+  "plan_sha256": "e4b8755ed00b100f3b7f43fcd109b079064dec82dfb6014cd9c980ab1497d52e",
+  "setup": "Match 64 verbs and 64 adjectives over separate banks of natural and shared contexts. Compare F353 Paired keys with storage, copying, displaced training, masked and lexical controls.",
+  "claim": "Does F353 word grouping survive on both action and property vocabularies, and what remains in single occurrences?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "words",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "All 128 distinct markers are outside earlier noun lists and have documented training exposure."
+    },
+    {
+      "metric": "errors",
+      "group": "natural",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Check all 24 occurrences per word, positions, source and canonical separation."
+    },
+    {
+      "metric": "errors",
+      "group": "novel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 98304,
+      "reason": "Exclude natural, masked and matched training repeats."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "edits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 98304,
+      "reason": "Guarantee single-slot edits and the same 768 frames per word in each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce F353 noun baselines and the earlier F350 and F351 scoring controls."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Detect destroyed structure, validate a known case and account for ties."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "rounds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Guarantee one distinct passage per word per natural round with each marker position balanced."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Validate all purity, coverage, restoration and threshold decisions."
+    }
+  ]
+}
