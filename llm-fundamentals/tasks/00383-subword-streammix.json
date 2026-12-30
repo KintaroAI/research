@@ -1,0 +1,93 @@
+{
+  "id": "subword-streammix",
+  "plan": "llm-fundamentals/tasks/00383-subword-streammix.md",
+  "plan_sha256": "debf257864456d2de0298bf8b5e7059c7b0d5b7cf7a93aae081d95e5b2e9eb06",
+  "setup": "Apply fixed Tree and Rare two-view policies to F389 by story at each hidden interruption length.",
+  "claim": "Does Tree Soft beat Rare Soft on present trials and lose at most 0.001 bits when missing at each gap?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Pin verified F389 and F392 outputs and implementation."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Reconstruct each active story across three isolated rotations."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 18,
+      "reason": "Verify the live banks, questions and address maps by wave."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11520,
+      "reason": "Identify exactly one present and one missing trial per story and gap."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Reproduce F392 means for both retrievers and three rules."
+    },
+    {
+      "metric": "errors",
+      "group": "hard",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1474560,
+      "reason": "Hard must exactly match the original reader for all 32 targets on both searches."
+    },
+    {
+      "metric": "errors",
+      "group": "normalization",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check probability mass, identical views and posterior consistency."
+    },
+    {
+      "metric": "errors",
+      "group": "causality",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Later outcomes cannot affect current weights or previous scores."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "positions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Recount each retriever's F389 logical reader costs."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exercise point thresholds and interval limits for both questions."
+    }
+  ]
+}

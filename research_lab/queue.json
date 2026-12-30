@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-streammix",
+    "track": "integration",
+    "title": "Does Tree Soft beat Rare Soft on present trials and lose at most 0.001 bits when missing at each gap?",
+    "hypothesis": "Test the two-view prediction rule on moving memory with three unknown gaps and a matched literal retriever.",
+    "test": "Apply fixed Tree and Rare two-view policies to F389 by story at each hidden interruption length.",
+    "prerequisite": "Reproduce F389 decisions, replay F391 mixtures and validate every prefix likelihood.",
+    "stop": "Beat Rare Soft on present trials and stay within .001 bits when missing at each gap with paired bounds.",
+    "cost": "CPU replay of verified F389 scores.",
+    "evidence": [
+      "F389",
+      "F391",
+      "F392"
+    ]
+  },
+  {
     "id": "subword-gaptransfer",
     "track": "integration",
     "title": "Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces?",

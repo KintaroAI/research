@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F395](llm-fundamentals/00395-subword-streammix/README.md) · Does Tree Soft beat Rare Soft on present trials and lose at most 0.001 bits when missing at each gap?
+
 [F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
