@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F435](llm-fundamentals/00435-recsa-length/README.md) · Does a longer context during ordinary language training improve the interrupted story test?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F428](llm-fundamentals/00428-subword-peer/README.md) · Two TinyStories listeners, 48,421 updates each. Changing writers cost 1.55 and 1.46 bits per target frozen. Fitting six adapters cut peer penalties to .0063 and .0170. One upper bound reached .0223.
 

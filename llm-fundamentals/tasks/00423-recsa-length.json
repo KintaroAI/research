@@ -1,0 +1,61 @@
+{
+  "id": "recsa-length",
+  "plan": "llm-fundamentals/tasks/00423-recsa-length.md",
+  "plan_sha256": "e2b9e9c0b0be2b66b1cb5fd15eada2b9a3301067c135fb791e359f106c221e25",
+  "setup": "Match 67 million targets per arm and vary the context boundary at 1,024 or 4,096 in Dense and Learned.",
+  "claim": "Does a longer context during ordinary language training improve the interrupted story test?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check all upstream stages and both backbone states."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "matched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Verify identical inputs and targets and learning rates."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Reproduce F431 answers in both placements and the base panel."
+    },
+    {
+      "metric": "errors",
+      "group": "steps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test future isolation, nonzero gradients and frozen parameters."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "validation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify target coverage and analytic costs."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify paired uncertainty and joint criteria."
+    }
+  ]
+}

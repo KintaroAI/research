@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F435] will train on identical sets of 67 million targets at two sequence lengths to test recovery after interruptions.
+
 [F433] will recompute the backward pass on the fused forward paths to reduce the cost of long-context training.
 
 [F431] will compare placing identical stories before or between the edited name and its later use.
@@ -4766,7 +4768,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1078 numbered reports**. The 533 recent records include replications,
+As of 2026-12-30 the toolbox links all **1079 numbered reports**. The 534 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4774,7 +4776,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 435 | [F22]–[F434] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 436 | [F22]–[F435] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5375,6 +5377,7 @@ Run `./research check` after editing.
 [F432]: llm-fundamentals/00432-subword-neighbor/README.md
 [F433]: llm-fundamentals/00433-recsa-backward/README.md
 [F434]: llm-fundamentals/00434-subword-lexmap/README.md
+[F435]: llm-fundamentals/00435-recsa-length/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

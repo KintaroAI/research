@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-length",
+    "track": "integration",
+    "title": "Does a longer context during ordinary language training improve the interrupted story test?",
+    "hypothesis": "Train on identical sets of 67 million targets at two sequence lengths to test recovery after interruptions.",
+    "test": "Match 67 million targets per arm and vary the context boundary at 1,024 or 4,096 in Dense and Learned.",
+    "prerequisite": "Reproduce F431, validate the F433 backward pass, check update identity and input isolation.",
+    "stop": "Restore 32 of 128 gap edits with at least ten extra over matched short training and preserve local use.",
+    "cost": "Four continuations of 16,384 steps each on GPU 0.",
+    "evidence": [
+      "F433",
+      "F431",
+      "F420"
+    ]
+  },
+  {
     "id": "subword-lexmap",
     "track": "integration",
     "title": "A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows.",

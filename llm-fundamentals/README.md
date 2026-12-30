@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 435 experiments listed. [F00428](00428-subword-peer/README.md). Changing the summary writer without adapting added 1.5498 and 1.4627 bits per subword. After fitting new adapters the penalties fell to .0063 and .0170. The latter upper bound exceeded .02.
+**State (2026-12-30)** · 436 experiments listed. [F00428](00428-subword-peer/README.md). Changing the summary writer without adapting added 1.5498 and 1.4627 bits per subword. After fitting new adapters the penalties fell to .0063 and .0170. The latter upper bound exceeded .02.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -609,6 +609,7 @@ pip install torch numpy
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Planned | Does checking chronological neighbors on uncertain matches improve the next 32 subwords? |
 | [00433-recsa-backward](./00433-recsa-backward/) | Planned | Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory? |
 | [00434-subword-lexmap](./00434-subword-lexmap/) | Planned | A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows. |
+| [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
