@@ -2234,7 +2234,10 @@ synopses pushed hard matching to 67.29% versus trigrams at 61.04%.
 New roots recovered 0.58% of IDs, old ones 14.41% in the updated
 reader. Even shifted training destroyed detail.
 
-[F285] will test paraphrased objects and reversed actor roles on a balanced grid of explicit events.
+[F285] **Cross the noun and the relation.** Offer a wrong object,
+a reversed transfer and both. Reverse the order of mentions independently.
+Synopsis matched the object 80.44% of the time but the roles only
+49.87%. Test the detail reader separately from similarity.
 
 [F286] will test whether 4096-way symbols preserve learned semantic search.
 

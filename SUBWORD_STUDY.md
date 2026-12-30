@@ -95,3 +95,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F295](llm-fundamentals/00295-subword-rowrepair/README.md) · Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68.
 
 * [F284](llm-fundamentals/00284-subword-adapt/README.md) · The adapted Synopsis key passed at 67.29%, but its reader recovered 0.58% of new and 14.41% of old text. Next scored 56.64% on hard pairs.
+
+* [F285](llm-fundamentals/00285-subword-handoff/README.md) · F284 Synopsis paired related nouns at 80.44% and reversed roles at chance. F284 Next also matched nouns at 81.21%.

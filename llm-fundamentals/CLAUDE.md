@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00284 · Synopsis keys reached 67.29% versus 61.04% for trigrams. Reading its own new roots fell to 0.58% and old roots to 14.41%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00285 · The F284 Synopsis key matched the object 80.44% of the time but chose the correct direction of transfer 49.87% of the time. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -372,6 +372,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F295](00295-subword-rowrepair/README.md) separates row length and direction changes on the two sides of a tied text table.
 
 [F284](00284-subword-adapt/README.md) tests both directions of compatibility between old and updated writers and readers.
+
+[F285](00285-subword-handoff/README.md) separates recognizing the object from identifying who gave it to whom.
 
 ## Build & Test Commands
 
