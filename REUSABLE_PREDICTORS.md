@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F385](llm-fundamentals/00385-subword-fusion/README.md) · Can fixed equal fusion beat the stronger of TF-IDF and Paired keys for nouns hidden in unfamiliar contexts?
-
-[F384](llm-fundamentals/00384-subword-switchboard/README.md) · A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs.
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F379](llm-fundamentals/00379-subword-arrange/README.md) · A reader trained to order pairs of frozen messages reached 17.64% exact with 16 subwords missing at each join, versus 13.31% judging each separately. The original local predictor still won on touching pieces.
+[F383](llm-fundamentals/00383-subword-finalists/README.md) · Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%.
 
-Test whether local path scores can indicate when to switch from a neighbor forecast to an ordering readout on the same stored messages.
+Check retrieval on a new open shard at a matched reader budget. Keep the closed exam sealed.
 
 Open work in `/tmp/tree2-1230`
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F383](llm-fundamentals/00383-subword-finalists/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F384](llm-fundamentals/00384-subword-switchboard/README.md)
+[F385](llm-fundamentals/00385-subword-fusion/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2599,7 +2599,7 @@ per target than the selected two read via Eight.
 
 [F381] will test whether a closed 128-ID message can steer three binary decisions and return the eight IDs after a known phrase.
 
-[F383] will compare one, two and four candidate checks and examine sensitivity to which earlier questions fit the admission rule.
+[F383] checked two passages rather than four before reading one or neither. This saved .01192 bits per ID with a source, against .01272 for four, with 41.92% fewer reader positions.
 
 ### Offline attention replay
 

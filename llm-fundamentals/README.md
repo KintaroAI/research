@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 386 experiments listed. [F00379](00379-subword-arrange/README.md). Comparing pairs of frozen messages recovered 1,445/8,192 complete four-piece orders at gap 16. Stage alone got 13.31% and the original predictor 6.18%.
+**State (2026-12-30)** · 386 experiments listed. [F00383](00383-subword-finalists/README.md). Two reader checks saved .01192 bits per ID versus .01272 with four. This retained 93.75% of the improvement while cutting logical reader positions 41.92%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -557,7 +557,7 @@ pip install torch numpy
 | [00380-subword-accept](./00380-subword-accept/) | Negative | Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities. |
 | [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
 | [00382-subword-alias](./00382-subword-alias/) | Negative | With the words hidden, four contexts produced 31.77% verb and 28.65% adjective classification. Combining them located 8.99% of 64 new instructions. TF-IDF reached 9.84%. |
-| [00383-subword-finalists](./00383-subword-finalists/) | Planned | Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work? |
+| [00383-subword-finalists](./00383-subword-finalists/) | Passed | Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%. |
 | [00384-subword-switchboard](./00384-subword-switchboard/) | Planned | A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs. |
 | [00385-subword-fusion](./00385-subword-fusion/) | Planned | Can fixed equal fusion beat the stronger of TF-IDF and Paired keys for nouns hidden in unfamiliar contexts? |
 

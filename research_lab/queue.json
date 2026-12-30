@@ -31,21 +31,6 @@
     ]
   },
   {
-    "id": "subword-finalists",
-    "track": "integration",
-    "title": "Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work?",
-    "hypothesis": "Compare one, two and four candidate checks and examine sensitivity to which earlier questions fit the admission rule.",
-    "test": "Keep F376 retrieval fixed. Use a frozen reader on one, two or four candidates. Fit F380 acceptance rules on earlier stories and vary the calibration split.",
-    "prerequisite": "Require replay of F380, exact rankings, scores and counts.",
-    "stop": "Keep 85% of the gain and save 40% of reader positions. Limit missing-source harm.",
-    "cost": "Reprice existing finalists and test changes to calibration on the same stories.",
-    "evidence": [
-      "F380",
-      "F376",
-      "F370"
-    ]
-  },
-  {
     "id": "subword-traverse",
     "track": "integration",
     "title": "Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path?",

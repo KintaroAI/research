@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00379 · Comparing pairs of frozen messages recovered 1,445/8,192 complete four-piece orders at gap 16. Stage alone got 13.31% and the original predictor 6.18%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00383 · Two reader checks saved .01192 bits per ID versus .01272 with four. This retained 93.75% of the improvement while cutting logical reader positions 41.92%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -554,6 +554,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F382](00382-subword-alias/README.md) Run make test preflight, run and verify. Check reassignment and compare per-axis scores and conditional word intervals before interpreting a two-key lookup.
 
 [F379](00379-subword-arrange/README.md) Run make test preflight, run and verify. Keep the writer fixed. Compare story stage, pair terms, keys from another story and randomly assigned orders.
+
+[F383](00383-subword-finalists/README.md) Use make test preflight, run and verify. Reproduce F380 controls and compare equal queries with calibrated acceptance, varying only the number priced.
 
 ## Build & Test Commands
 
