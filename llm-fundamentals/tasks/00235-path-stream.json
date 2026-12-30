@@ -1,0 +1,85 @@
+{
+  "id": "path-stream",
+  "plan": "llm-fundamentals/tasks/00235-path-stream.md",
+  "plan_sha256": "f3a6b54eb4724de9574f238023b25a0c5c2df654fb342411ca7888296def838b",
+  "setup": "Compare single-byte FP32 graph readers for Dense, Recent and Key4. Use one matched page reduction kernel and retain a searchable final-layer archive.",
+  "claim": "Can a streaming reader follow four paths online?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Every live page and retired child has the right interval and mean."
+    },
+    {
+      "metric": "errors",
+      "group": "cache",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Active slots and merge counts follow F232."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 2,
+      "reason": "Later content must leave predictions unchanged."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "The edit must affect a visible position."
+    },
+    {
+      "metric": "min",
+      "group": "opening",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Synthetic reads are sensitive to searching."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 8,
+      "reason": "Check pooled and opened reads against direct FP64 outputs."
+    },
+    {
+      "metric": "max",
+      "group": "fixed",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Dense and Recent streaming need to reproduce parallel logits."
+    },
+    {
+      "metric": "max",
+      "group": "exception",
+      "op": "<=",
+      "limit": 8,
+      "min_count": 2,
+      "reason": "At least 99.9 percent of Key4 positions match parallel logits within 0.001."
+    },
+    {
+      "metric": "max",
+      "group": "loss",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 6,
+      "reason": "Check average loss across the pilot passage."
+    }
+  ]
+}

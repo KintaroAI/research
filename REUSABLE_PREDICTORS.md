@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F247](llm-fundamentals/00247-path-stream/README.md) · Can a streaming reader follow four paths online?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F243](llm-fundamentals/00243-path-gate/README.md) · At 10% of eligible head queries on text and 21% on names, Peak won 106 and 104 pairs. It retained 42% and 34% of the ordinary fidelity gain.
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 247 experiments listed. [F00243](00243-path-gate/README.md). Gating search on a strong pooled key retained most of the name improvement and less than half the gain in ordinary distribution fidelity.
+**State (2026-12-29)** · 248 experiments listed. [F00243](00243-path-gate/README.md). Gating search on a strong pooled key retained most of the name improvement and less than half the gain in ordinary distribution fidelity.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -419,6 +419,7 @@ pip install torch numpy
 | [00244-path-precision](./00244-path-precision/) | Planned | Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense? |
 | [00245-path-combined](./00245-path-combined/) | Planned | Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense? |
 | [00246-path-coarse](./00246-path-coarse/) | Planned | Can Key4 keep paired recall and beat both controls after adding two initial averaging levels? |
+| [00247-path-stream](./00247-path-stream/) | Planned | Can a streaming reader follow four paths online? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
