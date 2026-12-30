@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00275 · Shared stems solved 98.37% of ordinary synopsis searches. Only 56 of 64 required hard groups remained. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00278 · Six shards gave 128 hard episodes. Character trigrams won 61.04% against a rival tied on shared content stems. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -340,6 +340,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F273](00273-subword-future/README.md) tests whether a frozen message predicting ordinary continuation improves retrieval across words.
 
 [F275](00275-subword-synopsis/README.md) builds source retrieval questions with matched lexical rivals.
+
+[F278](00278-subword-expanded/README.md) expands the open synopsis benchmark without relaxing its controls.
 
 ## Build & Test Commands
 

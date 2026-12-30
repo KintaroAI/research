@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 282 experiments listed. [F00275](00275-subword-synopsis/README.md). Shared stems solved 98.37% of ordinary synopsis searches. Only 56 of 64 required hard groups remained.
+**State (2026-12-30)** · 282 experiments listed. [F00278](00278-subword-expanded/README.md). Six shards gave 128 hard episodes. Character trigrams won 61.04% against a rival tied on shared content stems.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -450,7 +450,7 @@ pip install torch numpy
 | [00275-subword-synopsis](./00275-subword-synopsis/) | Insufficient sample | Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs. |
 | [00276-subword-open](./00276-subword-open/) | Planned | Does expanding a 64-ID message improve retrieval against equally overlapping alternatives? |
 | [00277-subword-contrast](./00277-subword-contrast/) | Planned | Does contrast between adjacent spans improve natural word-family search? |
-| [00278-subword-expanded](./00278-subword-expanded/) | Planned | Can six open shards provide at least 64 episodes with mutually tied content-stem rivals? |
+| [00278-subword-expanded](./00278-subword-expanded/) | Qualified | The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes. |
 | [00279-subword-depth](./00279-subword-depth/) | Planned | Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans? |
 | [00280-subword-trits](./00280-subword-trits/) | Planned | Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes? |
 | [00281-subword-matched](./00281-subword-matched/) | Planned | Can we form 262,144 matched temporal and synopsis pairs in equal-name batches with no 16-ID overlap with visible F278 fields? |

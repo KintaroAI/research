@@ -2186,7 +2186,10 @@ Check that the excerpt can reveal the synopsis in the first place.
 
 [F277] will test symmetric contrast between adjacent frozen messages for transfer to natural search.
 
-[F278] will test whether more open stories meet the unchanged synopsis threshold.
+[F278] **Use the 128 matched groups.** F278 reached the full quota by
+adding three sources. Trigrams alone got 61.04% against an equally
+overlapping rival. Prefer paired gains over lexical baselines and
+report the 668 exact-word decisions as a subset.
 
 [F279] will test one 256-ID root using two more learned merges.
 

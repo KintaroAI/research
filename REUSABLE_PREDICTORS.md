@@ -12,21 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F281](llm-fundamentals/00281-subword-matched/README.md) · Can we form 262,144 matched temporal and synopsis pairs in equal-name batches with no 16-ID overlap with visible F278 fields?
-
-[F280](llm-fundamentals/00280-subword-trits/README.md) · Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes?
-
-[F279](llm-fundamentals/00279-subword-depth/README.md) · Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F275](llm-fundamentals/00275-subword-synopsis/README.md) · Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs.
+[F278](llm-fundamentals/00278-subword-expanded/README.md) · The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes.
 
-Require F278 to qualify before F276. Check protected leaves, two-bit roots and the contrastive transfer test.
+F278 is ready for F276 once F270 verifies. Check F277 and F274, then train deeper and intermediate-rate trees.
 
 Open work in `/tmp/subtree-1230`
 
 [F270](llm-fundamentals/00270-subword-binary/README.md) · [F274](llm-fundamentals/00274-subword-protected/README.md) · [F276](llm-fundamentals/00276-subword-open/README.md)
-[F277](llm-fundamentals/00277-subword-contrast/README.md) · [F278](llm-fundamentals/00278-subword-expanded/README.md)
+[F277](llm-fundamentals/00277-subword-contrast/README.md) · [F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md)
+[F281](llm-fundamentals/00281-subword-matched/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
