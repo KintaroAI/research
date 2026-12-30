@@ -13,13 +13,9 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F254](llm-fundamentals/00254-path-learn/README.md) · Dense reached 3 and 6 of 128 pairs at 16K after 1,000 updates. Later-half cost fell to 2.41 and 2.23 bits/byte. Original 8K loss rose for all readers.
+[F255](llm-fundamentals/00255-path-values/README.md) · Archived keys with parent values won 131 and 131 pairs versus 203 and 199 for Key4 and 79 and 79 for Base. Exchanging final sibling values gave 50 and 30.
 
-Check which information the selected paths restore. Preserve 8K while first qualifying the 16K Dense control before any length claim.
-
-Open work in `/tmp/ftree-1229`
-
-[F255](llm-fundamentals/00255-path-values/README.md)
+Try a compact encoding of sibling differences on the same frozen readers. Preserve the 8K reader and the qualification gate at 16K.
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

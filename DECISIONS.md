@@ -1917,3 +1917,8 @@ found that reranking with a wide first round beat the reversed order on both sta
 
 **29 December 2026.** [F251](llm-fundamentals/00251-path-hit/README.md)
 retained the original four choices and varied which selected parents could reveal their children. The subset touching the earlier spelling was sufficient for almost all recovered pairs. Preserve second and later answer queries when tracing an entire spelling.
+
+## Keep the values associated with the selected keys
+
+**29 December 2026.** [F255](llm-fundamentals/00255-path-values/README.md)
+showed that replacing child values with the parent mean discarded over half the gain from search. Keep the association intact when compressing the archive.

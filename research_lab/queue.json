@@ -1,20 +1,5 @@
 [
   {
-    "id": "path-values",
-    "track": "integration",
-    "title": "Can the child keys alone preserve four fifths of the net gain, individual rescues and matching-cost reduction?",
-    "hypothesis": "Check if archived keys alone can recover details while parent values remain unchanged.",
-    "test": "Keep F242's four actual paths and independently vary the child scores and values on both frozen starts.",
-    "prerequisite": "Reproduce F242 endpoints and the exact equivalence of parent scores paired with weighted child values.",
-    "stop": "Stop on failed setup, verification or wall-clock cap.",
-    "cost": "Both starts and all F242 stories in FP32 on one 3090.",
-    "evidence": [
-      "F251",
-      "F242",
-      "F247"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

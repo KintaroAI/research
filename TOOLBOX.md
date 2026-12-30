@@ -2014,7 +2014,11 @@ region but yielded just 3 and 6 of 128 paired recalls. All
 six reader and start combinations regressed on the old 8K
 passages. Recheck the original range before accepting a fix.
 
-[F255] will check if archived keys alone can recover details while parent values remain unchanged.
+[F255] **Preserve the link between keys and values.** Child scores
+with parent values kept just 42–43% of Key4’s net gain.
+Swapping values between final siblings brought accuracy below
+the starting tree. Child values with equal parent scores
+recover the parent mean by construction.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

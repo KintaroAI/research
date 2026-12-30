@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 256 experiments listed. [F00254](00254-path-learn/README.md). After a 16K continuation, Dense improved text loss but missed both name and text prerequisites. Each reader regressed at 8K.
+**State (2026-12-29)** · 256 experiments listed. [F00255](00255-path-values/README.md). Keep the child values tied to their keys. Restoring scores without the corresponding values retained 42–43% of the recall gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -427,7 +427,7 @@ pip install torch numpy
 | [00252-path-position](./00252-path-position/) | Blocked before the longer comparison | Giving the original 8K bytes codes for positions 8K–16K raised loss from about 0.78 to 4.27 and 4.29 bits/byte. All three longer code repairs failed. |
 | [00253-path-descend](./00253-path-descend/) | Passed smaller queue | Family kept 199 and 204 wins at 8× and 190 and 197 at 16×, using under 15% of Broad’s ranking slots. Keeping only the latest children missed the accuracy limit. |
 | [00254-path-learn](./00254-path-learn/) | Negative for recovery and retention | Dense reached 3 and 6 of 128 pairs at 16K after 1,000 updates. Later-half cost fell to 2.41 and 2.23 bits/byte. Original 8K loss rose for all readers. |
-| [00255-path-values](./00255-path-values/) | Planned | Can the child keys alone preserve four fifths of the net gain, individual rescues and matching-cost reduction? |
+| [00255-path-values](./00255-path-values/) | Negative for keys alone | Archived keys with parent values won 131 and 131 pairs versus 203 and 199 for Key4 and 79 and 79 for Base. Exchanging final sibling values gave 50 and 30. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00254 · After a 16K continuation, Dense improved text loss but missed both name and text prerequisites. Each reader regressed at 8K. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00255 · Keep the child values tied to their keys. Restoring scores without the corresponding values retained 42–43% of the recall gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -302,6 +302,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F253](00253-path-descend/README.md) reranks only descendants of the first 32 choices while keeping other groups in the final vote.
 
 [F254](00254-path-learn/README.md) continues native Dense and Recent for the same 16.384 million labels and rechecks the original 8K text.
+
+[F255](00255-path-values/README.md) separates changes to a parent’s voting weight from the contents returned by its children.
 
 ## Build & Test Commands
 
