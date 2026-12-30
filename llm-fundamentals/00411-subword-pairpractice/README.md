@@ -87,8 +87,8 @@ of domain and storage of additional writers open. See
 
 Use the F403 archive and dependencies, GPU 0 and a fresh `OUT`.
 Run `make test preflight`, check admission, then `make run verify`.
-Preflight reproduced F403's archives, earlier decisions and input
-fingerprints. It checked the batch split, separate loss calculation,
+Preflight checked the original and intermediate root bytes, F403's
+read statistics, ordering counts and input fingerprints. It checked the batch split, separate loss calculation,
 live gradients and fixed writers. Training took 780 seconds on a
 3090, with validation token accuracy above 99% at steps 2,048 and
 4,096. Training seeds were 4031 and 4032. Paired intervals use
@@ -103,3 +103,9 @@ their F373 pins to agree. It checked the source hashes, losses,
 reads, lost and repaired messages, orders, paired differences and
 decision. The original setup, model, training and scores are
 unchanged. The closed exam stayed sealed.
+
+
+**Scope clarification in `exp/00411-r1`.** The earlier preflight
+description said “earlier decisions.” Preflight matched F403's read
+statistics and ordering counts. The F411 CPU audit checked F411's
+decision. The model, results and verdict are unchanged.

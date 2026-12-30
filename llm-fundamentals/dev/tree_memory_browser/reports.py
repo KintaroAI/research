@@ -57,8 +57,8 @@ def render(source,folder,commit,published):
 
 
 def release(n):
-    # F400's first report miscounted the overlap with Recent by one.
-    return 'exp/00400-r1' if n==400 else f'exp/{n:05d}'
+    # F400 corrects a one-record overlap. F411 clarifies its preflight checks.
+    return f'exp/{n:05d}' + ('-r1' if n in (400,411) else '')
 
 
 def collect(data,numbers):
