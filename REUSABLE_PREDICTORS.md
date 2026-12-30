@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F371](llm-fundamentals/00371-subword-longpieces/README.md) · Can a frozen 16-subword directional head order 32-subword pieces when their summaries are expanded?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F369](llm-fundamentals/00369-subword-chronology/README.md) · Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps.
+[F368](llm-fundamentals/00368-subword-attachments/README.md) · When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%.
 
-Measure the effect of gapped practice against the dense reference. Check what survives compression at equal byte counts.
+Test learned character assignment and direction at the next tree level. Keep the reversed-order controls.
 
 Open work in `/tmp/tree2-1230`
 
 [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md)
-[F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F368](llm-fundamentals/00368-subword-attachments/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md)
+[F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md) · [F371](llm-fundamentals/00371-subword-longpieces/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

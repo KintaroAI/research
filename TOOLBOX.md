@@ -2375,7 +2375,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F366] will train with hidden intervals and test both local and nonlocal fragment order.
 
-[F368] will test the same spelling with both topics in each passage and swapped actors.
+[F368] kept both competing meanings and exactly the same words. The Paired key followed first position almost every time. It got 245/256 aligned and 7/256 reversed. Supplied actor slots and local keys got 81.25%.
 
 [F369] priced all 24 orders directly. Full text gave 98.57% touching and 11.28% gapped. Scoring only the last 12 costs per fragment gave 67.96% and 14.86%. Penalizing each implausible join can hurt when the original joins are missing.
 

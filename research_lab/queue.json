@@ -32,21 +32,6 @@
     ]
   },
   {
-    "id": "subword-attachments",
-    "track": "integration",
-    "title": "Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position?",
-    "hypothesis": "Test the same spelling with both topics in each passage and swapped actors.",
-    "test": "Controlled F363 noun meanings in two complete sentences per passage. Both topics and token counts are identical across alternatives. Swap only names and counterbalance sentence order.",
-    "prerequisite": "Reproduce F363, swapped names, matched bags, working reads and the first-name shortcut.",
-    "stop": "At least 62.5% right including 60% on both aligned and reversed orders and five points above controls.",
-    "cost": "Frozen 3090, eight CPUs and 12 GB host memory.",
-    "evidence": [
-      "F363",
-      "F364",
-      "F332"
-    ]
-  },
-  {
     "id": "subword-shortbits",
     "track": "integration",
     "title": "Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets?",

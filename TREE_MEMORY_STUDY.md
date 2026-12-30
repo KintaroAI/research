@@ -103,3 +103,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F365](llm-fundamentals/00365-subword-prekeys/README.md) · The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference.
 
 * [F369](llm-fundamentals/00369-subword-chronology/README.md) · Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps.
+
+* [F368](llm-fundamentals/00368-subword-attachments/README.md) · When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%.

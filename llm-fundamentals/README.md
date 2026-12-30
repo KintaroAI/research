@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 372 experiments listed. [F00369](00369-subword-chronology/README.md). The dense reader recovered 98.57% of touching orders but only 11.28% with gaps of 16. Ignoring the first four costs in each piece raised gapped recovery to 14.86%.
+**State (2026-12-30)** · 372 experiments listed. [F00368](00368-subword-attachments/README.md). Paired matched characters to word senses on 245/256 aligned orders but just 7/256 reversed. Keeping separate sentence keys in supplied character slots gave 81.25%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -542,7 +542,7 @@ pip install torch numpy
 | [00365-subword-prekeys](./00365-subword-prekeys/) | Negative | The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference. |
 | [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
 | [00367-subword-shortbits](./00367-subword-shortbits/) | Planned | Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets? |
-| [00368-subword-attachments](./00368-subword-attachments/) | Planned | Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position? |
+| [00368-subword-attachments](./00368-subword-attachments/) | Negative | When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%. |
 | [00369-subword-chronology](./00369-subword-chronology/) | Positive | Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps. |
 | [00370-subword-offset](./00370-subword-offset/) | Planned | Does contrastive training across the target delay beat Rare on retrieval and guarded prediction? |
 | [00371-subword-longpieces](./00371-subword-longpieces/) | Planned | Can a frozen 16-subword directional head order 32-subword pieces when their summaries are expanded? |

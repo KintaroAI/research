@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00369 · The dense reader recovered 98.57% of touching orders but only 11.28% with gaps of 16. Ignoring the first four costs in each piece raised gapped recovery to 14.86%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00368 · Paired matched characters to word senses on 245/256 aligned orders but just 7/256 reversed. Keeping separate sentence keys in supplied character slots gave 81.25%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -522,6 +522,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F365](00365-subword-prekeys/README.md) Use make test preflight, run and verify on the two original devices. Recheck F361 keys and F360 reads before scoring.
 
 [F369](00369-subword-chronology/README.md) Use make test preflight, run and verify on F258’s 4090. Compare identical shuffled inputs and separate boundary scores from later costs.
+
+[F368](00368-subword-attachments/README.md) Use make test preflight, run and verify with F363. Compare the same word counts with changed actors and swapped sentence orders.
 
 ## Build & Test Commands
 
