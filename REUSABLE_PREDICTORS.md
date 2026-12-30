@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F243](llm-fundamentals/00243-path-gate/README.md) · Can a head tell when to search?
+
 [F242](llm-fundamentals/00242-path-transfer/README.md) · Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names?
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**

@@ -1,5 +1,19 @@
 [
   {
+    "id": "path-gate",
+    "track": "integration",
+    "title": "Can a head tell when to search?",
+    "hypothesis": "Budget four-path searches using the strongest pooled score before opening children.",
+    "test": "Calibrate a causal per-head gate on separate passages. Compare with opening every path, displaced heads and other gates at both frozen starts.",
+    "prerequisite": "Match F236, calibrate on separate text and verify gate statistics and causality.",
+    "stop": "Stop on failed controls or score checks.",
+    "cost": "Frozen readers, 32 passages and 128 name pairs, one RTX 3090.",
+    "evidence": [
+      "F236",
+      "F239"
+    ]
+  },
+  {
     "id": "path-transfer",
     "track": "integration",
     "title": "Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names?",

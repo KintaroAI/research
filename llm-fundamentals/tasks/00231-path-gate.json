@@ -1,0 +1,77 @@
+{
+  "id": "path-gate",
+  "plan": "llm-fundamentals/tasks/00231-path-gate.md",
+  "plan_sha256": "7a605bf3caf190892209f4bc0a721fa8bb9d9d8f3076c9df4c5db7b705f86db6",
+  "setup": "Calibrate a causal per-head gate on separate passages. Compare with opening every path, displaced heads and other gates at both frozen starts.",
+  "claim": "Can a head tell when to search?",
+  "input": [
+    {
+      "metric": "min",
+      "group": "key_gain",
+      "op": ">=",
+      "limit": 7,
+      "min_count": 2,
+      "reason": "F236 four paths must gain at least five percentage points on the 128 far cases."
+    },
+    {
+      "metric": "min",
+      "group": "calibration",
+      "op": ">=",
+      "limit": 400,
+      "min_count": 8,
+      "reason": "Each calibration decile needs hundreds of observations."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 10,
+      "reason": "Unseen bytes cannot change the outputs or choices."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 2,
+      "reason": "The read must detect a changed current byte."
+    },
+    {
+      "metric": "max",
+      "group": "native",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 32,
+      "reason": "Direct reads need to match the native outputs on F228 pilots."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "feature",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 16,
+      "reason": "Double precision CPU gate scores agree with independent GPU scores."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Rotation must preserve path starts."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Recompute the calibration percentiles by sorting each head."
+    }
+  ]
+}
