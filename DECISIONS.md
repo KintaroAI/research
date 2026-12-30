@@ -1932,3 +1932,12 @@ showed that replacing child values with the parent mean discarded over half the 
 
 **29 December 2026.** [F256](llm-fundamentals/00256-path-detail/README.md)
 preserved all 512 paired decisions with 13.28% of archived value bytes. Try this in the actual online cache with exact keys. Measure end-to-end time and bytes. Keep uncompressed Key4 as the reference.
+
+## Use subwords for the next text model
+
+**29 December 2026 · User preference.** Use a subword tokenizer to
+test learned summaries on the units common in text LLMs. Retain
+[F248](llm-fundamentals/00248-path-deploy/README.md) as a byte-level
+reference. Recheck token distances and vocabulary costs before
+attributing any change to the tree. The [summary format](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors)
+and vocabulary sizes remain open.

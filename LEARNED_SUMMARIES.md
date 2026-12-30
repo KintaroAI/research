@@ -349,6 +349,38 @@ positions, yet none of 4,096 groups of 64 bytes was intact. Keeping
 all eight children recovered 99.50% of bytes and 76.44% of whole
 groups. Use a root as a candidate index and test opening detail.
 
+## From subwords to summary vectors
+
+**Direction chosen, implementation open.** Use subwords at the leaves
+of the next text model. First establish a subword baseline with ordinary
+attention and verify that changing an earlier name changes the preferred
+completion. Keep the byte model for comparison. Match source passages
+and report bits per byte, tokenizer length, parameter count and time.
+Recheck that cues actually fall outside the exact window after tokenization.
+
+**Proposed first learned summary.** Append four learned input vectors
+to a completed block of 32 subwords. Run causal attention and save
+the four output vectors at those positions. Reuse the same four input
+vectors in every block. Their outputs depend on the text. Feed these
+outputs directly to the next reader as embeddings. No new output
+vocabulary is required. This gives eight times fewer positions. Count
+bytes separately when comparing vectors with token IDs.
+
+Train on the continuation with the original block hidden from the
+reader, including its cache. Compare against four ordered means and
+shuffled summaries. Then try adding reconstruction of the original
+block. [AutoCompressors](https://arxiv.org/abs/2305.14788) use summary
+vectors for later prediction. [ICAE](https://arxiv.org/abs/2307.06945)
+uses reconstruction and continuation. For a tree, keep child addresses
+so a later query can still recover exact details. Disable that access
+when testing what the summaries carry by themselves.
+
+If the goal is a reusable alphabet, a separate step can replace each
+output vector with the index of its nearest learned prototype, as in
+[vector quantization](https://arxiv.org/abs/1711.00937). The number of
+slots controls how many symbols describe each block. The codebook size
+controls how many distinct symbols each slot can choose from.
+
 ## Can the main model learn a vocabulary for its own tree?
 
 **User proposal · 29 December 2026 · deferred.** Let the main
@@ -367,11 +399,8 @@ has to help the reader and retain information about its source.
          t0    t1        t2    t3
 ```
 
-For a future language model, start with a learned subword vocabulary
-at the leaves, as in many text LLMs. A word can span several tokens.
-Keep the current byte reader as the baseline. Compare at matched
-source bytes and storage bits, since changing the tokenizer also
-changes the distance between mentions in tokens.
+Build on the [subword baseline](#from-subwords-to-summary-vectors).
+Compare at matched source bytes and storage bits.
 
 Compare a reserved vocabulary of summary IDs, reuse of ordinary
 token IDs with a depth marker, and several IDs per node. Give the

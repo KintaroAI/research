@@ -21,7 +21,12 @@ prompt throughput. [F256](llm-fundamentals/00256-path-detail/README.md)
 preserved all paired decisions on the original frozen starts with 13.28%
 of archived value bytes and exact keys. Streaming savings remain untested.
 
-**Next** · [F254](llm-fundamentals/00254-path-learn/README.md) recovered
+**Next text model** · Use [subword tokens at the leaves](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors).
+Establish a subword Dense baseline and check paired name recall on the
+same source text before changing the summary mechanism. Learned summary
+slots and a discrete vocabulary remain separate proposals.
+
+**Byte-model follow-up** · [F254](llm-fundamentals/00254-path-learn/README.md) recovered
 only 3 and 6 of 128 names at 16K and hurt 8K loss. Freeze F248's original
 Dense reader. Learn a position correction only from index 8,192 on.
 Verify unchanged 8K logits and reapply the 16K Dense admission criteria
