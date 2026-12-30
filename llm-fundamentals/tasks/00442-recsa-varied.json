@@ -1,0 +1,61 @@
+{
+  "id": "recsa-varied",
+  "plan": "llm-fundamentals/tasks/00442-recsa-varied.md",
+  "plan_sha256": "f299c4f797aa36f273edd18f161cc024828d0fae066a0b0e0fc491493f6fc971",
+  "setup": "On the F446 schedule mix both layouts exactly half and half in small blocks. Repeat on the complementary assignment.",
+  "claim": "Does interrupted practice interleaved with intact text recover distant facts without losing intact wins?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind both starting models, training inputs and all four endpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Match every practice ID and target to F446."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify previous predictions on all four Long continuations."
+    },
+    {
+      "metric": "errors",
+      "group": "steps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check causal scoring and actual weighted steps in both attention rules."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "mixtures",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify each 128-row block and complementary order."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Test retention, advantage and interval thresholds."
+    }
+  ]
+}

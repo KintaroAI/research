@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 454 experiments listed. [F00452](00452-recsa-unseen/README.md). All 384 other development pairs kept 90% of stronger-view wins by panel with Relative. At 4K it gained 24 over Equal [9, 38] and nine over displaced weights [−5, 23].
+**State (2026-12-30)** · 455 experiments listed. [F00452](00452-recsa-unseen/README.md). All 384 other development pairs kept 90% of stronger-view wins by panel with Relative. At 4K it gained 24 over Equal [9, 38] and nine over displaced weights [−5, 23].
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -628,6 +628,7 @@ pip install torch numpy
 | [00451-subword-runs](./00451-subword-runs/) | Planned | Can online maintenance preserve static predictive savings, coverage and missing-source protection? |
 | [00452-recsa-unseen](./00452-recsa-unseen/) | Relative retained, other gates missed | On 384 other stories Relative solved 270 intact and 170 interrupted at 4K. Its 24-win advantage over averaging shrank to nine over shifted weights. Bounded fell to 98 versus 118 interrupted wins at 16K. |
 | [00453-subword-rehearse](./00453-subword-rehearse/) | Planned | A listener can learn to use four messages and keep its single-message competence. |
+| [00454-recsa-varied](./00454-recsa-varied/) | Planned | Does interrupted practice interleaved with intact text recover distant facts without losing intact wins? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
