@@ -2016,3 +2016,8 @@ Search and text need separate measurements plus their joint result on every quer
 
 **30 December 2026.** [F306](llm-fundamentals/00306-subword-symbols/README.md)
 A learned product code can retain useful similarities even when most related examples share zero literal field IDs. Preserve identity and intervene on dictionary geometry separately.
+
+## Include arbitrary symbols in the copy task
+
+**30 December 2026.** [F314](llm-fundamentals/00314-subword-dose/README.md)
+For the full two-vector recursive tree use four or eight replacements per 64 IDs as a reference. Keep the changed text as the target. Choose separately for copying and downstream use. Measure old bytes before accepting a new writer.

@@ -2385,7 +2385,11 @@ were needed under fixed word and position constraints.
 Twenty-eight distinct training windows accounted for 224
 candidates. Keep all selection independent of reader scores.
 
-[F314] will increase arbitrary-ID practice to four and eight replacements per 64 while retaining the same supervised task.
+[F314] **Practice copying unpredictable symbols.** Four and eight
+random IDs per 64 improved exact clean reconstruction from
+49.95% to 80.52% and 89.99%. Both eliminated the 813 primary
+losses. Neither read even 1% of old leaf markers. Test both
+versions of the wire.
 
 [F315] will compare regular word co-occurrences against the trained adjacency keys under the same exposure and lexical test.
 

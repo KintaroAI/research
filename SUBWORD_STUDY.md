@@ -145,3 +145,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F310](llm-fundamentals/00310-subword-breadth/README.md) · Adjacent reached 26.30% against 12.50% chance across eight word groups. Both selected and reproduced 26.43% exactly.
 
 * [F312](llm-fundamentals/00312-subword-widerate/README.md) · The 48-byte dictionary got 37.63% against 34.90% full and 14.99% counting shared symbols. No exact sentences returned.
+
+* [F314](llm-fundamentals/00314-subword-dose/README.md) · Exact passages rose from 1,023/2,048 to 1,649 and 1,843 with four and eight random substitutions. Old leaf messages failed.

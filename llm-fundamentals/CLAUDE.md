@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00312 · The 48-byte Synopsis address scored 37.63% against 34.90% full. Equal symbol counts got 14.99% and excluding matching fields gave 37.37%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00314 · Eight random replacements per 64 training IDs lifted exact passage reads from 49.95% to 89.99%. Four got 80.52%. Neither could read the old messages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -422,6 +422,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F310](00310-subword-breadth/README.md) tests eight-way word matching in unfamiliar excerpts with marker and context interventions.
 
 [F312](00312-subword-widerate/README.md) separates geometry, literal code matches and collisions at three address sizes.
+
+[F314](00314-subword-dose/README.md) teaches copying by replacing four or eight IDs while using the altered input as its own target.
 
 ## Build & Test Commands
 

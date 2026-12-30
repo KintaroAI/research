@@ -79,22 +79,6 @@
     ]
   },
   {
-    "id": "subword-dose",
-    "track": "integration",
-    "title": "Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution?",
-    "hypothesis": "Increase arbitrary-ID practice to four and eight replacements per 64 while retaining the same supervised task.",
-    "test": "Repeat F296 Uniform on its original 4090 with four or eight nested substitutions, one frozen schedule, two fresh fits and unchanged reading probes.",
-    "prerequisite": "Verified F296 Uniform and original schedules and probes.",
-    "stop": "F296 early stop, qualification and replication checks.",
-    "cost": "Two 30,000-step fits on the 4090.",
-    "evidence": [
-      "F259",
-      "F263",
-      "F292",
-      "F296"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
