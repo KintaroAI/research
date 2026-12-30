@@ -2619,7 +2619,7 @@ per target than the selected two read via Eight.
 
 [F392] changed only the words sent to the reader at fixed acceptance. Soft saved .01876 bits with Tree, .01491 with Rare and lost .00561 after swapping winners between queries.
 
-[F393] will test if matching a frozen hidden target improves whole answers and individual subword recovery beyond text alone.
+[F393] found that adding a hidden similarity term to text repair lost 505 whole replies. The best latent alignment was at a stopped checkpoint with just 102 complete replies.
 
 [F395] will test the two-view prediction rule on moving memory with three unknown gaps and a matched literal retriever.
 

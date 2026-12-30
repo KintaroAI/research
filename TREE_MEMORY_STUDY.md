@@ -159,3 +159,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F390](llm-fundamentals/00390-subword-reassemble/README.md) · The short specialist sorted 22.94% of eight touching pieces exactly. A two-level writer got 15.18% using child forecasts and 14.22% after adding candidate parents.
 
 * [F389](llm-fundamentals/00389-subword-streambank/README.md) · With ongoing writes and hidden distances, Two saved .01954, .01402 and .01353 bits at gaps 0, 32 and 96. Rebuilding the learned indexes cost more than all queries and reads.
+
+* [F393](llm-fundamentals/00393-subword-repairloss/README.md) · Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates.

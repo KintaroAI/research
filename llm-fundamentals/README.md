@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 401 experiments listed. [F00389](00389-subword-streambank/README.md). At unannounced gaps of 0, 32 and 96, checking two candidates saved .01954, .01402 and .01353 bits in rolling banks. Rebuilds took longer than all reads.
+**State (2026-12-30)** · 401 experiments listed. [F00393](00393-subword-repairloss/README.md). Text-only repair reached 14.58% complete replies against 13.81% with the extra hidden target. Cosine training alone stopped early and got 102 of 65,536.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -567,7 +567,7 @@ pip install torch numpy
 | [00390-subword-reassemble](./00390-subword-reassemble/) | Negative | The short specialist sorted 22.94% of eight touching pieces exactly. A two-level writer got 15.18% using child forecasts and 14.22% after adding candidate parents. |
 | [00391-subword-hedge](./00391-subword-hedge/) | Passed | When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%. |
 | [00392-subword-donor](./00392-subword-donor/) | Passed | Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain. |
-| [00393-subword-repairloss](./00393-subword-repairloss/) | Planned | Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone? |
+| [00393-subword-repairloss](./00393-subword-repairloss/) | Negative | Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates. |
 | [00394-subword-gaptransfer](./00394-subword-gaptransfer/) | Planned | Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces? |
 | [00395-subword-streammix](./00395-subword-streammix/) | Planned | Does Tree Soft beat Rare Soft on present trials and lose at most 0.001 bits when missing at each gap? |
 | [00396-subword-stableforecast](./00396-subword-stableforecast/) | Planned | Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts? |

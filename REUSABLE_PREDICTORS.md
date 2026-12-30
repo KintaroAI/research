@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F389](llm-fundamentals/00389-subword-streambank/README.md) · With ongoing writes and hidden distances, Two saved .01954, .01402 and .01353 bits at gaps 0, 32 and 96. Rebuilding the learned indexes cost more than all queries and reads.
+[F393](llm-fundamentals/00393-subword-repairloss/README.md) · Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates.
 
-Check two-view prediction under hidden gaps. Separate locating a meaningful passage from recovering an exact answer on edited text.
+Test unit-length readout and compare equal storage across depths. Check whether retrieval can follow an edited name through time.
 
 Open work in `/tmp/tree2-1230`
 
-[F393](llm-fundamentals/00393-subword-repairloss/README.md) · [F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md)
-[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F397](llm-fundamentals/00397-subword-unitread/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md)
-[F399](llm-fundamentals/00399-subword-ordercost/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
+[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md)
+[F397](llm-fundamentals/00397-subword-unitread/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F399](llm-fundamentals/00399-subword-ordercost/README.md)
+[F400](llm-fundamentals/00400-subword-backtrack/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

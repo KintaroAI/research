@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00389 · At unannounced gaps of 0, 32 and 96, checking two candidates saved .01954, .01402 and .01353 bits in rolling banks. Rebuilds took longer than all reads. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00393 · Text-only repair reached 14.58% complete replies against 13.81% with the extra hidden target. Cosine training alone stopped early and got 102 of 65,536. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -578,6 +578,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F390](00390-subword-reassemble/README.md) Recompute all directed joins, including 1,680 possible parent transitions per story. Verify all 40,320 permutations and the displaced-parent control.
 
 [F389](00389-subword-streambank/README.md) Rebuild the three isolated rotations after each write wave, verify hidden timing and check paired benefits for every gap.
+
+[F393](00393-subword-repairloss/README.md) Match the F387 original update, verify isolation of the two targets and recount the stopped and final checkpoints separately.
 
 ## Build & Test Commands
 

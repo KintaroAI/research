@@ -103,21 +103,6 @@
     ]
   },
   {
-    "id": "subword-repairloss",
-    "track": "integration",
-    "title": "Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone?",
-    "hypothesis": "Test if matching a frozen hidden target improves whole answers and individual subword recovery beyond text alone.",
-    "test": "Hold all F387 Side inputs, tree and schedule fixed. Compare Blend with Text alone, Latent alone and a swapped latent target. Test sparse and known addresses.",
-    "prerequisite": "Replay F387 Side, frozen routing, objectives and gradients, then verify archive identity.",
-    "stop": "Paired lower gains of 0.25 joint points and 0.10 ID points over Text, and positive gains over Wrong.",
-    "cost": "Three matched 16,384-update heads with a 3,000 s preparation and fitting limit.",
-    "evidence": [
-      "F335",
-      "F381",
-      "F387"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
