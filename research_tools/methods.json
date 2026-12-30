@@ -2293,9 +2293,9 @@
     ],
     "inputs": "Matched 64-ID passages and a reader that already copies short spans. Replace a few distinct positions with uniform IDs on both sides of training.",
     "outputs": "Whole clean passage accuracy and natural and synthetic tests of individual vocabulary entries.",
-    "evidence": "F296 one replacement left 274 primary vocabulary losses. F314 four and eight eliminated them, reaching 80.52% and 89.99% exact passages. F321 repeated the effect from 55.37% to 91.02% exact. F324 At 64 IDs, random replacements preserved short messages, with 351 of 512 long passages restored when keeping four such roots versus only 57 for plain continuation.",
+    "evidence": "F296 one replacement left 274 primary vocabulary losses. F314 four and eight eliminated them, reaching 80.52% and 89.99% exact passages. F321 repeated the effect from 55.37% to 91.02% exact. F324 At 64 IDs, random replacements preserved short messages, with 351 of 512 long passages restored when keeping four such roots versus only 57 for plain continuation. F343 At fixed 1,024 bytes per 256 subwords two eight-bit messages gained 22.71 points. Four 64s at four bits recovered more rare types.",
     "limits": "An old recording can become unreadable even if every target remains writable. Gains can reflect frequency, missing context or an easier route to copying.",
-    "next": "Use F335 to test whether intermediate targets help when expanding generated children. Compare storage against preserving exact leaf text.",
+    "next": "Train through four-bit saved roots, measuring rare IDs and whether intact 256 passages return.",
     "related": {
       "reading-messages-after-the-writer-changes": "Test old packets as well as new ones.",
       "testing-who-did-what-to-whom": "Measure roles separately."
@@ -2306,7 +2306,8 @@
       "F296": "Both arms missed the natural marker gate. Uniform read only 38 of 5,239 markers from old leaf packets.",
       "F314": "Only 36/7,808 old markers survived. At 1,024 bytes the root is much larger than packed text.",
       "F321": "One shared leaf initialization and recurring source stories. The recording still costs more bytes than packed text.",
-      "F324": "No exact 256 passages from one or two roots. Unpredictable tokens cost 4.52 points on the longest read."
+      "F324": "No exact 256 passages from one or two roots. Unpredictable tokens cost 4.52 points on the longest read.",
+      "F343": "No intact 256 or 512 after rounding. At 1,024 bytes the best 512 read was 68.55%. The source itself takes 896 packed bytes."
     },
     "code": [
       "llm-fundamentals/dev/subword_dose.py:prepared",
@@ -2324,7 +2325,8 @@
       "llm-fundamentals/dev/audit314.py",
       "llm-fundamentals/dev/audit321.py",
       "llm-fundamentals/dev/subword_deepcopy.py",
-      "llm-fundamentals/dev/subword_depth.py"
+      "llm-fundamentals/dev/subword_depth.py",
+      "llm-fundamentals/dev/subword_fixedbytes.py"
     ]
   },
   "reading-messages-after-the-writer-changes": {

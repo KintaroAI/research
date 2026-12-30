@@ -14,20 +14,6 @@
     ]
   },
   {
-    "id": "subword-breadth",
-    "track": "integration",
-    "title": "Can two eight-bit 128-ID messages exceed one 256-ID FP16 root by ten points at 90% or better?",
-    "hypothesis": "Trade precision for more independently recoverable messages over 256 subwords at fixed bytes.",
-    "test": "Fixed 1,024-byte layouts with both F324 trees and F266 scalar packing. Test 512 contiguous IDs by grouping only if the primary passes.",
-    "prerequisite": "Match F324 weights and passages and check packing at every precision.",
-    "stop": "Reach 90 percent with a ten point gain and positive paired bound.",
-    "cost": "Frozen models, no training",
-    "evidence": [
-      "F324",
-      "F266"
-    ]
-  },
-  {
     "id": "subword-resume",
     "track": "integration",
     "title": "Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions?",

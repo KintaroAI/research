@@ -2106,3 +2106,8 @@ Give the exact same span and candidates to both requests. A predictor can find a
 
 **30 December 2026.** [F337](llm-fundamentals/00337-subword-mentor/README.md)
 Imitating an association teacher on the visible passage yielded higher hidden-partner recognition than targeting that hidden partner. A shared topic can mimic prediction.
+
+## Compare a larger number of shorter messages at fixed bytes
+
+**30 December 2026.** [F343](llm-fundamentals/00343-subword-breadth/README.md)
+Do not select by depth alone. Halving precision and saving both children raised mean token accuracy substantially. Check whole passages and give types equal weight.

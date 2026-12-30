@@ -53,3 +53,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F344](llm-fundamentals/00344-subword-direction/README.md) · With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%.
 
 * [F337](llm-fundamentals/00337-subword-mentor/README.md) · Predicting an association teacher reached 16.41% and 23.70%. Visible imitation did better at 20.70% and 30.34%, but missed the first panel and copy tolerance.
+
+* [F343](llm-fundamentals/00343-subword-breadth/README.md) · Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget.
