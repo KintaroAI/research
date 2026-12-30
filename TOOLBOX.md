@@ -1872,6 +1872,8 @@ requires extra storage for discarded nodes.
 
 [F236] will follow a few high-scoring individual summaries all the way to exact leaves, keeping unchosen siblings.
 
+[F237] will archive every evicted child in pinned host memory and verify exact leaf and branch reads while the active cache stays small.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3964,7 +3966,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **880 numbered reports**. The 331 recent records include replications,
+As of 2026-12-29 the toolbox links all **881 numbered reports**. The 332 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3972,7 +3974,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 237 | [F22]–[F236] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 238 | [F22]–[F237] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4375,6 +4377,7 @@ Run `./research check` after editing.
 [F234]: llm-fundamentals/00234-forest-window/README.md
 [F235]: llm-fundamentals/00235-deep-names/README.md
 [F236]: llm-fundamentals/00236-forest-paths/README.md
+[F237]: llm-fundamentals/00237-forest-archive/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

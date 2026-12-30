@@ -1,0 +1,85 @@
+{
+  "id": "forest-archive",
+  "plan": "llm-fundamentals/tasks/00225-forest-archive.md",
+  "plan_sha256": "4221114b430c711b5e368563141a4c65ef17cf23119a183c8c34c951e5809901",
+  "setup": "Retain consumed Recent pages in pinned memory. Compare ordinary streaming and separate exact reads against F232 and an untimed witness.",
+  "claim": "Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Match F157 Dense-1461, the open report and F232."
+    },
+    {
+      "metric": "max",
+      "group": "parallel",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 8192,
+      "reason": "Each Active logit agrees with parallel Recent."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "witness",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "The independent observation pass leaves every prediction unchanged."
+    },
+    {
+      "metric": "min",
+      "group": "damage",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Swapping archived leaves must be detectable in each layer."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "stream",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "All next-byte logits remain identical with archival writes."
+    },
+    {
+      "metric": "max",
+      "group": "leaves",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Recover all original keys and values exactly."
+    },
+    {
+      "metric": "max",
+      "group": "parents",
+      "op": "<=",
+      "limit": 0.00001,
+      "min_count": 221,
+      "reason": "Each created parent matches direct means of the original keys and values."
+    },
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Every root-to-leaf path, interval, count and payload size checks out."
+    },
+    {
+      "metric": "max",
+      "group": "full",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 4,
+      "reason": "Reopened final-layer heads agree with explicit FP64 attention on the same history."
+    }
+  ]
+}

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 237 experiments listed. [F00232](00232-forest-stream/README.md). Incremental Recent agreed with the parallel reader and used 8.75 MiB of active keys and values.
+**State (2026-12-29)** · 238 experiments listed. [F00232](00232-forest-stream/README.md). Incremental Recent agreed with the parallel reader and used 8.75 MiB of active keys and values.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -409,6 +409,7 @@ pip install torch numpy
 | [00234-forest-window](./00234-forest-window/) | Planned | Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately. |
 | [00235-deep-names](./00235-deep-names/) | Planned | Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry? |
 | [00236-forest-paths](./00236-forest-paths/) | Planned | Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree? |
+| [00237-forest-archive](./00237-forest-archive/) | Planned | Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
