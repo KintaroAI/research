@@ -2525,6 +2525,8 @@ per target than the selected two read via Eight.
 
 [F342] will test the value of retrieval for four interleaved stories, preserving the same recent text.
 
+[F348] will test whether F342 still helps with 32 intervening subwords omitted before the visible suffix.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4589,7 +4591,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **991 numbered reports**. The 446 recent records include replications,
+As of 2026-12-30 the toolbox links all **992 numbered reports**. The 447 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4597,7 +4599,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 348 | [F22]–[F347] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 349 | [F22]–[F348] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5111,6 +5113,7 @@ Run `./research check` after editing.
 [F345]: llm-fundamentals/00345-subword-twoside/README.md
 [F346]: llm-fundamentals/00346-subword-fourbits/README.md
 [F347]: llm-fundamentals/00347-subword-entry/README.md
+[F348]: llm-fundamentals/00348-subword-gap/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

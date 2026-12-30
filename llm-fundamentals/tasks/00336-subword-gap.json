@@ -1,0 +1,117 @@
+{
+  "id": "subword-gap",
+  "plan": "llm-fundamentals/tasks/00336-subword-gap.md",
+  "plan_sha256": "7790b6a8e5f0be474f08ea18763e599a36150ad3fbd106df809b228d9ad885b8",
+  "setup": "Move 64-ID records 32 IDs earlier for the same interrupted stories. Keep the 96-ID suffix, 32 targets, addresses and reader fixed.",
+  "claim": "Can the observed suffix choose a useful earlier story record even across 32 missing IDs?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9,
+      "reason": "Verify frozen checkpoints, corpus, tokenizer and source identities."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify all separate pilot histories, addresses and targets."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Verify report inputs, disjoint documents and no exact training hits."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8704,
+      "reason": "Verify byte boundaries and exact paired queries and targets with only the record age changed."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "In each condition require Located to save at least 0.02 bits over Recent and improve over Suffix on all pilot quartets."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify F325 forecasts and compact key references."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Ensure permuting trials changes no score after undoing the permutation."
+    },
+    {
+      "metric": "errors",
+      "group": "independence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Replacing other histories must leave protected selections fixed."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require first target estimates unchanged after later inputs change."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "mixed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Check direct reader scores against the selected fixed bank outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "positions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify supplied-location recovery for four positions in both conditions."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test all conjunctive decision boundaries including strict comparisons."
+    },
+    {
+      "metric": "errors",
+      "group": "queryfree",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Match the first observed ID cost to a padded query-free forward for all pilot candidates."
+    }
+  ]
+}
