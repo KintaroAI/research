@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F332](llm-fundamentals/00332-subword-align/README.md) · Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F331](llm-fundamentals/00331-subword-neighborhood/README.md) · Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%.
+[F329](llm-fundamentals/00329-subword-recall/README.md) · Forecast mass located 87.89% of earlier mentions on eligible repetitions, saving 0.221 bits vs capitalization. Unrelated histories cost 0.023 extra bits.
 
-Test whether a tree predicts missing text well enough to improve its search key without sacrificing exact recovery. Check new words before trusting a label assigned to one ID.
+Check whether a budgeted word index can exploit F329 without scanning every record, and when to skip reading. Continue the F332 alignment comparison.
 
 Open work in `/tmp/tree2-1230`
 
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md) · [F329](llm-fundamentals/00329-subword-recall/README.md)
-[F330](llm-fundamentals/00330-subword-referent/README.md)
+[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · [F327](llm-fundamentals/00327-subword-sibling/README.md) · [F330](llm-fundamentals/00330-subword-referent/README.md)
+[F332](llm-fundamentals/00332-subword-align/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

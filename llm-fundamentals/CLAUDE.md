@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00331 · Literal sets found 35.27% among eight fresh choices and 35.94% top-ten precision. Dictionary geometry gave 41.41% and 45.77%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00329 · Frozen forecast mass found 675 of 768 unique repetitions in one story. Unnecessary reads still hurt on unrelated histories. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -448,6 +448,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F328](00328-subword-fresh/README.md) Use make test preflight, run and verify with the CPU environment. One panel of 768. Check the F257 and F281 exclusions including the seam. Treat pooled neighbors as descriptive.
 
 [F331](00331-subword-neighborhood/README.md) Use make test preflight, run and verify. Replay F310 on a 3090 and F326 on CPU. Compare the 18-byte literal set with dictionary geometry and corresponding-field equality before interpreting symbols.
+
+[F329](00329-subword-recall/README.md) Run make test, prepare, preflight, run and verify. Match the F258 and F325 settings, balance all three locations and swap suffix forecasts. Test unrelated history before using the selector.
 
 ## Build & Test Commands
 

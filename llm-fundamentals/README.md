@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 333 experiments listed. [F00331](00331-subword-neighborhood/README.md). Literal sets found 35.27% among eight fresh choices and 35.94% top-ten precision. Dictionary geometry gave 41.41% and 45.77%.
+**State (2026-12-30)** · 333 experiments listed. [F00329](00329-subword-recall/README.md). Frozen forecast mass found 675 of 768 unique repetitions in one story. Unnecessary reads still hurt on unrelated histories.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -503,7 +503,7 @@ pip install torch numpy
 | [00326-subword-lexicon](./00326-subword-lexicon/) | Positive | 18-byte symbol sets found 29.30% of groups and 25.91% with exact return. Rotated training found 10.88%. No clear advantage over counts. |
 | [00327-subword-sibling](./00327-subword-sibling/) | Planned | Can a predictive objective improve eight-way related-word retrieval while preserving at least 85% exact 64-ID passages? |
 | [00328-subword-fresh](./00328-subword-fresh/) | Positive | With 32 fresh nouns, counts found 27.21% in eight choices and 28.28% related in the nearest ten among 372, excluding same words. |
-| [00329-subword-recall](./00329-subword-recall/) | Planned | Can a reader's own forecast find a unique earlier word and improve next-token loss without a visible story boundary? |
+| [00329-subword-recall](./00329-subword-recall/) | Positive | Forecast mass located 87.89% of earlier mentions on eligible repetitions, saving 0.221 bits vs capitalization. Unrelated histories cost 0.023 extra bits. |
 | [00330-subword-referent](./00330-subword-referent/) | Planned | Do individual F326 symbols follow new words in the same groups and matter for retrieval? |
 | [00331-subword-neighborhood](./00331-subword-neighborhood/) | Positive | Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%. |
 | [00332-subword-align](./00332-subword-align/) | Planned | Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages? |

@@ -2493,7 +2493,7 @@ per target than the selected two read via Eight.
 
 [F325] tested one exact 64-ID passage beside 96 protected recent IDs. Switching only at a 20-bit match advantage found 108/384 paired name wins, below 116 for recent text. It added 0.006 bits per ordinary target and 0.014 with unrelated history. Supplying the cue won 329. Keep the balanced location and unrelated-story checks. A boundary detector could exploit the unrelated prefix in most name cases.
 
-[F329] will use a suffix-only forecast to find a past mention within continuous stories.
+[F329] used the frozen next-token probabilities over words unique to each record. In 768 continuous histories with a guaranteed earlier mention this found 87.89% and saved 0.221 bits over the strongest cheap rule. On [F325] just reading the story start won 318/384 name pairs, better than the 204 from probabilities. On unrelated stories the probability selector cost 0.023 extra bits. Keep the boundary and no-clue checks.
 
 ### Offline attention replay
 

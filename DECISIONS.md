@@ -2051,3 +2051,8 @@ Search can work with plain intersections of an 18-byte set. Compare against both
 
 **30 December 2026.** [F331](llm-fundamentals/00331-subword-neighborhood/README.md)
 Both literal overlap and similarity between dictionary entries transferred across groups. Preserve these baselines when testing a learned tree. Check individual groups and noun replacement.
+
+## Ask the reader which words to look up
+
+**30 December 2026.** [F329](llm-fundamentals/00329-subword-recall/README.md)
+Treat the next-token distribution from the suffix as a retrieval query. Keep the guaranteed-repeat test separate from unfiltered stories and price a second reader pass.
