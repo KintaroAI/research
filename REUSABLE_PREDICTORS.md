@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F362](llm-fundamentals/00362-subword-separate/README.md) · Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F356](llm-fundamentals/00356-subword-carriage/README.md) · The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words.
 

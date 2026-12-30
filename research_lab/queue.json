@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-separate",
+    "track": "integration",
+    "title": "Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders?",
+    "hypothesis": "Separate gradients for ordering and search across two training orders.",
+    "test": "F354 Split must replay exactly. Verify a second order, cloned projection outputs, gradient isolation and EMA updates.",
+    "prerequisite": "Match F354 and the new schedule with all gradient controls.",
+    "stop": "Gain three points on both word panels with support on both orders while preserving order and copying.",
+    "cost": "Five 8192-step fits with frozen controls on GPU 0.",
+    "evidence": [
+      "F354",
+      "F340",
+      "F345"
+    ]
+  },
+  {
     "id": "subword-shortcut",
     "track": "integration",
     "title": "Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search?",

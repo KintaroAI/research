@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 362 experiments listed. [F00356](00356-subword-carriage/README.md). After two additional merges, reopening a 64-ID parent for four child keys recovered 62.50% of noun categories versus 45.31% for a direct projection.
+**State (2026-12-30)** · 363 experiments listed. [F00356](00356-subword-carriage/README.md). After two additional merges, reopening a 64-ID parent for four child keys recovered 62.50% of noun categories versus 45.31% for a direct projection.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -536,6 +536,7 @@ pip install torch numpy
 | [00359-subword-ordering](./00359-subword-ordering/) | Planned | Can a tree recover the original order of four pieces from their summary messages? |
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Planned | Can bounded lexical matches increase useful recall beyond the tree at 24576 records with 96 hidden IDs? |
 | [00361-subword-shortcut](./00361-subword-shortcut/) | Planned | Can predicting the mean child key from a closed 64-ID parent preserve single-fragment search? |
+| [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

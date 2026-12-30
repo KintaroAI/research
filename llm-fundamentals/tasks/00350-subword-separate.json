@@ -1,0 +1,61 @@
+{
+  "id": "subword-separate",
+  "plan": "llm-fundamentals/tasks/00350-subword-separate.md",
+  "plan_sha256": "a51bc939152acf43f5f4249aef710d518076ba498c488737129502dca4e2ae4c",
+  "setup": "F354 Split must replay exactly. Verify a second order, cloned projection outputs, gradient isolation and EMA updates.",
+  "claim": "Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1348,
+      "reason": "Reopen F354 and check the eligible directions"
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match the original schedule and independent repeat"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Test the three prediction paths"
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check the shared initial losses, update and EMA per repetition"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Enforce gates for each order"
+    },
+    {
+      "metric": "errors",
+      "group": "pairings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Recheck alignment of original and reverse predictions"
+    }
+  ]
+}
