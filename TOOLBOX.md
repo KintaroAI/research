@@ -2569,6 +2569,8 @@ per target than the selected two read via Eight.
 
 [F365] looked for the same story across a gap of 96 IDs among 24,576 records. The averaged keys that succeeded for exact excerpts found 33/1,536 in four even with full search. Rare found 387. Pooling lists displaced 89 and added seven.
 
+[F370] will fit search keys for a fixed delay between older records and incoming queries using hard or random distractors.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4633,7 +4635,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1013 numbered reports**. The 468 recent records include replications,
+As of 2026-12-30 the toolbox links all **1014 numbered reports**. The 469 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4641,7 +4643,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 370 | [F22]–[F369] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 371 | [F22]–[F370] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5177,6 +5179,7 @@ Run `./research check` after editing.
 [F367]: llm-fundamentals/00367-subword-shortbits/README.md
 [F368]: llm-fundamentals/00368-subword-attachments/README.md
 [F369]: llm-fundamentals/00369-subword-chronology/README.md
+[F370]: llm-fundamentals/00370-subword-offset/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

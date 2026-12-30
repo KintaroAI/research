@@ -1,0 +1,109 @@
+{
+  "id": "subword-offset",
+  "plan": "llm-fundamentals/tasks/00358-subword-offset.md",
+  "plan_sha256": "a1c45bc21e1feb534a25a9489352a72903c6f7617a3976a7ab104352aa2b3dbe",
+  "setup": "Fit two matched 128-coordinate search models with lexical versus random distractors on disjoint F257 training stories, then screen before pricing.",
+  "claim": "Does contrastive training across the target delay beat Rare on retrieval and guarded prediction?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Authenticate the F257 training material, F360 and F365 archives and code."
+    },
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Check eligible training records and queries against exact training IDs."
+    },
+    {
+      "metric": "errors",
+      "group": "development",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Ensure independent development documents, no canonical overlaps and valid shuffled addresses."
+    },
+    {
+      "metric": "errors",
+      "group": "roles",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49152,
+      "reason": "Exclude duplicates and all F360 stories from this split."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "hard",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Confirm two distinct wrong training addresses mined by Rare for each query."
+    },
+    {
+      "metric": "errors",
+      "group": "random",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Verify seed, negatives and matched update permutations."
+    },
+    {
+      "metric": "errors",
+      "group": "start",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check gradients, equality at initialization and independent trainable parameters."
+    },
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require 0.02 bits of benefit from Full and Located on separate F360 pilot cases."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce an archived pricing, refusal and continuation read on F360."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check full-width retrieval and correct answers on known examples."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Verify the measurement detects shifted addresses."
+    },
+    {
+      "metric": "errors",
+      "group": "floors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exercise spending boundaries and the final decision rule."
+    }
+  ]
+}

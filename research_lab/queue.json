@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-offset",
+    "track": "integration",
+    "title": "Does contrastive training across the target delay beat Rare on retrieval and guarded prediction?",
+    "hypothesis": "Fit search keys for a fixed delay between older records and incoming queries using hard or random distractors.",
+    "test": "Fit two matched 128-coordinate search models with lexical versus random distractors on disjoint F257 training stories, then screen before pricing.",
+    "prerequisite": "Use distinct F257 training stories and qualify Rare, source alignment, cost and disjoint splits.",
+    "stop": "First clear the 90% development screens. Beat Rare coverage and prediction with a missing-source control before advancing.",
+    "cost": "Two small retrieval models on GPU 1 with early exit before pricing.",
+    "evidence": [
+      "F365",
+      "F360",
+      "F352",
+      "F258"
+    ]
+  },
+  {
     "id": "subword-chronology",
     "track": "integration",
     "title": "How much order can a dense reader recover when 16 words or subwords between fragments are hidden?",
