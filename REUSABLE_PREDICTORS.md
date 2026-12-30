@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F402](llm-fundamentals/00402-subword-pinned/README.md) · Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · Giving a writer equal practice at both distances yielded 9.51% ordering across gaps, against 9.66% on Near. Accuracy on touching pieces fell from 74.38% to 67.01%.
+[F400](llm-fundamentals/00400-subword-backtrack/README.md) · Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They recovered 46 distant cues but gave up 109 near wins relative to the recent window.
 
-Compare continuation given reliable recency, and test whether old messages survive shared forecast training.
+Test protected recent text plus one chronological read. Check whether the original writer can teach a live decoder to keep reading old roots.
 
 Open work in `/tmp/tree2-1230`
 
-[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
-[F401](llm-fundamentals/00401-subword-weightupdate/README.md)
+[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F401](llm-fundamentals/00401-subword-weightupdate/README.md)
+[F402](llm-fundamentals/00402-subword-pinned/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2629,7 +2629,7 @@ per target than the selected two read via Eight.
 
 [F399] found that a single recency decision accounted for 93.84% of the gain from ordering eight pieces. Sorting the rest saved another .02618 bits per subword.
 
-[F400] will test whether two earlier records behind a selected anchor help recover a specific name after an edit.
+[F400] found 105 name clues by reading two earlier records, versus just 15 in the selected record. Strict wins rose from 10 to 53. Recent alone got 116.
 
 [F401] will isolate the effect of changing the weight of a retrieved prediction as new subwords arrive.
 

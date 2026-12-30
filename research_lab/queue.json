@@ -30,21 +30,6 @@
     ]
   },
   {
-    "id": "subword-backtrack",
-    "track": "integration",
-    "title": "Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls?",
-    "hypothesis": "Test whether two earlier records behind a selected anchor help recover a specific name after an edit.",
-    "test": "Use F325 edits, F386 search and F392 two-view prediction. Inspect two adjacent earlier records once the reader has chosen an anchor.",
-    "prerequisite": "Check the F325 readouts, F386 rankings and predecessor isolation.",
-    "stop": "Win 20% of edits and improve by five points over Anchor and Unrelated.",
-    "cost": "Two frozen reader index builds on GPU 1.",
-    "evidence": [
-      "F325",
-      "F386",
-      "F392"
-    ]
-  },
-  {
     "id": "subword-twinroots",
     "track": "integration",
     "title": "Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?",

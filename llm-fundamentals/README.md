@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 403 experiments listed. [F00394](00394-subword-gaptransfer/README.md). A new reader on Blend got 9.51% across gaps versus 9.66% on Near, losing 7.37 points on touching pieces.
+**State (2026-12-30)** · 403 experiments listed. [F00400](00400-subword-backtrack/README.md). Two preceding records raised strict Tree Soft name wins from 10 to 53 out of 384, missing 20%. Keeping the most recent record gave 116.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -574,7 +574,7 @@ pip install torch numpy
 | [00397-subword-unitread](./00397-subword-unitread/) | Negative scale repair | Normalizing hidden-only predictions left 101 complete answers, down from 102. Undoing a synthetic stretch recovered 1,800 answers. Length mattered but could not explain the failure. |
 | [00398-subword-twinroots](./00398-subword-twinroots/) | Planned | Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage? |
 | [00399-subword-ordercost](./00399-subword-ordercost/) | Passed continuation | Putting the predicted final piece last captured 93.84% of the ordering gain. Just 16 true recent subwords beat all 128 in predicted order by .10606 bits per subword. |
-| [00400-subword-backtrack](./00400-subword-backtrack/) | Planned | Does walking back two records follow at least 20% of name edits and gain five points over anchor and filler controls? |
+| [00400-subword-backtrack](./00400-subword-backtrack/) | Negative on names | Two preceding records raised Tree Soft name wins from 10 to 53 of 384. They recovered 46 distant cues but gave up 109 near wins relative to the recent window. |
 | [00401-subword-weightupdate](./00401-subword-weightupdate/) | Planned | Does updating the two prediction weights beat a fixed mixture on both banks at every gap? |
 | [00402-subword-pinned](./00402-subword-pinned/) | Planned | Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain? |
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00394 · A new reader on Blend got 9.51% across gaps versus 9.66% on Near, losing 7.37 points on touching pieces. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00400 · Two preceding records raised strict Tree Soft name wins from 10 to 53 out of 384, missing 20%. Keeping the most recent record gave 116. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -588,6 +588,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F397](00397-subword-unitread/README.md) Decode matched raw, stretched and normalized messages through the same reader with frozen outputs from F393.
 
 [F394](00394-subword-gaptransfer/README.md) Train matched order readers on Near, Blend and Far messages. Replay the original Split reader and compare continuous and interrupted passages.
+
+[F400](00400-subword-backtrack/README.md) Change one earlier name while holding addresses fixed. Compare temporal neighbors, unrelated filler, reversed neighbors and two live index builds.
 
 ## Build & Test Commands
 
