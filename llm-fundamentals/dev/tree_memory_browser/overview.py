@@ -10,7 +10,7 @@ CARDS=[
      'Reverse the direction while the visible passage stays fixed. See which forecasts change and how often both answers are right.'),
     ('search','F339 · Search budget','Adjust the number of branches',
      'Compare grouping by similarity with reading order across five sizes. Inspect which passages the tree actually found and what they cost.'),
-    ('deep','F324 · Packing and unpacking','Read the reconstructed stories',
+    ('deep','F324, F335 and F343 · Packing and unpacking','Read the reconstructed stories',
      'Compare the same 256 subwords read from one root or several shallower messages. Change the training input and see which words survive.'),
     ('neighbors','F331 · Emergent vocabulary','Explore related words',
      'Choose a noun and see which passages appear nearby when identical words are excluded. Compare learned distances with literal code matches.'),

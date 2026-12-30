@@ -64,6 +64,26 @@ async function inspect(page){
     await by('number').press('Enter');
   };
   assert.deepEqual(await data(),['Plain','Random',5,0,0]);
+  if(await by('budget').count()){
+    assert.equal(await by('budget').locator('table').count(),3);
+    assert.equal(await by('budget').locator('tbody tr').count(),14);
+    assert.match(await text('budget'),/91\.68%/);
+    await by('long').locator('summary').click();
+    assert.equal(await by('long').locator('table').first().isVisible(),true);
+    await layout(page);
+    await by('long').locator('summary').click();
+  }
+  if(await by('multi').count()){
+    await by('multi').click();
+    assert.deepEqual(await data(),['Plain','Multi',5,0,0]);
+    assert.equal(await text('b-head'),'Multi');
+    await layout(page);
+    await by('metric').selectOption('5');
+    await by('depth-3').click();
+    const whole=await page.evaluate(()=>source.models.Multi.counts[3][5]);
+    assert.equal(await text('counts'),'Plain 57 · Multi '+whole+' · out of 512');
+    await by('reset').click();
+  }
   assert.equal(await by('depths').locator('button').count(),6);
   assert.equal(await by('map').locator('svg').count(),6);
   assert.equal(await by('text1').locator('span').count(),64);
@@ -194,7 +214,8 @@ async function inspect(page){
         assert.equal(await page.locator('header a[href="index.html"]').count(),1);
         if(enabled){
           if(width===widths[0]){
-            assert.deepEqual(await page.evaluate(recount),[[131072,10000,85317,3930],24,2,[93379,0]]);
+            const count=await page.locator('#multi').count()?30:24;
+            assert.deepEqual(await page.evaluate(recount),[[131072,10000,85317,3930],count,2,[93379,0]]);
           }
           await inspect(page);
         }else{

@@ -1,4 +1,4 @@
-"""Build the offline F324 viewer from the published numeric evidence.
+"""Build the offline F324, F335 and F343 guide from published numeric evidence.
 
 python -B deep_guide.py --data ~/data/research -o deep.html
 
@@ -22,6 +22,8 @@ PINS = {
     314:'db0775326205317ccf5e7adc855777a3341dd918228b6d8a07f746eee47a0908',
 }
 F324_SHA = '410ec3ead32d5b2c0e0b649317588652af2ec7f5a6505c2150654e6b18009eb2'
+F335_SHA = '909b365bf1547357bb7fbde09b617f876be899fb75953feb3660a3ffe9a16131'
+F343_SHA = '872d90373fd4d7a7ada44371fe612acb0eb21dd84f15adb7d71b400fc38a5844'
 FOLDERS = {257:'corpus',279:'depth',314:'dose',324:'deepcopy'}
 ROWS,WIDTH,VOCAB = 512,256,10000
 SIZES = (8,16,32,64,128,256)
@@ -86,27 +88,82 @@ def compare(truth,pred,common,first,levels):
     return dict(counts=stats,edits=records)
 
 
-def results(study,stats):
+def results(study,stats,arm='Random'):
     n = ROWS*WIDTH
     for d,size in enumerate(SIZES):
         for field,label in enumerate(('token','exact')):
-            delta = stats['Random']['counts'][d][field]-stats['Plain']['counts'][d][field]
+            delta = stats[arm]['counts'][d][field]-stats['Plain']['counts'][d][field]
             paired = study['paired'][label+str(size)]
             require(paired['estimate']==delta/(n if field==0 else n//size), 'Incorrect paired difference')
     pair = study['paired']['token256']
     expected = dict(gain=pair['estimate']>=.02,positive=pair['ci95'][0]>0,
-                    retain=stats['Random']['counts'][3][0]/n>=.95,
+                    retain=stats[arm]['counts'][3][0]/n>=.95,
                     isolation=all(q['clean']['acc']-q['shuffle']['acc']>=.30
-                                  for q in study['arms']['Random']['levels']))
+                                  for q in study['arms'][arm]['levels']))
     require(study['checks']==expected, 'Incorrect decision conditions')
-    require(all(study['training'][k]['steps']==60000 and study['training'][k]['reason']=='complete'
-                for k in MODELS[:2]), 'Need both complete fits')
+    training = study['training']
+    fits = [training[k] for k in MODELS[:2]] if arm=='Random' else [training]
+    require(all(t['steps']==60000 and t['reason']=='complete' for t in fits), 'Need complete fits')
     require(study['decision']==('success' if all(expected.values()) else 'negative'),
             'Inconsistent experiment decision')
     return dict(gain=pair['estimate'],interval=pair['ci95'],success=all(expected.values()))
 
 
-def collect(data,pin,experiment=None):
+def extra(folder,pin,control,cfg,truth,first,common,models):
+    """Optional follow-up with the same report rows, starting weights and clean stream."""
+    report,current = read(folder,pin)
+    require(report['reference']==current['reference']=='Plain' and current['f324']==control,
+            'Expected F324 Plain control')
+    require(all(current[k]==cfg[k] for k in ('starts','rates','initial','draws','f257','device')),
+            'Changed study conditions')
+    require(current['share']==.5,'Wrong multistep weighting')
+    path = checked(folder/'Multi.npz',report['raw'])
+    with np.load(path,allow_pickle=False) as arrays:
+        require(np.array_equal(arrays['ids'],truth),'Misaligned F335 passages')
+        choices = ids(arrays['pred'],(6,4,ROWS,WIDTH))[:,0]
+    models['Multi'] = compare(truth,choices,common,first,report['arms']['Multi']['levels'])
+    for d,size in enumerate(SIZES):
+        count = models['Multi']['counts'][d][5]-models['Plain']['counts'][d][5]
+        require(report['paired']['whole'+str(size)]['estimate']==count/ROWS,'Whole passage difference')
+    return report,results(report,models,'Multi')
+
+
+def costs(base,control,stream):
+    """Recount every F343 fixed-budget row from saved predictions on contiguous open text."""
+    folder = base/'exp_00343/001_breadth'
+    scores,settings = read(folder,F343_SHA)
+    require(settings['f324']==control and settings['f257']==PINS[257],'F343 prior')
+    require(scores['decision']==scores['extension']['decision']=='success','Wrong F343 study')
+    values = {}
+    for n,budget in [(256,1024),(512,2048),(512,1024)]:
+        key = f'{n}x{budget}'
+        values[key] = []
+        truth = stream[np.arange(ROWS)[:,None]*3072+np.arange(n)]
+        for span in (256,128,64,32,16):
+            groups = n//span
+            bits = budget//(groups*64)
+            if not bits:
+                continue
+            name = f'{n}_{span}_{bits}'
+            row = [groups,span,bits]
+            for model in ('Plain','Random'):
+                filename = model+'_'+name+'.npz'
+                path = checked(folder/filename,scores['raw'][filename])
+                with np.load(path,allow_pickle=False) as arr:
+                    hits = ids(arr['pred'],truth.shape)==truth
+                    serialized = arr['wire']
+                    require(serialized.dtype==np.uint8 and serialized.shape==(ROWS,budget),'Byte cost')
+                record = scores['arms'][model][name]
+                require(hits.mean()==record['acc'] and hits.all(1).sum()==record['whole']==0,'F343 counts')
+                require(record['bytes']==budget and record['slots']==groups*2,'F343 storage')
+                row.append(float(hits.mean()))
+            values[key].append(row)
+    pair = scores['paired']['Plain']['256_128_8']
+    require(values['256x1024'][1][3]-values['256x1024'][0][3]==pair['estimate'],'F343 gain')
+    return dict(source=F343_SHA,values=values,**pair)
+
+
+def collect(data,pin,experiment=None,follow=None):
     base = Path(data).expanduser()
     if base.name!='llm-fundamentals' and not (base/'exp_00257').is_dir():
         base /= 'llm-fundamentals'
@@ -150,8 +207,16 @@ def collect(data,pin,experiment=None):
                     require(np.array_equal(source['pred'][3,0,::4],pred[3,:,:64]), 'F314 readback mismatch')
         models[model] = compare(truth,pred,common,first,verified['arms'][name]['levels'])
     summary = results(reports[324],models)
-    return dict(source=pin.lower(),models=models,freq=frequency.tolist(),vocab=vocab,truth=b64(truth),
-                common=int(common.sum()),types=len(first),**summary)
+    output = dict(source=pin.lower(),models=models,freq=frequency.tolist(),vocab=vocab,truth=b64(truth),
+                  common=int(common.sum()),types=len(first),**summary)
+    if follow is not False:
+        folder = Path(follow).expanduser() if follow else base/'exp_00335/001_multistep'
+        study,results335 = extra(folder,F335_SHA,output['source'],settings[324],truth,first,common,models)
+        require(study['arms']['Plain']==reports[324]['arms']['Plain'],'Mismatched F335 control')
+        leaf = [study['arms'][name]['descent']['50'] for name in ('Plain','Multi')]
+        output['follow'] = dict(source=F335_SHA,leaf=leaf,**results335)
+        output['budget'] = costs(base,output['source'],stream)
+    return output
 
 
 PAGE = r"""<!doctype html>
@@ -160,7 +225,7 @@ PAGE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Five merges, one memory · TinyStories F324</title>
+<title>Five merges, one memory · TinyStories __STUDY__</title>
 <style>__CSS__</style>
 </head>
 <body>
@@ -168,11 +233,11 @@ PAGE = r"""<!doctype html>
 <header>
   <div class="wrap top">
     <a class="brand" href="index.html"><i aria-hidden="true"></i> Memory trees</a>
-    <nav aria-label="On this page"><a href="#lab">Results</a><a href="#inspect">Passages</a><a href="#how">Method</a></nav>
+    <nav aria-label="On this page"><a href="#lab">Results</a><a href="#inspect">Passages</a>__BUDGETLINK__<a href="#how">Method</a></nav>
   </div>
   <div class="wrap hero">
     <div>
-      <div class="tag">TinyStories &nbsp; / &nbsp; F324 &nbsp; / &nbsp; 512 passages</div>
+      <div class="tag">TinyStories &nbsp; / &nbsp; __STUDY__ &nbsp; / &nbsp; 512 passages</div>
       <h1>Five merges,<br> one memory</h1>
       <p>Eight subwords go into a leaf. After five rounds of pairing, one message holds a passage of 256. How much text can the reader recover once we discard the children?</p>
     </div>
@@ -196,6 +261,7 @@ PAGE = r"""<!doctype html>
       <span>Correct subwords across 131,072 positions. The paired 95% interval spans __INTERVAL__ points.
         __VERDICT__</span></div>
   </div>
+  __FOLLOW__
   <noscript><p>Enable JavaScript to explore story text and change metrics. The figures above and table below are available offline.</p>__FALLBACK__</noscript>
   <div class="live" hidden>
     <div class="settings">
@@ -280,8 +346,9 @@ PAGE = r"""<!doctype html>
       and brackets enclose bytes without a printable character. Some passages cross story boundaries.</p>
   </div>
 </section>
+__BUDGET__
 <section id="how">
-  <div class="tag">03 &nbsp; / &nbsp; Reading the evidence</div>
+  <div class="tag">__LAST__ &nbsp; / &nbsp; Reading the evidence</div>
   <h2>One budget, two continuations</h2>
   <div class="columns">
     <div>
@@ -309,11 +376,11 @@ PAGE = r"""<!doctype html>
       The original data remain available for scoring. Text and predictions are embedded in this page.
       Search and passage navigation use the original text. They never alter training or the aggregate comparisons.
       The closed exam stayed sealed.</p>
-    <p>F324 verified result SHA-256</p><code>__PIN__</code>
+    <p>F324 verified result SHA-256</p><code>__PIN__</code>__PINTWO__
   </details>
 </section>
 </main>
-<footer class="wrap"><a href="index.html">← Study overview</a><span>F324 · Open TinyStories data</span><a href="#lab">Back to results ↑</a></footer>
+<footer class="wrap"><a href="index.html">← Study overview</a><span>__STUDY__ · Open TinyStories data</span><a href="#lab">Back to results ↑</a></footer>
 <script id="payload" type="application/json">__DATA__</script>
 <script>__JS__</script>
 </body>
@@ -400,6 +467,12 @@ select,input:not([type=checkbox]){display:block;width:100%;margin-top:.35rem}
 .readout{margin:.85rem 0 0;padding:.9rem 1rem;border-radius:.5rem;background:var(--ink);color:white;
  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;font-size:.94rem}
 .readout strong{color:#abecd7}
+.follow{background:var(--mist);border:1px solid var(--rule);padding:1rem 1.2rem;margin:-.7rem 0 1.7rem;
+ display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.9rem 1.6rem;border-radius:.6rem}
+.follow strong{display:block;color:var(--sea);font:500 clamp(2rem,4vw,2.7rem)/1.15 var(--serif)}
+.follow p{margin:.45rem 0 0;font-size:.92rem;max-width:86ch}
+.follow button{margin-top:.7rem}
+@media(max-width:680px){.follow{grid-template-columns:1fr;gap:.5rem}}
 .wins{margin:1rem 0;display:flex;align-items:center;gap:.55rem .75rem;flex-wrap:wrap}
 .wins>div{flex:1 1 16rem}
 .wins small{display:block;font-size:.86rem;color:var(--muted)}
@@ -458,6 +531,23 @@ summary{font-weight:740;color:var(--ink)}
 code{overflow-wrap:anywhere}
 footer.wrap{padding:1.8rem 0 2.3rem}
 table{width:100%;border-collapse:collapse}
+#budget table{margin:.5rem 0 1.3rem;background:var(--paper)}
+#budget th{text-align:right}
+#budget td{padding:.7rem .6rem}
+#budget th,#budget td{font-size:.92rem}
+#budget td:nth-last-child(-n+2){width:32%}
+#budget .bar{gap:.5rem}
+#budget .primary{background:#e7f1eb;font-weight:720}
+#budget details{margin-top:.85rem}
+#budget summary{padding:.22rem 0}
+@media(max-width:700px){
+ #budget th,#budget td{padding:.55rem .28rem;font-size:.82rem}
+ #budget td:nth-last-child(-n+2){width:23%}
+}
+@media(max-width:460px){
+ #budget th,#budget td{font-size:.77rem;padding:.5rem .15rem}
+ #budget th:nth-child(3),#budget td:nth-child(3){display:none}
+}
 td,th{text-align:right;padding:.4rem;border-bottom:1px solid var(--rule)}
 @media(max-width:860px){
  .hero{gap:1.6rem}
@@ -569,7 +659,8 @@ const meanings={
   Plain:'Plain kept the training text intact.',
   Random:'Random practiced copying eight replacements per 64 subwords.',
   F279:'F279 used a different 64-subword start and GPU.',
-  Start:'Start had two new levels with no deep training yet.'
+  Start:'Start had two new levels with no deep training yet.',
+  Multi:'Multi also learned to recover child messages several steps down.'
 };
 function rate(model,d){
   return 100*source.models[model].counts[d][state.metric]/denominator(d,state.metric);
@@ -801,6 +892,16 @@ function choose(side,other,value){
   state[side]=value;
   setDepth(state.d);
 }
+if($('multi')){
+  $('multi').onclick=()=>{
+    state.a='Plain';
+    state.b='Multi';
+    state.metric=0;
+    setDepth(5);
+    $('depth-5').focus({preventScroll:true});
+    $('depth-5').scrollIntoView({block:'center'});
+  };
+}
 $('left').onchange=e=>choose('a','b',e.target.value);
 $('right').onchange=e=>choose('b','a',e.target.value);
 $('metric').onchange=e=>{state.metric=Number(e.target.value);drawTable()};
@@ -862,14 +963,82 @@ def signed(x):
     return f'{100*x:+.2f}'.replace('-','−')
 
 
+def comparison(stats):
+    require(stats['source']==F343_SHA,'Unexpected F343 digest')
+    def band(rate,css):
+        return (f'<td class="{css}"><div class="bar {css}"><i aria-hidden="true"><em style="width:{rate*100}%">'
+                f'</em></i><b>{rate*100:.2f}%</b></div></td>')
+    def table(key):
+        rows = []
+        for count,span,bits,plain,random in stats['values'][key]:
+            label = ' class="primary"' if bits==8 else ''
+            rows.append(f'<tr{label}><td>{count} × {span}</td><td>{bits}</td><td>{2*count}</td>'+
+                        band(plain,'left')+band(random,'right')+'</tr>')
+        return ('<table><thead><tr><th>Saved</th><th>Bits</th><th>Slots</th><th class="left">Plain</th>'
+                '<th class="right">Random</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>')
+    lower,upper = map(signed,stats['ci95'])
+    return f"""<section id="budget">
+      <div class="tag">03 &nbsp; / &nbsp; F343 &nbsp; / &nbsp; Equal storage</div>
+      <h2>How far do 1,024 bytes go?</h2>
+      <p>Save more messages using fewer bits per value. Two half passages at eight bits gave Plain
+      <b>{signed(stats['estimate'])} points</b> over one full passage at 16 bits.
+      The paired 95% interval spans {lower} to {upper} points.</p>
+      <h3>256 subwords · 1,024 bytes</h3>
+      {table('256x1024')}
+      <p class="small">Correct subwords on the same 512 passages. Each saved message has two vector slots.
+      Fewer bits let us keep more slots at the same byte cost. The reader still has to open each message.
+      Only the saved level is rounded. These two readers are frozen. The tables below keep Plain and Random even if you change the readers above.</p>
+      <details id="long"><summary>What if the passage doubles to 512 subwords?</summary>
+      <p>Keep each start and include the next 256 subwords. Adjacent messages open independently.
+      The first half overlaps the original measurement.</p>
+      <h3>512 subwords · 1,024 bytes</h3>{table('512x1024')}
+      <h3>512 subwords · 2,048 bytes</h3>{table('512x2048')}
+      </details>
+      <p><b>No passage came back intact</b> at any of these settings.
+      Storing the original IDs directly takes 448 bytes per 256 or 896 per 512.</p>
+    </section>"""
+
+
 def html(data):
-    require(tuple(data['models'])==MODELS and re.fullmatch(r'[a-f0-9]{64}',data['source']), 'Expected F324')
+    follow = data.get('follow')
+    models = MODELS+('Multi',) if follow else MODELS
+    require(tuple(data['models'])==models and re.fullmatch(r'[a-f0-9]{64}',data['source']), 'Expected F324')
     def score(name,d):
         return f"{100*data['models'][name]['counts'][d][0]/(WIDTH*ROWS):.2f}%"
-    fallback = ('<table><thead><tr><th>Span</th><th>Plain</th><th>Random</th></tr></thead><tbody>'+
-                ''.join(f'<tr><td>{SIZES[d]}</td><td>{score("Plain",d)}</td><td>{score("Random",d)}</td></tr>'
+    followup,pin2 = '',''
+    study = 'F324'
+    shown = ['Plain','Random']
+    if follow:
+        shown.append('Multi')
+        study += ' + F335'
+        require(follow['source']==F335_SHA, 'Unexpected F335 digest')
+        pin2 = '<p>F335 verified result SHA-256</p><code>'+escape(follow['source'])+'</code>'
+        verdict = 'met' if follow['success'] else 'missed'
+        lower,upper = map(signed,follow['interval'])
+        followup = f"""<div class="follow">
+          <div><div class="tag">F335 · Multi</div><strong>{score('Multi',5)}</strong></div>
+          <div><b>Can the reader learn from errors along the way?</b>
+          <p>Multi repeats Plain’s training and spends half the child loss on messages predicted two to five
+          steps down. It kept the same root size and {verdict} the study target.
+          The change at 256 was <b>{signed(follow['gain'])} points</b> against Plain.
+          The paired 95% interval spans {lower} to {upper} points.</p>
+          <p>Cosine similarity to the correct leaf rose from {follow['leaf'][0]['cosine']:.3f}
+          to {follow['leaf'][1]['cosine']:.3f}. Similarity to its wrong sibling also rose,
+          from {follow['leaf'][0]['swapped']:.3f} to {follow['leaf'][1]['swapped']:.3f}.</p>
+          <button type="button" class="live" id="multi" hidden>Compare Plain and Multi ↓</button>
+          </div></div>"""
+    budget,link,last = '','','03'
+    if 'budget' in data:
+        study += ' + F343'
+        budget = comparison(data['budget'])
+        link = '<a href="#budget">Storage</a>'
+        last = '04'
+        pin2 += '<p>F343 verified result SHA-256</p><code>'+escape(data['budget']['source'])+'</code>'
+    fallback = ('<table><thead><tr><th>Span</th>'+''.join(f'<th>{m}</th>' for m in shown)+'</tr></thead><tbody>'+
+                ''.join(f'<tr><td>{SIZES[d]}</td>'+''.join('<td>'+score(m,d)+'</td>' for m in shown)+'</tr>'
                         for d in reversed(range(6)))+'</tbody></table>')
-    values = dict(CSS=CSS,JS=JS,FORK=diagram(),OPTIONS=''.join('<option>'+m+'</option>' for m in MODELS),
+    values = dict(CSS=CSS,JS=JS,FORK=diagram(),OPTIONS=''.join('<option>'+m+'</option>' for m in models),
+                  STUDY=study,FOLLOW=followup,PINTWO=pin2,BUDGET=budget,BUDGETLINK=link,LAST=last,
                   PLAIN=score('Plain',5),RANDOM=score('Random',5),GAIN=signed(data['gain']),
                   INTERVAL=' to '.join(map(signed,data['interval'])),
                   VERDICT=('Random met all four criteria.' if data['success']
@@ -886,13 +1055,17 @@ def main(argv=None):
     parser.add_argument('--data',type=Path,required=True,help='Research data folder or its llm-fundamentals subdirectory')
     parser.add_argument('--experiment',type=Path,help='Staged F324 folder containing verified.json')
     parser.add_argument('--pin',default=F324_SHA,help='F324 verified.json SHA-256')
+    extra_args = parser.add_mutually_exclusive_group()
+    extra_args.add_argument('--base-only',action='store_const',const=False,dest='follow',
+                            help='Build the earlier four-reader page using F324 alone')
+    extra_args.add_argument('--follow',type=Path,help='Staged F335 folder containing verified.json')
     parser.add_argument('-o','--output',type=Path,required=True)
     args = parser.parse_args(argv)
     path = args.output
     if path.suffix.lower()!='.html' or path.name.lower() in ('index.html','reports.html') or path.is_symlink():
         parser.error('Use a separate HTML output file')
     try:
-        data = collect(args.data,args.pin,args.experiment)
+        data = collect(args.data,args.pin,args.experiment,args.follow)
         text = html(data).encode('utf-8')
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(text)
