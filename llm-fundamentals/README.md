@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 421 experiments listed. [F00417](00417-subword-vintages/README.md). In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text.
+**State (2026-12-30)** · 422 experiments listed. [F00417](00417-subword-vintages/README.md). In mixed banks, Pair read 1,942 of 2,048 original records by address but found none of 8,192 original quotes first. Reindexing from stored roots restored 3,688 wins against 3,698 from original text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -595,6 +595,7 @@ pip install torch numpy
 | [00418-subword-bridge](./00418-subword-bridge/) | Planned | Predictive training makes a writer's summary more useful to a separate frozen language model. |
 | [00419-subword-datecal](./00419-subword-datecal/) | Planned | Can within-date score standardization recover old hits without losing more than five points on newer targets? |
 | [00420-recsa-adapt](./00420-recsa-adapt/) | Planned | Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword? |
+| [00421-subword-timeread](./00421-subword-timeread/) | Planned | Do two trees improve older name wins by three points when adjacent records actually belong together? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

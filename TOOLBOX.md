@@ -2469,6 +2469,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F421] will test whether time is most useful during search or after choosing a passage, on banks with real consecutive records.
+
 [F416] will compare time, similarity, both and a scrambled second tree at identical search and reading budgets.
 
 [Study](SUBWORD_STUDY.md#training-a-search-key-on-paired-text) · Teacher-written synopses and curated pairs supply information unavailable on a raw stream.
@@ -4738,7 +4740,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1064 numbered reports**. The 519 recent records include replications,
+As of 2026-12-30 the toolbox links all **1065 numbered reports**. The 520 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4746,7 +4748,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 421 | [F22]–[F420] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 422 | [F22]–[F421] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5333,6 +5335,7 @@ Run `./research check` after editing.
 [F418]: llm-fundamentals/00418-subword-bridge/README.md
 [F419]: llm-fundamentals/00419-subword-datecal/README.md
 [F420]: llm-fundamentals/00420-recsa-adapt/README.md
+[F421]: llm-fundamentals/00421-subword-timeread/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

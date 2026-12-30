@@ -1,0 +1,69 @@
+{
+  "id": "subword-timeread",
+  "plan": "llm-fundamentals/tasks/00409-subword-timeread.md",
+  "plan_sha256": "3811e610a3f1c75cb2b9d8b6883d3f58af0f8f73451d811170e2e5e38719d783",
+  "setup": "Replay 576 strict paired name edits in two banks. Compare Grouped, Time, Dual and Shuffle, reading two true or unrelated predecessors at equal attention and pricing costs.",
+  "claim": "Do two trees improve older name wins by three points when adjacent records actually belong together?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify F400, F407, F413 and F416 sources, policies and code."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 576,
+      "reason": "Require all three bands and one isolated earlier name change."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baselines",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce Recent, supplied, Full and Soft Walk results in both open panels."
+    },
+    {
+      "metric": "errors",
+      "group": "path",
+      "op": "==",
+      "limit": 0,
+      "min_count": 576,
+      "reason": "Restore every context at its known final address. Replace its predecessors and confirm missing evidence is detectable."
+    },
+    {
+      "metric": "errors",
+      "group": "setup",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify address remapping, dual budgets, duplicate handling and stable tie breaks."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Recount candidates, positions and memory separately per search layout and panel."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test margin, retention, interval and decline boundaries."
+    }
+  ]
+}
