@@ -2497,6 +2497,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F443] will repeat F439 on different development stories and hold the target words fixed through a longer gap wherever enough earlier text exists.
+
 [F439] stored the sum of two normalized half keys as one FP16 vector. Ranking by it added .003139 bits saved per subword. Rebuilding the hierarchy by it added another .003615 at one key per record. On the two F432 banks, correct choices rose from 2,565 to 3,212.
 
 [F432] used the same 1,214 scores for wider search or checking chronological predecessors. The second choice added 204 true winners and .002055 bits saved per new subword but cost 6 MiB extra per bank. A switch by anchor confidence trailed always checking.
@@ -4782,7 +4784,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1086 numbered reports**. The 541 recent records include replications,
+As of 2026-12-30 the toolbox links all **1087 numbered reports**. The 542 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4790,7 +4792,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 443 | [F22]–[F442] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 444 | [F22]–[F443] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5399,6 +5401,7 @@ Run `./research check` after editing.
 [F440]: llm-fundamentals/00440-subword-courier/README.md
 [F441]: llm-fundamentals/00441-recsa-locate/README.md
 [F442]: llm-fundamentals/00442-subword-lifespan/README.md
+[F443]: llm-fundamentals/00443-subword-repfold/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

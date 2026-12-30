@@ -1,0 +1,101 @@
+{
+  "id": "subword-repfold",
+  "plan": "llm-fundamentals/tasks/00431-subword-repfold.md",
+  "plan_sha256": "286dda9d8bfc4dd3ccdd9114ea6753469d8868b663811c9b7581bb1e236438d1",
+  "setup": "Repeat F439 on F376 short gaps and on 1,396 stories with enough prehistory for a 96-subword gap. Freeze ranking and readers, count eligible stories and use the paired missing-source bank.",
+  "claim": "Does summing adjacent keys before grouping replicate on different stories and at longer interruptions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify frozen archives, layouts, weights and disjoint F376 and F386 documents."
+    },
+    {
+      "metric": "errors",
+      "group": "contexts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 18152,
+      "reason": "Require all measured queries and exact earlier contexts in both banks."
+    },
+    {
+      "metric": "errors",
+      "group": "long",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1396,
+      "reason": "Verify long interruptions, held query tokens and no visible gap words."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 598,
+      "reason": "Verify supplied sources beat recent and rotated records at each pilot gap."
+    },
+    {
+      "metric": "errors",
+      "group": "scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check two archived controls within the declared GPU tolerances."
+    },
+    {
+      "metric": "errors",
+      "group": "keys",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check directions of archived key vectors across devices."
+    },
+    {
+      "metric": "errors",
+      "group": "broken",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify ties, alignment damage and magnitude controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match direct scoring and all-branch retrieval."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Require unchanged initial scores after changing later words."
+    },
+    {
+      "metric": "errors",
+      "group": "budgets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check Wide, Fold and Regroup costs."
+    },
+    {
+      "metric": "errors",
+      "group": "verdicts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test margins and per-gap coverage checks."
+    }
+  ]
+}

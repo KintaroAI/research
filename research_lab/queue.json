@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-repfold",
+    "track": "integration",
+    "title": "Does summing adjacent keys before grouping replicate on different stories and at longer interruptions?",
+    "hypothesis": "Repeat F439 on different development stories and hold the target words fixed through a longer gap wherever enough earlier text exists.",
+    "test": "Repeat F439 on F376 short gaps and on 1,396 stories with enough prehistory for a 96-subword gap. Freeze ranking and readers, count eligible stories and use the paired missing-source bank.",
+    "prerequisite": "Require F376 disjoint from F386, both control readers, calibrated cross-device tolerances and fixed 1,396-case eligibility.",
+    "stop": "Require .001 bits for each short-gap improvement and the longer overall improvement, with paired coverage and missing guards.",
+    "cost": "Shared GPU 0. Three mechanisms and two banks per gap, independent fresh verification, no training.",
+    "evidence": [
+      "F376",
+      "F432",
+      "F439"
+    ]
+  },
+  {
     "id": "subword-lifespan",
     "track": "integration",
     "title": "Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots?",

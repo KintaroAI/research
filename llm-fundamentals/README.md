@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 443 experiments listed. [F00439](00439-subword-timefold/README.md). Adding the two passage keys and rebuilding the hierarchy gave 3,212 true choices versus 2,565 for anchor keys and saved another .006754 bits per subword at the same stored size and scores.
+**State (2026-12-30)** · 444 experiments listed. [F00439](00439-subword-timefold/README.md). Adding the two passage keys and rebuilding the hierarchy gave 3,212 true choices versus 2,565 for anchor keys and saved another .006754 bits per subword at the same stored size and scores.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -617,6 +617,7 @@ pip install torch numpy
 | [00440-subword-courier](./00440-subword-courier/) | Planned | The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction. |
 | [00441-recsa-locate](./00441-recsa-locate/) | Planned | Can content-directed opening yield 15 interrupted wins without erasing nearby use? |
 | [00442-subword-lifespan](./00442-subword-lifespan/) | Planned | Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots? |
+| [00443-subword-repfold](./00443-subword-repfold/) | Planned | Does summing adjacent keys before grouping replicate on different stories and at longer interruptions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

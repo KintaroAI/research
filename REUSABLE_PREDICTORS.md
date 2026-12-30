@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F443](llm-fundamentals/00443-subword-repfold/README.md) · Does summing adjacent keys before grouping replicate on different stories and at longer interruptions?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F439](llm-fundamentals/00439-subword-timefold/README.md) · Regroup used one summed key and chose 3,212 of 7,680 sources versus 2,565 with anchor keys. It saved .036267 bits per subword over recent input on the two F432 banks.
 
