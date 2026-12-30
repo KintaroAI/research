@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 447 experiments listed. [F00445](00445-recsa-reread/README.md). Rereading 49 selected tokens won 60/128 interrupted pairs at 4K versus 26 forcing an address or eight copying just one word. It displaced useful nearby text.
+**State (2026-12-30)** · 448 experiments listed. [F00445](00445-recsa-reread/README.md). Rereading 49 selected tokens won 60/128 interrupted pairs at 4K versus 26 forcing an address or eight copying just one word. It displaced useful nearby text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -621,6 +621,7 @@ pip install torch numpy
 | [00444-recsa-index](./00444-recsa-index/) | Both gates missed | The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten. |
 | [00445-recsa-reread](./00445-recsa-reread/) | Copy missed retention, neighbors helped | Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention. |
 | [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
+| [00447-subword-padfold](./00447-subword-padfold/) | Planned | Does the long-gap prediction result keep the missing-source guard with identical full batch shapes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

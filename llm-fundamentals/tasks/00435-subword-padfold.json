@@ -1,0 +1,85 @@
+{
+  "id": "subword-padfold",
+  "plan": "llm-fundamentals/tasks/00435-subword-padfold.md",
+  "plan_sha256": "f622f697e9a8e6605b833b68836a662a92550a5d5078b5ae6ca4c796c2e4b39d",
+  "setup": "Replay all F443 eligible long-gap trials in full batches and verify reversal with different padding. Reproduce the original paired interval draws and test sensitivity to 100,000 draws.",
+  "claim": "Does the long-gap prediction result keep the missing-source guard with identical full batch shapes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Verify F443 data, code, scores and 4090 hardware type."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2792,
+      "reason": "Check every query, visible input, paired source and gap."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 86,
+      "reason": "Verify known source against missing and damaged contexts."
+    },
+    {
+      "metric": "errors",
+      "group": "transfer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Match both historical recent and supplied-anchor controls on the same GPU."
+    },
+    {
+      "metric": "errors",
+      "group": "partial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40,
+      "reason": "Reproduce two earlier partial batches with 39 distinct stories."
+    },
+    {
+      "metric": "errors",
+      "group": "full",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2792,
+      "reason": "Recover recent forecasts on every padded original case."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "weights",
+      "op": "==",
+      "limit": 0,
+      "min_count": 280,
+      "reason": "Verify only artificial copies are excluded, with exact original recovery under both orders."
+    },
+    {
+      "metric": "errors",
+      "group": "paired_draw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5000,
+      "reason": "Recount prior paired intervals in the original order."
+    },
+    {
+      "metric": "errors",
+      "group": "limits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check paired win and harm thresholds on controlled examples."
+    }
+  ]
+}

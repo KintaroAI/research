@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-padfold",
+    "track": "integration",
+    "title": "Does the long-gap prediction result keep the missing-source guard with identical full batch shapes?",
+    "hypothesis": "Retain all 1,396 longer histories while padding both banks to full batches. Check identical paired Recent predictions and the original missing-source guards.",
+    "test": "Replay all F443 eligible long-gap trials in full batches and verify reversal with different padding. Reproduce the original paired interval draws and test sensitivity to 100,000 draws.",
+    "prerequisite": "Require F443, archived row mismatches, restored controls, identical paired queries and complete history eligibility.",
+    "stop": "Repeat F443 long gains, coverage and both missing-source tests at unchanged limits. Check interval stability separately.",
+    "cost": "Shared GPU 1, full batches with reversed-order repeat and CPU audit. No training.",
+    "evidence": [
+      "F432",
+      "F439",
+      "F443"
+    ]
+  },
+  {
     "id": "recsa-resume",
     "track": "integration",
     "title": "Can next-token training on interrupted text recover distant names while preserving ordinary text?",
