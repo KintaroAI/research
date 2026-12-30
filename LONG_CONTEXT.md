@@ -287,3 +287,16 @@ Dense on the same respective cards, with lower ordinary loss.
 Picking the unusual key helped versus a random choice, 13 and
 14 medium pairs against four each. Dense got 97 and 95. These
 are story pairs at 256–511 bytes of separation near the start.
+
+### Spend more of the same budget just beyond the window
+
+[F223](llm-fundamentals/00223-fold-front/README.md) shifted
+a fixed number of votes toward the nearest excluded blocks.
+Against equal counts per band this lowered loss by 0.01919
+and 0.01959 bits/byte. Front64 read 8K prompts at 1.72× Dense
+throughput. At gaps of 640+ bytes, it kept only 10 and 17 pairs
+against Dense 33 and 41. Doubling votes per band to 128 gave
+30 and 38 at 1.253× and 1.255×. Those speed margins are small
+and the memory peaks much higher than Dense. The weights were
+trained with full attention. Neither training speed nor cached
+generation was measured here.

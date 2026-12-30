@@ -16,21 +16,6 @@
     ]
   },
   {
-    "id": "fold-front",
-    "track": "integration",
-    "title": "Which older blocks deserve individual votes?",
-    "hypothesis": "will test if reallocating votes toward the exact window helps at fixed slots, with a reverse control and separate quality and speed checks.",
-    "test": "Move Fold64 votes to the nearest excluded block or reverse the same allocation. Check larger Fold96 and Fold128 budgets separately.",
-    "prerequisite": "Reproduce F220 Dense and Fold64, check exact slot and padding equality, edit causality and direct FP64 attention.",
-    "stop": "Stop on failed admission, nonfinite values, verification disagreement or five minutes per command.",
-    "cost": "One otherwise idle 4090 after F214 primary training. Two frozen starts, 32 report passages and 256 paired stories. Target under five minutes total.",
-    "evidence": [
-      "F210",
-      "F215",
-      "F220"
-    ]
-  },
-  {
     "id": "bridge-long",
     "track": "integration",
     "title": "Can one exact layer retain the name after 100k steps?",

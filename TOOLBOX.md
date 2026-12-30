@@ -1808,7 +1808,11 @@ gave 67 strict old-name wins versus 29 for a single region and
 26 with addresses from another story. Eight reads got 77. Keep
 a first-page control. It won at 64 positions on this biased sample.
 
-[F223] will test if reallocating votes toward the exact window helps at fixed slots, with a reverse control and separate quality and speed checks.
+[F223] **Spend detail first at the window edge.** Moving votes into
+the nearest excluded band improved over equal allocation by
+0.01919 and 0.01959 bits per byte, keeping 1.72× Dense prompt
+speed. At larger cost Fold128 kept 30 and 38 far pairs versus
+Dense 33 and 41. It barely exceeded the 1.25× speed target.
 
 [F224] **Check whether full reads make retrieval worse.** In Key,
 a four-query final-layer request at a known time got 110 and 107

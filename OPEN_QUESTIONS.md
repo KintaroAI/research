@@ -1072,3 +1072,8 @@ found a large improvement for Dense with actual preceding bytes and a loss with 
 
 **29 December 2026.** [F222](llm-fundamentals/00222-summary-budget/README.md)
 improved from 26 to 67 strict answers with four disjoint reads and 77 with eight. Put the first mention at unpredictable locations. Compare the same disjoint selector, a cheap positional prior, transferred addresses and a known address, with equal numbers of old states and separate accounting for search.
+
+## Does the larger band budget recover names deep in a real prompt?
+
+**29 December 2026.** [F223](llm-fundamentals/00223-fold-front/README.md)
+recovered 30 and 38 far pairs with Fold128 against Dense 33 and 41 near the start. Check shifted placements before accepting the cost of training with this operator. Measure the working buffers and reduce their peak.

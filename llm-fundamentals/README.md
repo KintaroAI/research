@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 226 experiments listed. [F00202](00202-branch-long/README.md). Unusual keys improved paired recall over random choices but fell far short of full attention.
+**State (2026-12-29)** · 226 experiments listed. [F00223](00223-fold-front/README.md). A near-window bias cut loss at the same cost. Larger budgets kept more far pairs.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -395,7 +395,7 @@ pip install torch numpy
 | [00220-fold-votes](./00220-fold-votes/) | Placement passed, quality missed | Fold32 improved by 0.01031 and 0.00878 bits per byte versus uniform means at identical slots. It read prompts at 2.24× Dense speed and missed the quality target. |
 | [00221-name-place](./00221-name-place/) | Position alone failed | Dense kept 41 and 42 far pairs early, 6 and 8 with the later position codes alone, and 107 and 105 after real prefixes. Late Key kept 7 and 2. |
 | [00222-summary-budget](./00222-summary-budget/) | Passed both address controls | Four disjoint spans recovered 67 of 128 crossed pairs versus 23 for the first 16 states, 26 for borrowed addresses and 29 for a single span. Eight spans got 77. |
-| [00223-fold-front](./00223-fold-front/) | Planned | Which older blocks deserve individual votes? |
+| [00223-fold-front](./00223-fold-front/) | Passed placement and combined targets | Front64 improved over Fold64 by 0.01919 and 0.01959 bits per byte at 1.72× Dense prompt speed. Fold128 kept 30 and 38 far pairs against 33 and 41. |
 | [00224-last-retry](./00224-last-retry/) | Negative | After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85. |
 | [00225-bridge-retry](./00225-bridge-retry/) | Planned | Can Bridge reach beyond its trained window on request? |
 

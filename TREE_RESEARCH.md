@@ -143,3 +143,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F224](llm-fundamentals/00224-last-retry/README.md) · After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85.
 
 * [F202](llm-fundamentals/00202-branch-long/README.md) · Key trained at 1.68× and 1.71× Dense throughput with lower loss. It recovered 13 and 14 medium pairs versus random 4 and 4, Dense 97 and 95.
+
+* [F223](llm-fundamentals/00223-fold-front/README.md) · Front64 improved over Fold64 by 0.01919 and 0.01959 bits per byte at 1.72× Dense prompt speed. Fold128 kept 30 and 38 far pairs against 33 and 41.
