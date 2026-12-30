@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 319 experiments listed. [F00299](00299-subword-adjacent/README.md). Ordinary adjacency gave 49.70% four-way family accuracy. Adding old and new readback gave 46.73% while keeping both over 97% readable.
+**State (2026-12-30)** · 319 experiments listed. [F00310](00310-subword-breadth/README.md). Adjacent gave 26.30% correct grouping against 12.50% chance. Synopsis reached 34.90% but no exact returns. Both got 26.43% jointly.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -482,7 +482,7 @@ pip install torch numpy
 | [00307-subword-descent](./00307-subword-descent/) | Expansion passed | One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%. |
 | [00308-subword-second](./00308-subword-second/) | Selective gate missed | At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain. |
 | [00309-subword-categories](./00309-subword-categories/) | Panel rejected | Twenty-five of 768 excerpts from different stories matched 16-ID training windows. The eight-way panel failed before scoring. |
-| [00310-subword-breadth](./00310-subword-breadth/) | Planned | Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel? |
+| [00310-subword-breadth](./00310-subword-breadth/) | Eight-way test passed | Adjacent reached 26.30% against 12.50% chance across eight word groups. Both selected and reproduced 26.43% exactly. |
 | [00311-subword-recheck](./00311-subword-recheck/) | Recount passed | G4 recovered 51.26% of absent phrases vs 67.59% overall. Replacing one Mean slot spliced the two intact decodes in 99.82% of positions. |
 | [00312-subword-widerate](./00312-subword-widerate/) | Planned | Does a 48-byte fitted Synopsis address retain eight-way word grouping within five percentage points and beat neutral and literal overlap? |
 | [00313-subword-filtered](./00313-subword-filtered/) | Panel qualified | Excluding exact matches and resampling found another two matches, then one, then zero. All 768 excerpts qualified for eight-way search. |

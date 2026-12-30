@@ -2365,7 +2365,10 @@ disjoint content stems still admitted 25/768 exact 16-ID
 matches. Two also matched the adaptation passages. Reject
 the panel before scoring and resample without model feedback.
 
-[F310] will measure generality on new word groups and distinguish search from reading.
+[F310] **Check broader word neighborhoods.** Adjacent reached
+26.30% versus 17.58% with neutral words. Synopsis led at
+34.90% yet returned no full snippets. Both achieved 26.43%
+joint selection and exact text using the same stored root.
 
 [F311] **Split by phrase exposure.** Of 16,384 short test windows,
 46.61% occurred in training. Among absent phrases G4 scored

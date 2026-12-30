@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00299 · Ordinary adjacency gave 49.70% four-way family accuracy. Adding old and new readback gave 46.73% while keeping both over 97% readable. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00310 · Adjacent gave 26.30% correct grouping against 12.50% chance. Synopsis reached 34.90% but no exact returns. Both got 26.43% jointly. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -418,6 +418,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F317](00317-subword-borrow/README.md) tests carrying the same literal noun edit across readers after vocabulary protection.
 
 [F299](00299-subword-adjacent/README.md) removes label and story selection from training while testing four pairs of related animal words.
+
+[F310](00310-subword-breadth/README.md) tests eight-way word matching in unfamiliar excerpts with marker and context interventions.
 
 ## Build & Test Commands
 

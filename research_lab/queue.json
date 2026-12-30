@@ -79,22 +79,6 @@
     ]
   },
   {
-    "id": "subword-breadth",
-    "track": "integration",
-    "title": "Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel?",
-    "hypothesis": "Measure generality on new word groups and distinguish search from reading.",
-    "test": "Rank eight unrelated snippets by cross-word family in F313. Compare raw adjacency training to shuffled pairs, synopsis training and fixed representations. Read from the chosen packet.",
-    "prerequisite": "Qualified F313 and verified F299 and F303 terminals.",
-    "stop": "Stop on changed sources, failed calibration, replay or time limits.",
-    "cost": "Frozen models on the 3090, 30 minutes per command.",
-    "evidence": [
-      "F313",
-      "F309",
-      "F299",
-      "F303"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
