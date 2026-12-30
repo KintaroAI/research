@@ -1,0 +1,69 @@
+{
+  "id": "subword-protected",
+  "plan": "llm-fundamentals/tasks/00392-subword-protected.md",
+  "plan_sha256": "dc1558b2a6cebc4a8d74a47b2344dd336d3c32288029b112c9d192a255d416de",
+  "setup": "Use F400 records with the third record moved into the protected 160 for every story. Search only earlier material with the first 96 of those 160.",
+  "claim": "Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verified F325, F376, F386, F392 and F400, plus extra disjoint fillers."
+    },
+    {
+      "metric": "errors",
+      "group": "queries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "One changed token per pair, confined to the bank or protected text."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baselines",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Reproduce F325 probabilities and F400 fixed paired wins."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F386 features and choices."
+    },
+    {
+      "metric": "errors",
+      "group": "chronology",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Known gets the exact full input with protected 160 after two earlier records."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify which queries and reads change under both classes of edits."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm misses and lower bounds."
+    }
+  ]
+}

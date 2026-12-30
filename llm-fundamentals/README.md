@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 404 experiments listed. [F00401](00401-subword-weightupdate/README.md). Updating the fixed mix added .00189 bits of savings at gap 96 but had no clear benefit at gap zero or in any missing bank.
+**State (2026-12-30)** · 405 experiments listed. [F00401](00401-subword-weightupdate/README.md). Updating the fixed mix added .00189 bits of savings at gap 96 but had no clear benefit at gap zero or in any missing bank.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -578,6 +578,7 @@ pip install torch numpy
 | [00401-subword-weightupdate](./00401-subword-weightupdate/) | Negative on universal gain | A fixed mix captured most of the gain from two views. At gap 96, savings rose from .01353 to .01852 bits per ID, then to .02041 with online updates. |
 | [00402-subword-pinned](./00402-subword-pinned/) | Planned | Can a fixed latest fragment make sorting earlier pieces worthwhile, and can 28 edge checks retain most of that gain? |
 | [00403-subword-generations](./00403-subword-generations/) | Planned | Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions? |
+| [00404-subword-protected](./00404-subword-protected/) | Planned | Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

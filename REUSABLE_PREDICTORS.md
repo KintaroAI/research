@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F404](llm-fundamentals/00404-subword-protected/README.md) · Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent?
+
 [F403](llm-fundamentals/00403-subword-generations/README.md) · Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
