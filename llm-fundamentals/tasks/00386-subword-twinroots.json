@@ -1,0 +1,101 @@
+{
+  "id": "subword-twinroots",
+  "plan": "llm-fundamentals/tasks/00386-subword-twinroots.md",
+  "plan_sha256": "c8812f6af2c2c78a2352d08edae22e8370ab7c4f55f8e6f8906ffa0f8a4feb83",
+  "setup": "Use two frozen 96-byte Hybrid roots, a shared key per half and two local turns. Repeat F381 on its full open panel with shuffled and wrong-query controls.",
+  "claim": "Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?",
+  "input": [
+    {
+      "group": "archives",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verified dependencies."
+    },
+    {
+      "group": "train",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "F381 starts and schedules."
+    },
+    {
+      "group": "pilot",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Pilot stories."
+    },
+    {
+      "group": "open",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Report stories."
+    }
+  ],
+  "control": [
+    {
+      "group": "hybrid",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "F367 archive reproduces."
+    },
+    {
+      "group": "chance",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100,
+      "reason": "Direct exact answer opportunities."
+    },
+    {
+      "group": "undo",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Donor hurts by 30 points."
+    },
+    {
+      "group": "grad",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Gradients and frozen writer."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "swap",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Exchange the root order except at ties."
+    },
+    {
+      "group": "read",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Sparse reads match full."
+    },
+    {
+      "group": "tie",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Ties and shuffles checked."
+    }
+  ]
+}

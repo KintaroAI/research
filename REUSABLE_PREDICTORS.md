@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F398](llm-fundamentals/00398-subword-twinroots/README.md) · Can two shorter messages win two points on both sparse exact return and individual subwords at equal storage?
+
 [F397](llm-fundamentals/00397-subword-unitread/README.md) · Does restoring unit length recover half the loss in both whole answers and subword accuracy for the stopped hidden-only head?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
