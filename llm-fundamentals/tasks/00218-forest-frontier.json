@@ -1,0 +1,93 @@
+{
+  "id": "forest-frontier",
+  "plan": "llm-fundamentals/tasks/00218-forest-frontier.md",
+  "plan_sha256": "5fb8f6467468962c476714aa223f711c169aa2064201c6ab5b12bf5279614790",
+  "setup": "Compare immutable binary forests against moving Fold128 on shifted 8K text. Hold exact windows and the number of reads fixed for Recent, Old and Fold128.",
+  "claim": "Can an immutable tree preserve Fold128 quality by opening recent branches?",
+  "input": [
+    {
+      "metric": "max",
+      "group": "dense",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 2048,
+      "reason": "Reproduce both F217 Dense score arrays."
+    },
+    {
+      "metric": "min",
+      "group": "pairs",
+      "op": ">=",
+      "limit": 80,
+      "min_count": 4,
+      "reason": "Qualify both shifted gaps on both seeds."
+    },
+    {
+      "metric": "max",
+      "group": "text",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 128,
+      "reason": "Reproduce F223 Dense and Fold128 passage losses."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 186,
+      "reason": "All causal partitions disjoint, counts and alignment correct."
+    },
+    {
+      "metric": "max",
+      "group": "change",
+      "op": "==",
+      "limit": 0,
+      "min_count": 62,
+      "reason": "Completed nodes unchanged after prefix extension."
+    },
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 6,
+      "reason": "Causal edit must preserve all earlier logits."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 6,
+      "reason": "Edit must change later predictions."
+    },
+    {
+      "metric": "max",
+      "group": "common",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 6,
+      "reason": "Initial exact block agrees with Dense."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "row",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 24,
+      "reason": "Direct FP64 check of actual attention in two layers and at two locations."
+    },
+    {
+      "metric": "max",
+      "group": "pilot",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 48,
+      "reason": "FP64 recount of paired spelling scores."
+    }
+  ]
+}

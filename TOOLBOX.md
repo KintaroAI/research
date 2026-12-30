@@ -1841,6 +1841,8 @@ average correct cost too, despite zero far wins.
 
 [F228] will check fresh stories with the first mention at unpredictable pages.
 
+[F230] will compare immutable roots, newest and oldest splits against moving Fold128.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -3929,7 +3931,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **873 numbered reports**. The 324 recent records include replications,
+As of 2026-12-29 the toolbox links all **874 numbered reports**. The 325 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -3937,7 +3939,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 230 | [F22]–[F229] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 231 | [F22]–[F230] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4333,6 +4335,7 @@ Run `./research check` after editing.
 [F227]: llm-fundamentals/00227-fold-placement/README.md
 [F228]: llm-fundamentals/00228-fold-scatter/README.md
 [F229]: llm-fundamentals/00229-forest-replay/README.md
+[F230]: llm-fundamentals/00230-forest-frontier/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,0 +1,27 @@
+# How should a Transformer keep and revisit its own history?
+
+**29 December 2026 · 19:51–21:51 Chicago time** · [Previous findings](TREE_RESEARCH.md)
+· [Persistent summaries](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader)
+· [Attention budget](ATTENTION_BUDGETS.md)
+
+Start with the two frozen [F157 models](llm-fundamentals/00157-story-normalized-long/README.md).
+In [F223](llm-fundamentals/00223-fold-front/README.md), Fold128
+came close to Dense on distant names near the start of the prompt.
+[F221](llm-fundamentals/00221-name-place/README.md) showed that adding
+real preceding text could change the outcome dramatically.
+
+1. Move the original questions late in the prompt. Check both name
+   distances against the same Dense weights.
+2. Move the first mention to unpredictable pages in new stories.
+   Requalify Dense before interpreting failures.
+3. Write completed nodes once and keep their children available.
+   Check what a large merge costs and what happens when a query
+   opens selected branches. Compare against moving Fold bands.
+4. Use the strongest qualified controls to decide what to adapt.
+   Count losses of previously correct answers alongside gains.
+
+Keep duplicate occurrences separate. Use only open material.
+The [general RAG indexing question](OPEN_QUESTIONS.md#can-rag-index-and-retrieve-a-growing-stream-in-on-log-n-total-work)
+is for later.
+
+## Findings
