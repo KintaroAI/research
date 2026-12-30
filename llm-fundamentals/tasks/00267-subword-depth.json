@@ -1,0 +1,93 @@
+{
+  "id": "subword-depth",
+  "plan": "llm-fundamentals/tasks/00267-subword-depth.md",
+  "plan_sha256": "23a2c30b035216d20cb4dfa149099c5b6715f2b65953085ab2a8a414b5d5c02c",
+  "setup": "Continue F263 Mean with two copied level embeddings and five merges. Compare saved levels over identical 256-ID passages.",
+  "claim": "Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind all open ID splits."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match original F263 levels on the same device."
+    },
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check the overlapping original 64-ID rows."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "No changed suffix can alter an earlier subtree."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Source erasure and donor replacement at each depth."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Ordered oracles and mismatched siblings."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Recover FP16 packets exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "loss",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check sampled and standalone descent losses."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Deepest loss reaches the writer through every edge."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Fresh moments and zero and positive rates."
+    }
+  ]
+}

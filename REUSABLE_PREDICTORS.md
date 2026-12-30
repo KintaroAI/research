@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F279](llm-fundamentals/00279-subword-depth/README.md) · Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F275](llm-fundamentals/00275-subword-synopsis/README.md) · Only 56 of 64 required hard synopsis groups survived. Character trigrams got 60.27% on tied-stem pairs.
 

@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-depth",
+    "track": "integration",
+    "title": "Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans?",
+    "hypothesis": "Test one 256-ID root using two more learned merges.",
+    "test": "Continue F263 Mean with two copied level embeddings and five merges. Compare saved levels over identical 256-ID passages.",
+    "prerequisite": "F263 recovery on identical content and nonzero deepest gradients.",
+    "stop": "Stop on loss of shorter recovery or insufficient gain over donors at 10k or 30k.",
+    "cost": "Up to 60k steps, training budget 4,200 seconds on RTX 3090.",
+    "evidence": [
+      "F263",
+      "F270"
+    ]
+  },
+  {
     "id": "subword-expanded",
     "track": "integration",
     "title": "Can six open shards provide at least 64 episodes with mutually tied content-stem rivals?",
