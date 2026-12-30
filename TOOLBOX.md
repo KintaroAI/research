@@ -2497,7 +2497,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F439] will compare a single summed key with F432 separate scores, keeping search, pricing and the entire passage read fixed. Check the effect of rebuilding the hierarchy separately.
+[F439] stored the sum of two normalized half keys as one FP16 vector. Ranking by it added .003139 bits saved per subword. Rebuilding the hierarchy by it added another .003615 at one key per record. On the two F432 banks, correct choices rose from 2,565 to 3,212.
 
 [F432] used the same 1,214 scores for wider search or checking chronological predecessors. The second choice added 204 true winners and .002055 bits saved per new subword but cost 6 MiB extra per bank. A switch by anchor confidence trailed always checking.
 

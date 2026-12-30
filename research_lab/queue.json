@@ -48,22 +48,6 @@
     ]
   },
   {
-    "id": "subword-timefold",
-    "track": "integration",
-    "title": "Can one stored sum of two passage keys retain the prediction gain at the original search budget?",
-    "hypothesis": "Compare a single summed key with F432 separate scores, keeping search, pricing and the entire passage read fixed. Check the effect of rebuilding the hierarchy separately.",
-    "test": "Use F432 true neighbor pairs and ordinary next-subword costs. Compare separate predecessor keys with a single summed key, damaged alignment and changing the entire hierarchy at matched budgets.",
-    "prerequisite": "Require corrected F432, verified baseline forecasts and intact gap controls on both open banks.",
-    "stop": "Require .001 bits over Wide, retain Back within .001, preserve coverage at both gaps and match the one-key cost.",
-    "cost": "Two open banks, four replays, five methods and independent verification. Shared GPU 1, no training.",
-    "evidence": [
-      "F386",
-      "F414",
-      "F426",
-      "F432"
-    ]
-  },
-  {
     "id": "recsa-length",
     "track": "integration",
     "title": "Does a longer context during ordinary language training improve the interrupted story test?",
