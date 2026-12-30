@@ -2639,7 +2639,7 @@ per target than the selected two read via Eight.
 
 [F402] found a use for ordering even with known recency. Optimizing earlier order recovered 71.15% of the available benefit. A single extra link saved half as much.
 
-[F404] will test whether protecting 160 recent subwords preserves nearby names while a passage and its predecessor recover older names.
+[F404] retained all 116 nearby wins and gained 28 distant ones. Only 8 were among the 46 earlier distant wins. The route reached only 10 of those 46.
 
 [F406] will test current quotes against original keys, same-version keys and keys refreshed only from old roots.
 

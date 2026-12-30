@@ -179,3 +179,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F402](llm-fundamentals/00402-subword-pinned/README.md) · Given the latest 16 subwords, ordering the other seven pieces saved .07425 bits per target, 71.15% of the remaining opportunity. Walking greedily got 66.03% of that saving.
 
 * [F398](llm-fundamentals/00398-subword-twinroots/README.md) · Two smaller roots returned 13,964 of 65,536 eight-subword answers at the right address versus 8,022 for one at 192 bytes. Nearly all the gain was in decoding.
+
+* [F404](llm-fundamentals/00404-subword-protected/README.md) · Protecting 160 subwords retained all 116 near wins and added 28 distant wins. Just 8 repeated the earlier 46. Literal lookup added 29.

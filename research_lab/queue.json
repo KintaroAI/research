@@ -31,22 +31,6 @@
     ]
   },
   {
-    "id": "subword-protected",
-    "track": "integration",
-    "title": "Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent?",
-    "hypothesis": "Test whether protecting 160 recent subwords preserves nearby names while a passage and its predecessor recover older names.",
-    "test": "Use F400 records with the third record moved into the protected 160 for every story. Search only earlier material with the first 96 of those 160.",
-    "prerequisite": "Reproduce F325 and F400 on all stories and F386 on 32 queries. Require disjoint older records and exact full histories when the correct anchor is supplied.",
-    "stop": "Stop on failed setup, replay discrepancy or a stage longer than 20 minutes.",
-    "cost": "Two GPU 1 index builds plus verification and CPU recount, no training.",
-    "evidence": [
-      "F325",
-      "F386",
-      "F392",
-      "F400"
-    ]
-  },
-  {
     "id": "subword-generations",
     "track": "integration",
     "title": "Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions?",

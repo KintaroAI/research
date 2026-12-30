@@ -12,18 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F406](llm-fundamentals/00406-subword-keydrift/README.md) · Does preserving the old reading format keep the original search keys useful after learning?
-
-[F405](llm-fundamentals/00405-subword-bankread/README.md) · Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F398](llm-fundamentals/00398-subword-twinroots/README.md) · Two smaller roots returned 13,964 of 65,536 eight-subword answers at the right address versus 8,022 for one at 192 bytes. Nearly all the gain was in decoding.
+[F404](llm-fundamentals/00404-subword-protected/README.md) · Protecting 160 subwords retained all 116 near wins and added 28 distant wins. Just 8 repeated the earlier 46. Literal lookup added 29.
 
-Measure search over the full bank. Check if practicing the latest writer preserves three generations of archived messages.
+Check protected fallback alone, search with growing banks and agreement across three versions of the writer.
 
 Open work in `/tmp/tree2-1230`
 
-[F403](llm-fundamentals/00403-subword-generations/README.md) · [F404](llm-fundamentals/00404-subword-protected/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F405](llm-fundamentals/00405-subword-bankread/README.md) · [F406](llm-fundamentals/00406-subword-keydrift/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

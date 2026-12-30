@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00398 · At 192 bytes, two roots raised exact answers in the right location from 12.24% to 21.31%. The exact six-ID prefix control reached 99.97%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00404 · With 160 recent subwords, Tree kept all 116 recent wins and gained 28 older ones. It recovered just 8 of 46 earlier distant wins. Rare gained 29. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -598,6 +598,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F402](00402-subword-pinned/README.md) Fix the latest piece. Compare all 5,040 orders, walking backward and picking one predecessor with a frozen language model.
 
 [F398](00398-subword-twinroots/README.md) Store two shallower roots at the same 192 bytes. Score one path per query against one deeper root, oracle addresses, shuffled training and literal prefixes.
+
+[F404](00404-subword-protected/README.md) Keep 160 recent IDs. Choose one older record from the preceding bank and read it together with its predecessor. Check the same distant name edits.
 
 ## Build & Test Commands
 
