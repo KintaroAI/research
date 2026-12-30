@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F285](llm-fundamentals/00285-subword-handoff/README.md) · F284 Synopsis paired related nouns at 80.44% and reversed roles at chance. F284 Next also matched nouns at 81.21%.
+[F286](llm-fundamentals/00286-subword-keyrate/README.md) · Fitted 48-byte addresses retained hard retrieval within five points. The random 48-byte sign control scored 66.94% versus 65.23% fitted.
 
-Check F286 compact addresses and F290 animal families. Test if a different readout can reveal a direction that cosine misses.
+Compare F290 natural animal families. Check F289 old-packet readback and F293 predictive context.
 
 Open work in `/tmp/subtree-1230`
 
-[F286](llm-fundamentals/00286-subword-keyrate/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md)
-[F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F293](llm-fundamentals/00293-subword-prefix/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md)
+[F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md) · [F291](llm-fundamentals/00291-subword-dictionary/README.md)
+[F293](llm-fundamentals/00293-subword-prefix/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

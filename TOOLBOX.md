@@ -2239,7 +2239,10 @@ a reversed transfer and both. Reverse the order of mentions independently.
 Synopsis matched the object 80.44% of the time but the roles only
 49.87%. Test the detail reader separately from similarity.
 
-[F286] will test whether 4096-way symbols preserve learned semantic search.
+[F286] **Quantize the address separately.** Store both sides as
+actual bytes. With 48 bytes the fitted key passed at 65.23% on matched rivals.
+Random signs reached 66.94%. Count the shared 4 MiB dictionary and
+separate detail store. Compare actual decisions as well as similarity.
 
 [F287] **Keep the recent suffix as a baseline.** Replacing the last
 eight decoded IDs with real text improved future loss by 0.262 bits.

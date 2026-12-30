@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 297 experiments listed. [F00285](00285-subword-handoff/README.md). The F284 Synopsis key matched the object 80.44% of the time but chose the correct direction of transfer 49.87% of the time.
+**State (2026-12-30)** · 297 experiments listed. [F00286](00286-subword-keyrate/README.md). A 48-byte search address passed at 65.23% hard retrieval versus 67.29% for FP16. Random signs reached 66.94%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -458,7 +458,7 @@ pip install torch numpy
 | [00283-subword-bridge](./00283-subword-bridge/) | Search below target | Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%. |
 | [00284-subword-adapt](./00284-subword-adapt/) | Search only | The adapted Synopsis key passed at 67.29%, but its reader recovered 0.58% of new and 14.41% of old text. Next scored 56.64% on hard pairs. |
 | [00285-subword-handoff](./00285-subword-handoff/) | Role test failed | F284 Synopsis paired related nouns at 80.44% and reversed roles at chance. F284 Next also matched nouns at 81.21%. |
-| [00286-subword-keyrate](./00286-subword-keyrate/) | Planned | How few discrete symbols preserve a useful F284 projected search key on F278? |
+| [00286-subword-keyrate](./00286-subword-keyrate/) | 48-byte key passed | Fitted 48-byte addresses retained hard retrieval within five points. The random 48-byte sign control scored 66.94% versus 65.23% fitted. |
 | [00287-subword-context](./00287-subword-context/) | Below target | Adding eight exact IDs to Hybrid helped but cost 2.241 bits per future ID against 2.083 for a slightly cheaper real suffix. |
 | [00288-subword-edits](./00288-subword-edits/) | Inconclusive | Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout. |
 | [00289-subword-preserve](./00289-subword-preserve/) | Planned | Does restoring active examples while fitting synopsis search preserve both existing and newly written packets? |

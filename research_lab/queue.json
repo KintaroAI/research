@@ -83,22 +83,6 @@
     ]
   },
   {
-    "id": "subword-keyrate",
-    "track": "integration",
-    "title": "How few discrete symbols preserve a useful F284 projected search key on F278?",
-    "hypothesis": "Test whether 4096-way symbols preserve learned semantic search.",
-    "test": "Freeze F284 Synopsis and Next, quantize both sides to 3, 12 or 48 bytes using 4,096-symbol product dictionaries versus sampled centers and matched random signs.",
-    "prerequisite": "F284 exact embeddings and reference decisions, integer packing and controls.",
-    "stop": "Stop on failed bindings, empty output, nonfinite values or a command above 30 minutes.",
-    "cost": "Dictionary fitting and recall on 4090.",
-    "evidence": [
-      "F263",
-      "F278",
-      "F281",
-      "F284"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
