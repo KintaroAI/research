@@ -19,6 +19,8 @@ PIN='a25845d33365d111e848be8ea4cdac9679c012f0da39d1eeac85748d0e375b9f'
 
 
 def inputs(out,root):
+    # The F326 reference reached through F350 requires exactly three torch workers.
+    torch.set_num_threads(3)
     torch.cuda.set_per_process_memory_fraction(.10)
     prior,p,known,data,_=old.inputs(root)
     f=p[353]=root/'exp_00353/001_placement'
