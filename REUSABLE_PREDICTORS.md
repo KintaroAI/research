@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F393](llm-fundamentals/00393-subword-repairloss/README.md) · Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone?
+
 [F392](llm-fundamentals/00392-subword-donor/README.md) · Does actual memory add .005 bits over matched irrelevant prefixes, and does relevance still help when the source is missing?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

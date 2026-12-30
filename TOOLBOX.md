@@ -2615,6 +2615,8 @@ per target than the selected two read via Eight.
 
 [F392] will test whether actual retrieved text helps beyond mixing two predictions with a matched irrelevant prefix.
 
+[F393] will test if matching a frozen hidden target improves whole answers and individual subword recovery beyond text alone.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4679,7 +4681,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1036 numbered reports**. The 491 recent records include replications,
+As of 2026-12-30 the toolbox links all **1037 numbered reports**. The 492 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4687,7 +4689,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 393 | [F22]–[F392] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 394 | [F22]–[F393] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5246,6 +5248,7 @@ Run `./research check` after editing.
 [F390]: llm-fundamentals/00390-subword-reassemble/README.md
 [F391]: llm-fundamentals/00391-subword-hedge/README.md
 [F392]: llm-fundamentals/00392-subword-donor/README.md
+[F393]: llm-fundamentals/00393-subword-repairloss/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

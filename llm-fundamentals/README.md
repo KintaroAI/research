@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 393 experiments listed. [F00388](00388-subword-transferread/README.md). A new reader sorted 37.34% touching on Copy, 61.22% on Sibling, 68.91% on Split. Split with 16 missing at every join reached only 9.71%.
+**State (2026-12-30)** · 394 experiments listed. [F00388](00388-subword-transferread/README.md). A new reader sorted 37.34% touching on Copy, 61.22% on Sibling, 68.91% on Split. Split with 16 missing at every join reached only 9.71%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -567,6 +567,7 @@ pip install torch numpy
 | [00390-subword-reassemble](./00390-subword-reassemble/) | Planned | Can combining child and parent forecasts add two points to exact eight-piece order? |
 | [00391-subword-hedge](./00391-subword-hedge/) | Passed | When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%. |
 | [00392-subword-donor](./00392-subword-donor/) | Planned | Does actual memory add .005 bits over matched irrelevant prefixes, and does relevance still help when the source is missing? |
+| [00393-subword-repairloss](./00393-subword-repairloss/) | Planned | Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

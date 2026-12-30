@@ -1,0 +1,93 @@
+{
+  "id": "subword-repairloss",
+  "plan": "llm-fundamentals/tasks/00381-subword-repairloss.md",
+  "plan_sha256": "5dedd34bdd8293bc7585d0c1d834b4c2ec221a5a5371a1959d79e17cae4b2571",
+  "setup": "Hold all F387 Side inputs, tree and schedule fixed. Compare Blend with Text alone, Latent alone and a swapped latent target. Test sparse and known addresses.",
+  "claim": "Does matching the true hidden answer improve both whole answers and individual subwords beyond text loss alone?",
+  "input": [
+    {
+      "group": "verified",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "F257, F348, F357, F381 and F387."
+    },
+    {
+      "group": "schedule",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Matched schedules."
+    },
+    {
+      "group": "donors",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1048576,
+      "reason": "One fixed donor per training example."
+    }
+  ],
+  "control": [
+    {
+      "group": "original",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 511,
+      "reason": "Unchanged exact pilot answers."
+    },
+    {
+      "group": "blend",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 597,
+      "reason": "F387 Side pilot answers."
+    },
+    {
+      "group": "gradients",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Blend matches, separated objectives have isolated gradients."
+    },
+    {
+      "group": "targets",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "No target access, rotated supervision verified."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "path",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Full and sparse path readbacks, pilot addresses."
+    },
+    {
+      "group": "cosine",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Known-address similarity and sibling control."
+    },
+    {
+      "group": "bad",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Independent score checks on damaged and exact answers."
+    }
+  ]
+}
