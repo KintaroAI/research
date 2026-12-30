@@ -129,3 +129,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F374](llm-fundamentals/00374-subword-usefulbits/README.md) · The best new 824-byte message gave 250 paired wins against 372 with 823 bytes of exact recent text. RandomFour matched all 374 wins in count but needed 2,104 bytes.
 
 * [F380](llm-fundamentals/00380-subword-accept/README.md) · Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities.
+
+* [F366](llm-fundamentals/00366-subword-distance/README.md) · Teaching prediction across a gap gained 1.29 points for Blend and 2.86 for Far. Local order lost 19.95 and 50.39 points. Fresh exact copying stayed above 89%.

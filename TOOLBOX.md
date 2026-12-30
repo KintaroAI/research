@@ -2373,7 +2373,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F364] re-encoded the recovered words. Parent search rose from 16.81% to 57.82%, even though 7,399 of 8,192 parents already had every word. Predicting original keys from a parent reached 43.33%. Test the address separately from the words.
 
-[F366] will train with hidden intervals and test both local and nonlocal fragment order.
+[F366] changed training distance under the same directional and copy losses. Near reached 60.79% touching order. Half separated examples raised gap order from 6.27% to 7.57% while touching fell to 40.84%.
 
 [F368] kept both competing meanings and exactly the same words. The Paired key followed first position almost every time. It got 245/256 aligned and 7/256 reversed. Supplied actor slots and local keys got 81.25%.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 384 experiments listed. [F00380](00380-subword-accept/README.md). Calibrating the gate raised correct openings from 461 to 762. Learned similarity gave uncertain gains over two reader features and lost to the initial similarity control by .00061 bits.
+**State (2026-12-30)** · 384 experiments listed. [F00366](00366-subword-distance/README.md). Blend raised interrupted order from 6.27% to 7.57% but dropped touching order from 60.79% to 40.84%. Far reached 9.13% and 10.40%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -540,7 +540,7 @@ pip install torch numpy
 | [00363-subword-homographs](./00363-subword-homographs/) | Mixed | Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107. |
 | [00364-subword-reencode](./00364-subword-reencode/) | Positive | With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%. |
 | [00365-subword-prekeys](./00365-subword-prekeys/) | Negative | The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference. |
-| [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
+| [00366-subword-distance](./00366-subword-distance/) | Negative | Teaching prediction across a gap gained 1.29 points for Blend and 2.86 for Far. Local order lost 19.95 and 50.39 points. Fresh exact copying stayed above 89%. |
 | [00367-subword-shortbits](./00367-subword-shortbits/) | Matched comparison passed | Four shorter roots beat two longer roots by 5.70 points at 384 bytes and 6.21 at 512. The best matched accuracy was 90.75%. Lossless Huffman needed 291.04 bytes on average. |
 | [00368-subword-attachments](./00368-subword-attachments/) | Negative | When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%. |
 | [00369-subword-chronology](./00369-subword-chronology/) | Positive | Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps. |

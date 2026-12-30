@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F383](llm-fundamentals/00383-subword-finalists/README.md) · Can checking two candidates retain over 85% of four candidates' predictive benefit while saving at least 40% of reader work?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F380](llm-fundamentals/00380-subword-accept/README.md) · Calibrating the reader nearly doubled prediction savings. Two reader costs did about as well as adding learned similarities. No clear prediction gain came from those similarities.
+[F366](llm-fundamentals/00366-subword-distance/README.md) · Teaching prediction across a gap gained 1.29 points for Blend and 2.86 for Far. Local order lost 19.95 and 50.39 points. Fresh exact copying stayed above 89%.
 
-Test whether two choices instead of four cut the reader work while preserving savings. Recheck the fit and calibration split.
+Check if a separate gapped reader works beside the frozen local predictor and how far the same forecasts transfer up the tree.
 
 Open work in `/tmp/tree2-1230`
 
-[F366](llm-fundamentals/00366-subword-distance/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md)
-[F381](llm-fundamentals/00381-subword-traverse/README.md) · [F382](llm-fundamentals/00382-subword-alias/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F379](llm-fundamentals/00379-subword-arrange/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md)
+[F382](llm-fundamentals/00382-subword-alias/README.md) · [F383](llm-fundamentals/00383-subword-finalists/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
