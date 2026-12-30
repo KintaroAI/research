@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 317 experiments listed. [F00302](00302-subword-roletransfer/README.md). Uniform raised correct handoff arguments from 15.07% to 34.93%. Role matching moved from 68.46% to 67.90%.
+**State (2026-12-30)** · 317 experiments listed. [F00304](00304-subword-compact/README.md). The same 96-byte summary found 61.33% of hard matches and returned 53.74% of target IDs in forward retrieval, below the larger memory.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -476,7 +476,7 @@ pip install torch numpy
 | [00301-subword-retrieve](./00301-subword-retrieve/) | Two-block search failed | Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins. |
 | [00302-subword-roletransfer](./00302-subword-roletransfer/) | Copy gain only | Uniform fixed 688 and damaged 78 argument triples. Expanded role accuracy stayed around 68%. Freezing the word table hurt both. |
 | [00303-subword-samepacket](./00303-subword-samepacket/) | Same packet passed | Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact. |
-| [00304-subword-compact](./00304-subword-compact/) | Planned | Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection? |
+| [00304-subword-compact](./00304-subword-compact/) | Joint screen passed | A 96-byte record reached 61.33% on hard pairs. Counting wrong addresses as zero, it returned 53.74% of target passage IDs vs 43.48% uniform. |
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
 | [00306-subword-symbols](./00306-subword-symbols/) | Literal matches failed | Literal ID overlap gave 26.12%. Keeping just the contributions from unequal fields retained 50.30% on related animal words. |
 | [00307-subword-descent](./00307-subword-descent/) | Expansion passed | One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%. |

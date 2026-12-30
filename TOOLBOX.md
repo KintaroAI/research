@@ -2330,7 +2330,10 @@ of animal words, Both found 167/336 correct neighbors and opened
 150 exactly from the same roots. Next located 203 but read none
 intact. Compare to uniform search using the same reader.
 
-[F304] will test one 96-byte root for matching stories and recovering selected words.
+[F304] **Measure useful retrieval at a fixed record cost.** A
+96-byte message located 61.33% of hard pairs. It returned
+53.74% of target passage IDs vs 43.48% from uniform choices.
+The 1,024-byte fit still returned 4.40 points more.
 
 [F305] will measure what survives sixteen successive copies through the tree.
 

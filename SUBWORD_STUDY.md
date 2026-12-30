@@ -133,3 +133,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F298](llm-fundamentals/00298-subword-edges/README.md) · Four hard writes and three hard expansions restored 60.20% of subwords, with 2,048 distinct roots and zero exact children.
 
 * [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · Uniform fixed 688 and damaged 78 argument triples. Expanded role accuracy stayed around 68%. Freezing the word table hurt both.
+
+* [F304](llm-fundamentals/00304-subword-compact/README.md) · A 96-byte record reached 61.33% on hard pairs. Counting wrong addresses as zero, it returned 53.74% of target passage IDs vs 43.48% uniform.

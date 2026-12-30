@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00302 · Uniform raised correct handoff arguments from 15.07% to 34.93%. Role matching moved from 68.46% to 67.90%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00304 · The same 96-byte summary found 61.33% of hard matches and returned 53.74% of target IDs in forward retrieval, below the larger memory. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -410,6 +410,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F298](00298-subword-edges/README.md) varies which edges transmit hard codes at fixed root storage.
 
 [F302](00302-subword-roletransfer/README.md) separates improved copying of names and objects from matching transfer direction.
+
+[F304](00304-subword-compact/README.md) uses the same 96-byte root as both search input and text source.
 
 ## Build & Test Commands
 

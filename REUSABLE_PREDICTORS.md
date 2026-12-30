@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F316](llm-fundamentals/00316-subword-doseroles/README.md) · Do four random replacements per 64 training IDs improve both handoff arguments and ordinary matching over one replacement?
-
-[F315](llm-fundamentals/00315-subword-countwords/README.md) · Do raw paired token counts recover lexical categories above chance and controls, within five points of the learned Adjacent key?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F302](llm-fundamentals/00302-subword-roletransfer/README.md) · Uniform fixed 688 and damaged 78 argument triples. Expanded role accuracy stayed around 68%. Freezing the word table hurt both.
+[F304](llm-fundamentals/00304-subword-compact/README.md) · A 96-byte record reached 61.33% on hard pairs. Counting wrong addresses as zero, it returned 53.74% of target passage IDs vs 43.48% uniform.
 
-F314 increases vocabulary practice. F305 measures repeated saves. F299, F310 and F312 test lexical grouping and key costs.
+F305 measures repeated rewrites. F299, F310 and F312 test broader word neighborhoods. F314 tests arbitrary-ID practice.
 
 Open work in `/tmp/subtree-1230`
 
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
-[F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md)
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md)
+[F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md) · [F315](llm-fundamentals/00315-subword-countwords/README.md)
+[F316](llm-fundamentals/00316-subword-doseroles/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

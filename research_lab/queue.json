@@ -97,21 +97,6 @@
     ]
   },
   {
-    "id": "subword-compact",
-    "track": "integration",
-    "title": "Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection?",
-    "hypothesis": "Test one 96-byte root for matching stories and recovering selected words.",
-    "test": "Use the F280 Hybrid packet on both sides of F283's three matched projection fits. Read the same selected packets on F278 stories and F290 animal snippets.",
-    "prerequisite": "Confirmed F280 writer and F283 search controls.",
-    "stop": "Stop on drift or failure of hard serialization, controls, update or replay.",
-    "cost": "35 minutes per command. Frozen writer and three small projection fits.",
-    "evidence": [
-      "F280",
-      "F283",
-      "F290"
-    ]
-  },
-  {
     "id": "subword-adjacent",
     "track": "integration",
     "title": "Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata?",
