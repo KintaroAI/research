@@ -6,6 +6,8 @@ import sys
 from site_core import layout,require
 
 CARDS=[
+    ('attachments','F368 · Who did what?','Swap the actors',
+     'Match two sentences to new descriptions. Both options contain the same words. What happens when we reverse the order?'),
     ('drift','F361 and F364 · Search keys','Same text, different search results',
      'Pick one of four pieces. Compare retrieving it from the original words, the reopened tree and two shortcuts.'),
     ('homographs','F363 · Ambiguous words','Which kind of bow?',

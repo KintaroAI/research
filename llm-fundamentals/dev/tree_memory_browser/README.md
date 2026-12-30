@@ -109,3 +109,12 @@ NODE_PATH="$HOME/node_modules" node qa-drift.js "$P/drift.html"
 cp "$D/llm-fundamentals/exp_00363/001_homographs/examples.html" "$P/homographs.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Actor assignments
+
+Copy F368’s separately checked viewer into the same directory.
+
+```sh
+cp "$D/llm-fundamentals/exp_00368/001_attachments/examples.html" "$P/attachments.html"
+../venv/bin/python -B overview.py "$P"
+```
