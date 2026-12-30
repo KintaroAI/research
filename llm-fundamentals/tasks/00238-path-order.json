@@ -1,0 +1,69 @@
+{
+  "id": "path-order",
+  "plan": "llm-fundamentals/tasks/00238-path-order.md",
+  "plan_sha256": "2038d6e0a482051294397685e8066bbd8562f5d998414e05a11fb125ee994685",
+  "setup": "Spend exactly 128 splits per head in eight rounds with wide early, wide late or constant batches, holding initial pooling fixed.",
+  "claim": "Does opening more branches early improve distant recall at fixed work?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 792,
+      "reason": "Every initial cover matches the F246 intervals for every story and resolution."
+    },
+    {
+      "metric": "max",
+      "group": "restore",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 12288,
+      "reason": "Reproduce complete F246 scores for both reference readers."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "All paired decisions agree with the original checks."
+    },
+    {
+      "metric": "max",
+      "group": "suffix",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 24,
+      "reason": "Future bytes cannot alter scores."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 24,
+      "reason": "The edit must affect a visible position."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 192,
+      "reason": "Compare chronological attention over raw keys and means with actual outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192,
+      "reason": "128 binary splits and the same number of extra votes for every head and query."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F250](llm-fundamentals/00250-path-order/README.md) · Does opening more branches early improve distant recall at fixed work?
+
 [F249](llm-fundamentals/00249-path-length/README.md) · Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps?
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
