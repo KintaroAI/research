@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F450] will use the same locator on near and distant candidates to decide whether reading retrieved text is warranted.
+[F450] used the best local and remote locator scores. At 4K Relative got 80 intact and 55 interrupted pairs. Hard selection missed retention at 16K. The advantage over fixed blending is unresolved.
 
 [F448] weighted two contexts by their fit to 32 visible IDs. Adaptive mixing solved 85 intact and 16 interrupted pairs at 4K. Equal mixing solved 82 and 48.
 

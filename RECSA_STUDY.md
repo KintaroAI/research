@@ -95,3 +95,5 @@ includes stable IDs with trainable embeddings.
 * [F448](llm-fundamentals/00448-recsa-accept/README.md) · The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend.
 
 * [F447](llm-fundamentals/00447-subword-padfold/README.md) · Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943.
+
+* [F450](llm-fundamentals/00450-recsa-near/README.md) · Relative blending retained 90% of each stronger view across all four settings. Its 4K gain over averaging was five combined pairs [−2, 12]. The primary hard rule missed at 16K.

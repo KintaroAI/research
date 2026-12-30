@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F451](llm-fundamentals/00451-subword-runs/README.md) · Can online maintenance preserve static predictive savings, coverage and missing-source protection?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F447](llm-fundamentals/00447-subword-padfold/README.md) · Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943.
+[F450](llm-fundamentals/00450-recsa-near/README.md) · Relative blending retained 90% of each stronger view across all four settings. Its 4K gain over averaging was five combined pairs [−2, 12]. The primary hard rule missed at 16K.
 
-Check the gap-96 result on disjoint histories. Keep full batches and require identical recent-only and supplied-address controls in both banks.
+Test F450 on the other 384 development questions with fresh interruptions, a shifted soft control and one bounded lookup.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F449](llm-fundamentals/00449-subword-chain/README.md)
-[F450](llm-fundamentals/00450-recsa-near/README.md)
+[F451](llm-fundamentals/00451-subword-runs/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 452 experiments listed. [F00447](00447-subword-padfold/README.md). On all 1,396 long histories, full batches restored identical query-only forecasts. Regroup beat Wide by .004822 bits. Missing-source safety passed by .000057 on the lower bound.
+**State (2026-12-30)** · 452 experiments listed. [F00450](00450-recsa-near/README.md). At 4K Relative blending solved 80 intact and 55 interrupted pairs, versus 82 and 48 with a fixed blend. Hard routing missed retention at 16K.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -624,7 +624,7 @@ pip install torch numpy
 | [00447-subword-padfold](./00447-subword-padfold/) | Prediction, paired controls and both missing-source limits passed | Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943. |
 | [00448-recsa-accept](./00448-recsa-accept/) | Both blending goals missed | The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend. |
 | [00449-subword-chain](./00449-subword-chain/) | Planned | Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries. |
-| [00450-recsa-near](./00450-recsa-near/) | Planned | Does comparing near and remote relevance outperform fixed trust in retrieved text? |
+| [00450-recsa-near](./00450-recsa-near/) | Hard missed, blend retained, advantage uncertain | Relative blending retained 90% of each stronger view across all four settings. Its 4K gain over averaging was five combined pairs [−2, 12]. The primary hard rule missed at 16K. |
 | [00451-subword-runs](./00451-subword-runs/) | Planned | Can online maintenance preserve static predictive savings, coverage and missing-source protection? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
