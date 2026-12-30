@@ -1887,3 +1887,8 @@ found 109 and 110 far pairs against 87 and 88 at equal cost with displaced addre
 
 **29 December 2026.** [F240](llm-fundamentals/00240-path-prefill/README.md)
 verified last-layer path selection at every byte, including archive construction and gathers. Compare to an optimized Dense baseline at matching precision and report peak memory. Do not transfer a forward-only timing to training.
+
+## Require the earlier detail to be pooled when testing descent
+
+**29 December 2026.** [F242](llm-fundamentals/00242-path-transfer/README.md)
+found large gains over two controls on new 800–1,279 byte gaps. Check the legal entries at every scoring position and count initial group sizes. An average across mostly direct reads can conceal a failure of search.

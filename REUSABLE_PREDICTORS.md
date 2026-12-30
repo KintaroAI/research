@@ -12,18 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F245](llm-fundamentals/00245-path-combined/README.md) · Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense?
-
-[F244](llm-fundamentals/00244-path-precision/README.md) · Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F241](llm-fundamentals/00241-path-adapt/README.md) · After training, Key4 lifted 81 and 85 scattered pairs to 102 and 109. Displaced search gave 81 and 85. Shifted far pairs improved by two on each start.
+[F242](llm-fundamentals/00242-path-transfer/README.md) · Key4 got 203 and 199 of 256 pairs against Base 79 and 79, shifted starts 79 and 80, Dense 178 and 206. Gaps were 800–1,279 bytes.
 
-Evaluate independent transfer with fully pooled names and verify ordinary BPB on the same trained reader that searches at every position.
+Check when the reader should pay for search, compare precision, and evaluate trained Key4 on these cases with independent ordinary passages.
 
 Open work in `/tmp/ftree-1229`
 
-[F242](llm-fundamentals/00242-path-transfer/README.md) · [F243](llm-fundamentals/00243-path-gate/README.md)
+[F243](llm-fundamentals/00243-path-gate/README.md) · [F244](llm-fundamentals/00244-path-precision/README.md) · [F245](llm-fundamentals/00245-path-combined/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

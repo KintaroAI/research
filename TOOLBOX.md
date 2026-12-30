@@ -1928,7 +1928,12 @@ gained none. A full last layer lost 13 and 17 shifted pairs
 while Key4 gained two each. Check ordinary inference on the
 same checkpoints before claiming both benefits together.
 
-[F242] will check four-path access on new stories with the first spelling fully pooled.
+[F242] **Test details unavailable as individual keys.** In 256
+new stories all previous spelling bytes were pooled in layer
+four. Query-chosen paths gained 124 and 120 pairs over the
+fixed tree. Displaced paths gained zero and one at the same
+dot count. The first letter lay in groups of just two or
+four in 255 cases. Test larger groups separately.
 
 [F243] will budget four-path searches using the strongest pooled score before opening children.
 

@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 246 experiments listed. [F00241](00241-path-adapt/README.md). Opening four paths after ordinary text adaptation recovered distant spelling choices on both placements.
+**State (2026-12-29)** · 246 experiments listed. [F00242](00242-path-transfer/README.md). Four paths transferred to 256 unfamiliar stories where all earlier name bytes had been pooled in layer four.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -414,7 +414,7 @@ pip install torch numpy
 | [00239-path-fidelity](./00239-path-fidelity/) | Passed distribution fidelity | Key4 cut divergence to the full last layer from 0.08927 and 0.07709 bits to 0.01987 and 0.01108. The long-gap name test stays blocked. |
 | [00240-path-prefill](./00240-path-prefill/) | Passed all-position FP32 search | Key4 kept 108 of 128 far pairs twice at 1.75× Dense prompt speed on the 3090. Peak memory was 1,210 and 1,222 MiB against 262 and 274. |
 | [00241-path-adapt](./00241-path-adapt/) | Passed after training on both placements | After training, Key4 lifted 81 and 85 scattered pairs to 102 and 109. Displaced search gave 81 and 85. Shifted far pairs improved by two on each start. |
-| [00242-path-transfer](./00242-path-transfer/) | Planned | Can Key4 beat Base and Shift4 by five points each and keep 80% of Dense recall on unseen pooled names? |
+| [00242-path-transfer](./00242-path-transfer/) | Passed on fresh pooled cases | Key4 got 203 and 199 of 256 pairs against Base 79 and 79, shifted starts 79 and 80, Dense 178 and 206. Gaps were 800–1,279 bytes. |
 | [00243-path-gate](./00243-path-gate/) | Planned | Can a head tell when to search? |
 | [00244-path-precision](./00244-path-precision/) | Planned | Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense? |
 | [00245-path-combined](./00245-path-combined/) | Planned | Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense? |
