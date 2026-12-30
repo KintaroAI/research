@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F416](llm-fundamentals/00416-subword-twotrees/README.md) · Of 11,520 source-present queries, splitting search by time and similarity lost 620 true finalists and gained 189 against similarity alone. The scrambled second tree gave a similar result.
+[F422](llm-fundamentals/00422-subword-openquota/README.md) · Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries.
 
-Check whether arrival order helps in search or in reading predecessors on the F407 and F413 name edits.
+Check how quickly a mixed bank can recover under a limited number of refreshes per query. Compare scheduled and query-dependent repairs before revisiting larger scales.
 
 Open work in `/tmp/recsa-1230`
 
 [F418](llm-fundamentals/00418-subword-bridge/README.md) · [F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F421](llm-fundamentals/00421-subword-timeread/README.md)
-[F422](llm-fundamentals/00422-subword-openquota/README.md) · [F423](llm-fundamentals/00423-recsa-kernel/README.md)
+[F423](llm-fundamentals/00423-recsa-kernel/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 424 experiments listed. [F00416](00416-subword-twotrees/README.md). Similarity search saved .02048 bits per new subword on rolling banks. Dividing the same comparison budget between similarity and time saved .01858. Time alone saved .00850 and cost much less to rebuild.
+**State (2026-12-30)** · 424 experiments listed. [F00422](00422-subword-openquota/README.md). Refreshing four candidates per date recovered 53.93% of the gains on older targets. Even perfect selection could recover at most 71.31%. Literal queries favored direct matching.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -596,7 +596,7 @@ pip install torch numpy
 | [00419-subword-datecal](./00419-subword-datecal/) | Negative | Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild. |
 | [00420-recsa-adapt](./00420-recsa-adapt/) | Planned | Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword? |
 | [00421-subword-timeread](./00421-subword-timeread/) | Planned | Do two trees improve older name wins by three points when adjacent records actually belong together? |
-| [00422-subword-openquota](./00422-subword-openquota/) | Planned | Can four candidates per writing date recover 80% of the original-date gain from a full rebuild while protecting intermediate hits? |
+| [00422-subword-openquota](./00422-subword-openquota/) | Negative | Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries. |
 | [00423-recsa-kernel](./00423-recsa-kernel/) | Planned | Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

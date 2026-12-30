@@ -2247,7 +2247,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F422] will compare opening just a few records on demand with updating every search key.
+[F422] found four slots per date could recover at most 71.31% of older hits available from full refresh. Recomputed keys recovered 53.93%. With 128 slots the gain was 95.01% at a full rebuild every eight uncached queries.
 
 [F419] standardized scores by writing date, recovering 833 old hits and losing 913 intermediate hits. Even knowing the target date left original retrieval at 15.00% against 45.02% from full refresh.
 

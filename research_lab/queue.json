@@ -14,21 +14,6 @@
     ]
   },
   {
-    "id": "subword-openquota",
-    "track": "integration",
-    "title": "Can four candidates per writing date recover 80% of the original-date gain from a full rebuild while protecting intermediate hits?",
-    "hypothesis": "Compare opening just a few records on demand with updating every search key.",
-    "test": "Use Pair’s stored quotes to select 2 to 128 records across two writing dates. Replay refreshed keys and literal comparisons only on shortlisted reads.",
-    "prerequisite": "Match F417 and F419 winners and known literal matches.",
-    "stop": "Recover 80 percent of original gains with eight slots and keep intermediate hits within five points.",
-    "cost": "CPU replay of 16,384 searches with 2 to 128 candidate reads.",
-    "evidence": [
-      "F410",
-      "F417",
-      "F419"
-    ]
-  },
-  {
     "id": "subword-timeread",
     "track": "integration",
     "title": "Do two trees improve older name wins by three points when adjacent records actually belong together?",

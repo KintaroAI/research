@@ -39,3 +39,5 @@ includes stable IDs with trainable embeddings.
 * [F419](llm-fundamentals/00419-subword-datecal/README.md) · Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild.
 
 * [F416](llm-fundamentals/00416-subword-twotrees/README.md) · Of 11,520 source-present queries, splitting search by time and similarity lost 620 true finalists and gained 189 against similarity alone. The scrambled second tree gave a similar result.
+
+* [F422](llm-fundamentals/00422-subword-openquota/README.md) · Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries.

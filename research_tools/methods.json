@@ -2364,9 +2364,9 @@
     ],
     "inputs": "Two versions of a reader and the same current text. Freeze the earlier writer and compare reads from both formats.",
     "outputs": "Separate old-to-new and new-to-new accuracy, controlled edits, collateral errors and retrieval after adaptation.",
-    "evidence": "F289 practicing both formats kept 98.63% of old tokens versus 33.82% with current messages only. F317 Uniform applied its own noun edits in 99.57% but borrowed edits in 3.20%. F318 linear transfer failed. F320 and F322 recovered 8,733/8,747 old phrases with current data and an old writer. F417 Refreshing keys from unchanged roots recovered 99.61% and 99.40% of the top-one gap to fresh text on each writing date tested separately. On mixed banks it took original targets from zero to 3,688 of 8,192 first. F419 A date bit raised original hits from zero to 833 of 8,192. Wrong date groups recovered none. Even a perfect choice of the best raw match per date could recover only 1,229 original hits.",
+    "evidence": "F289 practicing both formats kept 98.63% of old tokens versus 33.82% with current messages only. F317 Uniform applied its own noun edits in 99.57% but borrowed edits in 3.20%. F318 linear transfer failed. F320 and F322 recovered 8,733/8,747 old phrases with current data and an old writer. F417 Refreshing keys from unchanged roots recovered 99.61% and 99.40% of the top-one gap to fresh text on each writing date tested separately. On mixed banks it took original targets from zero to 3,688 of 8,192 first. F419 A date bit raised original hits from zero to 833 of 8,192. Wrong date groups recovered none. Even a perfect choice of the best raw match per date could recover only 1,229 original hits. F422 Balanced opening with eight slots found 1,989 original targets against 60 from a shared raw shortlist. Standardization recovered 1,917. The same eight balanced decoded records gave 2,584 by literal matching.",
     "limits": "Reading a message, reusing an old edit and preserving the search coordinates are separate tests.",
-    "next": "Retrieve several candidates at each date and refresh their keys on demand. Match candidate cost and test exact quote matching once the roots are open.",
+    "next": "Compare gradual background repair with cached on-demand updates. Price work per changed record, score before refresh and report coverage by date.",
     "related": {
       "practicing-unpredictable-symbols": "Protect the current vocabulary.",
       "training-a-search-key-on-paired-text": "Check that adapting for search still permits reconstruction."
@@ -2379,7 +2379,8 @@
       "F320": "Only 82/126 low-frequency markers survived. The auxiliary objective also cost 2.73 points of exact reconstruction.",
       "F322": "The original reader decoded zero complete Dual phrases. Only one revision and leaf messages were checked.",
       "F417": "Pair returned an intermediate record on 16,383 of 16,384 mixed searches before refresh. Full refresh costs a decode and encode of each record. This reused panel measures literal quotations, two dates and exhaustive scans.",
-      "F419": "Intermediate hits fell by 11.15 points and overall hits by 0.49 points. Full reindexing from roots still beat the per-date ranking ceiling by 30 points on older targets. Two dates, exhaustive fixed-bank scans and reused literal quotes."
+      "F419": "Intermediate hits fell by 11.15 points and overall hits by 0.49 points. Full reindexing from roots still beat the per-date ranking ceiling by 30 points on older targets. Two dates, exhaustive fixed-bank scans and reused literal quotes.",
+      "F422": "The 80% recovery target was impossible given only 2,630 eligible original targets. Direct search on original text reached 99.24% because queries were literal quotes. This was offline replay, without measured serving costs."
     },
     "code": [
       "llm-fundamentals/dev/subword_tworeaders.py:augmented",
@@ -2400,7 +2401,9 @@
       "llm-fundamentals/dev/subword_vintages.py",
       "llm-fundamentals/dev/vintage_probe.py",
       "llm-fundamentals/dev/subword_datecal.py",
-      "llm-fundamentals/dev/datecal_probe.py"
+      "llm-fundamentals/dev/datecal_probe.py",
+      "llm-fundamentals/dev/subword_openquota.py",
+      "llm-fundamentals/dev/openquota_probe.py"
     ]
   },
   "finding-related-words-across-stories": {

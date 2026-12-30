@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00416 · Similarity search saved .02048 bits per new subword on rolling banks. Dividing the same comparison budget between similarity and time saved .01858. Time alone saved .00850 and cost much less to rebuild. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00422 · Refreshing four candidates per date recovered 53.93% of the gains on older targets. Even perfect selection could recover at most 71.31%. Literal queries favored direct matching. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -630,6 +630,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F419](00419-subword-datecal/README.md) Center or standardize scores at each date for each query. Check eligibility by taking the best raw match on the correct date, and use scrambled date labels as a control.
 
 [F416](00416-subword-twotrees/README.md) Use the frozen F389 FIFO schedule and F395 Soft mixture. Charge duplicate visits and both indexes. Keep the two priced records and reader work fixed.
+
+[F422](00422-subword-openquota/README.md) Keep a fixed budget of candidate reads across dates. Simulate current keys from readouts and directly match literal quotes. Count how often targets enter the shortlist.
 
 ## Build & Test Commands
 
