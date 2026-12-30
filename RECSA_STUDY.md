@@ -41,3 +41,5 @@ includes stable IDs with trainable embeddings.
 * [F416](llm-fundamentals/00416-subword-twotrees/README.md) · Of 11,520 source-present queries, splitting search by time and similarity lost 620 true finalists and gained 189 against similarity alone. The scrambled second tree gave a similar result.
 
 * [F422](llm-fundamentals/00422-subword-openquota/README.md) · Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries.
+
+* [F418](llm-fundamentals/00418-subword-bridge/README.md) · Seven adapters on 8,192 open stories. Sibling saved .1673 bits over copying and .2829 over an exchanged message with the same two final IDs. Both predictive writers lost to pooling.

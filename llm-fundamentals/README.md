@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 424 experiments listed. [F00422](00422-subword-openquota/README.md). Refreshing four candidates per date recovered 53.93% of the gains on older targets. Even perfect selection could recover at most 71.31%. Literal queries favored direct matching.
+**State (2026-12-30)** · 424 experiments listed. [F00418](00418-subword-bridge/README.md). Predicting hidden neighbors saved another Transformer .1673 bits per subword over copying alone. The best tree gave 4.1946 bits. Pooling the reader’s first 15 embeddings and preserving the final one gave 3.7891.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -592,7 +592,7 @@ pip install torch numpy
 | [00415-recsa-pool](./00415-recsa-pool/) | Replacement failed | Frozen F258, 800 pooler updates. Learned keys saved .13957 bits per subword over mean keys but trailed Dense by 86 of 512 name pairs. |
 | [00416-subword-twotrees](./00416-subword-twotrees/) | Dual missed. Grouped passed | Of 11,520 source-present queries, splitting search by time and similarity lost 620 true finalists and gained 189 against similarity alone. The scrambled second tree gave a similar result. |
 | [00417-subword-vintages](./00417-subword-vintages/) | Saved failed, refresh passed | After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text. |
-| [00418-subword-bridge](./00418-subword-bridge/) | Planned | Predictive training makes a writer's summary more useful to a separate frozen language model. |
+| [00418-subword-bridge](./00418-subword-bridge/) | Transfer passed. Practical comparison missed | Seven adapters on 8,192 open stories. Sibling saved .1673 bits over copying and .2829 over an exchanged message with the same two final IDs. Both predictive writers lost to pooling. |
 | [00419-subword-datecal](./00419-subword-datecal/) | Negative | Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild. |
 | [00420-recsa-adapt](./00420-recsa-adapt/) | Planned | Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword? |
 | [00421-subword-timeread](./00421-subword-timeread/) | Planned | Do two trees improve older name wins by three points when adjacent records actually belong together? |

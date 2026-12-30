@@ -2578,7 +2578,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F418] will compare messages from frozen trees using the same two-position adapter into a separate language model.
+[F418] found a forecast-trained tree saved .1673 bits per subword over copying when read by a separate frozen Transformer. With no target ID in the source it saved .1512. A mean of 15 reader embeddings plus the last one separately beat even the strongest tree by .4055.
 
 [Study](SUBWORD_STUDY.md#reading-compressed-history-for-prediction) · Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.
 

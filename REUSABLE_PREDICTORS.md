@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F422](llm-fundamentals/00422-subword-openquota/README.md) · Four refreshed candidates per date reached 1,989 original hits against 3,688 with a full rebuild. Even picking perfectly could reach only 2,630. Reopening 128 cost a full rebuild every eight queries.
+[F418](llm-fundamentals/00418-subword-bridge/README.md) · Seven adapters on 8,192 open stories. Sibling saved .1673 bits over copying and .2829 over an exchanged message with the same two final IDs. Both predictive writers lost to pooling.
 
-Check how quickly a mixed bank can recover under a limited number of refreshes per query. Compare scheduled and query-dependent repairs before revisiting larger scales.
+Separate the last real subword from the compressed context. Measure what pooling gains from the reader’s own embeddings and what survives an independent listener.
 
 Open work in `/tmp/recsa-1230`
 
-[F418](llm-fundamentals/00418-subword-bridge/README.md) · [F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F421](llm-fundamentals/00421-subword-timeread/README.md)
-[F423](llm-fundamentals/00423-recsa-kernel/README.md)
+[F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F421](llm-fundamentals/00421-subword-timeread/README.md) · [F423](llm-fundamentals/00423-recsa-kernel/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
