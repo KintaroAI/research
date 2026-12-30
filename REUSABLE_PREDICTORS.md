@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F314](llm-fundamentals/00314-subword-dose/README.md) · Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F309](llm-fundamentals/00309-subword-categories/README.md) · Twenty-five of 768 excerpts from different stories matched 16-ID training windows. The eight-way panel failed before scoring.
 

@@ -1,0 +1,85 @@
+{
+  "id": "subword-dose",
+  "plan": "llm-fundamentals/tasks/00302-subword-dose.md",
+  "plan_sha256": "4d66686b4699d8a87a349879de5d0e8bc03f376b51d0ed7bb949dce36fb6c5f9",
+  "setup": "Repeat F296 Uniform on its original 4090 with four or eight nested substitutions, one frozen schedule, two fresh fits and unchanged reading probes.",
+  "claim": "Do four random subwords per 64 meet all vocabulary and reading gates, and improve on one substitution?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind five verified sources."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Reproduce F296 schedule and original draws."
+    },
+    {
+      "metric": "errors",
+      "group": "placements",
+      "op": "==",
+      "limit": 0,
+      "min_count": 960000,
+      "reason": "Distinct nested substitutions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Disposable zero and positive learning rate passes for both arms."
+    },
+    {
+      "metric": "errors",
+      "group": "legacy",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7808,
+      "reason": "Replay F259 packets on natural examples."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Exact F263 report and F296 Uniform marker choices."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "eligibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5281,
+      "reason": "Exact vocabulary and frequency masks."
+    },
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Tree wire and donor interventions."
+    },
+    {
+      "metric": "errors",
+      "group": "criteria",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check thresholds for both decisions."
+    }
+  ]
+}
