@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F311](llm-fundamentals/00311-subword-recheck/README.md) · Can independent counting reproduce the five previously observed patterns on the same open examples?
+
 [F310](llm-fundamentals/00310-subword-breadth/README.md) · Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel?
 
 [F309](llm-fundamentals/00309-subword-categories/README.md) · Can 768 fresh excerpts support eight-way cross-word comparisons under changed marker positions and disjoint content stems?

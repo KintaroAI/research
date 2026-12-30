@@ -1,0 +1,61 @@
+{
+  "id": "subword-recheck",
+  "plan": "llm-fundamentals/tasks/00299-subword-recheck.md",
+  "plan_sha256": "2ea3af031ef7a289710b8fdeabe490c455d2e253630d00abba1c16db4a637db9",
+  "setup": "Recount five post hoc findings from the open archives on CPU using exact IDs, packet interventions, frequency bands and aligned symbol choices.",
+  "claim": "Can independent counting reproduce the five previously observed patterns on the same open examples?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11,
+      "reason": "Bind eleven verified result archives, setups and referenced files."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check the four reference panels for identity and row order."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Planted repeats, boundary windows, order and false candidate rejection."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Correct donor sides, deliberately wrong side, newly damaged and rescued spans."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bands",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Each training frequency band occurs in both passage panels."
+    },
+    {
+      "metric": "errors",
+      "group": "votes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Compare same-field matching to the saved packets for six rates and models, including ties."
+    }
+  ]
+}

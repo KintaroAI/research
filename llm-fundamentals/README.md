@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 311 experiments listed. [F00291](00291-subword-dictionary/README.md). Learning a 96-byte dictionary improved by 0.55 percentage points over matched rounding, reaching 86.06% and 14/2,048 exact passages.
+**State (2026-12-30)** · 312 experiments listed. [F00291](00291-subword-dictionary/README.md). Learning a 96-byte dictionary improved by 0.55 percentage points over matched rounding, reaching 86.06% and 14/2,048 exact passages.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -483,6 +483,7 @@ pip install torch numpy
 | [00308-subword-second](./00308-subword-second/) | Selective gate missed | At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain. |
 | [00309-subword-categories](./00309-subword-categories/) | Planned | Can 768 fresh excerpts support eight-way cross-word comparisons under changed marker positions and disjoint content stems? |
 | [00310-subword-breadth](./00310-subword-breadth/) | Planned | Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel? |
+| [00311-subword-recheck](./00311-subword-recheck/) | Planned | Can independent counting reproduce the five previously observed patterns on the same open examples? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

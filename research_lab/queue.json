@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-recheck",
+    "track": "integration",
+    "title": "Can independent counting reproduce the five previously observed patterns on the same open examples?",
+    "hypothesis": "Reproduce five post hoc caveats on the frozen archives.",
+    "test": "Recount five post hoc findings from the open archives on CPU using exact IDs, packet interventions, frequency bands and aligned symbol choices.",
+    "prerequisite": "Verified open evidence and exact phrase scans.",
+    "stop": "Stop on failed control, discrepancy or time limit.",
+    "cost": "CPU only. Twenty minutes per command.",
+    "evidence": [
+      "F264",
+      "F279",
+      "F289",
+      "F303",
+      "F306"
+    ]
+  },
+  {
     "id": "subword-breadth",
     "track": "integration",
     "title": "Does matching adjacent raw story text recover broad noun groups on a separate 32-word panel?",

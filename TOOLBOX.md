@@ -2343,6 +2343,8 @@ location advantage remained uncertain. Count extra comparisons.
 
 [F310] will measure generality on new word groups and distinguish search from reading.
 
+[F311] will reproduce five post hoc caveats on the frozen archives.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4407,7 +4409,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **954 numbered reports**. The 409 recent records include replications,
+As of 2026-12-30 the toolbox links all **955 numbered reports**. The 410 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4415,7 +4417,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 311 | [F22]–[F310] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 312 | [F22]–[F311] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4892,6 +4894,7 @@ Run `./research check` after editing.
 [F308]: llm-fundamentals/00308-subword-second/README.md
 [F309]: llm-fundamentals/00309-subword-categories/README.md
 [F310]: llm-fundamentals/00310-subword-breadth/README.md
+[F311]: llm-fundamentals/00311-subword-recheck/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
