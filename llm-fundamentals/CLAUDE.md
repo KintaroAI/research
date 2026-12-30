@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00340 · Separate projections reached 56.15% forecast, but both lookup improvements were uncertain. Blocking the prediction gradient at the tree passed the relative criterion as a diagnostic. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00350 · Clustering responses to 64 nouns without labels gave 39.39% branch purity vs 18.14% after shuffling. Instruments and weather formed coherent branches. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -484,6 +484,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F347](00347-subword-entry/README.md) Use make test preflight, run and verify. Rotate the same records into old and new positions. Require the whole 430-score budget and compare against the sibling gap.
 
 [F340](00340-subword-fork/README.md) Use make test preflight, run and verify. Reproduce F332. Check the cloned projections, their gradient paths and the original first losses before comparing.
+
+[F350](00350-subword-grouping/README.md) Use make test preflight, run and verify with three Torch threads. Build profiles from all 768 matched contexts first. Separate individual messages from the aggregated profile.
 
 ## Build & Test Commands
 

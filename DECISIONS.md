@@ -2126,3 +2126,8 @@ A large gain in similarity to the intended message can coincide with a larger ga
 
 **30 December 2026.** [F342](llm-fundamentals/00342-subword-resume/README.md)
 A single observed ID scored under every candidate identified most origins. Verify the window boundaries and test a missing stretch before inferring long-range retrieval.
+
+## Separate identifying a word from discovering its category
+
+**30 December 2026.** [F350](llm-fundamentals/00350-subword-grouping/README.md)
+Keep the list of nouns fixed. Withhold categories from grouping and compare matched contexts to natural ones. A hierarchy over word profiles can expose several categories even when one symbol fails.

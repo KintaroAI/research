@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 351 experiments listed. [F00340](00340-subword-fork/README.md). Separate projections reached 56.15% forecast, but both lookup improvements were uncertain. Blocking the prediction gradient at the tree passed the relative criterion as a diagnostic.
+**State (2026-12-30)** · 351 experiments listed. [F00350](00350-subword-grouping/README.md). Clustering responses to 64 nouns without labels gave 39.39% branch purity vs 18.14% after shuffling. Instruments and weather formed coherent branches.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -524,7 +524,7 @@ pip install torch numpy
 | [00347-subword-entry](./00347-subword-entry/) | Inconclusive | Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost. |
 | [00348-subword-gap](./00348-subword-gap/) | Planned | Can the observed suffix choose a useful earlier story record even across 32 missing IDs? |
 | [00349-subword-votes](./00349-subword-votes/) | Planned | Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values? |
-| [00350-subword-grouping](./00350-subword-grouping/) | Planned | Do categories emerge in branches formed from the discrete messages? |
+| [00350-subword-grouping](./00350-subword-grouping/) | Positive | Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

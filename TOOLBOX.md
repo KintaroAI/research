@@ -2347,7 +2347,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F345] will contrast two true neighboring spans with reliable or randomized direction labels.
 
-[F350] will ask whether a hierarchy learned without group labels recovers categories across 64 words.
+[F350] clustered 64 known noun responses without giving the algorithm categories or a cluster count. Averaging [F326] 16-symbol packets over identical contexts gave 39.39% dendrogram purity vs 18.14% shuffled. The closest other-bank noun was related for 27/64 vs 8 expected. Weather and instruments formed recognizable branches. Compare continuous (47.63% purity) and natural contexts (53.74% binary).
 
 ### Testing who did what to whom
 
