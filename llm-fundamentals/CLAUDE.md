@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00357 · Training on three-bit 128-ID roots raised readback from 25.59% to 76.04% at 384 bytes for 256 IDs. Four bits at 512 bytes gave 84.53%. No full record returned. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00372 · One sentence with a new name failed twice under different orderings. The 4,606/4,608 exact reads failed a required 100% before training. Actors and nouns were intact. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -528,6 +528,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F371](00371-subword-longpieces/README.md) Use make test preflight, run and verify. Check shuffled orders at 32 IDs and compare original, recovered and re-encoded child links.
 
 [F357](00357-subword-bitdepth/README.md) Use both original devices for make test preflight, run and verify. Reconstruct byte payloads and compare each training and read precision.
+
+[F372](00372-subword-binding/README.md) Run make test preflight audit. Reproduce the failed child reads and stop. There is no fitted model.
 
 ## Build & Test Commands
 

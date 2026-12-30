@@ -2381,7 +2381,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F371] found that the F354 heads only got 5.21% exact on 32-ID parents. Opening 16-ID children gave 34.30% versus 56.23% originally. Reading back and re-encoding restored 56.23%.
 
-[F372] will learn to align actors in fixed child packets from artificial pairs that contain none of the test symbols.
+[F372] stopped before training. One sentence with a different name corrupted a verb and a preposition in both orders. Actor and noun survival are different controls from whole sentence recovery.
 
 [F373] will train a common student and teacher on both 16- and 32-ID directional tasks while still practicing recursive copying.
 

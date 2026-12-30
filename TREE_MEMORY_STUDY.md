@@ -109,3 +109,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F371](llm-fundamentals/00371-subword-longpieces/README.md) · The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate.
 
 * [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · A pair of 128-ID messages recovered 76.04% in 384 bytes versus 25.59% without precision training. No 128-ID span was intact. Lossless Huffman averaged 291.04 bytes per passage.
+
+* [F372](llm-fundamentals/00372-subword-binding/README.md) · Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran.

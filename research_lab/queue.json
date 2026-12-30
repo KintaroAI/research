@@ -49,21 +49,6 @@
     ]
   },
   {
-    "id": "subword-binding",
-    "track": "integration",
-    "title": "Can learned child alignment recover F368 on both original and fresh names?",
-    "hypothesis": "Learn to align actors in fixed child packets from artificial pairs that contain none of the test symbols.",
-    "test": "Frozen 8-ID Paired child messages. Learn to associate artificial symbol pairs and align unseen actor names without token access.",
-    "prerequisite": "Match F368 local keys, child readback and actual token exclusions. Keep both assignment orders.",
-    "stop": "Recover 90% of alignments and 75% of choices on both name lists and beat both controls by ten points.",
-    "cost": "Brief GPU 0 readout and two CPU heads.",
-    "evidence": [
-      "F368",
-      "F363",
-      "F332"
-    ]
-  },
-  {
     "id": "subword-offset",
     "track": "integration",
     "title": "Does contrastive training across the target delay beat Rare on retrieval and guarded prediction?",

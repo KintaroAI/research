@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F375](llm-fundamentals/00375-subword-actors/README.md) · Can shared learned addresses align intact actor IDs on Original and Fresh and retain the advantage after removing the damaged group?
-
-[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · At 824 bytes can Hybrid keep the F323 name and story margins versus full text?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · A pair of 128-ID messages recovered 76.04% in 384 bytes versus 25.59% without precision training. No 128-ID span was intact. Lossless Huffman averaged 291.04 bytes per passage.
+[F372](llm-fundamentals/00372-subword-binding/README.md) · Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran.
 
-Compare shorter spans at fixed bytes, and test shared forecasting across two levels. Distinguish useful prediction from almost complete copying.
+Check intact-name alignment separately while keeping the error visible. Finish the multi-level prediction and matched budget tests.
 
 Open work in `/tmp/tree2-1230`
 
 [F362](llm-fundamentals/00362-subword-separate/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md)
-[F370](llm-fundamentals/00370-subword-offset/README.md) · [F372](llm-fundamentals/00372-subword-binding/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md)
+[F370](llm-fundamentals/00370-subword-offset/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md) · [F374](llm-fundamentals/00374-subword-usefulbits/README.md)
+[F375](llm-fundamentals/00375-subword-actors/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
