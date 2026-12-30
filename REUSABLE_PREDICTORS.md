@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F390](llm-fundamentals/00390-subword-reassemble/README.md) · Can combining child and parent forecasts add two points to exact eight-piece order?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F381](llm-fundamentals/00381-subword-traverse/README.md) · With an exact quote, opening one path found 97.45% of the locations in a 192-byte root. Exact eight-ID answers reached 12.24% versus 12.53% with the address supplied.
 

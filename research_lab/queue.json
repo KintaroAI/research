@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-reassemble",
+    "track": "integration",
+    "title": "Can combining child and parent forecasts add two points to exact eight-piece order?",
+    "hypothesis": "Test whether forecasts on hypothetical parents improve the arrangement of eight shuffled messages.",
+    "test": "Freeze F373 and try all pairings of eight shuffled messages from F386, comparing original and composed forecasts.",
+    "prerequisite": "Require working F373 forecasts at both levels and faithful fragment reads.",
+    "stop": "Reach 5% exact order, gain two points over Low, beat displaced parents and preserve Child accuracy within three points.",
+    "cost": "GPU 0 for two frozen models plus exhaustive CPU scoring.",
+    "evidence": [
+      "F373",
+      "F371",
+      "F386"
+    ]
+  },
+  {
     "id": "subword-streambank",
     "track": "integration",
     "title": "Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap?",

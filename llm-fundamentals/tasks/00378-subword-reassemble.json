@@ -1,0 +1,85 @@
+{
+  "id": "subword-reassemble",
+  "plan": "llm-fundamentals/tasks/00378-subword-reassemble.md",
+  "plan_sha256": "34265d756c97ed35e38a2202a8c42ea2aab436d750f60b9737a35055e49f8f83",
+  "setup": "Freeze F373 and try all pairings of eight shuffled messages from F386, comparing original and composed forecasts.",
+  "claim": "Can combining child and parent forecasts add two points to exact eight-piece order?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verified F373 checkpoints and F386 panel."
+    },
+    {
+      "metric": "errors",
+      "group": "windows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Disjoint pilot and report selections with known permutations."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "levels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Shared forecasts work at both resolutions."
+    },
+    {
+      "metric": "errors",
+      "group": "copy",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both pilot placements return at least 99% of intact pieces per writer."
+    },
+    {
+      "metric": "errors",
+      "group": "isolate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Other fragments cannot affect a message or its pair."
+    },
+    {
+      "metric": "errors",
+      "group": "previous",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Reproduce F373 child edges."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40320,
+      "reason": "Complete permutation and transition catalogs."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Independent optimal paths for every reader."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Primary rule and boundary examples."
+    }
+  ]
+}
