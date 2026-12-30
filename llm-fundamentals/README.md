@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 374 experiments listed. [F00357](00357-subword-bitdepth/README.md). Training on three-bit 128-ID roots raised readback from 25.59% to 76.04% at 384 bytes for 256 IDs. Four bits at 512 bytes gave 84.53%. No full record returned.
+**State (2026-12-30)** · 375 experiments listed. [F00357](00357-subword-bitdepth/README.md). Training on three-bit 128-ID roots raised readback from 25.59% to 76.04% at 384 bytes for 256 IDs. Four bits at 512 bytes gave 84.53%. No full record returned.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -548,6 +548,7 @@ pip install torch numpy
 | [00371-subword-longpieces](./00371-subword-longpieces/) | Mixed | The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate. |
 | [00372-subword-binding](./00372-subword-binding/) | Planned | Can learned child alignment recover F368 on both original and fresh names? |
 | [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |
+| [00374-subword-usefulbits](./00374-subword-usefulbits/) | Planned | At 824 bytes can Hybrid keep the F323 name and story margins versus full text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

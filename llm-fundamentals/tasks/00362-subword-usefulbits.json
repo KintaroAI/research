@@ -1,0 +1,117 @@
+{
+  "id": "subword-usefulbits",
+  "plan": "llm-fundamentals/tasks/00362-subword-usefulbits.md",
+  "plan_sha256": "663445af5c58d4bca559ffa2a3528c43326d5899840c1f5542672263139ba60c",
+  "setup": "F293 edited names and future predictions with F258 frozen and all earlier records opened in order.",
+  "claim": "At 824 bytes can Hybrid keep the F323 name and story margins versus full text?",
+  "input": [
+    {
+      "group": "sources",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Bind all dependencies."
+    },
+    {
+      "group": "names",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Edited pairs and cue locations."
+    },
+    {
+      "group": "medium",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Medium gaps."
+    },
+    {
+      "group": "far",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Far gaps."
+    },
+    {
+      "group": "transfer",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Transfer edits."
+    },
+    {
+      "group": "stories",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Natural text and all future IDs."
+    }
+  ],
+  "control": [
+    {
+      "group": "full",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Replay archived exact and suffix choices."
+    },
+    {
+      "group": "donor",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "No cue variation after donor exchange."
+    },
+    {
+      "group": "causal",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Later true targets cannot affect the first choice."
+    },
+    {
+      "group": "archive",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 515,
+      "reason": "Exact common rows and choices for five writers."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "wire",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Exact literal and Huffman round trips."
+    },
+    {
+      "group": "isolated",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "No change outside edited message."
+    },
+    {
+      "group": "decide",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Threshold sensitivity."
+    }
+  ]
+}
