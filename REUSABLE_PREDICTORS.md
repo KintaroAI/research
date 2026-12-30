@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F385](llm-fundamentals/00385-subword-fusion/README.md) · Can fixed equal fusion beat the stronger of TF-IDF and Paired keys for nouns hidden in unfamiliar contexts?
+
 [F384](llm-fundamentals/00384-subword-switchboard/README.md) · A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs.
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

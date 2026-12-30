@@ -2397,6 +2397,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F384] will try a confidence switch and a fixed mixture of two readers at known and unknown distances.
 
+[F385] will test an equal mixture and a switch at low literal margins with the two support methods judged separately.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4663,7 +4665,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1028 numbered reports**. The 483 recent records include replications,
+As of 2026-12-30 the toolbox links all **1029 numbered reports**. The 484 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4671,7 +4673,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 385 | [F22]–[F384] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 386 | [F22]–[F385] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5222,6 +5224,7 @@ Run `./research check` after editing.
 [F382]: llm-fundamentals/00382-subword-alias/README.md
 [F383]: llm-fundamentals/00383-subword-finalists/README.md
 [F384]: llm-fundamentals/00384-subword-switchboard/README.md
+[F385]: llm-fundamentals/00385-subword-fusion/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-fusion",
+    "track": "integration",
+    "title": "Can fixed equal fusion beat the stronger of TF-IDF and Paired keys for nouns hidden in unfamiliar contexts?",
+    "hypothesis": "Test an equal mixture and a switch at low literal margins with the two support methods judged separately.",
+    "test": "Different F353 vocabulary and excerpts. Reuse F382 demonstrations design and combine lexical and Paired retrieval. Compare learned and shuffled support hierarchies.",
+    "prerequisite": "Reproduce the archived noun panel. Verify shuffled wiring and matched arithmetic cost.",
+    "stop": "Require an improvement over the stronger of the two individual components with word uncertainty.",
+    "cost": "Frozen messages and 256 alternate placements.",
+    "evidence": [
+      "F382",
+      "F353",
+      "F350"
+    ]
+  },
+  {
     "id": "subword-switchboard",
     "track": "integration",
     "title": "A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs.",

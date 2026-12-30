@@ -1,0 +1,77 @@
+{
+  "id": "subword-fusion",
+  "plan": "llm-fundamentals/tasks/00373-subword-fusion.md",
+  "plan_sha256": "954be9f003d1eb7ffcf229d1b795ccd32b09115076a9336d247dab3a4948a613",
+  "setup": "Different F353 vocabulary and excerpts. Reuse F382 demonstrations design and combine lexical and Paired retrieval. Compare learned and shuffled support hierarchies.",
+  "claim": "Can fixed equal fusion beat the stronger of TF-IDF and Paired keys for nouns hidden in unfamiliar contexts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "contexts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Verify identity removal, distinct stories and disjoint words."
+    },
+    {
+      "metric": "errors",
+      "group": "splits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require F382 schedule and external pairing."
+    },
+    {
+      "metric": "rate",
+      "group": "masked",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1536,
+      "reason": "Require near-exact complete readback."
+    },
+    {
+      "metric": "rate",
+      "group": "worst",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 192,
+      "reason": "Protect even the weakest category."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce F382 and F353 references."
+    },
+    {
+      "metric": "errors",
+      "group": "routing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check the support-only hierarchy, known winners, random placement and equal work."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Qualify fusion, reassigned tags, switch and tie handling."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test the lead and uncertainty gates."
+    }
+  ]
+}
