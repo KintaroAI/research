@@ -1,0 +1,109 @@
+{
+  "id": "subword-traverse",
+  "plan": "llm-fundamentals/tasks/00369-subword-traverse.md",
+  "plan_sha256": "8d3b38d33923e5083df9a58c8f8ffa7ce81c331b6fbf6f08230ba6f79054cfb8",
+  "setup": "From a single closed F357 root choose a branch at 128, 64 and 32 given the first eight IDs of an aligned phrase. Read only the eight following IDs.",
+  "claim": "Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path?",
+  "input": [
+    {
+      "group": "archives",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F257, F348, F357."
+    },
+    {
+      "group": "pilot",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "First arrival rows."
+    },
+    {
+      "group": "panel",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Distinct open report stories."
+    },
+    {
+      "group": "starts",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 131072,
+      "reason": "Training starts and shuffle schedules."
+    }
+  ],
+  "control": [
+    {
+      "group": "prior",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Packet and choice reproduction."
+    },
+    {
+      "group": "three",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100,
+      "reason": "Exact pilot opportunities at three bits."
+    },
+    {
+      "group": "fp",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100,
+      "reason": "Exact pilot opportunities at FP16."
+    },
+    {
+      "group": "damage",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Donor loss on both writers."
+    },
+    {
+      "group": "gradient",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Captured update and frozen writers."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "access",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Direct and prefix reads on pilot queries."
+    },
+    {
+      "group": "paths",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Live routing versus exhaustive path scores."
+    },
+    {
+      "group": "ties",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Stable tie rules and decisions."
+    }
+  ]
+}

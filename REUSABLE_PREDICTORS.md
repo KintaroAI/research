@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F381](llm-fundamentals/00381-subword-traverse/README.md) · Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F367](llm-fundamentals/00367-subword-shortbits/README.md) · Four shorter roots beat two longer roots by 5.70 points at 384 bytes and 6.21 at 512. The best matched accuracy was 90.75%. Lossless Huffman needed 291.04 bytes on average.
 

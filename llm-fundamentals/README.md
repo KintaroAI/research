@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 381 experiments listed. [F00367](00367-subword-shortbits/README.md). Splitting 128s into 64s at equal bytes added 5.70 and 6.21 points. Recovery reached 81.74% and 90.75%. Both absolute goals missed.
+**State (2026-12-30)** · 382 experiments listed. [F00367](00367-subword-shortbits/README.md). Splitting 128s into 64s at equal bytes added 5.70 and 6.21 points. Recovery reached 81.74% and 90.75%. Both absolute goals missed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -555,6 +555,7 @@ pip install torch numpy
 | [00378-subword-seller](./00378-subword-seller/) | Planned | Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary? |
 | [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |
 | [00380-subword-accept](./00380-subword-accept/) | Planned | Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm? |
+| [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
