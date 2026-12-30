@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F264](llm-fundamentals/00264-subword-rate/README.md) · Can a payload smaller than 16 bytes recover most complete eight-subword spans?
-
-[F263](llm-fundamentals/00263-subword-recursion/README.md) · Can a two-slot root recover its descendants through three binary merges?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F260](llm-fundamentals/00260-subword-events/README.md) · Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm.
+[F258](llm-fundamentals/00258-subword-dense/README.md) · The reader won 118/128 nearby, 93/128 farther and 160/256 transfer pairs. The FP64 measurement passed after an FP32 reduction failed.
 
-Check whether training the language model first changes event geometry. Test direct code updates and factored bits before deeper discrete trees. In parallel, merge and expand continuous summaries.
+Use the verified F258 language prior for F261. Check the 24-bit remedies and the F263 free recursive rollout independently.
 
 Open work in `/tmp/subtree-1230`
 
-[F258](llm-fundamentals/00258-subword-dense/README.md) · [F261](llm-fundamentals/00261-subword-prior/README.md) · [F262](llm-fundamentals/00262-subword-bits/README.md)
+[F261](llm-fundamentals/00261-subword-prior/README.md) · [F262](llm-fundamentals/00262-subword-bits/README.md) · [F263](llm-fundamentals/00263-subword-recursion/README.md)
+[F264](llm-fundamentals/00264-subword-rate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

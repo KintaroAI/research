@@ -2081,7 +2081,12 @@ tokenizer needed 24.21% as many positions. All 1.65 billion open bytes
 round-tripped exactly. Record byte and token distances after conversion.
 A fixed window sees about four times as much text on average.
 
-[F258] will establish name sensitivity before studying subword compression.
+[F258] **Recheck cue exposure after retokenizing.** The uncompressed
+reader won 118/128 nearby, 93/128 farther and 160/256 transfer
+pairs. A 128-token window covers every nearby cue and none of the
+other groups. Verify cost reductions on long vocabulary axes. The
+initial FP32 passage check failed. The repeated run with analytic
+controls and FP64 reporting passed.
 
 [F259] **Replace each message separately.** Two continuous summary
 requests learned to carry different halves. Replacing the first

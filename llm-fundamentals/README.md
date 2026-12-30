@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 265 experiments listed. [F00260](00260-subword-events/README.md). Both continuous channels decoded all 4,216 transfers correctly. Nearest neighbors reversed the event on every changed name order.
+**State (2026-12-29)** · 265 experiments listed. [F00258](00258-subword-dense/README.md). An ordinary subword model won both changed-name variants in 118, 93 and 160 pairs across three cohorts at 2.005 bits per token.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -430,7 +430,7 @@ pip install torch numpy
 | [00255-path-values](./00255-path-values/) | Negative for keys alone | Archived keys with parent values won 131 and 131 pairs versus 203 and 199 for Key4 and 79 and 79 for Base. Exchanging final sibling values gave 50 and 30. |
 | [00256-path-detail](./00256-path-detail/) | Passed quantized sibling details | Detail8 kept all 203 and 199 Key4 wins with zero pair changes at 13.28% of archived value bytes. This excludes the unchanged keys, live slots and workspace. |
 | [00257-subword-corpus](./00257-subword-corpus/) | Passed all splits | 10,000 text IDs restored all 1,647,312,899 open bytes. The uint16 payload occupied 48.42% of the original file size. |
-| [00258-subword-dense](./00258-subword-dense/) | Planned | Does a tied subword reader use changed names and beat unigram text cost? |
+| [00258-subword-dense](./00258-subword-dense/) | Passed replanned measurement | The reader won 118/128 nearby, 93/128 farther and 160/256 transfer pairs. The FP64 measurement passed after an FP32 reduction failed. |
 | [00259-subword-slots](./00259-subword-slots/) | Negative on hard symbols | Vector recovered 97.96% of eight-ID spans, Mean 98.10%. Vector slot one carried the back half. Hard sent the same pair for every input. |
 | [00260-subword-events](./00260-subword-events/) | Negative on event retrieval | Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm. |
 | [00261-subword-prior](./00261-subword-prior/) | Planned | Does a language-model start improve transfer-role similarity while keeping reconstruction? |

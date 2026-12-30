@@ -35,3 +35,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F259](llm-fundamentals/00259-subword-slots/README.md) · Vector recovered 97.96% of eight-ID spans, Mean 98.10%. Vector slot one carried the back half. Hard sent the same pair for every input.
 
 * [F260](llm-fundamentals/00260-subword-events/README.md) · Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm.
+
+* [F258](llm-fundamentals/00258-subword-dense/README.md) · The reader won 118/128 nearby, 93/128 farther and 160/256 transfer pairs. The FP64 measurement passed after an FP32 reduction failed.

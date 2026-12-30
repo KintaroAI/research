@@ -61,22 +61,6 @@
     ]
   },
   {
-    "id": "subword-dense",
-    "track": "integration",
-    "title": "Does a tied subword reader use changed names and beat unigram text cost?",
-    "hypothesis": "Establish name sensitivity before studying subword compression.",
-    "test": "One shuffled pass, four layers, 1024 subwords per row, 512 open name pairs in three cohorts.",
-    "prerequisite": "Exact conversion and complete aligned pairs.",
-    "stop": "Stop on setup mismatch, nonfinite output or ineffective training.",
-    "cost": "One full pass on 4090.",
-    "evidence": [
-      "F257",
-      "F248",
-      "F242",
-      "F228"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
