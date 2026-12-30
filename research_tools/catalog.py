@@ -42,6 +42,27 @@ def search_hit(kind, key, item):
     return dict(kind=kind, key=key, title=item["title"], location=item["location"], text=excerpt(summary))
 
 
+def all_words_match(term, names, body):
+    """A long question needs one nearby match, even in a growing method catalog."""
+    parts = set(term.split())
+    required = parts.difference(" ".join(names).split())
+    tokens = body.split()
+    if not required.issubset(tokens):
+        return False
+    # Titles and aliases apply throughout the entry. A question assembled from
+    # unrelated reports must not suppress full-text suggestions for that topic.
+    if len(parts - QUESTION_WORDS) < 4 or len(tokens) <= 128 or not required:
+        return True
+    seen = {}
+    width = max(128, len(term.split()))
+    for position, token in enumerate(tokens):
+        if token in required:
+            seen[token] = position
+            if len(seen) == len(required) and position - min(seen.values()) < width:
+                return True
+    return False
+
+
 def suggestions(root, term, candidates):
     """Offer a few leads from full reports only after the normal lookup has failed."""
     terms = list(dict.fromkeys(w for w in term.split() if w not in QUESTION_WORDS and len(w) > 1))
@@ -425,7 +446,7 @@ class Catalog:
                     score = 90
                 else:
                     body = words(description)
-                    if not set(term.split()).issubset((" ".join(names) + " " + body).split()):
+                    if not all_words_match(term, names, body):
                         if not strict and not negative:
                             candidates.append((kind, key, item, names, body))
                         continue

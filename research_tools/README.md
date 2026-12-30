@@ -13,7 +13,7 @@ Makefile, imports model code or reads checkpoints. No database setup or refresh 
 | See the topics and coverage | `./research index` |
 | Find techniques, reports, open questions and prior decisions | `./research find "catastrophic forgetting"` |
 | Try a question in plain English | `./research find "Can a model test its memory without saving old examples?"` |
-| Require the original all-word lookup | `./research find "self-generated retention" --strict` |
+| Require an all-word match | `./research find "self-generated retention" --strict` |
 | See reviewed failures or caveats | `./research find "local competition" --negative` |
 | Search inside every numbered report for a phrase | `./research find "the alarm stayed silent" --full-text` |
 | Read the conditions for applying a technique | `./research tool temporary-branching` |
@@ -72,6 +72,10 @@ shuffle the cue order at fixed brightness. This combination is a proposal.
   beside a completed report. The file and line identify which is which.
 - **Search** ranks exact names and aliases first, then phrases and matches containing all search words.
   Default search uses method descriptions, metadata, report titles and openings, and the research notes.
+  For questions with at least four distinct words after removing common question words, the terms
+  missing from the title and aliases must occur together within 128 words, or the query length if
+  longer. This keeps unrelated experiments in a large method entry from forming an accidental answer.
+  Short keyword queries still check the full entry.
   If that fails, ordinary `find` can suggest partial matches in the complete reports and catalog. This
   uses an in-memory SQLite index when Python's SQLite includes FTS5. It weights titles more heavily,
   preserves the best two matches and makes room for a related method in the top three. A word absent

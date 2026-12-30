@@ -6,7 +6,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from research_tools.catalog import Catalog, ROOT, SERIES, no_duplicates, validate_records
+from research_tools.catalog import Catalog, ROOT, SERIES, all_words_match, no_duplicates, validate_records
 from research_tools.evaluate import grade
 
 
@@ -124,6 +124,15 @@ class CatalogTest(unittest.TestCase):
         result = list(self.c.report_passages("The alarm stayed silent for all 512 updates"))
         match = next(hit for hit in result if hit["key"] == "F87")
         self.assertIn("README.md:", match["location"])
+
+    def test_unrelated_passages_do_not_form_one_question(self):
+        topic = ["memory"]
+        query = "memory archive model retrieval keys"
+        self.assertTrue(all_words_match(query, topic, "archive " + "word " * 124 + "model retrieval keys"))
+        self.assertFalse(all_words_match(query, topic, "archive " + "word " * 125 + "model retrieval keys"))
+        self.assertTrue(all_words_match(query, topic, "archive " + "word " * 200 + "keys retrieval model archive"))
+        self.assertTrue(all_words_match("archive model", topic, "archive " + "word " * 200 + "model"))
+        self.assertFalse(all_words_match("archive model", topic, "archive"))
 
     def test_partial_search_only_after_a_miss(self):
         db = sqlite3.connect(":memory:")
