@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F397](llm-fundamentals/00397-subword-unitread/README.md) · Normalizing hidden-only predictions left 101 complete answers, down from 102. Undoing a synthetic stretch recovered 1,800 answers. Length mattered but could not explain the failure.
+[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · Giving a writer equal practice at both distances yielded 9.51% ordering across gaps, against 9.66% on Near. Accuracy on touching pieces fell from 74.38% to 67.01%.
 
-Compare recursive depths at matched storage. Check name edits and earlier message retention.
+Compare continuation given reliable recency, and test whether old messages survive shared forecast training.
 
 Open work in `/tmp/tree2-1230`
 
-[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md)
-[F400](llm-fundamentals/00400-subword-backtrack/README.md) · [F401](llm-fundamentals/00401-subword-weightupdate/README.md)
+[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
+[F401](llm-fundamentals/00401-subword-weightupdate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00397 · Unit normalization took hidden-only recovery from 102 to 101 whole answers. Undoing artificial scaling recovered 1,800 on net. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00394 · A new reader on Blend got 9.51% across gaps versus 9.66% on Near, losing 7.37 points on touching pieces. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -586,6 +586,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F395](00395-subword-streammix/README.md) Reuse every F389 winner. Mix two predictions with the F392 rule. Test when a useful record is present or missing, alongside literal retrieval.
 
 [F397](00397-subword-unitread/README.md) Decode matched raw, stretched and normalized messages through the same reader with frozen outputs from F393.
+
+[F394](00394-subword-gaptransfer/README.md) Train matched order readers on Near, Blend and Far messages. Replay the original Split reader and compare continuous and interrupted passages.
 
 ## Build & Test Commands
 

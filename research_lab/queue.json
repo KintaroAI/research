@@ -60,21 +60,6 @@
     ]
   },
   {
-    "id": "subword-gaptransfer",
-    "track": "integration",
-    "title": "Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces?",
-    "hypothesis": "Test whether training at mixed distances leaves more useful information in the message when a new reader must judge both gaps.",
-    "test": "Use held-out ordering stories to test equal new readers on F366 writers trained at different forecast distances.",
-    "prerequisite": "Verify F388, copy accuracy, probabilities and training order before fitting.",
-    "stop": "Gain three points with gaps and preserve touching order within five over Near.",
-    "cost": "Three new matched readers on frozen trees on GPU 0.",
-    "evidence": [
-      "F366",
-      "F388",
-      "F386"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

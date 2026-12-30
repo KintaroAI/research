@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 402 experiments listed. [F00397](00397-subword-unitread/README.md). Unit normalization took hidden-only recovery from 102 to 101 whole answers. Undoing artificial scaling recovered 1,800 on net.
+**State (2026-12-30)** · 402 experiments listed. [F00394](00394-subword-gaptransfer/README.md). A new reader on Blend got 9.51% across gaps versus 9.66% on Near, losing 7.37 points on touching pieces.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -568,7 +568,7 @@ pip install torch numpy
 | [00391-subword-hedge](./00391-subword-hedge/) | Passed | When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%. |
 | [00392-subword-donor](./00392-subword-donor/) | Passed | Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain. |
 | [00393-subword-repairloss](./00393-subword-repairloss/) | Negative | Text-only correction recovered 9,553 whole answers. Adding a hidden target lost 505 on net. The latent-only checkpoint stopped at 4,000 updates. |
-| [00394-subword-gaptransfer](./00394-subword-gaptransfer/) | Planned | Does forecasting both close and distant neighbors improve interrupted order by three points without losing five points on touching pieces? |
+| [00394-subword-gaptransfer](./00394-subword-gaptransfer/) | Negative transfer | Giving a writer equal practice at both distances yielded 9.51% ordering across gaps, against 9.66% on Near. Accuracy on touching pieces fell from 74.38% to 67.01%. |
 | [00395-subword-streammix](./00395-subword-streammix/) | Mixed transfer | With 96 subwords missing, mixing the two views raised savings from .01353 to .02041 bits per subword. The tree beat matched literal retrieval at gaps 32 and 96. Its advantage at zero was uncertain. |
 | [00396-subword-stableforecast](./00396-subword-stableforecast/) | Planned | Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts? |
 | [00397-subword-unitread](./00397-subword-unitread/) | Negative scale repair | Normalizing hidden-only predictions left 101 complete answers, down from 102. Undoing a synthetic stretch recovered 1,800 answers. Length mattered but could not explain the failure. |

@@ -2405,7 +2405,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F390] sorted 881 of 3,840 sequences of eight touching fragments with a short-fragment specialist. Adding candidate parent forecasts on the shared tree broke more orders than it repaired.
 
-[F394] will test whether training at mixed distances leaves more useful information in the message when a new reader must judge both gaps.
+[F394] found no transfer gain on new gapped examples from mixing distances or specialists. The blended writer lost 7.37 points on touching pieces.
 
 ### Testing who did what to whom
 
