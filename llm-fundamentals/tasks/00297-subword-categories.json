@@ -1,0 +1,61 @@
+{
+  "id": "subword-categories",
+  "plan": "llm-fundamentals/tasks/00297-subword-categories.md",
+  "plan_sha256": "dad4015b0b5cb6f4f74b0bf153bee4762e4ddd6a23e00e47f8585c531ddfd438",
+  "setup": "Build a balanced 32-word panel from disjoint open TinyStories excerpts for eight-way search. No model scoring.",
+  "claim": "Can 768 fresh excerpts support eight-way cross-word comparisons under changed marker positions and disjoint content stems?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify F257, F268, F278 and F281."
+    },
+    {
+      "metric": "errors",
+      "group": "vocab",
+      "op": "==",
+      "limit": 0,
+      "min_count": 33,
+      "reason": "Single-ID markers and neutral word."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "boundary",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reject fragments and second markers."
+    },
+    {
+      "metric": "errors",
+      "group": "overlap",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check exclusion and overlap detection."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "orders",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "All word pairs and positions balanced."
+    },
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Restore every word."
+    }
+  ]
+}
