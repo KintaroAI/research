@@ -1,0 +1,61 @@
+{
+  "id": "recsa-force",
+  "plan": "llm-fundamentals/tasks/00426-recsa-force.md",
+  "plan_sha256": "323792daeae15d6cd3900d2d3602adbb85c03591f7ac1b85df5924196f37e9a3",
+  "setup": "Force opening the exact name group at the final question, with a neighboring group and free ranking as controls.",
+  "claim": "Will exact access restore at least 32 paired answers across the 4,096-position interruption?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check frozen checkpoints and F431 inputs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 640,
+      "reason": "Verify pre-answer addresses, same 64-token parent and different groups."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 640,
+      "reason": "Recover F431 paired counts and decisions using an independent gather."
+    },
+    {
+      "metric": "errors",
+      "group": "forced",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify exact inclusion, accounting and already open branches."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify answer isolation in each treatment."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check the decision boundary and uncertainty estimates."
+    }
+  ]
+}

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 438 experiments listed. [F00431](00431-recsa-distance/README.md). At 65,536 positions the adapted tree solved 76 of 128 name pairs if the filler came before the story, versus one Dense. Putting the same filler inside the story yielded zero wins for both.
+**State (2026-12-30)** · 439 experiments listed. [F00431](00431-recsa-distance/README.md). At 65,536 positions the adapted tree solved 76 of 128 name pairs if the filler came before the story, versus one Dense. Putting the same filler inside the story yielded zero wins for both.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -612,6 +612,7 @@ pip install torch numpy
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
 | [00436-subword-backoff](./00436-subword-backoff/) | Planned | Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present? |
 | [00437-subword-backtest](./00437-subword-backtest/) | Planned | Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration? |
+| [00438-recsa-force](./00438-recsa-force/) | Planned | Will exact access restore at least 32 paired answers across the 4,096-position interruption? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

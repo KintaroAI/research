@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F438](llm-fundamentals/00438-recsa-force/README.md) · Will exact access restore at least 32 paired answers across the 4,096-position interruption?
+
 [F437](llm-fundamentals/00437-subword-backtest/README.md) · Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
