@@ -2594,6 +2594,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F434] will align two independently learned summaries using a few word rows or unpaired neighbors.
+
 [F428] will cross two language models and compare their pooled embeddings to Split.
 
 [F424] isolated the earlier words from the last literal. Changing the mean of 15 reader embeddings to the tree writer’s cost .2068 bits per target. Changing just the literal embedding cost .0352. Permuting the reader’s coordinates cost little after adapting. A tree with the last ID still lost .2978 bits to pooling.
@@ -4764,7 +4766,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1077 numbered reports**. The 532 recent records include replications,
+As of 2026-12-30 the toolbox links all **1078 numbered reports**. The 533 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4772,7 +4774,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 434 | [F22]–[F433] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 435 | [F22]–[F434] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5372,6 +5374,7 @@ Run `./research check` after editing.
 [F431]: llm-fundamentals/00431-recsa-distance/README.md
 [F432]: llm-fundamentals/00432-subword-neighbor/README.md
 [F433]: llm-fundamentals/00433-recsa-backward/README.md
+[F434]: llm-fundamentals/00434-subword-lexmap/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

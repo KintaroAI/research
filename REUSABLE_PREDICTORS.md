@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F434](llm-fundamentals/00434-subword-lexmap/README.md) · A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows.
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F429](llm-fundamentals/00429-recsa-scale/README.md) · The fused tree beat dense prefill by 1.31× at 65,536 and 4.47–4.49× at 262,144 after losing at 32,768. It used 22% more temporary memory on a 3090.
 

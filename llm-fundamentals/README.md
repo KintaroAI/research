@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 434 experiments listed. [F00429](00429-recsa-scale/README.md). On one 3090, recursive prefill took .51 seconds at 262,144 positions versus 2.27 to 2.29 seconds for FlashAttention. Peak temporary allocation was 22% higher. Speed only.
+**State (2026-12-30)** · 435 experiments listed. [F00429](00429-recsa-scale/README.md). On one 3090, recursive prefill took .51 seconds at 262,144 positions versus 2.27 to 2.29 seconds for FlashAttention. Peak temporary allocation was 22% higher. Speed only.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -608,6 +608,7 @@ pip install torch numpy
 | [00431-recsa-distance](./00431-recsa-distance/) | Planned | Does either reader keep at least half its original paired wins at 65,536 with the extra text in the gap and four fifths with the text prepended? |
 | [00432-subword-neighbor](./00432-subword-neighbor/) | Planned | Does checking chronological neighbors on uncertain matches improve the next 32 subwords? |
 | [00433-recsa-backward](./00433-recsa-backward/) | Planned | Can fused training preserve the F420 Learned outcome at twice the speed and 30% less memory? |
+| [00434-subword-lexmap](./00434-subword-lexmap/) | Planned | A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

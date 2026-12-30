@@ -1,0 +1,101 @@
+{
+  "id": "subword-lexmap",
+  "plan": "llm-fundamentals/tasks/00422-subword-lexmap.md",
+  "plan_sha256": "26c6daf621b0cf8db4032a782bbb09010c1fc9dcde62380c890a9b5133c40b14",
+  "setup": "Translate FP16 summary means with paired word rows or an unpaired similarity distribution while keeping two listeners fixed.",
+  "claim": "A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Match both F428 panels exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Use a fixed schedule of nested anchors."
+    },
+    {
+      "metric": "errors",
+      "group": "words",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7952,
+      "reason": "Hold out the other words for lexical scoring."
+    },
+    {
+      "metric": "errors",
+      "group": "disjoint",
+      "op": "==",
+      "limit": 0,
+      "min_count": 391,
+      "reason": "Check sources containing no anchor word in the pooled position."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Replay both native and both frozen cross-model costs."
+    },
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Recover a scrambled rigid vocabulary without known pairs."
+    },
+    {
+      "metric": "errors",
+      "group": "wrong",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Show damage when aligned rows are deliberately mismatched."
+    },
+    {
+      "metric": "errors",
+      "group": "shape",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Require at least 257 reciprocal pairs for both directions and five iterations."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Include known lexical rank and continuation gate cases."
+    },
+    {
+      "metric": "errors",
+      "group": "words",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Confirm that averaging commutes with the affine transformation."
+    },
+    {
+      "metric": "errors",
+      "group": "first",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Isolate the first forecast from all later IDs."
+    }
+  ]
+}
