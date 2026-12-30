@@ -52,7 +52,7 @@ NODE_PATH="$HOME/node_modules" node qa-search.js "$P/search.html"
 
 ## Direction requests
 
-Use the verified F257, F332 and F344 arrays. Recalculate both requests
+Use the verified F257, F332, F344 and F345 arrays. Recalculate both requests
 for each middle piece and count correct and reversed selections.
 
 ```sh

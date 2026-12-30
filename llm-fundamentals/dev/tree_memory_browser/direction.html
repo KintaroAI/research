@@ -38,4 +38,7 @@ the topic perfectly. It can never answer both correctly for the same input.</p>
 <p><strong>Mixed</strong> learns to copy, find the matching branch and predict its
 hidden representation. <strong>Sibling</strong> learns copying and hidden prediction.
 <strong>Paired</strong> learns copying and matching. <strong>Copy</strong> uses the
-copy objective alone. The last two models have untrained prediction heads.</p>
+copy objective alone. Paired and Copy have untrained prediction heads.</p>
+<p><strong>Ordered</strong> adds an explicit comparison between the two neighboring
+pieces to Mixed. <strong>Coin</strong> keeps the extra comparison and randomizes
+how the two answers map to direction requests during training.</p>

@@ -14,4 +14,4 @@ preflight run verify:
 	timeout 5400 $(PYTHON) -Bu ../dev/subword_twoside.py $@ $(ARGS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
-	CUDA_VISIBLE_DEVICES="" timeout 5400 $(PYTHON) -B ../dev/audit345.py $(ARGS)
+	CUDA_VISIBLE_DEVICES="" timeout 5400 $(PYTHON) -B ../dev/recount345.py $(ARGS)

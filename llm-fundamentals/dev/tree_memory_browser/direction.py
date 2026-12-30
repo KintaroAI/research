@@ -1,9 +1,10 @@
-"""Reconstruct every F344 two-sided decision for the offline browser."""
+"""Reconstruct every F344 and F345 two-sided decision for the offline browser."""
 import sys
 from pathlib import Path
 import numpy as np
 from site_core import experiment,read,checked,layout,require,HERE
 
+F345='7b171f6790aaba99cf7e5949a51a65955f2741ef2802f02730af1edaaefbb84e'
 F344='bad6adf79fe7011a31b16a7d7fbf56680ce8ffd4e3eadfc9f41b202e779a446e'
 
 
@@ -48,11 +49,16 @@ def build(root):
         a=np.load(checked(ref/(k+'.npz'),s['raw'][k]))
         b=np.load(checked(path/(k+'.npz'),r['raw'][k]))
         add(k,a,b,r['views'][k])
+    after,results,config=experiment(root,345,'twoside',F345)
+    require(config['f344']==F344,'Direction test differs')
+    for k in ('Ordered','Coin'):
+        a=np.load(checked(after/(k+'.npz'),results['raw'][k]))
+        add(k,a,a,results['directions'][k])
     return dict(models=models,cases=cases,source=(np.flatnonzero(kept)+1).tolist())
 
 
 if __name__=='__main__':
     data=build(Path(sys.argv[1]))
-    html=layout('Can the tree tell past from future?','F344 · Direction',
+    html=layout('Can the tree tell past from future?','F344 and F345 · Direction',
                 (HERE/'direction.html').read_text(),data,(HERE/'direction.js').read_text())
     Path(sys.argv[2]).write_text(html,encoding='utf-8')
