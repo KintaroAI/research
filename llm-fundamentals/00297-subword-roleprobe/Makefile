@@ -10,9 +10,9 @@ F285 ?= $(DATA)/exp_00285/001_handoff
 ARGS = "$(OUT)" "$(F257)" "$(F258)" "$(F263)" "$(F283)" "$(F284)" "$(F285)"
 export CUDA_DEVICE_ORDER := PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES ?= 1
-export OPENBLAS_NUM_THREADS := 2
+export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 2
-export MKL_NUM_THREADS := 2
+export MKL_NUM_THREADS := 1
 .PHONY: test preflight run verify audit
 test:
 	F257_CORPUS="$(F257)" F285_PANEL="$(F285)" CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_subword_roleprobe.py
