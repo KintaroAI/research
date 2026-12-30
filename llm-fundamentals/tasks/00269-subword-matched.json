@@ -1,0 +1,61 @@
+{
+  "id": "subword-matched",
+  "plan": "llm-fundamentals/tasks/00269-subword-matched.md",
+  "plan_sha256": "913d293a5be7d952c297b9fb164244d790f7ec8f01fc522091149ed9c220cca8",
+  "setup": "Build 1,024 training batches and sixteen diagnostic batches from original training stories. Match the passage to either its next sixteen IDs or its separate synopsis.",
+  "claim": "Can we form 262,144 matched temporal and synopsis pairs in equal-name batches with no 16-ID overlap with visible F278 fields?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 20,
+      "reason": "Bind F146 training shards 02\u201321."
+    },
+    {
+      "metric": "errors",
+      "group": "corpus",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind original byte streams, tokenizer and F278 open texts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Perfect, tied and rotated scores."
+    },
+    {
+      "metric": "errors",
+      "group": "screen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Short, copy, duplicate and final-offset cases."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "draw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce seeded batches and separate batches by hero."
+    },
+    {
+      "metric": "errors",
+      "group": "text",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Label-free integer-only fields and exact source check."
+    }
+  ]
+}

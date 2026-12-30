@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-matched",
+    "track": "integration",
+    "title": "Can we form 262,144 matched temporal and synopsis pairs in equal-name batches with no 16-ID overlap with visible F278 fields?",
+    "hypothesis": "Assemble matched adjacent-text and synopsis pairs from training stories.",
+    "test": "Build 1,024 training batches and sixteen diagnostic batches from original training stories. Match the passage to either its next sixteen IDs or its separate synopsis.",
+    "prerequisite": "F278 eligibility, identical sources, clean overlap and ranking controls.",
+    "stop": "Stop for insufficient support, source disagreement or >40 minutes per command.",
+    "cost": "Deterministic CPU selection with independent byte alignment and audit.",
+    "evidence": [
+      "F146",
+      "F257",
+      "F278"
+    ]
+  },
+  {
     "id": "subword-trits",
     "track": "integration",
     "title": "Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes?",
