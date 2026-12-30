@@ -1,0 +1,77 @@
+{
+  "id": "subword-indexscale",
+  "plan": "llm-fundamentals/tasks/00327-subword-indexscale.md",
+  "plan_sha256": "9c1d163cc1ef5639e0f01613ae91fd4acb0eee80b657431ade6746248348a3ba",
+  "setup": "Five growing prefixes up to 98,304 ordinary passages with fitted F331 dictionary addresses and fixed beam width. Compare to full and ordered search.",
+  "claim": "At under one percent of flat comparisons, can a grouped tree keep at least half of the ten nearest records?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "data",
+      "op": "==",
+      "limit": 0,
+      "min_count": 98304,
+      "reason": "No query is an exact candidate."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce all F331 addresses."
+    },
+    {
+      "metric": "errors",
+      "group": "active",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reconstruct reference candidate sample and self search."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "full",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Verify exhaustive descent on pilot bank."
+    },
+    {
+      "metric": "errors",
+      "group": "separated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Pass synthetic routing and scrambled control."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Match F336 arrangements and primary choices."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30,
+      "reason": "Check depths and score counts."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check decision logic including ties."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F339](llm-fundamentals/00339-subword-indexscale/README.md) · At under one percent of flat comparisons, can a grouped tree keep at least half of the ten nearest records?
+
 [F338](llm-fundamentals/00338-subword-tinyindex/README.md) · Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

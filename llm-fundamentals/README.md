@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 339 experiments listed. [F00336](00336-subword-beam/README.md). 102 comparisons in a grouped tree recovered 64.19% of the nearest ten, against 27.41% in source order. Interior storage dominates.
+**State (2026-12-30)** · 340 experiments listed. [F00336](00336-subword-beam/README.md). 102 comparisons in a grouped tree recovered 64.19% of the nearest ten, against 27.41% in source order. Interior storage dominates.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -513,6 +513,7 @@ pip install torch numpy
 | [00336-subword-beam](./00336-subword-beam/) | Positive | Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger. |
 | [00337-subword-mentor](./00337-subword-mentor/) | Planned | Can a learned word-association teacher produce a search key that groups different words during masked prediction? |
 | [00338-subword-tinyindex](./00338-subword-tinyindex/) | Planned | Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves? |
+| [00339-subword-indexscale](./00339-subword-indexscale/) | Planned | At under one percent of flat comparisons, can a grouped tree keep at least half of the ten nearest records? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
