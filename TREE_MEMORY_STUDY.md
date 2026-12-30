@@ -185,3 +185,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F407](llm-fundamentals/00407-subword-fallback/README.md) · Extending only the recent fallback raised Tree Soft wins from 53 to 163 of 384. It kept 114/116 near wins and 45/46 earlier distant wins. Rare scored 157.
 
 * [F406](llm-fundamentals/00406-subword-keydrift/README.md) · Practice read 1,920 old records exactly but retrieval fell from 24.80% to 11.58%. Rebuilding the keys from those roots restored 39.38%, near 39.51% from fresh originals.
+
+* [F405](llm-fundamentals/00405-subword-bankread/README.md) · With all 16,384 halves in competition, first choice found 25.29%, top 16 found 61.53%. Correct location plus complete answer fell to 5.55%.

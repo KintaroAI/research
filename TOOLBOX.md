@@ -2501,7 +2501,7 @@ reader. Even shifted training destroyed detail.
 
 [F347] rotated the latest six [F341] runs across six placements. Plain recovered 21.88% for late records vs 66.78% when they were older. Three protected rounds raised late reach to 28.56%, with an overall change of −0.82 points [−1.09, −0.56]. The exploratory sibling-score gap recovered 27.04% late and 56.79% overall versus 56.77%.
 
-[F405] will test whether F398 finds exact quotes among 8192 stories with growing competition.
+[F405] found the first branch to be a major bottleneck in 8,192 stories. Top 16 reached 61.53% coverage, but opening one path returned just 5.55% complete answers in place.
 
 ### Searching and reopening compact records
 

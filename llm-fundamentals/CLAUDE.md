@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00406 · Practice kept the old texts readable, but new queries against the old index fell from 24.80% to 11.58% top one. Index refresh recovered 39.38%, near 39.51% from fresh text. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00405 · Across 8,192 stories, Hybrid located 25.29% of source halves first and 61.53% in 16. A single path gave 5.55% joint versus 21.53% given the right half. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -604,6 +604,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F407](00407-subword-fallback/README.md) Replay the same old memories and choices against two lengths of protected recent text. Test both fixed addresses and independent routes.
 
 [F406](00406-subword-keydrift/README.md) Freeze the post-update writers. Pass the same quotes to the stored and current index and rebuild a third index using only the original roots.
+
+[F405](00405-subword-bankread/README.md) Widen the bank to 8,192 stories. Compare trained and damaged search keys, exact words and a supplied address. Recount ties and duplicate quotes.
 
 ## Build & Test Commands
 

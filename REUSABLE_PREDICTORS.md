@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F409](llm-fundamentals/00409-subword-keymap/README.md) · Can a linear map from current training text restore old search keys without reopening the archive?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F406](llm-fundamentals/00406-subword-keydrift/README.md) · Practice read 1,920 old records exactly but retrieval fell from 24.80% to 11.58%. Rebuilding the keys from those roots restored 39.38%, near 39.51% from fresh originals.
+[F405](llm-fundamentals/00405-subword-bankread/README.md) · With all 16,384 halves in competition, first choice found 25.29%, top 16 found 61.53%. Correct location plus complete answer fell to 5.55%.
 
-Check whether aligned queries restore access cheaply, and measure compatibility after the next change to the writer.
+Check whether reranking improves the first choice. Compare learned and literal payloads in next-subword prediction.
 
 Open work in `/tmp/tree2-1230`
 
-[F403](llm-fundamentals/00403-subword-generations/README.md) · [F405](llm-fundamentals/00405-subword-bankread/README.md) · [F408](llm-fundamentals/00408-subword-payload/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F408](llm-fundamentals/00408-subword-payload/README.md) · [F409](llm-fundamentals/00409-subword-keymap/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

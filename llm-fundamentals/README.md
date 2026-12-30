@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 410 experiments listed. [F00406](00406-subword-keydrift/README.md). Practice kept the old texts readable, but new queries against the old index fell from 24.80% to 11.58% top one. Index refresh recovered 39.38%, near 39.51% from fresh text.
+**State (2026-12-30)** · 410 experiments listed. [F00405](00405-subword-bankread/README.md). Across 8,192 stories, Hybrid located 25.29% of source halves first and 61.53% in 16. A single path gave 5.55% joint versus 21.53% given the right half.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -579,7 +579,7 @@ pip install torch numpy
 | [00402-subword-pinned](./00402-subword-pinned/) | Passed earlier order | Given the latest 16 subwords, ordering the other seven pieces saved .07425 bits per target, 71.15% of the remaining opportunity. Walking greedily got 66.03% of that saving. |
 | [00403-subword-generations](./00403-subword-generations/) | Planned | Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions? |
 | [00404-subword-protected](./00404-subword-protected/) | Negative on matched cases | Protecting 160 subwords retained all 116 near wins and added 28 distant wins. Just 8 repeated the earlier 46. Literal lookup added 29. |
-| [00405-subword-bankread](./00405-subword-bankread/) | Planned | Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories? |
+| [00405-subword-bankread](./00405-subword-bankread/) | Passed shortlist | With all 16,384 halves in competition, first choice found 25.29%, top 16 found 61.53%. Correct location plus complete answer fell to 5.55%. |
 | [00406-subword-keydrift](./00406-subword-keydrift/) | Negative on old keys | Practice read 1,920 old records exactly but retrieval fell from 24.80% to 11.58%. Rebuilding the keys from those roots restored 39.38%, near 39.51% from fresh originals. |
 | [00407-subword-fallback](./00407-subword-fallback/) | Passed on matched names | Extending only the recent fallback raised Tree Soft wins from 53 to 163 of 384. It kept 114/116 near wins and 45/46 earlier distant wins. Rare scored 157. |
 | [00408-subword-payload](./00408-subword-payload/) | Planned | Do 96-byte learned records retain at least 80% of the prediction gain of reading exact retrieved text? |
