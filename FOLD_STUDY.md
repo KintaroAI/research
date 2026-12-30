@@ -37,3 +37,5 @@ is for later.
 * [F232](llm-fundamentals/00232-forest-stream/README.md) · Recent used 8.75 MiB versus 64 MiB at 8K and ran at 3.67× cached Dense speed on one RTX 3090. This active-only implementation drops merged children.
 
 * [F233](llm-fundamentals/00233-fold-depth/README.md) · Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss.
+
+* [F231](llm-fundamentals/00231-fold-tune/README.md) · Fold128 beat continued Dense by 0.00372 and 0.00357 bits per byte. Scattered far pairs were 52 and 68 versus 101 and 116 for Dense.

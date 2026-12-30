@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 238 experiments listed. [F00233](00233-fold-depth/README.md). Restoring only the last read recovered 92% and 87% of the net distant-name deficit.
+**State (2026-12-29)** · 238 experiments listed. [F00231](00231-fold-tune/README.md). Matching 5,000 more steps flipped the ordinary loss comparison but left a large gap on distant names.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -403,7 +403,7 @@ pip install torch numpy
 | [00228-fold-scatter](./00228-fold-scatter/) | Negative for far recall | Fresh far pairs fell from 109 and 114 for Dense to 59 and 68 for Fold128. Both stayed above 120 medium pairs. |
 | [00229-forest-replay](./00229-forest-replay/) | Negative for mass priority | Opening three high-mass nodes cut error by 12.08% and 14.50% versus roots alone but lost to opening recent nodes by 1.68% and 0.74%. |
 | [00230-forest-frontier](./00230-forest-frontier/) | Passed on shifted prompts | Recent kept 113 and 103 far pairs against Dense 106 and 103 at 1.57× prompt speed. Its last layer preserved 115 of 128 first mentions individually. |
-| [00231-fold-tune](./00231-fold-tune/) | Planned | Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction? |
+| [00231-fold-tune](./00231-fold-tune/) | Negative for far details | Fold128 beat continued Dense by 0.00372 and 0.00357 bits per byte. Scattered far pairs were 52 and 68 versus 101 and 116 for Dense. |
 | [00232-forest-stream](./00232-forest-stream/) | Passed for fixed cached decoding | Recent used 8.75 MiB versus 64 MiB at 8K and ran at 3.67× cached Dense speed on one RTX 3090. This active-only implementation drops merged children. |
 | [00233-fold-depth](./00233-fold-depth/) | Passed layer diagnosis | Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss. |
 | [00234-forest-window](./00234-forest-window/) | Planned | Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately. |

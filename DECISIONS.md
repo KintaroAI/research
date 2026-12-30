@@ -1872,3 +1872,8 @@ showed a bounded live cache can reproduce the recent-first parallel predictions.
 
 **29 December 2026.** [F233](llm-fundamentals/00233-fold-depth/README.md)
 recovered nearly all of the distant-name deficit by replacing the last attention operation while average text loss got slightly worse. Keep a separate ordinary-text guard and retain the earlier-layer control when generalizing beyond this reader.
+
+## Keep ordinary text and counterfactual recall as separate gates
+
+**29 December 2026.** [F231](llm-fundamentals/00231-fold-tune/README.md)
+showed that a short adaptation could beat continued Dense on average loss and miss every long-gap retrieval target. Require both metrics at the same checkpoint. Check training throughput independently from prompt throughput.

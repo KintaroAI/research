@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00233 · Restoring only the last read recovered 92% and 87% of the net distant-name deficit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00231 · Matching 5,000 more steps flipped the ordinary loss comparison but left a large gap on distant names. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -258,6 +258,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F232](00232-forest-stream/README.md) tests one-byte updates of the fixed recent-first schedule and checks every logit against each parallel policy.
 
 [F233](00233-fold-depth/README.md) swaps each Fold128 layer back to Dense and checks the reciprocal early-stack intervention.
+
+[F231](00231-fold-tune/README.md) continues Fold128 and Dense on identical stories and compares both ordinary probability and paired retrieval across four checkpoints.
 
 ## Build & Test Commands
 

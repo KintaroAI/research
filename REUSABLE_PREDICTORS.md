@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F233](llm-fundamentals/00233-fold-depth/README.md) · Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss.
+[F231](llm-fundamentals/00231-fold-tune/README.md) · Fold128 beat continued Dense by 0.00372 and 0.00357 bits per byte. Scattered far pairs were 52 and 68 versus 101 and 116 for Dense.
 
-Complete direct versus pooled controls. Check deeper cases and reopen individual summaries through the final attention layer.
+Verify scattered and deep tree controls. Apply this continuation schedule to the immutable reader and compare original and reopened final-layer attention.
 
 Open work in `/tmp/ftree-1229`
 
-[F231](llm-fundamentals/00231-fold-tune/README.md) · [F234](llm-fundamentals/00234-forest-window/README.md) · [F235](llm-fundamentals/00235-deep-names/README.md)
-[F236](llm-fundamentals/00236-forest-paths/README.md) · [F237](llm-fundamentals/00237-forest-archive/README.md)
+[F234](llm-fundamentals/00234-forest-window/README.md) · [F235](llm-fundamentals/00235-deep-names/README.md) · [F236](llm-fundamentals/00236-forest-paths/README.md)
+[F237](llm-fundamentals/00237-forest-archive/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

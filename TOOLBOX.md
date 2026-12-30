@@ -1856,7 +1856,12 @@ distant pairs against 83 and 78 for Fold128. The final layer
 could see 115 of 128 first names individually. Check a larger
 exact window before crediting compression.
 
-[F231] will continue Fold128 and Dense on identical story batches for 5,000 updates, scoring late and scattered recall without learning from the probes.
+[F231] **Use changed details to audit ordinary training.** In 5,000
+matched updates Fold128 beat continued Dense by about 0.0036
+bits per byte. It missed all four distant-name targets. On
+scattered prompts it reached 52 and 68 pairs against 101 and
+116. Its training took 2.68× the time despite faster prompt
+inference. These were short continuations on reused training data.
 
 [F232] **Delay merges to implement recent-first reading.** The fixed
 schedule needs at most one merge per layer at a block retirement.
