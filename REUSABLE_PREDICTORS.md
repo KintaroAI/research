@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F375](llm-fundamentals/00375-subword-actors/README.md) · Can shared learned addresses align intact actor IDs on Original and Fresh and retain the advantage after removing the damaged group?
+
 [F374](llm-fundamentals/00374-subword-usefulbits/README.md) · At 824 bytes can Hybrid keep the F323 name and story margins versus full text?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

@@ -1,0 +1,149 @@
+{
+  "id": "subword-actors",
+  "plan": "llm-fundamentals/tasks/00363-subword-actors.md",
+  "plan_sha256": "59598835e96272f48a6340f81f3e7581c4030b7f6d672c2fbe93dee48ba5c05e",
+  "setup": "Frozen Paired child messages with every name and target noun intact. Keep both F372 damaged reads and audit the complete matched block separately.",
+  "claim": "Can shared learned addresses align intact actor IDs on Original and Fresh and retain the advantage after removing the damaged group?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "texts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2304,
+      "reason": "Verify names, topic structure and original and shifted passages."
+    },
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4608,
+      "reason": "Require exact role swaps, equal bags and order balance."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Verify artificial pair generation with all evaluation IDs held out."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Reproduce F368 local keys and centered choices."
+    },
+    {
+      "metric": "errors",
+      "group": "replica",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4608,
+      "reason": "Verify exact F372 observations, shuffled repeat and saved children."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check alignment, inversion, ties and a damaged position shortcut."
+    },
+    {
+      "metric": "errors",
+      "group": "Original-actors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require exact actors at the intended position."
+    },
+    {
+      "metric": "errors",
+      "group": "Original-nouns",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require exact target nouns at the intended position."
+    },
+    {
+      "metric": "rate",
+      "group": "Original-complete",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 512,
+      "reason": "Require almost all full child reads intact."
+    },
+    {
+      "metric": "errors",
+      "group": "Fresh-actors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Require exact actors at the intended position."
+    },
+    {
+      "metric": "errors",
+      "group": "Fresh-nouns",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Require exact target nouns at the intended position."
+    },
+    {
+      "metric": "rate",
+      "group": "Fresh-complete",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 2048,
+      "reason": "Require almost all full child reads intact."
+    },
+    {
+      "metric": "errors",
+      "group": "Shift-actors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Require exact actors at the intended position."
+    },
+    {
+      "metric": "errors",
+      "group": "Shift-nouns",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Require exact target nouns at the intended position."
+    },
+    {
+      "metric": "rate",
+      "group": "Shift-complete",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 2048,
+      "reason": "Require almost all full child reads intact."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test all thresholds and controls on both panels."
+    },
+    {
+      "metric": "errors",
+      "group": "partition",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Keep damaged and intact blocks distinct. Check the conditional result."
+    }
+  ]
+}
