@@ -30,22 +30,6 @@
     ]
   },
   {
-    "id": "subword-transferread",
-    "track": "integration",
-    "title": "Predictive practice makes a message more useful for ordering with a different reader.",
-    "hypothesis": "Compare the same new readers on three frozen writers after matched copy and forecast training.",
-    "test": "Freeze three encoders with matched reconstruction data and teach the same ordering tasks on each.",
-    "prerequisite": "Require shared streams, intact readback and equal initial path scores.",
-    "stop": "Require five points of mean improvement over copy alone and preserve gap order.",
-    "cost": "Three frozen writers and seven 4,096-step heads on GPU 0.",
-    "evidence": [
-      "F327",
-      "F354",
-      "F379",
-      "F384"
-    ]
-  },
-  {
     "id": "subword-sidecue",
     "track": "integration",
     "title": "Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup?",

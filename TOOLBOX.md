@@ -2399,7 +2399,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F385] tested a fixed combination on previously used nouns. With four contexts the mixture led TF-IDF by 2.34 points [−1.30, 6.25]. Switching on ambiguous literal cues lost eight choices.
 
-[F388] will compare the same new readers on three frozen writers after matched copy and forecast training.
+[F388] isolated what a new reader can use. Adding hidden prediction to copying raised touching order from 37.34% to 61.22%. Sibling with gaps reached only 5.86%.
 
 [F390] will test whether forecasts on hypothetical parents improve the arrangement of eight shuffled messages.
 

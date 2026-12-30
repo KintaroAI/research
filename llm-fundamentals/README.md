@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 392 experiments listed. [F00391](00391-subword-hedge/README.md). An equal mixture on accepted trials kept 99.00% and 97.20% of savings. It turned small missing costs into gains with under 1.7% extra logical reader work.
+**State (2026-12-30)** · 392 experiments listed. [F00388](00388-subword-transferread/README.md). A new reader sorted 37.34% touching on Copy, 61.22% on Sibling, 68.91% on Split. Split with 16 missing at every join reached only 9.71%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -562,7 +562,7 @@ pip install torch numpy
 | [00385-subword-fusion](./00385-subword-fusion/) | Negative | Combining literal and learned scores gave 33.07% against 30.73% for literal alone. The interval covered zero. The placement of 16 support words gave 18.75% versus 18.72% for random placements. |
 | [00386-subword-confirm](./00386-subword-confirm/) | Passed | Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain. |
 | [00387-subword-sidecue](./00387-subword-sidecue/) | Planned | Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup? |
-| [00388-subword-transferread](./00388-subword-transferread/) | Planned | Predictive practice makes a message more useful for ordering with a different reader. |
+| [00388-subword-transferread](./00388-subword-transferread/) | Passed transfer | Changing the frozen writer from copying to hidden prediction raised touching order from 37.34% to 61.22%. Split reached 68.91% touching but 9.71% with gaps. |
 | [00389-subword-streambank](./00389-subword-streambank/) | Planned | Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap? |
 | [00390-subword-reassemble](./00390-subword-reassemble/) | Planned | Can combining child and parent forecasts add two points to exact eight-piece order? |
 | [00391-subword-hedge](./00391-subword-hedge/) | Passed | When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%. |

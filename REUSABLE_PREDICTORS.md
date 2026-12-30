@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F391](llm-fundamentals/00391-subword-hedge/README.md) · When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%.
+[F388](llm-fundamentals/00388-subword-transferread/README.md) · Changing the frozen writer from copying to hidden prediction raised touching order from 37.34% to 61.22%. Split reached 68.91% touching but 9.71% with gaps.
 
-Check how much of the mixture benefit comes from relevant content. Continue the multiple-level forecasts and the unannounced memory gaps.
+Verify shared forecasts across levels and check whether candidate parents help when groupings are unknown. Test the benefit of retrieved content against irrelevant passages.
 
 Open work in `/tmp/tree2-1230`
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md) · [F388](llm-fundamentals/00388-subword-transferread/README.md)
-[F389](llm-fundamentals/00389-subword-streambank/README.md) · [F390](llm-fundamentals/00390-subword-reassemble/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md) · [F389](llm-fundamentals/00389-subword-streambank/README.md)
+[F390](llm-fundamentals/00390-subword-reassemble/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
