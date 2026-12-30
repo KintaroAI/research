@@ -23,6 +23,14 @@ class ScalarTest(unittest.TestCase):
                 check_inverse(raw,b,y.roll(1,dims=-1))
             torch.testing.assert_close(y.norm(dim=-1),torch.ones(128,2),rtol=0,atol=.001)
 
+    def test_damaged(self):
+        x = torch.zeros(4,2,256)
+        for bad in (torch.nan,torch.inf,-torch.inf):
+            x[1,0,91] = bad
+            for bits in (16,*CLIP):
+                with self.assertRaises(ValueError):
+                    pack(x,bits)
+
     def test_high(self):
         x = torch.randn(31,2,256).half().float()
         self.assertTrue(torch.equal(x,unpack(pack(x,16),16,'cpu')))

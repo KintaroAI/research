@@ -20,6 +20,8 @@ POLICIES = ('root','descent','tree')
 
 def pack(x,bits):
     """Two unit vectors, low component first in every byte."""
+    if not torch.isfinite(x).all():
+        raise ValueError("nonfinite input to scalar encoder")
     if bits==16:
         return payload(x.float().cpu().numpy())
     m = 2**bits-1
