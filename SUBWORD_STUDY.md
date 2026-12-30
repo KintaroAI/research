@@ -144,7 +144,9 @@ dominated the nearest choice.
 key trained on continuations of stories chosen using metadata.
 It matched puppy to dog and similar pairs in 60.42% of four-way
 tests [F290]. On a broader test of 768 excerpts
-absent verbatim from training, chance was 12.5%. The words could
+absent verbatim from training, chance was 12.5%. We rejected
+the first panel when [F309] found 25 exact training matches.
+[F313] supplied the clean replacement before scoring. The words could
 still be familiar. Each query had eight candidates. A simple
 co-occurrence table [F315] performed comparably to the key trained
 on adjacent text [F310].
@@ -245,6 +247,9 @@ in that Makefile. The [offline guide instructions](llm-fundamentals/dev/subword_
 cover rebuilding the HTML, checking the archive and replaying the
 views. The ZIP includes the reports, code and scores. Weights,
 corpora and raw arrays stay in the research data directory.
+With those inputs, use the [CPU checker](llm-fundamentals/dev/subword_browser/recheck.py)
+to run the tests and recount all 67 archived results. It requires
+the expected rejection at F309.
 
 ## Experiments by question
 
@@ -376,9 +381,11 @@ corpora and raw arrays stay in the research data directory.
 [F301]: llm-fundamentals/00301-subword-retrieve/README.md
 [F305]: llm-fundamentals/00305-subword-roundtrip/README.md
 [F307]: llm-fundamentals/00307-subword-descent/README.md
+[F309]: llm-fundamentals/00309-subword-categories/README.md
 [F310]: llm-fundamentals/00310-subword-breadth/README.md
 [F311]: llm-fundamentals/00311-subword-recheck/README.md
 [F312]: llm-fundamentals/00312-subword-widerate/README.md
+[F313]: llm-fundamentals/00313-subword-filtered/README.md
 [F314]: llm-fundamentals/00314-subword-dose/README.md
 [F315]: llm-fundamentals/00315-subword-countwords/README.md
 [F316]: llm-fundamentals/00316-subword-doseroles/README.md

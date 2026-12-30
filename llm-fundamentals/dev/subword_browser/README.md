@@ -5,6 +5,7 @@
 Extract **all of `2026-12-30-subword.zip`** into a new directory.
 Open `2026-12-30-subword/index.html` in a browser with JavaScript
 enabled. The controls use saved measurements and predictions.
+Start with **Read the findings** for the main results.
 You can disconnect from the network. No server, Python installation
 or model is needed to read the pages.
 
@@ -84,23 +85,23 @@ also need the original TinyStories JSON shards under
 They are deliberately excluded from the ZIP. Point the extracted
 code at your local copy. The following assumes the original folder
 names. Use the Python environment from the experiment reports.
-Set `cache` to the absolute path of the F146 cache before launching.
+Set `cache` to the F146 cache directory. From the checkout or
+the top of the extracted copy, run the following command with a
+new directory for logs. Use `--jobs 1` to reduce memory use.
 
 ```sh
-set -eu
-python=$(command -v python3)
-for number in $(seq 257 323); do
-    set -- DATA="$data/llm-fundamentals" CACHE="$cache" PYTHON="$python"
-    if [ "$number" = 267 ]; then
-        set -- "$@" OUT="$data/llm-fundamentals/exp_00267/replay"
-    fi
-    make -C llm-fundamentals/00"$number"-subword-*/ "$@" test audit
-done
+python3 -B llm-fundamentals/dev/subword_browser/recheck.py \
+    --data "$data" --cache "$cache" --jobs 3 --logs ./subword-audit
 ```
 
-F267 uses the verified replay after its command-line repair. The GPU
-runs are separate. Follow each plan and use fresh output directories
-for those.
+The command calls `make test` and `make audit` with CUDA disabled.
+F267 uses the verified replay after its command-line repair.
+F309 deliberately stops the audit when it finds exact training
+matches. The checker requires the documented rejection with the
+same 25 matches and the original recorded locations for every
+source. F313 supplies the replacement panel. The GPU runs are
+separate. Follow each plan and use fresh output directories for
+those.
 
 ## Check the extracted copy
 
