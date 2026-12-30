@@ -118,3 +118,25 @@ Copy F368’s separately checked viewer into the same directory.
 cp "$D/llm-fundamentals/exp_00368/001_attachments/examples.html" "$P/attachments.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Tagged study index and CPU verification
+
+Use the project's Python environment with markdown-it-py. Pass a list
+of finished experiment numbers. For example, to include F324 through
+F365 plus six other completed experiments, run the following in Bash.
+Choose a new directory for the verification logs. The test does not
+fit a model. The cache holds the open TinyStories shards used by the
+original measurements. The F372 audit checks its blocked setup.
+
+```sh
+numbers=({324..365} 368 369 370 371 372 375)
+../venv/bin/python -B reports.py "$D" "$P" "${numbers[@]}"
+NODE_PATH="$HOME/node_modules" node qa-reports.js "$P/reports.html"
+../venv/bin/python -B overview.py "$P"
+../venv/bin/python -B recheck.py "$D" "$CACHE" "$LOGS" "${numbers[@]}"
+```
+
+The HTML file contains every included plan and report. Cross-links
+work offline within this set. Code and older references open on GitHub
+when online. The table lists the primary lab decision and the SHA-256
+of the score file or blocked setup for each experiment.

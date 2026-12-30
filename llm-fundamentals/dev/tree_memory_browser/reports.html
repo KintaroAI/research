@@ -1,0 +1,39 @@
+<style>
+#titlebar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#research{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2.4fr);gap:1rem;align-items:start}
+#find{max-width:100%;min-height:40px;border:1px solid var(--line);border-radius:6px;padding:0 .6rem}
+#list{max-height:72vh;overflow:auto}
+#list button{width:100%;text-align:left;display:block;border-radius:0;border-width:0 0 1px;padding:.6rem}
+#list span{display:block;font-size:.76rem;color:var(--faint);margin-top:.2rem}
+#list button[aria-pressed=true] span{color:var(--soft)}
+#list .picked{font-weight:600}
+#reading{overflow-wrap:anywhere}
+#reading h1{font-size:2rem;margin-top:.6rem;line-height:1.2}
+#reading h2{font-size:1.45rem}
+#reading pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.65rem;background:#f4f6f8}
+#reading table{display:block;overflow-x:auto;max-width:100%;margin-bottom:1rem;font-size:.86rem}
+#reading td,#reading th{min-width:4rem}
+#reading .location{cursor:help;color:inherit;text-decoration-style:dotted}
+#reading summary{cursor:pointer}
+#reading a{overflow-wrap:anywhere}
+#ruler{padding:.7rem 0;border-block:1px solid var(--line);margin:.6rem 0;display:flex;gap:.7rem;flex-wrap:wrap}
+#where{margin-top:1rem}
+@media(max-width:790px){#research{grid-template-columns:100%}#list{max-height:11rem}#reading h1{font-size:1.7rem}}
+</style>
+<div id="titlebar"><span id="total"></span><a href="experiments.tsv" download>Download table</a></div>
+<p class="sub">The recorded outcome follows the primary test in each plan.
+An experiment can miss that threshold and still contain a useful result.
+The articles and plans work offline. Opening code on GitHub requires a connection.</p>
+<form class="controls" onsubmit="return false">
+<input type="search" id="find" aria-label="Search reports" placeholder="Find a phrase or F number">
+<select id="topic" aria-label="Topic"><option value="">All topics</option></select>
+<select id="state" aria-label="Outcome"><option value="">All outcomes</option></select>
+<button type="button" id="reset">Clear</button></form>
+<div id="research">
+<nav id="list" aria-label="Reports"></nav>
+<section id="reading" class="block">
+<div class="sub" id="badge"></div>
+<div id="ruler"><button id="report">Read report</button><button id="plan">Read plan</button></div>
+<article id="paper"></article>
+<div class="sub" id="where"></div>
+</section></div>

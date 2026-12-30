@@ -6,6 +6,8 @@ import sys
 from site_core import layout,require
 
 CARDS=[
+    ('reports','All experiments · Evidence','Browse plans and results',
+     'Filter the tagged studies by topic and outcome. Read their original plans, compare results and find source revisions.'),
     ('attachments','F368 · Who did what?','Swap the actors',
      'Match two sentences to new descriptions. Both options contain the same words. What happens when we reverse the order?'),
     ('drift','F361 and F364 · Search keys','Same text, different search results',
