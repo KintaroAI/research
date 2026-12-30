@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F362](llm-fundamentals/00362-subword-separate/README.md) · Separate projections preserved 87–88% direction and gained four to five points on both word sets. Private missed one word floor. Isolated lost over five points of direction on the second run.
+[F370](llm-fundamentals/00370-subword-offset/README.md) · Training with lexical distractors gave 389 hits against Rare’s 387, costing .00251 extra bits per prediction. Random distractors raised hits to 442, but the gain in prediction was uncertain.
 
-Test shared predictions on parent and child summaries, and check which hidden intervals still break direction.
+Use a fresh bank to compare learned and literal retrieval at several beam widths. Measure prediction and harmful insertions.
 
 Open work in `/tmp/tree2-1230`
 
-[F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md)
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F375](llm-fundamentals/00375-subword-actors/README.md)
+[F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md)
+[F374](llm-fundamentals/00374-subword-usefulbits/README.md) · [F375](llm-fundamentals/00375-subword-actors/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

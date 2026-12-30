@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 376 experiments listed. [F00362](00362-subword-separate/README.md). A private projection improved both search panels by four to five points, keeping direction at 87–88%, but missed the 20% word floor once. Isolating the writer improved search further at a cost in direction.
+**State (2026-12-30)** · 376 experiments listed. [F00370](00370-subword-offset/README.md). Learning retrieval across a gap helped search. Random distractors found 442 stories versus Rare’s 387, with uncertain cost improvement. Lexical distractors gave 389 and cost more.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -544,7 +544,7 @@ pip install torch numpy
 | [00367-subword-shortbits](./00367-subword-shortbits/) | Planned | Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets? |
 | [00368-subword-attachments](./00368-subword-attachments/) | Negative | When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%. |
 | [00369-subword-chronology](./00369-subword-chronology/) | Positive | Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps. |
-| [00370-subword-offset](./00370-subword-offset/) | Planned | Does contrastive training across the target delay beat Rare on retrieval and guarded prediction? |
+| [00370-subword-offset](./00370-subword-offset/) | Negative | Training with lexical distractors gave 389 hits against Rare’s 387, costing .00251 extra bits per prediction. Random distractors raised hits to 442, but the gain in prediction was uncertain. |
 | [00371-subword-longpieces](./00371-subword-longpieces/) | Mixed | The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate. |
 | [00372-subword-binding](./00372-subword-binding/) | Blocked | Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran. |
 | [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |

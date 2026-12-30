@@ -2577,7 +2577,7 @@ per target than the selected two read via Eight.
 
 [F365] looked for the same story across a gap of 96 IDs among 24,576 records. The averaged keys that succeeded for exact excerpts found 33/1,536 in four even with full search. Rare found 387. Pooling lists displaced 89 and added seven.
 
-[F370] will fit search keys for a fixed delay between older records and incoming queries using hard or random distractors.
+[F370] trained 128-coordinate keys to match separated passages. The random-distractor control found 442 of 1,536 in four among 24,576 records, versus 387 for Rare and 389 for hard negatives. Its prediction gain over Rare was uncertain.
 
 [F374] will test whether opening short messages can restore full-reader performance on name edits and story prediction.
 
