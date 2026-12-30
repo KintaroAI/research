@@ -1951,3 +1951,8 @@ showed no material gain from learned requests on eight-ID reconstruction. Keep M
 
 **29 December 2026.** [F262](llm-fundamentals/00262-subword-bits/README.md)
 avoided the original collapse with three different updates. Keep the direct table gradient with the mild usage penalty for the rate comparison. Check whole spans and transmitted IDs, since usage alone can mislead.
+
+## Change the retrieval objective after the language-start test
+
+**29 December 2026.** [F261](llm-fundamentals/00261-subword-prior/README.md)
+repeated the name-order shortcut in both continuous arms. Test role-relevant predictive keys against order prediction. Count the information supplied by any synthetic environment.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00262 · Direct gradients avoided the constant pair. A mild penalty on uneven use reached 52.81% token recovery in three bytes. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00261 · A language start rescued the original hard channel but left continuous retrieval tied to name order. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -316,6 +316,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F258](00258-subword-dense/README.md) trains and verifies a tied 10,000-subword reader with ordinary causal text examples and full-spelling paired checks.
 
 [F262](00262-subword-bits/README.md) compares decoder updates to selected codes, a marginal usage penalty and twelve binary choices per slot.
+
+[F261](00261-subword-prior/README.md) repeats the short-span and event tests with a language start while keeping original codes, positions and training order.
 
 ## Build & Test Commands
 

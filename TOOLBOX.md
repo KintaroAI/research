@@ -2101,7 +2101,12 @@ the right event on all same-order comparisons and the wrong one
 on every reversed-order comparison. A position-matching control
 did the same. Split by word order before interpreting neighbors.
 
-[F261] will isolate the effect of initializing the codecs with a trained language model.
+[F261] **Separate a better start from a better objective.** With
+a trained language prior the original hard pair stayed active and
+recovered 35.91% of tokens. Both continuous methods still missed
+every reversed-order event. Text embedding magnitudes also grew
+eightfold, so the discrete gain cannot be attributed to language
+alone.
 
 [F262] **Check discrete collapse at fixed bits.** Training the selected
 symbols from the reader avoided the constant pair seen in F259.

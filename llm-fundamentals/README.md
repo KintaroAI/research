@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 266 experiments listed. [F00262](00262-subword-bits/README.md). Direct gradients avoided the constant pair. A mild penalty on uneven use reached 52.81% token recovery in three bytes.
+**State (2026-12-29)** · 266 experiments listed. [F00261](00261-subword-prior/README.md). A language start rescued the original hard channel but left continuous retrieval tied to name order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -433,7 +433,7 @@ pip install torch numpy
 | [00258-subword-dense](./00258-subword-dense/) | Passed replanned measurement | The reader won 118/128 nearby, 93/128 farther and 160/256 transfer pairs. The FP64 measurement passed after an FP32 reduction failed. |
 | [00259-subword-slots](./00259-subword-slots/) | Negative on hard symbols | Vector recovered 97.96% of eight-ID spans, Mean 98.10%. Vector slot one carried the back half. Hard sent the same pair for every input. |
 | [00260-subword-events](./00260-subword-events/) | Negative on event retrieval | Every clause unpacked exactly in both continuous arms, yet cosine picked the reversed transfer on all 4,216 changed-order trials per arm. |
-| [00261-subword-prior](./00261-subword-prior/) | Planned | Does a language-model start improve transfer-role similarity while keeping reconstruction? |
+| [00261-subword-prior](./00261-subword-prior/) | Negative on role transfer | Vector recovered 97.52% of eight-ID spans and repeated every reversed-order mistake. Hard used 8,909 pairs against one from scratch. |
 | [00262-subword-bits](./00262-subword-bits/) | Passed at three bytes | Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies. |
 | [00263-subword-recursion](./00263-subword-recursion/) | Planned | Can a two-slot root recover its descendants through three binary merges? |
 | [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |

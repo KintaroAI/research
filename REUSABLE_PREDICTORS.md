@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F265](llm-fundamentals/00265-subword-consequence/README.md) · Can a retrieval key predicting a consequence recover role direction while preserving exact text?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F262](llm-fundamentals/00262-subword-bits/README.md) · Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies.
+[F261](llm-fundamentals/00261-subword-prior/README.md) · Vector recovered 97.52% of eight-ID spans and repeated every reversed-order mistake. Hard used 8,909 pairs against one from scratch.
 
-Compare F264 grouped discrete messages at three rates. Check F261 event retrieval and F263 recursive expansion. Keep separate measures of local fidelity, event similarity and bytes.
+Inspect the F263 root, score F264 at several rates, then test the F265 consequence prediction keys. Separate indirect supervision from untrained similarities.
 
 Open work in `/tmp/subtree-1230`
 
-[F261](llm-fundamentals/00261-subword-prior/README.md) · [F263](llm-fundamentals/00263-subword-recursion/README.md) · [F264](llm-fundamentals/00264-subword-rate/README.md)
+[F263](llm-fundamentals/00263-subword-recursion/README.md) · [F264](llm-fundamentals/00264-subword-rate/README.md) · [F265](llm-fundamentals/00265-subword-consequence/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
