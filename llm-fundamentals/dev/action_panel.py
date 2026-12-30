@@ -217,9 +217,17 @@ def training(paths):
     a=paths[314]
     archive=load(a/'verified.json')
     assert digest(a/'Eight-updates.npz')==archive['updates']['Eight']['log']
-    starts=np.load(a/'Eight-updates.npz')['starts']
+    # The updates log indexes draws, not corpus offsets. Recreate the source offsets.
+    config=load(a/'setup.json')
+    starts=dose.rec.schedule(len(train))[0]
+    assert stamp(starts)==config['starts']
+    ix=np.load(a/'Eight-updates.npz')['starts']
+    np.testing.assert_array_equal(ix,np.arange(starts.size).reshape(starts.shape))
     positions=dose.extra(dose.test.injections())
+    assert stamp(positions['pos'])==config['positions'] and stamp(positions['ids'])==config['values']
     altered,_=dose.prepared(train,starts,positions,8)
+    assert stamp(altered)==config['prepared']['Eight']
+    assert digest(a/'Eight-exposure.npz')==archive['files']['Eight']
     altered[np.arange(len(altered)),positions['pos'][:,0]]=positions['ids'][:,0]
     hist=np.bincount(altered.ravel(),minlength=10000)
     np.testing.assert_array_equal(hist,np.load(a/'Eight-exposure.npz')['actual'])
