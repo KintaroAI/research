@@ -15,7 +15,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Active · 2026-12-30 | 452 listed. F00450. At 4K Relative blending solved 80 intact and 55 interrupted pairs, versus 82 and 48 with a fixed blend. Hard routing missed retention at 16K. |
+| `llm-fundamentals/` | GPT-2 training in raw CUDA/C: banded sparsity, grokking, sequential evaluation, fact memorization | Active · 2026-12-30 | 452 listed. F00449. Four independently read messages cost more than one despite helping repeats unique to the earliest blocks. Three native embedding means plus 16 recent literals beat 22 literal positions. |
 
 ### Current focus (2026-12-30)
 

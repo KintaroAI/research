@@ -16,22 +16,6 @@
     ]
   },
   {
-    "id": "subword-chain",
-    "track": "integration",
-    "title": "Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries.",
-    "hypothesis": "Test direct reuse across four messages and isolate early words hidden from the newest pair.",
-    "test": "Present one, two or four independently written F440 summaries to B without changing any weights. Test the first 32 words by holding the most recent 32 fixed.",
-    "prerequisite": "Reproduce all F440 adapters and verify an advantage from earlier raw words.",
-    "stop": "Use four messages to beat one, retain a quarter of the raw benefit and improve on raw positions and pooled averages.",
-    "cost": "Frozen evaluation on GPU1 with separate CPU audit.",
-    "evidence": [
-      "F440",
-      "F428",
-      "F430",
-      "F348"
-    ]
-  },
-  {
     "id": "recsa-resume",
     "track": "integration",
     "title": "Can next-token training on interrupted text recover distant names while preserving ordinary text?",

@@ -2624,7 +2624,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F449] will test direct reuse across four messages and isolate early words hidden from the newest pair.
+[F449] found a failure when concatenating four F440 messages. Joint cost .2126 and .3254 extra bits over one despite saving .8500 and 1.0610 on rare early repeats over two. Keeping the last 16 IDs literal and appending them to three older MeanB messages saved .03949 and .02646 bits over 22 recent raw IDs.
 
 [F440] used two trainable causal blocks and a positional projection to summarize 15 IDs plus a separate final literal. A second frozen language model with fresh adapters saved .1988 and .2028 bits over a recency-weighted mean. Joint restored 87.39% and 89.51% in order. Predict saved .0123 and .0111 more bits but lost about 30 points of ordered readback. The 514-byte message saved reader positions at a cost in bytes.
 

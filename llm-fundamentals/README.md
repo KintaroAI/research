@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 452 experiments listed. [F00450](00450-recsa-near/README.md). At 4K Relative blending solved 80 intact and 55 interrupted pairs, versus 82 and 48 with a fixed blend. Hard routing missed retention at 16K.
+**State (2026-12-30)** · 452 experiments listed. [F00449](00449-subword-chain/README.md). Four independently read messages cost more than one despite helping repeats unique to the earliest blocks. Three native embedding means plus 16 recent literals beat 22 literal positions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -623,7 +623,7 @@ pip install torch numpy
 | [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
 | [00447-subword-padfold](./00447-subword-padfold/) | Prediction, paired controls and both missing-source limits passed | Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943. |
 | [00448-recsa-accept](./00448-recsa-accept/) | Both blending goals missed | The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend. |
-| [00449-subword-chain](./00449-subword-chain/) | Planned | Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries. |
+| [00449-subword-chain](./00449-subword-chain/) | Four failed. Mixed MeanB passed | Four Joint messages cost .2126 and .3254 extra bits over one but saved .8500 and 1.0610 on early repeats over two. Three MeanB messages followed by 16 literals saved .03949 and .02646 bits over the latest 22 IDs. |
 | [00450-recsa-near](./00450-recsa-near/) | Hard missed, blend retained, advantage uncertain | Relative blending retained 90% of each stronger view across all four settings. Its 4K gain over averaging was five combined pairs [−2, 12]. The primary hard rule missed at 16K. |
 | [00451-subword-runs](./00451-subword-runs/) | Planned | Can online maintenance preserve static predictive savings, coverage and missing-source protection? |
 

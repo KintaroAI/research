@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00450 · At 4K Relative blending solved 80 intact and 55 interrupted pairs, versus 82 and 48 with a fixed blend. Hard routing missed retention at 16K. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00449 · Four independently read messages cost more than one despite helping repeats unique to the earliest blocks. Three native embedding means plus 16 recent literals beat 22 literal positions. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -688,6 +688,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F447](00447-subword-padfold/README.md) Keep every story and pad both banks to the same full query batch shape. Reorder the queries and vary duplicate rows to verify equal forecasts and zero duplicate weight.
 
 [F450](00450-recsa-near/README.md) Compare best recent and remote contexts in the same retrieval space. Use one for a hard choice or blend their probability distributions. Compare fixed and displaced decisions.
+
+[F449](00449-subword-chain/README.md) Concatenate independent two-position messages, break only older summaries while preserving every literal, and isolate rare repeats available only in the first two blocks.
 
 ## Build & Test Commands
 
