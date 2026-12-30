@@ -2241,6 +2241,8 @@ eliminated the effect. F263 lost Kate on every example before editing.
 
 [F292] will measure which tokens become inaccessible when a working leaf learns to merge.
 
+[F293] will use sixteen summary positions directly in a frozen language model and look for real benefits on later predictions and name recall.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4305,7 +4307,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **936 numbered reports**. The 391 recent records include replications,
+As of 2026-12-30 the toolbox links all **937 numbered reports**. The 392 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4313,7 +4315,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 293 | [F22]–[F292] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 294 | [F22]–[F293] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4772,6 +4774,7 @@ Run `./research check` after editing.
 [F290]: llm-fundamentals/00290-subword-neighbors/README.md
 [F291]: llm-fundamentals/00291-subword-dictionary/README.md
 [F292]: llm-fundamentals/00292-subword-integrity/README.md
+[F293]: llm-fundamentals/00293-subword-prefix/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

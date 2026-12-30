@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-prefix",
+    "track": "integration",
+    "title": "Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader?",
+    "hypothesis": "Use sixteen summary positions directly in a frozen language model and look for real benefits on later predictions and name recall.",
+    "test": "Learn matched input adapters for F263, Hybrid, average and Synopsis keys on 512 older subwords and retain the 32 most recent tokens.",
+    "prerequisite": "Reproduce F258 and packet choices and verify precise cue location.",
+    "stop": "Stop on leakage or invalid controls and do not interpret inadequate full baselines.",
+    "cost": "Four equal input adapters for 8,192 updates each.",
+    "evidence": [
+      "F258",
+      "F263",
+      "F280",
+      "F284",
+      "F287"
+    ]
+  },
+  {
     "id": "subword-integrity",
     "track": "integration",
     "title": "Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training?",

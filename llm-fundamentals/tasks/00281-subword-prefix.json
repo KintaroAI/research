@@ -1,0 +1,85 @@
+{
+  "id": "subword-prefix",
+  "plan": "llm-fundamentals/tasks/00281-subword-prefix.md",
+  "plan_sha256": "226ba2d80bd21db38de623a4d59b5dabd0906f01fa3303c7d156509febaf6aed",
+  "setup": "Learn matched input adapters for F263, Hybrid, average and Synopsis keys on 512 older subwords and retain the 32 most recent tokens.",
+  "claim": "Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify F257, F258 and the three trained senders."
+    },
+    {
+      "metric": "errors",
+      "group": "names",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "F258 full-context names and crop identities."
+    },
+    {
+      "metric": "errors",
+      "group": "geometry",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce stored packets of every trained sender."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Suffix and changed-message isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Correct, constant and reversed answers."
+    },
+    {
+      "metric": "errors",
+      "group": "tail",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "No name information in exact recent tail."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "rate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Position and byte budgets from real packets."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Fresh zero and positive optimizer steps."
+    },
+    {
+      "metric": "errors",
+      "group": "gradient",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "No gradient to the LM and no trainable writer."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F293](llm-fundamentals/00293-subword-prefix/README.md) · Can sixteen direct summary positions preserve context value and earlier names for a frozen subword reader?
+
 [F292](llm-fundamentals/00292-subword-integrity/README.md) · Beyond the original Kate clue, do previously readable frequent IDs fail both inserted and natural markers after recursive training?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
