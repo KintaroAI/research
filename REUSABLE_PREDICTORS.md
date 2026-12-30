@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F307](llm-fundamentals/00307-subword-descent/README.md) · Can one merged message still support locating and reading a related animal snippet among its four predicted children?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F303](llm-fundamentals/00303-subword-samepacket/README.md) · Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact.
 

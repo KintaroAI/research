@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-descent",
+    "track": "integration",
+    "title": "Can one merged message still support locating and reading a related animal snippet among its four predicted children?",
+    "hypothesis": "Recover neighbors by descending into one merged root, with early or late branch choice.",
+    "test": "Join F303's four alternatives in every order and choose a related snippet from predicted branches of a single root. Compare full expansion, greedy descent, retyping, known half and four stored messages.",
+    "prerequisite": "F303 reference and verified F289 reader.",
+    "stop": "Stop on a control or replay mismatch or timeout.",
+    "cost": "Three frozen models, 2,016 mixed passages per condition, 30 minutes per command.",
+    "evidence": [
+      "F303",
+      "F300",
+      "F289"
+    ]
+  },
+  {
     "id": "subword-symbols",
     "track": "integration",
     "title": "Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values?",

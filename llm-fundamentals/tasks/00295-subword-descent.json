@@ -1,0 +1,61 @@
+{
+  "id": "subword-descent",
+  "plan": "llm-fundamentals/tasks/00295-subword-descent.md",
+  "plan_sha256": "887e914ee58eb03762ff51a50aa5f1dc57838482aac2c3526f917a408d6896bb",
+  "setup": "Join F303's four alternatives in every order and choose a related snippet from predicted branches of a single root. Compare full expansion, greedy descent, retyping, known half and four stored messages.",
+  "claim": "Can one merged message still support locating and reading a related animal snippet among its four predicted children?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verified F257 F263 F284 F289 F290 and F303 sources."
+    },
+    {
+      "metric": "errors",
+      "group": "orders",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2016,
+      "reason": "All 24 orders for every destination set."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Ties, correct, reversed and wrong first hops."
+    },
+    {
+      "metric": "errors",
+      "group": "stored",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce F303 standalone choices and text from original packets."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "branches",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Physically isolated expansion and text match the original reader."
+    },
+    {
+      "metric": "errors",
+      "group": "erasure",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Only serialized roots cross after erasing sources."
+    }
+  ]
+}

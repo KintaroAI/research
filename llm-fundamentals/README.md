@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 307 experiments listed. [F00303](00303-subword-samepacket/README.md). One protected packet located 49.70% of related animal stories and returned the entire correct text in 44.64%.
+**State (2026-12-30)** · 308 experiments listed. [F00303](00303-subword-samepacket/README.md). One protected packet located 49.70% of related animal stories and returned the entire correct text in 44.64%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -479,6 +479,7 @@ pip install torch numpy
 | [00304-subword-compact](./00304-subword-compact/) | Planned | Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection? |
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |
 | [00306-subword-symbols](./00306-subword-symbols/) | Planned | Can literal matches of the stored 12-bit symbols recover the animal family without using dictionary values? |
+| [00307-subword-descent](./00307-subword-descent/) | Planned | Can one merged message still support locating and reading a related animal snippet among its four predicted children? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
