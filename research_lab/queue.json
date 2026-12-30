@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-hidden",
+    "track": "integration",
+    "title": "Can predictive hidden keys save 0.005 bits per ID over the fixed reader and beat shuffled continuations?",
+    "hypothesis": "Test the frozen reader’s hidden states as keys for next-ID votes.",
+    "test": "Replace only F349 Synopsis keys with the final hidden state of the frozen F258 reader. Compare uniform ten-neighbor votes and pilot-selected mixtures.",
+    "prerequisite": "Reopen F349 and reproduce the same reader on the original device.",
+    "stop": "Save 0.005 bits per ID over F258 and beat permuted values with paired support.",
+    "cost": "One frozen reader pass and blocked lookups.",
+    "evidence": [
+      "F349",
+      "F258",
+      "F342"
+    ]
+  },
+  {
     "id": "subword-relative",
     "track": "integration",
     "title": "Is direction in the difference of forecasts, and can two heads improve independent decisions?",

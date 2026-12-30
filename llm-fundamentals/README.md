@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 355 experiments listed. [F00348](00348-subword-gap/README.md). Omitting 32 IDs cut first-token lookup from 96.02% to 29.31%. Character triples still found 90.11%, saving 0.06678 bits against the suffix.
+**State (2026-12-30)** · 356 experiments listed. [F00348](00348-subword-gap/README.md). Omitting 32 IDs cut first-token lookup from 96.02% to 29.31%. Character triples still found 90.11%, saving 0.06678 bits against the suffix.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -529,6 +529,7 @@ pip install torch numpy
 | [00352-subword-storybank](./00352-subword-storybank/) | Planned | Can selective tree retrieval improve actual prediction among 6144 stories with limited harm when the source is missing? |
 | [00353-subword-placement](./00353-subword-placement/) | Planned | Does one shared copying tree form branches organized by word category? |
 | [00354-subword-relative](./00354-subword-relative/) | Planned | Is direction in the difference of forecasts, and can two heads improve independent decisions? |
+| [00355-subword-hidden](./00355-subword-hidden/) | Planned | Can predictive hidden keys save 0.005 bits per ID over the fixed reader and beat shuffled continuations? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
