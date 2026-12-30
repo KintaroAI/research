@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F442](llm-fundamentals/00442-subword-lifespan/README.md) · Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F438](llm-fundamentals/00438-recsa-force/README.md) · The correct address raised 4K interrupted wins from 1 to 55, versus 15 for a neighboring group. At 16K the counts were 1, 45 and 5. This intervention needs a supplied address.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 442 experiments listed. [F00438](00438-recsa-force/README.md). Forcing the right eight-token group at one question raised 4K interrupted wins from one to 55 of 128. A nearby group gave 15. The reader can use some information it fails to find.
+**State (2026-12-30)** · 443 experiments listed. [F00438](00438-recsa-force/README.md). Forcing the right eight-token group at one question raised 4K interrupted wins from one to 55 of 128. A nearby group gave 15. The reader can use some information it fails to find.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -616,6 +616,7 @@ pip install torch numpy
 | [00439-subword-timefold](./00439-subword-timefold/) | Planned | Can one stored sum of two passage keys retain the prediction gain at the original search budget? |
 | [00440-subword-courier](./00440-subword-courier/) | Planned | The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction. |
 | [00441-recsa-locate](./00441-recsa-locate/) | Planned | Can content-directed opening yield 15 interrupted wins without erasing nearby use? |
+| [00442-subword-lifespan](./00442-subword-lifespan/) | Planned | Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

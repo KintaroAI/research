@@ -2261,6 +2261,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F442] will compare two permanent practice snapshots with rotating writers over three changes from F411. Include the first and latest alone.
+
 [F437] confirmed both probability blends on 1,536 different stories with old thresholds. Updating weights kept 100.07–102.49% and capped excess costs at two bits per question, yet slightly hurt over eight in ten missing cases. Strict missed one retention bound.
 
 [F436] kept 94.50–94.57% of present savings with stricter refusal on F430. Updating a blend kept 99.96–101.36% and capped losses at two bits per question, but cost two reads and hurt over 1,700 missing cases slightly.
@@ -4780,7 +4782,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1085 numbered reports**. The 540 recent records include replications,
+As of 2026-12-30 the toolbox links all **1086 numbered reports**. The 541 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4788,7 +4790,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 442 | [F22]–[F441] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 443 | [F22]–[F442] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5396,6 +5398,7 @@ Run `./research check` after editing.
 [F439]: llm-fundamentals/00439-subword-timefold/README.md
 [F440]: llm-fundamentals/00440-subword-courier/README.md
 [F441]: llm-fundamentals/00441-recsa-locate/README.md
+[F442]: llm-fundamentals/00442-subword-lifespan/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
