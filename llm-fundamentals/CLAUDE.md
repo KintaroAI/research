@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00316 · Four substitutions raised argument recovery from 34.93% to 60.90% and supervised role choice from 67.90% to 78.07%. Eight improved copying further but its role gain was uncertain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00318 · 16,384 paired fragments transferred zero exact edits or messages into Uniform. Rigid transfer to Freeze gave 76.02% edits and 0.12% full messages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -428,6 +428,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F315](00315-subword-countwords/README.md) counts cross-boundary word pairs on the exact training rows of F299.
 
 [F316](00316-subword-doseroles/README.md) checks whether additional word-copy practice also improves relationship retrieval.
+
+[F318](00318-subword-align/README.md) fits paired maps across versions excluding all twenty test nouns and scores edit and full message transfer separately.
 
 ## Build & Test Commands
 

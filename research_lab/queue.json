@@ -48,22 +48,6 @@
     ]
   },
   {
-    "id": "subword-align",
-    "track": "integration",
-    "title": "Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits?",
-    "hypothesis": "Translate messages across frozen readers by pairing unrelated fragments and holding all test nouns out of the map fit.",
-    "test": "Map F259 Mean messages to F296 Uniform and Freeze using paired fragments excluding the 20 tested noun IDs. Compare direct edits and packet recovery on the same 3090 as F317.",
-    "prerequisite": "Successful private edits on F296 and exact F317 reproduction.",
-    "stop": "Stop if a noun enters the map fit or F317 packets, calibration or the audit disagree.",
-    "cost": "Paired probes and CPU maps, 30 minutes per command.",
-    "evidence": [
-      "F259",
-      "F288",
-      "F296",
-      "F317"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

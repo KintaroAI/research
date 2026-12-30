@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F316](llm-fundamentals/00316-subword-doseroles/README.md) · Four reached 78.07% in supervised handoff matching and 60.59% jointly. Eight copied more but missed the role interval.
+[F318](llm-fundamentals/00318-subword-align/README.md) · A 512-dimensional linear map transferred no exact edits into Uniform. Rigid transfer to Freeze reached 76.02% edits and only 0.12% full messages.
 
-F318 checks transport. F319 and F320 are training. F321 repeats copying with different offsets and a second training seed.
+F319 tests 96-byte storage, F320 old leaf practice. F321 repeats the copying result with a new seed and new open offsets.
 
 Open work in `/tmp/subtree-1230`
 
-[F318](llm-fundamentals/00318-subword-align/README.md) · [F319](llm-fundamentals/00319-subword-tight/README.md) · [F320](llm-fundamentals/00320-subword-tworeaders/README.md)
-[F321](llm-fundamentals/00321-subword-repeat/README.md)
+[F319](llm-fundamentals/00319-subword-tight/README.md) · [F320](llm-fundamentals/00320-subword-tworeaders/README.md) · [F321](llm-fundamentals/00321-subword-repeat/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

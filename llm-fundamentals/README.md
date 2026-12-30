@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 322 experiments listed. [F00316](00316-subword-doseroles/README.md). Four substitutions raised argument recovery from 34.93% to 60.90% and supervised role choice from 67.90% to 78.07%. Eight improved copying further but its role gain was uncertain.
+**State (2026-12-30)** · 322 experiments listed. [F00318](00318-subword-align/README.md). 16,384 paired fragments transferred zero exact edits or messages into Uniform. Rigid transfer to Freeze gave 76.02% edits and 0.12% full messages.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -490,7 +490,7 @@ pip install torch numpy
 | [00315-subword-countwords](./00315-subword-countwords/) | Count baseline passed | Co-occurrence counts got 27.86% vs 26.30% for Adjacent. Supplying the relevant word position lifted the count score to 65.89%. |
 | [00316-subword-doseroles](./00316-subword-doseroles/) | Role test improved | Four reached 78.07% in supervised handoff matching and 60.59% jointly. Eight copied more but missed the role interval. |
 | [00317-subword-borrow](./00317-subword-borrow/) | Old edits failed | Own edits worked in 99.57% for Uniform and 97.97% for Freeze. Borrowed edits gave 3.20% and 48.83%. Analogies still failed. |
-| [00318-subword-align](./00318-subword-align/) | Planned | Can a linear map from 16,384 unrelated paired packets transfer noun edits into Uniform within five points of its own edits? |
+| [00318-subword-align](./00318-subword-align/) | Linear transfer missed | A 512-dimensional linear map transferred no exact edits into Uniform. Rigid transfer to Freeze reached 76.02% edits and only 0.12% full messages. |
 | [00319-subword-tight](./00319-subword-tight/) | Planned | Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain? |
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Planned | Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight? |
 | [00321-subword-repeat](./00321-subword-repeat/) | Planned | Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets? |

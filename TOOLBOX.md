@@ -2406,7 +2406,10 @@ missing-name problem, Uniform accepted 99.57% of its own
 noun changes but 3.20% of old changes. Freeze kept 48.83%
 of old changes. Neither read any entire old sentence.
 
-[F318] will translate messages across frozen readers by pairing unrelated fragments and holding all test nouns out of the map fit.
+[F318] **Check the conversion on archived bytes.** A map trained
+on 16,384 unrelated pairs transferred zero exact edits into Uniform.
+Rigid transfer to Freeze reached 76.02% edits but only 0.12% exact
+sentences. Direction agreement alone is insufficient.
 
 [F319] will test the 96-byte learned root with stronger vocabulary practice in the initial checkpoint.
 
