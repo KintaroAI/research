@@ -2609,7 +2609,7 @@ per target than the selected two read via Eight.
 
 [F386] confirmed that checking two passages instead of four kept 95.21% of the benefit at 41.92% fewer reader positions. Including search, measured time fell 32.95% on the test machine.
 
-[F387] will check whether the supplied quote can repair the neighboring leaf after F381 search.
+[F387] repaired 2,771 whole eight-ID replies but broke 1,745 with an intact quote. The gain over denoising was .865 points [.702, 1.025].
 
 [F389] will test a fixed two-passage rule at three unannounced distances with intervening writes.
 

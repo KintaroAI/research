@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00392 · Soft saved .01876 bits per new subword with the source present versus .01491 for Rare. Matched displaced prefixes cost .00561. A small benefit remained on missing trials. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00387 · Using the supplied quote helped recover 13.81% of exact answers versus 12.94% for matched denoising. The lower bound missed the one-point gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -570,6 +570,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F388](00388-subword-transferread/README.md) Freeze three matched writers. Teach the same new readers, one without and one with distance labels, then replay and recount both panels.
 
 [F392](00392-subword-donor/README.md) Use GPU 1, make test preflight, run and verify. Match original probabilities and replace only the selected text. Check all posterior likelihoods on CPU.
+
+[F387](00387-subword-sidecue/README.md) Use make test preflight, replay the original sparse address check, then compare corrected reads at chosen and supplied addresses.
 
 ## Build & Test Commands
 
