@@ -1,0 +1,109 @@
+{
+  "id": "path-position",
+  "plan": "llm-fundamentals/tasks/00240-path-position.md",
+  "plan_sha256": "a3fb487227a544cd8f36546167810a9bbc36b3f282bc1de436f1e9229213cc06",
+  "setup": "Compare position-only offsets and full prompts. Choose one code rule on separate Dense pilots.",
+  "claim": "Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests?",
+  "input": [
+    {
+      "group": "identity",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "All four tables reproduce exact original positions at 8K."
+    },
+    {
+      "group": "wins",
+      "metric": "min",
+      "op": ">=",
+      "limit": 2,
+      "min_count": 6,
+      "reason": "Original and selected Dense pilots retain at least two of eight strict pairs."
+    },
+    {
+      "group": "median",
+      "metric": "min",
+      "op": ">",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Original and selected Dense pilots retain measurable influence."
+    },
+    {
+      "group": "bpb",
+      "metric": "max",
+      "op": "<=",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Original and selected Dense pilots keep ordinary text usable."
+    },
+    {
+      "group": "inputs",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 408,
+      "reason": "Pin all F249 variants, alignments and earlier coverage."
+    }
+  ],
+  "control": [
+    {
+      "group": "future",
+      "metric": "max",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 12,
+      "reason": "Future edits leave prior predictions unchanged on all selected readers."
+    },
+    {
+      "group": "visible",
+      "metric": "min",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 12,
+      "reason": "Visible edits change predictions on each selected reader."
+    },
+    {
+      "group": "damage",
+      "metric": "min",
+      "op": ">",
+      "limit": 0.001,
+      "min_count": 4,
+      "reason": "Disabling Key4 changes final attention."
+    },
+    {
+      "group": "targets",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Ordinary report targets are unchanged from F249."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "formula",
+      "metric": "max",
+      "op": "<=",
+      "limit": 0.0001,
+      "min_count": 8,
+      "reason": "Independent double precision code checks at both long capacities."
+    },
+    {
+      "group": "rms",
+      "metric": "max",
+      "op": "<=",
+      "limit": 0.01,
+      "min_count": 48,
+      "reason": "Direct pilot attention on rounded BF16 pages under the selected rule."
+    },
+    {
+      "group": "precision",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Require the same actual BF16 execution and explicit Flash Dense."
+    }
+  ]
+}

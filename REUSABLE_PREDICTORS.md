@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F252](llm-fundamentals/00252-path-position/README.md) · Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests?
+
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
 [F248](llm-fundamentals/00248-path-deploy/README.md) · Key4 won 184 and 222 of 256 vs Dense 168 and 212. It cost 0.00437 and 0.00372 fewer bits/byte at 1.26× Flash Dense throughput. Graph pools were 256 vs 174 MiB.
 

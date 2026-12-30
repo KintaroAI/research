@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 252 experiments listed. [F00248](00248-path-deploy/README.md). Trained Key4 passed recall, ordinary quality, memory and prompt throughput against Flash Dense at 8K.
+**State (2026-12-29)** · 253 experiments listed. [F00248](00248-path-deploy/README.md). Trained Key4 passed recall, ordinary quality, memory and prompt throughput against Flash Dense at 8K.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -424,6 +424,7 @@ pip install torch numpy
 | [00249-path-length](./00249-path-length/) | Planned | Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps? |
 | [00250-path-order](./00250-path-order/) | Planned | Does opening more branches early improve distant recall at fixed work? |
 | [00251-path-hit](./00251-path-hit/) | Planned | Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts? |
+| [00252-path-position](./00252-path-position/) | Planned | Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

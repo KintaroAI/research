@@ -1,5 +1,20 @@
 [
   {
+    "id": "path-position",
+    "track": "integration",
+    "title": "Can an unchanged BF16 reader with adjusted sinusoidal positions pass the longer F249 tests?",
+    "hypothesis": "Isolate position extrapolation and test a fixed position rule before comparing long reads.",
+    "test": "Compare position-only offsets and full prompts. Choose one code rule on separate Dense pilots.",
+    "prerequisite": "Match F249 controls and choose one rule on disjoint Dense pilots before testing repaired lengths.",
+    "stop": "Stop on failure of controls, when no repair qualifies or when the GPU budget is used.",
+    "cost": "Both trained starts on the 4090, at most ten GPU minutes.",
+    "evidence": [
+      "F249",
+      "F248",
+      "F221"
+    ]
+  },
+  {
     "id": "path-hit",
     "track": "integration",
     "title": "Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts?",

@@ -1982,6 +1982,8 @@ pool was 256 vs 174 MiB. Recheck quality if length changes.
 
 [F251] will test whether opening the pooled entries containing the earlier spelling explains the gain from four paths.
 
+[F252] will isolate position extrapolation and test a fixed position rule before comparing long reads.
+
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second
 583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
@@ -4074,7 +4076,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-29 the toolbox links all **895 numbered reports**. The 346 recent records include replications,
+As of 2026-12-29 the toolbox links all **896 numbered reports**. The 347 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4082,7 +4084,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 252 | [F22]–[F251] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 253 | [F22]–[F252] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -4500,6 +4502,7 @@ Run `./research check` after editing.
 [F249]: llm-fundamentals/00249-path-length/README.md
 [F250]: llm-fundamentals/00250-path-order/README.md
 [F251]: llm-fundamentals/00251-path-hit/README.md
+[F252]: llm-fundamentals/00252-path-position/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
