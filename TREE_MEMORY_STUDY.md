@@ -69,3 +69,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F350](llm-fundamentals/00350-subword-grouping/README.md) · Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong.
 
 * [F351](llm-fundamentals/00351-subword-origin/README.md) · Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%.
+
+* [F348](llm-fundamentals/00348-subword-gap/README.md) · Across a 32-token gap, character triples found 90.11% among four and saved 0.06678 bits per ID. First-token likelihood fell to 29.31%.

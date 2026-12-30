@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 354 experiments listed. [F00351](00351-subword-origin/README.md). After replacing every marked noun, the model found 43/64 related nouns and plain context counts found 48/64. Raw word rows also carried structure.
+**State (2026-12-30)** · 354 experiments listed. [F00348](00348-subword-gap/README.md). Omitting 32 IDs cut first-token lookup from 96.02% to 29.31%. Character triples still found 90.11%, saving 0.06678 bits against the suffix.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -522,7 +522,7 @@ pip install torch numpy
 | [00345-subword-twoside](./00345-subword-twoside/) | Planned | Can explicit two-sided training teach time order while retaining search and exact copying? |
 | [00346-subword-fourbits](./00346-subword-fourbits/) | Planned | Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes? |
 | [00347-subword-entry](./00347-subword-entry/) | Inconclusive | Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost. |
-| [00348-subword-gap](./00348-subword-gap/) | Planned | Can the observed suffix choose a useful earlier story record even across 32 missing IDs? |
+| [00348-subword-gap](./00348-subword-gap/) | Positive | Across a 32-token gap, character triples found 90.11% among four and saved 0.06678 bits per ID. First-token likelihood fell to 29.31%. |
 | [00349-subword-votes](./00349-subword-votes/) | Planned | Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values? |
 | [00350-subword-grouping](./00350-subword-grouping/) | Positive | Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong. |
 | [00351-subword-origin](./00351-subword-origin/) | Positive | Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%. |

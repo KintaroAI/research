@@ -44,20 +44,6 @@
     ]
   },
   {
-    "id": "subword-gap",
-    "track": "integration",
-    "title": "Can the observed suffix choose a useful earlier story record even across 32 missing IDs?",
-    "hypothesis": "Test whether F342 still helps with 32 intervening subwords omitted before the visible suffix.",
-    "test": "Move 64-ID records 32 IDs earlier for the same interrupted stories. Keep the 96-ID suffix, 32 targets, addresses and reader fixed.",
-    "prerequisite": "Verify pilot gains against recent text and suffix alone on both panels.",
-    "stop": "Require positive savings and location gains with the 32-ID gap.",
-    "cost": "GPU1, four-story quartets plus CPU audit",
-    "evidence": [
-      "F342",
-      "F333"
-    ]
-  },
-  {
     "id": "subword-fourbits",
     "track": "integration",
     "title": "Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes?",

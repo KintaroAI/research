@@ -2531,7 +2531,7 @@ per target than the selected two read via Eight.
 
 [F342] resumed one of four stories from a visible 96-ID suffix. Character triples reopened 92.02% and saved 0.142 bits per ID over the latest record and 0.082 over the suffix. Learned 48-byte keys reached 92.93%. Reading every record to predict the observed suffix gave 100%. Its first ID alone located 7,923/8,192 in a separate audit. Preserve the gap and no-clue controls.
 
-[F348] will test whether F342 still helps with 32 intervening subwords omitted before the visible suffix.
+[F348] moved the stored record 32 subwords further back while protecting the same 96-ID query and 32 targets. First observed ID recognition fell from 96.02% to 29.31%. Character triples still located 90.11% and saved 0.06678 bits over the suffix. Pricing all 96 observed IDs found 97.45% but required multiple passes over all candidates.
 
 [F349] will test whether archived continuations can improve frozen next-token probabilities without prompting.
 
