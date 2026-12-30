@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-alias",
+    "track": "integration",
+    "title": "Can Paired retrieve both arbitrary addresses and improve exact instruction lookup over lexical and trained controls?",
+    "hypothesis": "Test retrieval by unseen aliases on two independent axes with masked words and changing values.",
+    "test": "Use two independent lists of opaque aliases, four masked contexts per word and two demonstrations per address. Evaluate exact address retrieval and table replacement.",
+    "prerequisite": "Check F358 inputs, exact reassignment and crossed scores by episode.",
+    "stop": "Require gains over the strongest control, word-level uncertainty checks and above-chance results on both axes.",
+    "cost": "Frozen inference on GPU 0 up to 10% memory, CPU for ranking.",
+    "evidence": [
+      "F358",
+      "F350",
+      "F378"
+    ]
+  },
+  {
     "id": "subword-traverse",
     "track": "integration",
     "title": "Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path?",

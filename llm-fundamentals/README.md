@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 382 experiments listed. [F00374](00374-subword-usefulbits/README.md). Hybrid gave 250/512 paired wins at 824 bytes. An exact 823-byte suffix gave 372 and all text gave 374. RandomFour gave 374 at 2,104 bytes.
+**State (2026-12-30)** · 383 experiments listed. [F00374](00374-subword-usefulbits/README.md). Hybrid gave 250/512 paired wins at 824 bytes. An exact 823-byte suffix gave 372 and all text gave 374. RandomFour gave 374 at 2,104 bytes.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -556,6 +556,7 @@ pip install torch numpy
 | [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |
 | [00380-subword-accept](./00380-subword-accept/) | Planned | Does trained similarity improve guarded prediction over matched reader-only and untrained-key controls while limiting missing-source harm? |
 | [00381-subword-traverse](./00381-subword-traverse/) | Planned | Can a 192-byte root find 60% of addresses and retain 70% of exact answer opportunities by following one path? |
+| [00382-subword-alias](./00382-subword-alias/) | Planned | Can Paired retrieve both arbitrary addresses and improve exact instruction lookup over lexical and trained controls? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

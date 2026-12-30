@@ -1,0 +1,149 @@
+{
+  "id": "subword-alias",
+  "plan": "llm-fundamentals/tasks/00370-subword-alias.md",
+  "plan_sha256": "eaa6e80998159affcf54cf7c0877ee264e66033a35924d085758bc9e189cced6",
+  "setup": "Use two independent lists of opaque aliases, four masked contexts per word and two demonstrations per address. Evaluate exact address retrieval and table replacement.",
+  "claim": "Can Paired retrieve both arbitrary addresses and improve exact instruction lookup over lexical and trained controls?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "contexts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Check spelling removal, distinct stories and eligibility."
+    },
+    {
+      "metric": "errors",
+      "group": "splits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Keep aliases and support lists disjoint and balance positions."
+    },
+    {
+      "metric": "rate",
+      "group": "Verbs-Copy",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1536,
+      "reason": "Require near-exact recall of full contexts."
+    },
+    {
+      "metric": "rate",
+      "group": "Verbs-Copy-worst",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 192,
+      "reason": "Require near-exact recovery even in the weakest class."
+    },
+    {
+      "metric": "rate",
+      "group": "Verbs-Unpaired",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1536,
+      "reason": "Require near-exact recall of full contexts."
+    },
+    {
+      "metric": "rate",
+      "group": "Verbs-Unpaired-worst",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 192,
+      "reason": "Require near-exact recovery even in the weakest class."
+    },
+    {
+      "metric": "rate",
+      "group": "Verbs-Paired",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1536,
+      "reason": "Require near-exact recall of full contexts."
+    },
+    {
+      "metric": "rate",
+      "group": "Verbs-Paired-worst",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 192,
+      "reason": "Require near-exact recovery even in the weakest class."
+    },
+    {
+      "metric": "rate",
+      "group": "Adjectives-Copy",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1536,
+      "reason": "Require near-exact recall of full contexts."
+    },
+    {
+      "metric": "rate",
+      "group": "Adjectives-Copy-worst",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 192,
+      "reason": "Require near-exact recovery even in the weakest class."
+    },
+    {
+      "metric": "rate",
+      "group": "Adjectives-Unpaired",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1536,
+      "reason": "Require near-exact recall of full contexts."
+    },
+    {
+      "metric": "rate",
+      "group": "Adjectives-Unpaired-worst",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 192,
+      "reason": "Require near-exact recovery even in the weakest class."
+    },
+    {
+      "metric": "rate",
+      "group": "Adjectives-Paired",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 1536,
+      "reason": "Require near-exact recall of full contexts."
+    },
+    {
+      "metric": "rate",
+      "group": "Adjectives-Paired-worst",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 192,
+      "reason": "Require near-exact recovery even in the weakest class."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify F358 projections in each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "mechanism",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check known addresses, damaged support, replaced table and stale values."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test thresholds, ties, uncertainty and product identity."
+    }
+  ]
+}
