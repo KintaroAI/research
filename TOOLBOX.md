@@ -1820,7 +1820,11 @@ medium pairs early, falling to 13 and 17 behind 6,144 bytes.
 Restricting the same request to recent keys gave 68 and 85.
 Compare correct spelling costs as well as the number of wins.
 
-[F225] will test whether four explicit requests extend a trained local window without losing medium paired recall.
+[F225] **Count correct answers lost when expanding attention.** Four
+requested reads gained 36 and 25 far wins from zero. On medium
+pairs, they lost 99 and 96 previously correct answers and gained
+only one and zero. Keep the original local answer as a separate
+control when deciding whether to use remote evidence.
 
 [F145] **separate finding a digit from choosing by order.** When two
 remote digits differed, Dense chose the first 582 times and the second

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00223 · A near-window bias cut loss at the same cost. Larger budgets kept more far pairs. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00225 · A full final-layer request rescued a few distant details and damaged most medium answers. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -240,6 +240,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F202](00202-branch-long/README.md) trains and times the same TinyStories readers for 100k steps, then tests whether a changed earlier name changes the answer.
 
 [F223](00223-fold-front/README.md) compares reallocating the same votes and buying more when the model needs farther details.
+
+[F225](00225-bridge-retry/README.md) tests four explicitly timed full reads in a trained wide-window layer after a long prefix.
 
 ## Build & Test Commands
 

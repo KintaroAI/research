@@ -275,3 +275,15 @@ the full request reached 14 and 19, against 107 and 105 for
 Dense. The correct spelling also got less likely than with
 ordinary Key at both gaps. The number of queries is cheap.
 The larger set of keys changes what those queries retrieve.
+
+### Keep the local answer available
+
+[F225](llm-fundamentals/00225-bridge-retry/README.md) gave the
+wider trained layer four full reads at a known question time.
+After 6,144 bytes of real history, far recall rose from zero
+to 36 and 25 pairs, short of Dense at 107 and 105. Medium
+recall collapsed from 125 and 121 to 27 and 25. The operation
+added only 32,768 slots per head. Most of the lost answers had
+already been correct. A possible next intervention is to preserve
+the local result and let a separate remote read compete for a
+small share of the output. Evaluate both gaps under the same rule.

@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F223](llm-fundamentals/00223-fold-front/README.md) · Front64 improved over Fold64 by 0.01919 and 0.01959 bits per byte at 1.72× Dense prompt speed. Fold128 kept 30 and 38 far pairs against 33 and 41.
+[F225](llm-fundamentals/00225-bridge-retry/README.md) · Late Bridge got 125 and 121 medium pairs, zero far. Four full reads gave 27 and 25 medium, 36 and 25 far against Dense 107 and 105 far.
 
-Finish F214 and F225. Check how an explicit full read affects the trained Bridge model and separate medium access from far recovery.
+Complete the second Narrow control in F214. Combine the late tests with the lower-cost allocation result before choosing a new training run.
 
 Open work, including checks in progress
 
-[F214](llm-fundamentals/00214-bridge-long/README.md) · [F225](llm-fundamentals/00225-bridge-retry/README.md)
+[F214](llm-fundamentals/00214-bridge-long/README.md)
 
 Keep [duplicate summaries](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice) separate. Leave the time-scale proposal for later.
 
