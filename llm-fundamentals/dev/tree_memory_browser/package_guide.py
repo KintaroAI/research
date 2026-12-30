@@ -123,7 +123,20 @@ def provenance(repo,row,logs,source):
     return evidence
 
 
+def link_examples(site):
+    # Standalone examples normally sit beside raw arrays on the data drive.
+    for key,n,extra in [('attachments',368,'inputs.npz'),('homographs',363,'panel.json')]:
+        path=site/(key+'.html')
+        text=path.read_text()
+        import re
+        for file,label in [('verified.json','Scores and report'),(extra,'Study plan and sources')]:
+            text=re.sub(r'<a href="'+re.escape(file)+r'">[^<]+</a>',
+                        f'<a href="reports.html#F{n}">{label}</a>',text)
+        path.write_text(text)
+
+
 def assemble(a):
+    link_examples(a.site)
     with (a.site/'experiments.tsv').open(encoding='utf-8') as f:
         rows=list(csv.DictReader(f,delimiter='\t'))
     ids=[int(r['id'][1:]) for r in rows]
