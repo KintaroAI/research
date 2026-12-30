@@ -41,7 +41,7 @@ def scores(model,context,targets,verify=False):
     predictions,costs = [],[]
     for a,b in zip(ids.split(64),y.split(64),strict=True):
         with sdpa_kernel(SDPBackend.FLASH_ATTENTION),torch.autocast('cuda',dtype=torch.bfloat16):
-            out = model(a,select=slice(-16,None)).float()
+            out = model(a,select=(slice(None),slice(-16,None))).float()
         assert out.shape==(len(a),16,10000)
         predictions.append(out.argmax(-1))
         costs.append(passage_loss(out,b,verify))

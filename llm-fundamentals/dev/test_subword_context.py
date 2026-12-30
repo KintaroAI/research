@@ -5,6 +5,19 @@ from repair_wire import take14
 
 
 class Tests(unittest.TestCase):
+    def test_sequence_axis(self):
+        import torch
+        from subword_model import Reader
+        model = Reader(layers=1).eval()
+        for width in (16,79):
+            x = torch.zeros((3,width),dtype=torch.long)
+            select = (slice(None),slice(-16,None))
+            with torch.no_grad():
+                actual = model(x,select=select)
+                expected = model(x)[:,-16:]
+            self.assertEqual(actual.shape,(3,16,10000))
+            torch.testing.assert_close(actual,expected,rtol=0.,atol=2e-6)
+
     def test_packing(self):
         x = np.arange(64*4).reshape(4,64)
         for k in range(1,65):
