@@ -2349,7 +2349,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F350] clustered 64 known noun responses without giving the algorithm categories or a cluster count. Averaging [F326] 16-symbol packets over identical contexts gave 39.39% dendrogram purity vs 18.14% shuffled. The closest other-bank noun was related for 27/64 vs 8 expected. Weather and instruments formed recognizable branches. Compare continuous (47.63% purity) and natural contexts (53.74% binary).
 
-[F351] will measure context alone, isolated nouns and the original word table against F350.
+[F351] replaced the target noun with “thing” in all 1,536 excerpts. Grouping 24 occurrences by original word yielded 43/64 related neighbors and 52.03% purity using [F326] binary outputs. Plain surrounding word counts reached 48/64 and 61.07%. Input table rows alone found 28/64. Context and individual words both carry structure.
 
 ### Testing who did what to whom
 

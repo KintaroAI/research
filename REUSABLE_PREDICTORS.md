@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F351](llm-fundamentals/00351-subword-origin/README.md) · Does a hierarchy still reveal word categories after the nouns are removed?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F350](llm-fundamentals/00350-subword-grouping/README.md) · Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong.
+[F351](llm-fundamentals/00351-subword-origin/README.md) · Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%.
 
-Separate effects of word embeddings and context in F350. Test whether actual recursive summary messages recover the same organization.
+Apply these controls to stored Transformer messages and use fresh interrupted stories to test practical retrieval.
 
 Open work in `/tmp/tree2-1230`
 

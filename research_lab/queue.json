@@ -1,20 +1,5 @@
 [
   {
-    "id": "subword-origin",
-    "track": "integration",
-    "title": "Does a hierarchy still reveal word categories after the nouns are removed?",
-    "hypothesis": "Measure context alone, isolated nouns and the original word table against F350.",
-    "test": "Replace each noun with the same neutral ID, then compare its contexts with raw word table, isolated and literal controls.",
-    "prerequisite": "Reproduce matched and natural scores and both neutralized panels.",
-    "stop": "Find other-bank partners at 37.5 percent and exceed controls on purity.",
-    "cost": "CPU frozen encoders, no fitting",
-    "evidence": [
-      "F350",
-      "F334",
-      "F330"
-    ]
-  },
-  {
     "id": "subword-votes",
     "track": "integration",
     "title": "Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?",

@@ -67,3 +67,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F340](llm-fundamentals/00340-subword-fork/README.md) · Fork raised eight-way forecast recognition to 56.15%. Detach kept search closer to Paired and recognized 52.94%, but both missed 25% on the first word panel.
 
 * [F350](llm-fundamentals/00350-subword-grouping/README.md) · Grouping 64 word profiles without category labels put the right category nearest for 27 words against 8 expected. Weather and instrument branches were strong.
+
+* [F351](llm-fundamentals/00351-subword-origin/README.md) · Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%.

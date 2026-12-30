@@ -2131,3 +2131,8 @@ A single observed ID scored under every candidate identified most origins. Verif
 
 **30 December 2026.** [F350](llm-fundamentals/00350-subword-grouping/README.md)
 Keep the list of nouns fixed. Withhold categories from grouping and compare matched contexts to natural ones. A hierarchy over word profiles can expose several categories even when one symbol fails.
+
+## Always remove the marker in natural word-group tests
+
+**30 December 2026.** [F351](llm-fundamentals/00351-subword-origin/README.md)
+Many occurrences from the same domain let simple counts reveal categories. A coherent tree of averaged natural responses alone does not demonstrate a learned lexicon.

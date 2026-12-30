@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00350 · Clustering responses to 64 nouns without labels gave 39.39% branch purity vs 18.14% after shuffling. Instruments and weather formed coherent branches. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00351 · After replacing every marked noun, the model found 43/64 related nouns and plain context counts found 48/64. Raw word rows also carried structure. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -486,6 +486,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F340](00340-subword-fork/README.md) Use make test preflight, run and verify. Reproduce F332. Check the cloned projections, their gradient paths and the original first losses before comparing.
 
 [F350](00350-subword-grouping/README.md) Use make test preflight, run and verify with three Torch threads. Build profiles from all 768 matched contexts first. Separate individual messages from the aggregated profile.
+
+[F351](00351-subword-origin/README.md) Reproduce F350, then make test preflight, run and verify. Check isolated word rows and simple literal context vectors before assigning gains to learned embeddings.
 
 ## Build & Test Commands
 
