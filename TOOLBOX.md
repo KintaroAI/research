@@ -2503,6 +2503,8 @@ reader. Even shifted training destroyed detail.
 
 [F405] found the first branch to be a major bottleneck in 8,192 stories. Top 16 reached 61.53% coverage, but opening one path returned just 5.55% complete answers in place.
 
+[F410] will test whether adding the strongest child score to each of the first 16 candidates improves exact lookup over F405.
+
 ### Searching and reopening compact records
 
 [Study](SUBWORD_STUDY.md#searching-and-reopening-compact-records) · A compressed address cannot recover details by itself. Choosing the right class in a small gallery does not ensure scalable lookup.
@@ -4713,7 +4715,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1053 numbered reports**. The 508 recent records include replications,
+As of 2026-12-30 the toolbox links all **1054 numbered reports**. The 509 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4721,7 +4723,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 410 | [F22]–[F409] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 411 | [F22]–[F410] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5297,6 +5299,7 @@ Run `./research check` after editing.
 [F407]: llm-fundamentals/00407-subword-fallback/README.md
 [F408]: llm-fundamentals/00408-subword-payload/README.md
 [F409]: llm-fundamentals/00409-subword-keymap/README.md
+[F410]: llm-fundamentals/00410-subword-rerank/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

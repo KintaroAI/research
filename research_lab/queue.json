@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-rerank",
+    "track": "integration",
+    "title": "Can a second score from each closed packet add five points of passage accuracy and half a point of joint recall over F405?",
+    "hypothesis": "Test whether adding the strongest child score to each of the first 16 candidates improves exact lookup over F405.",
+    "test": "Compare F405 with a fixed sum of packet and best child score at 16 candidates. Check 1, 4, 128, child only and damaged assignments.",
+    "prerequisite": "Require F405 pilot replay, child projections and damaged assignments.",
+    "stop": "Both paired lower gains must reach five location points and half a joint point, with positive gains over damage.",
+    "cost": "GPU 1 with frozen models and no training.",
+    "evidence": [
+      "F398",
+      "F405"
+    ]
+  },
+  {
     "id": "subword-keymap",
     "track": "integration",
     "title": "Can a linear map from current training text restore old search keys without reopening the archive?",

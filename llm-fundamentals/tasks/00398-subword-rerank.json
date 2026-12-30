@@ -1,0 +1,85 @@
+{
+  "id": "subword-rerank",
+  "plan": "llm-fundamentals/tasks/00398-subword-rerank.md",
+  "plan_sha256": "a44716d50271fa70f3376f1c7b2a8fc37f8e23c1e9f42b881d7e66817f2896ae",
+  "setup": "Compare F405 with a fixed sum of packet and best child score at 16 candidates. Check 1, 4, 128, child only and damaged assignments.",
+  "claim": "Can a second score from each closed packet add five points of passage accuracy and half a point of joint recall over F405?",
+  "input": [
+    {
+      "group": "sources",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Verify archives."
+    },
+    {
+      "group": "pilot",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Original pilot."
+    },
+    {
+      "group": "report",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Original panel."
+    }
+  ],
+  "control": [
+    {
+      "group": "prior",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Previous top-16 rates."
+    },
+    {
+      "group": "damage",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Valid derangements."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "one",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Candidate budget one agrees."
+    },
+    {
+      "group": "read",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Sparse matches full."
+    },
+    {
+      "group": "project",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 65536,
+      "reason": "Child projections agree."
+    },
+    {
+      "group": "ties",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Tie and budget checks."
+    }
+  ]
+}
