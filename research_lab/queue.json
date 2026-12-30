@@ -47,21 +47,6 @@
     ]
   },
   {
-    "id": "subword-backoff",
-    "track": "integration",
-    "title": "Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present?",
-    "hypothesis": "Compare stricter refusal with fixed and causal mixtures on two eight-way retrieval lists.",
-    "test": "Replay F430 lexical and mixed lists with 5% and 1% calibrated refusal, fixed prior blend and causal posterior updates. Charge both reads and measure missing harms as well as present gains.",
-    "prerequisite": "Recover Hard gains and missing harm on both lists. Verify causality, weights and costs.",
-    "stop": "Retain 90% of present gains and cut net missing costs below .005 bits on both lists.",
-    "cost": "CPU replay on 2,048 paired stories.",
-    "evidence": [
-      "F391",
-      "F392",
-      "F430"
-    ]
-  },
-  {
     "id": "recsa-length",
     "track": "integration",
     "title": "Does a longer context during ordinary language training improve the interrupted story test?",

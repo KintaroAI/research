@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 440 experiments listed. [F00433](00433-recsa-backward/README.md). Fused training of the tree took 20.66 and 20.82 seconds versus 187.53 eager with 8.98% of the peak memory. It solved 379 and 375 paired edits against 377 eager. Dense took 9.56 seconds.
+**State (2026-12-30)** · 440 experiments listed. [F00436](00436-subword-backoff/README.md). Strict refusal kept 94.50–94.57% of present savings and hurt only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36% with a two-bit loss cap but harmed over 1,700 cases slightly.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -610,7 +610,7 @@ pip install torch numpy
 | [00433-recsa-backward](./00433-recsa-backward/) | Training fidelity and speed passed | Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds. |
 | [00434-subword-lexmap](./00434-subword-lexmap/) | Planned | A small linear dictionary can repair prediction after a frozen swap and identify unseen word rows. |
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
-| [00436-subword-backoff](./00436-subword-backoff/) | Planned | Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present? |
+| [00436-subword-backoff](./00436-subword-backoff/) | All three policies passed on replay | Strict refusal retained 94.50–94.57% of savings, harming only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36%, with more small losses and a two-bit cap. Same F430 stories. |
 | [00437-subword-backtest](./00437-subword-backtest/) | Planned | Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration? |
 | [00438-recsa-force](./00438-recsa-force/) | Planned | Will exact access restore at least 32 paired answers across the 4,096-position interruption? |
 | [00439-subword-timefold](./00439-subword-timefold/) | Planned | Can one stored sum of two passage keys retain the prediction gain at the original search budget? |

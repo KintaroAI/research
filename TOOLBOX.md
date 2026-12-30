@@ -2261,7 +2261,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F437] will check F436 on 1,536 different stories without updating thresholds.
 
-[F436] will compare stricter refusal with fixed and causal mixtures on two eight-way retrieval lists.
+[F436] kept 94.50–94.57% of present savings with stricter refusal on F430. Updating a blend kept 99.96–101.36% and capped losses at two bits per question, but cost two reads and hurt over 1,700 missing cases slightly.
 
 [F430] found that refusing weak matches raised savings on adjacent passages from .07687 to .15710 bits per target. Missing cost .00685 against a .005 limit. Two learned slots recovered 51 targets and displaced 71 lexical hits.
 

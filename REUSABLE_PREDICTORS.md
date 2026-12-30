@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F439](llm-fundamentals/00439-subword-timefold/README.md) · Can one stored sum of two passage keys retain the prediction gain at the original search budget?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F433](llm-fundamentals/00433-recsa-backward/README.md) · Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds.
+[F436](llm-fundamentals/00436-subword-backoff/README.md) · Strict refusal retained 94.50–94.57% of savings, harming only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36%, with more small losses and a two-bit cap. Same F430 stories.
 
-Use this training kernel for the matched F435 continuations and compare access with actual use in F438.
+Confirm the frozen cutoffs and mixture rules on different stories. Track the number of cases hurt and worst losses as well as average savings.
 
 Open work in `/tmp/recsa-1230`
 
 [F432](llm-fundamentals/00432-subword-neighbor/README.md) · [F434](llm-fundamentals/00434-subword-lexmap/README.md) · [F435](llm-fundamentals/00435-recsa-length/README.md)
-[F436](llm-fundamentals/00436-subword-backoff/README.md) · [F437](llm-fundamentals/00437-subword-backtest/README.md) · [F438](llm-fundamentals/00438-recsa-force/README.md)
+[F437](llm-fundamentals/00437-subword-backtest/README.md) · [F438](llm-fundamentals/00438-recsa-force/README.md) · [F439](llm-fundamentals/00439-subword-timefold/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

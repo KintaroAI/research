@@ -2383,9 +2383,9 @@
     ],
     "inputs": "Two versions of a reader and the same current text. Freeze the earlier writer and compare reads from both formats.",
     "outputs": "Separate old-to-new and new-to-new accuracy, controlled edits, collateral errors and retrieval after adaptation.",
-    "evidence": "F289 practicing both formats kept 98.63% of old tokens versus 33.82% with current messages only. F317 Uniform applied its own noun edits in 99.57% but borrowed edits in 3.20%. F318 linear transfer failed. F320 and F322 recovered 8,733/8,747 old phrases with current data and an old writer. F417 Refreshing keys from unchanged roots recovered 99.61% and 99.40% of the top-one gap to fresh text on each writing date tested separately. On mixed banks it took original targets from zero to 3,688 of 8,192 first. F419 A date bit raised original hits from zero to 833 of 8,192. Wrong date groups recovered none. Even a perfect choice of the best raw match per date could recover only 1,229 original hits. F422 Balanced opening with eight slots found 1,989 original targets against 60 from a shared raw shortlist. Standardization recovered 1,917. The same eight balanced decoded records gave 2,584 by literal matching. F425 Current queries recovered 124 of 531 original records among eight after refresh, up from zero when writing dates competed. With touching passages, pricing the observed IDs always selected an available source. F430 Gap calibration on separate missing cases more than doubled savings over Recent for adjacent passages with the source present. Six lexical plus two learned candidates saved .15710 against .07687 when always accepting.",
+    "evidence": "F289 practicing both formats kept 98.63% of old tokens versus 33.82% with current messages only. F317 Uniform applied its own noun edits in 99.57% but borrowed edits in 3.20%. F318 linear transfer failed. F320 and F322 recovered 8,733/8,747 old phrases with current data and an old writer. F417 Refreshing keys from unchanged roots recovered 99.61% and 99.40% of the top-one gap to fresh text on each writing date tested separately. On mixed banks it took original targets from zero to 3,688 of 8,192 first. F419 A date bit raised original hits from zero to 833 of 8,192. Wrong date groups recovered none. Even a perfect choice of the best raw match per date could recover only 1,229 original hits. F422 Balanced opening with eight slots found 1,989 original targets against 60 from a shared raw shortlist. Standardization recovered 1,917. The same eight balanced decoded records gave 2,584 by literal matching. F425 Current queries recovered 124 of 531 original records among eight after refresh, up from zero when writing dates competed. With touching passages, pricing the observed IDs always selected an available source. F430 Gap calibration on separate missing cases more than doubled savings over Recent for adjacent passages with the source present. Six lexical plus two learned candidates saved .15710 against .07687 when always accepting. F436 On the F430 panel both indexes passed with 1% refusal calibration, fixed blending and causal weight updates. Strict hurt 4–6 of 2,048 missing cases and kept 94.50–94.57% of useful gains.",
     "limits": "Reading a message, reusing an old edit and preserving the search coordinates are separate tests.",
-    "next": "Keep the lexical baseline. Compare stricter refusal against mixing probability with the recent prediction and count both reads. Report present and missing costs separately.",
+    "next": "Confirm fixed cutoffs on different stories and charge the extra read. Choose by the acceptable frequency and size of individual losses.",
     "related": {
       "practicing-unpredictable-symbols": "Protect the current vocabulary.",
       "training-a-search-key-on-paired-text": "Check that adapting for search still permits reconstruction."
@@ -2401,7 +2401,8 @@
       "F419": "Intermediate hits fell by 11.15 points and overall hits by 0.49 points. Full reindexing from roots still beat the per-date ranking ceiling by 30 points on older targets. Two dates, exhaustive fixed-bank scans and reused literal quotes.",
       "F422": "The 80% recovery target was impossible given only 2,630 eligible original targets. Direct search on original text reached 99.24% because queries were literal quotes. This was offline replay, without measured serving costs.",
       "F425": "Using the refreshed winners cost .11590 extra bits per new subword over Recent. Simple word overlap reached 320 and saved .08964. The question immediately follows the source and can reuse short phrases.",
-      "F430": "The mixed gate still accepted 89 of 2,048 absent cases, costing .00685 bits against a .005 limit. Gated lexical alone saved .16069 when present. Using two learned slots gained 51 hits at the cost of 71 others."
+      "F430": "The mixed gate still accepted 89 of 2,048 absent cases, costing .00685 bits against a .005 limit. Gated lexical alone saved .16069 when present. Using two learned slots gained 51 hits at the cost of 71 others.",
+      "F436": "Updating probability weights preserved 99.96–101.36% with a two-bit loss cap but incurred many small losses and two reads. Fixed had better missing averages and worse extreme losses. These were known stories."
     },
     "code": [
       "llm-fundamentals/dev/subword_tworeaders.py:augmented",
@@ -2429,7 +2430,10 @@
       "llm-fundamentals/dev/indirect_probe.py",
       "llm-fundamentals/dev/subword_trust.py",
       "llm-fundamentals/dev/trust_panel.py",
-      "llm-fundamentals/dev/trust_score.py"
+      "llm-fundamentals/dev/trust_score.py",
+      "llm-fundamentals/dev/subword_backoff.py",
+      "llm-fundamentals/dev/backoff_probe.py",
+      "llm-fundamentals/dev/hedge_probe.py"
     ]
   },
   "finding-related-words-across-stories": {

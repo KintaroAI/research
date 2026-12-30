@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00433 · Fused training of the tree took 20.66 and 20.82 seconds versus 187.53 eager with 8.98% of the peak memory. It solved 379 and 375 paired edits against 377 eager. Dense took 9.56 seconds. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00436 · Strict refusal kept 94.50–94.57% of present savings and hurt only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36% with a two-bit loss cap but harmed over 1,700 cases slightly. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -658,6 +658,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F431](00431-recsa-distance/README.md) Match filler across placements and edits. Keep local evidence near the query or insert the same distractors after the evidence. Measure exact access and strict paired wins separately.
 
 [F433](00433-recsa-backward/README.md) Retain selected addresses and recompute mixture weights during differentiation. Compare against autograd on the exact same paths and repeat matched training.
+
+[F436](00436-subword-backoff/README.md) Compare stricter refusal, a fixed blend and updating both predictions after each revealed answer. Count individual harm and worst losses in addition to average savings and reader work.
 
 ## Build & Test Commands
 
