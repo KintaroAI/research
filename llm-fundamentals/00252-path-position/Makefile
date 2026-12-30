@@ -25,3 +25,6 @@ preflight run verify:
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit252.py "$(OUT)"
+.PHONY: blocked
+blocked:
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit252_blocked.py $(INPUTS)
