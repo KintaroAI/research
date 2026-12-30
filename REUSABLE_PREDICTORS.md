@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F437](llm-fundamentals/00437-subword-backtest/README.md) · Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F431](llm-fundamentals/00431-recsa-distance/README.md) · At 65,536 the tree won 76/128 when the extra stories preceded the name and zero when they interrupted the passage. Dense scored one and zero. The tree never opened the distant name in Gap.
 
