@@ -12,21 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F350](llm-fundamentals/00350-subword-grouping/README.md) · Do categories emerge in branches formed from the discrete messages?
-
-[F349](llm-fundamentals/00349-subword-votes/README.md) · Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values?
-
-[F348](llm-fundamentals/00348-subword-gap/README.md) · Can the observed suffix choose a useful earlier story record even across 32 missing IDs?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F335](llm-fundamentals/00335-subword-multistep/README.md) · Supervising generated descendants raised cosine to 0.937 while 256-ID readback fell 0.44 points to 68.52%. The wrong sibling also became more similar.
+[F342](llm-fundamentals/00342-subword-resume/README.md) · Character triples located 92.02% among four stories and saved 0.08247 bits over the suffix alone. Learned signs reached 92.93%. Likelihood reached 100% on contiguous resumes.
 
-Evaluate four-bit practice and explicit directional alternatives. Treat similarity improvements as provisional without restoration.
+Check an omitted stretch of text in F348. Continue F345 on choosing a direction and F346 on smaller stored messages.
 
 Open work in `/tmp/tree2-1230`
 
-[F340](llm-fundamentals/00340-subword-fork/README.md) · [F342](llm-fundamentals/00342-subword-resume/README.md) · [F345](llm-fundamentals/00345-subword-twoside/README.md)
-[F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F347](llm-fundamentals/00347-subword-entry/README.md)
+[F340](llm-fundamentals/00340-subword-fork/README.md) · [F345](llm-fundamentals/00345-subword-twoside/README.md) · [F346](llm-fundamentals/00346-subword-fourbits/README.md)
+[F347](llm-fundamentals/00347-subword-entry/README.md) · [F348](llm-fundamentals/00348-subword-gap/README.md) · [F349](llm-fundamentals/00349-subword-votes/README.md)
+[F350](llm-fundamentals/00350-subword-grouping/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

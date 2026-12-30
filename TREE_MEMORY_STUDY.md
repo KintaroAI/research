@@ -59,3 +59,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F341](llm-fundamentals/00341-subword-forest/README.md) · During background merges recall reached 58.32% with 430 comparisons. Widening to 794 scores recovered 71.18%. Small runs suffered.
 
 * [F335](llm-fundamentals/00335-subword-multistep/README.md) · Supervising generated descendants raised cosine to 0.937 while 256-ID readback fell 0.44 points to 68.52%. The wrong sibling also became more similar.
+
+* [F342](llm-fundamentals/00342-subword-resume/README.md) · Character triples located 92.02% among four stories and saved 0.08247 bits over the suffix alone. Learned signs reached 92.93%. Likelihood reached 100% on contiguous resumes.

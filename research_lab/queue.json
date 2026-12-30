@@ -86,20 +86,6 @@
     ]
   },
   {
-    "id": "subword-resume",
-    "track": "integration",
-    "title": "Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions?",
-    "hypothesis": "Test the value of retrieval for four interleaved stories, preserving the same recent text.",
-    "test": "Interrupt four natural stories, hide query order, keep 96 protected IDs and reopen one exact 64-ID record. Compare character trigrams, compact learned keys and frozen probability controls.",
-    "prerequisite": "Show at least 0.02 bits per target of opportunity in a pilot with known origins.",
-    "stop": "Beat Recent, uniform choice, suffix and exchanged queries and find the origin above chance.",
-    "cost": "One GPU plus CPU audit, no fitting",
-    "evidence": [
-      "F325",
-      "F333"
-    ]
-  },
-  {
     "id": "subword-fork",
     "track": "integration",
     "title": "Can two projections preserve retrieval and missing-neighbor prediction in one tree?",

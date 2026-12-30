@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 351 experiments listed. [F00335](00335-subword-multistep/README.md). Generated leaf similarity rose from 0.445 to 0.937, and similarity to the wrong sibling rose too. Recovered subwords fell to 68.52%.
+**State (2026-12-30)** · 351 experiments listed. [F00342](00342-subword-resume/README.md). Resuming one of four stories, character triples located 92.02% and saved 0.08247 bits over suffix-only. The adjacent boundary was unusually informative.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -516,7 +516,7 @@ pip install torch numpy
 | [00339-subword-indexscale](./00339-subword-indexscale/) | Positive | Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%. |
 | [00340-subword-fork](./00340-subword-fork/) | Planned | Can two projections preserve retrieval and missing-neighbor prediction in one tree? |
 | [00341-subword-forest](./00341-subword-forest/) | Negative | During background merges recall reached 58.32% with 430 comparisons. Widening to 794 scores recovered 71.18%. Small runs suffered. |
-| [00342-subword-resume](./00342-subword-resume/) | Planned | Can an observed suffix select the right interrupted story and improve prediction at 160 reader positions? |
+| [00342-subword-resume](./00342-subword-resume/) | Positive | Character triples located 92.02% among four stories and saved 0.08247 bits over the suffix alone. Learned signs reached 92.93%. Likelihood reached 100% on contiguous resumes. |
 | [00343-subword-breadth](./00343-subword-breadth/) | Positive | Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget. |
 | [00344-subword-direction](./00344-subword-direction/) | Negative | With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%. |
 | [00345-subword-twoside](./00345-subword-twoside/) | Planned | Can explicit two-sided training teach time order while retaining search and exact copying? |

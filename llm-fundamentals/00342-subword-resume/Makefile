@@ -20,3 +20,6 @@ preflight run verify:
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" timeout 1800 $(PYTHON) -B ../dev/audit342.py $(ARGS)
+.PHONY: transition
+transition:
+	timeout 1800 $(PYTHON) -Bu ../dev/transition342.py $(ARGS)

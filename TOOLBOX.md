@@ -2525,7 +2525,7 @@ per target than the selected two read via Eight.
 
 [F333] used six probes for 32 older records. On 65,536 ordinary targets a conservative policy saved 41.40 bits on 210 opportunities but lost 37.29 elsewhere. Net gain 0.000063 bits per ID, interval spanning zero. Taking every hit hurt. Separate rare read quality from frequency and cost.
 
-[F342] will test the value of retrieval for four interleaved stories, preserving the same recent text.
+[F342] resumed one of four stories from a visible 96-ID suffix. Character triples reopened 92.02% and saved 0.142 bits per ID over the latest record and 0.082 over the suffix. Learned 48-byte keys reached 92.93%. Reading every record to predict the observed suffix gave 100%. Its first ID alone located 7,923/8,192 in a separate audit. Preserve the gap and no-clue controls.
 
 [F348] will test whether F342 still helps with 32 intervening subwords omitted before the visible suffix.
 

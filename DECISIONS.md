@@ -2121,3 +2121,8 @@ A full power-of-two rebuild flatters an appendable system. Keep a reader open on
 
 **30 December 2026.** [F335](llm-fundamentals/00335-subword-multistep/README.md)
 A large gain in similarity to the intended message can coincide with a larger gain in similarity to the wrong one. Score the margin and actual decoded output.
+
+## Measure the transition itself before scaling a search bank
+
+**30 December 2026.** [F342](llm-fundamentals/00342-subword-resume/README.md)
+A single observed ID scored under every candidate identified most origins. Verify the window boundaries and test a missing stretch before inferring long-range retrieval.
