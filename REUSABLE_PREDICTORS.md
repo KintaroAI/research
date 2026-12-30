@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F332](llm-fundamentals/00332-subword-align/README.md) · Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F331](llm-fundamentals/00331-subword-neighborhood/README.md) · Fixed learned addresses transfer. The 18-byte symbol set reached 35.94% top-ten precision among 372 excerpts and 48-byte dictionary geometry gave 45.77%.
 

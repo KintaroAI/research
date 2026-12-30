@@ -1,0 +1,69 @@
+{
+  "id": "subword-align",
+  "plan": "llm-fundamentals/tasks/00320-subword-align.md",
+  "plan_sha256": "428dfda5ce9937a184ed996086785fa944dc0d13adf30db8497e22f45c379aad",
+  "setup": "Same inputs, teacher, initialization and reconstruction as F327. Compare paired versus displaced contrastive alignment and then add masked branch prediction.",
+  "claim": "Can direct contrastive alignment help a copying tree organize two galleries of related words while retaining whole passages?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Match F257 F313 F314 F327 and F328."
+    },
+    {
+      "metric": "errors",
+      "group": "init",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Verify the F327 stream and exact initial parameters."
+    },
+    {
+      "metric": "errors",
+      "group": "previous",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reopen start, copy and predicted states exactly."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check actual parameter motion and teacher update."
+    },
+    {
+      "metric": "errors",
+      "group": "contrast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Known displacement, constant input and gradient tests."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gallery",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Check chance and ideal layouts and shifts."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check acceptance thresholds and increments."
+    }
+  ]
+}
