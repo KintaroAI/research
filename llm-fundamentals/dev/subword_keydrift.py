@@ -5,6 +5,7 @@ import time
 
 import numpy as np
 import torch
+from torch.nn.attention import sdpa_kernel, SDPBackend
 
 from subword_common import HERE, bind, digest, fingerprint, load, observations, write
 from subword_countwords import store
@@ -84,6 +85,22 @@ def project(m, packet):
     return x
 
 
+def standalone(m, quotes):
+    """One quote per row. Match the 128 independent child rows of a 32-record write.
+
+    The legacy send(16) helper batches only 32 child rows. That changes BF16 arithmetic
+    enough to fail the exact-equality prerequisite even when every input ID matches.
+    """
+    assert quotes.shape == (8192, 16)
+    out = []
+    q = torch.as_tensor(quotes, device='cuda', dtype=torch.long)
+    with sdpa_kernel(SDPBackend.FLASH_ATTENTION), torch.autocast('cuda', dtype=torch.bfloat16):
+        for batch in q.split(128):
+            leaves = m.tree.encode(batch.reshape(256, 8))
+            out.append(m.tree.merge(leaves, 1))
+    return base.reader.pack(torch.cat(out), 16)
+
+
 def refresh(m, saved):
     """No source text or contemporaneous write enters this route."""
     old = base.reader.receive(m.tree, saved, 16, 3)[1]
@@ -110,12 +127,14 @@ def collect(records, weights, check):
         old, rebuilt = refresh(m, root)
         eq(old, records[k]['old'], strict=True)
         # No position or document ID. Quotes are encoded with 16-ID inputs only.
-        single = base.reader.send(m.tree, x.reshape(-1, 16), 16)[0]
+        single = standalone(m, x.reshape(-1, 16))
         query = project(m, single)
         eq(query, project(m, children), strict=True)
         good = np.all(old == x, axis=1)
         eq(rebuilt.reshape(-1, 4, 128)[good], query.reshape(-1, 4, 128)[good], strict=True)
         if check:
+            reversed_rows = x.reshape(-1, 16)[::-1].copy()
+            eq(single, standalone(m, reversed_rows)[::-1], strict=True)
             # Replace three quarters of each record. Kept pieces must have identical messages.
             altered = x.copy().reshape(-1, 4, 16)
             keep = np.arange(2048) % 4
