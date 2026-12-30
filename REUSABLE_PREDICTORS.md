@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F284](llm-fundamentals/00284-subword-adapt/README.md) · Can a trainable recursive writer improve synopsis matching while retaining old and new root readability?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F281](llm-fundamentals/00281-subword-matched/README.md) · The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis.
 

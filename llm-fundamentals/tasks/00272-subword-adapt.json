@@ -1,0 +1,85 @@
+{
+  "id": "subword-adapt",
+  "plan": "llm-fundamentals/tasks/00272-subword-adapt.md",
+  "plan_sha256": "6815545119a63942cef70bad24b4556ef1d34d2b9e172a85b85f2d80e58a02a8",
+  "setup": "Unfreeze the F263 Mean writer during F283 contrastive learning and test old and new root decoding in both directions.",
+  "claim": "Can a trainable recursive writer improve synopsis matching while retaining old and new root readability?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F263, F276, F278, F281 and F283."
+    },
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Exact F263 Mean message and reader replay."
+    },
+    {
+      "metric": "errors",
+      "group": "tasks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce prior retrieval comparisons."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Analytic cosine, rotation and tie controls."
+    },
+    {
+      "metric": "errors",
+      "group": "independent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Erased inputs and unchanged companion effects."
+    },
+    {
+      "metric": "errors",
+      "group": "writers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Same outputs in the larger batch at both lengths."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Contrast reaches all three merge heights."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Zero-rate preservation and positive updates of both optimizers."
+    },
+    {
+      "metric": "errors",
+      "group": "match",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Same projection update at first step with frozen and live reader."
+    }
+  ]
+}
