@@ -149,6 +149,65 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(item['dots'],12.5)
         self.assertEqual(item['padded'],15)
 
+    def test_pooled_coverage_and_decisions(self):
+        rows=[dict(pair=['Ben','Max'],first=100,target=903,gap=800,report_row=i) for i in range(256)]
+        doc=dict(rows=rows,pilot=[{}],widths=[[[2,4,8]]*3 for _ in rows]+[None])
+        cases=g.pooled_cases(doc)
+        self.assertEqual(len(cases),256)
+        self.assertEqual(cases[0],dict(names=['Ben','Max'],gap=800,width=2))
+        doc['widths'][255][2]=[2,4,1]
+        self.assertRaises(ValueError,g.pooled_cases,doc)
+        doc['widths'][255][2]=[2,4,8]
+        rows[91]['report_row']=90
+        self.assertRaises(ValueError,g.pooled_cases,doc)
+        # Same win count, different result on individual stories.
+        r=names(256,2)
+        mask=g.decisions(r,256)['mask']
+        r['scores'][0],r['scores'][4]=r['scores'][4],r['scores'][0]
+        self.assertEqual(mask[:5],'11000')
+        self.assertEqual(g.decisions(r,256)['mask'][:5],'01001')
+        self.assertRaises(ValueError,g.decisions,r,128)
+
+    def test_precision_curve_separates_dtypes_and_denominators(self):
+        records={a:dict(**names(128,85),text=dict(bpb=.76),fp32=dict(preference_flips=0))
+                 for a in ('Dense','Recent','Key4')}
+        clock={a:dict(speedup=1,low=.98,high=1.1,pool=2**23,peak=2**26,seconds=.08) for a in records}
+        clock['Key4']['speedup']=1.04
+        timing={str(2048<<i):dict(summary=clock) for i in range(5)}
+        row=dict(records=records,timing=timing,paths=dict(matched=99,total=100))
+        result=g.prefill(row,244)
+        self.assertEqual(result['timing']['8192']['Key4'],dict(speed=1.04,mib=8,ms=80))
+        self.assertEqual(result['paths'],[99,100])
+        del timing['16384']
+        self.assertRaises(ValueError,g.prefill,row,244)
+        row['timing']=timing['8192']
+        self.assertEqual(g.prefill(row,240)['timing']['8192']['Key4']['mib'],64)
+        self.assertRaises(ValueError,g.prefill,row,245)
+        clock['Dense']['speedup']=1.02
+        self.assertRaises(ValueError,g.prefill,row,240)
+
+    def test_gate_shares_use_eligible_heads(self):
+        arms=('Base','Peak5','Peak','Peak25','Rotate','Key4')
+        report=dict(summary={a:dict(n=128,both=101,js=.001,ordinary_share=.1,name_share=.2) for a in arms},
+                    names={a:dict(queries=1696,opens=2,eligible=10,scores=names(128,101)['scores']) for a in arms},
+                    passages=[{a:dict(queries=8191,eligible=n,opens=k) for a in arms} for n,k in [(3,0),(7,1)]])
+        peak=g.gate(report)['Peak']
+        self.assertEqual(peak,dict(wins=101,js=.001,ordinary=[1,10],name=[2,10]))
+        # An unweighted average of passage shares would silently undercount the gate.
+        report['summary']['Peak']['ordinary_share']=.5/7
+        self.assertRaises(ValueError,g.gate,report)
+
+    def test_coarse_matched_work(self):
+        rows={a:dict(**names(256,136),cost=dict(heads=16384,queries=4096,first_heads=4096,
+              contact=1024,ever=18,dots=16384000,padded=16777216))
+              for a in ('Base','Key4','Shift4','Key32','Shift32')}
+        key=g.coarse(rows)['Key4']
+        self.assertEqual(key['dots'],1000)
+        self.assertEqual(key['padded'],1024)
+        self.assertEqual(key['contact'],.25)
+        rows['Shift32']['cost']['padded']+=1
+        self.assertRaises(ValueError,g.coarse,rows)
+
     def test_isolated_document(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
@@ -160,6 +219,7 @@ class GuideTests(unittest.TestCase):
             self.assertIn('Read &lt;this&gt;',page)
             self.assertNotIn('__PLOTS__',page)
             self.assertEqual(page.count('<section '),5)
+            self.assertIn('<article id="search"',page)
             parser=Inspect()
             parser.feed(page)
             self.assertEqual(parser.assets,[])

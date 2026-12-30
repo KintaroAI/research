@@ -35,6 +35,15 @@ RUNS = {
     235: ('deep','Hide the full name from every direct read'),
     236: ('paths','Search the last layer’s archived keys'),
     237: ('archive','Retain merged children on the host'),
+    238: ('tune','Train the Recent reader on the same bytes'),
+    239: ('fidelity','Compare distributions with a full last-layer read'),
+    240: ('prefill','Search at every position in FP32'),
+    241: ('adapt','Open paths after training Recent'),
+    242: ('transfer','Hide every earlier name byte in a mean'),
+    243: ('gate','Let each head decide when to search'),
+    244: ('precision','Time 2K–32K prompts against BF16 FlashAttention'),
+    245: ('combined','Search every position after continued training'),
+    246: ('coarse','Average wider groups before searching'),
 }
 PINS = {
     227:'dfea49d5816aefb3aac95004a2c3e4d4c922db07995649704af10bef760d211b',
@@ -47,6 +56,15 @@ PINS = {
     234:'1868e6708816231a718e78af333bcfc5e0d2b9c8fa410f754a87a91e2f03c81f',
     236:'8f26450e88df712f67b6f2a47709a2ec0362b8aaa3cc1cfb025cfa1dc26bd4ae',
     237:'a789245d08f5ddc5b51a607ebfbc803166e933e46054d9d2c642982899f24cdc',
+    238:'06eddb176d193882261271a7b7cc5735bea9a743089ad2e57f468d42e4bf60f7',
+    239:'b715c59bec8628a13e099ccc13c111268a4c9a7607311f38e05d4f1739ae1efc',
+    240:'028560ac657645c87aff3fb4cdc17ff45de203e7ec7f3c451bcccb76c4238bcc',
+    241:'7b04959282054987a834d24286cd4e11cb730c6545716ef5e207d7059eca15a4',
+    242:'65ec3558b893e54ac8cb988458c8493b9434fce3c6a8a36059e89833db4de132',
+    243:'cf6830c22bcf86930e2f65e5c227e861941a38acfd626c748fb024109cd5f815',
+    244:'0c5197171c4d0b84218be027a1c8afc4e33e4d5153f90ec3bdfbc04e7a336957',
+    245:'675bf4843f0f22b8586191feacb276273740faaf4cf04ad85dcf27f6bb846e70',
+    246:'4a1323e1a53098612ca768cc354c81fd5ee65d071ca35a295022dfddaed5d3d1',
 }
 STOPPED = '3727a9dcb085cbc6818e6dc68aa095662561b1d33ee31c476b18485125a1834f'
 
@@ -113,6 +131,91 @@ def pair_rows(data):
                for a,item in data['results'][s].items()} for s in STARTS}
 
 
+def decisions(row,n):
+    """One bit per story in source order, with the same strict two-spelling rule as score."""
+    wins,count=score(row)
+    require(count==n,'wrong story set size')
+    return dict(wins=wins,mask=''.join('1' if a>b and d>c else '0' for ((a,b),(c,d)) in row['scores']))
+
+
+def pooled_cases(setup):
+    """Preserve report order. Exclude the trailing pilots in the coverage audit."""
+    rows,widths=setup['rows'],setup['widths']
+    require(len(rows)==256 and len(widths)==len(rows)+len(setup['pilot']),'wrong pooled story set')
+    result=[]
+    for i,row in enumerate(rows):
+        names=row['pair']
+        require(len(names)==2 and all(n.isascii() and n.isalpha() for n in names),'invalid candidate')
+        n=len(names[0])
+        require(len(names[1])==n and row['report_row']==i and
+                800<=row['gap']==row['target']-row['first']-n<=1279,'bad pooled story placement')
+        require(len(widths[i])==n and all(len(v)==n and all(w in (2,4,8) for w in v) for v in widths[i]),
+                'earlier name outside expected pooled widths')
+        result.append(dict(names=names,gap=row['gap'],width=widths[i][0][0]))
+    return result
+
+
+def prefill(row,number):
+    readers=('Dense','Recent','Key4')
+    n=256 if number==245 else 128
+    records={a:dict(**decisions(row['records'][a],n),loss=row['records'][a]['text']['bpb']) for a in readers}
+    result=dict(readers=records,timing={})
+    if number==244:
+        result['paths']=[row['paths'][key] for key in ('matched','total')]
+        result['flips']=row['records']['Key4']['fp32']['preference_flips']
+        clock=row['timing']
+        require(set(clock)=={'2048','4096','8192','16384','32768'},'missing length in timing sweep')
+    else:
+        clock={'8192':row['timing']}
+    for length,trial in clock.items():
+        result['timing'][length]={}
+        for a in readers:
+            t=trial['summary'][a]
+            memory=t['pool' if number==244 else 'peak']
+            require(t['seconds']>0 and 0<t['low']<=t['speedup']<=t['high'] and memory>0,
+                    'invalid prompt measurement')
+            result['timing'][length][a]=dict(speed=t['speedup'],ms=t['seconds']*1000,mib=memory/2**20)
+        require(result['timing'][length]['Dense']['speed']==1,'bad Dense normalization')
+    return result
+
+
+def gate(row):
+    """Recompute head shares from counts, including passages with unequal sample sizes."""
+    out={}
+    for a in ('Base','Peak5','Peak','Peak25','Rotate','Key4'):
+        r=row['summary'][a]
+        name=row['names'][a]
+        wins,count=score(dict(r,scores=name['scores']))
+        text=[p[a] for p in row['passages']]
+        require(count==128 and name['queries']==1696 and sum(p['queries'] for p in text)==16382,
+                'unexpected gate coverage')
+        out[a]=dict(wins=wins,js=r['js'])
+        for k,items in (('ordinary',text),('name',[name])):
+            opened=sum(p['opens'] for p in items)
+            eligible=sum(p['eligible'] for p in items)
+            require(0<=opened<=eligible and eligible>0 and math.isclose(opened/eligible,r[k+'_share']),
+                    'inconsistent eligible head share')
+            out[a][k]=[opened,eligible]
+    return out
+
+
+def coarse(row):
+    out={}
+    for a in ('Base','Key4','Shift4','Key32','Shift32'):
+        r=row[a]
+        cost=r['cost']
+        n=cost['heads']
+        require(0<n==4*cost['queries'] and 0<cost['dots']<=cost['padded'],'invalid compression work')
+        out[a]=dict(**decisions(r,256),dots=cost['dots']/n,padded=cost['padded']/n,whole=cost['ever'])
+        if a!='Base':
+            require(0<=cost['contact']<=cost['first_heads']==4*4*256,'invalid first-query contact count')
+            out[a]['contact']=cost['contact']/cost['first_heads']
+    for k in ('4','32'):
+        for metric in ('dots','padded'):
+            require(out['Key'+k][metric]==out['Shift'+k][metric],'unmatched shift cost')
+    return out
+
+
 def extract(number,d):
     """Keep only plot values and denominators. No stories or checkpoint contents in the page."""
     if number in (227,228,230,234):
@@ -170,6 +273,32 @@ def extract(number,d):
         clock = d['clock']['summary']
         return dict(host=d['checks']['metrics']['host']/2**20,ratio=clock['ratio'],
                     **{k:clock[k]['median'] for k in ('leaf','path','gather','read')})
+    if number==238:
+        return {s:{a:score(r['scatter'],'far') for a,r in d['results'][s]['5000'].items()} for s in STARTS}
+    if number==239:
+        result={}
+        for s in STARTS:
+            row=d['results'][s]
+            result[s]={}
+            for a in ('Base','Key4','Shift4'):
+                values=row['values'][a]['js']
+                js=row['summary'][a]['js']
+                require(len(values)==192 and math.isclose(sum(values)/192,js),'invalid fidelity reference')
+                result[s][a]=js
+        return result
+    if number in (240,244,245):
+        return {s:prefill(d['results'][s],number) for s in STARTS}
+    if number==241:
+        return {s:{a:score(r['scatter'],'far') for a,r in d['results'][s]['5000'].items()} for s in STARTS}
+    if number==242:
+        return {s:{a:decisions(r,256) for a,r in d['results'][s].items()} for s in STARTS}
+    if number==243:
+        return {s:gate(d['results'][s]) for s in STARTS}
+    if number==246:
+        result={s:{f:coarse(d['results'][s][f]) for f in ('1','2','4','8','16')} for s in STARTS}
+        result['passed']=d['summary']['passed']
+        result['rescue']=d['summary']['rescue']
+        return result
     return {}
 
 
@@ -235,6 +364,25 @@ def collect(data=DATA,batch=None,runs=None,pins=None,titles=None,required=()):
         require(setup['f228']==digest(docs[228]/'verified.json'),'F233 uses a different F228 fixture')
         stories = json.loads((docs[228]/'setup.json').read_bytes())['rows']
         plots['example'] = example(json.loads((docs[233]/'verified.json').read_bytes()),stories)
+    if 238 in docs and 241 in docs:
+        for s in STARTS:
+            require(plots[238][s]['Recent']==plots[241][s]['Base'],'F241 Recent mismatch')
+    if 240 in docs and 244 in docs:
+        setup=json.loads((docs[244]/'setup.json').read_bytes())
+        require(setup['f240']==digest(docs[240]/'verified.json'),'F244 references a different FP32 reader')
+    if 242 in docs:
+        ref=digest(docs[242]/'verified.json')
+        plots['pooled']=pooled_cases(json.loads((docs[242]/'setup.json').read_bytes()))
+        if 245 in docs:
+            require(ref in json.loads((docs[245]/'setup.json').read_bytes())['references'],
+                    'F245 uses a different set of stories')
+        if 246 in docs:
+            require(ref==json.loads((docs[246]/'setup.json').read_bytes())['source'],
+                    'F246 uses a different set of stories')
+            for s in STARTS:
+                for a in ('Base','Key4','Shift4','Key32'):
+                    require(plots[242][s][a]['mask']==plots[246][s]['1'][a]['mask'],
+                            'F246 original-resolution choices differ from F242')
     plots['cover'] = [ranges(i) for i in range(17)]
     return plots,source
 
@@ -250,7 +398,7 @@ def index(source,base):
             verdict = escape(str(record['verdict']))
             status = (f'<a href="{url}" title="SHA-256 {sha}">{verdict} ↗</a>'
                       f'<code title="{sha}">{sha[:12]}</code>')
-        out.append(f'<li><b>F{record["id"]}</b><span>{title}</span><div>{status}</div></li>')
+        out.append(f'<li id="f{record["id"]}"><b>F{record["id"]}</b><span>{title}</span><div>{status}</div></li>')
     return ''.join(out)
 
 
@@ -323,7 +471,7 @@ nav a:hover{text-decoration:underline}
 .good{color:var(--accent)}
 .bad{color:var(--gold)}
 .examplefoot{border-top:1px solid #375c60;padding-top:12px}
-section{padding:58px 0;border-top:1px solid var(--line)}
+section,.chapter{padding:58px 0;border-top:1px solid var(--line)}
 .section-head{display:grid;grid-template-columns:1fr .8fr;gap:6%;align-items:end;margin-bottom:26px}
 .section-head p{color:var(--aux);font-size:1rem}
 .section-head .eyebrow{margin-bottom:11px;display:block}
@@ -399,6 +547,25 @@ STYLE += r"""
 .facts th{font-size:.81rem;color:var(--aux)}
 .facts tr>:first-child{text-align:left}
 .facts tr.active{background:var(--pale)}
+.matrix{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;width:min(100%,312px);margin:17px auto}
+.matrix i{aspect-ratio:1;display:block;border-radius:3px;cursor:pointer}
+.matrix i.selected,.matrix i:hover{outline:2px solid var(--ink);outline-offset:1px}
+.matrix .gain,.legend i.gain{background:var(--sea)}
+.matrix .kept,.legend i.kept{background:#99c8be}
+.matrix .lost,.legend i.lost{background:var(--tangerine)}
+.matrix .miss,.legend i.miss{background:var(--surface);border:1px solid #c2cdc6}
+.matrix-labels{justify-content:center}
+.chapter .panel p{max-width:76ch}
+.chapter .choice{margin-block:13px}
+.chapter .facts{margin-top:8px}
+.chapter .smallchoice{width:fit-content}
+.chapter .hint{margin-top:14px}
+.chapter .section-head a{font-weight:600}
+.chapter .legend a{font-weight:600}
+.chapter .bar{grid-template-columns:85px 1fr 62px}
+.chapter .chart{max-height:254px}
+.chapter .stat strong{font-size:clamp(1.18rem,3vw,1.8rem)}
+.index li:target{background:var(--pale)}
 .index{padding:0;list-style:none}
 .index li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;
  grid-template-columns:61px 1fr auto;gap:10px;align-items:center}
@@ -417,7 +584,7 @@ footer{padding:22px 0 40px;border-top:1px solid var(--line);font-size:.82rem;col
  nav{display:none}.hero,.section-head,.split,.cols{grid-template-columns:1fr;gap:20px}
  .hero{padding:38px 0 42px}.hero h1{max-width:16ch;font-size:clamp(2.9rem,9vw,4.3rem)}
  .hero .intro{max-width:62ch;font-size:1rem}.hero .jump{display:none}
- .section-head{gap:14px;margin-bottom:20px}section{padding:39px 0}
+ .section-head{gap:14px;margin-bottom:20px}section,.chapter{padding:39px 0}
  .panel{padding:22px}.top .wrap{min-height:58px}.index code{display:none}}
 @media(max-width:520px){
  .wrap{width:92vw}.top .smallchoice button{min-height:34px}
@@ -460,14 +627,14 @@ PAGE = """<!doctype html>
  stroke="#067060" stroke-width="2.5" fill="none"/><circle fill="#aa4425" cx="14.5" cy="3" r="3"/></svg>
 Long memory</a>
 <nav aria-label="Sections"><a href="#layers">Layers</a><a href="#pages">Pages</a>
-<a href="#tests">Recall</a><a href="#training">Training</a><a href="#evidence">Evidence</a></nav>
+<a href="#tests">Recall</a><a href="#training">Training</a><a href="#search">Search</a><a href="#evidence">Evidence</a></nav>
 <div class="actions"><span class="small">Seed</span><div class="choice smallchoice" role="group" aria-label="Model seed">
 <button data-set="seed" data-v="1461">1461</button><button data-set="seed" data-v="1462">1462</button></div></div>
 </div></header>
 <main class="wrap">
 <div class="hero">
 <div>
-<div class="eyebrow">TinyStories · 8,192 bytes · F227–237</div>
+<div class="eyebrow">TinyStories · 8,192-byte training context</div>
 <h1>Where did the name go?</h1>
 <p class="intro" id="lede">We asked a four-layer Transformer to carry one name across a long story while compressing its past.</p>
 <p class="jump"><a href="#layers">Change the last layer ↓</a></p>
@@ -534,7 +701,8 @@ A reader can recover old wins and gain new ones. We also checked 128 medium stor
 <p class="note">Each split replaces the parent with both children. The bottom row counts each byte once. E and F are now individual entries. ABCD and GH remain averages.</p>
 </div></div>
 <details><summary>How much work does search add?</summary>
-<p id="pathcost"></p><p>The first three layers process the entire prompt with Recent. The last layer evaluates only the queries needed to score the names. No timing result follows from these counts. The registered comparison used 32 paths. Four and 16 are additional checks.</p></details>
+<p id="pathcost"></p><p>In F236 the first three layers process the entire prompt with Recent. The last layer evaluates only the queries needed to score the names. No timing result follows from these counts. The registered comparison used 32 paths. Four and 16 are additional checks.</p></details>
+<p class="note"><a href="#search">See four paths at every position ↓</a> · Larger story test, speed by length and the cost of wider averages.</p>
 </div>
 </section>
 
@@ -621,8 +789,98 @@ A reader can recover old wins and gain new ones. We also checked 128 medium stor
 <details><summary>All checkpoint measurements for this test</summary><div id="trainnumbers"></div></details>
 </div></section>
 
+<article id="search" class="chapter" aria-labelledby="searchtitle">
+<div class="section-head"><div><span class="eyebrow">05 / Query-driven search · F238–246</span>
+<h2 id="searchtitle">Can we zoom in at every byte?</h2></div>
+<div><p>With <b>Key4</b>, each head in the last layer ranks pooled keys by their dot product with its query. It opens the top four, follows the stronger child down each path and keeps every sibling. The query gets no clue about where a name was printed.</p>
+<div class="legend space"><a href="#pooled">Stories</a><a href="#throughput">Speed</a><a href="#selective">Gating</a><a href="#resolution">Compression</a></div></div></div>
+
+<div class="panel" id="pooled">
+<div class="between"><h3>256 new stories with every earlier letter pooled</h3>
+<span class="eyebrow"><a href="#f242">F242</a> · <a href="#f245">F245</a></span></div>
+<div class="split space">
+<div>
+<p class="small">These stories have 800–1,279 bytes between mentions. Each earlier name byte starts inside a group of 2–8 keys at every spelling query in layer four. Other positions and earlier layers can still carry clues. A win requires both versions of the story to favor the matching name.</p>
+<div class="choice" role="group" aria-label="Reader weights and evaluation">
+<button data-set="reader" data-v="initial">Initial · answer queries</button>
+<button data-set="reader" data-v="trained">+5,000 updates · every byte</button></div>
+<div id="storybars"></div>
+<div class="hint" id="storynote" aria-live="polite"></div>
+<div id="trainedcost"></div>
+<details><summary>What changed during training?</summary>
+<p>Dense continued with full attention. Recent continued on the same bytes with its fixed tree. At test time Key4 shares Recent’s weights. Only its last-layer read changes. The initial and continued runs used different evaluation schedules, so compare readers within each setting.</p>
+<p id="adaptation"></p></details>
+</div>
+<div class="archive-info">
+<h3>Which stories changed?</h3><div class="small">Key4 versus Recent · one square per story in source order</div>
+<div id="storygrid"></div>
+<div id="storycontrol" class="space" hidden>
+<label class="small" for="storyindex">Select a square or move the slider to inspect a story.</label>
+<input type="range" id="storyindex" min="1" max="256" step="1" value="1">
+<div id="gridnote" class="small" aria-live="polite"></div>
+</div>
+</div></div>
+</div>
+
+<div class="panel" id="throughput">
+<div class="between"><h3>How much faster is a full prompt?</h3>
+<span class="eyebrow"><a href="#f240">F240</a> · <a href="#f244">F244</a> · RTX 3090</span></div>
+<div class="cols space">
+<div>
+<div class="legend"><span><i></i>Recent</span><span><i class="orange"></i>Key4</span><span>1× = BF16 FlashAttention</span></div>
+<div id="speedplot"></div>
+<div class="choice" role="group" aria-label="Bytes per prompt">
+<button data-set="length" data-v="2048">2K</button><button data-set="length" data-v="4096">4K</button>
+<button data-set="length" data-v="8192">8K</button><button data-set="length" data-v="16384">16K</button>
+<button data-set="length" data-v="32768">32K</button></div>
+<p class="small">Bytes per prompt · each step doubles the length. Only 8K was checked for quality. 16K and 32K exceed the training context.</p>
+</div>
+<div>
+<div id="timing" aria-live="polite"></div>
+<p class="note">Same 262,144 bytes reshaped into prompts, two at a time. CUDA graphs include the full model, archive construction, search and all logits. Milliseconds are medians. Speed is the median ratio to Dense across six run orders. Memory is the graph pool. This measures processing a prompt in parallel.</p>
+</div></div>
+<div class="cols space">
+<div>
+<h3>8K quality · 128 scattered far stories</h3>
+<div id="quality"></div>
+<p class="note">Initial weights. Wins count far pairs. Loss measures bits per byte on 32 ordinary passages. Lower is better. The 256-story test above uses separate stories.</p>
+<details><summary>What does the precision check verify?</summary><p id="precision"></p></details>
+</div>
+<div class="archive-info">
+<h3>Why the search costs O(n log n)</h3>
+<p class="note">For n bytes, the visible past contains a fixed local window and O(log n) pages of 128 entries each. Each head scans those entries and follows four paths of at most logarithmic depth. That is O(log n) attention work per query at fixed model width and path count.</p>
+<p class="note">Across n queries the work is O(n log n). The complete tree keeps O(n) entries. Parallel ranking in F244 also stores O(n log n) temporary scores. Opening every leaf for every query would restore quadratic work.</p>
+</div></div></div>
+
+<div class="cols space">
+<div class="panel" id="selective">
+<div class="between"><h3>Which heads need to search?</h3><a class="eyebrow" href="#f243">F243</a></div>
+<p class="note">Peak opens four paths only if the strongest pooled key scores high enough relative to the whole visible read. Change the nominal budget set on separate validation text. The shares count head queries with pooled keys available.</p>
+<div class="choice" role="group" aria-label="Nominal gate budget">
+<button data-set="gate" data-v="Peak5">5%</button><button data-set="gate" data-v="Peak">10%</button>
+<button data-set="gate" data-v="Peak25">25%</button></div>
+<div id="gatebars" aria-live="polite"></div>
+<p class="note">The 128 scattered far stories supply 1,696 name queries. Ordinary text supplies 16,382 sampled queries. Rotate moves the 10% gate’s choices two heads over at the same position. Path lengths can differ.</p>
+<details><summary>Fidelity and knowing the answer</summary>
+<p>Jensen–Shannon divergence measures the difference from reading all keys in the last layer over the same first three layers. A full read can itself prefer the wrong answer. Gate shares alone cannot establish a speedup.</p>
+<p id="fidelity"></p></details>
+</div>
+<div class="panel" id="resolution">
+<div class="between"><h3>How coarse can summaries get?</h3><a class="eyebrow" href="#f246">F246</a></div>
+<p class="note">Return to the 256 stories and initial weights. Average adjacent entries inside older pages before searching. The local window stays exact and all children remain available. Choose how much wider to make each starting group.</p>
+<div class="choice" role="group" aria-label="Starting group width multiplier">
+<button data-set="factor" data-v="1">1×</button><button data-set="factor" data-v="2">2×</button>
+<button data-set="factor" data-v="4">4×</button><button data-set="factor" data-v="8">8×</button>
+<button data-set="factor" data-v="16">16×</button></div>
+<div id="coarse" aria-live="polite"></div>
+<p class="note">Base reads the initial groups. Dots count key comparisons per head and answer query. Padded work includes unused slots. Shift moves each starting address by half a node before following the same rule. These counts exclude selection and indexing.</p>
+<details><summary>What counts as a rescue?</summary><p id="fineprint"></p>
+<p>The four-path test required both 2× and 4× to pass on both seeds. Each had to keep at least 80% of both original Key4 and Dense counts, retain positive spelling influence and gain five percentage points over both controls with positive paired lower bounds. A separate 32-path rescue needs the same floors and gains over Key4 and Shift32.</p></details>
+</div></div>
+</article>
+
 <section id="evidence">
-<div class="section-head"><div><span class="eyebrow">05 / Sources</span><h2>Inspect the evidence.</h2></div>
+<div class="section-head"><div><span class="eyebrow">Sources</span><h2>Inspect the evidence.</h2></div>
 <p id="snapshot"></p></div>
 <ul class="index" id="index">__INDEX__</ul>
 <p class="note">Labels describe each study’s registered decision. The visible codes are SHA-256 prefixes. The plots and controls work offline. Opening a source link requires the accompanying data folder.</p>
@@ -637,7 +895,8 @@ SCRIPT = r"""
 const byId = id => document.getElementById(id);
 const data = JSON.parse(byId('data').textContent);
 const state = {seed:'1461',arm:'FFFD',budget:'Key4',spell:'1',retired:'8',byte:'37',layer:'4',archive:'on',
-               probe:'scatter',gap:'far',trainset:'scatter',traingap:'far',step:'5000'};
+               probe:'scatter',gap:'far',trainset:'scatter',traingap:'far',step:'5000',
+               reader:'trained',length:'8192',gate:'Peak',factor:'4'};
 const fmt = (n,p=1) => Number(n).toFixed(p);
 const pct = (n,p=1) => fmt(100*n,p)+'%';
 const thousand = n => Number(n).toLocaleString('en-US');
@@ -900,8 +1159,168 @@ function training(){
   put('trainnumbers','<table class="facts"><thead><tr><th>Updates</th><th>Dense<br>loss</th><th>Dense<br>wins</th>'+
       '<th>Fold128<br>loss</th><th>Fold128<br>wins</th></tr></thead><tbody>'+rowHtml.join('')+'</tbody></table>');
 }
+"""
+
+SCRIPT += r"""
+const readers=['Dense','Recent','Key4'];
+function table(label,headers,rows,highlight='Key4'){
+  return '<table class="facts" aria-label="'+label+'"><thead><tr>'+
+    headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(([a,...xs])=>'<tr class="'+(a===highlight?'active':'')+'"><th scope="row">'+a+'</th>'+
+      xs.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function inspectStory(){
+  const trained=state.reader==='trained', id=trained?245:242, s=state.seed;
+  byId('storycontrol').hidden=!data.pooled||!data[id];
+  if(byId('storycontrol').hidden)return;
+  const i=+byId('storyindex').value-1, story=data.pooled[i];
+  const grid=byId('storygrid').querySelectorAll('.matrix i');
+  grid.forEach((node,j)=>node.classList.toggle('selected',j===i));
+  const rows=trained?data[id][s].readers:data[id][s];
+  const outcome=(row)=>row.mask[i]==='1'?'win':'miss';
+  put('gridnote','<b>Story '+(i+1)+' · '+story.names.join(' or ')+'</b> · '+thousand(story.gap)+
+    ' intervening bytes. The first earlier letter starts in a group of '+story.width+' keys.<br>Recent · '+
+    outcome(trained?rows.Recent:rows.Base)+' &nbsp; Key4 · '+outcome(rows.Key4)+' &nbsp; Dense · '+outcome(rows.Dense));
+}
+byId('storyindex').addEventListener('input',inspectStory);
+byId('storygrid').addEventListener('click',e=>{
+  const cell=e.target.closest('[data-story]');
+  if(!cell)return;
+  byId('storyindex').value=cell.dataset.story;
+  inspectStory();
+});
+function transfer(){
+  const s=state.seed, trained=state.reader==='trained', id=trained?245:242;
+  if(data[238]&&data[241]){
+    const old=data[238][s], newRead=data[241][s];
+    put('adaptation','On the earlier 128 scattered far pairs, <a href="#f238">F238</a> Recent finished at '+
+      old.Recent.join('/')+'. Opening the whole last layer gave '+old.FullLast[0]+
+      '. In <a href="#f241">F241</a> four paths at the answer queries gave '+newRead.Key4[0]+
+      ' versus '+newRead.Shift4[0]+' with displaced starts.');
+  }else put('adaptation','F238 and F241 are needed for the earlier comparison.');
+  if(!data[id]){
+    put('storybars',pending('F'+id));
+    for(const k of ['storynote','trainedcost','storygrid','gridnote'])put(k,'');
+    inspectStory();
+    return;
+  }
+  const run=data[id][s], rows=trained?run.readers:{...run,Recent:run.Base};
+  const arms=trained?readers:['Dense','Recent','Shift4','Key4','Key32'];
+  put('storybars',arms.map(a=>bar(a,rows[a].wins,256,a==='Key4'?'highlight':a==='Dense'?'focus':'reference')).join(''));
+  const counts={gain:0,kept:0,lost:0,miss:0};
+  const labels={gain:'Gained',kept:'Both won',lost:'Lost',miss:'Both missed'};
+  const cells=Array.from(rows.Key4.mask,(b,i)=>{
+    const prev=rows.Recent.mask[i];
+    const kind=prev==='1'?(b==='1'?'kept':'lost'):(b==='1'?'gain':'miss');
+    counts[kind]++;
+    return '<i class="'+kind+'" data-story="'+(i+1)+'" title="Story '+(i+1)+' · '+labels[kind]+'"></i>';
+  });
+  put('storygrid','<div class="matrix" aria-hidden="true">'+cells.join('')+'</div><div class="legend matrix-labels">'+
+    Object.keys(labels).map(k=>'<span><i class="'+k+'"></i>'+labels[k]+' '+counts[k]+'</span>').join('')+'</div>');
+  inspectStory();
+  if(trained){
+    const clock=run.timing[8192];
+    put('storynote','<strong>Every position · FP32 on RTX 4090</strong>Key4 used '+fmt(rows.Key4.loss,5)+
+      ' bits per byte versus '+fmt(rows.Dense.loss,5)+' for Dense on 32 separate passages. Recent alone used '+
+      fmt(rows.Recent.loss,5)+'.');
+    put('trainedcost',table('Continued readers on 32 prompts of 8K bytes',['Reader','ms','Speed','Peak MiB'],
+      readers.map(a=>[a,fmt(clock[a].ms),fmt(clock[a].speed,2)+'×',fmt(clock[a].mib,0)])));
+  }else{
+    put('storynote','<strong>Last layer at answer queries · FP32</strong>Shift4 moves the four starts by half a node at the same cost. It won '+
+      rows.Shift4.wins+' pairs. The full last layer over Recent states won '+rows.Full.wins+'. Dense reads every layer in full.');
+    put('trainedcost','');
+  }
+}
+function curve(clock){
+  const lengths=[2048,4096,8192,16384,32768];
+  const x=n=>43+82*Math.log2(n/2048), y=v=>206-53*v;
+  let svg='<svg class="chart" viewBox="0 0 404 241" role="img" aria-label="Throughput relative to BF16 FlashAttention by prompt length">'+
+          '<rect x="'+(x(+state.length)-11)+'" y="14" width="22" height="192" rx="5" fill="#e6f2e8"/>';
+  for(const v of [0,1,2,3]){
+    svg+='<line x1="43" x2="371" y1="'+y(v)+'" y2="'+y(v)+'" '+
+        (v===1?'stroke="#445f5e" stroke-dasharray="5 4"':'class="grid"')+'/>'+
+        '<text x="32" y="'+(y(v)+4)+'" text-anchor="end">'+v+'×</text>';
+  }
+  for(const n of lengths)
+    svg+='<text class="'+(n===+state.length?'dark':'')+'" x="'+x(n)+'" y="228" text-anchor="middle">'+n/1024+'K</text>';
+  for(const a of ['Recent','Key4']){
+    const col=a==='Recent'?'#067060':'#a84825';
+    const points=lengths.map(n=>[x(n),y(clock[n][a].speed)]);
+    svg+='<polyline fill="none" stroke="'+col+'" stroke-width="3" points="'+points.map(v=>v.join(',')).join(' ')+'"/>';
+    for(const n of lengths){
+      const r=n===+state.length?6:4, cy=y(clock[n][a].speed);
+      const title='<title>'+a+' · '+n/1024+'K bytes · '+fmt(clock[n][a].speed,3)+'×</title>';
+      const attrs=' fill="'+col+'" stroke="white" stroke-width="1.3"';
+      svg+=a==='Recent'?'<circle cx="'+x(n)+'" cy="'+cy+'" r="'+r+'"'+attrs+'>'+title+'</circle>':
+          '<rect x="'+(x(n)-r)+'" y="'+(cy-r)+'" width="'+2*r+'" height="'+2*r+'"'+attrs+'>'+title+'</rect>';
+    }
+  }
+  return svg+'</svg>';
+}
+function throughput(){
+  const s=state.seed;
+  if(data[244]){
+    const r=data[244][s], clock=r.timing[state.length], speed=clock.Key4.speed;
+    put('speedplot',curve(r.timing));
+    put('timing','<h3>'+thousand(state.length)+' bytes per prompt · BF16</h3>'+
+      table('BF16 speed at selected length',['Reader','ms','Speed','Pool MiB'],
+        readers.map(a=>[a,fmt(clock[a].ms),fmt(clock[a].speed,3)+'×',fmt(clock[a].mib,0)]))+
+      '<div class="hint"><strong>Key4 ran at '+fmt(speed,3)+'× Dense throughput.</strong>Searching costs '+
+      pct(clock.Key4.ms/clock.Recent.ms-1)+' extra time over Recent at this length.</div>');
+    put('precision','BF16 stores keys, values and means. Ranking, comparisons and corrections use FP32. '+
+      r.paths.map(thousand).join(' of ')+' checked parent and leaf pairs matched an independent calculation on the same BF16 states. '+
+      'Changing precision flipped '+r.flips+' individual Key4 spelling preferences versus FP32. The paths can still change.');
+  }else{
+    put('speedplot',pending('F244'));put('timing','');put('precision','BF16 checks require F244.');
+  }
+  if(!data[240]||!data[244]){put('quality',pending(!data[240]?'F240':'F244'));return}
+  const fp=data[240][s],bf=data[244][s];
+  put('quality',table('All-position quality on initial weights',['Reader','FP32<br>wins','FP32<br>loss','BF16<br>wins','BF16<br>loss'],
+    readers.map(a=>[a,fp.readers[a].wins,fmt(fp.readers[a].loss,5),bf.readers[a].wins,fmt(bf.readers[a].loss,5)]))+
+    '<p class="note">Key4 cost '+fmt(bf.readers.Key4.loss-bf.readers.Dense.loss,5)+
+    ' extra bits per byte versus BF16 Dense. F240 measured '+fmt(fp.timing[8192].Key4.speed,2)+
+    '× FP32 Dense throughput. Moving to F244 changed kernels and graph capture as well as precision.</p>');
+}
+function gates(){
+  const s=state.seed;
+  if(data[239]){
+    const f=data[239][s];
+    put('fidelity','On 192 prefixes from the blocked long-gap probe, <a href="#f239">F239</a> measured divergence of '+
+      fmt(f.Base,5)+' bits with Recent, '+fmt(f.Key4,5)+' with Key4 and '+fmt(f.Shift4,5)+
+      ' with displaced starts. This checks the full next-byte distribution. It leaves recall at those gaps unresolved.');
+  }else put('fidelity','F239 is needed for the long-gap distribution check.');
+  if(!data[243]){put('gatebars',pending('F243'));return}
+  const arms=data[243][s],chosen=arms[state.gate];
+  const share=([opened,eligible])=>pct(opened/eligible,2);
+  const gain=r=>(r.wins-arms.Base.wins)/(arms.Key4.wins-arms.Base.wins);
+  const fidelity=r=>(arms.Base.js-r.js)/(arms.Base.js-arms.Key4.js);
+  put('gatebars',table('Shares of eligible heads opening four paths',['Reader','Text','Names','Wins /128'],
+    ['Base',state.gate,'Rotate','Key4'].map(a=>[a==='Base'?'Recent':a,share(arms[a].ordinary),share(arms[a].name),arms[a].wins]),state.gate)+
+    '<div class="hint"><strong>'+pct(gain(chosen),0)+' of the net gain in name wins</strong>The gate kept '+
+      pct(fidelity(chosen),0)+' of the improvement in ordinary distribution fidelity. Both shares compare with always opening four paths, relative to Recent.</div>'+
+    '<p class="note">The primary 10% gate kept '+pct(fidelity(arms.Peak),0)+
+    ' of the fidelity improvement against a 50% target. The test computed both options before choosing.</p>');
+}
+function resolution(){
+  if(!data[246]||!data[242]){
+    put('coarse',pending(!data[246]?'F246':'F242'));put('fineprint','');return;
+  }
+  const factor=state.factor, rows=data[246][state.seed][factor], original=data[242][state.seed];
+  const floor=Math.ceil(.8*Math.max(original.Key4.wins,original.Dense.wins));
+  const result=data[246].passed[factor]?'Four paths cleared the criteria.':
+    data[246].rescue.includes(factor)?'Four paths fell short. Searching 32 paths recovered enough wins.':'Both budgets fell short.';
+  put('coarse',table('Work per answer query and head',['Reader','Wins /256','Dots','Padded'],
+    ['Base','Key4','Shift4','Key32','Shift32'].map(a=>[a,rows[a].wins,fmt(rows[a].dots),fmt(rows[a].padded)]))+
+    '<div class="hint"><strong>'+result+'</strong>'+128/Number(factor)+' initial entries per older node. '+
+      'Seed '+state.seed+' needs at least '+floor+' wins. The decision uses both seeds and the controls.</div>'+
+    '<p class="note">At the first query, '+pct(rows.Key4.contact)+' of heads opened a group touching the name, versus '+
+    pct(rows.Shift4.contact)+' after displacement. Wider groups make contact easier by chance.</p>');
+  put('fineprint','At '+factor+'×, a single head exposed all earlier letters as separate keys together at some point in '+
+    rows.Key4.whole+' stories for Key4 and '+rows.Key32.whole+' for Key32. Parts of a name or other heads can still provide clues.');
+}
 function render(){
   drawSample();layerLab();paths();forest();costs();testPanel();baselines();training();
+  transfer();throughput();gates();resolution();
   for(const b of document.querySelectorAll('button[data-set]')){
     b.setAttribute('aria-pressed',String(state[b.dataset.set]===b.dataset.v));
   }
