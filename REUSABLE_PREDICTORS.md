@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F234](llm-fundamentals/00234-forest-window/README.md) · Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately.
-
-[F233](llm-fundamentals/00233-fold-depth/README.md) · Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F229](llm-fundamentals/00229-forest-replay/README.md) · Opening three high-mass nodes cut error by 12.08% and 14.50% versus roots alone but lost to opening recent nodes by 1.68% and 0.74%.
+[F230](llm-fundamentals/00230-forest-frontier/README.md) · Recent kept 113 and 103 far pairs against Dense 106 and 103 at 1.57× prompt speed. Its last layer preserved 115 of 128 first mentions individually.
 
-Measure recent-first tree attention in the full model. Test incremental cache size and the cost of each block retirement.
+Complete matched Fold128 training and cache verification. Check tree transfer against an exact sliding window on the F228 stories.
 
 Open work in `/tmp/ftree-1229`
 
-[F230](llm-fundamentals/00230-forest-frontier/README.md) · [F231](llm-fundamentals/00231-fold-tune/README.md) · [F232](llm-fundamentals/00232-forest-stream/README.md)
+[F231](llm-fundamentals/00231-fold-tune/README.md) · [F232](llm-fundamentals/00232-forest-stream/README.md) · [F233](llm-fundamentals/00233-fold-depth/README.md)
+[F234](llm-fundamentals/00234-forest-window/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

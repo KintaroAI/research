@@ -59,21 +59,6 @@
     ]
   },
   {
-    "id": "forest-frontier",
-    "track": "integration",
-    "title": "Can an immutable tree preserve Fold128 quality by opening recent branches?",
-    "hypothesis": "Compare immutable roots, newest and oldest splits against moving Fold128.",
-    "test": "Compare immutable binary forests against moving Fold128 on shifted 8K text. Hold exact windows and the number of reads fixed for Recent, Old and Fold128.",
-    "prerequisite": "Reproduce Dense scores and text, test immutable blocks and exact partitions.",
-    "stop": "Require both distances on both starts and match Fold128 loss within 0.005.",
-    "cost": "Two frozen 8K readers on a 4090.",
-    "evidence": [
-      "F203",
-      "F217",
-      "F223"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

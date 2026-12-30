@@ -1849,7 +1849,12 @@ retained 59 and 68 far pairs versus 109 and 114 for Dense, with
 zero new wins. Only 28 of 128 far first names fit even the nearest
 extra band as individual entries. Use both gaps and report coverage.
 
-[F230] will compare immutable roots, newest and oldest splits against moving Fold128.
+[F230] **Keep nodes fixed and choose the read boundary.** Opening recent
+children beat equally costly old ones by 0.01588 and 0.01806 bits
+per byte, at 1.57× Dense prompt speed. It recovered 113 and 103
+distant pairs against 83 and 78 for Fold128. The final layer
+could see 115 of 128 first names individually. Check a larger
+exact window before crediting compression.
 
 [F231] will continue Fold128 and Dense on identical story batches for 5,000 updates, scoring late and scattered recall without learning from the probes.
 
