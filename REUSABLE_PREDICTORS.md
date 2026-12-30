@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F413](llm-fundamentals/00413-subword-freshnames/README.md) · Does F407 keep at least 111/116 of new Recent wins and half the older successes, gaining at least five points over Recent?
+
 [F412](llm-fundamentals/00412-subword-packetbeam/README.md) · Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons?
 
 [F411](llm-fundamentals/00411-subword-pairpractice/README.md) · Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest?

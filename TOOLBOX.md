@@ -2655,6 +2655,8 @@ per target than the selected two read via Eight.
 
 [F409] used a 128 by 128 matrix and offset on new queries. It raised first-place retrieval from 11.58% to 19.48% on the unchanged old bank.
 
+[F413] will check the longer fallback on disjoint open stories with a fresh bank and the frozen policy.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4719,7 +4721,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1056 numbered reports**. The 511 recent records include replications,
+As of 2026-12-30 the toolbox links all **1057 numbered reports**. The 512 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4727,7 +4729,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 413 | [F22]–[F412] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 414 | [F22]–[F413] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5306,6 +5308,7 @@ Run `./research check` after editing.
 [F410]: llm-fundamentals/00410-subword-rerank/README.md
 [F411]: llm-fundamentals/00411-subword-pairpractice/README.md
 [F412]: llm-fundamentals/00412-subword-packetbeam/README.md
+[F413]: llm-fundamentals/00413-subword-freshnames/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

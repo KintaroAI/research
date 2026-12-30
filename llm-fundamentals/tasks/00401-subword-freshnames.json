@@ -1,0 +1,93 @@
+{
+  "id": "subword-freshnames",
+  "plan": "llm-fundamentals/tasks/00401-subword-freshnames.md",
+  "plan_sha256": "b10a51ac660a9e1fdafae02e502c460631ad1b791d3c1df088b3927bfb0522aa",
+  "setup": "Draw disjoint eligible F325-style names and fresh fillers from open shards 42 to 45. Test the frozen F407 rule on 192 held-apart pairs.",
+  "claim": "Does F407 keep at least 111/116 of new Recent wins and half the older successes, gaining at least five points over Recent?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify F325, F400 and F407 plus frozen models and source checks."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 216,
+      "reason": "Independent matched edits, equal near, middle and far counts."
+    },
+    {
+      "metric": "errors",
+      "group": "background",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24002,
+      "reason": "Different filler documents and no exact F257 training matches."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F386 choices and F407 primary counts."
+    },
+    {
+      "metric": "errors",
+      "group": "located",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "At least two Located wins in each pilot band."
+    },
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "No change or wins with the identical suffix."
+    },
+    {
+      "metric": "errors",
+      "group": "known",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Known reads the exact full text from the bank."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "policies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check fixed versus live, Force, Hard and Soft."
+    },
+    {
+      "metric": "errors",
+      "group": "visibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check missing and available cues."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check count and interval decision boundaries."
+    }
+  ]
+}

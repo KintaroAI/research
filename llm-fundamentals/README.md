@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 413 experiments listed. [F00409](00409-subword-keymap/README.md). One affine map of new quote keys raised old index retrieval from 11.58% to 19.48% using current training fragments. Full refresh reached 39.38%.
+**State (2026-12-30)** · 414 experiments listed. [F00409](00409-subword-keymap/README.md). One affine map of new quote keys raised old index retrieval from 11.58% to 19.48% using current training fragments. Full refresh reached 39.38%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -587,6 +587,7 @@ pip install torch numpy
 | [00410-subword-rerank](./00410-subword-rerank/) | Planned | Can a second score from each closed packet add five points of passage accuracy and half a point of joint recall over F405? |
 | [00411-subword-pairpractice](./00411-subword-pairpractice/) | Planned | Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest? |
 | [00412-subword-packetbeam](./00412-subword-packetbeam/) | Planned | Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons? |
+| [00413-subword-freshnames](./00413-subword-freshnames/) | Planned | Does F407 keep at least 111/116 of new Recent wins and half the older successes, gaining at least five points over Recent? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-freshnames",
+    "track": "integration",
+    "title": "Does F407 keep at least 111/116 of new Recent wins and half the older successes, gaining at least five points over Recent?",
+    "hypothesis": "Check the longer fallback on disjoint open stories with a fresh bank and the frozen policy.",
+    "test": "Draw disjoint eligible F325-style names and fresh fillers from open shards 42 to 45. Test the frozen F407 rule on 192 held-apart pairs.",
+    "prerequisite": "Require 72 new pairs per distance and 24,002 new filler records. Verify archived probabilities and pilot scores.",
+    "stop": "Retain 111/116 of recent and half the older wins, and gain five points with a positive lower bound. Stop if the panel is too small.",
+    "cost": "CPU setup and verification, shared GPU 1 for inference. No training.",
+    "evidence": [
+      "F325",
+      "F386",
+      "F400",
+      "F407"
+    ]
+  },
+  {
     "id": "subword-packetbeam",
     "track": "integration",
     "title": "Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons?",
