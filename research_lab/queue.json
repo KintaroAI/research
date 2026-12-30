@@ -1,5 +1,19 @@
 [
   {
+    "id": "path-coarse",
+    "track": "integration",
+    "title": "Can Key4 keep paired recall and beat both controls after adding two initial averaging levels?",
+    "hypothesis": "Measure how much initial pooling the same search can survive without moving any question.",
+    "test": "Reproduce Key4, Shift4, Base and Key32 at factor one. Check complete coverage and original key access.",
+    "prerequisite": "Recover F242 decisions at original resolution and verify every disjoint cover and opening cost.",
+    "stop": "Stop on failed setup, failed verification or the GPU budget.",
+    "cost": "Two starts, five resolutions and matched controls on the 4090.",
+    "evidence": [
+      "F236",
+      "F242"
+    ]
+  },
+  {
     "id": "path-combined",
     "track": "integration",
     "title": "Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense?",

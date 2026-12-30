@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 246 experiments listed. [F00242](00242-path-transfer/README.md). Four paths transferred to 256 unfamiliar stories where all earlier name bytes had been pooled in layer four.
+**State (2026-12-29)** · 247 experiments listed. [F00242](00242-path-transfer/README.md). Four paths transferred to 256 unfamiliar stories where all earlier name bytes had been pooled in layer four.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -418,6 +418,7 @@ pip install torch numpy
 | [00243-path-gate](./00243-path-gate/) | Planned | Can a head tell when to search? |
 | [00244-path-precision](./00244-path-precision/) | Planned | Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense? |
 | [00245-path-combined](./00245-path-combined/) | Planned | Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense? |
+| [00246-path-coarse](./00246-path-coarse/) | Planned | Can Key4 keep paired recall and beat both controls after adding two initial averaging levels? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

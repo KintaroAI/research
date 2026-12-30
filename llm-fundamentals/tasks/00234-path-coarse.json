@@ -1,0 +1,77 @@
+{
+  "id": "path-coarse",
+  "plan": "llm-fundamentals/tasks/00234-path-coarse.md",
+  "plan_sha256": "e680cea26610c28ec104afd49d4a82bc1f8b4d170c3473a262a3bfed2431eaa5",
+  "setup": "Reproduce Key4, Shift4, Base and Key32 at factor one. Check complete coverage and original key access.",
+  "claim": "Can Key4 keep paired recall and beat both controls after adding two initial averaging levels?",
+  "input": [
+    {
+      "metric": "max",
+      "group": "restore",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 8192,
+      "reason": "Reproduce all four F242 score arrays at the original resolution."
+    },
+    {
+      "metric": "errors",
+      "group": "wins",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Strict paired preferences match at 1x."
+    },
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1320,
+      "reason": "Each earlier byte belongs to the expected group on all answer queries for every factor."
+    }
+  ],
+  "control": [
+    {
+      "metric": "max",
+      "group": "future",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 50,
+      "reason": "Future edits preserve earlier logits for each policy."
+    },
+    {
+      "metric": "min",
+      "group": "visible",
+      "op": ">=",
+      "limit": 0.001,
+      "min_count": 10,
+      "reason": "Visible edits affect logits."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 320,
+      "reason": "Matched shifted and normal starts give the same path lengths."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "max",
+      "group": "direct",
+      "op": "<=",
+      "limit": 0.001,
+      "min_count": 400,
+      "reason": "Direct FP64 recomputation from raw keys and values on all pilots."
+    },
+    {
+      "metric": "max",
+      "group": "audit",
+      "op": "<=",
+      "limit": 1e-06,
+      "min_count": 1600,
+      "reason": "Independent pilot log likelihood reductions."
+    }
+  ]
+}
