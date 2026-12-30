@@ -36,8 +36,9 @@ def reads(pred,ids,pos):
     slot=pos//16
     marks=take(ok,pos)
     pieces=take(ok.reshape(len(ok),-1,16),slot).all(1)
-    return dict(token=ok.mean(),whole=ok.all(1).mean(),piece=pieces.mean(),noun=marks.mean(),
-                by_slot=[marks[slot==j].mean() for j in range(ids.shape[1]//16)])
+    return dict(token=float(ok.mean()),whole=float(ok.all(1).mean()),
+                piece=float(pieces.mean()),noun=float(marks.mean()),
+                by_slot=[float(marks[slot==j].mean()) for j in range(ids.shape[1]//16)])
 
 
 def verdict(table,length,name):
@@ -50,6 +51,7 @@ def verdict(table,length,name):
 
 
 def controls():
+    import json
     prev.controls()
     for group in (2,4):
         x=np.arange(group*group*3).reshape(group,group,3)
@@ -63,5 +65,6 @@ def controls():
         test[0,2]=-1
         test[1,17]=-1
         r=reads(test,target,pos)
+        assert json.loads(json.dumps([r,prev.verdict(.5,.2,.5,.5,6,.2,r['piece'])]))[0]==r
         assert r['piece']==1-2/group and r['noun']==1-1/group
         assert r['by_slot'][0]==1 and r['by_slot'][1]==0
