@@ -191,3 +191,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F408](llm-fundamentals/00408-subword-payload/README.md) · A 96-byte learned root kept 45.65% of the prediction benefit. A literal 95-byte tail kept 85.66%. All 64 IDs fit in about 76 bytes on average with variable-length coding.
 
 * [F409](llm-fundamentals/00409-subword-keymap/README.md) · Pairs of old and new keys from current text let a ridge map recover 59.74% of the decline against the original index. It raised retrieval to 19.48%, still below a full refresh.
+
+* [F410](llm-fundamentals/00410-subword-rerank/README.md) · Scoring child keys on 16 candidates before opening one path raised correct passage from 25.24% to 50.10% and complete answers in place from 5.55% to 10.72%.

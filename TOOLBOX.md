@@ -2505,7 +2505,7 @@ reader. Even shifted training destroyed detail.
 
 [F405] found the first branch to be a major bottleneck in 8,192 stories. Top 16 reached 61.53% coverage, but opening one path returned just 5.55% complete answers in place.
 
-[F410] will test whether adding the strongest child score to each of the first 16 candidates improves exact lookup over F405.
+[F410] rescored 16 candidates by child similarity. Reading one path gave 7,026 complete answers at the right address against 3,638 with only the initial score.
 
 [F412] will test whether F339 grouping can preserve exact returns from F410 on a fixed search budget.
 

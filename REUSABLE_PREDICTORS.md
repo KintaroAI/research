@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F413](llm-fundamentals/00413-subword-freshnames/README.md) · Does F407 keep at least 111/116 of new Recent wins and half the older successes, gaining at least five points over Recent?
-
-[F412](llm-fundamentals/00412-subword-packetbeam/README.md) · Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons?
-
-[F411](llm-fundamentals/00411-subword-pairpractice/README.md) · Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F409](llm-fundamentals/00409-subword-keymap/README.md) · Pairs of old and new keys from current text let a ridge map recover 59.74% of the decline against the original index. It raised retrieval to 19.48%, still below a full refresh.
+[F410](llm-fundamentals/00410-subword-rerank/README.md) · Scoring child keys on 16 candidates before opening one path raised correct passage from 25.24% to 50.10% and complete answers in place from 5.55% to 10.72%.
 
-Test three versions of archived memory. Separate search compatibility, message compatibility and next-token prediction.
+Compare sparse lookup under a budget with chronological grouping and full retrieval. Check retention across three versions.
 
 Open work in `/tmp/tree2-1230`
 
-[F403](llm-fundamentals/00403-subword-generations/README.md) · [F410](llm-fundamentals/00410-subword-rerank/README.md)
+[F403](llm-fundamentals/00403-subword-generations/README.md) · [F411](llm-fundamentals/00411-subword-pairpractice/README.md) · [F412](llm-fundamentals/00412-subword-packetbeam/README.md)
+[F413](llm-fundamentals/00413-subword-freshnames/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
