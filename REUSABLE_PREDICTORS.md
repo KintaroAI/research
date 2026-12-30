@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F364](llm-fundamentals/00364-subword-reencode/README.md) · Does recovering text and re-encoding it restore the search behavior of the original child keys?
+
 [F363](llm-fundamentals/00363-subword-homographs/README.md) · Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

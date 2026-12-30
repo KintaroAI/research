@@ -1,0 +1,61 @@
+{
+  "id": "subword-reencode",
+  "plan": "llm-fundamentals/tasks/00352-subword-reencode.md",
+  "plan_sha256": "2725d28f7196920fa2a410dcddd39c143cd42b5e13811237cc61386e6e7d7475",
+  "setup": "Require F361 search ranks and geometry to replay, frozen readback and deterministic complete and damaged controls.",
+  "claim": "Does recovering text and re-encoding it restore the search behavior of the original child keys?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Verify stored inputs, bank order and queries"
+    },
+    {
+      "metric": "errors",
+      "group": "controls",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind original addresses and rankings"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "writer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Test intact writes through the full message"
+    },
+    {
+      "metric": "errors",
+      "group": "pooling",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49152,
+      "reason": "Verify the category test and recovered pieces"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check thresholds, subsets and damaged records"
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check isolated gradients for source and misplaced targets"
+    }
+  ]
+}

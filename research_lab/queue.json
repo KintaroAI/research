@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-reencode",
+    "track": "integration",
+    "title": "Does recovering text and re-encoding it restore the search behavior of the original child keys?",
+    "hypothesis": "Compare re-encoding and direct distillation against the original average child key.",
+    "test": "Require F361 search ranks and geometry to replay, frozen readback and deterministic complete and damaged controls.",
+    "prerequisite": "Reproduce F361 and the two search controls.",
+    "stop": "Recover 80% of the measured gap and match original keys on intact passages.",
+    "cost": "Two small projection fits with frozen writers, intervention and search checks.",
+    "evidence": [
+      "F361",
+      "F356"
+    ]
+  },
+  {
     "id": "subword-homographs",
     "track": "integration",
     "title": "Can Paired keys group two meanings of a noun across different passages without shared content stems, and does a second masked read help?",
