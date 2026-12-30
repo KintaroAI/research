@@ -2225,6 +2225,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F335] will test a multi-step prediction target through the deep tree and compare the price of storing both children.
 
+[F343] will trade precision for more independently recoverable messages over 256 subwords at fixed bytes.
+
 ### Reading messages after the writer changes
 
 [Study](SUBWORD_STUDY.md#reading-messages-after-the-writer-changes) · Reading a message, reusing an old edit and preserving the search coordinates are separate tests.

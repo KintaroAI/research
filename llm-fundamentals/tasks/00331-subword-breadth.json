@@ -1,0 +1,101 @@
+{
+  "id": "subword-breadth",
+  "plan": "llm-fundamentals/tasks/00331-subword-breadth.md",
+  "plan_sha256": "88767a0b121afc7ae26dd083ca8286c92717677f72b2d8d5a3626cf7da76b323",
+  "setup": "Fixed 1,024-byte layouts with both F324 trees and F266 scalar packing. Test 512 contiguous IDs by grouping only if the primary passes.",
+  "claim": "Can two eight-bit 128-ID messages exceed one 256-ID FP16 root by ten points at 90% or better?",
+  "input": [
+    {
+      "group": "streams",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F257 open source streams."
+    },
+    {
+      "group": "packing",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Verify F266 packing code."
+    },
+    {
+      "group": "writers",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind F324 saved packets and model hashes."
+    },
+    {
+      "group": "unique",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Distinct nonoverlapping passages at each length."
+    },
+    {
+      "group": "common",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Eligible tokens inside top 100 at both lengths."
+    },
+    {
+      "group": "remaining",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 30000,
+      "reason": "Eligible tokens outside top 100 at both lengths."
+    }
+  ],
+  "control": [
+    {
+      "group": "reference",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "F324 packet and choice replay for both readers."
+    },
+    {
+      "group": "donor",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Changed bytes and donor answers in each layout."
+    },
+    {
+      "group": "halves",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Left half matches F324 and right half continues the same source."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "bits",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Independent pack and unpack for every precision."
+    },
+    {
+      "group": "budget",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Exact byte counts for each layout and model."
+    }
+  ]
+}
