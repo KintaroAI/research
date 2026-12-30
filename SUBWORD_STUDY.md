@@ -77,3 +77,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F281](llm-fundamentals/00281-subword-matched/README.md) · The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis.
 
 * [F283](llm-fundamentals/00283-subword-bridge/README.md) · Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%.
+
+* [F288](llm-fundamentals/00288-subword-edits/README.md) · Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout.

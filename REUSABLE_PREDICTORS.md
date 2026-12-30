@@ -12,24 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F291](llm-fundamentals/00291-subword-dictionary/README.md) · Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes?
-
-[F290](llm-fundamentals/00290-subword-neighbors/README.md) · Does a projected Synopsis key reliably find another expression for the same animal family across stories and positions?
-
-[F289](llm-fundamentals/00289-subword-preserve/README.md) · Does restoring active examples while fitting synopsis search preserve both existing and newly written packets?
-
-[F288](llm-fundamentals/00288-subword-edits/README.md) · Can a transferable additive edit replace one noun in an eight-ID packet without disturbing any other ID?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F283](llm-fundamentals/00283-subword-bridge/README.md) · Fitting a projection to synopses raised hard pair search from 50.10% to 59.67%. Next got 53.03%. Trigrams still scored 61.04%.
+[F288](llm-fundamentals/00288-subword-edits/README.md) · Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout.
 
-F284 is fitting both writer and search key after matching the F276 batch arithmetic. Check old root readback. Track F279/280 and queued F282/285/287.
+Check other tokens for systematic regressions after recursive training. Finish F279 and F280 and follow their byte and context checks.
 
 Open work in `/tmp/subtree-1230`
 
 [F279](llm-fundamentals/00279-subword-depth/README.md) · [F280](llm-fundamentals/00280-subword-trits/README.md) · [F282](llm-fundamentals/00282-subword-repair/README.md)
 [F284](llm-fundamentals/00284-subword-adapt/README.md) · [F285](llm-fundamentals/00285-subword-handoff/README.md) · [F286](llm-fundamentals/00286-subword-keyrate/README.md)
-[F287](llm-fundamentals/00287-subword-context/README.md)
+[F287](llm-fundamentals/00287-subword-context/README.md) · [F289](llm-fundamentals/00289-subword-preserve/README.md) · [F290](llm-fundamentals/00290-subword-neighbors/README.md)
+[F291](llm-fundamentals/00291-subword-dictionary/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

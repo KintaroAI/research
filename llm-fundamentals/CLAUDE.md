@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00283 · Synopsis keys improved hard matching from 50.10% to 59.67% versus 53.03% from continuations. Trigrams reached 61.04%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00288 · The F259 readers edited every same-position noun in 2,560 examples. No analogies transferred. Both F263 readers missed Kate throughout. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -354,6 +354,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F281](00281-subword-matched/README.md) provides the same 64-ID passages with two different 16-ID queries.
 
 [F283](00283-subword-bridge/README.md) compares a shared matching function trained on different views of a passage.
+
+[F288](00288-subword-edits/README.md) tests literal sentence editing against displaced, unrelated and analogous directions.
 
 ## Build & Test Commands
 

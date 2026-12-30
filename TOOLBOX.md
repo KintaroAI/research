@@ -2228,7 +2228,10 @@ It found 59.67% of close rivals and opened the right text intact
 
 [F287] will score real future tokens conditioned on text restored from single roots.
 
-[F288] will test whether changing an isolated detail can transfer between packets.
+[F288] **Edit a frozen packet.** Add a paired difference from other
+sentences and demand exact readback including the other seven words.
+F259 transferred all same-position edits. Moving positions nearly
+eliminated the effect. F263 lost Kate on every example before editing.
 
 [F289] will test whether reconstructing current examples while learning search protects previous messages.
 
