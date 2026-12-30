@@ -25,7 +25,12 @@ most medium answers. [F226](llm-fundamentals/00226-bridge-blend/README.md)
 kept most medium answers with a 10% full-read share, recovering
 only two and one of 128 far pairs.
 
-**Next** · Run `./lab queue fold-placement`. Move [F223](llm-fundamentals/00223-fold-front/README.md)
+**Under discussion** · [An append-only tree with a learning reader](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader).
+Keep completed summaries and children unchanged. Decide whether to
+store keys and values or latent vectors that the reader projects
+when needed. No new run is authorized.
+
+**Pending comparison** · See `./lab queue fold-placement`. Move [F223](llm-fundamentals/00223-fold-front/README.md)
 Front64 and Fold128 to [F217](llm-fundamentals/00217-prompt-shift/README.md)
 late inputs. Keep the original TinyStories `data01.json` available
 alongside the F146 streams. Check shifted Dense, both gaps, paired losses and

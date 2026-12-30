@@ -162,6 +162,100 @@ locate the error. Keep these failed combinations in the test.
 
 [Explore the study and original attention reads](/home/user/data/research/2026-12-29-search/index.html)
 
+## An append-only tree with a learning reader
+
+**Design proposal · 29 December 2026.** Write each completed summary
+once. Let the Transformer keep learning how to find and interpret it.
+The old record stays available even if a later reader would describe
+the same experience differently.
+
+### What happens on arrival
+
+Keep a recent window exact, including the unfinished block. Once a
+complete 128-token block leaves that window, append it as a leaf.
+Keep its original tokens, positions and the representations needed
+for later reads. Merge the two newest roots whenever they cover the
+same number of blocks. Create a parent with links to both children.
+Only the list of active roots changes. All earlier nodes survive.
+
+```text
+Older blocks, oldest first       Active roots
+7 blocks                         [ABCD] [EF] [G]
+8 blocks, after H arrives        [ABCD] [EF] [GH]
+                                 [ABCD] [EFGH]
+                                 [ABCDEFGH]
+9 blocks                         [ABCDEFGH] [I]
+```
+
+The eighth block creates three parents. The ninth creates none.
+No subtree needs rebalancing. A first version could concatenate
+the two children's 128 ordered vectors each and average adjacent
+pairs, producing 128 vectors for the new parent. Keep equal summaries
+at [separate addresses](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice).
+
+This combines two earlier ideas. [F203](llm-fundamentals/00203-attention-idle/README.md#matched-causal-history)
+merged equal ranges in [streaming replay](llm-fundamentals/dev/attention_idle.py#L91)
+with 16 entries per root and recorded Dense keys and values.
+[Fold128](llm-fundamentals/00223-fold-front/README.md) assigns 128
+groups to each age band relative to the current query block. Those
+boundaries move. Here a node always covers the same time interval.
+The number of visible summaries can drop sharply at a merge, so
+check recall just before and after it even with a fixed reader.
+
+### What a query reads
+
+Start with the recent window and the roots. Spend a
+[bounded search budget](ATTENTION_BUDGETS.md#1-expand-one-query-until-the-answer-is-good-enough)
+to replace promising parents with their children, down to exact
+records if needed. Keep unopened siblings. Cover each position
+exactly once, weighting each mean by its group size. A mean can
+hide a rare detail. Measure whether search finds the right leaf
+separately from whether the reader uses it correctly.
+
+For fixed block size, width and merge cost, appending a block takes
+O(1) amortized merges and O(log n) in the worst case. Retaining
+originals and all nodes takes O(n) storage. Scoring the roots and
+opening a fixed number of nodes per level across the whole forest
+allows O(log n) work per query. An exhaustive read costs O(n).
+Count the cost of fetching and projecting stored vectors too.
+
+### What stays frozen
+
+| Part | Starting policy | Remaining risk |
+|---|---|---|
+| Completed record | Store the interval, child links, summary and writer version. Detach it from later gradient updates. | Preserving the bytes cannot recover information lost at write time. |
+| Writer | Start with a fixed averaging rule. A learned writer could later change slowly or use [versioned snapshots](#reading-old-memories-after-the-model-changes). | Even a fixed rule can receive changing hidden states. |
+| Reader | Learn from predictions made using saved records. Compare saved keys and values with saved latent vectors projected by the current reader. | Reprojection costs work and the reader may still misunderstand the old latent space. |
+
+A later writer could add a parent over compatible old children or
+create an alternative description during idle time. Keep the original
+and record which writer produced each view. A new interpretation may
+use only evidence available at the time it is read.
+
+### How much of this is RAG?
+
+The overlap is retrieval from memory outside the learned weights.
+[Original RAG](https://arxiv.org/abs/2005.11401) retrieves passages
+from a document index for generation. [RAPTOR](https://arxiv.org/abs/2401.18059)
+clusters text and retrieves from a tree of recursive summaries.
+[Memorizing Transformers](https://arxiv.org/pdf/2203.08913) retrieve
+earlier keys and values inside attention and discuss how old records
+can become stale as training continues.
+
+Our proposed tree groups a model's own history by time. Reading
+the same compressed history for every query is hierarchical attention.
+Choosing which details to reopen adds retrieval. The research question
+is whether an updating reader can still **find and use a specific old
+event** without rebuilding the archive.
+
+For example, suppose the record says “Lily hid the key.” After more
+training, compare normal search, a supplied address for the same
+frozen record, and the original text at that address. Change Lily
+to Lucy in a matched record and require the answer to follow both
+versions. If giving the address rescues the answer, investigate
+routing. If only the original text helps, compare the old and current
+readers on the same vector to distinguish drift from a poor write.
+
 ## Reading old memories after the model changes
 
 **Future idea, 29 December 2026.** Each summary is a message from one

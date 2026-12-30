@@ -1900,6 +1900,8 @@ Idle service moved 33.75% of foreground arithmetic and required 1.72×
 peak storage. With overload 14 packets still needed service. Both
 starts had lower late error without exceptional-key refinement.
 One archived dense read matched the original answer.
+The [append-only memory proposal](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader)
+extends this to a changing reader. F203 used fixed attention traces.
 
 [F205] **Separate candidate survival from slot allocation.**
 QueryPool solved 64/64 clustered distractor pairs versus zero with

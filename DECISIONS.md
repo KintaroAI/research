@@ -1848,3 +1848,12 @@ showed lower far spelling costs even when the full reader saw the opposite earli
 
 **29 December 2026.** [F214](llm-fundamentals/00214-bridge-long/README.md)
 passed the primary medium check at lower ordinary loss and higher training speed than Dense. Most of the medium result survived removing remote summaries. Recheck any proposed long-memory gain at distances beyond every exact layer and on a later prompt.
+
+## Preserve completed records in the proposed memory tree
+
+**29 December 2026.** In the [append-only design](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader),
+keep a summary unchanged once written. New parents retain links to
+their children. This lets us ask whether a later reader can use the
+same evidence. Revisiting the storage policy would require checking
+old details, order and retrieval after any rewrite. The design is
+under discussion.

@@ -1134,3 +1134,11 @@ gained distant details but lost most medium answers when the last layer was open
 **Partial answer · 29 December 2026.** A fixed probability mixture failed
 [F226](llm-fundamentals/00226-bridge-blend/README.md). Test a budget
 that the model has seen in training before pursuing a learned gate.
+
+## Can a changing reader still use an immutable record?
+
+**29 December 2026 · Proposal.** In the [append-only tree](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader),
+compare old keys and values with old latent vectors projected at read
+time. Give the reader the correct address as a control. Compare the
+original reader and the updated reader on the identical record, and
+check access across a merge separately from changes due to learning.

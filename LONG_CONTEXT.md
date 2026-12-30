@@ -92,6 +92,10 @@ than an end-to-end model speedup.
 
 ## Learned summaries
 
+The [append-only tree proposal](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader)
+keeps each completed summary and its children while the reader learns.
+It combines chronological grouping with [query-dependent retrieval](LEARNED_SUMMARIES.md#how-much-of-this-is-rag).
+
 [Can a memory become a language?](LEARNED_SUMMARIES.md) describes
 an encoder and decoder for a sequence of visual or text latents.
 Test memory, communication and reuse of symbols separately.
