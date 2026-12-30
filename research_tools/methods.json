@@ -1988,7 +1988,7 @@
     ],
     "inputs": "One causal head after its Q and K transforms. Provide [time,3,width] QKV or the prepared F157 NumPy pack. GPU only for initial capture.",
     "outputs": "Full and estimated attention rows, total variation, weighted value error, exact remote retrieval, routing probes and summary counts.",
-    "evidence": "F178 reproduced 8,192 native head outputs within 0.000003 and exported two complete 8,192 by 8,192 matrices. F179 On report row 32, sharing just the path for 32 bytes retained more than half the RMS gain over recency with one or eight subgroups. F182 The progressive selector reached dense output within 8e-15 on 8192 reads. At 64/248 leaves relative error was below 10% on both report starts. F183 Fitting an allocator to six visible signals cut relative output error by 0.70% and 2.34% against equal sharing. F203 Idle work reached the same final answer as immediate maintenance with 33.75% less foreground arithmetic. F205 Query-based allocation retained all 64 synthetic distractor pairs against zero for fixed allocation. F206 An online balance paid for decision probes, fine reads and optional dense fallbacks without borrowing from future questions. F207 Key grouping reduced P95 error on both starts. F208 Allocating groups within a query cut relative RMS 3.52% and 3.38% against Time8 and 3.85% and 4.17% against shuffled allocation. F209 Two projected directions reduced late pooled error by 3.05% and 3.10% versus Time16. F211 Calibrated static width reduced loss by 0.0040 and 0.0067 bits/byte against Time8.",
+    "evidence": "F178 reproduced 8,192 native head outputs within 0.000003 and exported two complete 8,192 by 8,192 matrices. F179 On report row 32, sharing just the path for 32 bytes retained more than half the RMS gain over recency with one or eight subgroups. F182 The progressive selector reached dense output within 8e-15 on 8192 reads. At 64/248 leaves relative error was below 10% on both report starts. F183 Fitting an allocator to six visible signals cut relative output error by 0.70% and 2.34% against equal sharing. F203 Idle work reached the same final answer as immediate maintenance with 33.75% less foreground arithmetic. F205 Query-based allocation retained all 64 synthetic distractor pairs against zero for fixed allocation. F206 An online balance paid for decision probes, fine reads and optional dense fallbacks without borrowing from future questions. F207 Key grouping reduced P95 error on both starts. F208 Allocating groups within a query cut relative RMS 3.52% and 3.38% against Time8 and 3.85% and 4.17% against shuffled allocation. F209 Two projected directions reduced late pooled error by 3.05% and 3.10% versus Time16. F211 Calibrated static width reduced loss by 0.0040 and 0.0067 bits/byte against Time8. F229 Measure a large merge twice on the same query. Reopening three high-mass branches beat roots and displaced openings.",
     "limits": "Recorded queries assume original dense histories. Replay does not propagate approximation errors or create queries for new text. F175 tests four layers together.",
     "negative": {
       "F178": "Lag still hit 74–75% of peak blocks but more than doubled value-output error. Block hits alone are insufficient.",
@@ -2001,7 +2001,8 @@
       "F207": "Chronological means won on both visible and overall late error despite a synthetic success.",
       "F208": "The lead over width alone was 0.63% and 0.60% after the common search. Both starts missed the 1% attribution threshold against width and key score alone.",
       "F209": "Moment2 had 26.79% and 25.02% higher error than Time128 at comparable arithmetic. Even Time32 gave lower error.",
-      "F211": "The early-layer rule missed both times. Tuned and Static cleared the specified gain only on the second start. Both were slower than Full."
+      "F211": "The early-layer rule missed both times. Tuned and Static cleared the specified gain only on the second start. Both were slower than Full.",
+      "F229": "Mass priority used 40.91% more key dots than Fold128 and lost to recent-first overall. Layer three differed. No prediction claim."
     },
     "code": [
       "llm-fundamentals/dev/attention_replay.py:rows",
@@ -2034,11 +2035,13 @@
       "llm-fundamentals/dev/attention_moments_study.py",
       "llm-fundamentals/dev/attention_moments_verify.py",
       "llm-fundamentals/dev/menu_transfer.py",
-      "llm-fundamentals/dev/audit211.py"
+      "llm-fundamentals/dev/audit211.py",
+      "llm-fundamentals/dev/forest_replay.py",
+      "llm-fundamentals/dev/audit229.py"
     ],
     "related": {
       "causal-block-summaries-and-crossed-channels": "Check a promising policy in all layers after replay."
     },
-    "next": "Keep head-specific width and randomized controls. Require a per-start language gain beyond the cost of the tiled retrieval."
+    "next": "Test cheaper recent-first opening inside the full model and check layer differences on new queries."
   }
 }

@@ -1921,7 +1921,11 @@ One archived dense read matched the original answer.
 The [append-only memory proposal](LEARNED_SUMMARIES.md#an-append-only-tree-with-a-learning-reader)
 extends this to a changing reader. F203 used fixed attention traces.
 
-[F229] will compare immutable roots with budgeted branch openings in saved attention traces.
+[F229] **Check whether selection beats a simple read order.** A large merge
+increased error 20.85% and 29.72% on the same queries. Opening three
+branches by mass helped against closed roots, but recent-first still
+won overall on both starts. The third layer favored mass. These are
+recorded head outputs, before the rest of the network responds.
 
 [F205] **Separate candidate survival from slot allocation.**
 QueryPool solved 64/64 clustered distractor pairs versus zero with

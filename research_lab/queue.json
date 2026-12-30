@@ -45,21 +45,6 @@
     ]
   },
   {
-    "id": "forest-replay",
-    "track": "integration",
-    "title": "Can opening high-mass branches beat matched choices after binary carries?",
-    "hypothesis": "Compare immutable roots with budgeted branch openings in saved attention traces.",
-    "test": "Compare immutable binary trees, query-based reopening, matched branch controls and Fold128 on causal F178 traces.",
-    "prerequisite": "Qualify the exhaustive reconstruction and check prefix invariance.",
-    "stop": "Stop on failed controls or verification mismatch.",
-    "cost": "Two archived F178 traces, CPU only.",
-    "evidence": [
-      "F178",
-      "F203",
-      "F223"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

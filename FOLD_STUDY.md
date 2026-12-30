@@ -29,3 +29,5 @@ is for later.
 * [F227](llm-fundamentals/00227-fold-placement/README.md) · Fold128 kept 122 and 118 medium pairs and 83 and 78 far pairs at 1.26× Dense prompt speed. Front64 saved 22 and 31 more far pairs than Fold64 at equal slots.
 
 * [F228](llm-fundamentals/00228-fold-scatter/README.md) · Fresh far pairs fell from 109 and 114 for Dense to 59 and 68 for Fold128. Both stayed above 120 medium pairs.
+
+* [F229](llm-fundamentals/00229-forest-replay/README.md) · Opening three high-mass nodes cut error by 12.08% and 14.50% versus roots alone but lost to opening recent nodes by 1.68% and 0.74%.

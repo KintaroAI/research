@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 233 experiments listed. [F00228](00228-fold-scatter/README.md). Fresh stories exposed a much larger loss of names beyond the most detailed band.
+**State (2026-12-29)** · 233 experiments listed. [F00229](00229-forest-replay/README.md). In recorded attention, recent-first beat mass priority overall. Layer three was an exception.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -401,7 +401,7 @@ pip install torch numpy
 | [00226-bridge-blend](./00226-bridge-blend/) | Negative on recovery | A 10% full-read share preserved 121 and 119 medium answers, recovering only 2 and 1 far pairs. Even the swapped control lowered correct far cost. |
 | [00227-fold-placement](./00227-fold-placement/) | Negative for distant names | Fold128 kept 122 and 118 medium pairs and 83 and 78 far pairs at 1.26× Dense prompt speed. Front64 saved 22 and 31 more far pairs than Fold64 at equal slots. |
 | [00228-fold-scatter](./00228-fold-scatter/) | Negative for far recall | Fresh far pairs fell from 109 and 114 for Dense to 59 and 68 for Fold128. Both stayed above 120 medium pairs. |
-| [00229-forest-replay](./00229-forest-replay/) | Planned | Can opening high-mass branches beat matched choices after binary carries? |
+| [00229-forest-replay](./00229-forest-replay/) | Negative for mass priority | Opening three high-mass nodes cut error by 12.08% and 14.50% versus roots alone but lost to opening recent nodes by 1.68% and 0.74%. |
 | [00230-forest-frontier](./00230-forest-frontier/) | Planned | Can an immutable tree preserve Fold128 quality by opening recent branches? |
 | [00231-fold-tune](./00231-fold-tune/) | Planned | Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction? |
 | [00232-forest-stream](./00232-forest-stream/) | Planned | Can Recent stream with one merge per retired block and only the active K/V pages? |
