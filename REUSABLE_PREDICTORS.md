@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F366](llm-fundamentals/00366-subword-distance/README.md) · Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F359](llm-fundamentals/00359-subword-ordering/README.md) · Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar.
 

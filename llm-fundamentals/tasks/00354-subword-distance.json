@@ -1,0 +1,61 @@
+{
+  "id": "subword-distance",
+  "plan": "llm-fundamentals/tasks/00354-subword-distance.md",
+  "plan_sha256": "42f1908d5af5dd8acbd0d3abe4aa6dc05071e0865ba8044d4e5823b31585e6b3",
+  "setup": "Reproduce F354 and F359 Split before changing the spacing of the four visible fragments. Verify unchanged recovery targets.",
+  "claim": "Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "checkpoint",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Recover the original weights, validation and prior forecasts"
+    },
+    {
+      "metric": "errors",
+      "group": "examples",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Check unique starting offsets and all subwords for document boundaries"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "placements",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check both spacings and balanced mixed windows"
+    },
+    {
+      "metric": "errors",
+      "group": "arms",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check zero and nonzero updates and moving teacher"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Reproduce F359 order measurements"
+    },
+    {
+      "metric": "errors",
+      "group": "cases",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Enforce the recognition and retention decisions"
+    }
+  ]
+}

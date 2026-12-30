@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-distance",
+    "track": "integration",
+    "title": "Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records?",
+    "hypothesis": "Train with hidden intervals and test both local and nonlocal fragment order.",
+    "test": "Reproduce F354 and F359 Split before changing the spacing of the four visible fragments. Verify unchanged recovery targets.",
+    "prerequisite": "Reproduce the F354 Split and F359 controls. Verify gap and boundary exclusions.",
+    "stop": "Reach 10% exact across gaps, beat the matched control and preserve adjacent order and copying.",
+    "cost": "Three continuations of 8192 updates with five held-out distance panels.",
+    "evidence": [
+      "F359",
+      "F354"
+    ]
+  },
+  {
     "id": "subword-prekeys",
     "track": "integration",
     "title": "Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption?",
