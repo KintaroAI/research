@@ -57,6 +57,8 @@ def home(root):
     <p class="sub">Open text only. The tokenizer has 10,000 entries. One subword
     can be a complete word, part of a word or punctuation. Each separate page
     contains its own examples. No model or web connection is required.</p>'''
+    if (root/'checks.zip').is_file():
+        body+='<p><a href="checks.zip" download>Source hashes and audit logs</a> · <a href="experiments.tsv" download>Experiment table</a> · <a href="SHA256SUMS">File checksums</a></p>'
     css='''.block{display:block;color:var(--ink);text-decoration:none}
     .block h2{color:var(--green);margin-top:.8rem}
     .block p{margin:0}.block:hover{border-color:var(--green)}

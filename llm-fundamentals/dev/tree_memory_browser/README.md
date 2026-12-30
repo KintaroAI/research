@@ -178,3 +178,23 @@ is the only one used to judge the experiment.
 ../venv/bin/python -B distances.py "$D" "$P/distances.html"
 NODE_PATH="$HOME/node_modules" node qa-distances.js "$P/distances.html"
 ```
+
+## Verify tagged code and make the offline package
+
+Run after the tests and audits above. Pass the root of the CPU recheck
+logs, which can contain several disjoint batches. The numbers in the TSV
+determine the required checks. Use the last included ID as LAST for a
+continuous finished series. Omit the final flag for a partial guide.
+
+```sh
+../venv/bin/python -B package_guide.py "$D" "$CHECK_LOGS" "$P" "$P.zip" --through "$LAST"
+(cd "$P" && sha256sum -c SHA256SUMS)
+```
+
+This compares the code hashes in each setup with the Git objects at the
+corresponding tag. It checks the registered plan and specification, current
+Makefile and report, the recorded result digest and the recheck status.
+The resulting checks.zip includes those source hashes and the test and
+audit logs. The outer package includes all the pages and the TSV. Open
+index.html after unpacking. The data, models and Python environment
+remain separate.
