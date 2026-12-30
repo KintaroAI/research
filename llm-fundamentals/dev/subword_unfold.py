@@ -37,7 +37,13 @@ def inputs(f257,f263,f285,f297):
 @torch.no_grad()
 def capture(model,a,keys,f285):
     p = a['p'].copy()
-    original,stored = reader.send(model,p,16)
+    original,internal = reader.send(model,p,16)
+    # The 64-ID batch groups 128 children together. F285's event
+    # keys used 32-row calls, so store the children with that geometry.
+    stored = reader.send(model,p.reshape(-1,16),16)[0]
+    x,y = (role.vectors(b) for b in (stored,internal))
+    c = np.sum(x*y,axis=1)/(np.linalg.norm(x,axis=1)*np.linalg.norm(y,axis=1))
+    print('16-ID vs 64-ID batching',int(np.any(stored!=internal,axis=1).sum()),c.min(),c.mean())
     np.testing.assert_array_equal(keys['p'],original)
     p.fill(0)
     # Only the saved bytes reach the expansion and the retyped passage.
