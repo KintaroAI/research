@@ -2229,7 +2229,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F346] trained across a four-bit bottleneck on 64-ID messages. Recovery reached 98.78% vs 92.04% in the clean pair. The pair practicing unpredictable IDs reached 99.70% and 276 intact 256-ID passages, versus zero with matched FP16 practice. The complete record still costs 1,024 bytes against 448 packed.
 
-[F357] will Fit three-bit 128-ID messages and compare two smaller-than-raw roots against four shallower packets.
+[F357] trained 128-ID messages directly at three bits. Readback improved by 50.44 points but reached only 76.04% in 384 bytes. Four bits reached 84.53% in 512 bytes. All 512 records were distinct and none were intact.
 
 [F367] will test whether four 64-ID messages beat two 128-ID messages at equal cost on matching data.
 

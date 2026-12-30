@@ -107,3 +107,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F368](llm-fundamentals/00368-subword-attachments/README.md) · When both meanings appeared in both texts, Paired got 245/256 aligned and 7/256 reversed. The text was intact. Supplying a separate key per named actor gave 81.25%.
 
 * [F371](llm-fundamentals/00371-subword-longpieces/README.md) · The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate.
+
+* [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · A pair of 128-ID messages recovered 76.04% in 384 bytes versus 25.59% without precision training. No 128-ID span was intact. Lossless Huffman averaged 291.04 bytes per passage.

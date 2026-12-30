@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 374 experiments listed. [F00371](00371-subword-longpieces/README.md). On 32-ID pieces, using the original directional heads gave 5.21% directly, 34.30% when reopening the children and 56.23% when re-encoding the text.
+**State (2026-12-30)** · 374 experiments listed. [F00357](00357-subword-bitdepth/README.md). Training on three-bit 128-ID roots raised readback from 25.59% to 76.04% at 384 bytes for 256 IDs. Four bits at 512 bytes gave 84.53%. No full record returned.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -531,7 +531,7 @@ pip install torch numpy
 | [00354-subword-relative](./00354-subword-relative/) | Positive | Separate past and future projections raised independent direction accuracy from 56.14% to 86.93%. Joint assignment reached 92.14%, versus 52.97% using the wrong visible passage. |
 | [00355-subword-hidden](./00355-subword-hidden/) | Negative | The reader’s hidden state yielded better voters. A 0.5% memory share saved 0.000893 bits per ID, well below the threshold. |
 | [00356-subword-carriage](./00356-subword-carriage/) | Positive | The mean key of four reopened pieces retained .4935 noun purity, 62.50% related words and 95.20% intact edited pieces. Projecting the root got only 45.31% related words. |
-| [00357-subword-bitdepth](./00357-subword-bitdepth/) | Planned | Can training through three bits reach 90% on 256 IDs in 384 bytes with a clear gain over the matched control? |
+| [00357-subword-bitdepth](./00357-subword-bitdepth/) | Negative | A pair of 128-ID messages recovered 76.04% in 384 bytes versus 25.59% without precision training. No 128-ID span was intact. Lossless Huffman averaged 291.04 bytes per passage. |
 | [00358-subword-actions](./00358-subword-actions/) | Positive | The category screen transferred to verbs and adjectives. Subtracting a neutral second read improved one-occurrence accuracy from 23.1% and 20.7% to 37.3% and 47.3%. |
 | [00359-subword-ordering](./00359-subword-ordering/) | Positive | Split got 56.73% of four shuffled fragments in order when touching. With gaps that fell to 6.15%, near the 4.17% chance rate. Student-only scoring was similar. |
 | [00360-subword-longrecall](./00360-subword-longrecall/) | Positive | With 96 missing subwords and 24,576 candidates, combining the tree with rare text matches found 24.09% in four. Rare text alone found 25.20% and cost less. |

@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F371](llm-fundamentals/00371-subword-longpieces/README.md) · The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate.
+[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · A pair of 128-ID messages recovered 76.04% in 384 bytes versus 25.59% without precision training. No 128-ID span was intact. Lossless Huffman averaged 291.04 bytes per passage.
 
-Compare training at both levels to child-only and parent-only. Check gap transfer and delayed retrieval on the open panels.
+Compare shorter spans at fixed bytes, and test shared forecasting across two levels. Distinguish useful prediction from almost complete copying.
 
 Open work in `/tmp/tree2-1230`
 
-[F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md)
-[F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md) · [F372](llm-fundamentals/00372-subword-binding/README.md)
-[F373](llm-fundamentals/00373-subword-scales/README.md)
+[F362](llm-fundamentals/00362-subword-separate/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md) · [F367](llm-fundamentals/00367-subword-shortbits/README.md)
+[F370](llm-fundamentals/00370-subword-offset/README.md) · [F372](llm-fundamentals/00372-subword-binding/README.md) · [F373](llm-fundamentals/00373-subword-scales/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
