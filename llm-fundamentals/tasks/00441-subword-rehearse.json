@@ -1,0 +1,101 @@
+{
+  "id": "subword-rehearse",
+  "plan": "llm-fundamentals/tasks/00441-subword-rehearse.md",
+  "plan_sha256": "ae81c6413cae8810ecc60d01ec379ae46f32222f969678a7cde2b7750dfb6199",
+  "setup": "Practice one, two, four or alternating one and four messages on the F449 listener. Match all targets and gradient operations, changing only the loss mask.",
+  "claim": "A listener can learn to use four messages and keep its single-message competence.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Keep the F449 reports, earlier repeats and matched donors."
+    },
+    {
+      "metric": "errors",
+      "group": "candidates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1751626,
+      "reason": "Exclude blank-line crossings, held words and any eight-ID evaluation prefix."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1048576,
+      "reason": "Sample identical F440 listener windows with 48 earlier IDs for all arms."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Preserve the pilot forecasts while extending context separately for qualification."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 56,
+      "reason": "Check all seven original layouts for four writers on both panels."
+    },
+    {
+      "metric": "errors",
+      "group": "language",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce the earlier full-text control and both Early repeat controls."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify an update under each mask and zero gradient through unused messages."
+    },
+    {
+      "metric": "errors",
+      "group": "immutable",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Keep both frozen language models and the two learned writers unchanged."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1024,
+      "reason": "Check exactly one selected context for every training example."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify prediction of the first target cannot use its own ID."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check thresholds and paired outcomes on synthetic cases."
+    }
+  ]
+}

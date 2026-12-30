@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 453 experiments listed. [F00449](00449-subword-chain/README.md). Four independently read messages cost more than one despite helping repeats unique to the earliest blocks. Three native embedding means plus 16 recent literals beat 22 literal positions.
+**State (2026-12-30)** · 454 experiments listed. [F00449](00449-subword-chain/README.md). Four independently read messages cost more than one despite helping repeats unique to the earliest blocks. Three native embedding means plus 16 recent literals beat 22 literal positions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -627,6 +627,7 @@ pip install torch numpy
 | [00450-recsa-near](./00450-recsa-near/) | Hard missed, blend retained, advantage uncertain | Relative blending retained 90% of each stronger view across all four settings. Its 4K gain over averaging was five combined pairs [−2, 12]. The primary hard rule missed at 16K. |
 | [00451-subword-runs](./00451-subword-runs/) | Planned | Can online maintenance preserve static predictive savings, coverage and missing-source protection? |
 | [00452-recsa-unseen](./00452-recsa-unseen/) | Planned | Do relative weights keep both kinds of recall on different stories and interruptions? |
+| [00453-subword-rehearse](./00453-subword-rehearse/) | Planned | A listener can learn to use four messages and keep its single-message competence. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

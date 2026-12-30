@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F453](llm-fundamentals/00453-subword-rehearse/README.md) · A listener can learn to use four messages and keep its single-message competence.
+
 [F452](llm-fundamentals/00452-recsa-unseen/README.md) · Do relative weights keep both kinds of recall on different stories and interruptions?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

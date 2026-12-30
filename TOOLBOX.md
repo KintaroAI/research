@@ -2626,6 +2626,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F453] will vary how many messages contribute gradients under the same compute while testing short and longer reading.
+
 [F449] found a failure when concatenating four F440 messages. Joint cost .2126 and .3254 extra bits over one despite saving .8500 and 1.0610 on rare early repeats over two. Keeping the last 16 IDs literal and appending them to three older MeanB messages saved .03949 and .02646 bits over 22 recent raw IDs.
 
 [F440] used two trainable causal blocks and a positional projection to summarize 15 IDs plus a separate final literal. A second frozen language model with fresh adapters saved .1988 and .2028 bits over a recency-weighted mean. Joint restored 87.39% and 89.51% in order. Predict saved .0123 and .0111 more bits but lost about 30 points of ordered readback. The 514-byte message saved reader positions at a cost in bytes.
@@ -4802,7 +4804,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1096 numbered reports**. The 551 recent records include replications,
+As of 2026-12-30 the toolbox links all **1097 numbered reports**. The 552 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4810,7 +4812,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 453 | [F22]–[F452] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 454 | [F22]–[F453] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5429,6 +5431,7 @@ Run `./research check` after editing.
 [F450]: llm-fundamentals/00450-recsa-near/README.md
 [F451]: llm-fundamentals/00451-subword-runs/README.md
 [F452]: llm-fundamentals/00452-recsa-unseen/README.md
+[F453]: llm-fundamentals/00453-subword-rehearse/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
