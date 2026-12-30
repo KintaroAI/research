@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00390 · The short-fragment specialist recovered 881 of 3,840 exact eight-piece orders. On the mixed writer adding parent scores fixed 172 and broke 209. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00389 · At unannounced gaps of 0, 32 and 96, checking two candidates saved .01954, .01402 and .01353 bits in rolling banks. Rebuilds took longer than all reads. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -576,6 +576,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F373](00373-subword-scales/README.md) Use the F354 checkpoint and the four-piece shuffles from F359 and F371. Check all assignment paths and replay early and fresh reads on identical text.
 
 [F390](00390-subword-reassemble/README.md) Recompute all directed joins, including 1,680 possible parent transitions per story. Verify all 40,320 permutations and the displaced-parent control.
+
+[F389](00389-subword-streambank/README.md) Rebuild the three isolated rotations after each write wave, verify hidden timing and check paired benefits for every gap.
 
 ## Build & Test Commands
 

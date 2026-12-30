@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 401 experiments listed. [F00390](00390-subword-reassemble/README.md). The short-fragment specialist recovered 881 of 3,840 exact eight-piece orders. On the mixed writer adding parent scores fixed 172 and broke 209.
+**State (2026-12-30)** · 401 experiments listed. [F00389](00389-subword-streambank/README.md). At unannounced gaps of 0, 32 and 96, checking two candidates saved .01954, .01402 and .01353 bits in rolling banks. Rebuilds took longer than all reads.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -563,7 +563,7 @@ pip install torch numpy
 | [00386-subword-confirm](./00386-subword-confirm/) | Passed | Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain. |
 | [00387-subword-sidecue](./00387-subword-sidecue/) | Negative | A clean quote helped repair a continuation. The routed reader got 13.81% exact versus 12.94% for denoising. It fixed 2,771 and damaged 1,745 original answers. |
 | [00388-subword-transferread](./00388-subword-transferread/) | Passed transfer | Changing the frozen writer from copying to hidden prediction raised touching order from 37.34% to 61.22%. Split reached 68.91% touching but 9.71% with gaps. |
-| [00389-subword-streambank](./00389-subword-streambank/) | Planned | Does Two save at least 0.010 bits per new subword with missing harm below 0.005 at every gap? |
+| [00389-subword-streambank](./00389-subword-streambank/) | Passed | With ongoing writes and hidden distances, Two saved .01954, .01402 and .01353 bits at gaps 0, 32 and 96. Rebuilding the learned indexes cost more than all queries and reads. |
 | [00390-subword-reassemble](./00390-subword-reassemble/) | Negative | The short specialist sorted 22.94% of eight touching pieces exactly. A two-level writer got 15.18% using child forecasts and 14.22% after adding candidate parents. |
 | [00391-subword-hedge](./00391-subword-hedge/) | Passed | When a passage was accepted, averaging its predictions with recent text kept 99.00% and 97.20% of savings. Abstaining on the rest limited the extra reader positions to under 1.7%. |
 | [00392-subword-donor](./00392-subword-donor/) | Passed | Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain. |

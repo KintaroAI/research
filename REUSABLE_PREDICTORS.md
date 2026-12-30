@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F390](llm-fundamentals/00390-subword-reassemble/README.md) · The short specialist sorted 22.94% of eight touching pieces exactly. A two-level writer got 15.18% using child forecasts and 14.22% after adding candidate parents.
+[F389](llm-fundamentals/00389-subword-streambank/README.md) · With ongoing writes and hidden distances, Two saved .01954, .01402 and .01353 bits at gaps 0, 32 and 96. Rebuilding the learned indexes cost more than all queries and reads.
 
-Test the value of inferred order in a real reader, then compare relevance and time-based reopening for exact names.
+Check two-view prediction under hidden gaps. Separate locating a meaningful passage from recovering an exact answer on edited text.
 
 Open work in `/tmp/tree2-1230`
 
-[F389](llm-fundamentals/00389-subword-streambank/README.md) · [F393](llm-fundamentals/00393-subword-repairloss/README.md) · [F394](llm-fundamentals/00394-subword-gaptransfer/README.md)
-[F395](llm-fundamentals/00395-subword-streammix/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F397](llm-fundamentals/00397-subword-unitread/README.md)
-[F398](llm-fundamentals/00398-subword-twinroots/README.md) · [F399](llm-fundamentals/00399-subword-ordercost/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
+[F393](llm-fundamentals/00393-subword-repairloss/README.md) · [F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md)
+[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · [F397](llm-fundamentals/00397-subword-unitread/README.md) · [F398](llm-fundamentals/00398-subword-twinroots/README.md)
+[F399](llm-fundamentals/00399-subword-ordercost/README.md) · [F400](llm-fundamentals/00400-subword-backtrack/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
