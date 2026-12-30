@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F406](llm-fundamentals/00406-subword-keydrift/README.md) · Does preserving the old reading format keep the original search keys useful after learning?
+
 [F405](llm-fundamentals/00405-subword-bankread/README.md) · Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

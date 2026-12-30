@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 406 experiments listed. [F00398](00398-subword-twinroots/README.md). At 192 bytes, two roots raised exact answers in the right location from 12.24% to 21.31%. The exact six-ID prefix control reached 99.97%.
+**State (2026-12-30)** · 407 experiments listed. [F00398](00398-subword-twinroots/README.md). At 192 bytes, two roots raised exact answers in the right location from 12.24% to 21.31%. The exact six-ID prefix control reached 99.97%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -580,6 +580,7 @@ pip install torch numpy
 | [00403-subword-generations](./00403-subword-generations/) | Planned | Will practicing only the most recent format preserve three generations of messages and direct ordering at both resolutions? |
 | [00404-subword-protected](./00404-subword-protected/) | Planned | Does fixed Tree Soft Walk preserve 111 near wins and regain 23 previous older wins with a clear five-point net gain over Recent? |
 | [00405-subword-bankread](./00405-subword-bankread/) | Planned | Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories? |
+| [00406-subword-keydrift](./00406-subword-keydrift/) | Planned | Does preserving the old reading format keep the original search keys useful after learning? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

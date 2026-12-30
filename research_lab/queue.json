@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-keydrift",
+    "track": "integration",
+    "title": "Does preserving the old reading format keep the original search keys useful after learning?",
+    "hypothesis": "Test current quotes against original keys, same-version keys and keys refreshed only from old roots.",
+    "test": "Query the same two full 1,024-record banks with new quote keys, crossing the writer and projection versions and rebuilding keys from old roots.",
+    "prerequisite": "Recover all four readers and qualify the original bank.",
+    "stop": "Practice keys stay within five points of the initial and current versions with paired bounds and at least 20 percent top one.",
+    "cost": "Frozen models and two full scans of 1,024 candidates per method.",
+    "evidence": [
+      "F354",
+      "F361",
+      "F364",
+      "F373",
+      "F396"
+    ]
+  },
+  {
     "id": "subword-bankread",
     "track": "integration",
     "title": "Does Hybrid keep a quarter of the requested halves in the top 16 and recover a tenth of available whole answers across 8,192 stories?",

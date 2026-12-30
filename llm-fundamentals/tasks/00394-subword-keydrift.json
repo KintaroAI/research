@@ -1,0 +1,77 @@
+{
+  "id": "subword-keydrift",
+  "plan": "llm-fundamentals/tasks/00394-subword-keydrift.md",
+  "plan_sha256": "d1a812d7cdad54b9303b232365ea60939c275b653072d4845f4df29c2f96a674",
+  "setup": "Query the same two full 1,024-record banks with new quote keys, crossing the writer and projection versions and rebuilding keys from old roots.",
+  "claim": "Does preserving the old reading format keep the original search keys useful after learning?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Match the F257 report stream, F354 Split roots and F396 sources."
+    },
+    {
+      "metric": "errors",
+      "group": "versions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match checkpoints, saved root bytes, decoded IDs and F396 exact reads."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "quotes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Individual quotes and full-record children must agree without surrounding text."
+    },
+    {
+      "metric": "errors",
+      "group": "refresh",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1920,
+      "reason": "Practice old reads which preserve text must reproduce fresh keys exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "fixed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Fixed and Split must share a tree and child messages."
+    },
+    {
+      "metric": "errors",
+      "group": "initial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Split needs 20% top one, 15% per bank, 10% per position and no more than 1% after cycling keys."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "ranking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Test known ranks, ties, duplicate quotes and candidate bank isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Exercise pass, point miss, interval miss and low opportunity decisions."
+    }
+  ]
+}
