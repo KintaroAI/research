@@ -33,32 +33,43 @@ def inputs(data,cache):
     setup = load(src/'setup.json')
     for key,value in cfg.items():
         assert value==setup[key]
-    m = base.net.fresh(paths[314])
-    m.load_state_dict(torch.load(paths[332]/'Paired.pt',map_location='cpu',weights_only=True))
-    m.eval().requires_grad_(False)
+    with torch.cuda.device(1):
+        assert '3090' in torch.cuda.get_device_name()
+        m = base.net.fresh(paths[314])
+        m.load_state_dict(torch.load(paths[332]/'Paired.pt',map_location='cpu',weights_only=True))
+        m.eval().requires_grad_(False)
     lm.eval().requires_grad_(False)
     frozen = base.state(m)
     assert frozen == load(paths[361]/'setup.json')['frozen']
     count = lambda z:sum(a.numel() for a in z.parameters())
     record = bind(paths[257],SPEC,CODE)
     record.update(archives=audit.PINS,writer=frozen,reader=cfg['frozen'][0],
+                  writer_device=torch.cuda.get_device_name(1),
                   parameters={k:count(v) for k,v in dict(reader=lm,tree=m.tree,key=m.key,
                               checkpoint=m).items()})
     return record,paths,previous,packet,lm,m,letters
 
 
-def projection(m,x):
-    """Reproduce F353's FP16 key from a 16-ID packet or direct 64-ID parent."""
+def projection(m,x,children=False):
+    """Use F361's original batch sizes, keeping children before any parent exchange."""
     parts = []
-    for i in range(0,len(x),2048):
-        wire = base.reader.send(m.tree,x[i:i+2048],16)[0]
-        parts.append(m.key(base.gpu(base.values(wire))).half().cpu().numpy())
+    with torch.cuda.device(next(m.parameters()).device):
+        for i in range(0,len(x),2048):
+            root,child = base.reader.send(m.tree,x[i:i+2048],16)
+            wire = child if children else root
+            parts.append(m.key(base.gpu(base.values(wire))).half().cpu().numpy())
     return np.vstack(parts)
 
 
 def projected(m,x):
     assert x.shape[1] in (64,96)
-    a = projection(m,x.reshape(-1,16)).reshape(len(x),-1,128)
+    # The parent lookup in F361 computed four 16-ID pieces in parallel per row.
+    # A query uses six independent excerpt calls, as in F361's standalone queries.
+    if x.shape[1]==64:
+        a = projection(m,x,children=True)
+    else:
+        a = projection(m,x.reshape(-1,16))
+    a = a.reshape(len(x),-1,128)
     return dict(pieces=a,mean=index.pool(a))
 
 
@@ -165,10 +176,10 @@ def select(plan,m,lm,stored,records,letters,questions,pilot=False):
     return selections,trace,times
 
 
-def compare_archive(m,paths,previous):
+def transfer(m,paths,previous,flat=False):
     x = previous['windows'][previous['arrival'].ravel()[512:1536],:64].copy()
-    original = projected(m,x)['pieces']
-    q = original.reshape(-1,128)
+    q = projection(m,x.reshape(-1,16))
+    original = q.reshape(-1,4,128) if flat else projected(m,x)['pieces']
     mean = original.mean(1,dtype='f8')
     direct = projection(m,x)
     src = paths[361]
@@ -179,15 +190,21 @@ def compare_archive(m,paths,previous):
     stats = {}
     for name,(new,ref) in examples.items():
         cosine = (index.unit(new)*index.unit(ref)).sum(1)
-        assert cosine.min()>=.999, (name,cosine.min())
         stats[name] = dict(minimum=float(cosine.min()),changed=int((ref!=new).any(1).sum()))
     top = index.scan(mean,q)[:,0]
     archived = probe.archived_first(key['ids'],1024)
     assert archived.shape==top.shape==(4096,)
     stats['agreement'] = int((archived==top).sum())
-    assert stats['agreement']>=.99*4096
     stats['hits'] = int((top==np.arange(4096)//4).sum())
-    print('Original F361 bank',stats,flush=True)
+    print('F361 bank',torch.cuda.get_device_name(next(m.parameters()).device),
+          'flat' if flat else 'original',stats,flush=True)
+    return stats
+
+
+def compare_archive(m,paths,previous):
+    stats = transfer(m,paths,previous)
+    assert all(stats[key]['minimum']>=.999 for key in ('query','mean','direct'))
+    assert stats['agreement']>=.99*4096
     return stats
 
 
@@ -279,10 +296,19 @@ def check_equal(a,b):
 
 @torch.no_grad()
 def main(mode,out,data,cache):
-    assert mode in ('preflight','run','verify')
+    assert mode in ('preflight','run','verify','diagnose')
     torch.set_float32_matmul_precision('highest')
-    torch.cuda.set_per_process_memory_fraction(.30)
+    for device in (0,1):
+        torch.cuda.set_per_process_memory_fraction(.30,device)
     cfg,paths,previous,packet,lm,m,letters = inputs(data,cache)
+    if mode=='diagnose':
+        # Reconstruct the first failed transfer check and isolate the batch-size effect.
+        # This diagnostic never scores the F360 report and cannot admit a run.
+        for device in (0,1):
+            m.to(device)
+            for flat in (True,False):
+                transfer(m,paths,previous,flat)
+        return
     out.mkdir(parents=True,exist_ok=True)
     if mode=='preflight':
         return preflight(out,cfg,paths,previous,packet,lm,m,letters)
