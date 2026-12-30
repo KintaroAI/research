@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F429](llm-fundamentals/00429-recsa-scale/README.md) · Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F423](llm-fundamentals/00423-recsa-kernel/README.md) · F415 frozen keys. Median 1K prefill fell from 82.82 to 7.07 ms. Dense took 3.00. Both 32K timings favored Dense. No long accuracy measurement.
 

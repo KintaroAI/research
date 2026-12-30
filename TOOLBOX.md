@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F429] will check whether the near tie at 32K becomes a speed advantage at 128K and 256K.
+
 [F427] will force earlier or recent branches to open alongside the best scoring candidates.
 
 [F423] fused the walk and reduced prefill from 82.82 to 7.07 ms at 1,024. Dense took 3.00 ms. The gap narrowed to about 7% at 32,768, where Dense still won twice.
@@ -4754,7 +4756,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1072 numbered reports**. The 527 recent records include replications,
+As of 2026-12-30 the toolbox links all **1073 numbered reports**. The 528 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4762,7 +4764,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 429 | [F22]–[F428] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 430 | [F22]–[F429] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5357,6 +5359,7 @@ Run `./research check` after editing.
 [F426]: llm-fundamentals/00426-subword-indexbatch/README.md
 [F427]: llm-fundamentals/00427-recsa-local/README.md
 [F428]: llm-fundamentals/00428-subword-peer/README.md
+[F429]: llm-fundamentals/00429-recsa-scale/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,0 +1,61 @@
+{
+  "id": "recsa-scale",
+  "plan": "llm-fundamentals/tasks/00417-recsa-scale.md",
+  "plan_sha256": "b39bd570f77ec509d50afefadc43f5fd3e04d67456ba24b03345ca248d5334f7",
+  "setup": "Repeat the F423 prefill comparison through 262,144 tokens with no changes to either reader or tree.",
+  "claim": "Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check F415, F423 and the report stream."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Recover the 1K edit predictions from F423 and exact dense expansion on short prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "long",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check selected paths and outputs at representative real queries."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "lengths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Account for the full input length on both readers."
+    },
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Exclude warmup and verify measurement order."
+    },
+    {
+      "metric": "errors",
+      "group": "rule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test crossing and inconclusive outcomes."
+    }
+  ]
+}

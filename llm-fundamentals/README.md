@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 429 experiments listed. [F00423](00423-recsa-kernel/README.md). The fused prefill walk was over 11× faster than gather at 1K, changing five paired outcomes. At 32K it still took 52.9 ms against 49.5 with Dense.
+**State (2026-12-30)** · 430 experiments listed. [F00423](00423-recsa-kernel/README.md). The fused prefill walk was over 11× faster than gather at 1K, changing five paired outcomes. At 32K it still took 52.9 ms against 49.5 with Dense.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -603,6 +603,7 @@ pip install torch numpy
 | [00426-subword-indexbatch](./00426-subword-indexbatch/) | Planned | Can batching preserve all Grouped predictions at a quarter of construction time and half of total time? |
 | [00427-recsa-local](./00427-recsa-local/) | Planned | Can opening the latest four branches per level save .02 bits over score-only search while retaining 95% of its name wins? |
 | [00428-subword-peer](./00428-subword-peer/) | Planned | A new adapter can use a peer language model’s summary with little loss relative to the recipient’s own. |
+| [00429-recsa-scale](./00429-recsa-scale/) | Planned | Does sparse prefill overtake FlashAttention by at least 10% at 131,072 and 262,144 positions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
