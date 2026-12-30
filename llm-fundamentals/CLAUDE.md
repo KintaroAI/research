@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00441 · Learned lookup solved 26/128 interrupted pairs at 4K versus one freely, six with weighted word counts and 55 with a supplied address. It lost eight intact wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00444 · A balanced content index used 18.83% of the full scan comparisons at 16K. It recovered 32 correct groups and 12 paired answers versus 42 and 17 for scanning. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -672,6 +672,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F439](00439-subword-timefold/README.md) Add both unit keys in FP64, store their sum in FP16 and keep its magnitude for the final dot product. Test changes to ranking separately from rebuilding the hierarchy.
 
 [F441](00441-recsa-locate/README.md) Train a locator from masked repetitions and open one group in the ordinary tree. Count both the hits that help and the intact stories hurt by unrelated retrieval.
+
+[F444](00444-recsa-index/README.md) Use a separate content tree for addresses and retain chronological attention for reading. Count construction, scored keys, exact retrieval and strict wins separately.
 
 ## Build & Test Commands
 

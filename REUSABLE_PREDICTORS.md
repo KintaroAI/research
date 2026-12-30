@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F445](llm-fundamentals/00445-recsa-reread/README.md) · Does reading retrieved words again rescue paired predictions that failed with direct access?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F441](llm-fundamentals/00441-recsa-locate/README.md) · Learned retrieval raised interrupted wins from 1 to 26 at 4K and from 1 to 17 at 16K. It cost eight and five intact stories. Even correct first addresses still failed often.
+[F444](llm-fundamentals/00444-recsa-index/README.md) · The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten.
 
-Compare bounded address search in F444 and longer training in F435. Check whether the reader can use retrieved text more reliably.
+Check F445 rereading on the identical F441 addresses. Test explicit resumption training if longer natural text in F435 misses.
 
 Open work in `/tmp/recsa-1230`
 
 [F435](llm-fundamentals/00435-recsa-length/README.md) · [F440](llm-fundamentals/00440-subword-courier/README.md) · [F442](llm-fundamentals/00442-subword-lifespan/README.md)
-[F443](llm-fundamentals/00443-subword-repfold/README.md) · [F444](llm-fundamentals/00444-recsa-index/README.md)
+[F443](llm-fundamentals/00443-subword-repfold/README.md) · [F445](llm-fundamentals/00445-recsa-reread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

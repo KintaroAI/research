@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F445] will compare opening one address with reading its surrounding words in a short context.
 
-[F444] will test a search tree over masked name contexts alongside chronological RecSA attention.
+[F444] limited search to eight branches. At 16K that cost 18.83% of the scan comparisons but solved 12/128 interrupted pairs versus 17 with a scan. Shuffle solved ten.
 
 [F441] trained a separate locator on 131,072 masked repetitions. It raised interrupted 4K pairs from 1 to 26/128 versus six with word counts, losing eight intact wins.
 
