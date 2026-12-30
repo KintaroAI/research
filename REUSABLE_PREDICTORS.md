@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F296](llm-fundamentals/00296-subword-prevention/README.md) · Uniform cut vocabulary losses from 813 to 274. Freeze left 144 but cut exact passages to 21.34%. Neither read old leaf packets well.
+[F298](llm-fundamentals/00298-subword-edges/README.md) · Four hard writes and three hard expansions restored 60.20% of subwords, with 2,048 distinct roots and zero exact children.
 
-F314 tests four and eight replacements. F302 checks explicit arguments and roles. F305 checks repeated rewrites, F310 and F312 use the qualified F313 panel.
+F305 tests 16 cycles of reading and saving. F302 and F314 check vocabulary protection. F299 and F310 separate raw adjacency from supervised metadata.
 
 Open work in `/tmp/subtree-1230`
 
-[F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md)
-[F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md)
-[F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md)
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md)
+[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md)
+[F314](llm-fundamentals/00314-subword-dose/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

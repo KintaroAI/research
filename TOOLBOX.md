@@ -2302,7 +2302,10 @@ two locations when fitting a role comparison. The F263 readout got
 97% on an isolated event and 68.97% on a full passage. At unseen
 locations that latter score fell to 50.23%.
 
-[F298] will round every edge to the compact 96-byte format used for roots by F280.
+[F298] **Charge every rounding step.** Under the same root budget
+of 96 bytes per 64 subwords, trained root-only rounding gave
+85.45%, hard writes 70.49% and hard writes and expansions
+60.20%. No exact children emerged from the last path.
 
 [F299] will learn cross-word neighborhoods solely by predicting which span follows a raw text fragment.
 

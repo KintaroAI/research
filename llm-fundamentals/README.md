@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 315 experiments listed. [F00296](00296-subword-prevention/README.md). One random replacement per 64 cut losses from 813 to 274 and raised full passage recovery to 57.08%. Freezing the table left 144 losses but only 21.34% exact.
+**State (2026-12-30)** · 315 experiments listed. [F00298](00298-subword-edges/README.md). At 96 bytes per root, token recovery fell from 85.45% to 70.49% with hard writes and 60.20% with hard expansions too.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -470,7 +470,7 @@ pip install torch numpy
 | [00295-subword-rowrepair](./00295-subword-rowrepair/) | Rollback failed | Restoring the old word table broke 4,348 of the 4,356 correct Mean markers. Restoring only input lengths helped 22 and damaged 68. |
 | [00296-subword-prevention](./00296-subword-prevention/) | Partial protection | Uniform cut vocabulary losses from 813 to 274. Freeze left 144 but cut exact passages to 21.34%. Neither read old leaf packets well. |
 | [00297-subword-roleprobe](./00297-subword-roleprobe/) | Adapted role probe failed | The supervised role probe reached 49.81% on the Synopsis search key, 68.97% on the F263 root and 97.00% on isolated F263 events. |
-| [00298-subword-edges](./00298-subword-edges/) | Planned | Can the same discrete format carry every recursive message with less than five points lost versus rounding only the stored root? |
+| [00298-subword-edges](./00298-subword-edges/) | Hard edges hurt | Four hard writes and three hard expansions restored 60.20% of subwords, with 2,048 distinct roots and zero exact children. |
 | [00299-subword-adjacent](./00299-subword-adjacent/) | Planned | Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata? |
 | [00300-subword-unfold](./00300-subword-unfold/) | Overall failed, held locations improved | Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%. |
 | [00301-subword-retrieve](./00301-subword-retrieve/) | Two-block search failed | Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins. |

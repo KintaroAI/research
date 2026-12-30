@@ -129,3 +129,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F313](llm-fundamentals/00313-subword-filtered/README.md) · Excluding exact matches and resampling found another two matches, then one, then zero. All 768 excerpts qualified for eight-way search.
 
 * [F296](llm-fundamentals/00296-subword-prevention/README.md) · Uniform cut vocabulary losses from 813 to 274. Freeze left 144 but cut exact passages to 21.34%. Neither read old leaf packets well.
+
+* [F298](llm-fundamentals/00298-subword-edges/README.md) · Four hard writes and three hard expansions restored 60.20% of subwords, with 2,048 distinct roots and zero exact children.

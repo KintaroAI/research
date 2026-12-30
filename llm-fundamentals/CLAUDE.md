@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00296 · One random replacement per 64 cut losses from 813 to 274 and raised full passage recovery to 57.08%. Freezing the table left 144 losses but only 21.34% exact. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00298 · At 96 bytes per root, token recovery fell from 85.45% to 70.49% with hard writes and 60.20% with hard expansions too. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -406,6 +406,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F313](00313-subword-filtered/README.md) qualifies a wider lexical panel before F310 inference by rechecking replacements.
 
 [F296](00296-subword-prevention/README.md) tests copying a random ID versus freezing text rows during recursive training.
+
+[F298](00298-subword-edges/README.md) varies which edges transmit hard codes at fixed root storage.
 
 ## Build & Test Commands
 
