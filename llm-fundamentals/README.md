@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 450 experiments listed. [F00440](00440-subword-courier/README.md). A learned writer improved continuation in another language model after fitting an interface. Adding reconstruction bought about 30 points of ordered readback for .011 to .012 extra bits per target.
+**State (2026-12-30)** · 451 experiments listed. [F00448](00448-recsa-accept/README.md). Recent suffix likelihood restored 85 intact wins but cut interrupted 4K wins from 60 to 16. Equal blending reached 82 and 48.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -622,8 +622,9 @@ pip install torch numpy
 | [00445-recsa-reread](./00445-recsa-reread/) | Copy missed retention, neighbors helped | Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention. |
 | [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
 | [00447-subword-padfold](./00447-subword-padfold/) | Planned | Does the long-gap prediction result keep the missing-source guard with identical full batch shapes? |
-| [00448-recsa-accept](./00448-recsa-accept/) | Planned | Can a causal blend recover interrupted pairs while protecting intact predictions? |
+| [00448-recsa-accept](./00448-recsa-accept/) | Both blending goals missed | The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend. |
 | [00449-subword-chain](./00449-subword-chain/) | Planned | Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries. |
+| [00450-recsa-near](./00450-recsa-near/) | Planned | Does comparing near and remote relevance outperform fixed trust in retrieved text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-near",
+    "track": "integration",
+    "title": "Does comparing near and remote relevance outperform fixed trust in retrieved text?",
+    "hypothesis": "Use the same locator on near and distant candidates to decide whether reading retrieved text is warranted.",
+    "test": "Add near mentions to the frozen F441 search. Select one of the two F445 views by the best match in the two ranges.",
+    "prerequisite": "Verify F441 exact rankings, both answer edits and isolated near candidate views.",
+    "stop": "Require retention in each placement and compare against fixed interpolation and matched displaced choices.",
+    "cost": "Shared GPU 0. New recent embeddings only. No training.",
+    "evidence": [
+      "F441",
+      "F445",
+      "F448"
+    ]
+  },
+  {
     "id": "subword-chain",
     "track": "integration",
     "title": "Appending earlier summaries gives more useful continuation evidence than the latest summary, literal positions or recent-weighted summaries.",
@@ -13,20 +28,6 @@
       "F428",
       "F430",
       "F348"
-    ]
-  },
-  {
-    "id": "recsa-accept",
-    "track": "integration",
-    "title": "Can a causal blend recover interrupted pairs while protecting intact predictions?",
-    "hypothesis": "Check whether recent and retrieved views can be mixed safely using their fit to observed words.",
-    "test": "Ask how well each view explains 32 observed tokens and combine full vocabulary predictions from recent and retrieved contexts.",
-    "prerequisite": "Require F445 parity and exact suffix alignment.",
-    "stop": "Retain 90% of the strong view in both settings and test adaptive advantage over equal and shifted gates.",
-    "cost": "Frozen GPU 0, all 512 pairs. No learning.",
-    "evidence": [
-      "F441",
-      "F445"
     ]
   },
   {

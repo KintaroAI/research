@@ -1,0 +1,61 @@
+{
+  "id": "recsa-near",
+  "plan": "llm-fundamentals/tasks/00438-recsa-near.md",
+  "plan_sha256": "4bdbc88a82ba7782169f506351e692c0a3351445f61e5358b0a2364dff6f31e3",
+  "setup": "Add near mentions to the frozen F441 search. Select one of the two F445 views by the best match in the two ranges.",
+  "claim": "Does comparing near and remote relevance outperform fixed trust in retrieved text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify checkpoints, reference forecasts, edits and controls."
+    },
+    {
+      "metric": "errors",
+      "group": "masking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check both edits and all hidden tokens are isolated."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "rank",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover the complete F441 ranking and boundary."
+    },
+    {
+      "metric": "errors",
+      "group": "suffix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check chronology and exact views."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify ties, empty and extreme decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify the required placement trade and comparisons."
+    }
+  ]
+}
