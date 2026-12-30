@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F412](llm-fundamentals/00412-subword-packetbeam/README.md) · Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons?
+
 [F411](llm-fundamentals/00411-subword-pairpractice/README.md) · Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

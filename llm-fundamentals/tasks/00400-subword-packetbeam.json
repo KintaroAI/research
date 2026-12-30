@@ -1,0 +1,85 @@
+{
+  "id": "subword-packetbeam",
+  "plan": "llm-fundamentals/tasks/00400-subword-packetbeam.md",
+  "plan_sha256": "c6f479485e7bb0c40cf90392e55664fb45ff9c7fd50cb369ded746404179503a",
+  "setup": "Replace the first scan by a balanced index, grouped versus arrival order at widths 4, 16 and 64, then use the same child projections and one real answer path.",
+  "claim": "Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons?",
+  "input": [
+    {
+      "group": "archives",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verified original inputs."
+    },
+    {
+      "group": "pilot",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Pilot stories."
+    },
+    {
+      "group": "report",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Report stories."
+    }
+  ],
+  "control": [
+    {
+      "group": "dense",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Both layouts at full width."
+    },
+    {
+      "group": "damaged",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "F405 pilot recalls."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "index",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "All addresses preserved."
+    },
+    {
+      "group": "cost",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Matched and bounded cost."
+    },
+    {
+      "group": "replay",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "CPU shortlist check."
+    },
+    {
+      "group": "read",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Sparse and full answers agree."
+    }
+  ]
+}

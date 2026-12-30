@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-packetbeam",
+    "track": "integration",
+    "title": "Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons?",
+    "hypothesis": "Test whether F339 grouping can preserve exact returns from F410 on a fixed search budget.",
+    "test": "Replace the first scan by a balanced index, grouped versus arrival order at widths 4, 16 and 64, then use the same child projections and one real answer path.",
+    "prerequisite": "Require verified F410 answers, dense pilot recovery, measured costs and sparse paths.",
+    "stop": "Require half of dense joint accuracy with at most 512 search comparisons and positive lower bounds on both passage and joint over arrival order.",
+    "cost": "GPU 1 with frozen models and no training.",
+    "evidence": [
+      "F339",
+      "F398",
+      "F405",
+      "F410"
+    ]
+  },
+  {
     "id": "subword-pairpractice",
     "track": "integration",
     "title": "Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest?",
