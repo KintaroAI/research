@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F384](llm-fundamentals/00384-subword-switchboard/README.md) · The local score often looked strong on interrupted fragments. Switching lost 1.05 points to the original predictor. The alternative fixed mixture reached 30.22%, against 33.72% told the distance.
+[F386](llm-fundamentals/00386-subword-confirm/README.md) · Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain.
 
-Compare copying and hidden prediction writers under a new reader trained on both distances.
+Keep a two-candidate option and verify it under different interruptions. Check deep lookup and recovery separately.
 
 Open work in `/tmp/tree2-1230`
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F386](llm-fundamentals/00386-subword-confirm/README.md)
-[F387](llm-fundamentals/00387-subword-sidecue/README.md) · [F388](llm-fundamentals/00388-subword-transferread/README.md)
+[F373](llm-fundamentals/00373-subword-scales/README.md) · [F381](llm-fundamentals/00381-subword-traverse/README.md) · [F387](llm-fundamentals/00387-subword-sidecue/README.md)
+[F388](llm-fundamentals/00388-subword-transferread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

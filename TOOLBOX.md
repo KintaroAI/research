@@ -2603,7 +2603,7 @@ per target than the selected two read via Eight.
 
 [F383] checked two passages rather than four before reading one or neither. This saved .01192 bits per ID with a source, against .01272 for four, with 41.92% fewer reader positions.
 
-[F386] will retest two and four reader checks on a new bank against literal retrieval with matched calibration.
+[F386] confirmed that checking two passages instead of four kept 95.21% of the benefit at 41.92% fewer reader positions. Including search, measured time fell 32.95% on the test machine.
 
 [F387] will check whether the supplied quote can repair the neighboring leaf after F381 search.
 

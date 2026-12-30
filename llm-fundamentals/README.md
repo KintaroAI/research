@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 389 experiments listed. [F00384](00384-subword-switchboard/README.md). A threshold on local forecast strength recognized 66.94% of placements. Switching averaged 28.74% exact against 29.79% for always using the local predictor.
+**State (2026-12-30)** · 389 experiments listed. [F00386](00386-subword-confirm/README.md). Two reader checks retained 95.21% of four-check savings using 41.92% fewer positions. The learned tree found 411 more than Rare2, with an uncertain prediction gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -560,7 +560,7 @@ pip install torch numpy
 | [00383-subword-finalists](./00383-subword-finalists/) | Passed | Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%. |
 | [00384-subword-switchboard](./00384-subword-switchboard/) | Negative | The local score often looked strong on interrupted fragments. Switching lost 1.05 points to the original predictor. The alternative fixed mixture reached 30.22%, against 33.72% told the distance. |
 | [00385-subword-fusion](./00385-subword-fusion/) | Negative | Combining literal and learned scores gave 33.07% against 30.73% for literal alone. The interval covered zero. The placement of 16 support words gave 18.75% versus 18.72% for random placements. |
-| [00386-subword-confirm](./00386-subword-confirm/) | Planned | Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories? |
+| [00386-subword-confirm](./00386-subword-confirm/) | Passed | Two checks retained 95.21% of the four-check benefit on 3,840 new stories. The smaller reader budget helped again. The learned search advantage over literal matching remained uncertain. |
 | [00387-subword-sidecue](./00387-subword-sidecue/) | Planned | Can the supplied quote recover more exact continuations than an equally trained denoiser after sparse lookup? |
 | [00388-subword-transferread](./00388-subword-transferread/) | Planned | Predictive practice makes a message more useful for ordering with a different reader. |
 
