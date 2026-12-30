@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F396](llm-fundamentals/00396-subword-stableforecast/README.md) · Can two-level training keep 85% of both old and new whole roots and stay within five points of live forecasts?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F387](llm-fundamentals/00387-subword-sidecue/README.md) · A clean quote helped repair a continuation. The routed reader got 13.81% exact versus 12.94% for denoising. It fixed 2,771 and damaged 1,745 original answers.
+[F373](llm-fundamentals/00373-subword-scales/README.md) · Sharing prediction training across two tree levels raised direct 32-ID ordering from 5.19% to 49.01%. Short accuracy fell from 68.64% to 62.83%. No whole earlier roots survived.
 
-Test text-only and hidden-only correction on the same answers. Check ordering on unknown groupings and replay the two-view rule at three distances.
+Test inferred groupings at two scales. Check whether practice on the old format protects it, and whether the reader can transfer across distances.
 
 Open work in `/tmp/tree2-1230`
 
-[F373](llm-fundamentals/00373-subword-scales/README.md) · [F389](llm-fundamentals/00389-subword-streambank/README.md) · [F390](llm-fundamentals/00390-subword-reassemble/README.md)
-[F393](llm-fundamentals/00393-subword-repairloss/README.md) · [F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md)
+[F389](llm-fundamentals/00389-subword-streambank/README.md) · [F390](llm-fundamentals/00390-subword-reassemble/README.md) · [F393](llm-fundamentals/00393-subword-repairloss/README.md)
+[F394](llm-fundamentals/00394-subword-gaptransfer/README.md) · [F395](llm-fundamentals/00395-subword-streammix/README.md) · [F396](llm-fundamentals/00396-subword-stableforecast/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

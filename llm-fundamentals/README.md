@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 397 experiments listed. [F00387](00387-subword-sidecue/README.md). Using the supplied quote helped recover 13.81% of exact answers versus 12.94% for matched denoising. The lower bound missed the one-point gain.
+**State (2026-12-30)** · 397 experiments listed. [F00373](00373-subword-scales/README.md). One shared forecaster trained at both lengths got 49.01% direct order at 32 and 62.83% at 16. Complete new roots reached 91.85%, earlier writes zero.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -547,7 +547,7 @@ pip install torch numpy
 | [00370-subword-offset](./00370-subword-offset/) | Negative | Training with lexical distractors gave 389 hits against Rare’s 387, costing .00251 extra bits per prediction. Random distractors raised hits to 442, but the gain in prediction was uncertain. |
 | [00371-subword-longpieces](./00371-subword-longpieces/) | Mixed | The 16-ID predictor ordered 56.23% from original children but 34.30% from recovered children. The closed 32-ID parent got 5.21%. Re-encoding kept the original rate. |
 | [00372-subword-binding](./00372-subword-binding/) | Blocked | Two of 4,608 child reads failed the required exact reconstruction. They were one sentence in two orders. No actor training ran. |
-| [00373-subword-scales](./00373-subword-scales/) | Planned | Can one prediction head per direction serve two levels of the tree while retaining accurate copying? |
+| [00373-subword-scales](./00373-subword-scales/) | Passed | Sharing prediction training across two tree levels raised direct 32-ID ordering from 5.19% to 49.01%. Short accuracy fell from 68.64% to 62.83%. No whole earlier roots survived. |
 | [00374-subword-usefulbits](./00374-subword-usefulbits/) | Negative | The best new 824-byte message gave 250 paired wins against 372 with 823 bytes of exact recent text. RandomFour matched all 374 wins in count but needed 2,104 bytes. |
 | [00375-subword-actors](./00375-subword-actors/) | Negative | Matching synthetic pairs let a new readout align all 5,120 actor pairs on two main panels. Choice accuracy reached 81–83%. The required ten-point advantage over controls failed. |
 | [00376-subword-width](./00376-subword-width/) | Inconclusive | Searching 64 branches raised correct shortlists by 10.03 points over a literal lookup. The extra .00088 bits saved per ID remained uncertain. The reader refused 803 correct winners. |

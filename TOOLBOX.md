@@ -2385,7 +2385,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F372] stopped before training. One sentence with a different name corrupted a verb and a preposition in both orders. Actor and noun survival are different controls from whole sentence recovery.
 
-[F373] will train a common student and teacher on both 16- and 32-ID directional tasks while still practicing recursive copying.
+[F373] trained the same two forecasts at child and parent levels. Ordering 32-ID pieces rose from 5.19% to 49.01%, with a 5.81-point loss on shorter pieces.
 
 [F375] learned to align stored child messages from artificial pairs sharing their leading symbol. It got all 5,120 actor matches and 81.25% and 83.01% choices, matching supplied actor slots. A deterministic first-ID read did as well on these panels.
 

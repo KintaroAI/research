@@ -153,3 +153,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F392](llm-fundamentals/00392-subword-donor/README.md) · Tree Soft saved .01876 bits per subword when present, .00385 more than literal retrieval. Swapping the same winners among questions cost .00561. Rotating the two halves preserved most of the gain.
 
 * [F387](llm-fundamentals/00387-subword-sidecue/README.md) · A clean quote helped repair a continuation. The routed reader got 13.81% exact versus 12.94% for denoising. It fixed 2,771 and damaged 1,745 original answers.
+
+* [F373](llm-fundamentals/00373-subword-scales/README.md) · Sharing prediction training across two tree levels raised direct 32-ID ordering from 5.19% to 49.01%. Short accuracy fell from 68.64% to 62.83%. No whole earlier roots survived.
