@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F423](llm-fundamentals/00423-recsa-kernel/README.md) · Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense?
+
 [F422](llm-fundamentals/00422-subword-openquota/README.md) · Can four candidates per writing date recover 80% of the original-date gain from a full rebuild while protecting intermediate hits?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-kernel",
+    "track": "integration",
+    "title": "Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense?",
+    "hypothesis": "Time fused descent including summary construction against full attention across lengths.",
+    "test": "Implement a fused chronological walk for the frozen F415 model, check its decisions and compare prefill through final hidden states with FlashAttention.",
+    "prerequisite": "Require path, score, checkpoint, causality and timing controls.",
+    "stop": "Double gather throughput at 1K without changing over five paired wins or .005 bits and test FlashAttention crossover separately.",
+    "cost": "Two prefill passes on one RTX 3090.",
+    "evidence": [
+      "F415",
+      "F248"
+    ]
+  },
+  {
     "id": "subword-openquota",
     "track": "integration",
     "title": "Can four candidates per writing date recover 80% of the original-date gain from a full rebuild while protecting intermediate hits?",

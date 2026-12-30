@@ -1,0 +1,69 @@
+{
+  "id": "recsa-kernel",
+  "plan": "llm-fundamentals/tasks/00411-recsa-kernel.md",
+  "plan_sha256": "c85635869b9f02ff044780ee6922c678224e2c318b6032724c9ac4457c8c0bf4",
+  "setup": "Implement a fused chronological walk for the frozen F415 model, check its decisions and compare prefill through final hidden states with FlashAttention.",
+  "claim": "Can a fused recursive walk double 1K reference throughput with at most five changed name outcomes, and when does it beat Dense?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "checkpoints",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify F415 and F258 sources, pooler state and text."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "short",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match single-head outputs against fully open dense attention."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Corrupt a suffix and destroy planted evidence."
+    },
+    {
+      "metric": "errors",
+      "group": "trace",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify every selected parent against recursive descent including equal keys and partial prefixes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paths",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Compare non-tied random and real keys over the tested depths."
+    },
+    {
+      "metric": "errors",
+      "group": "timer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check measured forwards and exclude warmup."
+    },
+    {
+      "metric": "errors",
+      "group": "boundary",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test drift and speed thresholds."
+    }
+  ]
+}
