@@ -2325,6 +2325,8 @@ A positive PMI table scored 27.86% against 26.30% for Adjacent.
 The gap includes zero. Counts used 80,000 bytes per excerpt.
 Knowing the relevant position raised count accuracy to 65.89%.
 
+[F326] will compare shared symbol identities with projection and word counts on unfamiliar excerpts.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -2478,6 +2480,8 @@ copier with two selected blocks got 146. Providing the clue
 location gave 414. Even exact text at the selected locations
 got just 149. Two recent exact blocks cost 0.141 fewer bits
 per target than the selected two read via Eight.
+
+[F325] will test selective retrieval while protecting recent exact tokens.
 
 ### Offline attention replay
 
@@ -4543,7 +4547,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **968 numbered reports**. The 423 recent records include replications,
+As of 2026-12-30 the toolbox links all **970 numbered reports**. The 425 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4551,7 +4555,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 325 | [F22]–[F324] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 327 | [F22]–[F326] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5042,6 +5046,8 @@ Run `./research check` after editing.
 [F322]: llm-fundamentals/00322-subword-backread/README.md
 [F323]: llm-fundamentals/00323-subword-deploy/README.md
 [F324]: llm-fundamentals/00324-subword-deepcopy/README.md
+[F325]: llm-fundamentals/00325-subword-suffix/README.md
+[F326]: llm-fundamentals/00326-subword-lexicon/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

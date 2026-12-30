@@ -12,6 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F326](llm-fundamentals/00326-subword-lexicon/README.md) · Can literal intersections transfer across words and approach the performance of simple counts?
+
+[F325](llm-fundamentals/00325-subword-suffix/README.md) · Can a short learned address raise balanced paired name wins at 160 text positions while preserving ordinary prediction and unrelated-history controls?
+
 [F324](llm-fundamentals/00324-subword-deepcopy/README.md) · Does one-eighth substitution practice gain two points on the 256-ID root over clean continuation?
 
 **30 December · [Tree memory study](TREE_MEMORY_STUDY.md) in progress until 18:43 UTC.**

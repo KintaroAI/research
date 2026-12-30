@@ -1,0 +1,141 @@
+{
+  "id": "subword-suffix",
+  "plan": "llm-fundamentals/tasks/00313-subword-suffix.md",
+  "plan_sha256": "94288be12535e265174a9a8cbfe8f465024f6c13aa159a32cdb117cc4e23819b",
+  "setup": "Fresh TinyStories and the frozen F258 terminal model. Three older 64-ID records, 96 exact recent IDs. Select one record with the F289 Both reader, 384 signs and a 20-match margin over recency.",
+  "claim": "Can a short learned address raise balanced paired name wins at 160 text positions while preserving ordinary prediction and unrelated-history controls?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check pinned manifests, model checkpoints and saved tokens."
+    },
+    {
+      "metric": "errors",
+      "group": "natural",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1056,
+      "reason": "Verify all natural stories, token spans and no full suffix plus target in training."
+    },
+    {
+      "metric": "errors",
+      "group": "unrelated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1056,
+      "reason": "Verify unrelated histories with the whole new story prefix retained."
+    },
+    {
+      "metric": "errors",
+      "group": "gap0",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Verify the cue, alignment, novelty, available count and all four spellings."
+    },
+    {
+      "metric": "errors",
+      "group": "gap1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Verify the cue, alignment, novelty, available count and all four spellings."
+    },
+    {
+      "metric": "errors",
+      "group": "gap2",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Verify the cue, alignment, novelty, available count and all four spellings."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F293 reader and F301 learned key estimates."
+    },
+    {
+      "metric": "errors",
+      "group": "usable0",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require the supplied location to recover paired names and the suffix to lack the clue."
+    },
+    {
+      "metric": "errors",
+      "group": "usable1",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require the supplied location to recover paired names and the suffix to lack the clue."
+    },
+    {
+      "metric": "errors",
+      "group": "usable2",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require the supplied location to recover paired names and the suffix to lack the clue."
+    },
+    {
+      "metric": "errors",
+      "group": "ordinary",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Full reader should beat uniform in both groups of 32 pilots."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Changing future inputs cannot affect first natural forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Changing one block leaves all other keys and the suffix unchanged."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "boundaries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check strict success, negative and inconclusive thresholds."
+    },
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check selection and payload assembly at all three locations."
+    },
+    {
+      "metric": "errors",
+      "group": "alignment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check disjoint panels, balanced groups and identical priority on both name versions."
+    }
+  ]
+}
