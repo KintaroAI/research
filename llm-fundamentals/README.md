@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 442 experiments listed. [F00434](00434-subword-lexmap/README.md). With 2,048 word pairs, ridge recovered 64.39% and 70.27% of the penalty for changing writers. Orthogonal recovered 70.79% and 73.82%, still short of 80%. Matching without labels lost to a constant.
+**State (2026-12-30)** · 442 experiments listed. [F00437](00437-subword-backtest/README.md). Frozen calibration transferred to 1,536 different stories for both blends. Soft retained 100.07–102.49% of the present benefit and limited each loss to two bits. Strict on Mixed missed the 90% retention bound.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -611,7 +611,7 @@ pip install torch numpy
 | [00434-subword-lexmap](./00434-subword-lexmap/) | Negative | A ridge fit on 2,048 aligned words removed 64.39% and 70.27% of the frozen penalty. Orthogonal identified 17.66% and 18.20% of held-out words but missed 80% recovery. Blind matching lost to a constant. |
 | [00435-recsa-length](./00435-recsa-length/) | Planned | Does a longer context during ordinary language training improve the interrupted story test? |
 | [00436-subword-backoff](./00436-subword-backoff/) | All three policies passed on replay | Strict refusal retained 94.50–94.57% of savings, harming only 4–6 of 2,048 missing cases. Causal blending kept 99.96–101.36%, with more small losses and a two-bit cap. Same F430 stories. |
-| [00437-subword-backtest](./00437-subword-backtest/) | Planned | Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration? |
+| [00437-subword-backtest](./00437-subword-backtest/) | Fixed and Soft confirmed. Strict inconclusive | Both blends confirmed on 1,536 different stories without recalibration. Updating weights retained 100.07–102.49% of present savings. Strict missed the retention bound on Mixed. |
 | [00438-recsa-force](./00438-recsa-force/) | Planned | Will exact access restore at least 32 paired answers across the 4,096-position interruption? |
 | [00439-subword-timefold](./00439-subword-timefold/) | Planned | Can one stored sum of two passage keys retain the prediction gain at the original search budget? |
 | [00440-subword-courier](./00440-subword-courier/) | Planned | The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction. |

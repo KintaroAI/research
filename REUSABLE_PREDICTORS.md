@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F441](llm-fundamentals/00441-recsa-locate/README.md) · Can content-directed opening yield 15 interrupted wins without erasing nearby use?
-
-[F440](llm-fundamentals/00440-subword-courier/README.md) · The joint writer can beat both language embedding means and a recency-weighted mean on immediate predictions while improving ordered reconstruction.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F434](llm-fundamentals/00434-subword-lexmap/README.md) · A ridge fit on 2,048 aligned words removed 64.39% and 70.27% of the frozen penalty. Orthogonal identified 17.66% and 18.20% of held-out words but missed 80% recovery. Blind matching lost to a constant.
+[F437](llm-fundamentals/00437-subword-backtest/README.md) · Both blends confirmed on 1,536 different stories without recalibration. Updating weights retained 100.07–102.49% of present savings. Strict missed the retention bound on Mixed.
 
-Test whether an order-sensitive summary transfers prediction and reconstruction to a different language model better than its native embedding mean.
+Test whether limited practice on past formats protects the same records over further writer changes. Measure search and usability separately.
 
 Open work in `/tmp/recsa-1230`
 
-[F435](llm-fundamentals/00435-recsa-length/README.md) · [F437](llm-fundamentals/00437-subword-backtest/README.md) · [F438](llm-fundamentals/00438-recsa-force/README.md)
-[F439](llm-fundamentals/00439-subword-timefold/README.md)
+[F435](llm-fundamentals/00435-recsa-length/README.md) · [F438](llm-fundamentals/00438-recsa-force/README.md) · [F439](llm-fundamentals/00439-subword-timefold/README.md)
+[F440](llm-fundamentals/00440-subword-courier/README.md) · [F441](llm-fundamentals/00441-recsa-locate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

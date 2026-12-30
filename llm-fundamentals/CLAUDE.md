@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00434 · With 2,048 word pairs, ridge recovered 64.39% and 70.27% of the penalty for changing writers. Orthogonal recovered 70.79% and 73.82%, still short of 80%. Matching without labels lost to a constant. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00437 · Frozen calibration transferred to 1,536 different stories for both blends. Soft retained 100.07–102.49% of the present benefit and limited each loss to two bits. Strict on Mixed missed the 90% retention bound. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -664,6 +664,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F432](00432-subword-neighbor/README.md) Keep the same 128 subwords available for reading. Allocate the last 96 scores to checking predecessors and compare to covering more anchors and to shuffled predecessor keys.
 
 [F434](00434-subword-lexmap/README.md) Fit a map using only subword embeddings. Apply it to a stored FP16 mean and test two unchanged readers on word identity and story continuation.
+
+[F437](00437-subword-backtest/README.md) Freeze all thresholds. Transfer to previously unscored stories with the same bank size and a quarter short distractors. Check frequency and size of missing harms.
 
 ## Build & Test Commands
 

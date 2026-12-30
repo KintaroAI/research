@@ -2261,7 +2261,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F437] will check F436 on 1,536 different stories without updating thresholds.
+[F437] confirmed both probability blends on 1,536 different stories with old thresholds. Updating weights kept 100.07–102.49% and capped excess costs at two bits per question, yet slightly hurt over eight in ten missing cases. Strict missed one retention bound.
 
 [F436] kept 94.50–94.57% of present savings with stricter refusal on F430. Updating a blend kept 99.96–101.36% and capped losses at two bits per question, but cost two reads and hurt over 1,700 missing cases slightly.
 

@@ -63,22 +63,6 @@
     ]
   },
   {
-    "id": "subword-backtest",
-    "track": "integration",
-    "title": "Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration?",
-    "hypothesis": "Check F436 on 1,536 different stories without updating thresholds.",
-    "test": "Keep F436 calibration and all four reading policies fixed. Score 1,536 disjoint TinyStories examples on paired 1,024-record banks with short distractors.",
-    "prerequisite": "Check disjoint windows, short distractors, readable roots, search and outcome controls.",
-    "stop": "Retain 90% of gains and meet missing cost bounds on both indexes using frozen cutoffs.",
-    "cost": "Two fresh banks with 1,024 records on a 4090.",
-    "evidence": [
-      "F391",
-      "F392",
-      "F430",
-      "F436"
-    ]
-  },
-  {
     "id": "recsa-length",
     "track": "integration",
     "title": "Does a longer context during ordinary language training improve the interrupted story test?",
