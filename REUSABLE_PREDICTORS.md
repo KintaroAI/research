@@ -12,12 +12,27 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F256](llm-fundamentals/00256-path-detail/README.md) · Detail8 kept all 203 and 199 Key4 wins with zero pair changes at 13.28% of archived value bytes. This excludes the unchanged keys, live slots and workspace.
+**29 December · [Fold and tree study complete](FOLD_STUDY.md)** · [Explore the paths](/home/user/data/research/2026-12-29-fold/index.html)
+· [Recheck the saved results](FOLD_STUDY.md#reproduction).
+[F248](llm-fundamentals/00248-path-deploy/README.md) is the 8K reference.
+Opening four paths per head in the final layer recovered 121 and 132
+additional name pairs over the same trained tree at 1.26× Flash Dense
+prompt throughput. [F256](llm-fundamentals/00256-path-detail/README.md)
+preserved all paired decisions on the original frozen starts with 13.28%
+of archived value bytes and exact keys. Streaming savings remain untested.
 
-Requalify Dense beyond 8K using a position-only correction. Separately test a streaming value archive with exact keys.
+**Next** · [F254](llm-fundamentals/00254-path-learn/README.md) recovered
+only 3 and 6 of 128 names at 16K and hurt 8K loss. Freeze F248's original
+Dense reader. Learn a position correction only from index 8,192 on.
+Verify unchanged 8K logits and reapply the 16K Dense admission criteria
+before testing Key4. Separately try F256's differences in the
+[F247 online cache](llm-fundamentals/00247-path-stream/README.md).
+Use open prompts, keep duplicate occurrences and leave the closed exam sealed.
 
-Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
+The [visual summary proposal](LEARNED_SUMMARIES.md#can-objects-emerge-from-a-tree-of-neighboring-patches)
+uses neighboring patches and measures cat-to-cat and dog-to-dog retrieval
+separately. It and the [RAG indexing idea](OPEN_QUESTIONS.md#can-rag-index-and-retrieve-a-growing-stream-in-on-log-n-total-work)
+remain future work.
 
 ## Earlier evidence and lab notes
 

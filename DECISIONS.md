@@ -1913,6 +1913,11 @@ cleared ordinary prediction, difficult spelling, throughput and memory goals wit
 **29 December 2026.** [F250](llm-fundamentals/00250-path-order/README.md)
 found that reranking with a wide first round beat the reversed order on both starts at a fixed budget. At eightfold width about 32 initial groups were ever opened. Check whether later rounds can be confined to these groups.
 
+[F253](llm-fundamentals/00253-path-descend/README.md) confirmed this
+on the development pairs. Keep all unsplit siblings of those choices
+eligible. Restricting eligibility to the most recent children missed
+the matching-cost limit.
+
 ## Separate selecting an address from testing its contribution
 
 **29 December 2026.** [F251](llm-fundamentals/00251-path-hit/README.md)

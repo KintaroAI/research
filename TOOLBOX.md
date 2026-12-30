@@ -24,7 +24,7 @@ The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and 
 
 ## Find a tool
 
-148 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+149 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -34,6 +34,7 @@ For example, [V100] opens experiment `vm-00100`.
 | Which sensors belong together when their coordinates are unknown? | [Sorting signals](#sorting-signals) |
 | How do neighborhoods become stable groups with useful outputs? | [Clustering and local competition](#clustering-and-local-competition) |
 | How can small cells learn different rules, exchange information and abandon a shortcut? | [Learning with neighboring cells](#learning-with-neighboring-cells) |
+| How do I reopen distant details without scanning every token? | [Searching a tree of past tokens](#searching-a-tree-of-past-tokens) |
 | What changes if I restrict connections, mix tokens or change the loss? | [Transformer fundamentals](#transformer-fundamentals) |
 | How much language memory do counts, tiny experts and shared representations buy? | [Predicting text with limited memory](#predicting-text-with-limited-memory) |
 | Did the model ever learn the skill, retain it or just relearn it faster? | [Memory and generalization tests](#memory-and-generalization-tests) |
@@ -1837,6 +1838,46 @@ full read preserved 121 and 119 medium answers but recovered
 only two and one far pairs. Swapping the earlier source lowered
 average correct cost too, despite zero far wins.
 
+[F145] **separate finding a digit from choosing by order.** When two
+remote digits differed, Dense chose the first 582 times and the second
+583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
+The study stopped before testing pooling. Qualify clean and decoy
+tasks separately. [Inspect the two-digit failures](/home/user/data/research/llm-fundamentals/exp_00145/001_rare_cue/comparison.html).
+
+[F150] practiced on 128 copies, then 16, then one. Cross recovered
+1,497 and 1,521 of 1,536 single digits even before the last phase.
+After 2,400 updates both got every case. Direct got 951 and 1,328.
+Erasing remote summaries gave 12.5%. The longer cues exposed the
+answer 29.4 times as often. Separate ordering from exposure before
+crediting the progression itself.
+[Explore errors by digit](/home/user/data/research/llm-fundamentals/exp_00150/001_thin_cue/comparison.html).
+[F155] matched the batches. Before any singleton practice, descending
+passed on 4/4, alternating on 1/4 and reversed on 0/4. Alternating tied
+descending once, ruling out the proposed ten-point lead on every start.
+After 480 common single-copy updates all 12 fits scored 1,536/1,536.
+At the end all passed and erasure gave chance. The digit stands out
+among uppercase letters. Test a less distinctive cue in natural stories.
+[Compare orders](/home/user/data/research/llm-fundamentals/exp_00155/001_order/comparison.html).
+
+[F147] shortened the cue. At 128 copies Cross and the exact reader
+with matched groups both solved every case. At 16 copies Cross got
+929/1,536 and 1,536/1,536 while Exact stayed perfect. Removing remote
+summaries restored chance. For one digit, Dense went from a perfect
+pilot to 50% on the first main start. This stopped that comparison.
+[Inspect the per-digit errors](/home/user/data/research/llm-fundamentals/exp_00147/001_typed_cue/comparison.html).
+
+### Searching a tree of past tokens
+
+[Study and reproduction](FOLD_STUDY.md) · [Inspect a query](/home/user/data/research/2026-12-29-fold/index.html)
+· [Offline guide with sources](/home/user/data/research/2026-12-29-fold.zip)
+
+Use this when summaries preserve ordinary predictions but hide a specific
+detail. Start with [F248] for the trained 8K reader and [F247] for
+one-byte updates. Keep the same weights and disable search to measure
+what reopening the tree contributes. Check exact key and value storage
+separately with [F255] and [F256]. Requalify full attention at any new
+length before interpreting a retrieval failure.
+
 [F227] **Move the same stories deep into the prompt.** Adding 6,144 bytes
 kept gaps and block offsets fixed. Fold128 got 83 and 78 far pairs
 against 106 and 103 for Dense. Its 1.26× prompt speed used 773 MiB
@@ -2025,34 +2066,6 @@ the mean. Save half the difference and add or subtract on descent.
 With exact keys and 68 bytes per difference, Detail8 used 13.28%
 of the retired FP32 value bytes and matched all 512 Key4 pair
 decisions. Test deeper descents and streaming speed separately.
-
-[F145] **separate finding a digit from choosing by order.** When two
-remote digits differed, Dense chose the first 582 times and the second
-583 times in 1,344 conflicts. Both Dense pilots missed the 90% gate.
-The study stopped before testing pooling. Qualify clean and decoy
-tasks separately. [Inspect the two-digit failures](/home/user/data/research/llm-fundamentals/exp_00145/001_rare_cue/comparison.html).
-
-[F150] practiced on 128 copies, then 16, then one. Cross recovered
-1,497 and 1,521 of 1,536 single digits even before the last phase.
-After 2,400 updates both got every case. Direct got 951 and 1,328.
-Erasing remote summaries gave 12.5%. The longer cues exposed the
-answer 29.4 times as often. Separate ordering from exposure before
-crediting the progression itself.
-[Explore errors by digit](/home/user/data/research/llm-fundamentals/exp_00150/001_thin_cue/comparison.html).
-[F155] matched the batches. Before any singleton practice, descending
-passed on 4/4, alternating on 1/4 and reversed on 0/4. Alternating tied
-descending once, ruling out the proposed ten-point lead on every start.
-After 480 common single-copy updates all 12 fits scored 1,536/1,536.
-At the end all passed and erasure gave chance. The digit stands out
-among uppercase letters. Test a less distinctive cue in natural stories.
-[Compare orders](/home/user/data/research/llm-fundamentals/exp_00155/001_order/comparison.html).
-
-[F147] shortened the cue. At 128 copies Cross and the exact reader
-with matched groups both solved every case. At 16 copies Cross got
-929/1,536 and 1,536/1,536 while Exact stayed perfect. Removing remote
-summaries restored chance. For one digit, Dense went from a perfect
-pilot to 50% on the first main start. This stopped that comparison.
-[Inspect the per-digit errors](/home/user/data/research/llm-fundamentals/exp_00147/001_typed_cue/comparison.html).
 
 ### Offline attention replay
 

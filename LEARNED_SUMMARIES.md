@@ -202,6 +202,25 @@ boundaries move. Here a node always covers the same time interval.
 The number of visible summaries can drop sharply at a merge, so
 check recall just before and after it even with a fixed reader.
 
+### What we implemented
+
+The [Fold study](FOLD_STUDY.md#how-a-new-byte-enters-the-tree)
+tested a variation that spreads those carries over time. At eight retired
+blocks the visible groups are ABCD, EF, G and H. When I arrives, G and H
+merge. When J arrives, EF and GH merge. This keeps more recent detail
+and limits each arrival to one merge per layer. [F247](llm-fundamentals/00247-path-stream/README.md)
+retains the children in the last layer for search. The other layers
+can discard retired children. Repeated text keeps separate positions.
+
+[F256](llm-fundamentals/00256-path-detail/README.md) tested saving
+a quantized half-difference alongside the parent mean to recover either
+child value. It matched all the original reader's paired decisions on
+two frozen starts with 13.28% of the child value bytes. Keys remained
+exact. These summaries are arithmetic means within one prompt. Whether
+a learned writer can produce durable symbols across weight changes
+and whether objects emerge in [video](#can-objects-emerge-from-a-tree-of-neighboring-patches)
+are separate, open questions.
+
 ### What a query reads
 
 Start with the recent window and the roots. Spend a

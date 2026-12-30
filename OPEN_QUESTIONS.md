@@ -1173,7 +1173,26 @@ measured severe damage after removing pooled entries. Compare a pinned prefix an
 **29 December 2026.** [F246](llm-fundamentals/00246-path-coarse/README.md)
 found that at four times the original width, starting 32 paths saved enough answers where four missed. Compare equal total key scores spent on different numbers of starts and following children at each level. Keep the same 256 stories and track exposure of the earlier name.
 
+**Partial answer.** [F250](llm-fundamentals/00250-path-order/README.md)
+spent the same 128 splits in different orders. Starting wide recovered
+199 and 204 of 256 names at eightfold pooling. [F253](llm-fundamentals/00253-path-descend/README.md)
+then confined later rounds to descendants of the first 32 choices with
+identical paired decisions. Test full-prompt latency and ordinary text
+before replacing the simpler four paths.
+
 ## Can positions beyond 8K be learned without hurting short inputs?
 
 **29 December 2026.** [F254](llm-fundamentals/00254-path-learn/README.md)
 missed the 16K Dense qualification after 1,000 native updates. Keep the original reader frozen. Learn an additive correction only for positions from 8,192 on. Check exact equivalence at 8K and require the same 16K Dense control before comparing readers.
+
+## Does the compressed value archive help during streaming?
+
+**29 December 2026.** [F256](llm-fundamentals/00256-path-detail/README.md)
+kept every name-pair decision while storing a quantized half-difference
+per sibling pair. In [F247](llm-fundamentals/00247-path-stream/README.md)
+replace only the final layer's archived values with these differences.
+Keep full keys. Measure allocated bytes, time per arrival and ordinary
+text loss against the original online implementation. Include a long
+descent where rounding errors can accumulate. Report path depth,
+score changes and flips separately. The projected 26.875 MiB for
+persistent keys and values at 8K still needs a measured counterpart.

@@ -6,7 +6,9 @@ Experimental research artifacts for AGI development.
 
 Can predictors decide when to participate, learn, protect a skill or connect to another predictor? Start with [temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching), then test smaller branches, learned connections and recursive composition.
 
-[Long-context study](TREE_RESEARCH.md) · [Training curves and memory tests](/home/user/data/research/2026-12-29-tree/index.html) · [Offline copy](/home/user/data/research/2026-12-29-tree.zip)
+[Searching a tree of past tokens](FOLD_STUDY.md) · [Interactive path traces and results](/home/user/data/research/2026-12-29-fold/index.html) · [Offline guide with code](/home/user/data/research/2026-12-29-fold.zip)
+
+[Earlier long-context study](TREE_RESEARCH.md) · [Training curves and memory tests](/home/user/data/research/2026-12-29-tree/index.html) · [Offline copy](/home/user/data/research/2026-12-29-tree.zip)
 
 The [research lab](LAB.md) ranks proposed experiments, checks prerequisites and tracks bounded work. Start with `./lab`, `./lab check` and `./lab benchmark`.
 

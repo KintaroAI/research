@@ -327,3 +327,27 @@ adaptation and incremental cache comparisons. Moving the same stories
 [F227](llm-fundamentals/00227-fold-placement/README.md) kept 83 and
 78 correct pairs against 106 and 103 for Dense. The short prompt gave
 a more optimistic picture.
+
+## When should a query reopen a summary?
+
+Start with the [8K comparison](FOLD_STUDY.md#what-changed-when-we-opened-the-tree).
+On open TinyStories passages, the trained Recent tree already had low
+next-byte loss. Restoring four paths per head in the final layer rescued
+121 and 132 hidden name pairs while making little difference to ordinary
+loss. [F248](llm-fundamentals/00248-path-deploy/README.md) achieved
+1.26× Flash Dense prompt throughput on a 3090 with more graph memory.
+[F247](llm-fundamentals/00247-path-stream/README.md) reached 1.15×
+when fed one byte at a time with different weights and precision.
+
+The live cover grows logarithmically with context. Keeping access to
+every old leaf requires a linear archive. [F255](llm-fundamentals/00255-path-values/README.md)
+lost most of the recall gain when it discarded the archived values.
+[F256](llm-fundamentals/00256-path-detail/README.md) recovered all the
+paired decisions using quantized sibling differences and full keys.
+Verify the actual cache before relying on its projected footprint.
+
+Longer prompts demand a separate check. With the same spelling gap,
+moving to 16K broke the full reader. [Training at 16K](llm-fundamentals/00254-path-learn/README.md)
+partly repaired ordinary loss and left Dense below the recall threshold.
+Keep the longer [speed results](llm-fundamentals/00244-path-precision/README.md)
+separate from evidence of usable memory.
