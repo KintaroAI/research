@@ -86,7 +86,7 @@ function refresh(){
  $('#status').classList.toggle('warn',!c||a.same<8);
  const n=a.b===1?4:5;
  display('#steps','For this lookup the tree writes one quote, expands '+n+' parents into '+(n*2)+' child messages and decodes one answer leaf. A full read expands 15 parents and decodes 16 leaves.');
- mapTurns(a);story(a);
+ mapTurns(a);story(a);repairs();
  for(const row of $('#summary').children)row.classList.toggle('active',row.dataset.key===part);
  display('#rowInfo','Exploring the first '+D.n+' report fragments in arrival order · '+(cursor+1).toLocaleString('en-US')+' of '+T.toLocaleString('en-US')+' quotes. Buttons jump to the next example of each outcome.');
 }
@@ -127,4 +127,57 @@ $('#miss').onclick=()=>move(1,x=>x.slot!==x.hit);
 $('#rescued').onclick=()=>move(1,x=>get(x.i,1).hit!==x.slot&&get(x.i,2).hit===x.slot,2);
 $('#model').onchange=$('#beam').onchange=refresh;
 window.onresize=()=>mapTurns(get(cursor));
-totals();refresh();
+const fixed=D.fix;
+function active(read){return read.slot===read.hit||$('#fixMode').value==='Direct'}
+function outcomes(read){
+ const suffix=$('#fixMode').value,start=read.i*8;
+ const entry=(label,response)=>({label,response,same:response.reduce((n,v,i)=>n+(read.target[i]===v),0)});
+ return [entry('Unchanged',suffix?read.oracle:read.answer),
+         entry('Self',fixed['Self'+suffix].slice(start,start+8)),
+         entry('Side',fixed['Side'+suffix].slice(start,start+8))];
+}
+function repairs(){
+ if(!fixed)return;
+ const r=get(cursor,1), values=outcomes(r);
+ const origin=$('#fixMode').value==='Direct'?'Given passage '+(r.slot+1):'Wanted passage '+(r.slot+1)+' · Opened '+(r.hit+1);
+ display('#fixMessage','Story '+((cursor>>3)+1)+' · '+origin);
+ display('#fixTruth',text(r.target));display('#fixQuote',text(r.cue));
+ const body=$('#fixRead');body.replaceChildren();
+ for(const item of values){
+   const row=elt('div',null,'fixLine'), words=elt('div',null,'phrase');
+   words.id='fix'+item.label;
+   row.append(elt('b',item.label),words,elt('span',item.same+' / 8','counter'));
+   body.append(row);reply('#'+words.id,item.response,r.target);
+ }
+}
+function stepRepair(test){
+ $('#model').value='Three';$('#beam').value='1';
+ for(let i=1;i<=T;i++){
+   const where=(cursor+i)%T,r=get(where,1);
+   if(!active(r))continue;
+   const [original,self,side]=outcomes(r);
+   if(original.same<8&&test(self.same===8,side.same===8)){cursor=where;refresh();return;}
+ }
+ refresh();display('#fixMessage','This comparison has no matching case in the 512 shown stories.');
+}
+function repairTable(){
+ if(!fixed)return;
+ $('#fix').hidden=false;
+ for(const key of ['Side','Self','SelfDirect','SideDirect'])fixed[key]=words(fixed[key]);
+ $('#fixMode').onchange=repairs;
+ $('#fixGain').onclick=()=>stepRepair((a,b)=>!a&&b);
+ $('#fixLoss').onclick=()=>stepRepair((a,b)=>a&&!b);
+ $('#fixAny').onclick=()=>stepRepair((a,b)=>a||b);
+ const rate=number=>(100*number/(D.total*8)).toFixed(2)+'%';
+ for(const [key,label] of [['Unchanged','Chosen address'],['Self','Chosen · Self'],['Side','Chosen · Side'],
+    ['UnchangedDirect','Given address'],['SelfDirect','Given · Self'],['SideDirect','Given · Side'],
+    ['DonorCue','Given · Side, wrong quote'],['DonorRoot','Given · Side, wrong root']]){
+    const r=fixed.totals[key],line=elt('tr');
+    for(const item of [label,rate(r.joint),r.joint_gain,r.joint_loss,rate(r.ids/8)])line.append(elt('td',item));
+    $('#fixRows').append(line);
+ }
+ const pass=fixed.outcome==='success';
+ display('#fixCompare','Side needed a reliable gain of at least one percentage point in complete returns over both Self and Unchanged, plus higher subword accuracy than Self and a gain over each swap. '+(pass?'It passed every requirement.':fixed.outcome==='negative'?'The gain over Self was 0.865 points, with a lower bound of 0.702. The other tests passed.':'The comparison was inconclusive.'));
+}
+
+totals();repairTable();refresh();

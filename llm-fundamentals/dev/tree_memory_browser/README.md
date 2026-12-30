@@ -179,13 +179,13 @@ is the only one used to judge the experiment.
 NODE_PATH="$HOME/node_modules" node qa-distances.js "$P/distances.html"
 ```
 
-## Following one branch to an answer
+## Finding a passage and repairing what it says
 
-Build from F257, F348 and F381. This replays every one- and
-two-path decision for both writers on CPU and verifies each
-returned answer against the saved read. The viewer exposes the
-first 512 report fragments, 4,096 questions per configuration.
-The totals include all 8,192 fragments.
+Build from F257, F348, F381 and F387. Use `--routing-only`
+for the original F381 page. Replay every F381 one- and two-path
+decision for both writers and recount all eight F387 conditions.
+Explore the first 512 of 8,192 report fragments and all eight
+quotes in each.
 
 ```sh
 ../venv/bin/python -B traverse.py "$D" "$P/traverse.html"

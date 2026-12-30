@@ -28,6 +28,12 @@
 tr.active{background:#def3eb;font-weight:bold}
 @media(max-width:510px){header b{display:none}}
 @media(max-width:680px){#caseBlock{padding:1rem}.level{gap:.31rem}.level>div{font-size:.75rem}.level>div.goal{box-shadow:0 0 0 1px white,0 0 0 3px #d28309}.level small{font-size:.75em}#examples{gap:.35rem}}
+.fixLine{display:grid;grid-template-columns:7rem minmax(0,1fr) 3rem;gap:.55rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line)}
+.fixLine .phrase,#fixTruth,#fixQuote{font-size:1.2rem}
+#fixMessage{color:var(--green);font-weight:600;margin:.6rem 0 .9rem}
+#fixRows tr:nth-child(3),#fixRows tr:nth-child(6){background:var(--soft)}
+.counter{text-align:right}
+@media(max-width:560px){.fixLine{grid-template-columns:minmax(0,1fr) 3rem}.fixLine .phrase{grid-row:2;grid-column:1/span 2}}
 </style>
 <p class="lead">The reader gets a compressed story and a short quote. Can it find which of eight passages contains the quote, then give the next eight subwords exactly?</p>
 <div class="controls">
@@ -65,6 +71,29 @@ tr.active{background:#def3eb;font-weight:bold}
 <thead><tr><th>Read</th><th>Right place</th><th>Right place and exact answer</th><th>Answer IDs right</th></tr></thead>
 <tbody id="summary"></tbody></table></div>
 <p class="sub">All 65,536 queries from 8,192 stories, including repeated quotes. Full reads open every subword and select by matching quote positions. Direct reads are given the answer location. Wrong receives another story’s quote. Shuffled learned with randomly reassigned quotes in the same training stories.</p>
+<section id="fix" hidden>
+<h2>Can the quote repair a damaged answer?</h2>
+<p>F387 teaches two identical heads to correct the hidden answer before decoding it. Self sees only messages recovered from the stored root. Side also sees the exact quote. The branch choice stays fixed. Every example below uses the three-bit root with one path.</p>
+<div id="fixMain" class="block">
+<div class="controls">
+<label>Address <select id="fixMode"><option value="">Chosen by the reader</option><option value="Direct">Given</option></select></label>
+<button id="fixGain">Only Side gets it</button><button id="fixLoss">Only Self gets it</button>
+<button id="fixAny">Either repairs it</button>
+</div>
+<p class="sub">Find an example with the right location and a damaged answer. These buttons also update the tree above.</p>
+<div id="fixMessage" role="status" aria-live="polite"></div>
+<div class="grid">
+<div><span class="kicker">Supplied quote</span><div class="phrase reply" id="fixQuote"></div></div>
+<div><span class="kicker">Original answer</span><div class="phrase reply" id="fixTruth"></div></div>
+</div>
+<div id="fixRead"></div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>How to read</th><th>Right place and exact answer</th><th>Fixed</th><th>Lost</th><th>IDs right</th></tr></thead>
+<tbody id="fixRows"></tbody></table></div>
+<p class="sub">Fixed and Lost compare each head to the uncorrected answer at the same address and count complete eight-ID answers only. In the last two rows the reader receives another story’s quote or root at a given address. Totals include all 65,536 queries.</p>
+<p id="fixCompare"></p>
+</section>
 <h2>How strong is ordinary text storage?</h2>
 <p id="literal"></p>
 <p>Here the answers always occupy the second half of each 16-subword passage. A different question could require the missing subwords. The two learned roots share a design but use different training and precision. The writer and router checkpoint costs are excluded from these per-story counts.</p>

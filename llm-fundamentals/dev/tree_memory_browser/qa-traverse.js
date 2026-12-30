@@ -54,6 +54,40 @@ async function go(){
   await tab.selectOption('#slot','0');
   assert.equal(await tab.innerText('#cue'),quote);
   assert.equal(await tab.locator('#summary tr').count(),12);
+  if(await tab.isVisible('#fix')){
+    assert.equal(await tab.locator('#fixRows tr').count(),8);
+    for(const mode of ['','Direct']){
+     await tab.selectOption('#fixMode',mode);
+     const seen=await tab.evaluate(()=>{
+      $('#model').value='Three';$('#beam').value='1';
+      let checked=0;
+      for(let i=0;i<T;i++){
+        const record=get(i,1), result=outcomes(record);
+        if(result.some(x=>x.response.length!==8))throw Error('Missing repaired answer');
+        if(record.hit===record.slot){
+         for(const k of ['Side','Self']){
+          if(!fixed[k].slice(i*8,i*8+8).every((v,j)=>v===fixed[k+'Direct'][i*8+j]))throw Error('Moved quote');
+         }
+        }
+        checked++;
+      }
+      return checked;
+     });
+     assert.equal(seen,4096);
+     for(const key of ['fixAny','fixLoss','fixGain']){
+      await tab.click('#'+key);
+      const status=await tab.innerText('#fixMessage');
+      if(!/no matching/.test(status)){
+        const values=await tab.evaluate(()=>outcomes(get(cursor,1)).map(x=>x.same));
+        assert(values[0]<8);
+        if(key==='fixGain'){assert.equal(values[2],8);assert(values[1]<8)}
+        if(key==='fixLoss'){assert.equal(values[1],8);assert(values[2]<8)}
+        assert(values[1]===8||values[2]===8);
+      }
+     }
+    }
+    console.log('Verified F387 readers at supplied and selected addresses');
+  }
   for(const width of [320,375,480,700,920,1440]){
     await tab.setViewportSize({width,height:720});
     assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));

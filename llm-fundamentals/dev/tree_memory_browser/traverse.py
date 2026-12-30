@@ -10,6 +10,7 @@ from site_core import checked,experiment,layout,read,require
 
 HERE = Path(__file__).resolve().parent
 F381 = '9ff5111ec27e0d6d4906a3668a72fe09b048b5ef13e6dc137cae6ffd495fc635'
+F387 = 'b12e4eec14762abeaa899e4a4b0f13eecfbc78eb48c4ab51dfd290475c551dd8'
 SHOW = 512
 
 
@@ -40,7 +41,40 @@ def follow(matrix,width):
     return paths,visited
 
 
-def build(root,base,scores,cfg):
+def repairs(folder,scores,config,saved,source):
+    """Recount every F387 condition and verify the frozen query/answer pairs."""
+    require(config['f381']==F381,'Changed routing run')
+    q = saved['n']
+    ground = np.split(source.reshape(-1,8,16),2,axis=2)[1]
+    targets = np.tile(np.arange(8),(len(ground),1))
+    data = dict(totals=scores['rows'],gates=scores['checks'],outcome=scores['decision'])
+    with np.load(checked(folder/'results.npz',scores['readout'])) as z:
+        base = saved['arms']['Three']
+        expected = np.frombuffer(base64.b64decode(base['words']),dtype='<u2').reshape(q,8,16)[:,:,8:]
+        paths = np.frombuffer(base64.b64decode(base['1']['paths']),dtype='u1').reshape(q,8,3)[:,:,-1]
+        np.testing.assert_array_equal(z['address'][:q],paths)
+        np.testing.assert_array_equal(z['UnchangedDirect'][:q],expected)
+        np.testing.assert_array_equal(z['Unchanged'][:q],expected[np.arange(q)[:,None],paths])
+        for key,measures in scores['rows'].items():
+            routed = key in ('Side','Self','Unchanged')
+            loc = z['address'] if routed else targets
+            pred = z[key]
+            baseline = z['Unchanged' if routed else 'UnchangedDirect']
+            found = loc==targets
+            identifiers = pred==ground
+            exact = identifiers.all(-1)
+            before = (baseline==ground).all(-1)
+            counts = dict(found=found,exact=exact,joint=found&exact,ids=identifiers,
+                          gained=exact&~before,lost=before&~exact,
+                          joint_gain=found&exact&~before,joint_loss=found&before&~exact)
+            for name,field in counts.items():
+                require(int(field.sum())==measures[name],f'{key} {name} differs')
+            if key in ('Self','Side','SelfDirect','SideDirect'):
+                data[key] = packed(pred[:q])
+    return data
+
+
+def build(root,base,scores,cfg,repair=None):
     corpus,_,meta = experiment(root,257,'corpus',cfg['f257'])
     pieces = read(checked(corpus/'pieces.json',meta['artifacts']['pieces.json']))
     panel,_,source = experiment(root,348,'gap',cfg['f348'])
@@ -80,17 +114,22 @@ def build(root,base,scores,cfg):
                 left = np.rint(10000/(1+np.exp(z1-z0))).astype('<u2')
                 obj[str(width)] = dict(paths=packed(paths[:SHOW].astype('u1')),left=packed(left))
         arms[name] = obj
-    return dict(n=SHOW,total=n,arms=arms,rows=scores['rows'],pieces=pieces,
+    result = dict(n=SHOW,total=n,arms=arms,rows=scores['rows'],pieces=pieces,
                 truth=packed(ids[:SHOW].astype('<u2')),huff=scores['bytes']['Huffman']/n)
+    if repair is not None:
+        result['fix'] = repairs(*repair,result,ids)
+    return result
 
 
 def page(records):
-    return layout('Can one path find the missing words?','F381 · A cue inside one story',
+    label = 'F381 + F387 · Reading one branch' if 'fix' in records else 'F381 · Reading one branch'
+    return layout('Can one path find the missing words?',label,
                   (HERE/'traverse.html').read_text(),records,
                   (HERE/'traverse.js').read_text())
 
 
 if __name__=='__main__':
     source = Path(sys.argv[1])
-    records = build(source,*experiment(source,381,'traverse',F381))
+    extra = None if '--routing-only' in sys.argv else experiment(source,387,'sidecue',F387)
+    records = build(source,*experiment(source,381,'traverse',F381),extra)
     Path(sys.argv[2]).write_text(page(records),encoding='utf-8')
