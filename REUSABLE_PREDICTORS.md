@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F386](llm-fundamentals/00386-subword-confirm/README.md) · Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories?
+
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
 [F383](llm-fundamentals/00383-subword-finalists/README.md) · Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%.
 

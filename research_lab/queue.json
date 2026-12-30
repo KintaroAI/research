@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-confirm",
+    "track": "integration",
+    "title": "Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories?",
+    "hypothesis": "Retest two and four reader checks on a new bank against literal retrieval with matched calibration.",
+    "test": "On new paired open stories keep F383's two- and four-candidate readers frozen and compare literal retrieval with the same decision calibration.",
+    "prerequisite": "Require complete disjoint source checks, F383 decisions and pilot gains.",
+    "stop": "Require 85% retention and 40% fewer reader positions. Also test whether a learned search adds utility over literal retrieval.",
+    "cost": "One fresh open shard in two banks. Reuse the frozen reader and search keys.",
+    "evidence": [
+      "F383",
+      "F380",
+      "F376",
+      "F360"
+    ]
+  },
+  {
     "id": "subword-fusion",
     "track": "integration",
     "title": "Can fixed equal fusion beat the stronger of TF-IDF and Paired keys for nouns hidden in unfamiliar contexts?",

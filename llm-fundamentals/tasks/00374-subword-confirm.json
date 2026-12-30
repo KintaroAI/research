@@ -1,0 +1,117 @@
+{
+  "id": "subword-confirm",
+  "plan": "llm-fundamentals/tasks/00374-subword-confirm.md",
+  "plan_sha256": "b3657f978b64d31d2b051947018d8b5609b2515b432df32d1a65ad0917688328",
+  "setup": "On new paired open stories keep F383's two- and four-candidate readers frozen and compare literal retrieval with the same decision calibration.",
+  "claim": "Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Authenticate F257, F258, F360, F370, F376, F380 and F383 source and model identities."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify disjoint pilot questions and records."
+    },
+    {
+      "metric": "errors",
+      "group": "report",
+      "op": "==",
+      "limit": 0,
+      "min_count": 26496,
+      "reason": "Verify boundaries, exact training exclusions and document separation on every report story."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Verify one present and one missing trial for every query."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opportunity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require 0.02 bits saved by both Full and Located in the pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F376 tree and F360 lexical price and decision evidence."
+    },
+    {
+      "metric": "errors",
+      "group": "winners",
+      "op": "==",
+      "limit": 0,
+      "min_count": 100,
+      "reason": "Require sufficient correct fitting winners for both literal policies."
+    },
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Test full-width and lexical self-matches against expected addresses."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Detect changed self-query addresses."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check query row independence and first-target causality."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "alignment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check pricing and acceptance alignment."
+    },
+    {
+      "metric": "errors",
+      "group": "counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify branch and posting budgets, rankings and direct conditional costs."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exercise primary thresholds."
+    }
+  ]
+}

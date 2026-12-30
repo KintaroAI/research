@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 386 experiments listed. [F00383](00383-subword-finalists/README.md). Two reader checks saved .01192 bits per ID versus .01272 with four. This retained 93.75% of the improvement while cutting logical reader positions 41.92%.
+**State (2026-12-30)** · 387 experiments listed. [F00383](00383-subword-finalists/README.md). Two reader checks saved .01192 bits per ID versus .01272 with four. This retained 93.75% of the improvement while cutting logical reader positions 41.92%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -560,6 +560,7 @@ pip install torch numpy
 | [00383-subword-finalists](./00383-subword-finalists/) | Passed | Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%. |
 | [00384-subword-switchboard](./00384-subword-switchboard/) | Planned | A single threshold from local forecast strength allows the same system to recognize and serve both kinds of inputs. |
 | [00385-subword-fusion](./00385-subword-fusion/) | Planned | Can fixed equal fusion beat the stronger of TF-IDF and Paired keys for nouns hidden in unfamiliar contexts? |
+| [00386-subword-confirm](./00386-subword-confirm/) | Planned | Do two reader checks preserve over 85% of the four-check benefit while saving 40% of reader work on independent stories? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

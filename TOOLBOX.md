@@ -2601,6 +2601,8 @@ per target than the selected two read via Eight.
 
 [F383] checked two passages rather than four before reading one or neither. This saved .01192 bits per ID with a source, against .01272 for four, with 41.92% fewer reader positions.
 
+[F386] will retest two and four reader checks on a new bank against literal retrieval with matched calibration.
+
 ### Offline attention replay
 
 [F178] **Try new selectors without reloading the model.**
@@ -4665,7 +4667,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1029 numbered reports**. The 484 recent records include replications,
+As of 2026-12-30 the toolbox links all **1030 numbered reports**. The 485 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4673,7 +4675,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 386 | [F22]–[F385] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 387 | [F22]–[F386] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5225,6 +5227,7 @@ Run `./research check` after editing.
 [F383]: llm-fundamentals/00383-subword-finalists/README.md
 [F384]: llm-fundamentals/00384-subword-switchboard/README.md
 [F385]: llm-fundamentals/00385-subword-fusion/README.md
+[F386]: llm-fundamentals/00386-subword-confirm/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
