@@ -14,20 +14,6 @@
     ]
   },
   {
-    "id": "subword-indexscale",
-    "track": "integration",
-    "title": "At under one percent of flat comparisons, can a grouped tree keep at least half of the ten nearest records?",
-    "hypothesis": "Measure fixed-width search with five sizes of ordinary text memory.",
-    "test": "Five growing prefixes up to 98,304 ordinary passages with fitted F331 dictionary addresses and fixed beam width. Compare to full and ordered search.",
-    "prerequisite": "Check F331 messages, the F336 tree and query disjointness.",
-    "stop": "Require 50% recall at under 1% of flat vector comparisons on the largest bank.",
-    "cost": "Frozen 3090 writer plus CPU index and verification.",
-    "evidence": [
-      "F336",
-      "F331"
-    ]
-  },
-  {
     "id": "subword-tinyindex",
     "track": "integration",
     "title": "Can smaller internal packets preserve at least 90% of F336 recall and precision within three points while reading fewer address bytes than all 384 leaves?",

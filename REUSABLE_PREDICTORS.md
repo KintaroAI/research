@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F340](llm-fundamentals/00340-subword-fork/README.md) · Can two projections preserve retrieval and missing-neighbor prediction in one tree?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F324](llm-fundamentals/00324-subword-deepcopy/README.md) · Continuing random replacements kept 89.99% exact 64-ID messages and hurt 256-token accuracy by 4.52 points versus clean training.
+[F339](llm-fundamentals/00339-subword-indexscale/README.md) · Grouped search retained 72.34% of ten nearest neighbors with 430 scores for 98,304 records. Original order retained 10.68%.
 
-Test F335 multi-step child predictions and compare short and long readouts. Continue the F337 target and F339 search experiments.
+Test bounded search on appendable runs. Check the forecast and retrieval tradeoff with separate projections.
 
 Open work in `/tmp/tree2-1230`
 
 [F333](llm-fundamentals/00333-subword-wordindex/README.md) · [F335](llm-fundamentals/00335-subword-multistep/README.md) · [F337](llm-fundamentals/00337-subword-mentor/README.md)
-[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · [F339](llm-fundamentals/00339-subword-indexscale/README.md)
+[F338](llm-fundamentals/00338-subword-tinyindex/README.md) · [F340](llm-fundamentals/00340-subword-fork/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

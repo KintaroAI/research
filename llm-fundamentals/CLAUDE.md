@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00324 · At 256 subwords, 64.45% with substitutions versus 68.97% clean. At 64 they protected exact spans, 89.99% versus 51.76%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00339 · At 98,304 excerpts, 430 scores recover 72.34% of top-ten neighbors after grouping versus 10.68% in arrival order. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -462,6 +462,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F332](00332-subword-align/README.md) Use make test preflight, run and verify. Preserve F327 Copy and Sibling as matched controls. Restrict hidden mate claims to models trained with the predictor.
 
 [F324](00324-subword-deepcopy/README.md) Use make test preflight, run and verify. Use the 4090, F314 Eight and F279 schedule. Count complete passages per root size, including two 128s and four 64s.
+
+[F339](00339-subword-indexscale/README.md) Use make test preflight, run and verify. Match the F331 query bytes and count every visited vector. Separate building, scoring and route storage.
 
 ## Build & Test Commands
 

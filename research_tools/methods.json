@@ -2572,9 +2572,9 @@
     ],
     "inputs": "Stored detail, an optional address, query and an explicit byte and search budget.",
     "outputs": "Correct address, correct and readable destination, real byte cost, slot equality and agreement with full search.",
-    "evidence": "F303 Both returned 150/336 exact animal matches from one message. F304 a 96-byte record returned 53.74% of requested IDs counting wrong locations as zero. F312 the 48-byte key reached 37.63% on eight groups. Exact ID matches gave 14.99%. The original excerpt takes 28 bytes. F336 Grouped beam eight found 64.19% of flat top ten against 27.41% source order at the same 102 vector scores.",
+    "evidence": "F303 Both returned 150/336 exact animal matches from one message. F304 a 96-byte record returned 53.74% of requested IDs counting wrong locations as zero. F312 the 48-byte key reached 37.63% on eight groups. Exact ID matches gave 14.99%. The original excerpt takes 28 bytes. F336 Grouped beam eight found 64.19% of flat top ten against 27.41% source order at the same 102 vector scores. F339 At 98,304 records width 16 recovered 72.34% of top ten with 430 comparisons. Source order gave 10.68%.",
     "limits": "A compressed address cannot recover details by itself. Choosing the right class in a small gallery does not ensure scalable lookup.",
-    "next": "Reduce internal bytes and check routing as the number of stored messages grows.",
+    "next": "Test appends and compressed internal messages at the largest bank.",
     "related": {
       "pricing-a-discrete-memory-tree": "Account for symbols and the decoder.",
       "reading-compressed-history-for-prediction": "Measure next-token benefit."
@@ -2587,7 +2587,8 @@
       "F307": "Exact returns fell from 44.64% to 31.72%. Greedy descent saved one expansion and lost 6.15 points of address accuracy.",
       "F308": "Location gains over random straddled zero. It reduced expansion calls while increasing node comparisons.",
       "F312": "Each dictionary costs 4 MiB. A query often changes winner, and the index cannot restore details.",
-      "F336": "Only two banks of independent stories. Offline grouping and 260096 interior bytes versus 18432 leaf bytes per bank."
+      "F336": "Only two banks of independent stories. Offline grouping and 260096 interior bytes versus 18432 leaf bytes per bank.",
+      "F339": "Expensive static grouping, 67.1 MB in parent vectors and many literal matches. No deployment latency or prediction claim."
     },
     "code": [
       "llm-fundamentals/dev/descent_probe.py:route",
@@ -2612,7 +2613,10 @@
       "llm-fundamentals/dev/audit312.py",
       "llm-fundamentals/dev/subword_beam.py",
       "llm-fundamentals/dev/beam_index.py",
-      "llm-fundamentals/dev/beam_probe.py"
+      "llm-fundamentals/dev/beam_probe.py",
+      "llm-fundamentals/dev/subword_indexscale.py",
+      "llm-fundamentals/dev/scale_index.py",
+      "llm-fundamentals/dev/scale_probe.py"
     ]
   },
   "reading-compressed-history-for-prediction": {

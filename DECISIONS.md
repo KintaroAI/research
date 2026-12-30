@@ -2086,3 +2086,8 @@ Both tasks can improve over copying, yet the strongest forecast can be a worse s
 
 **30 December 2026.** [F324](llm-fundamentals/00324-subword-deepcopy/README.md)
 Four short packets were substantially better than two or one. Their total is 4096 bytes versus 448 for the 256 original IDs. Use exact leaves as a practical reference.
+
+## Use balanced grouping as a reference for larger searches
+
+**30 December 2026.** [F339](llm-fundamentals/00339-subword-indexscale/README.md)
+Keep the last comparisons against a full scan and chronological order. Price interior vectors, leaf access, payloads and any regrouping separately.

@@ -2471,7 +2471,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F338] will compare physically packed parent summaries and exact dictionary scans.
 
-[F339] will measure fixed-width search with five sizes of ordinary text memory.
+[F339] scaled grouped search to 98,304 ordinary TinyStories passages. At 430 vector scores per query it recovered 72.34% of the flat top ten, versus 10.68% in source order. Width 64 recovered 89.74% with 1,470 scores. Stored parents cost 67.1 MB versus 4.72 MB of addresses. Matching a reference neighborhood does not imply useful prediction.
 
 ### Reading compressed history for prediction
 
