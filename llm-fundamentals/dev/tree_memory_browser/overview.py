@@ -1,0 +1,45 @@
+"""Build the landing page after the individual self-contained views."""
+from pathlib import Path
+from html import escape
+import sys
+
+from site_core import layout,require
+
+CARDS=[
+    ('deep','F324 · Packing and unpacking','Read the reconstructed stories',
+     'Compare the same 256 subwords read from one root or several shallower messages. Change the training input and see which words survive.'),
+    ('neighbors','F331 · Emergent vocabulary','Explore related words',
+     'Choose a noun and see which passages appear nearby when identical words are excluded. Compare learned distances with literal code matches.'),
+]
+
+
+def home(root):
+    links=[]
+    for name,kicker,title,detail in CARDS:
+        page=root/(name+'.html')
+        require(page.is_file() and page.stat().st_size>1000,'Missing '+name)
+        links.append(f'''<a class="block" href="{name}.html"><small>{escape(kicker)}</small>
+          <h2>{escape(title)} →</h2><p>{escape(detail)}</p></a>''')
+    body='''<p class="lead">One tree groups short pieces of text into longer passages.
+    What can a compact message preserve? Can we use it to find a useful passage later?</p>
+    <div class="grid">'''+''.join(links)+'''</div>
+    <h2>How to read these results</h2>
+    <p><strong>Copying</strong> counts the original subwords recovered exactly.
+    One incorrect subword makes a whole passage imperfect.</p>
+    <p><strong>Finding</strong> measures agreement with a full search or with
+    a human word group. <strong>Predicting</strong> measures how much the
+    retrieved information helps with unseen text. Finding a related passage
+    can still distract the language model.</p>
+    <p class="sub">Open text only. The tokenizer has 10,000 entries. One subword
+    can be a complete word, part of a word or punctuation. Each separate page
+    contains its own examples. No model or web connection is required.</p>'''
+    css='''.block{display:block;color:var(--ink);text-decoration:none}
+    .block h2{color:var(--green);margin-top:.8rem}
+    .block p{margin:0}.block:hover{border-color:var(--green)}
+    .block:hover h2{text-decoration:underline;text-underline-offset:.2rem}'''
+    return layout('What can a tree remember?','Open study',body,{},css=css,nav=False)
+
+
+if __name__=='__main__':
+    root=Path(sys.argv[1])
+    (root/'index.html').write_text(home(root),encoding='utf-8')

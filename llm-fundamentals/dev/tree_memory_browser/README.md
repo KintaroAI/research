@@ -24,3 +24,16 @@ NODE_PATH="$HOME/node_modules" node qa-neighbors.js "$P/neighbors.html"
 
 The last step uses Playwright with its Chromium browser. The page is
 self-contained. The study index is needed only for the navigation link.
+
+## Recovering the original text
+
+For F324 the selector lets you examine every passage, both training
+conditions and all saved depths. Each highlighted position compares
+the decoded subword ID with its original. Use this directory and the
+environment above.
+
+```sh
+TREE_DATA="$D" ../venv/bin/python -B test_deep_guide.py
+../venv/bin/python -B deep_guide.py --data "$D" -o "$P/deep.html"
+NODE_PATH="$HOME/node_modules" node qa-deep.js "$P/deep.html"
+```
