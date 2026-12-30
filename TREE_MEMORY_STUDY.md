@@ -137,3 +137,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F379](llm-fundamentals/00379-subword-arrange/README.md) · A reader trained to order pairs of frozen messages reached 17.64% exact with 16 subwords missing at each join, versus 13.31% judging each separately. The original local predictor still won on touching pieces.
 
 * [F383](llm-fundamentals/00383-subword-finalists/README.md) · Checking two of four candidates preserved 93.75% of continuation savings with 41.92% fewer reader positions. The paired lower bound barely cleared the target. Median retention across 24 alternative splits was 88.32%.
+
+* [F385](llm-fundamentals/00385-subword-fusion/README.md) · Combining literal and learned scores gave 33.07% against 30.73% for literal alone. The interval covered zero. The placement of 16 support words gave 18.75% versus 18.72% for random placements.

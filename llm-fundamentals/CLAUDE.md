@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00383 · Two reader checks saved .01192 bits per ID versus .01272 with four. This retained 93.75% of the improvement while cutting logical reader positions 41.92%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00385 · A fixed mix got 127/384 against 118 for TF-IDF. The word interval for the gain covered zero. Learned placement tied shuffled placement in practice. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -556,6 +556,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F379](00379-subword-arrange/README.md) Run make test preflight, run and verify. Keep the writer fixed. Compare story stage, pair terms, keys from another story and randomly assigned orders.
 
 [F383](00383-subword-finalists/README.md) Use make test preflight, run and verify. Reproduce F380 controls and compare equal queries with calibrated acceptance, varying only the number priced.
+
+[F385](00385-subword-fusion/README.md) Use make test preflight, run and verify. Compare mixture and switch to the stronger base, keeping hierarchy shape and branch computation fixed for shuffled placement.
 
 ## Build & Test Commands
 

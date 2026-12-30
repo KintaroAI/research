@@ -2397,7 +2397,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F384] will try a confidence switch and a fixed mixture of two readers at known and unknown distances.
 
-[F385] will test an equal mixture and a switch at low literal margins with the two support methods judged separately.
+[F385] tested a fixed combination on previously used nouns. With four contexts the mixture led TF-IDF by 2.34 points [−1.30, 6.25]. Switching on ambiguous literal cues lost eight choices.
 
 ### Testing who did what to whom
 
