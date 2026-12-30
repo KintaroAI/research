@@ -1,5 +1,23 @@
 [
   {
+    "id": "subword-future",
+    "track": "integration",
+    "title": "Does predicting the next ordinary eight IDs improve natural word-family search?",
+    "hypothesis": "Train a key on ordinary story continuations and test its retrieval separately from forecast skill.",
+    "test": "Matched F265 keys over frozen F259 Vector messages with real and rotated continuations.",
+    "prerequisite": "All frozen probes, controls, streams and F259 weights agree.",
+    "stop": "Block on leakage, damaged controls, failed replay, nonfinite updates or timeout.",
+    "cost": "Two 16,384-update small maps sharing the frozen F259 writer on the 3090.",
+    "evidence": [
+      "F257",
+      "F259",
+      "F260",
+      "F265",
+      "F267",
+      "F269"
+    ]
+  },
+  {
     "id": "subword-categorical",
     "track": "integration",
     "title": "Does a hard categorical child prediction preserve more than keeping one leaf?",

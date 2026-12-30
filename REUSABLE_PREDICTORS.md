@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F273](llm-fundamentals/00273-subword-future/README.md) · Does predicting the next ordinary eight IDs improve natural word-family search?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F269](llm-fundamentals/00269-subword-natural/README.md) · Vector recovered all 512 animal words yet matched related ones 25.59% of the time, 23.75% on the preselected stricter subset.
 

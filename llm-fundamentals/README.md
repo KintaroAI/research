@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 273 experiments listed. [F00269](00269-subword-natural/README.md). Across independent stories Vector retrieved 25.59% of animal families despite perfect marker recovery.
+**State (2026-12-30)** · 274 experiments listed. [F00269](00269-subword-natural/README.md). Across independent stories Vector retrieved 25.59% of animal families despite perfect marker recovery.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -445,6 +445,7 @@ pip install torch numpy
 | [00270-subword-binary](./00270-subword-binary/) | Planned | Can fine-tuning recover 64 IDs from half the original storage? |
 | [00271-subword-roles](./00271-subword-roles/) | Planned | Does the F265 consequence key retain transfer direction on unfamiliar actors and changed word order? |
 | [00272-subword-categorical](./00272-subword-categorical/) | Planned | Does a hard categorical child prediction preserve more than keeping one leaf? |
+| [00273-subword-future](./00273-subword-future/) | Planned | Does predicting the next ordinary eight IDs improve natural word-family search? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

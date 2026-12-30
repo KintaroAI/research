@@ -1,0 +1,77 @@
+{
+  "id": "subword-future",
+  "plan": "llm-fundamentals/tasks/00261-subword-future.md",
+  "plan_sha256": "df49dced94f3969071a48017a7c6fb78d0f6c05a82c8e4241411a9636d0da0e6",
+  "setup": "Matched F265 keys over frozen F259 Vector messages with real and rotated continuations.",
+  "claim": "Does predicting the next ordinary eight IDs improve natural word-family search?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "train",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4194304,
+      "reason": "Disjoint in-block locations, no newline or separator."
+    },
+    {
+      "metric": "errors",
+      "group": "held",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9216,
+      "reason": "No complete held pair repeated or used for fitting."
+    },
+    {
+      "metric": "errors",
+      "group": "bound",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify archived Vector messages, details and controls."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "One, one quarter and zero on synthetic four-way retrieval."
+    },
+    {
+      "metric": "errors",
+      "group": "shift",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Cyclic labels preserve the target multiset and change every address."
+    },
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Replacing future rows cannot alter a key or its rank."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Frozen and key payloads survive FP16 serialization."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Disposable maps check positive and zero rates in both arms."
+    }
+  ]
+}
