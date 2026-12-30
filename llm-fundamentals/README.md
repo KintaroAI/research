@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 348 experiments listed. [F00341](00341-subword-forest/README.md). With eight merges pending, grouped runs found 58.32% against 13.49% for cheap joins. Their 80.62% share of full grouping missed the 90% target.
+**State (2026-12-30)** · 348 experiments listed. [F00335](00335-subword-multistep/README.md). Generated leaf similarity rose from 0.445 to 0.937, and similarity to the wrong sibling rose too. Recovered subwords fell to 68.52%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -509,7 +509,7 @@ pip install torch numpy
 | [00332-subword-align](./00332-subword-align/) | Negative | Direct comparison found 22.53% and 25.39% on two galleries. Adding teacher prediction hurt both while recognizing 52.23% of hidden neighbors. |
 | [00333-subword-wordindex](./00333-subword-wordindex/) | Inconclusive | With no repeat filter the guard saved only 0.000063 bits per target. Just 210/65,536 predictions met the repetition criterion. |
 | [00334-subword-signatures](./00334-subword-signatures/) | Positive | Four IDs classified 38.16% on 32 different nouns, up from 26.15% with one. Full binary prototypes reached 50.26%. Labeled readout on reused stories. |
-| [00335-subword-multistep](./00335-subword-multistep/) | Planned | Does matching ten longer paths raise 256-ID root accuracy by two points over direct child targets alone? |
+| [00335-subword-multistep](./00335-subword-multistep/) | Negative | Supervising generated descendants raised cosine to 0.937 while 256-ID readback fell 0.44 points to 68.52%. The wrong sibling also became more similar. |
 | [00336-subword-beam](./00336-subword-beam/) | Positive | Grouping boosted top-ten recall to 64.19% at 102/384 comparisons. FP16 parents made the address store over 15 times larger. |
 | [00337-subword-mentor](./00337-subword-mentor/) | Negative | Predicting an association teacher reached 16.41% and 23.70%. Visible imitation did better at 20.70% and 30.34%, but missed the first panel and copy tolerance. |
 | [00338-subword-tinyindex](./00338-subword-tinyindex/) | Positive | At 384 records, 48-byte parent keys retained 98.76% of F336 recall. Direct signs kept 96.02% with 64 bytes. |

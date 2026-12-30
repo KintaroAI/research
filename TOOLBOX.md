@@ -2223,7 +2223,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F324] continued [F314] with or without replacements through two more levels. Random preserved 89.99% of 64-ID spans exactly, versus 51.76% clean. At 256 IDs it lost 4.52 points of token accuracy, 64.45% versus 68.97%. One 256 or two 128 messages never recovered a passage exactly. Four 64s restored 351/512 versus 57/512, at four times the root cost. Keep shorter children available.
 
-[F335] will test a multi-step prediction target through the deep tree and compare the price of storing both children.
+[F335] shifted half of [F324] packet supervision to generated descendants. Correct leaf cosine rose from 0.445 to 0.937 and wrong sibling cosine rose from 0.245 to 0.762. The target margin shrank. Token readback fell from 68.97% to 68.52%, despite similar shorter messages. Compare distinguishability and actual reads.
 
 [F343] held [F324] at 1,024 bytes per 256 IDs. Two 128-ID messages at 8 bits per coordinate recovered 91.68% versus 68.97% with one FP16 root. Four 64s at 4 bits restored more distinct ID types, 2,051 vs 1,613 of 3,930. At 512 IDs four eight-bit messages got 91.54% for 2,048 bytes. No exact passages. Packed source is smaller.
 

@@ -57,3 +57,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F343](llm-fundamentals/00343-subword-breadth/README.md) · Two eight-bit messages beat one full-precision root at the same bytes, 91.68% vs 68.97%. Grouping 512 IDs gave 91.54% for twice the budget.
 
 * [F341](llm-fundamentals/00341-subword-forest/README.md) · During background merges recall reached 58.32% with 430 comparisons. Widening to 794 scores recovered 71.18%. Small runs suffered.
+
+* [F335](llm-fundamentals/00335-subword-multistep/README.md) · Supervising generated descendants raised cosine to 0.937 while 256-ID readback fell 0.44 points to 68.52%. The wrong sibling also became more similar.

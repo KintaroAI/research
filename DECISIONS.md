@@ -2116,3 +2116,8 @@ Do not select by depth alone. Halving precision and saving both children raised 
 
 **30 December 2026.** [F341](llm-fundamentals/00341-subword-forest/README.md)
 A full power-of-two rebuild flatters an appendable system. Keep a reader open on the previous version and test the version with the most pending merges.
+
+## Test the wrong child as well
+
+**30 December 2026.** [F335](llm-fundamentals/00335-subword-multistep/README.md)
+A large gain in similarity to the intended message can coincide with a larger gain in similarity to the wrong one. Score the margin and actual decoded output.

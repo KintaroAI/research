@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00341 · With eight merges pending, grouped runs found 58.32% against 13.49% for cheap joins. Their 80.62% share of full grouping missed the 90% target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00335 · Generated leaf similarity rose from 0.445 to 0.937, and similarity to the wrong sibling rose too. Recovered subwords fell to 68.52%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -476,6 +476,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F343](00343-subword-breadth/README.md) Run make test preflight, run and verify. Use the F324 writers. Count bytes, slots, first occurrences, all-token and entire-passage recovery.
 
 [F341](00341-subword-forest/README.md) Use make test preflight, run and verify on CPU. Check old handles after replacement. Evaluate before the last carry at fixed comparisons and price every offline build.
+
+[F335](00335-subword-multistep/README.md) Use make test preflight, run and verify on GPU 1. Keep the F324 continuation and count wrong-sibling similarities as well as whole passages.
 
 ## Build & Test Commands
 
