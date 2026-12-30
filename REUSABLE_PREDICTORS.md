@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F268](llm-fundamentals/00268-subword-holdout/README.md) · Can the open stories support balanced cross-word searches without repeated context?
-
-[F267](llm-fundamentals/00267-subword-animals/README.md) · Do untreated vector summaries retrieve the right animal across passive voice and switched halves?
-
-[F266](llm-fundamentals/00266-subword-precision/README.md) · Can we preserve most of the recursive result at less storage than the original IDs?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F261](llm-fundamentals/00261-subword-prior/README.md) · Vector recovered 97.52% of eight-ID spans and repeated every reversed-order mistake. Hard used 8,909 pairs against one from scratch.
+[F265](llm-fundamentals/00265-subword-consequence/README.md) · Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero.
 
-Inspect the F263 root, score F264 at several rates, then test the F265 consequence prediction keys. Separate indirect supervision from untrained similarities.
+Complete recursive recovery and precision tests, then compare spontaneous category neighbors with predictive search trained on ordinary story sequences.
 
 Open work in `/tmp/subtree-1230`
 
-[F263](llm-fundamentals/00263-subword-recursion/README.md) · [F264](llm-fundamentals/00264-subword-rate/README.md) · [F265](llm-fundamentals/00265-subword-consequence/README.md)
+[F263](llm-fundamentals/00263-subword-recursion/README.md) · [F264](llm-fundamentals/00264-subword-rate/README.md) · [F266](llm-fundamentals/00266-subword-precision/README.md)
+[F267](llm-fundamentals/00267-subword-animals/README.md) · [F268](llm-fundamentals/00268-subword-holdout/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

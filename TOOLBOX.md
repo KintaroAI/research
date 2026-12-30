@@ -2118,7 +2118,11 @@ tokens at 24 bits, yet only 6.25% of complete spans.
 
 [F264] will estimate recovery at 24, 48 and 96 bits with equal-size tables.
 
-[F265] will predict the consequence of a transfer to find its paraphrase.
+[F265] **Predict a consequence to choose what to reopen.** A small map
+of fixed detail to a simulated return made all 4,216 opposite-order
+queries pick the right event. Predicting the same futures in name
+order missed every one. Check changed donor, recipient and object
+separately. The simulator supplied indirect role supervision.
 
 [F266] will round recursive messages to a fixed number of bits and compare the root with all edges.
 

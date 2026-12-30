@@ -49,22 +49,6 @@
     ]
   },
   {
-    "id": "subword-consequence",
-    "track": "integration",
-    "title": "Can a retrieval key predicting a consequence recover role direction while preserving exact text?",
-    "hypothesis": "Predict the consequence of a transfer to find its paraphrase.",
-    "test": "Train matched keys on frozen messages to predict return transfers versus mention order. Evaluate new pairings using the original F260 roles.",
-    "prerequisite": "F260 replays and event oracles.",
-    "stop": "Stop if the order control cannot learn.",
-    "cost": "Two short frozen-message fits.",
-    "evidence": [
-      "F257",
-      "F259",
-      "F260",
-      "F261"
-    ]
-  },
-  {
     "id": "subword-rate",
     "track": "integration",
     "title": "Can a payload smaller than 16 bytes recover most complete eight-subword spans?",

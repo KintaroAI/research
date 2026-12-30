@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 269 experiments listed. [F00261](00261-subword-prior/README.md). A language start rescued the original hard channel but left continuous retrieval tied to name order.
+**State (2026-12-29)** · 269 experiments listed. [F00265](00265-subword-consequence/README.md). A search key predicting a scripted return resolved every reversed-order transfer on held-out name pairs.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -437,7 +437,7 @@ pip install torch numpy
 | [00262-subword-bits](./00262-subword-bits/) | Passed at three bytes | Spread used 4,080/4,096 symbols and recovered 52.81% of subwords, 6.25% of whole spans. Matched interventions passed for all three remedies. |
 | [00263-subword-recursion](./00263-subword-recursion/) | Planned | Can a two-slot root recover its descendants through three binary merges? |
 | [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
-| [00265-subword-consequence](./00265-subword-consequence/) | Planned | Can a retrieval key predicting a consequence recover role direction while preserving exact text? |
+| [00265-subword-consequence](./00265-subword-consequence/) | Passed on designed transfers | Predicting a scripted return fixed 4,216/4,216 reversed-order choices with frozen detail. The name-order control fixed zero. |
 | [00266-subword-precision](./00266-subword-precision/) | Planned | Can we preserve most of the recursive result at less storage than the original IDs? |
 | [00267-subword-animals](./00267-subword-animals/) | Planned | Do untreated vector summaries retrieve the right animal across passive voice and switched halves? |
 | [00268-subword-holdout](./00268-subword-holdout/) | Planned | Can the open stories support balanced cross-word searches without repeated context? |

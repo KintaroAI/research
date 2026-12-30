@@ -1956,3 +1956,8 @@ avoided the original collapse with three different updates. Keep the direct tabl
 
 **29 December 2026.** [F261](llm-fundamentals/00261-subword-prior/README.md)
 repeated the name-order shortcut in both continuous arms. Test role-relevant predictive keys against order prediction. Count the information supplied by any synthetic environment.
+
+## Separate predictive search from stored detail
+
+**29 December 2026.** [F265](llm-fundamentals/00265-subword-consequence/README.md)
+kept every original vector fixed. Predicting who would return an object was sufficient to retrieve paraphrases. Keep a matched future control and require natural transfer before claiming that an analogous relation emerges in stories.
