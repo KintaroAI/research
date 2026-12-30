@@ -9,7 +9,8 @@ F324 ?= $(DATA)/exp_00324/001_deepcopy
 F343 ?= $(DATA)/exp_00343/001_breadth
 ARGS = "$(OUT)" "$(F257)" "$(F266)" "$(F280)" "$(F319)" "$(F324)" "$(F343)"
 export CUDA_DEVICE_ORDER := PCI_BUS_ID
-export CUDA_VISIBLE_DEVICES ?= 1
+# Keep the 4090 first for F357 and F280. F319 uses its original 3090.
+export CUDA_VISIBLE_DEVICES ?= 1,0
 export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 3
 export MKL_NUM_THREADS := 3
