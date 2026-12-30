@@ -25,6 +25,11 @@ async function go(){
       await page.click('#findSame');
       assert.match(await page.innerText('#result'),/same passage/);
     }
+    await page.selectOption('#model','Ordered');
+    await page.click('#rescue');
+    assert.match(await page.innerText('#result'),/^Incorrect/);
+    assert.match(await page.innerText('#joint'),/^Correct/);
+    assert.match(await page.innerText('#stats'),/78\.3%/);
     for(let width of [320,375,640,960,1200]){
       await page.setViewportSize({width,height:740});
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));

@@ -19,21 +19,29 @@ function draw(){
   });
   $('#result').textContent=(choice===ask?'Correct. ':'Incorrect. ')+(changed?
     'The model changes its choice when you reverse the request.':'The model selects the same passage both ways.');
+  const yes=q[0][0]+q[1][1],no=q[0][1]+q[1][0];
+  const correct=yes>no,labels=s===0?['A','C']:['B','D'];
+  $('#joint').textContent=(correct?'Correct. ':'Incorrect. ')+labels[+!correct]+
+    ' comes before the visible passage and '+labels[+correct]+' comes after, according to the joint score.';
+  $('#explain').textContent='True order '+yes.toFixed(6)+' · Reversed order '+no.toFixed(6);
   const table=$('#stats tbody');table.replaceChildren();
   for(const [k,m] of Object.entries(D.models)){
     let tr=elt('tr',null,menu.value===k?'focus':'');
     tr.append(elt('td',k));
-    for(const c of ['left','right','balanced','both','flips'])tr.append(elt('td',pct(m.stats[c])));
+    for(const c of ['left','right','balanced','both','flips','paired'])tr.append(elt('td',pct(m.stats[c])));
+    tr.append(elt('td',m.stats.displaced==null?'—':pct(m.stats.displaced)));
     table.append(tr);
   }
 }
 function find(test){
   for(let j=1;j<=N*2;j++){
     let k=(i*2+s+j)%(N*2),p=Math.floor(k/2);
-    if(test(...scores(p,k%2).map(pick))){i=p;s=k%2;draw();return}
+    const z=scores(p,k%2);
+    if(test(...z.map(pick),z)){i=p;s=k%2;draw();return}
   }
   $('#result').textContent='No such case for this model.';
 }
+$('#rescue').onclick=()=>find((a,b,z)=>a===b&&a!==ask&&z[0][0]+z[1][1]>z[0][1]+z[1][0]);
 $('#findSame').onclick=()=>find((a,b)=>a===b);
 $('#findBoth').onclick=()=>find((a,b)=>a===0&&b===1);
 $('#findNeither').onclick=()=>find((a,b)=>a===1&&b===0);

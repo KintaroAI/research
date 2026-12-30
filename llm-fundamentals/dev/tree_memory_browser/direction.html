@@ -23,6 +23,9 @@ Each question offers the same two passages. Both belong to the story.</p>
 <div class="controls"><span>Ask for</span><button id="backward">← Previous passage</button><button id="forward">Next passage →</button></div>
 <div id="pieces"></div>
 <p aria-live="polite" id="result"></p>
+<div class="block"><small>Use both requests together</small>
+<p id="joint"></p><div id="explain" class="sub"></div>
+<button id="rescue">Find a correction</button></div>
 <div class="controls"><span>Find the next case</span>
 <button id="findBoth">Both right</button><button id="findSame">Same answer</button><button id="findNeither">Both wrong</button></div>
 <p class="sub">Scores are cosine similarities to the two teacher targets. They are not probabilities.
@@ -30,7 +33,7 @@ The prediction comes from the visible 16 subwords and one direction request. Onl
 sees the candidates. Some words cross a boundary.</p>
 <h2>Every passage, both questions</h2>
 <div class="scroll"><table id="stats"><thead><tr>
-<th>Model</th><th>Previous</th><th>Next</th><th>Average</th><th>Both correct</th><th>Changed answer</th>
+<th>Model</th><th>Previous</th><th>Next</th><th>Average</th><th>Both correct</th><th>Changed answer</th><th>Joint choice</th><th>Unrelated query</th>
 </tr></thead><tbody></tbody></table></div>
 <p>Each of the 1,348 passages provides two queries and each query gets both requests.
 A system that always gives the same answer gets 50% overall, even if it recognizes
@@ -42,3 +45,10 @@ copy objective alone. Paired and Copy have untrained prediction heads.</p>
 <p><strong>Ordered</strong> adds an explicit comparison between the two neighboring
 pieces to Mixed. <strong>Coin</strong> keeps the extra comparison and randomizes
 how the two answers map to direction requests during training.</p>
+<p><strong>Split</strong> gives Ordered separate prediction networks for the two
+directions. <strong>Noise</strong> makes the same change to Coin.</p>
+<p><strong>Joint choice</strong> assigns one candidate to each direction by taking the
+assignment with the larger total score. This uses both questions and guarantees a change.
+A correct assignment earns one point. <strong>Unrelated query</strong> borrows the two
+requests from a different passage while keeping the same candidates. It measures how
+often the candidates themselves give away their order.</p>
