@@ -1,0 +1,93 @@
+{
+  "id": "subword-bridge",
+  "plan": "llm-fundamentals/tasks/00271-subword-bridge.md",
+  "plan_sha256": "de7829616e7d72f3f8b35a5a122b31956a8ca08182b8b3d5f6f267614e0764ca",
+  "setup": "Three F277 contrastive maps on matched F281 passage roots and Next, Synopsis or shifted synopsis roots.",
+  "claim": "Can a shared map learned from paired synopses and passages beat frozen roots and trigrams on held-out matched rivals?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "train",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Bind F281 training rows and complete fixed batches."
+    },
+    {
+      "metric": "errors",
+      "group": "held",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Keep the leading sixteen batches out of every epoch."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check the Mean calibration and both report panels against F276."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Perfect, tied and swapped rankings."
+    },
+    {
+      "metric": "errors",
+      "group": "contrast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Analytic symmetric loss."
+    },
+    {
+      "metric": "errors",
+      "group": "shift",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Preserve target frequencies under the wrong assignment."
+    },
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Independent query and passage packets determine the output."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "wire",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "FP16 packets and keys survive serialization."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both inputs receive gradients."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Zero and positive rates on disposable maps."
+    }
+  ]
+}

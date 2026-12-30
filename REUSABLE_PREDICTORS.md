@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F283](llm-fundamentals/00283-subword-bridge/README.md) · Can a shared map learned from paired synopses and passages beat frozen roots and trigrams on held-out matched rivals?
+
 [F282](llm-fundamentals/00282-subword-repair/README.md) · Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block?
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
