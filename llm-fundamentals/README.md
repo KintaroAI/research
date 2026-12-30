@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 322 experiments listed. [F00318](00318-subword-align/README.md). 16,384 paired fragments transferred zero exact edits or messages into Uniform. Rigid transfer to Freeze gave 76.02% edits and 0.12% full messages.
+**State (2026-12-30)** · 323 experiments listed. [F00318](00318-subword-align/README.md). 16,384 paired fragments transferred zero exact edits or messages into Uniform. Rigid transfer to Freeze gave 76.02% edits and 0.12% full messages.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -494,6 +494,7 @@ pip install torch numpy
 | [00319-subword-tight](./00319-subword-tight/) | Planned | Can the F314 Eight start carry the F291 learned 96-byte root above 90% with a paired gain? |
 | [00320-subword-tworeaders](./00320-subword-tworeaders/) | Planned | Does a quarter-weight old leaf loss retain 95% of old markers without losing the benefit of F314 Eight? |
 | [00321-subword-repeat](./00321-subword-repeat/) | Planned | Does eight-symbol practice add 20 points of exact passage recovery on a second seed and different open offsets? |
+| [00322-subword-backread](./00322-subword-backread/) | Planned | Does Dual recover at least 90% of complete old phrases absent from the original training stream? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,0 +1,61 @@
+{
+  "id": "subword-backread",
+  "plan": "llm-fundamentals/tasks/00310-subword-backread.md",
+  "plan_sha256": "27643b06f8c6bbe156978f4c638e3938bc63e35dfb0115403a227b2cf31eb643",
+  "setup": "Cross the frozen F259, F314 and F320 leaf interfaces. Open the real F259 bytes on the same 3090. Stratify by F311 phrase overlap.",
+  "claim": "Does Dual recover at least 90% of complete old phrases absent from the original training stream?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify F257, F259, F311, F314 and F320."
+    },
+    {
+      "metric": "errors",
+      "group": "membership",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Check F311 partition."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Exact F259 wire and original text decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "cross",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Reproduce both new readers at the leaf."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Erase source, verify donor and reverse order."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test decision boundaries."
+    }
+  ]
+}
