@@ -61,3 +61,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F335](llm-fundamentals/00335-subword-multistep/README.md) · Supervising generated descendants raised cosine to 0.937 while 256-ID readback fell 0.44 points to 68.52%. The wrong sibling also became more similar.
 
 * [F342](llm-fundamentals/00342-subword-resume/README.md) · Character triples located 92.02% among four stories and saved 0.08247 bits over the suffix alone. Learned signs reached 92.93%. Likelihood reached 100% on contiguous resumes.
+
+* [F347](llm-fundamentals/00347-subword-entry/README.md) · Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost.

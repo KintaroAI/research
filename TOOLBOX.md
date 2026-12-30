@@ -2439,7 +2439,7 @@ reader. Even shifted training destroyed detail.
 
 [F341] kept original [F339] keys unchanged across 256 sealed batches of 384. With eight merges pending, a global search over nine grouped runs found 58.32% of ten nearest neighbors at 430 comparisons. Cheap chronological joins found 13.49%. The fully grouped tree reached 72.34%. The latest small runs missed many matches. Check snapshot timing and run sizes.
 
-[F347] will test temporary places for late entrances with disjoint tails and rotated placements.
+[F347] rotated the latest six [F341] runs across six placements. Plain recovered 21.88% for late records vs 66.78% when they were older. Three protected rounds raised late reach to 28.56%, with an overall change of −0.82 points [−1.09, −0.56]. The exploratory sibling-score gap recovered 27.04% late and 56.79% overall versus 56.77%.
 
 ### Searching and reopening compact records
 

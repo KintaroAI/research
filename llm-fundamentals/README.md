@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 351 experiments listed. [F00342](00342-subword-resume/README.md). Resuming one of four stories, character triples located 92.02% and saved 0.08247 bits over suffix-only. The adjacent boundary was unusually informative.
+**State (2026-12-30)** · 351 experiments listed. [F00347](00347-subword-entry/README.md). Three rounds of protection raised late recall 21.88% to 28.56% but risked a 1.09-point overall loss. Comparing sibling scores is promising.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -521,7 +521,7 @@ pip install torch numpy
 | [00344-subword-direction](./00344-subword-direction/) | Negative | With two true neighbors, asking for the opposite direction changed only 4.45% of Mixed choices. Balanced accuracy was 50.70%, below Sibling’s 54.99%. |
 | [00345-subword-twoside](./00345-subword-twoside/) | Planned | Can explicit two-sided training teach time order while retaining search and exact copying? |
 | [00346-subword-fourbits](./00346-subword-fourbits/) | Planned | Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes? |
-| [00347-subword-entry](./00347-subword-entry/) | Planned | Can three rounds of protected entry recover five points of late recall with at most one point of overall loss? |
+| [00347-subword-entry](./00347-subword-entry/) | Inconclusive | Late records got 21.88% of their nearest hits, versus 66.78% in the oldest position. Protecting them raised recall to 28.56% with an uncertain overall cost. |
 | [00348-subword-gap](./00348-subword-gap/) | Planned | Can the observed suffix choose a useful earlier story record even across 32 missing IDs? |
 | [00349-subword-votes](./00349-subword-votes/) | Planned | Can the continuation votes of packed neighbors save 0.005 bits per subword over the frozen reader and beat permuted values? |
 | [00350-subword-grouping](./00350-subword-grouping/) | Planned | Do categories emerge in branches formed from the discrete messages? |

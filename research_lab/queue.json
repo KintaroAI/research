@@ -43,20 +43,6 @@
     ]
   },
   {
-    "id": "subword-entry",
-    "track": "integration",
-    "title": "Can three rounds of protected entry recover five points of late recall with at most one point of overall loss?",
-    "hypothesis": "Test temporary places for late entrances with disjoint tails and rotated placements.",
-    "test": "Rotate the F341 bank six ways at a fixed 430 comparisons per query. Test temporary protection in the six youngest trees.",
-    "prerequisite": "Match F341 paths, pre-merge results and snapshot costs.",
-    "stop": "Recover late records and retain overall recall within a fixed budget of 430 comparisons.",
-    "cost": "CPU only, six rotations",
-    "evidence": [
-      "F341",
-      "F339"
-    ]
-  },
-  {
     "id": "subword-fourbits",
     "track": "integration",
     "title": "Can four-bit training beat both the matched control and the eight-bit F343 pair at 1,024 bytes?",
