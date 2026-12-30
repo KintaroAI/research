@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 371 experiments listed. [F00365](00365-subword-prekeys/README.md). An exact average of original child keys found 33 of 1,536 distant passages in four at 24,576, against 387 for rare word matches. Combining the tree and Rare displaced more than it found.
+**State (2026-12-30)** · 371 experiments listed. [F00369](00369-subword-chronology/README.md). The dense reader recovered 98.57% of touching orders but only 11.28% with gaps of 16. Ignoring the first four costs in each piece raised gapped recovery to 14.86%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -543,7 +543,7 @@ pip install torch numpy
 | [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
 | [00367-subword-shortbits](./00367-subword-shortbits/) | Planned | Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets? |
 | [00368-subword-attachments](./00368-subword-attachments/) | Planned | Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position? |
-| [00369-subword-chronology](./00369-subword-chronology/) | Planned | How much order can a dense reader recover when 16 words or subwords between fragments are hidden? |
+| [00369-subword-chronology](./00369-subword-chronology/) | Positive | Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps. |
 | [00370-subword-offset](./00370-subword-offset/) | Planned | Does contrastive training across the target delay beat Rare on retrieval and guarded prediction? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F370](llm-fundamentals/00370-subword-offset/README.md) · Does contrastive training across the target delay beat Rare on retrieval and guarded prediction?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F365](llm-fundamentals/00365-subword-prekeys/README.md) · The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference.
+[F369](llm-fundamentals/00369-subword-chronology/README.md) · Full text got 98.57% touching and 11.28% with gaps, versus 56.63% and 6.18% for Split without teacher targets. Ignoring boundary costs gave 14.86% across gaps.
 
-Test direct training on separated passages and compare dense reading with summary forecasts when recovering order.
+Measure the effect of gapped practice against the dense reference. Check what survives compression at equal byte counts.
 
 Open work in `/tmp/tree2-1230`
 
 [F357](llm-fundamentals/00357-subword-bitdepth/README.md) · [F362](llm-fundamentals/00362-subword-separate/README.md) · [F366](llm-fundamentals/00366-subword-distance/README.md)
-[F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F368](llm-fundamentals/00368-subword-attachments/README.md) · [F369](llm-fundamentals/00369-subword-chronology/README.md)
+[F367](llm-fundamentals/00367-subword-shortbits/README.md) · [F368](llm-fundamentals/00368-subword-attachments/README.md) · [F370](llm-fundamentals/00370-subword-offset/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

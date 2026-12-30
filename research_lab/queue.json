@@ -16,22 +16,6 @@
     ]
   },
   {
-    "id": "subword-chronology",
-    "track": "integration",
-    "title": "How much order can a dense reader recover when 16 words or subwords between fragments are hidden?",
-    "hypothesis": "Score the same shuffled pieces with the dense reader at and away from the boundaries.",
-    "test": "Match F359 source IDs, Split selections and F258 dense predictions. Compare identical shuffled pieces with every order scored.",
-    "prerequisite": "Require exact F359 sources and Split selections plus F258 cost and causality checks.",
-    "stop": "At least 10% of gapped orders with 30% of links, 3 points over Split and a positive lower bound. Require 45% of touching orders.",
-    "cost": "Frozen F258 on the original GPU 1.",
-    "evidence": [
-      "F359",
-      "F258",
-      "F348",
-      "F366"
-    ]
-  },
-  {
     "id": "subword-attachments",
     "track": "integration",
     "title": "Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position?",

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00365 · An exact average of original child keys found 33 of 1,536 distant passages in four at 24,576, against 387 for rare word matches. Combining the tree and Rare displaced more than it found. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00369 · The dense reader recovered 98.57% of touching orders but only 11.28% with gaps of 16. Ignoring the first four costs in each piece raised gapped recovery to 14.86%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -520,6 +520,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F363](00363-subword-homographs/README.md) Use make test pool prepare preflight followed by run and verify. Compare Context and Change with unedited examples and inspect the passage browser.
 
 [F365](00365-subword-prekeys/README.md) Use make test preflight, run and verify on the two original devices. Recheck F361 keys and F360 reads before scoring.
+
+[F369](00369-subword-chronology/README.md) Use make test preflight, run and verify on F258’s 4090. Compare identical shuffled inputs and separate boundary scores from later costs.
 
 ## Build & Test Commands
 

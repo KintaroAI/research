@@ -2377,7 +2377,7 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F368] will test the same spelling with both topics in each passage and swapped actors.
 
-[F369] will score the same shuffled pieces with the dense reader at and away from the boundaries.
+[F369] priced all 24 orders directly. Full text gave 98.57% touching and 11.28% gapped. Scoring only the last 12 costs per fragment gave 67.96% and 14.86%. Penalizing each implausible join can hurt when the original joins are missing.
 
 ### Testing who did what to whom
 
