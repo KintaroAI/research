@@ -73,3 +73,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F274](llm-fundamentals/00274-subword-protected/README.md) · The protected leaf stayed at 93.90%, but the 12-byte root restored 8.00% of 64 tokens versus 18.04% from one retained leaf and common guesses.
 
 * [F276](llm-fundamentals/00276-subword-open/README.md) · Mean root 50.10%, opening to the query depth 53.42%, real children 53.91%. Character trigrams got 61.04%.
+
+* [F281](llm-fundamentals/00281-subword-matched/README.md) · The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis.

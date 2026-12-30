@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00276 · Mean recovered 98.85% of story IDs but opened children matched only 53.42% of equally overlapping rivals. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00281 · Matched 262,144 passages with their continuations and synopses. Word-ID cosine got 52.06% versus 78.60% on reserved rows. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -350,6 +350,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F274](00274-subword-protected/README.md) preserves an entire leaf codec and allocates private capacity to its parents.
 
 [F276](00276-subword-open/README.md) compares root, predicted children, real children and unpacked text for matching different lengths.
+
+[F281](00281-subword-matched/README.md) provides the same 64-ID passages with two different 16-ID queries.
 
 ## Build & Test Commands
 

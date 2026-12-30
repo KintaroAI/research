@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 284 experiments listed. [F00276](00276-subword-open/README.md). Mean recovered 98.85% of story IDs but opened children matched only 53.42% of equally overlapping rivals.
+**State (2026-12-30)** · 284 experiments listed. [F00281](00281-subword-matched/README.md). Matched 262,144 passages with their continuations and synopses. Word-ID cosine got 52.06% versus 78.60% on reserved rows.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -453,7 +453,7 @@ pip install torch numpy
 | [00278-subword-expanded](./00278-subword-expanded/) | Qualified | The six-shard sample passed. Character trigrams alone won 61.04% against equally overlapping rivals in 128 hard episodes. |
 | [00279-subword-depth](./00279-subword-depth/) | Planned | Can one recursively merged message recover at least 90% of 256 subwords while retaining shorter spans? |
 | [00280-subword-trits](./00280-subword-trits/) | Planned | Can a learned 64-ID root meet the F270 recovery threshold below 112 bytes? |
-| [00281-subword-matched](./00281-subword-matched/) | Planned | Can we form 262,144 matched temporal and synopsis pairs in equal-name batches with no 16-ID overlap with visible F278 fields? |
+| [00281-subword-matched](./00281-subword-matched/) | Qualified | The matched set passed. On 4,096 reserved stories lexical search reached 52.06% with the next span and 78.60% with the synopsis. |
 | [00282-subword-repair](./00282-subword-repair/) | Planned | Can any indexed repair or repair/direct file restore every report ID below 112 bytes per block? |
 | [00283-subword-bridge](./00283-subword-bridge/) | Planned | Can a shared map learned from paired synopses and passages beat frozen roots and trigrams on held-out matched rivals? |
 

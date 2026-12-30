@@ -2208,7 +2208,10 @@ report the 668 exact-word decisions as a subset.
 
 [F280] will test hard compact roots below 112 bytes per 64 IDs.
 
-[F281] will assemble matched adjacent-text and synopsis pairs from training stories.
+[F281] **Hold the passage fixed.** F281 provides 262,144 training
+passages for comparing continuation and explicit synopsis supervision.
+Every batch shares a hero. Word-ID cosine alone got 52.06% versus
+78.60% on the reserved pairs. Compare on a common downstream test.
 
 [F282] will measure exact storage after correcting root errors and charging for the full file layout.
 
