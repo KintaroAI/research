@@ -1833,3 +1833,8 @@ reversed the early benefit of a full final-layer request. Always compare the sam
 **29 December 2026.** Keep the [existing position-based grouping](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice).
 Repeated summaries can retain independent locations, children and votes.
 Defer deduplication. The visual patch dictionary remains a separate storage result.
+
+## Keep separate loss and access criteria for context models
+
+**29 December 2026.** [F202](llm-fundamentals/00202-branch-long/README.md)
+trained faster and predicted ordinary bytes better with the Key hierarchy. Its two starts fell far short of the full reader on medium gaps. Compare against a matched random survivor to identify whether the selection rule itself helps. Verify answer access independently at an early and a later placement.

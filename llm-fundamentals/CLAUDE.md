@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00224 · Late inputs reversed the earlier result for a full final-layer request. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00202 · Unusual keys improved paired recall over random choices but fell far short of full attention. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -236,6 +236,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F222](00222-summary-budget/README.md) asks how far a query can go by opening several short disjoint spans.
 
 [F224](00224-last-retry/README.md) checks the apparent benefit of full final-layer requests after adding real history.
+
+[F202](00202-branch-long/README.md) trains and times the same TinyStories readers for 100k steps, then tests whether a changed earlier name changes the answer.
 
 ## Build & Test Commands
 

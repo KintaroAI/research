@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**[F225](llm-fundamentals/tasks/00213-bridge-retry.md) planned.** Check far recall, absolute spelling cost and medium preservation in Bridge.
-
 **December 29 · [Five-priority study](TREE_RESEARCH.md) through 00:47 UTC.**
-[F224](llm-fundamentals/00224-last-retry/README.md) · After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85.
+[F202](llm-fundamentals/00202-branch-long/README.md) · Key trained at 1.68× and 1.71× Dense throughput with lower loss. It recovered 13 and 14 medium pairs versus random 4 and 4, Dense 97 and 95.
 
-Finish F202, F214 and F223. Check whether training with a wider final layer changes the result of the same requested reads on distant names.
+Finish the trained wider window in F214, the final allocation comparison F223 and the paired raw request in F225. Check access beyond the window separately.
 
 Open work, including checks in progress
 
-[F202](llm-fundamentals/00202-branch-long/README.md) · [F214](llm-fundamentals/00214-bridge-long/README.md) · [F223](llm-fundamentals/00223-fold-front/README.md)
+[F214](llm-fundamentals/00214-bridge-long/README.md) · [F223](llm-fundamentals/00223-fold-front/README.md) · [F225](llm-fundamentals/00225-bridge-retry/README.md)
 
 Keep [duplicate summaries](ATTENTION_BUDGETS.md#when-a-phrase-occurs-twice) separate. Leave the time-scale proposal for later.
 

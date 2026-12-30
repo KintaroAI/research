@@ -141,3 +141,5 @@ even if no query visits them. Charge work wherever it occurs.
 * [F222](llm-fundamentals/00222-summary-budget/README.md) · Four disjoint spans recovered 67 of 128 crossed pairs versus 23 for the first 16 states, 26 for borrowed addresses and 29 for a single span. Eight spans got 77.
 
 * [F224](llm-fundamentals/00224-last-retry/README.md) · After a 6,144-byte prefix the requested final layer fell from 110 and 107 medium pairs to 13 and 17. A 640-key request kept 68 and 85.
+
+* [F202](llm-fundamentals/00202-branch-long/README.md) · Key trained at 1.68× and 1.71× Dense throughput with lower loss. It recovered 13 and 14 medium pairs versus random 4 and 4, Dense 97 and 95.

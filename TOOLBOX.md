@@ -1730,7 +1730,11 @@ At 6k on 8K TinyStories the Key reader used 1.249 bits per byte,
 TreeRandom 1.313 and Dense 1.821. Key ran at 1.68× Dense throughput.
 All hierarchical readers learned faster early. No long-memory claim.
 
-[F202] will compare matched long training, speed and paired remote name recall after erasure.
+[F202] **Compete within intervals and test a matched random survivor.**
+At 8K, a tournament by key distance plus one mean for the rest
+trained at 1.68× and 1.71× Dense speed, improving ordinary loss
+by 0.061 and 0.055 bits per byte. Key answered 13 and 14 medium
+name pairs versus random 4 and 4. Dense answered 97 and 95.
 
 [F204] **Change the selector before crediting a memory read.** A query on
 decoded roots chose four exact states for 16 strict wins versus 92

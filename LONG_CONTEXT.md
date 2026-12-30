@@ -276,3 +276,14 @@ only 7 and 2 far pairs with the prefix. Always give the actual
 query location as well as the gap. The position-only intervention
 is an unusual input. The residual effect includes both contents
 and access to the preceding history.
+
+### A faster trained tree can still miss a name
+
+[F202](llm-fundamentals/00202-branch-long/README.md) trained
+matched 3.22M-parameter models at 8,192 bytes for 100,000
+updates each. Key kept one unusual key and the mean of the rest
+at each distance range. Training throughput was 1.68× and 1.71×
+Dense on the same respective cards, with lower ordinary loss.
+Picking the unusual key helped versus a random choice, 13 and
+14 medium pairs against four each. Dense got 97 and 95. These
+are story pairs at 256–511 bytes of separation near the start.

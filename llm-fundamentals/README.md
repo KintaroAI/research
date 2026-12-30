@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 226 experiments listed. [F00224](00224-last-retry/README.md). Late inputs reversed the earlier result for a full final-layer request.
+**State (2026-12-29)** · 226 experiments listed. [F00202](00202-branch-long/README.md). Unusual keys improved paired recall over random choices but fell far short of full attention.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -374,7 +374,7 @@ pip install torch numpy
 | [00199-branch-replay](./00199-branch-replay/) | Success | Deterministic Key trained at 1.68× and 1.69× Dense throughput at 8K, 3.09× at 32K. The ordinary eager control varied. |
 | [00200-summary-history](./00200-summary-history/) | Negative | Raw older states controlled 94/128 name pairs, Children 64, Ordered zero. Adding four known states gave 92 versus random zero. |
 | [00201-branch-pilot](./00201-branch-pilot/) | Pilot passed | At 6k Key reached 1.249 validation bits at 1.68× Dense speed. TreeRandom got 1.313, Dense 1.821. |
-| [00202-branch-long](./00202-branch-long/) | Planned | Can a fast hierarchical reader remember earlier names? |
+| [00202-branch-long](./00202-branch-long/) | Negative on recall | Key trained at 1.68× and 1.71× Dense throughput with lower loss. It recovered 13 and 14 medium pairs versus random 4 and 4, Dense 97 and 95. |
 | [00203-attention-idle](./00203-attention-idle/) | Negative | Idle refinement moved 33.75% of modeled foreground work at 1.72× peak bytes. Plain means won on late queries. |
 | [00204-summary-query](./00204-summary-query/) | Negative | Rise recovered 16/128 with four states. Opening the first 64 states gave 87 versus Rise 40 because 120 names were on page one. |
 | [00205-exception-budget](./00205-exception-budget/) | Negative on text | QueryPool recovered all 64 distractor pairs versus fixed zero. Text gains were below 0.5% and Time16 won. |
