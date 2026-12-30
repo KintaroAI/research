@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F237](llm-fundamentals/00237-forest-archive/README.md) · Can a bounded live reader preserve every archived leaf and parent for arbitrary later reads?
-
-[F236](llm-fundamentals/00236-forest-paths/README.md) · Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree?
-
-[F235](llm-fundamentals/00235-deep-names/README.md) · Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F232](llm-fundamentals/00232-forest-stream/README.md) · Recent used 8.75 MiB versus 64 MiB at 8K and ran at 3.67× cached Dense speed on one RTX 3090. This active-only implementation drops merged children.
+[F233](llm-fundamentals/00233-fold-depth/README.md) · Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss.
 
-Continue matched Fold training and layer controls. Test a backing store that retains the children while keeping the active read budget small.
+Complete direct versus pooled controls. Check deeper cases and reopen individual summaries through the final attention layer.
 
 Open work in `/tmp/ftree-1229`
 
-[F231](llm-fundamentals/00231-fold-tune/README.md) · [F233](llm-fundamentals/00233-fold-depth/README.md) · [F234](llm-fundamentals/00234-forest-window/README.md)
+[F231](llm-fundamentals/00231-fold-tune/README.md) · [F234](llm-fundamentals/00234-forest-window/README.md) · [F235](llm-fundamentals/00235-deep-names/README.md)
+[F236](llm-fundamentals/00236-forest-paths/README.md) · [F237](llm-fundamentals/00237-forest-archive/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

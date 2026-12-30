@@ -1864,7 +1864,12 @@ Streaming 8,192 bytes used 8.75 MiB versus 64 MiB for Dense, with
 3.67× throughput on one 3090. Loss was higher. Arbitrary reopening
 requires extra storage for discarded nodes.
 
-[F233] will restore full attention one layer at a time on scattered names to localize the cost of Fold128.
+[F233] **Separate memory access from average loss by layer.** Restoring
+only layer four recovered 92% and 87% of the net deficit on far
+names. Restoring only the earlier stack recovered 6% and 17%,
+yet closed most of the ordinary text gap. A single Dense layer
+is still quadratic. Use this as a diagnosis before spending extra
+reads on the entire network.
 
 [F234] will compare an immutable tree with an equally costly sliding window on scattered prompts and mask the merged nodes as a second control.
 

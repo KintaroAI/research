@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 238 experiments listed. [F00232](00232-forest-stream/README.md). Incremental Recent agreed with the parallel reader and used 8.75 MiB of active keys and values.
+**State (2026-12-29)** · 238 experiments listed. [F00233](00233-fold-depth/README.md). Restoring only the last read recovered 92% and 87% of the net distant-name deficit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -405,7 +405,7 @@ pip install torch numpy
 | [00230-forest-frontier](./00230-forest-frontier/) | Passed on shifted prompts | Recent kept 113 and 103 far pairs against Dense 106 and 103 at 1.57× prompt speed. Its last layer preserved 115 of 128 first mentions individually. |
 | [00231-fold-tune](./00231-fold-tune/) | Planned | Can 5,000 ordinary updates rescue Fold128 recall on both placements and preserve byte prediction? |
 | [00232-forest-stream](./00232-forest-stream/) | Passed for fixed cached decoding | Recent used 8.75 MiB versus 64 MiB at 8K and ran at 3.67× cached Dense speed on one RTX 3090. This active-only implementation drops merged children. |
-| [00233-fold-depth](./00233-fold-depth/) | Planned | Can the final attention layer alone recover 80% of the far deficit on both starts when the reciprocal intervention cannot? |
+| [00233-fold-depth](./00233-fold-depth/) | Passed layer diagnosis | Restoring Dense in layer four alone lifted 59 and 68 to 105 and 108 far pairs. Restoring the earlier three alone gave 62 and 76. Early layers mattered more for ordinary loss. |
 | [00234-forest-window](./00234-forest-window/) | Planned | Can the recent-first tree retain distant pairs on scattered pages? Estimate the value of pooled nodes separately. |
 | [00235-deep-names](./00235-deep-names/) | Planned | Can Recent recover 80% of Dense's paired names on each start when no earlier spelling byte has an individual attention entry? |
 | [00236-forest-paths](./00236-forest-paths/) | Planned | Can per-head search down 32 paths recover distant names better than shifted paths and the fixed recent tree? |

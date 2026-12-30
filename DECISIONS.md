@@ -1867,3 +1867,8 @@ found 122 of 128 medium pairs with both compressed readers on each start. The la
 
 **29 December 2026.** [F232](llm-fundamentals/00232-forest-stream/README.md)
 showed a bounded live cache can reproduce the recent-first parallel predictions. Preserve the option to follow a branch all the way to its original leaves. Account for the extra archive, including the cost to write and read it. A smaller active set alone does not establish smaller total storage.
+
+## Aim additional archive reads at the last layer first
+
+**29 December 2026.** [F233](llm-fundamentals/00233-fold-depth/README.md)
+recovered nearly all of the distant-name deficit by replacing the last attention operation while average text loss got slightly worse. Keep a separate ordinary-text guard and retain the earlier-layer control when generalizing beyond this reader.
