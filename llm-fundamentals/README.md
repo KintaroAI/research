@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 446 experiments listed. [F00444](00444-recsa-index/README.md). A balanced content index used 18.83% of the full scan comparisons at 16K. It recovered 32 correct groups and 12 paired answers versus 42 and 17 for scanning.
+**State (2026-12-30)** · 447 experiments listed. [F00444](00444-recsa-index/README.md). A balanced content index used 18.83% of the full scan comparisons at 16K. It recovered 32 correct groups and 12 paired answers versus 42 and 17 for scanning.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -620,6 +620,7 @@ pip install torch numpy
 | [00443-subword-repfold](./00443-subword-repfold/) | Planned | Does summing adjacent keys before grouping replicate on different stories and at longer interruptions? |
 | [00444-recsa-index](./00444-recsa-index/) | Both gates missed | The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten. |
 | [00445-recsa-reread](./00445-recsa-reread/) | Planned | Does reading retrieved words again rescue paired predictions that failed with direct access? |
+| [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

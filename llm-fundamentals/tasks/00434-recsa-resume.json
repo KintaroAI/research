@@ -1,0 +1,61 @@
+{
+  "id": "recsa-resume",
+  "plan": "llm-fundamentals/tasks/00434-recsa-resume.md",
+  "plan_sha256": "eb9071ed48571d9d6e0ae73154084924ed30d822dc950b55c77fc8c9bf82c769",
+  "setup": "Give dense and recursive readers identical words, repeated-target loss and update budget. Change only whether filler separates mentions.",
+  "claim": "Can next-token training on interrupted text recover distant names while preserving ordinary text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind reader, data, previous training and lookup pair files."
+    },
+    {
+      "metric": "errors",
+      "group": "matched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Compare each pair of practice sequences, source identity and highlighted answer."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recreate terminal F435 Lead and Gap at 4K for each reader."
+    },
+    {
+      "metric": "errors",
+      "group": "steps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify actual weighted updates, frozen state and future isolation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "validation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce prior natural validation in both readers."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check primary and extension thresholds and intervals."
+    }
+  ]
+}
