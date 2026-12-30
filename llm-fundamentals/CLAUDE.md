@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00308 · Opening the second half on 54.56% of cases nearly matched full exact returns, but improved location over random by an uncertain amount. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00291 · Learning a 96-byte dictionary improved by 0.55 percentage points over matched rounding, reaching 86.06% and 14/2,048 exact passages. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -396,6 +396,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F307](00307-subword-descent/README.md) tests early and late branching after merging four candidate snippets into one packet.
 
 [F308](00308-subword-second/README.md) compares an uncertain early choice with always opening both halves and a matched lottery.
+
+[F291](00291-subword-dictionary/README.md) compares a fixed and trained dictionary against matched scalar rounding.
 
 ## Build & Test Commands
 

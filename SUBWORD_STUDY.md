@@ -119,3 +119,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 * [F307](llm-fundamentals/00307-subword-descent/README.md) · One merged root still located 50.31% but returned 31.72% exactly. Choosing one half early scored 44.16% and 27.48%.
 
 * [F308](llm-fundamentals/00308-subword-second/README.md) · At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain.
+
+* [F291](llm-fundamentals/00291-subword-dictionary/README.md) · At 96 bytes Learned reached 86.06%, Fixed 85.57% and Hybrid 85.51%. Only 14/2,048 Learned passages survived intact.

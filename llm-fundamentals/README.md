@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 309 experiments listed. [F00308](00308-subword-second/README.md). Opening the second half on 54.56% of cases nearly matched full exact returns, but improved location over random by an uncertain amount.
+**State (2026-12-30)** · 309 experiments listed. [F00291](00291-subword-dictionary/README.md). Learning a 96-byte dictionary improved by 0.55 percentage points over matched rounding, reaching 86.06% and 14/2,048 exact passages.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -463,7 +463,7 @@ pip install torch numpy
 | [00288-subword-edits](./00288-subword-edits/) | Inconclusive | Both F259 readers edited 2,560 of 2,560 nouns without collateral damage. No analogy worked. Both recursive readers lost Kate throughout. |
 | [00289-subword-preserve](./00289-subword-preserve/) | Both passed | The two-format reader got 98.63% old and 97.23% new token accuracy, with 65.53% hard search. Practicing only new writes gave 33.82% on old ones. |
 | [00290-subword-neighbors](./00290-subword-neighbors/) | Family test passed | Four-way cross-word animal retrieval reached 60.42% with Next and 47.92% with Synopsis. Only the 48-byte Synopsis fit met all discrete requirements. |
-| [00291-subword-dictionary](./00291-subword-dictionary/) | Planned | Do 64 learned symbols preserve more text than fixed scalar rounding or fixed dictionaries at the same 96 bytes? |
+| [00291-subword-dictionary](./00291-subword-dictionary/) | Small gain, target missed | At 96 bytes Learned reached 86.06%, Fixed 85.57% and Hybrid 85.51%. Only 14/2,048 Learned passages survived intact. |
 | [00292-subword-integrity](./00292-subword-integrity/) | Regression confirmed | F263 Mean lost 810 of 5,281 eligible IDs at the leaf. First natural occurrences confirmed 763 of 776 represented losses. |
 | [00293-subword-prefix](./00293-subword-prefix/) | Direct prefixes failed | Each direct prefix lost to 48 recent IDs. Mean as a prefix followed 0/512 name edits in both directions and its reopened text followed 333. |
 | [00294-subword-reopen](./00294-subword-reopen/) | Routing pass | Opening the least certain quarter scored 79.60%, beating random at 78.01%. Two halves from the outset reached 92.46% at equal read cost. |

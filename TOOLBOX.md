@@ -2265,7 +2265,10 @@ target, remove shared stems and require a different animal word. Next
 got 60.42% against 25% chance on four word pairs. Check concentration
 too. A 3-byte key got 50.89% but gave 11.01% the same packet.
 
-[F291] will compare learned symbol dictionaries with fixed dictionaries and scalar quantization at 96 bytes.
+[F291] **Match hard channels by transmitted bits.** Learning
+64 grouped IDs per 64 subwords beat matched scalar rounding
+by 0.55 points but still reached only 86.06% at 96 bytes.
+All fields varied. Fourteen of 2,048 texts survived exactly.
 
 [F292] **Count types as well as tokens.** Test whether familiar IDs
 are still readable in at least 24 of 32 fixed placements. F263

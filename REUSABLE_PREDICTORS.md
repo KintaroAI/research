@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F308](llm-fundamentals/00308-subword-second/README.md) · At 54.56% second openings the half gap gave 30.47% joint versus 30.67% full. The location advantage over random remained uncertain.
+[F291](llm-fundamentals/00291-subword-dictionary/README.md) · At 96 bytes Learned reached 86.06%, Fixed 85.57% and Hybrid 85.51%. Only 14/2,048 Learned passages survived intact.
 
-Check vocabulary retention in F296 and all-edge discrete messages in F298. F299 removes metadata. F305 measures the effect of repeated copies.
+F298 checks all-edge hard messages. F299 learns from raw adjacency. F296 measures lost words and F304 tests joint access to a compact packet.
 
 Open work in `/tmp/subtree-1230`
 
-[F291](llm-fundamentals/00291-subword-dictionary/README.md) · [F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md)
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md)
-[F305](llm-fundamentals/00305-subword-roundtrip/README.md)
+[F296](llm-fundamentals/00296-subword-prevention/README.md) · [F298](llm-fundamentals/00298-subword-edges/README.md) · [F299](llm-fundamentals/00299-subword-adjacent/README.md)
+[F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
