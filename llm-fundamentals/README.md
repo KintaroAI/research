@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 379 experiments listed. [F00377](00377-subword-handoff/README.md). With name positions fixed, changing the relation gave 0/768 instead of 768/768. All 1,792 messages decoded exactly.
+**State (2026-12-30)** · 380 experiments listed. [F00377](00377-subword-handoff/README.md). With name positions fixed, changing the relation gave 0/768 instead of 768/768. All 1,792 messages decoded exactly.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -553,6 +553,7 @@ pip install torch numpy
 | [00376-subword-width](./00376-subword-width/) | Planned | Does width 64 improve both exact passage recovery and guarded prediction over Rare on independent 24,576-record banks? |
 | [00377-subword-handoff](./00377-subword-handoff/) | Negative | The matcher picked 84.64% correctly in matching forms but 16.08% on reversed roles. No inverse pair was correct in both directions. All 1,792 sentences decoded exactly. |
 | [00378-subword-seller](./00378-subword-seller/) | Planned | Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary? |
+| [00379-subword-arrange](./00379-subword-arrange/) | Planned | An interaction between consecutive messages improves order beyond scoring individual fragments by position. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

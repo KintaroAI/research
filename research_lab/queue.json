@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-arrange",
+    "track": "integration",
+    "title": "An interaction between consecutive messages improves order beyond scoring individual fragments by position.",
+    "hypothesis": "Test whether predicting story order from pairs of frozen messages beats estimating story position from each independently.",
+    "test": "Freeze the F354 writer and fit a small ordering readout on gapped pieces.",
+    "prerequisite": "Require faithful fragment readback, original orders and control checks.",
+    "stop": "Require 12% exact orders, 32% correct links and a gain of two points over single-fragment scoring and the frozen predictor.",
+    "cost": "Three 4,096-step readout fits on the 3090.",
+    "evidence": [
+      "F359",
+      "F354",
+      "F366"
+    ]
+  },
+  {
     "id": "subword-seller",
     "track": "integration",
     "title": "Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary?",

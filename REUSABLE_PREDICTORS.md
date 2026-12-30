@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F379](llm-fundamentals/00379-subword-arrange/README.md) · An interaction between consecutive messages improves order beyond scoring individual fragments by position.
+
 [F378](llm-fundamentals/00378-subword-seller/README.md) · Can a head trained on synthetic directional paraphrases recover both F377 and the charge/pay roles with novel vocabulary?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

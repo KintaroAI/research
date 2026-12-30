@@ -1,0 +1,61 @@
+{
+  "id": "subword-arrange",
+  "plan": "llm-fundamentals/tasks/00367-subword-arrange.md",
+  "plan_sha256": "f5fbfb407b8e47536dea60456f10ac71f8ba84ef9bcb95ca58985dad8e6d7c01",
+  "setup": "Freeze the F354 writer and fit a small ordering readout on gapped pieces.",
+  "claim": "An interaction between consecutive messages improves order beyond scoring individual fragments by position.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 262144,
+      "reason": "Distinct proposals with no blank line and known omissions."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Correct reads of each isolated fragment in five placements."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Original F359 panels and student orders reproduce."
+    },
+    {
+      "metric": "errors",
+      "group": "interventions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Term controls, stage gradients and random targets behave correctly."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "orders",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Scoring all permutations handles known links, ties and shuffling."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish success, point misses and interval misses."
+    }
+  ]
+}

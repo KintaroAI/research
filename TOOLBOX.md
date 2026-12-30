@@ -2391,6 +2391,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 [F378] will test paired supervision on artificial roles against new actors and verbs with and without the preposition cue.
 
+[F379] will test whether predicting story order from pairs of frozen messages beats estimating story position from each independently.
+
 ### Testing who did what to whom
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -4651,7 +4653,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1022 numbered reports**. The 477 recent records include replications,
+As of 2026-12-30 the toolbox links all **1023 numbered reports**. The 478 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4659,7 +4661,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 379 | [F22]–[F378] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 380 | [F22]–[F379] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5204,6 +5206,7 @@ Run `./research check` after editing.
 [F376]: llm-fundamentals/00376-subword-width/README.md
 [F377]: llm-fundamentals/00377-subword-handoff/README.md
 [F378]: llm-fundamentals/00378-subword-seller/README.md
+[F379]: llm-fundamentals/00379-subword-arrange/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
