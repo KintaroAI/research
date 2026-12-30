@@ -2657,7 +2657,7 @@ per target than the selected two read via Eight.
 
 [F409] used a 128 by 128 matrix and offset on new queries. It raised first-place retrieval from 11.58% to 19.48% on the unchanged old bank.
 
-[F413] will check the longer fallback on disjoint open stories with a fresh bank and the frozen policy.
+[F413] confirmed the longer fallback on 192 new stories. It won 82 pairs against 59 for recent text, preserving all 22 earlier distant wins. Literal lookup reached 75.
 
 ### Offline attention replay
 

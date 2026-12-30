@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F414](llm-fundamentals/00414-subword-indexbits/README.md) · Can a four-bit tree index save 70% of index bytes and keep 80% of useful context gain with at most five points of lost coverage?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F410](llm-fundamentals/00410-subword-rerank/README.md) · Scoring child keys on 16 candidates before opening one path raised correct passage from 25.24% to 50.10% and complete answers in place from 5.55% to 10.72%.
+[F413](llm-fundamentals/00413-subword-freshnames/README.md) · On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search.
 
-Compare sparse lookup under a budget with chronological grouping and full retrieval. Check retention across three versions.
+Measure compatibility across three generations, sparse first choice and lower-precision indexes. Keep a recent exact view as a control.
 
 Open work in `/tmp/tree2-1230`
 
 [F403](llm-fundamentals/00403-subword-generations/README.md) · [F411](llm-fundamentals/00411-subword-pairpractice/README.md) · [F412](llm-fundamentals/00412-subword-packetbeam/README.md)
-[F413](llm-fundamentals/00413-subword-freshnames/README.md)
+[F414](llm-fundamentals/00414-subword-indexbits/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

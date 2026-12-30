@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 415 experiments listed. [F00410](00410-subword-rerank/README.md). Using child keys on the top 16 raised full passage location from 25.24% to 50.10% and exact answers in place from 5.55% to 10.72%.
+**State (2026-12-30)** · 415 experiments listed. [F00413](00413-subword-freshnames/README.md). Tree Soft won 82/192 on a disjoint bank. It kept all 59 nearby and all 22 prior older wins. Literal lookup won 75.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -587,7 +587,7 @@ pip install torch numpy
 | [00410-subword-rerank](./00410-subword-rerank/) | Passed reranking | Scoring child keys on 16 candidates before opening one path raised correct passage from 25.24% to 50.10% and complete answers in place from 5.55% to 10.72%. |
 | [00411-subword-pairpractice](./00411-subword-pairpractice/) | Planned | Can practice with two frozen writers preserve three generations and gain five points on the oldest archive over Latest? |
 | [00412-subword-packetbeam](./00412-subword-packetbeam/) | Planned | Can grouped lookup at width 16 beat arrival order and recover half of dense joint accuracy at no more than 512 search comparisons? |
-| [00413-subword-freshnames](./00413-subword-freshnames/) | Planned | Does F407 keep at least 111/116 of new Recent wins and half the older successes, gaining at least five points over Recent? |
+| [00413-subword-freshnames](./00413-subword-freshnames/) | Passed new stories | On 192 new stories the 160-subword fallback kept 59 recent and 22 older wins and added one. Tree reached 82 against 75 for literal search. |
 | [00414-subword-indexbits](./00414-subword-indexbits/) | Planned | Can a four-bit tree index save 70% of index bytes and keep 80% of useful context gain with at most five points of lost coverage? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

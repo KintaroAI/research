@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00410 · Using child keys on the top 16 raised full passage location from 25.24% to 50.10% and exact answers in place from 5.55% to 10.72%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00413 · Tree Soft won 82/192 on a disjoint bank. It kept all 59 nearby and all 22 prior older wins. Literal lookup won 75. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -612,6 +612,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F409](00409-subword-keymap/README.md) Encode current text with two frozen writers and fit a ridge map for new queries. Compare damaged pairs, rotation, updating stored means and reindexing.
 
 [F410](00410-subword-rerank/README.md) Keep the initial bank scan fixed. Add a score from a candidate’s best child. Open the chosen path and compare with shuffled and child-only scoring.
+
+[F413](00413-subword-freshnames/README.md) Rebuild a disjoint open panel and bank. Freeze the search rule and repeat the protected fallback comparison with paired edits.
 
 ## Build & Test Commands
 
