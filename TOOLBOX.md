@@ -1944,7 +1944,12 @@ Check the actual rate separately on each kind of traffic.
 
 [F244] will compare four-path inference with optimized BF16 Flash attention and measure how prompt length changes the result.
 
-[F245] will measure text cost and transfer on the same adapted tree reader with four paths at every eligible query.
+[F245] **Evaluate one reader on both goals.** Ordinary Recent
+training followed by Key4 at all eligible positions achieved
+186 and 221 of 256 paired spellings against continued Dense
+168 and 211. Loss on 32 separate passages was about 0.004
+bits/byte lower at 1.44× Dense throughput. FP32 peak memory
+still exceeded Dense by over four times on the RTX 4090.
 
 [F246] will measure how much initial pooling the same search can survive without moving any question.
 

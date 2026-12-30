@@ -1892,3 +1892,8 @@ verified last-layer path selection at every byte, including archive construction
 
 **29 December 2026.** [F242](llm-fundamentals/00242-path-transfer/README.md)
 found large gains over two controls on new 800–1,279 byte gaps. Check the legal entries at every scoring position and count initial group sizes. An average across mostly direct reads can conceal a failure of search.
+
+## Continue the affordable tree and reopen detail at inference
+
+**29 December 2026.** [F245](llm-fundamentals/00245-path-combined/README.md)
+recovered 124 and 131 spelling pairs relative to trained Recent, losing none. The same deployed reader cleared the ordinary text threshold. Keep the no-search reader as an ablation and match Dense training when comparing adapted readers.

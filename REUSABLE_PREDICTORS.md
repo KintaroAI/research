@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F247](llm-fundamentals/00247-path-stream/README.md) · Can a streaming reader follow four paths online?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F243](llm-fundamentals/00243-path-gate/README.md) · At 10% of eligible head queries on text and 21% on names, Peak won 106 and 104 pairs. It retained 42% and 34% of the ordinary fidelity gain.
+[F245](llm-fundamentals/00245-path-combined/README.md) · Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed.
 
-Measure BF16, trained full-prompt quality, deeper compression and online single-byte search with all children retained.
+Check deployment with fused BF16 attention, the cost of searching a live stream and where larger initial groups hide the right path.
 
 Open work in `/tmp/ftree-1229`
 
-[F244](llm-fundamentals/00244-path-precision/README.md) · [F245](llm-fundamentals/00245-path-combined/README.md) · [F246](llm-fundamentals/00246-path-coarse/README.md)
+[F244](llm-fundamentals/00244-path-precision/README.md) · [F246](llm-fundamentals/00246-path-coarse/README.md) · [F247](llm-fundamentals/00247-path-stream/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

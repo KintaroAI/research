@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 248 experiments listed. [F00243](00243-path-gate/README.md). Gating search on a strong pooled key retained most of the name improvement and less than half the gain in ordinary distribution fidelity.
+**State (2026-12-29)** · 248 experiments listed. [F00245](00245-path-combined/README.md). After matched adaptation the full-prompt tree reader scored better on text and distant names than continued Dense on both starts.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -417,7 +417,7 @@ pip install torch numpy
 | [00242-path-transfer](./00242-path-transfer/) | Passed on fresh pooled cases | Key4 got 203 and 199 of 256 pairs against Base 79 and 79, shifted starts 79 and 80, Dense 178 and 206. Gaps were 800–1,279 bytes. |
 | [00243-path-gate](./00243-path-gate/) | Negative on ordinary fidelity | At 10% of eligible head queries on text and 21% on names, Peak won 106 and 104 pairs. It retained 42% and 34% of the ordinary fidelity gain. |
 | [00244-path-precision](./00244-path-precision/) | Planned | Does four-path prefill preserve its decisions and offer practical speed against fused BF16 Dense? |
-| [00245-path-combined](./00245-path-combined/) | Planned | Does the same adapted all-position Key4 reader recover distant names and keep ordinary text loss close to matched Dense? |
+| [00245-path-combined](./00245-path-combined/) | Passed combined prediction and detail goals | Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed. |
 | [00246-path-coarse](./00246-path-coarse/) | Planned | Can Key4 keep paired recall and beat both controls after adding two initial averaging levels? |
 | [00247-path-stream](./00247-path-stream/) | Planned | Can a streaming reader follow four paths online? |
 
