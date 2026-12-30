@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-30)** · 315 experiments listed. [F00298](00298-subword-edges/README.md). At 96 bytes per root, token recovery fell from 85.45% to 70.49% with hard writes and 60.20% with hard expansions too.
+**State (2026-12-30)** · 315 experiments listed. [F00302](00302-subword-roletransfer/README.md). Uniform raised correct handoff arguments from 15.07% to 34.93%. Role matching moved from 68.46% to 67.90%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -474,7 +474,7 @@ pip install torch numpy
 | [00299-subword-adjacent](./00299-subword-adjacent/) | Planned | Do unfiltered adjacent text fragments teach cross-story animal neighborhoods without training on synopses or their metadata? |
 | [00300-subword-unfold](./00300-subword-unfold/) | Overall failed, held locations improved | Predicting four child messages raised held-location roles from 50.23% to 68.49%, with no overall gain. Four stored children reached 86.04%. |
 | [00301-subword-retrieve](./00301-subword-retrieve/) | Two-block search failed | Two learned reads and 160 recent real IDs each followed 127/512 paired edits. Recent predicted stories better. Known locations gave 352 wins. |
-| [00302-subword-roletransfer](./00302-subword-roletransfer/) | Planned | Does uniform subword practice restore both explicit handoff arguments and access to roles from a single expanded passage root? |
+| [00302-subword-roletransfer](./00302-subword-roletransfer/) | Copy gain only | Uniform fixed 688 and damaged 78 argument triples. Expanded role accuracy stayed around 68%. Freezing the word table hurt both. |
 | [00303-subword-samepacket](./00303-subword-samepacket/) | Same packet passed | Both selected the correct family and returned exact text on 150/336 requests from one saved root. Next located 203 and returned zero intact. |
 | [00304-subword-compact](./00304-subword-compact/) | Planned | Can one frozen 96-byte root retain useful story matching and readable subwords together after fitting only a search projection? |
 | [00305-subword-roundtrip](./00305-subword-roundtrip/) | Planned | Can F263 Mean keep additional damage within one point over 16 text round trips while preserving at least 95% of the original IDs? |

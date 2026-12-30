@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F298](llm-fundamentals/00298-subword-edges/README.md) · Four hard writes and three hard expansions restored 60.20% of subwords, with 2,048 distinct roots and zero exact children.
+[F302](llm-fundamentals/00302-subword-roletransfer/README.md) · Uniform fixed 688 and damaged 78 argument triples. Expanded role accuracy stayed around 68%. Freezing the word table hurt both.
 
-F305 tests 16 cycles of reading and saving. F302 and F314 check vocabulary protection. F299 and F310 separate raw adjacency from supervised metadata.
+F314 increases vocabulary practice. F305 measures repeated saves. F299, F310 and F312 test lexical grouping and key costs.
 
 Open work in `/tmp/subtree-1230`
 
-[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F302](llm-fundamentals/00302-subword-roletransfer/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md)
-[F305](llm-fundamentals/00305-subword-roundtrip/README.md) · [F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md)
-[F314](llm-fundamentals/00314-subword-dose/README.md)
+[F299](llm-fundamentals/00299-subword-adjacent/README.md) · [F304](llm-fundamentals/00304-subword-compact/README.md) · [F305](llm-fundamentals/00305-subword-roundtrip/README.md)
+[F310](llm-fundamentals/00310-subword-breadth/README.md) · [F312](llm-fundamentals/00312-subword-widerate/README.md) · [F314](llm-fundamentals/00314-subword-dose/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2319,7 +2319,11 @@ before predicting. Compare with a reader given the cue location.
 Two learned reads tied 160 recent positions at 127/512 name
 pairs and lost on text. Providing the address gave 352 pairs.
 
-[F302] will test preservation of arguments and role retrieval in vocabulary-protected trees.
+[F302] **Check relational access after improving names.** One uniform
+replacement per 64 more than doubled readable handoffs to
+34.93%. Matching roles after expanding the root stayed near
+68%. Assigning both queries together helps under an extra
+one-to-one matching assumption.
 
 [F303] **Require the chosen packet to open.** On four pairs
 of animal words, Both found 167/336 correct neighbors and opened
