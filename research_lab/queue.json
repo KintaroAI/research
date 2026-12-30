@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-pool",
+    "track": "integration",
+    "title": "Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help?",
+    "hypothesis": "Test learned and mean keys at equal recursive attention budgets in the same small frozen Transformer.",
+    "test": "Distill tree poolers on TinyStories, then compare Mean, Latest, Learned and Dense using frozen F258 in all four layers.",
+    "prerequisite": "Recover dense names and language cost and verify prefix coverage.",
+    "stop": "Keep 90% of dense name wins within .02 bits and compare with averaging.",
+    "cost": "800 pooler updates and four readers on one RTX GPU.",
+    "evidence": [
+      "F258",
+      "F248"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

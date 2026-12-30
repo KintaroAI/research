@@ -1868,6 +1868,8 @@ summaries restored chance. For one digit, Dense went from a perfect
 pilot to 50% on the first main start. This stopped that comparison.
 [Inspect the per-digit errors](/home/user/data/research/llm-fundamentals/exp_00147/001_typed_cue/comparison.html).
 
+[F415] will test learned and mean keys at equal recursive attention budgets in the same small frozen Transformer.
+
 ### Searching a tree of past tokens
 
 [Study and reproduction](FOLD_STUDY.md) · [Inspect a query](/home/user/data/research/2026-12-29-fold/index.html)
@@ -4726,7 +4728,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1058 numbered reports**. The 513 recent records include replications,
+As of 2026-12-30 the toolbox links all **1059 numbered reports**. The 514 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4734,7 +4736,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 415 | [F22]–[F414] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 416 | [F22]–[F415] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5315,6 +5317,7 @@ Run `./research check` after editing.
 [F412]: llm-fundamentals/00412-subword-packetbeam/README.md
 [F413]: llm-fundamentals/00413-subword-freshnames/README.md
 [F414]: llm-fundamentals/00414-subword-indexbits/README.md
+[F415]: llm-fundamentals/00415-recsa-pool/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

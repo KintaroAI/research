@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F415](llm-fundamentals/00415-recsa-pool/README.md) · Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help?
+
 **30 December · [Recursive attention study](RECSA_STUDY.md), until 22:02 Chicago.**
 Start with a small RecSA reader and controls on F258. Compare chronological,
 content and combined passage indexes at fixed work, then check search

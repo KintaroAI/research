@@ -1,0 +1,77 @@
+{
+  "id": "recsa-pool",
+  "plan": "llm-fundamentals/tasks/00403-recsa-pool.md",
+  "plan_sha256": "259b4b94422bafb75fc8b1dd125c3f61f89327e3272ccb06146d96284ae3eac0",
+  "setup": "Distill tree poolers on TinyStories, then compare Mean, Latest, Learned and Dense using frozen F258 in all four layers.",
+  "claim": "Can recursive attention retain 90% of dense name wins within .02 bits per token, and does learning the summary help?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "files",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check the open F257 corpus and F258 checkpoint against verified results."
+    },
+    {
+      "metric": "errors",
+      "group": "groups",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Confirm the earlier cue and both candidate names align."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "dense",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match three F258 name bands and ordinary text."
+    },
+    {
+      "metric": "errors",
+      "group": "partition",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Cover each prefix exactly once without reading future tokens."
+    },
+    {
+      "metric": "errors",
+      "group": "equivalence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Compare to independent descent and all-open dense outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Plant and destroy the only useful evidence."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify the trainable stage and fixed backbone."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Distinguish successes, failures and uncertain paired effects."
+    }
+  ]
+}
