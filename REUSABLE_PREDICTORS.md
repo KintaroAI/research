@@ -12,22 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F262](llm-fundamentals/00262-subword-bits/README.md) · Can a change to encoding preserve useful content in exactly three bytes?
-
-[F261](llm-fundamentals/00261-subword-prior/README.md) · Does a language-model start improve transfer-role similarity while keeping reconstruction?
-
-[F260](llm-fundamentals/00260-subword-events/README.md) · Do nearby summaries unpack to the same event even if the same names occur in reverse order?
-
-[F259](llm-fundamentals/00259-subword-slots/README.md) · Can two learned requests and a pair of hard symbols each preserve useful details?
-
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
-[F257](llm-fundamentals/00257-subword-corpus/README.md) · 10,000 text IDs restored all 1,647,312,899 open bytes. The uint16 payload occupied 48.42% of the original file size.
+[F259](llm-fundamentals/00259-subword-slots/README.md) · Vector recovered 97.96% of eight-ID spans, Mean 98.10%. Vector slot one carried the back half. Hard sent the same pair for every input.
 
-Qualify the uncompressed reader on names and ordinary text. Then try one-level packing and unpacking with the same subword vocabulary.
+Compare meaning across reversed wording, test smaller payloads and merge the two continuous slots recursively. F258 is rerunning with verified FP64 passage scoring after an FP32 discrepancy.
 
 Open work in `/tmp/subtree-1230`
 
-[F258](llm-fundamentals/00258-subword-dense/README.md)
+[F258](llm-fundamentals/00258-subword-dense/README.md) · [F260](llm-fundamentals/00260-subword-events/README.md) · [F261](llm-fundamentals/00261-subword-prior/README.md)
+[F262](llm-fundamentals/00262-subword-bits/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -45,21 +45,6 @@
     ]
   },
   {
-    "id": "subword-slots",
-    "track": "integration",
-    "title": "Can two learned requests and a pair of hard symbols each preserve useful details?",
-    "hypothesis": "Compare two learned summaries and contextual means on eight subwords.",
-    "test": "Mean, Vector and Hard from the same random start on eight subwords. Two messages, eight parallel read positions.",
-    "prerequisite": "F257 round trips and isolated message path.",
-    "stop": "Stop after two checks of collapse with no useful signal.",
-    "cost": "Three 10k runs on the 3090.",
-    "evidence": [
-      "F257",
-      "F198",
-      "F197"
-    ]
-  },
-  {
     "id": "subword-dense",
     "track": "integration",
     "title": "Does a tied subword reader use changed names and beat unigram text cost?",

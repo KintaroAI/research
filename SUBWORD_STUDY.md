@@ -31,3 +31,5 @@ vocabulary. Recheck each baseline before drawing conclusions.
 ## Findings
 
 * [F257](llm-fundamentals/00257-subword-corpus/README.md) · 10,000 text IDs restored all 1,647,312,899 open bytes. The uint16 payload occupied 48.42% of the original file size.
+
+* [F259](llm-fundamentals/00259-subword-slots/README.md) · Vector recovered 97.96% of eight-ID spans, Mean 98.10%. Vector slot one carried the back half. Hard sent the same pair for every input.

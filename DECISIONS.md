@@ -1941,3 +1941,8 @@ test learned summaries on the units common in text LLMs. Retain
 reference. Recheck token distances and vocabulary costs before
 attributing any change to the tree. The [summary format](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors)
 and vocabulary sizes remain open.
+
+## Keep contextual averages and test the hard channel separately
+
+**29 December 2026.** [F259](llm-fundamentals/00259-subword-slots/README.md)
+showed no material gain from learned requests on eight-ID reconstruction. Keep Mean in the next level comparison. Require intervention evidence before interpreting distinct hard symbols.

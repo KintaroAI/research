@@ -2083,7 +2083,12 @@ A fixed window sees about four times as much text on average.
 
 [F258] will establish name sensitivity before studying subword compression.
 
-[F259] will compare two learned summaries and contextual means on eight subwords.
+[F259] **Replace each message separately.** Two continuous summary
+requests learned to carry different halves. Replacing the first
+damaged the last four tokens. Reversing slot order preserved
+99.72% token accuracy. Exact spans reached 97.96% against
+98.10% for contextual means. Both cost 1,024 bytes for 16 bytes
+of IDs. The three-byte pair collapsed to a constant.
 
 [F260] will test transfer roles across phrasings with controlled word order.
 

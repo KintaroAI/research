@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 263 experiments listed. [F00257](00257-subword-corpus/README.md). A train-only subword tokenizer restored every byte at 24.21% of the original sequence length.
+**State (2026-12-29)** · 263 experiments listed. [F00259](00259-subword-slots/README.md). The learned pair divided eight positions in half. Both vector methods recovered almost 98% of whole spans. The discrete pair was constant.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -431,7 +431,7 @@ pip install torch numpy
 | [00256-path-detail](./00256-path-detail/) | Passed quantized sibling details | Detail8 kept all 203 and 199 Key4 wins with zero pair changes at 13.28% of archived value bytes. This excludes the unchanged keys, live slots and workspace. |
 | [00257-subword-corpus](./00257-subword-corpus/) | Passed all splits | 10,000 text IDs restored all 1,647,312,899 open bytes. The uint16 payload occupied 48.42% of the original file size. |
 | [00258-subword-dense](./00258-subword-dense/) | Planned | Does a tied subword reader use changed names and beat unigram text cost? |
-| [00259-subword-slots](./00259-subword-slots/) | Planned | Can two learned requests and a pair of hard symbols each preserve useful details? |
+| [00259-subword-slots](./00259-subword-slots/) | Negative on hard symbols | Vector recovered 97.96% of eight-ID spans, Mean 98.10%. Vector slot one carried the back half. Hard sent the same pair for every input. |
 | [00260-subword-events](./00260-subword-events/) | Planned | Do nearby summaries unpack to the same event even if the same names occur in reverse order? |
 | [00261-subword-prior](./00261-subword-prior/) | Planned | Does a language-model start improve transfer-role similarity while keeping reconstruction? |
 | [00262-subword-bits](./00262-subword-bits/) | Planned | Can a change to encoding preserve useful content in exactly three bytes? |
