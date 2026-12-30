@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-donor",
+    "track": "integration",
+    "title": "Does actual memory add .005 bits over matched irrelevant prefixes, and does relevance still help when the source is missing?",
+    "hypothesis": "Test whether actual retrieved text helps beyond mixing two predictions with a matched irrelevant prefix.",
+    "test": "Recompute the Two winner, literal and recent-text probabilities on F386 and replace the selected words under the same mixture.",
+    "prerequisite": "Recover the original probabilities, verify paired availability and exclude accidental source returns.",
+    "stop": "Beat two irrelevant prefixes by .005 bits when present and test .0005 when missing separately.",
+    "cost": "Frozen F258 reader on GPU 1 with CPU replay.",
+    "evidence": [
+      "F386",
+      "F391"
+    ]
+  },
+  {
     "id": "subword-reassemble",
     "track": "integration",
     "title": "Can combining child and parent forecasts add two points to exact eight-piece order?",

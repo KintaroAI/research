@@ -1,0 +1,69 @@
+{
+  "id": "subword-donor",
+  "plan": "llm-fundamentals/tasks/00380-subword-donor.md",
+  "plan_sha256": "93fa5b55a52c4e28abc0ef97b9797c399576430b6ed635aff15b425fb23a8e10",
+  "setup": "Recompute the Two winner, literal and recent-text probabilities on F386 and replace the selected words under the same mixture.",
+  "claim": "Does actual memory add .005 bits over matched irrelevant prefixes, and does relevance still help when the source is missing?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "integrity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verified F258, F386 and F391 sources."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3840,
+      "reason": "Each query has one earlier record and one missing trial."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "substitute",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Preserve decisions and the two bank populations with no accidental source."
+    },
+    {
+      "metric": "errors",
+      "group": "prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce the selected examples directly from weights."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Perturb future answers and keep all earlier scores unchanged."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce the archived mixture and sequence identity."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check point and uncertainty decisions."
+    }
+  ]
+}
