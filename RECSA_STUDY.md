@@ -35,3 +35,5 @@ includes stable IDs with trainable embeddings.
 * [F417](llm-fundamentals/00417-subword-vintages/README.md) · After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text.
 
 * [F415](llm-fundamentals/00415-recsa-pool/README.md) · Frozen F258, 800 pooler updates. Learned keys saved .13957 bits per subword over mean keys but trailed Dense by 86 of 512 name pairs.
+
+* [F419](llm-fundamentals/00419-subword-datecal/README.md) · Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild.

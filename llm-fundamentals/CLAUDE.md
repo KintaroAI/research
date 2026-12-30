@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00415 · Distilling summary keys kept 285 of 512 name pairs against 261 with averaging and 371 dense. The frozen tree cost .40055 extra bits per subword. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00419 · Standardizing scores by writing date regained 833 original hits but lost 913 intermediate ones. Even perfect date selection reached only 15.00% on original targets versus 45.02% after rebuilding keys. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -626,6 +626,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F417](00417-subword-vintages/README.md) Swap the dates of even and odd records so each passage appears in both formats. Compare age bias, retrieval and exact reads on identical mixed banks.
 
 [F415](00415-recsa-pool/README.md) Use per-layer trees, candidate-local rotation and one partition softmax. Check exact cue access before crediting a selector for answering correctly.
+
+[F419](00419-subword-datecal/README.md) Center or standardize scores at each date for each query. Check eligibility by taking the best raw match on the correct date, and use scrambled date labels as a control.
 
 ## Build & Test Commands
 

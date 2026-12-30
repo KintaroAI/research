@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F415](llm-fundamentals/00415-recsa-pool/README.md) · Frozen F258, 800 pooler updates. Learned keys saved .13957 bits per subword over mean keys but trailed Dense by 86 of 512 name pairs.
+[F419](llm-fundamentals/00419-subword-datecal/README.md) · Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild.
 
-Check the 800-step backbone comparison in F420 and whether calibration can rescue hidden memories in F419.
+Test targeted reopening of candidates from both writing dates. Compare a current key with exact matching of decoded text under the same budget.
 
 Open work in `/tmp/recsa-1230`
 
-[F416](llm-fundamentals/00416-subword-twotrees/README.md) · [F418](llm-fundamentals/00418-subword-bridge/README.md) · [F419](llm-fundamentals/00419-subword-datecal/README.md)
-[F420](llm-fundamentals/00420-recsa-adapt/README.md) · [F421](llm-fundamentals/00421-subword-timeread/README.md)
+[F416](llm-fundamentals/00416-subword-twotrees/README.md) · [F418](llm-fundamentals/00418-subword-bridge/README.md) · [F420](llm-fundamentals/00420-recsa-adapt/README.md)
+[F421](llm-fundamentals/00421-subword-timeread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

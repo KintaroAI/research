@@ -2245,7 +2245,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F419] will check whether calibrating scores by date repairs the bias against older targets.
+[F419] standardized scores by writing date, recovering 833 old hits and losing 913 intermediate hits. Even knowing the target date left original retrieval at 15.00% against 45.02% from full refresh.
 
 [F417] found zero of 8,192 original targets first in mixed banks despite 1,942 of 2,048 exact reads by address. Rebuilding all keys from the two old formats restored 45.02% on original targets against 45.14% from current text.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 422 experiments listed. [F00415](00415-recsa-pool/README.md). Distilling summary keys kept 285 of 512 name pairs against 261 with averaging and 371 dense. The frozen tree cost .40055 extra bits per subword.
+**State (2026-12-30)** · 422 experiments listed. [F00419](00419-subword-datecal/README.md). Standardizing scores by writing date regained 833 original hits but lost 913 intermediate ones. Even perfect date selection reached only 15.00% on original targets versus 45.02% after rebuilding keys.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -593,7 +593,7 @@ pip install torch numpy
 | [00416-subword-twotrees](./00416-subword-twotrees/) | Planned | Can two trees save another 0.001 bits per subword at the same search and reading budget? |
 | [00417-subword-vintages](./00417-subword-vintages/) | Saved failed, refresh passed | After two changes, Pair found zero of 8,192 original targets when both dates competed. Refreshing all keys from old roots restored 45.02% against 45.14% from original text. |
 | [00418-subword-bridge](./00418-subword-bridge/) | Planned | Predictive training makes a writer's summary more useful to a separate frozen language model. |
-| [00419-subword-datecal](./00419-subword-datecal/) | Planned | Can within-date score standardization recover old hits without losing more than five points on newer targets? |
+| [00419-subword-datecal](./00419-subword-datecal/) | Negative | Calibrating by writing date restored 833 original hits and lost 913 intermediate ones. Perfect date selection could reach only 15.00% on original targets, versus 45.02% after a rebuild. |
 | [00420-recsa-adapt](./00420-recsa-adapt/) | Planned | Can the same small language model learn to use recursive attention within 90% of dense wins and .02 bits per subword? |
 | [00421-subword-timeread](./00421-subword-timeread/) | Planned | Do two trees improve older name wins by three points when adjacent records actually belong together? |
 
