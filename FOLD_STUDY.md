@@ -65,3 +65,5 @@ is for later.
 * [F244](llm-fundamentals/00244-path-precision/README.md) · BF16 Key4 ran at 0.98× Flash Dense at 2K, 1.05× at 4K, 1.26× at 8K, 1.69× at 16K and about 2.65× at 32K. Quality was checked only at 8K.
 
 * [F246](llm-fundamentals/00246-path-coarse/README.md) · Key4 retained 171 and 173 of 256 pairs at twice the group width. At four times it missed with 151 and 148. Key32 recovered 178 and 185.
+
+* [F247](llm-fundamentals/00247-path-stream/README.md) · At 8K, Key4 used 40.75 MiB of persistent K/V vs Dense 64. It ran at 1.15× the matched Dense rate, short of 1.25×. Every top byte agreed with parallel Key4.

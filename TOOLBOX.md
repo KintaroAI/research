@@ -1962,7 +1962,12 @@ with four paths per head. At fourfold and eightfold width,
 Count the work of reading parents and following children
 separately. Saving scores at one stage can cost more later.
 
-[F247] will retain last-layer children and search them on each new byte with a shared page kernel for all arms.
+[F247] **Use the same fast kernel for the control.** Retaining
+all final-layer children on device and opening four paths
+each eligible step cost about 3% versus Recent. Dense took
+203 instead of 3,102 microseconds per byte with the new page
+reduction. Key4 reached 1.15× matched Dense speed. The
+earlier 3.67× streaming result does not generalize.
 
 [F248] will test trained Key4 against continued Flash Dense on paired recall, ordinary text, throughput and memory together.
 

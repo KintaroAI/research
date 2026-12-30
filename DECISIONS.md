@@ -1897,3 +1897,8 @@ found large gains over two controls on new 800–1,279 byte gaps. Check the lega
 
 **29 December 2026.** [F245](llm-fundamentals/00245-path-combined/README.md)
 recovered 124 and 131 spelling pairs relative to trained Recent, losing none. The same deployed reader cleared the ordinary text threshold. Keep the no-search reader as an ablation and match Dense training when comparing adapted readers.
+
+## Benchmark the same incremental kernel on Dense and tree reads
+
+**29 December 2026.** [F247](llm-fundamentals/00247-path-stream/README.md)
+cut the Dense baseline from 3,102 to 203 microseconds per byte on one 3090 with a common page reduction. The updated estimate for searchable Key4 is 1.15× matched Dense at 8K. Treat F232 as specific to its original implementation.

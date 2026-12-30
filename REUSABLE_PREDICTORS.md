@@ -12,18 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F250](llm-fundamentals/00250-path-order/README.md) · Does opening more branches early improve distant recall at fixed work?
-
-[F249](llm-fundamentals/00249-path-length/README.md) · Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F246](llm-fundamentals/00246-path-coarse/README.md) · Key4 retained 171 and 173 of 256 pairs at twice the group width. At four times it missed with 151 and 148. Key32 recovered 178 and 185.
+[F247](llm-fundamentals/00247-path-stream/README.md) · At 8K, Key4 used 40.75 MiB of persistent K/V vs Dense 64. It ran at 1.15× the matched Dense rate, short of 1.25×. Every top byte agreed with parallel Key4.
 
-Test the trained reader with BF16, a live per-byte search and transfer beyond the training length. Treat summary resolution and path count jointly.
+Check the captured BF16 reader on adapted weights, test longer prompt quality and compare equal budgets of opening branches.
 
 Open work in `/tmp/ftree-1229`
 
-[F247](llm-fundamentals/00247-path-stream/README.md) · [F248](llm-fundamentals/00248-path-deploy/README.md)
+[F248](llm-fundamentals/00248-path-deploy/README.md) · [F249](llm-fundamentals/00249-path-length/README.md) · [F250](llm-fundamentals/00250-path-order/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

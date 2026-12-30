@@ -43,21 +43,6 @@
     ]
   },
   {
-    "id": "path-stream",
-    "track": "integration",
-    "title": "Can a streaming reader follow four paths online?",
-    "hypothesis": "Retain last-layer children and search them on each new byte with a shared page kernel for all arms.",
-    "test": "Compare single-byte FP32 graph readers for Dense, Recent and Key4. Use one matched page reduction kernel and retain a searchable final-layer archive.",
-    "prerequisite": "Check immutable archived pages, causal appends, full streamed predictions and agreement with FP64 on synthetic reads.",
-    "stop": "Stop for failed admission, verification or the time limit.",
-    "cost": "Two 8K passages, two starts and six orderings on the GPU.",
-    "evidence": [
-      "F232",
-      "F237",
-      "F240"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
