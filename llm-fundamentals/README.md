@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 439 experiments listed. [F00433](00433-recsa-backward/README.md). Fused training of the tree took 20.66 and 20.82 seconds versus 187.53 eager with 8.98% of the peak memory. It solved 379 and 375 paired edits against 377 eager. Dense took 9.56 seconds.
+**State (2026-12-30)** · 440 experiments listed. [F00433](00433-recsa-backward/README.md). Fused training of the tree took 20.66 and 20.82 seconds versus 187.53 eager with 8.98% of the peak memory. It solved 379 and 375 paired edits against 377 eager. Dense took 9.56 seconds.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -613,6 +613,7 @@ pip install torch numpy
 | [00436-subword-backoff](./00436-subword-backoff/) | Planned | Can stricter refusal or mixing predictions cut absent-source costs without losing more than 10% of the savings when present? |
 | [00437-subword-backtest](./00437-subword-backtest/) | Planned | Do safer reading rules retain 90% of memory gains while controlling missing harm on different stories without new calibration? |
 | [00438-recsa-force](./00438-recsa-force/) | Planned | Will exact access restore at least 32 paired answers across the 4,096-position interruption? |
+| [00439-subword-timefold](./00439-subword-timefold/) | Planned | Can one stored sum of two passage keys retain the prediction gain at the original search budget? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

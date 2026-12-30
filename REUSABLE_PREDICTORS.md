@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F439](llm-fundamentals/00439-subword-timefold/README.md) · Can one stored sum of two passage keys retain the prediction gain at the original search budget?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F433](llm-fundamentals/00433-recsa-backward/README.md) · Fused differentiation reduced 800 updates from 187.53 to 20.66–20.82 seconds, with .79 GiB peak against 8.80. Dense still led at 9.56 seconds.
 

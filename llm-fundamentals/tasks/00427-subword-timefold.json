@@ -1,0 +1,85 @@
+{
+  "id": "subword-timefold",
+  "plan": "llm-fundamentals/tasks/00427-subword-timefold.md",
+  "plan_sha256": "528405f6fad4d4917d8fc71755161eaae4ff58fb7e1b44ca805e671d5aa1ed2c",
+  "setup": "Use F432 true neighbor pairs and ordinary next-subword costs. Compare separate predecessor keys with a single summed key, damaged alignment and changing the entire hierarchy at matched budgets.",
+  "claim": "Can one stored sum of two passage keys retain the prediction gain at the original search budget?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify latest F432 and its source and model hashes."
+    },
+    {
+      "metric": "errors",
+      "group": "questions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 15360,
+      "reason": "Validate paired queries, banks and gap-free supplied contexts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Match Wide and Back decisions and predictions across gaps."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Perturb later IDs and recover the first predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Supplied sources must beat recent and unrelated text on both pilot gaps."
+    },
+    {
+      "metric": "errors",
+      "group": "algebra",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm exact sums, damage, magnitude effects and ties."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "exhaustive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match exhaustive rankings under anchor and summed hierarchies."
+    },
+    {
+      "metric": "errors",
+      "group": "budgets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check positions, score counts and byte costs per method."
+    },
+    {
+      "metric": "errors",
+      "group": "verdicts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify quality and coverage margins on examples."
+    }
+  ]
+}
