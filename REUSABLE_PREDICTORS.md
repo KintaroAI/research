@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F251](llm-fundamentals/00251-path-hit/README.md) · Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts?
-
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F247](llm-fundamentals/00247-path-stream/README.md) · At 8K, Key4 used 40.75 MiB of persistent K/V vs Dense 64. It ran at 1.15× the matched Dense rate, short of 1.25×. Every top byte agreed with parallel Key4.
+[F248](llm-fundamentals/00248-path-deploy/README.md) · Key4 won 184 and 222 of 256 vs Dense 168 and 212. It cost 0.00437 and 0.00372 fewer bits/byte at 1.26× Flash Dense throughput. Graph pools were 256 vs 174 MiB.
 
-Check the captured BF16 reader on adapted weights, test longer prompt quality and compare equal budgets of opening branches.
+Qualify longer prompts before interpreting speed beyond 8K, then check whether opening the actual spelling explains recovery.
 
 Open work in `/tmp/ftree-1229`
 
-[F248](llm-fundamentals/00248-path-deploy/README.md) · [F249](llm-fundamentals/00249-path-length/README.md) · [F250](llm-fundamentals/00250-path-order/README.md)
+[F249](llm-fundamentals/00249-path-length/README.md) · [F250](llm-fundamentals/00250-path-order/README.md) · [F251](llm-fundamentals/00251-path-hit/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

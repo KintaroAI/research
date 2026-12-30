@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 252 experiments listed. [F00247](00247-path-stream/README.md). Online search with addressable children matched all top bytes of parallel Key4. Its speedup was too small against matched streaming Dense.
+**State (2026-12-29)** · 252 experiments listed. [F00248](00248-path-deploy/README.md). Trained Key4 passed recall, ordinary quality, memory and prompt throughput against Flash Dense at 8K.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -420,7 +420,7 @@ pip install torch numpy
 | [00245-path-combined](./00245-path-combined/) | Passed combined prediction and detail goals | Trained Key4 got 186 and 221 of 256 pairs vs continued Dense 168 and 211. Loss was 0.00426 and 0.00377 bits/byte lower at 1.44× Dense FP32 speed. |
 | [00246-path-coarse](./00246-path-coarse/) | Negative at fourfold initial pooling | Key4 retained 171 and 173 of 256 pairs at twice the group width. At four times it missed with 151 and 148. Key32 recovered 178 and 185. |
 | [00247-path-stream](./00247-path-stream/) | Negative on throughput, passed fidelity | At 8K, Key4 used 40.75 MiB of persistent K/V vs Dense 64. It ran at 1.15× the matched Dense rate, short of 1.25×. Every top byte agreed with parallel Key4. |
-| [00248-path-deploy](./00248-path-deploy/) | Planned | Does the same deployed graph achieve distant recall, low ordinary loss, speed and low peak together? |
+| [00248-path-deploy](./00248-path-deploy/) | Passed joint trained BF16 checks | Key4 won 184 and 222 of 256 vs Dense 168 and 212. It cost 0.00437 and 0.00372 fewer bits/byte at 1.26× Flash Dense throughput. Graph pools were 256 vs 174 MiB. |
 | [00249-path-length](./00249-path-length/) | Planned | Can Key4 preserve paired recall and ordinary text quality at longer positions with unchanged name gaps? |
 | [00250-path-order](./00250-path-order/) | Planned | Does opening more branches early improve distant recall at fixed work? |
 | [00251-path-hit](./00251-path-hit/) | Planned | Are paths touching the name sufficient and necessary for at least four in five Key4 rescues on both starts? |

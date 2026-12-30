@@ -1969,7 +1969,12 @@ each eligible step cost about 3% versus Recent. Dense took
 reduction. Key4 reached 1.15× matched Dense speed. The
 earlier 3.67× streaming result does not generalize.
 
-[F248] will test trained Key4 against continued Flash Dense on paired recall, ordinary text, throughput and memory together.
+[F248] **Use trained Key4 as the 8K reference.** At 8,192 bytes,
+F238 ordinary training plus F244 BF16 Key4 produced 184 and
+222 of 256 strict spelling pairs versus continued Flash Dense
+168 and 212. Its average loss on 32 passages was about 0.004
+bits/byte lower and its throughput 1.26× Dense. Its graph
+pool was 256 vs 174 MiB. Recheck quality if length changes.
 
 [F249] will check ordinary suffix cost and pooled recall after moving the same questions into longer prompts.
 

@@ -1902,3 +1902,8 @@ recovered 124 and 131 spelling pairs relative to trained Recent, losing none. Th
 
 **29 December 2026.** [F247](llm-fundamentals/00247-path-stream/README.md)
 cut the Dense baseline from 3,102 to 203 microseconds per byte on one 3090 with a common page reduction. The updated estimate for searchable Key4 is 1.15× matched Dense at 8K. Treat F232 as specific to its original implementation.
+
+## Use trained BF16 Key4 for the next 8K comparisons
+
+**29 December 2026.** [F248](llm-fundamentals/00248-path-deploy/README.md)
+cleared ordinary prediction, difficult spelling, throughput and memory goals with one captured implementation. Keep trained Recent as the cheaper control, continued Flash Dense as reference and the 8K limit explicit.

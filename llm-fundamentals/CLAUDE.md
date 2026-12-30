@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00247 · Online search with addressable children matched all top bytes of parallel Key4. Its speedup was too small against matched streaming Dense. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00248 · Trained Key4 passed recall, ordinary quality, memory and prompt throughput against Flash Dense at 8K. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -288,6 +288,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F246](00246-path-coarse/README.md) shrinks each remote node at fixed query positions, then varies how many paths can be reopened.
 
 [F247](00247-path-stream/README.md) retains merged last-layer pages on device and reopens paths during live appends, comparing all three readers with the same page kernel.
+
+[F248](00248-path-deploy/README.md) uses the same captured BF16 readers for prompt timing, ordinary text loss and difficult spelling choices with matched continuation.
 
 ## Build & Test Commands
 
