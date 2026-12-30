@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-scales",
+    "track": "integration",
+    "title": "Can one prediction head per direction serve two levels of the tree while retaining accurate copying?",
+    "hypothesis": "Train a common student and teacher on both 16- and 32-ID directional tasks while still practicing recursive copying.",
+    "test": "Continue F354 Split with the same heads and same clean and altered text while reweighting the relative objectives at 16 and 32 IDs.",
+    "prerequisite": "Reproduce F354, F359, F371 inputs and scored predictions. Verify loss identity, group isolation and teacher updates.",
+    "stop": "Get 40% direct parent order, 45% child order, a 15-point parent gain and preserved copying.",
+    "cost": "Three 12288-step continuations on the 3090.",
+    "evidence": [
+      "F371",
+      "F359",
+      "F354",
+      "F369"
+    ]
+  },
+  {
     "id": "subword-binding",
     "track": "integration",
     "title": "Can learned child alignment recover F368 on both original and fresh names?",

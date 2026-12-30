@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F373](llm-fundamentals/00373-subword-scales/README.md) · Can one prediction head per direction serve two levels of the tree while retaining accurate copying?
+
 [F372](llm-fundamentals/00372-subword-binding/README.md) · Can learned child alignment recover F368 on both original and fresh names?
 
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**

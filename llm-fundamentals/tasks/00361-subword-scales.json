@@ -1,0 +1,69 @@
+{
+  "id": "subword-scales",
+  "plan": "llm-fundamentals/tasks/00361-subword-scales.md",
+  "plan_sha256": "bec7c82d70b506b388bbcca1caf50b2d5cc6f4631ce2e7447ae9f88a79ad10e0",
+  "setup": "Continue F354 Split with the same heads and same clean and altered text while reweighting the relative objectives at 16 and 32 IDs.",
+  "claim": "Can one prediction head per direction serve two levels of the tree while retaining accurate copying?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "schedules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 196608,
+      "reason": "Match distinct positions without double newlines, with eight substituted positions in each half"
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce F359 and F371 predictions before training"
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Rehearse all three objectives and their EMA movements from identical parameters"
+    },
+    {
+      "metric": "errors",
+      "group": "pieces",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check no neighboring content reaches the message at either depth"
+    },
+    {
+      "metric": "errors",
+      "group": "matching",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Reproduce the previous 16-ID loss using the same batch and weights"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Match the independent shuffles and retrieval tests at both scales"
+    },
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check gains, preservation floors, controls and intervals on synthetic inputs"
+    }
+  ]
+}
