@@ -1858,7 +1858,11 @@ exact window before crediting compression.
 
 [F231] will continue Fold128 and Dense on identical story batches for 5,000 updates, scoring late and scattered recall without learning from the probes.
 
-[F232] will test real incremental cache updates against the parallel recent-first tree reader and time decoding at 8K.
+[F232] **Delay merges to implement recent-first reading.** The fixed
+schedule needs at most one merge per layer at a block retirement.
+Streaming 8,192 bytes used 8.75 MiB versus 64 MiB for Dense, with
+3.67× throughput on one 3090. Loss was higher. Arbitrary reopening
+requires extra storage for discarded nodes.
 
 [F233] will restore full attention one layer at a time on scattered names to localize the cost of Fold128.
 

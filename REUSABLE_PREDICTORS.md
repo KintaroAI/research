@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **29 December · [Fold and tree study](FOLD_STUDY.md) until 03:51 UTC.**
-[F230](llm-fundamentals/00230-forest-frontier/README.md) · Recent kept 113 and 103 far pairs against Dense 106 and 103 at 1.57× prompt speed. Its last layer preserved 115 of 128 first mentions individually.
+[F232](llm-fundamentals/00232-forest-stream/README.md) · Recent used 8.75 MiB versus 64 MiB at 8K and ran at 3.67× cached Dense speed on one RTX 3090. This active-only implementation drops merged children.
 
-Complete matched Fold128 training and cache verification. Check tree transfer against an exact sliding window on the F228 stories.
+Continue matched Fold training and layer controls. Test a backing store that retains the children while keeping the active read budget small.
 
 Open work in `/tmp/ftree-1229`
 
-[F231](llm-fundamentals/00231-fold-tune/README.md) · [F232](llm-fundamentals/00232-forest-stream/README.md) · [F233](llm-fundamentals/00233-fold-depth/README.md)
-[F234](llm-fundamentals/00234-forest-window/README.md)
+[F231](llm-fundamentals/00231-fold-tune/README.md) · [F233](llm-fundamentals/00233-fold-depth/README.md) · [F234](llm-fundamentals/00234-forest-window/README.md)
 
 Keep duplicate addresses, the closed exam sealed and the RAG index idea deferred.
 

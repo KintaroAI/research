@@ -1862,3 +1862,8 @@ under discussion.
 
 **29 December 2026.** [F228](llm-fundamentals/00228-fold-scatter/README.md)
 found 122 of 128 medium pairs with both compressed readers on each start. The last layer could still see every medium first name in its exact window. Use the far cases and report which names remain unpooled when testing access to compressed history.
+
+## Keep the live cache separate from archived detail
+
+**29 December 2026.** [F232](llm-fundamentals/00232-forest-stream/README.md)
+showed a bounded live cache can reproduce the recent-first parallel predictions. Preserve the option to follow a branch all the way to its original leaves. Account for the extra archive, including the cost to write and read it. A smaller active set alone does not establish smaller total storage.

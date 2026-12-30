@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00230 · Recent-first fixed nodes recovered shifted names while matching the Fold128 loss allowance. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00232 · Incremental Recent agreed with the parallel reader and used 8.75 MiB of active keys and values. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -254,6 +254,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F229](00229-forest-replay/README.md) compares reopening the same number of nodes by mass, age and displaced priority on recorded queries.
 
 [F230](00230-forest-frontier/README.md) tests a binary archive and extra reads of recent children in the full model.
+
+[F232](00232-forest-stream/README.md) tests one-byte updates of the fixed recent-first schedule and checks every logit against each parallel policy.
 
 ## Build & Test Commands
 
