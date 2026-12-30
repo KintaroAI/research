@@ -6,6 +6,8 @@ import sys
 from site_core import layout,require
 
 CARDS=[
+    ('direction','F344 · Prediction','Ask for the past or future',
+     'Reverse the direction while the visible passage stays fixed. See which forecasts change and how often both answers are right.'),
     ('search','F339 · Search budget','Adjust the number of branches',
      'Compare grouping by similarity with reading order across five sizes. Inspect which passages the tree actually found and what they cost.'),
     ('deep','F324 · Packing and unpacking','Read the reconstructed stories',

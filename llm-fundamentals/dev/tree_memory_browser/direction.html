@@ -1,0 +1,41 @@
+<style>
+#ques{border-left:4px solid var(--green);padding:.3rem 1rem;background:#eef1ef}
+#pieces{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem auto}
+#pieces blockquote{font-size:1.12rem}
+#pieces>div{display:flex;flex-direction:column;min-width:0}
+#pieces p{margin:auto 0 0}
+#pieces .focus{border:2px solid var(--green);background:var(--soft)}
+#result{font-weight:600}
+#stats tbody tr.focus{background:var(--soft)}
+#stats th,#stats td{white-space:nowrap}
+@media(max-width:660px){#pieces{grid-template-columns:1fr;gap:.6rem}#pieces blockquote{font-size:1rem}}
+</style>
+<p class="lead">Give the predictor one passage. Ask what came before it, then ask what came next.
+Each question offers the same two passages. Both belong to the story.</p>
+<div class="controls">
+<label>Model <select id="model"></select></label>
+<label>Passage <input type="number" min="1" max="1348" value="1" id="row"></label>
+<button id="prev">←</button><button id="next">→</button>
+<label>Visible part <select id="piece"><option value="0">B</option><option value="1">C</option></select></label>
+</div>
+<p class="sub" id="location"></p>
+<div id="ques"><small>Visible to the predictor</small><blockquote id="visible"></blockquote></div>
+<div class="controls"><span>Ask for</span><button id="backward">← Previous passage</button><button id="forward">Next passage →</button></div>
+<div id="pieces"></div>
+<p aria-live="polite" id="result"></p>
+<div class="controls"><span>Find the next case</span>
+<button id="findBoth">Both right</button><button id="findSame">Same answer</button><button id="findNeither">Both wrong</button></div>
+<p class="sub">Scores are cosine similarities to the two teacher targets. They are not probabilities.
+The prediction comes from the visible 16 subwords and one direction request. Only the evaluator
+sees the candidates. Some words cross a boundary.</p>
+<h2>Every passage, both questions</h2>
+<div class="scroll"><table id="stats"><thead><tr>
+<th>Model</th><th>Previous</th><th>Next</th><th>Average</th><th>Both correct</th><th>Changed answer</th>
+</tr></thead><tbody></tbody></table></div>
+<p>Each of the 1,348 passages provides two queries and each query gets both requests.
+A system that always gives the same answer gets 50% overall, even if it recognizes
+the topic perfectly. It can never answer both correctly for the same input.</p>
+<p><strong>Mixed</strong> learns to copy, find the matching branch and predict its
+hidden representation. <strong>Sibling</strong> learns copying and hidden prediction.
+<strong>Paired</strong> learns copying and matching. <strong>Copy</strong> uses the
+copy objective alone. The last two models have untrained prediction heads.</p>

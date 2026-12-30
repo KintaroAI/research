@@ -49,3 +49,14 @@ overview generator after building all pages.
 NODE_PATH="$HOME/node_modules" node qa-search.js "$P/search.html"
 ../venv/bin/python -B overview.py "$P"
 ```
+
+## Direction requests
+
+Use the verified F257, F332 and F344 arrays. Recalculate both requests
+for each middle piece and count correct and reversed selections.
+
+```sh
+../venv/bin/python -B direction.py "$D" "$P/direction.html"
+NODE_PATH="$HOME/node_modules" node qa-direction.js "$P/direction.html"
+../venv/bin/python -B overview.py "$P"
+```
