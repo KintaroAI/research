@@ -71,3 +71,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F351](llm-fundamentals/00351-subword-origin/README.md) · Neutral contexts alone gave 52.03% purity and 67.19% other-bank accuracy. Literal bags did better at 61.07% and 75%.
 
 * [F348](llm-fundamentals/00348-subword-gap/README.md) · Across a 32-token gap, character triples found 90.11% among four and saved 0.06678 bits per ID. First-token likelihood fell to 29.31%.
+
+* [F349](llm-fundamentals/00349-subword-votes/README.md) · Adding neighbors’ next-token votes hurt across all four lookups. The pilot chose the unchanged reader for every one.

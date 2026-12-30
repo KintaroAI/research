@@ -2535,7 +2535,7 @@ per target than the selected two read via Eight.
 
 [F348] moved the stored record 32 subwords further back while protecting the same 96-ID query and 32 targets. First observed ID recognition fell from 96.02% to 29.31%. Character triples still located 90.11% and saved 0.06678 bits over the suffix. Pricing all 96 observed IDs found 97.45% but required multiple passes over all candidates.
 
-[F349] will test whether archived continuations can improve frozen next-token probabilities without prompting.
+[F349] tested next-ID votes from ten neighbors with the same last 16 subwords as the reader. All pilot mixtures selected zero. Even a 1% weight cost 0.01249 bits for the 48-byte key, 0.01228 for the continuous key and 0.00294 for literal matches. Only the literal match beat its label shuffle reliably.
 
 [F352] will compare bounded search and reranking with full lookup on interrupted stories.
 

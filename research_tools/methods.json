@@ -2661,9 +2661,9 @@
     ],
     "inputs": "A language reader, fixed total costs and paired examples whose earlier name changes the expected completion.",
     "outputs": "Paired preference flips, natural prediction loss, address accuracy and the gap to a supplied address.",
-    "evidence": "F293 Mean directly as a prefix gave zero of 512 name changes, opening it to text gave 333. F301 learned retrieval tied a recent window at 127/512 and trailed it on natural text. F323 opening all eight improved messages reached 372/512. Opening only two selected messages reached 146 versus 414 with a supplied location. F325 Protect 96 positions and reopen one 64-ID block. Supplied cues won 329/384 paired edits against 116 with recent context. F329 Forecast mass located 675/768 unique earlier mentions in unbroken stories vs 331 with exchanged suffix forecasts. F333 Inverted lookup matched exhaustive Peak on hits with six probes at 32 records. The guarded reader saved 0.1972 bits per eligible repetition. F342 On 8,192 resumes of four interleaved stories trigram lookup saved 0.08247 bits per ID vs suffix alone, interval 0.07919 to 0.08587. F348 On 8,192 trials with a gap, character triples located 90.11% and saved 0.06678 bits per target [0.06341, 0.07022] versus no old record.",
+    "evidence": "F293 Mean directly as a prefix gave zero of 512 name changes, opening it to text gave 333. F301 learned retrieval tied a recent window at 127/512 and trailed it on natural text. F323 opening all eight improved messages reached 372/512. Opening only two selected messages reached 146 versus 414 with a supplied location. F325 Protect 96 positions and reopen one 64-ID block. Supplied cues won 329/384 paired edits against 116 with recent context. F329 Forecast mass located 675/768 unique earlier mentions in unbroken stories vs 331 with exchanged suffix forecasts. F333 Inverted lookup matched exhaustive Peak on hits with six probes at 32 records. The guarded reader saved 0.1972 bits per eligible repetition. F342 On 8,192 resumes of four interleaved stories trigram lookup saved 0.08247 bits per ID vs suffix alone, interval 0.07919 to 0.08587. F348 On 8,192 trials with a gap, character triples located 90.11% and saved 0.06678 bits per target [0.06341, 0.07022] versus no old record. F349 On the same inputs, selecting no added vote avoided harm in all four methods.",
     "limits": "Supplying the address or knowing the culprit block can remove the main difficulty. Compare exact recent tokens and the full available source.",
-    "next": "Compare tree selection and reranking at 384 and 6,144, including absent sources.",
+    "next": "Test the frozen reader’s own predictive hidden state as the key on the same observations.",
     "related": {
       "searching-and-reopening-compact-records": "Locate and read before scoring the continuation.",
       "packing-subwords-into-learned-summaries": "Recheck the uncompressed text model."
@@ -2678,7 +2678,8 @@
       "F329": "The test guarantees a repeat. An explicit start-of-story baseline won more edited names. Unrelated history cost 0.023 extra bits versus recent text.",
       "F333": "210 of 65,536 cases were eligible. With misses included, there was no clear gain. Always replacing recent text hurt prediction.",
       "F342": "The relevant passage always immediately preceded the visible part of the same story. Four unrelated choices made transitions particularly easy. Full likelihood reads every candidate.",
-      "F348": "One of four records always held a true source. Pricing every visible query was costly. This does not test when to skip the read."
+      "F348": "One of four records always held a true source. Pricing every visible query was costly. This does not test when to skip the read.",
+      "F349": "Good retrieval need not predict the next ID. Exhaustive continuous search also hurt, so the approximate search alone cannot explain the miss."
     },
     "code": [
       "llm-fundamentals/dev/subword_deploy.py:open_blocks",
@@ -2712,7 +2713,10 @@
       "llm-fundamentals/dev/transition342.py",
       "llm-fundamentals/dev/subword_gap.py",
       "llm-fundamentals/dev/gap_panel.py",
-      "llm-fundamentals/dev/gap_probe.py"
+      "llm-fundamentals/dev/gap_probe.py",
+      "llm-fundamentals/dev/subword_votes.py",
+      "llm-fundamentals/dev/vote_lookup.py",
+      "llm-fundamentals/dev/vote_probe.py"
     ]
   }
 }

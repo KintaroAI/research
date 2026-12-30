@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F355](llm-fundamentals/00355-subword-hidden/README.md) · Can predictive hidden keys save 0.005 bits per ID over the fixed reader and beat shuffled continuations?
-
-[F354](llm-fundamentals/00354-subword-relative/README.md) · Is direction in the difference of forecasts, and can two heads improve independent decisions?
-
 **30 December · [Tree memory](TREE_MEMORY_STUDY.md) until 12:43 Chicago.**
-[F348](llm-fundamentals/00348-subword-gap/README.md) · Across a 32-token gap, character triples found 90.11% among four and saved 0.06678 bits per ID. First-token likelihood fell to 29.31%.
+[F349](llm-fundamentals/00349-subword-votes/README.md) · Adding neighbors’ next-token votes hurt across all four lookups. The pilot chose the unchanged reader for every one.
 
-Measure actual conditional gains with larger episode banks in F352 and controls for missing sources.
+Contrast keys from the reader and retrieval models. Check when reading a whole record is preferable to votes.
 
 Open work in `/tmp/tree2-1230`
 
-[F345](llm-fundamentals/00345-subword-twoside/README.md) · [F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F349](llm-fundamentals/00349-subword-votes/README.md)
-[F352](llm-fundamentals/00352-subword-storybank/README.md) · [F353](llm-fundamentals/00353-subword-placement/README.md)
+[F345](llm-fundamentals/00345-subword-twoside/README.md) · [F346](llm-fundamentals/00346-subword-fourbits/README.md) · [F352](llm-fundamentals/00352-subword-storybank/README.md)
+[F353](llm-fundamentals/00353-subword-placement/README.md) · [F354](llm-fundamentals/00354-subword-relative/README.md) · [F355](llm-fundamentals/00355-subword-hidden/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
