@@ -18,16 +18,16 @@ const display=(id,value)=>$(id).textContent=value;
 const model=()=>D.arms[$('#model').value];
 const budget=()=>Number($('#beam').value);
 const length=b=>2*b+1;
-function visit(index,b){
- const count=length(b), arm=model()[b], lo=index*count;
+function visit(index,b,armSet=model()){
+ const count=length(b), arm=armSet[b], lo=index*count;
  return {steps:arm.paths.slice(lo,lo+count),left:arm.left.slice(lo,lo+count)};
 }
-function get(i,b=budget()){
- const {steps,left}=visit(i,b);
+function get(i,b=budget(),armSet=model()){
+ const {steps,left}=visit(i,b,armSet);
  const slot=i%8, row=i-slot, hit=steps.at(-1), at=i*16, start=16*(row+hit);
- const answer=model().words.slice(start+8,start+16), target=truth.slice(at+8,at+16);
+ const answer=armSet.words.slice(start+8,start+16), target=truth.slice(at+8,at+16);
  return {i,b,slot,row,steps,left,hit,cue:truth.slice(at,at+8),target,answer,
-         oracle:model().words.slice(at+8,at+16),same:target.reduce((s,id,j)=>s+(answer[j]===id),0)};
+         oracle:armSet.words.slice(at+8,at+16),same:target.reduce((s,id,j)=>s+(answer[j]===id),0)};
 }
 function reply(where,ids,target){
  const cells=Array.from(ids,(v,i)=>{
@@ -84,9 +84,9 @@ function refresh(){
  const result=c?'Right place':('Wanted '+(a.slot+1)+' but opened '+(a.hit+1));
  display('#status',result+' · '+a.same+' of 8 subwords right');
  $('#status').classList.toggle('warn',!c||a.same<8);
- const n=a.b===1?4:5;
- display('#steps','For this lookup the tree writes one quote, expands '+n+' parents into '+(n*2)+' child messages and decodes one answer leaf. A full read expands 15 parents and decodes 16 leaves.');
- mapTurns(a);story(a);repairs();compareRead();
+ const shorter=entry==='Hybrid',n=3+a.b-Number(shorter);
+ display('#steps',(shorter?'This lookup compares the two stored roots first. ':'')+'The tree encodes the quote, expands '+n+' parents into '+(n*2)+' child messages and decodes one answer leaf. A full read expands '+(shorter?14:15)+' parents and decodes 16 leaves.');
+ mapTurns(a);story(a);repairs();compareRead();compareRoots();
  for(const row of $('#summary').children)row.classList.toggle('active',row.dataset.key===part);
  display('#rowInfo','Exploring the first '+D.n+' report fragments in arrival order · '+(cursor+1).toLocaleString('en-US')+' of '+T.toLocaleString('en-US')+' quotes. Buttons jump to the next example of each outcome.');
 }
@@ -105,9 +105,12 @@ function totals(){
  for(const [k,label] of [['Three','Three bits · one path'],['ThreeBeam','Three bits · two paths'],
   ['ThreeFull','Three bits · full read'],['ThreeOracle','Three bits · direct'],
   ['Wrong','Three bits · wrong quote'],['Shuffled','Three bits · shuffled'],
+  ['Hybrid','Two roots · one path'],['HybridBeam','Two roots · two paths'],
+  ['HybridFull','Two roots · full read'],['HybridOracle','Two roots · direct'],
   ['Control','FP16 · one path'],['ControlBeam','FP16 · two paths'],
   ['ControlFull','FP16 · full read'],['ControlOracle','FP16 · direct'],
   ['LiteralPrefix','Exact six-subword prefix'],['LiteralDirect','Stored answer · direct']]){
+   if(!D.rows[k])continue;
    const s=D.rows[k], line=elt('tr');line.dataset.key=k;
    const direct=k.endsWith('Oracle')||k.endsWith('Direct');
    for(const item of [label,direct?'Given':rates(s.found),rates(s.joint),rates(s.ids/8)])line.append(elt('td',item));
@@ -138,7 +141,7 @@ function outcomes(read){
 }
 function repairs(){
  if(!fixed)return;
- const r=get(cursor,1), values=outcomes(r);
+ const r=get(cursor,1,D.arms.Three), values=outcomes(r);
  const origin=$('#fixMode').value==='Direct'?'Given passage '+(r.slot+1):'Wanted passage '+(r.slot+1)+' · Opened '+(r.hit+1);
  display('#fixMessage','Story '+((cursor>>3)+1)+' · '+origin);
  display('#fixTruth',text(r.target));display('#fixQuote',text(r.cue));
@@ -234,4 +237,53 @@ function initLoss(){
  display('#lossResult','With the address chosen, Blend minus Text was '+p+' percentage points ['+lo+', '+hi+'] for the right location and complete answer, and '+q+' ['+l+', '+h+'] for subword accuracy. Intervals resample whole stories.');
 }
 
-totals();repairTable();initLoss();refresh();
+function both(i){
+ return [get(i,budget(),D.arms.Three),get(i,budget(),D.arms.Hybrid)];
+}
+function fullHit(q){return q.hit===q.slot&&q.same===8}
+function compareRoots(){
+ if(!D.arms.Hybrid)return;
+ const [one,two]=both(cursor),body=$('#pairResults');body.replaceChildren();
+ display('#pairLabel','Story '+((cursor>>3)+1)+' · Passage '+(one.slot+1)+' · '+(one.b===1?'One path':'Two paths'));
+ display('#pairQuote',text(one.cue));
+ for(const [k,r] of [['Original',null],['One root',one],['Two roots',two]]){
+  const line=elt('div',null,'lossLine');
+  const ids=elt('div',null,'phrase');ids.id='pair'+k.replace(' ','');
+  const label=r?'Opened '+(r.hit+1):'Expected';
+  const passage=elt('small',label);
+  if(r)passage.style.color=r.slot===r.hit?'var(--green)':'#925806';
+  line.append(elt('b',k),ids,elt('span',r?r.same+' / 8':''),passage);
+  body.append(line);reply('#'+ids.id,r?r.answer:one.target,one.target);
+ }
+}
+function walkPair(test,arm){
+ for(let i=1;i<=T;i++){
+  const q=(cursor+i)%T;
+  if(test(...both(q))){
+    $('#model').value=arm;cursor=q;refresh();return;
+  }
+ }
+ display('#pairLabel','No matching case among the examples shown.');
+}
+function initRoots(){
+ if(!D.arms.Hybrid)return;
+ $('#model').add(new Option('Two roots · 192 B','Hybrid'),1);
+ $('#twin').hidden=false;
+ $('#shortWins').onclick=()=>walkPair((a,b)=>!fullHit(a)&&fullHit(b),'Hybrid');
+ $('#longWins').onclick=()=>walkPair((a,b)=>fullHit(a)&&!fullHit(b),'Three');
+ $('#bothMiss').onclick=()=>walkPair((a,b)=>a.hit===a.slot&&b.hit===b.slot&&a.same<8&&b.same<8,'Hybrid');
+ const rate=x=>(100*x/(D.total*8)).toFixed(2)+'%';
+ display('#pairRecap','With one path, exact answers at the right address rose from '+rate(D.rows.Three.joint)+' to '+rate(D.rows.Hybrid.joint)+'. Given the correct address, complete answers rose from '+rate(D.rows.ThreeOracle.joint)+' to '+rate(D.rows.HybridOracle.joint)+'.');
+ if(!D.length)return;
+ $('#factor').hidden=false;
+ const s=D.length.rows;
+ for(const k of [...losses,'Amplified']){
+  const row=elt('tr'),orig=s[k],unit=s[k+'Unit'];
+  for(const v of [k,D.length.norms[k].raw.toFixed(2),orig.joint.toLocaleString('en-US'),unit.joint.toLocaleString('en-US'),rate(orig.ids/8),rate(unit.ids/8)])
+   row.append(elt('td',v));
+  $('#lengthRows').append(row);
+ }
+ display('#lengthRecap','Undoing artificial stretching restored nearly all of the original full-hit rate. Restoring unit length after Latent training left '+s.LatentUnit.joint+' hits, compared with '+s.Latent.joint+' before. Length alone fails to explain the missing words.');
+}
+
+totals();repairTable();initLoss();initRoots();refresh();

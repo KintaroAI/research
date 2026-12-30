@@ -12,6 +12,8 @@ HERE = Path(__file__).resolve().parent
 F381 = '9ff5111ec27e0d6d4906a3668a72fe09b048b5ef13e6dc137cae6ffd495fc635'
 F387 = 'b12e4eec14762abeaa899e4a4b0f13eecfbc78eb48c4ab51dfd290475c551dd8'
 F393 = 'a7fc3748ea664293a91122e583104b3c9c50023bfa18382f2a30aa76f6f589b2'
+F397 = 'c2edccf7f5243513cf2bdc95c8281a0c710d6c93ed8bd281be1e7845fef0e80b'
+F398 = '98690ba8380abede21e5792e9e1a8a552dfa1f17b1f1db34b467a6415db85873'
 SHOW = 512
 
 
@@ -109,7 +111,30 @@ def objectives(folder,report,config,used,source):
     return data
 
 
-def build(root,base,scores,cfg,repair=None,ablation=None):
+def lengths(folder,report,config,saved,source):
+    """Keep F397's readout measurements separate from the unnormalized F393 examples."""
+    require(config['f393']==F393 and config['f381']==F381,'Different readout checkpoints')
+    require(config['steps']==dict(Text=16384,Blend=16384,Wrong=16384,Latent=4000),'Unexpected stop')
+    truth = source.reshape(-1,8,16)[:,:,8:]
+    target = np.arange(8)
+    with np.load(checked(folder/'results.npz',report['readout'])) as z, \
+         np.load(checked(folder/'geometry.npz',report['geometry'])) as gram:
+        for k in ('Unchanged','Text','Latent','Blend','Wrong','Amplified'):
+            if k!='Amplified':
+                require(saved['objective']['points'][k]==report['rows'][k],'Changed starting result')
+            for key in (k,k+'Unit'):
+                matches = z[key]==truth
+                whole = matches.all(2)&(z['address']==target)
+                require(matches.sum()==report['rows'][key]['ids'] and whole.sum()==report['rows'][key]['joint'],
+                        'Changed answer accuracy')
+            raw,unit,dot = np.moveaxis(gram[k],-1,0)
+            require(np.max(abs(1-np.sqrt(unit)))<.001 and (dot/np.sqrt(raw*unit)).mean()>.99999,
+                    'Malformed scale control')
+            require(abs(np.sqrt(raw).mean()-report['stats'][k]['raw'])<1e-9,'Wrong mean length')
+    return dict(rows=report['rows'],norms=report['stats'])
+
+
+def build(root,base,scores,cfg,repair=None,ablation=None,scale=None,twin=None):
     corpus,_,meta = experiment(root,257,'corpus',cfg['f257'])
     pieces = read(checked(corpus/'pieces.json',meta['artifacts']['pieces.json']))
     panel,_,source = experiment(root,348,'gap',cfg['f348'])
@@ -121,16 +146,26 @@ def build(root,base,scores,cfg,repair=None,ablation=None):
     require(n==8192 and scores['queries']==n*8,'Wrong sample')
     truth = ids.reshape(n,8,16)[:,:,8:]
     target = np.arange(8)
+    rows = dict(scores['rows'])
     def record(name):
-        return np.load(checked(base/name,scores['raw'][name]))
+        folder,report = (twin[0],twin[1]) if name.startswith('Hybrid') else (base,scores)
+        return np.load(checked(folder/name,report['raw'][name]))
     def recount(key,loc,ans):
         found = loc==target
         exact = np.all(ans==truth,axis=-1)
-        reference = scores['rows'][key]
+        reference = rows[key]
         for label,panel in [('found',found),('joint',exact&found),('exact',exact),('ids',ans==truth)]:
             require(int(panel.sum())==reference[label],f'{key} {label} differs')
     arms = {}
-    for name in ('Three','Control'):
+    if twin is not None:
+        require(twin[2]['f381']==F381 and twin[2]['draws']==cfg['draws'],'Changed twin comparison')
+        require(twin[1]['bytes']==n*192,'Unexpected storage')
+        for k in ('Three','ThreeBeam','ThreeFull','ThreeOracle'):
+            require(twin[1]['rows'][k]==rows[k],'Changed earlier result')
+        for k,v in twin[1]['rows'].items():
+            if k.startswith('Hybrid'):
+                rows[k] = v
+    for name in (('Three','Hybrid','Control') if twin else ('Three','Control')):
         with record(name+'-audit.npz') as z:
             decoded = z['pred'].reshape(n,8,16)
         recount(name+'Oracle',np.tile(target,(n,1)),decoded[:,:,8:])
@@ -149,12 +184,14 @@ def build(root,base,scores,cfg,repair=None,ablation=None):
                 left = np.rint(10000/(1+np.exp(z1-z0))).astype('<u2')
                 obj[str(width)] = dict(paths=packed(paths[:SHOW].astype('u1')),left=packed(left))
         arms[name] = obj
-    result = dict(n=SHOW,total=n,arms=arms,rows=scores['rows'],pieces=pieces,
+    result = dict(n=SHOW,total=n,arms=arms,rows=rows,pieces=pieces,
                 truth=packed(ids[:SHOW].astype('<u2')),huff=scores['bytes']['Huffman']/n)
     if repair is not None:
         result['fix'] = repairs(*repair,result,ids)
         if ablation is not None:
             result['objective'] = objectives(*ablation,result,ids)
+            if scale is not None:
+                result['length'] = lengths(*scale,result,ids)
     return result
 
 
@@ -162,6 +199,8 @@ def page(records):
     label = 'F381 + F387 · Reading one branch' if 'fix' in records else 'F381 · Reading one branch'
     if 'objective' in records:
         label = 'Reading one branch · F381, F387, F393'
+    if 'length' in records:
+        label = 'Reading one branch · F381, F387, F393, F397, F398'
     return layout('Can one path find the missing words?',label,
                   (HERE/'traverse.html').read_text(),records,
                   (HERE/'traverse.js').read_text())
@@ -171,5 +210,8 @@ if __name__=='__main__':
     source = Path(sys.argv[1])
     extra = None if '--routing-only' in sys.argv else experiment(source,387,'sidecue',F387)
     ablation = None if extra is None or '--skip-loss' in sys.argv else experiment(source,393,'repairloss',F393)
-    records = build(source,*experiment(source,381,'traverse',F381),extra,ablation)
+    followups = ablation is not None and '--skip-followups' not in sys.argv
+    scale = experiment(source,397,'unitread',F397) if followups else None
+    twin = experiment(source,398,'twinroots',F398) if followups else None
+    records = build(source,*experiment(source,381,'traverse',F381),extra,ablation,scale,twin)
     Path(sys.argv[2]).write_text(page(records),encoding='utf-8')

@@ -181,12 +181,14 @@ NODE_PATH="$HOME/node_modules" node qa-distances.js "$P/distances.html"
 
 ## Reading, repairing and comparing objectives
 
-Use F257, F348, F381, F387 and F393. Add `--routing-only` for
-the original F381 view, or `--skip-loss` for F381 with F387.
-Replay every F381 one- and two-path decision, recount F387 repairs
-and recheck F393 alignment to both the answer and its sibling.
-Explore the first 512 of 8,192 fragments and eight quotes per
-fragment. Each table reports the entire panel.
+Use F257, F348, F381, F387, F393, F397 and F398. Add
+`--routing-only` for F381, `--skip-loss` for F381 and F387
+or `--skip-followups` to include F393 without F397 and F398.
+Replay every one- and two-path decision in F381 and F398.
+Recount F387 repairs, check F393 hidden angles and compare
+F397 readouts at original and unit length. The interactive
+examples cover the first 512 of 8,192 report fragments and
+eight quotes per fragment. Tables cover the entire panel.
 
 ```sh
 ../venv/bin/python -B traverse.py "$D" "$P/traverse.html"

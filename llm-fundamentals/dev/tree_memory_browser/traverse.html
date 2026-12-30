@@ -70,8 +70,24 @@ tr.active{background:#def3eb;font-weight:bold}
 <div id="storytext"></div></details>
 </section>
 <p class="sub" id="rowInfo"></p>
+<section id="twin" hidden>
+<h2>One root or two for 192 bytes?</h2>
+<p>F398 gives each 64-subword half its own 96-byte root. The first decision compares keys from both closed roots. F381 instead stores one 192-byte root and predicts a key for each half from it. Training and precision also differ. The comparison below follows the same quote and path budget as the tree above.</p>
+<div class="block">
+<div class="controls">
+<button id="shortWins">Only two roots get it</button>
+<button id="longWins">Only one root gets it</button>
+<button id="bothMiss">Both find it, both miss words</button>
+</div>
+<p class="sub" id="pairLabel" role="status" aria-live="polite"></p>
+<p><span class="kicker">Quote</span><br><span class="phrase" id="pairQuote"></span></p>
+<div id="pairResults"></div>
+<p class="sub">Green locates the right passage. Gold marks changed words in each answer. The score out of eight counts correct subword IDs.</p>
+</div>
+<p style="margin-top:.85rem" id="pairRecap"></p>
+</section>
 <h2>Where information went missing</h2>
-<p>The tree stores just its root. At each turn it scores the two children against the quote. Keeping two paths ranks all surviving choices by the product of their local scores. Only one answer gets decoded. Each 128-subword record yields eight separate queries, with no address supplied to either reader.</p>
+<p>The tree stores only its root messages. Each turn scores two branches against the quote. Keeping two paths ranks all surviving choices by the product of their local scores. Only one answer gets decoded. Each 128-subword record yields eight separate queries, with no address supplied to the readers.</p>
 <div class="scroll"><table>
 <thead><tr><th>Read</th><th>Right place</th><th>Right place and exact answer</th><th>Answer IDs right</th></tr></thead>
 <tbody id="summary"></tbody></table></div>
@@ -124,7 +140,15 @@ tr.active{background:#def3eb;font-weight:bold}
 <p class="sub">Chosen requires the reader to find the passage. Given supplies the true address. Margin is cosine to the original answer minus cosine to its sibling, the supplied quote.</p>
 <p id="lossResult"></p>
 </section>
+<section id="factor" hidden>
+<h2>Can normalizing the hidden state bring the words back?</h2>
+<p>F397 keeps the same frozen readers and normalizes each of the answer’s two hidden vectors to length one immediately before decoding. Amplified deliberately stretches the original vectors by a factor of 19.3. The table counts all 65,536 routed questions. A full hit requires the correct address and all eight subwords.</p>
+<div class="scroll"><table>
+<thead><tr><th>Reader</th><th>Mean length before</th><th>Full hits before</th><th>Full hits after</th><th>IDs before</th><th>IDs after</th></tr></thead>
+<tbody id="lengthRows"></tbody></table></div>
+<p id="lengthRecap"></p>
+</section>
 <h2>How strong is ordinary text storage?</h2>
 <p id="literal"></p>
-<p>Here the answers always occupy the second half of each 16-subword passage. A different question could require the missing subwords. The two learned roots share a design but use different training and precision. The writer and router checkpoint costs are excluded from these per-story counts.</p>
+<p>Here the answers always occupy the second half of each 16-subword passage. A different question could require the missing subwords. The learned configurations differ in training and precision. The writer and router checkpoint costs are excluded from these per-story counts.</p>
 <p class="sub">TinyStories, known quotes and fixed boundaries. These saved choices measure exact lookup within a supplied story. They cannot tell us whether the system understands a paraphrase.</p>

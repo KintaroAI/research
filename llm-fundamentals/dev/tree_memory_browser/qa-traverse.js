@@ -15,9 +15,10 @@ async function go(){
   await tab.click('#prev');assert.equal(await tab.inputValue('#story'),'512');
   await tab.click('#next');assert.equal(await tab.inputValue('#story'),'1');
   const quote=await tab.innerText('#cue');
+  const modes=await tab.evaluate(()=>Object.keys(D.arms));
   const selected=await tab.evaluate(()=>{
     let items=0;
-    for(const word of ['Three','Control']){
+    for(const word of Object.keys(D.arms)){
      $('#model').value=word;
      for(const b of [1,2]){
       $('#beam').value=String(b);
@@ -33,8 +34,8 @@ async function go(){
     }
     $('#model').value='Three';$('#beam').value='1';refresh();return items;
   });
-  assert.equal(selected,16384);
-  for(const model of ['Three','Control']){
+  assert.equal(selected,8192*modes.length);
+  for(const model of modes){
    await tab.selectOption('#model',model);
    await tab.selectOption('#beam','1');
    assert.equal(await tab.locator('#turns .alive').count(),3);
@@ -53,7 +54,7 @@ async function go(){
   await tab.fill('#story','-3');await tab.press('#story','Enter');
   await tab.selectOption('#slot','0');
   assert.equal(await tab.innerText('#cue'),quote);
-  assert.equal(await tab.locator('#summary tr').count(),12);
+  assert.equal(await tab.locator('#summary tr').count(),modes.length===3?16:12);
   if(await tab.isVisible('#fix')){
     assert.equal(await tab.locator('#fixRows tr').count(),8);
     for(const mode of ['','Direct']){
@@ -113,6 +114,39 @@ async function go(){
       }
     }
     console.log('Verified',checked,'per-query cosine and readout examples');
+  }
+  if(await tab.isVisible('#fix')){
+    for(const mode of ['','Direct']){
+      await tab.selectOption('#fixMode',mode);
+      await tab.selectOption('#model','Three');
+      await tab.selectOption('#beam','1');
+      const pinned=await tab.innerText('#fixMain');
+      for(const model of modes){
+        await tab.selectOption('#model',model);
+        await tab.selectOption('#beam','2');
+        assert.equal(await tab.innerText('#fixMain'),pinned);
+      }
+    }
+  }
+  if(modes.includes('Hybrid')){
+    assert.equal(await tab.locator('#lengthRows tr').count(),6);
+    for(const width of ['1','2']){
+       await tab.selectOption('#beam',width);
+       for(const button of ['shortWins','longWins','bothMiss']){
+          await tab.click('#'+button);
+          assert(!/No matching/.test(await tab.innerText('#pairLabel')));
+          const [one,two]=await tab.evaluate(()=>both(cursor).map(x=>[fullHit(x),x.hit===x.slot,x.same,text(x.answer)]));
+          assert.equal(await tab.textContent('#pairQuote'),await tab.textContent('#cue'));
+          assert.equal(await tab.textContent('#pairOneroot'),one[3]);
+          assert.equal(await tab.textContent('#pairTworoots'),two[3]);
+          if(button==='shortWins')assert(!one[0]&&two[0]);
+          if(button==='longWins')assert(one[0]&&!two[0]);
+          if(button==='bothMiss')assert(!one[0]&&!two[0]&&one[1]&&two[1]);
+          const k=await tab.inputValue('#model');
+          assert((await tab.innerText('#steps')).includes('expands '+((k==='Three'?3:2)+Number(width))+' parents'));
+       }
+    }
+    console.log('Verified corrections pinned to Three and shorter roots at both budgets');
   }
   for(const width of [320,375,480,700,920,1440]){
     await tab.setViewportSize({width,height:720});
