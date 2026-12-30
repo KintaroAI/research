@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F266](llm-fundamentals/00266-subword-precision/README.md) · Can we preserve most of the recursive result at less storage than the original IDs?
+
 **29–30 December · [Subword tree](SUBWORD_STUDY.md) until 04:50 Chicago.**
 [F261](llm-fundamentals/00261-subword-prior/README.md) · Vector recovered 97.52% of eight-ID spans and repeated every reversed-order mistake. Hard used 8,909 pairs against one from scratch.
 

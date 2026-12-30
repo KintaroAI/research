@@ -1,0 +1,69 @@
+{
+  "id": "subword-precision",
+  "plan": "llm-fundamentals/tasks/00254-subword-precision.md",
+  "plan_sha256": "35fc87d57b8fc4b0c2fc23b0147fc5d10bf8b40cf1911cfe60c51925479222a3",
+  "setup": "Keep frozen F263 weights. Round both slots at the root, on descent or throughout the tree and test the same held-out 64-ID blocks.",
+  "claim": "Can we preserve most of the recursive result at less storage than the original IDs?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Match all FP16 root decodes from both arms."
+    },
+    {
+      "metric": "errors",
+      "group": "inputs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Rebuild the unsummarized targets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect donor replacement on each model."
+    },
+    {
+      "metric": "errors",
+      "group": "pack",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bitwise controls at all four precisions."
+    },
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Decode isolated messages after source changes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "count",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check bytes."
+    },
+    {
+      "metric": "errors",
+      "group": "finite",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Normalize finite values after external readback."
+    }
+  ]
+}

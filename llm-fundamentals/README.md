@@ -168,7 +168,7 @@ pip install torch numpy
 
 ## Progress
 
-**State (2026-12-29)** · 266 experiments listed. [F00261](00261-subword-prior/README.md). A language start rescued the original hard channel but left continuous retrieval tied to name order.
+**State (2026-12-29)** · 267 experiments listed. [F00261](00261-subword-prior/README.md). A language start rescued the original hard channel but left continuous retrieval tied to name order.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -438,6 +438,7 @@ pip install torch numpy
 | [00263-subword-recursion](./00263-subword-recursion/) | Planned | Can a two-slot root recover its descendants through three binary merges? |
 | [00264-subword-rate](./00264-subword-rate/) | Planned | Can a payload smaller than 16 bytes recover most complete eight-subword spans? |
 | [00265-subword-consequence](./00265-subword-consequence/) | Planned | Can a retrieval key predicting a consequence recover role direction while preserving exact text? |
+| [00266-subword-precision](./00266-subword-precision/) | Planned | Can we preserve most of the recursive result at less storage than the original IDs? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
