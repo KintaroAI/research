@@ -2567,7 +2567,7 @@ per target than the selected two read via Eight.
 
 [F360] tested three gap sizes in larger paired memories. At 24,576 records and 96 hidden IDs the learned tree alone found 10.87% in its top four. Mixing it with a capped index of rare single IDs and pairs reached 24.09% and saved 0.00618 bits per ID with guarded insertion. Rare alone reached 25.20% and saved 0.00591.
 
-[F365] will combine rare text matches with learned averages of the original child keys in F360.
+[F365] looked for the same story across a gap of 96 IDs among 24,576 records. The averaged keys that succeeded for exact excerpts found 33/1,536 in four even with full search. Rare found 387. Pooling lists displaced 89 and added seven.
 
 ### Offline attention replay
 

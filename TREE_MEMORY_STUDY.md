@@ -99,3 +99,5 @@ plans define their own decision thresholds and tests before implementation.
 * [F364](llm-fundamentals/00364-subword-reencode/README.md) · With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%.
 
 * [F363](llm-fundamentals/00363-subword-homographs/README.md) · Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107.
+
+* [F365](llm-fundamentals/00365-subword-prekeys/README.md) · The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference.

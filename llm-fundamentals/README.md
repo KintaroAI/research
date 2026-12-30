@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 370 experiments listed. [F00363](00363-subword-homographs/README.md). A paired key matched the same sense of a noun in 94/128 choices. Replacing each ambiguous noun still gave 89 and the preceding subword beat the key 107 to 67 on grammatical role.
+**State (2026-12-30)** · 370 experiments listed. [F00365](00365-subword-prekeys/README.md). An exact average of original child keys found 33 of 1,536 distant passages in four at 24,576, against 387 for rare word matches. Combining the tree and Rare displaced more than it found.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -539,7 +539,7 @@ pip install torch numpy
 | [00362-subword-separate](./00362-subword-separate/) | Planned | Can separating forecast gradients preserve word lookup without giving up direction and whole-record copying on two orders? |
 | [00363-subword-homographs](./00363-subword-homographs/) | Mixed | Paired matched 94/128 uses of ambiguous nouns versus 78 with subword counts. It still got 89 with those nouns replaced. Grammar fell to 67 against a simple 107. |
 | [00364-subword-reencode](./00364-subword-reencode/) | Positive | With 99.805% of subwords recovered, re-encoding lifted parent retrieval from 16.81% to 57.82%, near 58.08% at write time. Predicting the original key from a closed parent gave 43.33%. |
-| [00365-subword-prekeys](./00365-subword-prekeys/) | Planned | Does adding a tree of averaged Paired keys improve prediction over Rare alone after a 96-ID interruption? |
+| [00365-subword-prekeys](./00365-subword-prekeys/) | Negative | The tree of original child keys added seven correct distant passages and displaced 89 of Rare’s 387. Prediction savings fell from .00591 to .00513 bits per ID, with an uncertain difference. |
 | [00366-subword-distance](./00366-subword-distance/) | Planned | Will mixed adjacent and gapped practice transfer to story order across gaps while keeping adjacent order and exact records? |
 | [00367-subword-shortbits](./00367-subword-shortbits/) | Planned | Can four 64-ID roots recover at least two points more than two 128-ID roots at both byte budgets? |
 | [00368-subword-attachments](./00368-subword-attachments/) | Planned | Does an ordinary Paired search key match the same actor-to-meaning assignment even when the first actor changes position? |
