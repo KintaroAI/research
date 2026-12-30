@@ -2090,7 +2090,11 @@ damaged the last four tokens. Reversing slot order preserved
 98.10% for contextual means. Both cost 1,024 bytes for 16 bytes
 of IDs. The three-byte pair collapsed to a constant.
 
-[F260] will test transfer roles across phrasings with controlled word order.
+[F260] **Use a reversed event as the distractor.** Both continuous
+channels unpacked all 4,216 transfer clauses exactly. Each picked
+the right event on all same-order comparisons and the wrong one
+on every reversed-order comparison. A position-matching control
+did the same. Split by word order before interpreting neighbors.
 
 [F261] will isolate the effect of initializing the codecs with a trained language model.
 

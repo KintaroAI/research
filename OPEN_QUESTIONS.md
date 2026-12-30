@@ -1196,3 +1196,8 @@ text loss against the original online implementation. Include a long
 descent where rounding errors can accumulate. Report path depth,
 score changes and flips separately. The projected 26.875 MiB for
 persistent keys and values at 8K still needs a measured counterpart.
+
+## Can event roles generalize across word order?
+
+**29 December 2026.** [F260](llm-fundamentals/00260-subword-events/README.md)
+showed that reconstruction and ordinary cosine come apart. Starting with language weights is one test. Compare a separate role-sensitive readout with the original vectors, then transfer to unseen names and predicates.

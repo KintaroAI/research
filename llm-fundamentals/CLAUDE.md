@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00259 · The learned pair divided eight positions in half. Both vector methods recovered almost 98% of whole spans. The discrete pair was constant. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-29) · F00260 · Both continuous channels decoded all 4,216 transfers correctly. Nearest neighbors reversed the event on every changed name order. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -310,6 +310,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F257](00257-subword-corpus/README.md) fits a ByteLevel BPE, saves byte spellings and verifies the packed streams independently.
 
 [F259](00259-subword-slots/README.md) compares contextual means, learned summaries and hard symbol pairs with only the serialized message reaching the decoder.
+
+[F260](00260-subword-events/README.md) contrasts an event with its reversal using identical candidate words, varied verb and both name orders. Check the decoded roles independently.
 
 ## Build & Test Commands
 
