@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-backoff",
+    "track": "integration",
+    "title": "Does the remembered phrase still help after adjusting basic frequencies?",
+    "hypothesis": "Compare phrase votes with marginal and conditional frequency controls in both streams.",
+    "test": "Use the same frozen reader and sequential priors. Add empirical marginal and first-order frequencies before exact continuation votes.",
+    "prerequisite": "Check recomputation, annotations, conditional distributions, timing and independence.",
+    "stop": "Require .001 on stories and .05 on plays over both cheaper evidence and a displaced last association.",
+    "cost": "1.41 million frozen-reader outcomes with CPU verification.",
+    "evidence": [
+      "F567",
+      "F569"
+    ]
+  },
+  {
     "id": "recsa-headcache",
     "track": "integration",
     "title": "Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions?",

@@ -1,0 +1,53 @@
+{
+  "id": "recsa-backoff",
+  "plan": "llm-fundamentals/tasks/00558-recsa-backoff.md",
+  "plan_sha256": "20a5185377ed30178abc26991bc95aca55836bc30cbb77c14916c9ba1b544dbf",
+  "setup": "Use the same frozen reader and sequential priors. Add empirical marginal and first-order frequencies before exact continuation votes.",
+  "claim": "Does the remembered phrase still help after adjusting basic frequencies?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check both F567 and F569 sets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check pre-update votes, bounds and aged records."
+    },
+    {
+      "metric": "errors",
+      "group": "categories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check boundaries and speaker classification."
+    },
+    {
+      "metric": "errors",
+      "group": "positive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check planted continuations and mixture probabilities."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check thresholds and circular interval estimates."
+    }
+  ]
+}

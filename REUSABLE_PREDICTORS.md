@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F570](llm-fundamentals/00570-recsa-backoff/README.md) · Does the remembered phrase still help after adjusting basic frequencies?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F567](llm-fundamentals/00567-recsa-tape/README.md) · Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays.
 
