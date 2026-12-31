@@ -43,6 +43,12 @@ def validate(out,root):
     assert digest(out/'timings.json')==report['timing_sha']
     assert digest(SPEC)==cfg['spec_sha256'] and load(SPEC)['plan_sha256']==digest(SPEC.with_suffix('.md'))
     assert len(report['raw'])==21
+    # Source data, choices, costs and support must match the first GPU replay.
+    files = [(tag+'.npz',h) for tag,h in sorted(report['raw'].items())]
+    files.extend([('sources.npz',cfg['sources']),('rows.json',cfg['origins'])])
+    manifest = ''.join(f'{h}  {k}\n' for k,h in files)
+    assert sha256(manifest.encode()).hexdigest()==(
+        '55f09ee310e3fea29c5af01748b0f3f6753cb4e88f3a99f81d82683367ba2b02')
     for k,h in report['raw'].items():
         assert digest(out/(k+'.npz'))==h
     for k,h in cfg['code'].items():
@@ -155,7 +161,15 @@ def lexical(x,q,letters,build,path,cost):
     assert space['postings']==totals and space['packed']==4*(len(count)+1+totals)
     assert space['storage']==space['integer']+space['table']
     assert 0<=space['integer']<=N*sys.getsizeof(0)
-    assert space['table']==sys.getsizeof(dict(posting))+sum(map(sys.getsizeof,posting.values()))
+    # Account for spare list capacity in the same allocation pattern as
+    # the writer. The independently built defaultdict starts empty.
+    allocated = [0]
+    prototype = [0]
+    for size in range(1,17):
+        allocated.append(sys.getsizeof(prototype))
+        prototype.append(0)
+    expected = sum(allocated[len(v)] for v in posting.values())
+    assert space['table']==sys.getsizeof(dict(posting))+expected
     rate = {k:math.log2((N+1)/(v+1)) for k,v in count.items()}
     expected = []
     for i,row in enumerate(q):
