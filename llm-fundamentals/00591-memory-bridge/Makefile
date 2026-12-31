@@ -13,7 +13,7 @@ ARM ?= joint
 writer:
 	$(PYTHON) -B ../dev/test_memory_eight.py
 	$(PYTHON) -B ../dev/memory_eight.py "$(DATA)"
-pilot train score verify:
+combine pilot train score verify:
 	timeout 2600 $(PYTHON) -Bu ../dev/memory_bridge.py $@ "$(MODEL)" "$(OUT)" "$(DATA)" "$(ARM)"
 audit:
 	python3 -B ../dev/memory_bridge_audit.py "$(OUT)"
