@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 564 experiments listed. [F00560](00560-recsa-vote/README.md). Pooling four query lists recovered .00522 over voting within the current eight but lost .00322 to the strongest hit. Earlier text was touched 4,975 times versus 5,691.
+**State (2026-12-31)** · 564 experiments listed. [F00557](00557-recsa-liverank/README.md). Found with Shared kept .024440 and .022812 bits per subword over Recent with no extra half keys. It took 11.21% and 11.50% longer than exact cosine on F478 and F542.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -731,7 +731,7 @@ pip install torch numpy
 | [00554-recsa-reconnect](./00554-recsa-reconnect/) | Reread helped after interruption but failed intact safety | Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed. |
 | [00555-recsa-blendlist](./00555-recsa-blendlist/) | Mixing smaller searches improved Shared | Mix gained .002797 [.001529, .004031] balanced bits over the full tree and .001878 [.000597, .003293] over full lexical search. It uses both indexes, 671 vector scores and 43.96 lexical scans on average before 16 nominee comparisons. |
 | [00556-recsa-nested](./00556-recsa-nested/) | Resetting trust in a changing passage helped a protected reader | Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact. |
-| [00557-recsa-liverank](./00557-recsa-liverank/) | Planned | Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels? |
+| [00557-recsa-liverank](./00557-recsa-liverank/) | Recomputing half keys preserved ranking within budget | Computing the 16 pairs of half keys on demand saved 24 MiB per bank. Recomputed Found Shared took 4.25% and 4.36% longer than Cached, preserving all 12,288 decisions. |
 | [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |
 | [00559-recsa-span](./00559-recsa-span/) | Planned | Does more chronological detail at identical addresses improve continuous prediction without excess control loss? |
 | [00560-recsa-vote](./00560-recsa-vote/) | Nearby votes found fewer sources than the first ranked hit | F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote. |

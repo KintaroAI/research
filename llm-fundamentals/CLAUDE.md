@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00560 · Pooling four query lists recovered .00522 over voting within the current eight but lost .00322 to the strongest hit. Earlier text was touched 4,975 times versus 5,691. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00557 · Found with Shared kept .024440 and .022812 bits per subword over Recent with no extra half keys. It took 11.21% and 11.50% longer than exact cosine on F478 and F542. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

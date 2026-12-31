@@ -62,22 +62,6 @@
     ]
   },
   {
-    "id": "recsa-liverank",
-    "track": "integration",
-    "title": "Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels?",
-    "hypothesis": "Compare the frozen Found reranker with exact cosine through full forecasts on the F550 index. Compare caching half keys and computing them for the 16 finalists.",
-    "test": "Compare Found and cosine on the exact native RareKeys lists from F550 with the frozen F551 and F553 readers.",
-    "prerequisite": "Reproduce frozen Found decisions, features and forecasts on the exact F551 and F553 shortlists with both readers.",
-    "stop": "Preserve Found with no retained half keys at most 25 percent slower than exact cosine through Shared prediction on both panels.",
-    "cost": "Single-threaded native retrieval. Dedicated GPU1 through timed scoring. Frozen weights, no new training.",
-    "evidence": [
-      "F548",
-      "F550",
-      "F551",
-      "F553"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

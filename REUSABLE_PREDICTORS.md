@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F563](llm-fundamentals/00563-recsa-lookback/README.md) · Can local evidence save half of the intact reads and still retain 85 percent of the interrupted gain?
-
-[F562](llm-fundamentals/00562-recsa-livepost/README.md) · Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F560](llm-fundamentals/00560-recsa-vote/README.md) · F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote.
+[F557](llm-fundamentals/00557-recsa-liverank/README.md) · Computing the 16 pairs of half keys on demand saved 24 MiB per bank. Recomputed Found Shared took 4.25% and 4.36% longer than Cached, preserving all 12,288 decisions.
 
-Test whether recent local predictions can signal when to avoid a distant read.
+Check frequent RareKeys updates at the same candidate and query budget. Time index inserts separately from computing keys or reading passages.
 
 Open work in `/tmp/recsa-1230`
 
-[F557](llm-fundamentals/00557-recsa-liverank/README.md) · [F559](llm-fundamentals/00559-recsa-span/README.md) · [F561](llm-fundamentals/00561-recsa-doublebank/README.md)
+[F559](llm-fundamentals/00559-recsa-span/README.md) · [F561](llm-fundamentals/00561-recsa-doublebank/README.md) · [F562](llm-fundamentals/00562-recsa-livepost/README.md)
+[F563](llm-fundamentals/00563-recsa-lookback/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

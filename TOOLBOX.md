@@ -2794,7 +2794,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F558] found that a conservative regular-grid read beat adaptive local by .07115 on fresh interrupted stories, .00186 on Removed. Against Local512 it paid .00440 intact.
 
-[F557] will compare the frozen Found reranker with exact cosine through full forecasts on the F550 index. Compare caching half keys and computing them for the 16 finalists.
+[F557] matched all 12,288 Found selections while saving 24 MiB per bank by computing half keys for the 16 finalists at query time. Shared took 4.25% and 4.36% longer than storing halves and 11.21% and 11.50% longer than Exact.
 
 [F556] saved .03893 bits per interrupted ID over replacing the retrieval view by 32 local IDs. Carrying confidence across address changes lost .04933.
 

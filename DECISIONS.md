@@ -2247,3 +2247,8 @@ replicated the advantage of using hidden states for both visible and future pric
 
 **31 December 2026.** [F550](llm-fundamentals/00550-recsa-fastpost/README.md)
 made identical RareKeys predictions much cheaper to serve in batches. Shared had taken only 1.039 times the total time of Pointer on F478 before compilation. Under the compiled lookup it took 1.52 times as long. Keep live lookup and reader timing separate and report both.
+
+## Rebuild half keys only for the shortlist
+
+**31 December 2026.** [F557](llm-fundamentals/00557-recsa-liverank/README.md)
+preserved every Found comparison input with 24 MiB less storage per bank at 4.25% and 4.36% extra total time through Shared. Compare all stages when deciding which intermediate representations to retain.
