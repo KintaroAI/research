@@ -120,7 +120,10 @@ def compute(models,paths,panel,allids):
             w=prior(scorer,m,ref[sl],cos[k])
             values=batch(dict(text=np.column_stack((x,y)),records=text[k],cos=cos[k]))
             t,words=values['text'],values['records']
-            g,p=pointer(emb,h,ent,t[:,95:-1],words,values['cos'])
+            # Match F544's 32-row GEMMs, including the pointer projections.
+            pieces=[pointer(emb,*args) for args in zip(*(a.split(32) for a in
+                    (h,ent,t[:,95:-1],words,values['cos'])),strict=True)]
+            g,p=(torch.cat(x) for x in zip(*pieces))
             mass=(p.double()*(words.flatten(1)[:,None]==t[:,-32:,None])).sum(-1).cpu().numpy()
             rate=g.double().sigmoid().cpu().numpy()
             cost=-np.log2((1-rate)*np.exp2(-recent[sl])+rate*mass)
@@ -134,7 +137,7 @@ def compute(models,paths,panel,allids):
     raw={k:np.concatenate(v) for k,v in byname.items()}
     old=np.load(paths[546]/'Shared.npz')
     for k,base in (('Shared',old['cost']),('Pointer',panel['pointer'])):
-        np.testing.assert_allclose(raw['Rare_Original_'+k],base,rtol=0,atol=2.e-6 if k=='Pointer' else 2.e-11)
+        np.testing.assert_allclose(raw['Rare_Original_'+k],base,rtol=0,atol=2.e-11)
     raw.update(recent=recent,pairs=panel['pairs'],reference=ref)
     return raw,dict(views=nread,padded=npadded,possible=6144*20,
                     Shared=[637,352],Pointer=[127,32],pointer_scores=32*256)
