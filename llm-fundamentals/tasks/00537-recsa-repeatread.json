@@ -1,0 +1,77 @@
+{
+  "id": "recsa-repeatread",
+  "plan": "llm-fundamentals/tasks/00537-recsa-repeatread.md",
+  "plan_sha256": "f7673f60a43d323735af1cced22116c30f48c2ff0a3d9b5b0efd01d1725356dd",
+  "setup": "Repeat F546 and F544 quality tests on the F542 paired streams under RareKeys and Even.",
+  "claim": "Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify F542, F544, F546, all models, input data and forecast controls."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Verify canonical and training disjointness, exact sequence order and both availability conditions."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Damage future answers without changing the visible evidence. Verify prediction timing and forecast normalization."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Recover F546 scores for all eight readers and historical F544 Pointer, Count and Wrong on both banks."
+    },
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require supplied passage savings of at least .02 on the separate pilots plus lower shuffled gain."
+    },
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Recover exact F542 Two decisions, both key similarities, and reference and candidate prices for both searches."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "pairing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify interval grouping, controls, work counts, source hits, missed cases and sign."
+    },
+    {
+      "metric": "errors",
+      "group": "safety",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check the original criteria and exact replication decisions at their boundaries."
+    }
+  ]
+}

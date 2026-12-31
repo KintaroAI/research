@@ -2776,7 +2776,9 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F546] will compare shared prompt scores and forecast states with exact Three, separate cheap pricing, cosine and the trained Pointer.
+[F549] will repeat F546 and F544 on F542 questions with the same frozen models, controls and two alternative retrieval selectors.
+
+[F546] used each forecast pass to score visible words as well. Balanced savings on F478 rose from .021398 to .021883 and reader time fell 50.91%. Search dominated, limiting end-to-end time savings to 5.53%. The copy head used 20.8 ms downstream versus 66.7 for Shared.
 
 [F544] kept 68.83% of three-view savings with one language model pass and 65,923 extra parameters. The attention head added .01273 [.01072, .01483] balanced bits over uniform copy.
 
@@ -4994,7 +4996,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1192 numbered reports**. The 647 recent records include replications,
+As of 2026-12-31 the toolbox links all **1193 numbered reports**. The 648 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5002,7 +5004,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 549 | [F22]–[F548] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 550 | [F22]–[F549] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5717,6 +5719,7 @@ Run `./research check` after editing.
 [F546]: llm-fundamentals/00546-recsa-sharedprice/README.md
 [F547]: llm-fundamentals/00547-recsa-unitkey/README.md
 [F548]: llm-fundamentals/00548-recsa-admitted/README.md
+[F549]: llm-fundamentals/00549-recsa-repeatread/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

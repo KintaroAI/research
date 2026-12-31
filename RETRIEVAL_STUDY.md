@@ -167,3 +167,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F544](llm-fundamentals/00544-recsa-pointer/README.md) · One pass plus a pointer saved .02312 present and .00633 missing. Counting words saved .00312 and .00086. Most individual continuations still lost probability.
 
 * [F545](llm-fundamentals/00545-recsa-interaction/README.md) · Combining word and key features failed with only 2/3,072 first hits on Rare. On the tree simple cosine found 907 versus 745 for sums.
+
+* [F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · Shared scored visible and future words together. Reader time fell 50.91%, total time 5.53%. Balanced savings rose from .021398 to .021883 bits. Search dominated.

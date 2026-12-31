@@ -12,15 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F545](llm-fundamentals/00545-recsa-interaction/README.md) · Combining word and key features failed with only 2/3,072 first hits on Rare. On the tree simple cosine found 907 versus 745 for sums.
+[F549](llm-fundamentals/00549-recsa-repeatread/README.md) · Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search?
 
-Test normalizing each final key once and replace forced training positives by real search results.
+**31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
+[F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · Shared scored visible and future words together. Reader time fell 50.91%, total time 5.53%. Balanced savings rose from .021398 to .021883 bits. Search dominated.
+
+Replicate Shared and Pointer on F542. Optimize the actual search path while preserving candidate quality and missing-source checks.
 
 Open work in `/tmp/recsa-1230`
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F546](llm-fundamentals/00546-recsa-sharedprice/README.md)
-[F547](llm-fundamentals/00547-recsa-unitkey/README.md) · [F548](llm-fundamentals/00548-recsa-admitted/README.md)
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F547](llm-fundamentals/00547-recsa-unitkey/README.md)
+[F548](llm-fundamentals/00548-recsa-admitted/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
