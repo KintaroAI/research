@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 508 experiments listed. [F00505](00505-recsa-frontier/README.md). Giving each old group its true multiplicity cost 4.25257 bits at 16K in frozen DenseLong. Capping total multiplicity and age cut this to 2.22352 versus 2.14304 for Local. All missed interruptions.
+**State (2026-12-30)** · 508 experiments listed. [F00501](00501-subword-edgepractice/README.md). Replacing 131,072 short cases with Right forecasts preserved the original two- and four-leaf gates. Against Quarter, Right gained .00002 to .00118 bits overall with all intervals containing zero. Neither the trained nor the held-out grouping passed in either direction.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -675,7 +675,7 @@ pip install torch numpy
 | [00498-subword-fidelity](./00498-subword-fidelity/) | Imitation passed, prediction missed | F498 on 262,144 targets confirmed an imitation advantage of three pairs [3, 3]. Validation loss using 16 other rows ranked all ten pairs correctly on actual cost. All five replacements met the practical margins. |
 | [00499-recsa-swap](./00499-recsa-swap/) | Improved by count, missed on the same stories | In frozen DenseLong the eight-way tree rose from 41 to 78 pairs with original rotary positions and group size. It kept 65 of the same 78 dense pairs. Ordinary costs missed parity. |
 | [00500-recsa-linebreak](./00500-recsa-linebreak/) | Short control failed again | Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test. |
-| [00501-subword-edgepractice](./00501-subword-edgepractice/) | Planned | One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates. |
+| [00501-subword-edgepractice](./00501-subword-edgepractice/) | Negative on practiced and unseen shapes. Older skills retained | One eighth three-leaf practice retained the original tasks. Both the trained and unseen groupings missed. Right favored average cost and Left favored older repeats, under either schedule. |
 | [00502-subword-namecheck](./00502-subword-namecheck/) | Imitation missed exact retention | F502 head fidelity ranked seven of ten pairs [7, 7] by retained name decisions. Recent preserved all 78 Full wins. Local lost 13 and added 11, masking a failure on all 24 cues just outside its direct window. The interrupted panel lacked a usable dense baseline. |
 | [00503-recsa-position](./00503-recsa-position/) | Three rotary adjustments missed | The 16K dense deficit remained after three rotary adjustments. Graded recovered 7.30% of the ordinary excess. Bands solved eight intact pairs against 17 unscaled and 78 at 4K. |
 | [00504-recsa-nearest](./00504-recsa-nearest/) | Planned | Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions? |

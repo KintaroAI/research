@@ -2710,7 +2710,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F507] will supply both child sizes at each merge on the original F501 budget. Keep familiar and unseen shapes separate and intervene on the supplied counts.
 
-[F501] will practice one three-leaf grouping in one eighth of cases. Check the held-out grouping separately and test two- and four-leaf retention on the original budget.
+[F501] practiced one of the two three-passage groupings on an eighth of cases. Both training schedules retained the two- and four-leaf results. Neither grouping met both three-leaf goals, even after practicing it. The ordering of the merges still separated overall quality from use of the earliest passage.
 
 [F497] filled three passages into four slots by referencing one message twice. Repeating the oldest saved .192 to .229 bits on its exclusive repeats and cost .096 to .124 on the latest against dedicated Short. The overall gain missed .005 on all four panels.
 

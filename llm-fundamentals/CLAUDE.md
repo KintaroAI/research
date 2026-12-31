@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00505 · Giving each old group its true multiplicity cost 4.25257 bits at 16K in frozen DenseLong. Capping total multiplicity and age cut this to 2.22352 versus 2.14304 for Local. All missed interruptions. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00501 · Replacing 131,072 short cases with Right forecasts preserved the original two- and four-leaf gates. Against Quarter, Right gained .00002 to .00118 bits overall with all intervals containing zero. Neither the trained nor the held-out grouping passed in either direction. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -798,6 +798,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F502](00502-subword-namecheck/README.md) Track which individual decisions survive edits, split by whether attention can reach the clue directly, and check that the original reader succeeds before attributing any distant failures to compression.
 
 [F505](00505-recsa-frontier/README.md) Partition the old history in descending powers of two. Keep 16 summaries per scale. Control prior mass independently of the angle of old keys.
+
+[F501](00501-subword-edgepractice/README.md) Hold the four-leaf rows fixed. Replace half the shallow practice with one chronological three-leaf grouping and test the opposite grouping separately.
 
 ## Build & Test Commands
 

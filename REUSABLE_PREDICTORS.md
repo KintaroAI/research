@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F505](llm-fundamentals/00505-recsa-frontier/README.md) · At 16K a chronological frontier with 16 keys per active scale cost 4.25257 bits. Capping old mass and age cut this to 2.22352. Local alone cost 2.14304 and answered nine more pairs.
+[F501](llm-fundamentals/00501-subword-edgepractice/README.md) · One eighth three-leaf practice retained the original tasks. Both the trained and unseen groupings missed. Right favored average cost and Left favored older repeats, under either schedule.
 
-F506 tests a constant weight per active scale. Compare F504 at 4K where the tree can also reopen exact groups.
+Test if telling the merge how much history each child represents helps it reuse the same computation on an unseen grouping. Retain both original tasks and the message budget.
 
 Open work in `/tmp/recsa-1230`
 
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md)
-[F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md)
+[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md) · [F506](llm-fundamentals/00506-recsa-aging/README.md)
+[F507](llm-fundamentals/00507-subword-edgecount/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
