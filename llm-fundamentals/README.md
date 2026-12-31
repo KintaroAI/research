@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 561 experiments listed. [F00555](00555-recsa-blendlist/README.md). Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common.
+**State (2026-12-31)** · 562 experiments listed. [F00555](00555-recsa-blendlist/README.md). Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -735,6 +735,7 @@ pip install torch numpy
 | [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |
 | [00559-recsa-span](./00559-recsa-span/) | Planned | Does more chronological detail at identical addresses improve continuous prediction without excess control loss? |
 | [00560-recsa-vote](./00560-recsa-vote/) | Planned | Can agreement with earlier hits help the reader choose a more useful passage? |
+| [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

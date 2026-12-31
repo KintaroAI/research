@@ -1,0 +1,61 @@
+{
+  "id": "recsa-doublebank",
+  "plan": "llm-fundamentals/tasks/00549-recsa-doublebank.md",
+  "plan_sha256": "1a8e7de1a4e78dc48cf3e591f5366b950767f39e031cbb4c4f7404d658a8cf64",
+  "setup": "Double the F555 bank, keep the same models and compare capped postings across both cohorts.",
+  "claim": "Does mixed search retain its advantage after a second set of 49,152 records arrives?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Bind both panels, historical anchors, code and frozen models."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Check documents, record support, training exclusions and unambiguous targets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover F555 anchors, prior rankings and Shared prices on both cohorts."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check supplied passage, damage, future perturbation and causal reader."
+    },
+    {
+      "metric": "errors",
+      "group": "arrival",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check initial and reversed arrival, random priorities and saturated lists."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify indexing, paired uncertainty and decision boundaries."
+    }
+  ]
+}
