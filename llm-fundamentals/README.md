@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 513 experiments listed. [F00508](00508-recsa-width/README.md). At 4K Search16 kept 256 of 275 dense wins on the other 384 identities. It added .00936 bits over Dense on 262,144 forecasts. The stronger overlap test was inconclusive.
+**State (2026-12-30)** · 513 experiments listed. [F00507](00507-subword-edgecount/README.md). Two learned columns for child size changed the transmitted bits but gave no reliable gain. Against the matching F501 fits, all 16 overall intervals included zero. No three-leaf grouping passed. Left practice retained both original tasks. Right narrowly missed a four-leaf control.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -681,7 +681,7 @@ pip install torch numpy
 | [00504-recsa-nearest](./00504-recsa-nearest/) | Wider replacement passed, forced priority missed | Search16 kept 73 of 78 dense wins and passed the .02-bit and .005-error guards at 4K. Padded scores grew from 192 to 320. Forced recent reservations missed at both widths. |
 | [00505-recsa-frontier](./00505-recsa-frontier/) | Bounding old weights helped but Local still led | At 16K a chronological frontier with 16 keys per active scale cost 4.25257 bits. Capping old mass and age cut this to 2.22352. Local alone cost 2.14304 and answered nine more pairs. |
 | [00506-recsa-aging](./00506-recsa-aging/) | Give each occupied scale the weight of one block | Giving every occupied scale a fixed weight helped at both exact widths. Age4 preserved 77/78 original answers. Local4 alone solved one more story and both missed all interrupted pairs. |
-| [00507-subword-edgecount](./00507-subword-edgecount/) | Planned | A count-aware parent trained on Right passes the original Right utility test on all four open panels. |
+| [00507-subword-edgecount](./00507-subword-edgecount/) | Negative. Child sizes changed messages without a reliable gain | Explicit child sizes left the three-leaf tradeoff intact. Correct counts had no consistent advantage over flipped or erased counts. All overall comparisons with F501 included zero. |
 | [00508-recsa-width](./00508-recsa-width/) | Wider content search passed the standard replacement on other stories | Search16 kept 256/275 dense identities and cost .00936 extra bits. It solved 278 pairs to Recent16’s 96 with the same opening budget. The strict overlap margin crossed zero. |
 | [00509-recsa-donor](./00509-recsa-donor/) | Independent donor text matched the wide reader | Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor. |
 | [00510-recsa-reopen](./00510-recsa-reopen/) | Planned | Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences? |

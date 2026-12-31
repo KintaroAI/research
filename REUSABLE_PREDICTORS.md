@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F508](llm-fundamentals/00508-recsa-width/README.md) · Search16 kept 256/275 dense identities and cost .00936 extra bits. It solved 278 pairs to Recent16’s 96 with the same opening budget. The strict overlap margin crossed zero.
+[F507](llm-fundamentals/00507-subword-edgecount/README.md) · Explicit child sizes left the three-leaf tradeoff intact. Correct counts had no consistent advantage over flipped or erased counts. All overall comparisons with F501 included zero.
 
-F510–F512 separate retrieval, true distance and apparent position for distant evidence at 16K.
+Qualify a direct reader of the three Q4 leaves before changing the shared merge again. Keep the practiced balanced cases and the unbalanced transfer test separate.
 
 Open work in `/tmp/recsa-1230`
 
-[F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md) · [F511](llm-fundamentals/00511-recsa-fixedage/README.md)
-[F512](llm-fundamentals/00512-recsa-relocate/README.md)
+[F510](llm-fundamentals/00510-recsa-reopen/README.md) · [F511](llm-fundamentals/00511-recsa-fixedage/README.md) · [F512](llm-fundamentals/00512-recsa-relocate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

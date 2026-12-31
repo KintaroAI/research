@@ -2718,7 +2718,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F507] will supply both child sizes at each merge on the original F501 budget. Keep familiar and unseen shapes separate and intervene on the supplied counts.
+[F507] added two learned columns for child size. Reversing sizes changed about 16% of primary packets. Correct counts gave no consistent benefit over reversal or erasure and no grouping passed. All 16 overall comparisons with F501 included zero.
 
 [F501] practiced one of the two three-passage groupings on an eighth of cases. Both training schedules retained the two- and four-leaf results. Neither grouping met both three-leaf goals, even after practicing it. The ordering of the merges still separated overall quality from use of the earliest passage.
 
