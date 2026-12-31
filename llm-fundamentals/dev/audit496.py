@@ -25,8 +25,8 @@ def audit_screen(pack,data,name):
                 eq(answer[ix],row['output'])
                 eq(stats[ix],[row[v] for v in ('error2','norm2','tv','local_reads','exact_reads','summaries','probes')])
                 assert abs(row['weights'].sum()-1)<1.e-10
-                assert not row['weights'][t+1:].any()
-                np.testing.assert_allclose(row['weights']@values,answer[ix],atol=1.e-10)
+                assert row['weights'].shape==(t+1,)
+                np.testing.assert_allclose(row['weights']@values[:t+1],answer[ix],atol=1.e-10)
     err = np.abs(answer-y)
     assert err[0].max()<.0001 and err[1:].max()<.01
     for m in range(6):
