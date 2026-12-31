@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F585] will time F582 alarms on sampled F579 windows with actual skipped lookups and all local forecasts included.
+
 [F583] found 130 more sources than Sample on the F571 panel with 1.17% extra total time, at 8.84 times Recent. Packing cut 7.88 MB per bank but missed the 2% total speed target.
 
 [F578] kept every F571 visit and both choices on 12,288 trials. Early stopping with packed 24-bit addresses cut pair storage by 35.36% and comparisons by 76.64%. Native lookup time fell 10.8%.
@@ -5066,7 +5068,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1228 numbered reports**. The 683 recent records include replications,
+As of 2026-12-31 the toolbox links all **1229 numbered reports**. The 684 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5074,7 +5076,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 585 | [F22]–[F584] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 586 | [F22]–[F585] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5825,6 +5827,7 @@ Run `./research check` after editing.
 [F582]: llm-fundamentals/00582-recsa-changeprice/README.md
 [F583]: llm-fundamentals/00583-recsa-paircost/README.md
 [F584]: llm-fundamentals/00584-recsa-transfergate/README.md
+[F585]: llm-fundamentals/00585-recsa-changeclock/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

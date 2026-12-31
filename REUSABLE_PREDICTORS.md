@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F585](llm-fundamentals/00585-recsa-changeclock/README.md) · Does the frozen detector save total time on Intact and avoid regression on Interrupted?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F583](llm-fundamentals/00583-recsa-paircost/README.md) · Half reproduced every F571 selection at 1.012 times Sample, 0.690 times Wide and 8.84 times Recent. A 10.8% pair lookup saving became 0.48% end to end.
 

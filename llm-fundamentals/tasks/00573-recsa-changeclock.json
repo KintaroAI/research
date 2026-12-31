@@ -1,0 +1,61 @@
+{
+  "id": "recsa-changeclock",
+  "plan": "llm-fundamentals/tasks/00573-recsa-changeclock.md",
+  "plan_sha256": "2a1ecc58cac2ee0a027d293a89785c261bf427fb77c3b1b851ffe52db276533a",
+  "setup": "Run live admitted requests from open F579 history under F582 rules.",
+  "claim": "Does the frozen detector save total time on Intact and avoid regression on Interrupted?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify releases and thresholds."
+    },
+    {
+      "metric": "errors",
+      "group": "rows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Check sampled history indices and source variants."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "local",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match all local and visible costs on both variants."
+    },
+    {
+      "metric": "errors",
+      "group": "remote",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify issued addresses and all predictions, poisoning unused slots."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Later evidence must not change prior calls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check paired decisions and batch counts."
+    }
+  ]
+}
