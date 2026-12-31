@@ -1,0 +1,61 @@
+{
+  "id": "recsa-transferage",
+  "plan": "llm-fundamentals/tasks/00504-recsa-transferage.md",
+  "plan_sha256": "2eb86bf538d465d1b87322920eb3bca8c5341e2a1d01d20f48121f73fc161313",
+  "setup": "Combine F452 addresses with the fixed q−128 read on 384 other identities.",
+  "claim": "Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check verified F452 and F511 references."
+    },
+    {
+      "metric": "errors",
+      "group": "histories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Verify both placements and search views on every story."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "intact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Check the unmodified reader and intact competence."
+    },
+    {
+      "metric": "errors",
+      "group": "distant",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce every F511 remote control."
+    },
+    {
+      "metric": "errors",
+      "group": "prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Change the hidden future and test active and local slots."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check safety and recall decisions."
+    }
+  ]
+}

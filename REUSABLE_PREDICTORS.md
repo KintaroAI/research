@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F516](llm-fundamentals/00516-recsa-transferage/README.md) · Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories?
+
 [F515](llm-fundamentals/00515-recsa-closer/README.md) · Will reducing apparent age from 256 to 128 improve learned-address recall safely?
 
 [F514](llm-fundamentals/00514-recsa-confirmage/README.md) · Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs?

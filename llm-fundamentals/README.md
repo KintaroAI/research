@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 516 experiments listed. [F00510](00510-recsa-reopen/README.md). Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero.
+**State (2026-12-30)** · 517 experiments listed. [F00510](00510-recsa-reopen/README.md). Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -690,6 +690,7 @@ pip install torch numpy
 | [00513-recsa-exchange](./00513-recsa-exchange/) | Planned | Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget? |
 | [00514-recsa-confirmage](./00514-recsa-confirmage/) | Planned | Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs? |
 | [00515-recsa-closer](./00515-recsa-closer/) | Planned | Will reducing apparent age from 256 to 128 improve learned-address recall safely? |
+| [00516-recsa-transferage](./00516-recsa-transferage/) | Planned | Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
