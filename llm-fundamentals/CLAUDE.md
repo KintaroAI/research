@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00585 · With existing indexes, Detect saved 10.01% on Intact and 4.37% on Interrupted. Peak saved 10.57% and 5.30%. All forecasts and issued addresses matched exactly. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00587 · With a return every 16 jobs, an eight-call reserve kept 86.15% of the net benefit of Original while spending 21.89% of its permissions. It stayed within the 25% allowance at every prefix. At a return every second job it retained 70.57%, falling to 54.39% when every job included a return. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

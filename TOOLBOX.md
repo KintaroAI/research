@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F587] will test a strict prefix budget on rare and frequent interruptions, with matched missing-source streams.
+[F587] limited every prefix of a mixed workload to a quarter of the original calls. With one return in 16 jobs the eight-call reserve kept 86.15% of the net benefit at 21.89% of permissions. A one-call reserve kept 43.24%. Retention dropped below 80% on frequent returns.
 
 [F585] physically skipped calls in a batched replay. Detect saved 10.01% on intact windows and 4.37% on interrupted ones. Peak saved 10.57% and 5.30%. Common local work took roughly 78–80% of Original with existing indexes.
 

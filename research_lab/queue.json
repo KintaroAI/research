@@ -15,21 +15,6 @@
     ]
   },
   {
-    "id": "recsa-bucket",
-    "track": "integration",
-    "title": "Can an eight-call token bucket retain 80% of Original net savings with one quarter of all permissions at every prefix?",
-    "hypothesis": "Test a strict prefix budget on rare and frequent interruptions, with matched missing-source streams.",
-    "test": "Use the frozen local request detector with carried credit and a hard ceiling at three rates of returning jobs.",
-    "prerequisite": "Reproduce the original local decisions and probabilities. Verify no future credit and no use of job labels.",
-    "stop": "Stop for changed histories, mismatched detector or forecast, failed support or invalid schedules.",
-    "cost": "CPU only on F584 trajectories. Three return periods and four policies, identical evidence across offsets.",
-    "evidence": [
-      "F575",
-      "F582",
-      "F584"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

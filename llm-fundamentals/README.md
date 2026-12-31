@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 589 experiments listed. [F00585](00585-recsa-changeclock/README.md). With existing indexes, Detect saved 10.01% on Intact and 4.37% on Interrupted. Peak saved 10.57% and 5.30%. All forecasts and issued addresses matched exactly.
+**State (2026-12-31)** · 589 experiments listed. [F00587](00587-recsa-bucket/README.md). With a return every 16 jobs, an eight-call reserve kept 86.15% of the net benefit of Original while spending 21.89% of its permissions. It stayed within the 25% allowance at every prefix. At a return every second job it retained 70.57%, falling to 54.39% when every job included a return.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -761,7 +761,7 @@ pip install torch numpy
 | [00584-recsa-transfergate](./00584-recsa-transfergate/) | Frozen trigger transfers on a different open shard | Detect retained 89.06% at 20.19% of the original intact lookups on a different shard. Peak kept 87.31% and Total 88.14%. |
 | [00585-recsa-changeclock](./00585-recsa-changeclock/) | Real remote skips saved a tenth of prediction time on intact histories | Detect cut calls from 489 to 94 on 64 intact windows and saved 10.01% of total time. Peak kept 102 and saved 10.57%. Interrupted savings were 4.37% and 5.30%. |
 | [00586-recsa-period](./00586-recsa-period/) | Clean sentence returns retained most passage value with uncertainty at the 80% floor | After full stops Detect kept 85.82% at 1,159 of 5,721 intact calls. Total kept 82.31%, Peak 70.41%. Detect missed the 80% lower bound by .000157 bits per token. |
-| [00587-recsa-bucket](./00587-recsa-bucket/) | Planned | Can an eight-call token bucket retain 80% of Original net savings with one quarter of all permissions at every prefix? |
+| [00587-recsa-bucket](./00587-recsa-bucket/) | Passed for rare returns | An eight-call reserve kept 86.15% at 21.89% of the original calls with one return in 16 jobs. It met the hard quarter limit throughout. More frequent returns cut retention to 70.57% or 54.39%. |
 | [00588-recsa-wholejoin](./00588-recsa-wholejoin/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

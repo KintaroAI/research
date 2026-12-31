@@ -962,3 +962,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F584](00584-recsa-transfergate/README.md) Freeze the weights and threshold, shift to a second shard, score the first token back and subtract the gain with the source removed. Report the budget separately by workload.
 
 [F585](00585-recsa-changeclock/README.md) Pack admitted remote calls before encoding and search. Time the common local forecasts, votes, padding and alarm. Separate existing-index throughput from building each new index.
+
+[F587](00587-recsa-bucket/README.md) Accumulate credit from permissions across jobs. Test bursts, prefix limits and average demand at different interruption rates on the same evidence.
