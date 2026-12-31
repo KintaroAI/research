@@ -766,6 +766,7 @@ pip install torch numpy
 | [00589-recsa-topicjoin](./00589-recsa-topicjoin/) | A nearby introduction changed the benefit of retrieving the same source | Shifting recent text to another story raised Detect’s source benefit by .036586 [.033367, .039539]. Prediction still cost .4178 more per token. Peak and Four passed. Detect was inconclusive on spending. |
 | [00590-memory-reader](./00590-memory-reader/) | Qualify the two-record reader | Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. |
 | [00591-memory-bridge](./00591-memory-bridge/) | Fit an independent adapter on answer supervision | Both adapters solved 0/128 complete scenes after 1,024 updates. |
+| [00592-memory-ground](./00592-memory-ground/) | Teach the adapter four lexical roles | Planned. Map each message to continuous embeddings independently of questions. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
