@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F483](llm-fundamentals/00483-subword-silence/README.md) · Can a strict cutoff with causal blending keep 90% of gains while harming at most three percent of absent cases?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F476](llm-fundamentals/00476-subword-tagtest/README.md) · Eight IDs beat sixteen by 77 hits and 0.00781 bits on 3,072 new questions. High weights went to wrong records 6.54% of the time with the source absent.
+[F477](llm-fundamentals/00477-subword-edgewidth/README.md) · Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both.
 
-Separate retrieval quality from confidence in a retrieved passage. Test calibration on different questions from the final report, and preserve controls for missing records.
+Test coarse quantization of the 28-value children while preserving the same hard root and matched controls.
 
 Open work in `/tmp/recsa-1230`
 
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F477](llm-fundamentals/00477-subword-edgewidth/README.md)
-[F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F481](llm-fundamentals/00481-subword-pairpost/README.md)
-[F482](llm-fundamentals/00482-subword-keymetric/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md)
+[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F481](llm-fundamentals/00481-subword-pairpost/README.md) · [F482](llm-fundamentals/00482-subword-keymetric/README.md)
+[F483](llm-fundamentals/00483-subword-silence/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

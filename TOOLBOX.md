@@ -2678,7 +2678,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F477] will compare 28 or 112 binary or FP16 values per child at a fixed hard root. Include direct compression and architecture-matched controls.
+[F477] found two FP16 children of 28 values each within .00524 bits of Direct at the worse upper bound, using 112 intermediate bytes and the same 28-byte delivered packet. At the same width, discarding magnitudes after training cost .02014 / .01955 bits. Widening FP16 showed little further benefit.
 
 [F469] found strong disruption from swapping the older 28-bit child, yet only .00307 / .00339 bits saved over training on mismatched pairs. Doubling depth raised costs. Direct compression of both spans saved .03546 / .03869 over recency with more parameters and no intermediate code. Neither panel resolved Direct against Huffman.
 

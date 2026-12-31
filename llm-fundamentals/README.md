@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 484 experiments listed. [F00476](00476-subword-tagtest/README.md). Eight rare IDs offered 1,969 of 3,072 targets on new stories versus 1,892 for sixteen. They saved 0.00781 more bits per subword. When the source was absent 6.54% of queries put high weight on a wrong record and 86.39% lost bits.
+**State (2026-12-30)** · 484 experiments listed. [F00477](00477-subword-edgewidth/README.md). Keeping 28 FP16 values per child put prediction within .00524 bits of Direct at the less favorable paired upper bound. The 112-bit tree used older evidence but missed the .01 tolerance. All models sent the same 28-byte hard packet.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -651,7 +651,7 @@ pip install torch numpy
 | [00474-subword-keychain](./00474-subword-keychain/) | Oldest-date repair passed, six-date balance failed | Mapping new queries to older keys raised the oldest coverage from 1 to 325 of 1,536 but reduced the newest from 503 to 41. Neither chain balanced six dates. |
 | [00475-recsa-nominate](./00475-recsa-nominate/) | Joint tests negative, individualized gates positive | Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text. |
 | [00476-subword-tagtest](./00476-subword-tagtest/) | Benefit confirmed, missing risk failed | Eight IDs beat sixteen by 77 hits and 0.00781 bits on 3,072 new questions. High weights went to wrong records 6.54% of the time with the source absent. |
-| [00477-subword-edgewidth](./00477-subword-edgewidth/) | Planned | Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit. |
+| [00477-subword-edgewidth](./00477-subword-edgewidth/) | Binary primary missed. FP16 alternatives passed | Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both. |
 | [00478-subword-lexbank](./00478-subword-lexbank/) | Planned | Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search? |
 | [00479-subword-budgetpost](./00479-subword-budgetpost/) | Budget passed, larger scale failed | Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221. |
 | [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
