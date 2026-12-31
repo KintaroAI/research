@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F465] will learn a confidence gate on real and interrupted training contexts at three priors. Compare against displaced permissions.
+
 [F464] will halve tree key precision in the cache and measure changes to branches as well as language predictions.
 
 [F462] bounded extra loss to .04 bits on every word. Actual interrupted names gained 2.067 bits at 4K. Top-ten hits rose from 216 to 360 but top-one stayed at 40/768, with 92 strict paired wins.
@@ -4826,7 +4828,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1108 numbered reports**. The 563 recent records include replications,
+As of 2026-12-30 the toolbox links all **1109 numbered reports**. The 564 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4834,7 +4836,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 465 | [F22]–[F464] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 466 | [F22]–[F465] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5465,6 +5467,7 @@ Run `./research check` after editing.
 [F462]: llm-fundamentals/00462-recsa-limit/README.md
 [F463]: llm-fundamentals/00463-subword-envelope/README.md
 [F464]: llm-fundamentals/00464-recsa-compact/README.md
+[F465]: llm-fundamentals/00465-recsa-permit/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

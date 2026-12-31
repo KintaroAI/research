@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-permit",
+    "track": "integration",
+    "title": "Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard?",
+    "hypothesis": "Learn a confidence gate on real and interrupted training contexts at three priors. Compare against displaced permissions.",
+    "test": "Calibrate a gate using 12,288 training contexts before scoring the same F462 forecasts under three mixture priors.",
+    "prerequisite": "Require earlier scores, training and development separation and unchanged inputs with altered future tokens.",
+    "stop": "Retain the F462 recall and ordinary text limits, improving 20 outright choices and .25 bits of interrupted loss.",
+    "cost": "Frozen language models. Three small gate fits and a full input replay.",
+    "evidence": [
+      "F446",
+      "F459",
+      "F462"
+    ]
+  },
+  {
     "id": "recsa-compact",
     "track": "integration",
     "title": "Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes?",

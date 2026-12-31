@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 465 experiments listed. [F00462](00462-recsa-limit/README.md). With a .04-bit maximum risk, 4K interrupted names gained 2.067 bits and 144 top-ten hits, but stayed at 40/768 first choices. Cost .000325 bits on ordinary words.
+**State (2026-12-30)** · 466 experiments listed. [F00462](00462-recsa-limit/README.md). With a .04-bit maximum risk, 4K interrupted names gained 2.067 bits and 144 top-ten hits, but stayed at 40/768 first choices. Cost .000325 bits on ordinary words.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -639,6 +639,7 @@ pip install torch numpy
 | [00462-recsa-limit](./00462-recsa-limit/) | Primary and top choice missed | A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language. |
 | [00463-subword-envelope](./00463-subword-envelope/) | Planned | A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions. |
 | [00464-recsa-compact](./00464-recsa-compact/) | Planned | Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes? |
+| [00465-recsa-permit](./00465-recsa-permit/) | Planned | Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

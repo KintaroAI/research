@@ -1,0 +1,61 @@
+{
+  "id": "recsa-permit",
+  "plan": "llm-fundamentals/tasks/00453-recsa-permit.md",
+  "plan_sha256": "a82951e157e1d8648ac6114ea6f4e1cab7442ea129db708e2fe7c604d8c09210",
+  "setup": "Calibrate a gate using 12,288 training contexts before scoring the same F462 forecasts under three mixture priors.",
+  "claim": "Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recheck stored F462 logits, eligibility and pair sets."
+    },
+    {
+      "metric": "errors",
+      "group": "examples",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Confirm distinct training contexts and no held prefix overlap."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Change unseen suffix and align the splice and locator in each layout."
+    },
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Confirm initial, updated and frozen parameters."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recompute F462 profiles and decisions from stored logits."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check boundaries and rotated controls."
+    }
+  ]
+}

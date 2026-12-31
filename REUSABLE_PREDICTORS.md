@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F465](llm-fundamentals/00465-recsa-permit/README.md) · Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F462](llm-fundamentals/00462-recsa-limit/README.md) · A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language.
 
