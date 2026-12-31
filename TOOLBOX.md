@@ -2800,7 +2800,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F580] found that positive one-passage weights under likelihood updates cannot change which complete continuations lose to Recent. Recalibration kept Visible at 93.23% of Both and raised its total losses on harmed missing trials from 570.6 to 680.2 bits.
 
-[F579] will transpose a passage and an intervening 4096-token block in unused F567 positions. Score the first 128 returning IDs across the full clock.
+[F579] found Four kept just 43.6% of passage-specific savings from the first returning word. Savings over GuardCopy on the first 32 positions fell from .04451 to .00212.
 
 [F576] learned on separate F478 data to prioritize second reads. Visible kept 93.32% of Mix gains versus 89.89% expected at random. Address kept 93.38%. All missed 95%, saving 20.02% of hidden and 18.18% of output rows.
 

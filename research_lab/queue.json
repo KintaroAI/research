@@ -15,22 +15,6 @@
     ]
   },
   {
-    "id": "recsa-permute",
-    "track": "integration",
-    "title": "Can guarded retrieval recognize a return before it has seen the next 128 words?",
-    "hypothesis": "Transpose a passage and an intervening 4096-token block in unused F567 positions. Score the first 128 returning IDs across the full clock.",
-    "test": "Transpose a known 128-token source and 4096 intervening tokens in later open F257 text. Freeze F575. Measure from the first returning word at every clock offset.",
-    "prerequisite": "Price exact clocks, original open corpus, source transpositions, untouched future and earlier pilot.",
-    "stop": "Require .005 bits over voting and .005 source-specific bits, plus retained value, safety and budget checks.",
-    "cost": "1536 triplets, GPU1 with frozen reader, CPU likelihood and search audit.",
-    "evidence": [
-      "F567",
-      "F572",
-      "F574",
-      "F575"
-    ]
-  },
-  {
     "id": "recsa-damped",
     "track": "integration",
     "title": "Can a smaller contribution preserve useful value-selected reads without excess intact cost?",

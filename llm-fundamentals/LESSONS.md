@@ -946,3 +946,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F580](00580-recsa-firstprior/README.md) With likelihood updates compare the complete continuation under Recent R and one older view O. The mixture minus Recent is p times (O minus R). Changing a positive p alone cannot reverse its sign.
 
 [F578](00578-recsa-pairstop/README.md) Probe query pairs by decreasing rarity weight through the last tied weight. Stop once their total length covers the visit quota. Count row offsets and duplicate tag comparisons.
+
+[F579](00579-recsa-permute/README.md) Transpose two earlier blocks at arbitrary subword boundaries. Evaluate from the first token, count contacts and report costs by time since the return.

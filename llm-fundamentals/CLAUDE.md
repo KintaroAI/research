@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00578 · Half kept every ordered posting visit and all 12,288 decisions. The pair directory shrank to 14.40 MB per bank and needed 232.74 second-tag comparisons, down from 996.48. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00579 · Moving 128 IDs back by 4096 on later text, Four saved .01051 after subtracting Removed vs .02413 Original. Its 43.6% retention failed deployment despite passage benefit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

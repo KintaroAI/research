@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F578](llm-fundamentals/00578-recsa-pairstop/README.md) · Both kept every F571 decision at 64.64% of the pair storage, 23.36% of comparisons and 33.05% of logical traffic. Paired median lookup time fell 10.8% on one CPU thread.
+[F579](llm-fundamentals/00579-recsa-permute/README.md) · Four saved .01051 beyond removal versus .02413 Original, retaining 43.6% at immediate returns. It used 71 intact calls versus 11,704. Most lost gain came in the first 32 positions.
 
-Keep the exact F578 implementation as a control. Test avoiding a full sort of 120 requests and measure the complete pipeline before inferring end-to-end speed.
+Use a suffix change signal to grant an earlier call and measure the extra cost on intact text.
 
 Open work in `/tmp/recsa-1230`
 
-[F577](llm-fundamentals/00577-recsa-damped/README.md) · [F579](llm-fundamentals/00579-recsa-permute/README.md) · [F581](llm-fundamentals/00581-recsa-alarm/README.md)
+[F577](llm-fundamentals/00577-recsa-damped/README.md) · [F581](llm-fundamentals/00581-recsa-alarm/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -343,3 +343,5 @@ both local baselines on separate evaluation stories.
 * [F580](llm-fundamentals/00580-recsa-firstprior/README.md) · Positive one-passage weights changed the size of losses, never which continuations lost. Visible went from 93.32% to 93.23% and Address from 93.38% to 93.67%.
 
 * [F578](llm-fundamentals/00578-recsa-pairstop/README.md) · Both kept every F571 decision at 64.64% of the pair storage, 23.36% of comparisons and 33.05% of logical traffic. Paired median lookup time fell 10.8% on one CPU thread.
+
+* [F579](llm-fundamentals/00579-recsa-permute/README.md) · Four saved .01051 beyond removal versus .02413 Original, retaining 43.6% at immediate returns. It used 71 intact calls versus 11,704. Most lost gain came in the first 32 positions.
