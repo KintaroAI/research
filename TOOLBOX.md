@@ -1896,7 +1896,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F489] sent one address from F461 to F420. Interrupted 4K wins rose from one to 25 versus 13 for displaced supervision and ten for nearby addresses. Intact wins were 84 versus 81 unassisted.
 
-[F485] will limit F461 updates to 32,768 query and key weights in one final head and compare the two training labels.
+[F485] taught one head to find 165 interrupted 4K mentions with 0.4844% of Transformer weights changing. It solved 27 pairs against 12 under displaced training and seven under ordinary training.
 
 [F480] gave Local the best ordinary 4K cost at 2.02693. Local retained 66 intact 16K pairs, versus 63 for Tree. LLTT improved recall over Local but saved only .01601 bits over Tree.
 

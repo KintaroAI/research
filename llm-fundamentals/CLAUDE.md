@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00501 · Replacing 131,072 short cases with Right forecasts preserved the original two- and four-leaf gates. Against Quarter, Right gained .00002 to .00118 bits overall with all intervals containing zero. Neither the trained nor the held-out grouping passed in either direction. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00485 · Updating only 32,768 query and key weights learned to open 165 interrupted 4K mentions versus 41 under displaced supervision. Intact wins dropped to 31 of 69 by count. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -800,6 +800,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F505](00505-recsa-frontier/README.md) Partition the old history in descending powers of two. Keep 16 summaries per scale. Control prior mass independently of the angle of old keys.
 
 [F501](00501-subword-edgepractice/README.md) Hold the four-leaf rows fixed. Replace half the shallow practice with one chronological three-leaf grouping and test the opposite grouping separately.
+
+[F485](00485-recsa-onehead/README.md) Isolate one head by masking all gradient rows outside its query and key maps. Audit both optimizer moments and test the choices after training.
 
 ## Build & Test Commands
 

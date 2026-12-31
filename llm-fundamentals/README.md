@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 511 experiments listed. [F00501](00501-subword-edgepractice/README.md). Replacing 131,072 short cases with Right forecasts preserved the original two- and four-leaf gates. Against Quarter, Right gained .00002 to .00118 bits overall with all intervals containing zero. Neither the trained nor the held-out grouping passed in either direction.
+**State (2026-12-30)** · 511 experiments listed. [F00485](00485-recsa-onehead/README.md). Updating only 32,768 query and key weights learned to open 165 interrupted 4K mentions versus 41 under displaced supervision. Intact wins dropped to 31 of 69 by count.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -659,7 +659,7 @@ pip install torch numpy
 | [00482-subword-keymetric](./00482-subword-keymetric/) | Original weakness confirmed, two repairs failed | The first writer found only 93 of 1,536 original records using its own queries. Current queries with old keys found 117 and rebuilding found 447. Both metric changes failed. |
 | [00483-subword-silence](./00483-subword-silence/) | Transfer narrowly missed, assignment passed | The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain. |
 | [00484-subword-edgepack](./00484-subword-edgepack/) | Four-bit child messages passed | Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits. |
-| [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |
+| [00485-recsa-onehead](./00485-recsa-onehead/) | One-head mechanism passed and retention failed | Changing 0.4844% of the Transformer taught a head to find 165 of 256 earlier mentions. Interrupted wins rose to 27 versus 12 displaced. Intact wins fell from 69 to 31. |
 | [00486-subword-delayread](./00486-subword-delayread/) | Delayed benefit replicated, strict use fell sharply | With 96 hidden subwords, the true record won 2,328 of 3,150 times offered. Selective used 298 of those wins. Supplying it still saved 0.206 and 0.207 bits per subword. |
 | [00487-subword-edgelevel](./00487-subword-edgelevel/) | Practiced recursion passed. Shallow retention inconclusive | Practicing a shared Q4 parent on four leaves saved .01071 to .01214 bits over matched short practice. Frozen transfer missed. Earlier repeats improved. New targets showed no clear gain. |
 | [00488-subword-pairread](./00488-subword-pairread/) | Prediction preserved, permission failed | The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7. |

@@ -12,21 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F510](llm-fundamentals/00510-recsa-reopen/README.md) · Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences?
-
-[F509](llm-fundamentals/00509-recsa-donor/README.md) · Does the gain from logarithmically many old summaries require information from the actual past?
-
-[F508](llm-fundamentals/00508-recsa-width/README.md) · Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F501](llm-fundamentals/00501-subword-edgepractice/README.md) · One eighth three-leaf practice retained the original tasks. Both the trained and unseen groupings missed. Right favored average cost and Left favored older repeats, under either schedule.
+[F485](llm-fundamentals/00485-recsa-onehead/README.md) · Changing 0.4844% of the Transformer taught a head to find 165 of 256 earlier mentions. Interrupted wins rose to 27 versus 12 displaced. Intact wins fell from 69 to 31.
 
-Test if telling the merge how much history each child represents helps it reuse the same computation on an unseen grouping. Retain both original tasks and the message budget.
+Keep retrieval and protected reading separate in evaluation. F509 tests genuine older information and F510 tests a supplied address.
 
 Open work in `/tmp/recsa-1230`
 
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md) · [F506](llm-fundamentals/00506-recsa-aging/README.md)
-[F507](llm-fundamentals/00507-subword-edgecount/README.md)
+[F504](llm-fundamentals/00504-recsa-nearest/README.md) · [F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md)
+[F508](llm-fundamentals/00508-recsa-width/README.md) · [F509](llm-fundamentals/00509-recsa-donor/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
