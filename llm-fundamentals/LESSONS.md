@@ -916,3 +916,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F564](00564-recsa-phase/README.md) Randomize the offset of real resumptions against the fixed clock. Evaluate the same ending and report how long it takes to open a useful neighborhood again.
 
 [F559](00559-recsa-span/README.md) Hold the address, temporal shift and overall prior fixed. Compare exact, pooled and sampled readings of the same span and subtract improvement after source removal.
+
+[F561](00561-recsa-doublebank/README.md) Test identical questions with oldest and newest addresses at each posting cap. Keep the tree and physical IDs fixed. Separate each arrival cohort before pooling.

@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F559](llm-fundamentals/00559-recsa-span/README.md) · At fixed retrieved addresses, 32 exact keys saved .02355 bits per interrupted subword, eight means .00664 and eight evenly sampled keys .01761.
+[F561](llm-fundamentals/00561-recsa-doublebank/README.md) · Mix saved .000693 [−.000348, .001735] over full lexical and .004547 [.003490, .005636] over the full tree. Uniform sampling recovered 51 of 92 pair hits lost to posting order and 31.8% of the predictive loss.
 
-Test whether preserving key distinctions or preserving key-value pairing explains the large gap between 32 exact keys and eight averages.
+Test broader lexical clue coverage at fixed posting visits, with both first and sampled addresses and separate cohort controls.
 
 Open work in `/tmp/recsa-1230`
 
-[F561](llm-fundamentals/00561-recsa-doublebank/README.md) · [F565](llm-fundamentals/00565-recsa-mixcost/README.md) · [F566](llm-fundamentals/00566-recsa-spread/README.md)
-[F567](llm-fundamentals/00567-recsa-tape/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md) · [F569](llm-fundamentals/00569-recsa-echo/README.md)
+[F565](llm-fundamentals/00565-recsa-mixcost/README.md) · [F566](llm-fundamentals/00566-recsa-spread/README.md) · [F567](llm-fundamentals/00567-recsa-tape/README.md)
+[F568](llm-fundamentals/00568-recsa-headcache/README.md) · [F569](llm-fundamentals/00569-recsa-echo/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

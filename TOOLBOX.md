@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F566] will spread the exact F561 posting budget over 16 or 32 clues with original or uniform sampled addresses. Keep the tree, comparator and reader fixed.
 
-[F561] will append F542 to F478 at fixed model work and test Mix, both singles and three posting orders on 98,304 records.
+[F561] found an arrival advantage of 1.497 percentage points among pairs at 98,304 records. Uniform sampling recovered 55.4% of the pair gap but 31.8% of the forecast gap. Mix met its targets on later stories only.
 
 [F559] saved .02355 bits per ID with 32 exact keys after interruptions against .01660 with the original eight. The added gain after subtracting Removed was .00515. Averaging the 32 keys and values into eight slots gave .00664 savings, well below sampling one of each four positions at .01761.
 

@@ -313,3 +313,5 @@ both local baselines on separate evaluation stories.
 * [F564](llm-fundamentals/00564-recsa-phase/README.md) · History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories.
 
 * [F559](llm-fundamentals/00559-recsa-span/README.md) · At fixed retrieved addresses, 32 exact keys saved .02355 bits per interrupted subword, eight means .00664 and eight evenly sampled keys .01761.
+
+* [F561](llm-fundamentals/00561-recsa-doublebank/README.md) · Mix saved .000693 [−.000348, .001735] over full lexical and .004547 [.003490, .005636] over the full tree. Uniform sampling recovered 51 of 92 pair hits lost to posting order and 31.8% of the predictive loss.

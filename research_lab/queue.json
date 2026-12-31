@@ -78,23 +78,6 @@
     ]
   },
   {
-    "id": "recsa-doublebank",
-    "track": "integration",
-    "title": "Does mixed search retain its advantage after a second set of 49,152 records arrives?",
-    "hypothesis": "Append F542 to F478 at fixed model work and test Mix, both singles and three posting orders on 98,304 records.",
-    "test": "Double the F555 bank, keep the same models and compare capped postings across both cohorts.",
-    "prerequisite": "Verify source and history separation, earlier choices and actual forecasts, pilot, damage and clipped lists.",
-    "stop": "Require 120 more sources in 16, 60 in two, .0015 present and .00075 balanced gains against both full singles with safeguards. Test arrival bias and reservoir separately.",
-    "cost": "Frozen Found and Shared with independent search, forecast and accounting checks. No timing claim.",
-    "evidence": [
-      "F478",
-      "F542",
-      "F551",
-      "F553",
-      "F555"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

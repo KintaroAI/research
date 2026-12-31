@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 570 experiments listed. [F00559](00559-recsa-span/README.md). At identical F552 addresses, reopening 32 positions raised protected interruption savings from .01660 to .02355 bits per subword. Its additional advantage after subtracting the Removed gain was .00515. Averaging the same 32 into eight slots gave .00664 savings. Sampling one of four gave .01761 with uncertain source advantage over Eight.
+**State (2026-12-31)** · 570 experiments listed. [F00561](00561-recsa-doublebank/README.md). Mix gained 256 pair hits over full lexical on 6,144 stories but only .000693 balanced bits against a .00075 target. It passed only on later arrivals. Favorable posting order gave 92 additional pair hits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -735,7 +735,7 @@ pip install torch numpy
 | [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |
 | [00559-recsa-span](./00559-recsa-span/) | Wider exact reading passed, averaging lost, striding inconclusive | At fixed retrieved addresses, 32 exact keys saved .02355 bits per interrupted subword, eight means .00664 and eight evenly sampled keys .01761. |
 | [00560-recsa-vote](./00560-recsa-vote/) | Nearby votes found fewer sources than the first ranked hit | F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote. |
-| [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
+| [00561-recsa-doublebank](./00561-recsa-doublebank/) | Order mattered at double size, pooled transfer fell short | Mix saved .000693 [−.000348, .001735] over full lexical and .004547 [.003490, .005636] over the full tree. Uniform sampling recovered 51 of 92 pair hits lost to posting order and 31.8% of the predictive loss. |
 | [00562-recsa-livepost](./00562-recsa-livepost/) | Fast individual inserts and exact growing lookup | Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms. |
 | [00563-recsa-lookback](./00563-recsa-lookback/) | Recent local prices reduced intact lookups | History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present. |
 | [00564-recsa-phase](./00564-recsa-phase/) | Retrieval gains survived unfamiliar alignment to the reset clock | History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories. |
