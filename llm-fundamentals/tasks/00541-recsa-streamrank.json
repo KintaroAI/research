@@ -1,0 +1,77 @@
+{
+  "id": "recsa-streamrank",
+  "plan": "llm-fundamentals/tasks/00541-recsa-streamrank.md",
+  "plan_sha256": "72ce97ebdb0a8ff2615388e8ad92554b922192cbfe88ed14a3d057ada28ebf64",
+  "setup": "Transfer the fixed corrected F548 scorer to F542 streams and compare actual Shared and Pointer predictions.",
+  "claim": "Do the corrected rankings improve retrieval and prediction beyond exact cosine on different stories?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Bind F540, F542, F544, F546, F548, F549 and their source models."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Verify canonical disjointness and fit and validation exclusions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Reproduce the original Even and RareKeys pairs, cosines and support on both banks."
+    },
+    {
+      "metric": "errors",
+      "group": "comparator",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Recover F548 held-out orders for both selectors."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover original Shared and Pointer outputs across both banks and both searches."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check future mutation and swapping pair order."
+    },
+    {
+      "metric": "errors",
+      "group": "positive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Recover the known supplied-source benefit and damage."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check thresholds, candidate order, probability arithmetic and paired uncertainty."
+    }
+  ]
+}

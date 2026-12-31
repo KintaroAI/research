@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F553] will transfer F548 Found to F542 streams on identical F549 proposals and test actual Shared and Pointer predictions against exact cosine.
+
 [F552] will test matched regular positions, removal of masks and a fixed 1,024-anchor bank on F543 continuous histories.
 
 [F548] found that requiring real inclusion during training recovered 1,023 Rare first hits versus two for size-matched forced insertion. The same 16 candidates ranked by exact cosine gave 927. On Fold Found gave 1,138 versus 907 by cosine.
@@ -5002,7 +5004,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1196 numbered reports**. The 651 recent records include replications,
+As of 2026-12-31 the toolbox links all **1197 numbered reports**. The 652 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5010,7 +5012,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 553 | [F22]–[F552] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 554 | [F22]–[F553] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5729,6 +5731,7 @@ Run `./research check` after editing.
 [F550]: llm-fundamentals/00550-recsa-fastpost/README.md
 [F551]: llm-fundamentals/00551-recsa-finalists/README.md
 [F552]: llm-fundamentals/00552-recsa-grid/README.md
+[F553]: llm-fundamentals/00553-recsa-streamrank/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
