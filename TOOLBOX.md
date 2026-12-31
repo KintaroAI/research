@@ -2768,7 +2768,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F537] will fit causal decisions before search or after seeing two unpriced candidates. Test prediction retention, harm and actual time on F531 plus transfer.
+[F537] used cheap candidate evidence to decide when to run the reader. It kept 90.01% of F531 savings and saved 26.58% of time while reducing missing harms from 1,451 to 561. Prompt-only selection resembled random calls. RareKeys admitted 96.8% at the same threshold.
 
 [F531] replayed growing banks with a frozen reader. Learned passage weights beat Soft by .002242 balanced bits at 1.41% extra time. Sharing matching prefix computations cut total time by 14.12%. A more aggressive pass changed 29 of 3,840 decisions.
 

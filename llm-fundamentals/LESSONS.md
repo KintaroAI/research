@@ -860,3 +860,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F536](00536-recsa-reciprocal/README.md) Make the same eight passages serve eight questions with different answers. Compare random and similar groups and displace only the additional question input.
 
 [F538](00538-recsa-chain/README.md) Compare preserving chronological links with using the best event to guide another search, then intervene on its identity.
+
+[F537](00537-recsa-selective/README.md) Separate declining lookup from declining expensive checks after retrieval. Compare learned benefit with predicting a source hit, an exact call-count expectation and an alternative search method.

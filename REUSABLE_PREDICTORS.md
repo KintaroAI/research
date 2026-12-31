@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F538](llm-fundamentals/00538-recsa-chain/README.md) · Keeping consecutive passages together found 778/3,072 older sources. Following a retrieved event found 455 versus 616 directly. Supplying the right event gave 799.
+[F537](llm-fundamentals/00537-recsa-selective/README.md) · Checking candidates kept 90.01% of the benefit for 26.58% less time. Missing harms fell from 1,451 to 561. The same gate admitted 96.8% on RareKeys.
 
-Try the learned parent model above combined chronological keys. Test width 64 versus the existing wider Fold beam and keep exhaustive leaf scores fixed.
+Check whether gate ranking or cutoff is responsible for losing the call budget when the retrieval method changes. Compare searches on the same stories before fitting a new model.
 
 Open work in `/tmp/recsa-1230`
 
-[F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F537](llm-fundamentals/00537-recsa-selective/README.md)
-[F539](llm-fundamentals/00539-recsa-visible/README.md) · [F540](llm-fundamentals/00540-recsa-canopy/README.md) · [F541](llm-fundamentals/00541-recsa-floor/README.md)
+[F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F539](llm-fundamentals/00539-recsa-visible/README.md)
+[F540](llm-fundamentals/00540-recsa-canopy/README.md) · [F541](llm-fundamentals/00541-recsa-floor/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

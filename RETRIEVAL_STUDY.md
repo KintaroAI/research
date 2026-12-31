@@ -151,3 +151,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F536](llm-fundamentals/00536-recsa-reciprocal/README.md) · Training on groups where each passage answered one question gave 97 wins against 98 raw and 99 on exchanged questions.
 
 * [F538](llm-fundamentals/00538-recsa-chain/README.md) · Keeping consecutive passages together found 778/3,072 older sources. Following a retrieved event found 455 versus 616 directly. Supplying the right event gave 799.
+
+* [F537](llm-fundamentals/00537-recsa-selective/README.md) · Checking candidates kept 90.01% of the benefit for 26.58% less time. Missing harms fell from 1,451 to 561. The same gate admitted 96.8% on RareKeys.

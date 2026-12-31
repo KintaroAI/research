@@ -46,25 +46,6 @@
     ]
   },
   {
-    "id": "recsa-selective",
-    "track": "integration",
-    "title": "Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval?",
-    "hypothesis": "Fit causal decisions before search or after seeing two unpriced candidates. Test prediction retention, harm and actual time on F531 plus transfer.",
-    "test": "Fit small gates on F455. Compare refusing before search and before visible pricing on F531 and F478.",
-    "prerequisite": "Match F455 and F531, check document separation, decision timing, real admission and pricing costs.",
-    "stop": "Require After to retain 85% present and 80% balanced benefit, beat matched random selection, halve missing harms and save 20% of reader time.",
-    "cost": "Train small regularized scorers on F455 only, replay frozen readers and time compacted batches on isolated GPU1.",
-    "evidence": [
-      "F376",
-      "F455",
-      "F460",
-      "F478",
-      "F483",
-      "F524",
-      "F531"
-    ]
-  },
-  {
     "id": "recsa-naturalguard",
     "track": "integration",
     "title": "Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget?",

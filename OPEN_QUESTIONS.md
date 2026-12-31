@@ -1264,3 +1264,8 @@ will carry over to ordinary reading. [Study plan](RECSA_STUDY.md#what-to-do-next
 switch between similarity and chronology, recover a missing detail
 and revise its draft? Compare with searches chosen in advance at the
 same cost. [Lily and the lost kite](LEARNED_SUMMARIES.md#can-a-draft-guide-the-next-memory-search).
+
+## Can a fixed search budget travel across retrieval systems?
+
+**30 December 2026.** [F537](llm-fundamentals/00537-recsa-selective/README.md)
+admitted 48.8% of growing-bank trials and 96.8% with RareKeys. Hold questions fixed and vary just search. Test a budget calibrated on earlier unlabeled prompts from each system. Compare its allocation to the source classifier and matched random calls.

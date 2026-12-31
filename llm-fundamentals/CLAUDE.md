@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00538 · On 49,152-record archives a key summed over consecutive halves found 778/3,072 sources versus 616 on the first half alone and 455 after following the best second half. Supplying the correct second half gave 799. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00537 · Checking two retrieved candidates before pricing kept 90.01% of F531 savings, reduced missing harms from 1,451 to 561 and saved 26.58% of wall time. The same rule admitted 96.8% on RareKeys. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

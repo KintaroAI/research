@@ -2222,3 +2222,8 @@ showed that a preferred record can stay the same while its appropriate weight va
 
 **30 December 2026.** [F531](llm-fundamentals/00531-recsa-stream/README.md)
 showed that different input lengths change BF16 projection rounding even before attention. Sharing only exact operations cut time by 14.12%. Measure drift and changed decisions on the faster approximate path.
+
+## Separate permission to look up from permission to price
+
+**30 December 2026.** [F537](llm-fundamentals/00537-recsa-selective/README.md)
+found little benefit from prompt-only triage. Checking retrieved candidates first preserved 90.01% of the growing-bank benefit while reducing missing harms from 1,451 to 561. Check actual call rates on transfer even if average prediction holds.
