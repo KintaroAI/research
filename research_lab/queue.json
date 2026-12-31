@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-tagtest",
+    "track": "integration",
+    "title": "Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target?",
+    "hypothesis": "Confirm compact subword addresses on 3,072 different stories and measure the cost when no source exists.",
+    "test": "Use 3,072 new open stories in four banks from data49 after the F146 report. Freeze F471 rules and compare Rare8 to Rare16 on the same stored messages and paired missing searches.",
+    "prerequisite": "Confirm distinct open stories, exact recovery, search quality and causal costs.",
+    "stop": "Beat sixteen IDs on coverage and savings while keeping missing-source high weights at or below 5%.",
+    "cost": "Frozen GPU1 on the open data49 suffix. Exclude F146 sources.",
+    "evidence": [
+      "F257",
+      "F437",
+      "F457",
+      "F471"
+    ]
+  },
+  {
     "id": "recsa-nominate",
     "track": "integration",
     "title": "Can concentrated votes recover edited names while preserving ordinary forecasts at F465 limits?",

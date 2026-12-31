@@ -1,0 +1,69 @@
+{
+  "id": "subword-tagtest",
+  "plan": "llm-fundamentals/tasks/00464-subword-tagtest.md",
+  "plan_sha256": "42739565adc4ad9e107794096471edf596e772f77760dfc9e69798ee29ac6c7e",
+  "setup": "Use 3,072 new open stories in four banks from data49 after the F146 report. Freeze F471 rules and compare Rare8 to Rare16 on the same stored messages and paired missing searches.",
+  "claim": "Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Require independent old split exclusions and no overlapping question fragments or duplicate stories."
+    },
+    {
+      "metric": "errors",
+      "group": "tokenizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Verify every retained story exactly and pin F471 frequency, tag and cutoff identities."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "readable",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Read true messages for all six dates and four banks. Require true and eligible recovery and date floors."
+    },
+    {
+      "metric": "errors",
+      "group": "eligible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require All coverage over 40% and shifted below 5% in every bank."
+    },
+    {
+      "metric": "errors",
+      "group": "useful",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require direct savings over recent and displaced histories, plus causal probabilities and cache identity."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "ranking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify ties, storage, age assignments, shifted addresses and weighting."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify paired benefit and high-weight harm criteria separately."
+    }
+  ]
+}

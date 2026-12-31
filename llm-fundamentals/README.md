@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 476 experiments listed. [F00471](00471-subword-tags/README.md). Sixteen rare IDs offered 993 of 1,536 passages versus 951 for the original index and 995 for all IDs with fixed weights. Rebuilding after learning kept 99.78–100.24% of the gains. Eight rare IDs found 1,030 in a secondary comparison.
+**State (2026-12-30)** · 477 experiments listed. [F00471](00471-subword-tags/README.md). Sixteen rare IDs offered 993 of 1,536 passages versus 951 for the original index and 995 for all IDs with fixed weights. Rebuilding after learning kept 99.78–100.24% of the gains. Eight rare IDs found 1,030 in a secondary comparison.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -650,6 +650,7 @@ pip install torch numpy
 | [00473-recsa-sampled](./00473-recsa-sampled/) | Planned | Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K? |
 | [00474-subword-keychain](./00474-subword-keychain/) | Planned | Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive? |
 | [00475-recsa-nominate](./00475-recsa-nominate/) | Planned | Can concentrated votes recover edited names while preserving ordinary forecasts at F465 limits? |
+| [00476-subword-tagtest](./00476-subword-tagtest/) | Planned | Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

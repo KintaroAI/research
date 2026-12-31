@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F476](llm-fundamentals/00476-subword-tagtest/README.md) · Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F471](llm-fundamentals/00471-subword-tags/README.md) · 16 rare IDs plus one shared rarity table found 993 of 1,536. Rebuilding from G5 retained 99.78–100.24% of the gain. Eight IDs led on this panel.
 
