@@ -904,3 +904,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F555](00555-recsa-blendlist/README.md) Alternate distinct candidates from separately capped tree and lexical searches. Audit overlap, both single searches and a rotated second list. Charge lexical record scans before reranking.
 
 [F552](00552-recsa-grid/README.md) Separate regular position choice, removing masks, and a fixed count across banks. Count both passage overlap and the exact earlier words still reachable.
+
+[F560](00560-recsa-vote/README.md) Preserve the strongest ranked hit as a control when using nearby votes. Check total reads touching a source and the number of different stories reached.

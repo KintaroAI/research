@@ -2786,7 +2786,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F560] will retain four shortlists and prefer addresses with several nearby hits.
+[F560] found 4,975 reads touching prior text using four lists versus 5,691 taking first place directly. Trail saved .00522 versus the current vote but cost .00322 versus First.
 
 [F558] found that a conservative regular-grid read beat adaptive local by .07115 on fresh interrupted stories, .00186 on Removed. Against Local512 it paid .00440 intact.
 

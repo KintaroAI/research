@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F552](llm-fundamentals/00552-recsa-grid/README.md) · With 1,024 regular anchors, retrieval needed no candidate dictionary at inference. It saved .01660 bits per subword after interruptions and cost .00055 on intact stories.
+[F560](llm-fundamentals/00560-recsa-vote/README.md) · F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote.
 
-Compare wider chronological openings at the same regular addresses. Check intact costs and isolate any gain attributable to the earlier passage.
+Test whether recent local predictions can signal when to avoid a distant read.
 
 Open work in `/tmp/recsa-1230`
 
-[F557](llm-fundamentals/00557-recsa-liverank/README.md) · [F559](llm-fundamentals/00559-recsa-span/README.md) · [F560](llm-fundamentals/00560-recsa-vote/README.md)
-[F561](llm-fundamentals/00561-recsa-doublebank/README.md)
+[F557](llm-fundamentals/00557-recsa-liverank/README.md) · [F559](llm-fundamentals/00559-recsa-span/README.md) · [F561](llm-fundamentals/00561-recsa-doublebank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 562 experiments listed. [F00552](00552-recsa-grid/README.md). Fixed 1,024 regular positions without word detection or masking saved .01660 bits per subword after interruptions. The extra saving over the source-removed comparison was .01090, retaining 100.3% of Word at 98.63% of its comparisons or less. Intact cost .00055 extra. Fixed found the earlier passage more often but hit just 488 of 3,702 measured repeats against 1,096 for Word.
+**State (2026-12-31)** · 562 experiments listed. [F00560](00560-recsa-vote/README.md). Pooling four query lists recovered .00522 over voting within the current eight but lost .00322 to the strongest hit. Earlier text was touched 4,975 times versus 5,691.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -734,7 +734,7 @@ pip install torch numpy
 | [00557-recsa-liverank](./00557-recsa-liverank/) | Planned | Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels? |
 | [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |
 | [00559-recsa-span](./00559-recsa-span/) | Planned | Does more chronological detail at identical addresses improve continuous prediction without excess control loss? |
-| [00560-recsa-vote](./00560-recsa-vote/) | Planned | Can agreement with earlier hits help the reader choose a more useful passage? |
+| [00560-recsa-vote](./00560-recsa-vote/) | Nearby votes found fewer sources than the first ranked hit | F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote. |
 | [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

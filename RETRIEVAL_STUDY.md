@@ -301,3 +301,5 @@ both local baselines on separate evaluation stories.
 * [F555](llm-fundamentals/00555-recsa-blendlist/README.md) · Mix gained .002797 [.001529, .004031] balanced bits over the full tree and .001878 [.000597, .003293] over full lexical search. It uses both indexes, 671 vector scores and 43.96 lexical scans on average before 16 nominee comparisons.
 
 * [F552](llm-fundamentals/00552-recsa-grid/README.md) · With 1,024 regular anchors, retrieval needed no candidate dictionary at inference. It saved .01660 bits per subword after interruptions and cost .00055 on intact stories.
+
+* [F560](llm-fundamentals/00560-recsa-vote/README.md) · F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote.

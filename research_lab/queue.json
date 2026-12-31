@@ -17,20 +17,6 @@
     ]
   },
   {
-    "id": "recsa-vote",
-    "track": "integration",
-    "title": "Can agreement with earlier hits help the reader choose a more useful passage?",
-    "hypothesis": "Retain four shortlists and prefer addresses with several nearby hits.",
-    "test": "Keep the F558 lookup lists and issue one memory read using the best supported proposal among the past four lists.",
-    "prerequisite": "Check a scalar implementation, timing, replay and the F558 pilot.",
-    "stop": "Require .005 over First and .002 over Cluster and wrong history while keeping intact and removed cost below .005.",
-    "cost": "Same three placements, four lookups and four reads each, at most 32 nominees per lookup.",
-    "evidence": [
-      "F552",
-      "F558"
-    ]
-  },
-  {
     "id": "recsa-span",
     "track": "integration",
     "title": "Does more chronological detail at identical addresses improve continuous prediction without excess control loss?",
