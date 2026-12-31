@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 471 experiments listed. [F00467](00467-subword-depthbudget/README.md). A wider early beam reduced full-bank selections by 14 and five on two reused open panels. A wider late beam gained nine and lost 15. Even already reached 487 and 359 correct records that final ranking discarded.
+**State (2026-12-30)** · 472 experiments listed. [F00467](00467-subword-depthbudget/README.md). A wider early beam reduced full-bank selections by 14 and five on two reused open panels. A wider late beam gained nine and lost 15. Even already reached 487 and 359 correct records that final ranking discarded.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -645,6 +645,7 @@ pip install torch numpy
 | [00468-recsa-rolling](./00468-recsa-rolling/) | Planned | Can the graphs reproduce compact eager sampling and state exactly at every position and length? |
 | [00469-subword-bitmerge](./00469-subword-bitmerge/) | Planned | Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions. |
 | [00470-recsa-strength](./00470-recsa-strength/) | Planned | Can a matched correction gate keep ordinary cost under .002 bits while restoring paired and first-choice names? |
+| [00471-subword-tags](./00471-subword-tags/) | Planned | Can a 32-byte lexical address keep sources accessible and useful across six writing dates, and can one still be built later? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

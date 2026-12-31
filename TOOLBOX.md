@@ -2293,6 +2293,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F471] will test compact lexical addresses saved at writing or rebuilt from G5 readouts across six dates.
+
 [F457] will test saved, rebuilt, frozen and lexical indexes across six generations on the same records.
 
 [F442] kept every archive above 94% exact with the first and preceding writers. The original writer alone passed too. Latest fell from 1,945 correct oldest reads to 11 while continuing to improve at ordering.
@@ -4838,7 +4840,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1114 numbered reports**. The 569 recent records include replications,
+As of 2026-12-30 the toolbox links all **1115 numbered reports**. The 570 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4846,7 +4848,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 471 | [F22]–[F470] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 472 | [F22]–[F471] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5483,6 +5485,7 @@ Run `./research check` after editing.
 [F468]: llm-fundamentals/00468-recsa-rolling/README.md
 [F469]: llm-fundamentals/00469-subword-bitmerge/README.md
 [F470]: llm-fundamentals/00470-recsa-strength/README.md
+[F471]: llm-fundamentals/00471-subword-tags/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
