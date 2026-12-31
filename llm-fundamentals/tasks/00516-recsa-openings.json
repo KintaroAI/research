@@ -1,0 +1,61 @@
+{
+  "id": "recsa-openings",
+  "plan": "llm-fundamentals/tasks/00516-recsa-openings.md",
+  "plan_sha256": "515244059d0bb10630757a456b28fd1ffef6266edd85ce515fa885c54e0ddd7b",
+  "setup": "Use a balanced panel of fresh early and later name introductions with the frozen reader, locator and stored scalar.",
+  "claim": "Does the earlier-passage preference improve distant access and actual reading without losing later introductions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind the language model, tokenizer, open stories, F441, F520 and F526 scores and checkpoints."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 208,
+      "reason": "Require disjoint balanced sets with exact candidate substitutions, original spelling checks and matching name pair, shard and distance band."
+    },
+    {
+      "metric": "errors",
+      "group": "visibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 416,
+      "reason": "Check no overlap of masked target views with locator training, distinct sources, both edits, hidden answers, candidates and placements."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Pilot needs eight strict wins per stratum and 18 overall given the address. Wrong opening may win at most twice per stratum."
+    },
+    {
+      "metric": "errors",
+      "group": "locator",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce F526 Hard full-bank original and corrected rankings on prior contexts, and negative controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "accounting",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check paired thresholds, decision and control arithmetic, correct absolute positions and identical proposals."
+    }
+  ]
+}

@@ -36,6 +36,86 @@ as well. A known address or the union of several proposals is a diagnostic.
    at equal work. The broader [draft revision idea](LEARNED_SUMMARIES.md#can-a-draft-guide-the-next-memory-search)
    remains deferred.
 
+## What changed in the first comparisons
+
+### Which passages should a reader trust?
+
+[F524](llm-fundamentals/00524-recsa-utility/README.md) trained a
+1,601-parameter Transformer to decide how much weight to give
+three forecasts. One used only recent text. The others each saw a
+different retrieved passage. The model could see how well the two
+passages predicted the text already on screen. It assigned initial
+weights **before** seeing the next 32 subwords. After each word arrived,
+the view that predicted it better gained weight.
+
+On 3,840 different open stories the expected source was in one
+bank of 24,576 passages and missing from another. Larger savings
+over recent alone are better. No special question about a name
+is needed. The moment a story resumes is supplied.
+
+| How the reader chose its initial weights | Source present | Source missing |
+|---|---:|---:|
+| Previous Soft rule | .018757 | .002437 |
+| Train for the correct address | .021660 | .002873 |
+| Train for the actual next 32 tokens | .024317 | .004647 |
+
+The last rule assigned the highest score to eight fewer correct
+passages than the address-trained network. Yet it predicted the
+continuation better. Even a correctly located passage can be
+irrelevant to the next few words. The three forecasts also cost
+more reader work. Concentrating the older probability on one passage
+still saved .023797 bits when the source was present.
+
+### Where an interrupted name was lost
+
+In [F519](llm-fundamentals/00519-recsa-diversity/README.md) one
+wide search, two different layouts, and four different layouts each
+spent 280 vector comparisons on 128 interrupted stories. Their
+final choices solved 24, 23 and 24 pairs. Four searches proposed at
+least one successful address in 33 cases. The selector threw away
+nine of those opportunities. Simply adding layouts left the main
+problem intact.
+
+[F520](llm-fundamentals/00520-recsa-mining/README.md) continued
+training the locator. For each query it added one competitor,
+either random or the most plausible wrong match in 512 unrelated
+mentions. On 384 other stories exhaustive search improved from 132
+to 157 correct addresses with the harder competitor. Random training
+reached 137. The conventional validation task with only 128 choices
+favored random training.
+
+[F523](llm-fundamentals/00523-recsa-minedread/README.md) used those
+addresses in the real reader. The full scan kept all 103 previous
+successes and gained 24. It preserved 266 of 295 original intact
+answers, exactly the required minimum. The cheaper tree rose from
+88 to 98. It lost 20 and gained 30, a net change whose interval
+included zero. Both tests used the question time.
+
+[F522](llm-fundamentals/00522-recsa-rerank/README.md) improved tree
+hits from 126 to 150 by rescoring eight candidates with the question.
+Giving just this extra scorer the wrong question still gave 148.
+[F526](llm-fundamentals/00526-recsa-keyprior/README.md) obtained 147
+by assigning each passage one number before any question arrived.
+The original locator always used the real query in these comparisons.
+Most correct answers were introduced near paragraph breaks. A
+preference for introductions could look like a general memory skill.
+
+### When to ask
+
+[F521](llm-fundamentals/00521-recsa-trigger/README.md) found two
+distinct failure modes. Asking only when the original reader
+predicted a name with at least 10% probability lost 36 of 88
+interrupted preferences. Mixing the retrieved forecast equally on
+every question kept 87 of 88, but only 16 of 31 pairs that previously
+ranked both answers first against the whole vocabulary.
+
+[F525](llm-fundamentals/00525-recsa-call/README.md) trained a
+separate trigger to recognize the 32 tokens preceding a returning
+name. With the original locator and a hard switch, this kept 82 of
+88 and all 31 full-vocabulary wins. It called on 14.13% of ordinary
+prefixes and 94.27% of the name questions. It cannot tell from
+those 32 tokens alone whether the answer is already nearby.
+
 ## Experiments
 
 * [F520](llm-fundamentals/00520-recsa-mining/README.md) · Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty.

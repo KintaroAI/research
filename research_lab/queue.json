@@ -1,5 +1,23 @@
 [
   {
+    "id": "recsa-openings",
+    "track": "integration",
+    "title": "Does the earlier-passage preference improve distant access and actual reading without losing later introductions?",
+    "hypothesis": "Test a stored passage preference on matched pairs of early and later name introductions in new stories, including actual predictions.",
+    "test": "Use a balanced panel of fresh early and later name introductions with the frozen reader, locator and stored scalar.",
+    "prerequisite": "Check 208 matched sets, disjointness, both masks and edits, F526 replay and pilot reader controls.",
+    "stop": "Stop for any failed support, control, eligibility or alignment check. Require oracle reader wins on at least 18 of 32 pilot stories and at least eight per stratum.",
+    "cost": "GPU0 frozen retrieval and six reader conditions, replay and CPU audits.",
+    "evidence": [
+      "F325",
+      "F441",
+      "F516",
+      "F520",
+      "F522",
+      "F526"
+    ]
+  },
+  {
     "id": "recsa-assignment",
     "track": "integration",
     "title": "Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain?",

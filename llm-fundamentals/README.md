@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 528 experiments listed. [F00526](00526-recsa-keyprior/README.md). One scalar per earlier mention raised Hard Group to 147/384 from 126, retaining 21 of F522’s 24 net extra hits. Full scan rose from 157 to 192. Without any question at all, the scalar alone still found 57 correct groups in the full bank. Most cues were near paragraph breaks.
+**State (2026-12-30)** · 529 experiments listed. [F00526](00526-recsa-keyprior/README.md). One scalar per earlier mention raised Hard Group to 147/384 from 126, retaining 21 of F522’s 24 net extra hits. Full scan rose from 157 to 192. Without any question at all, the scalar alone still found 57 correct groups in the full bank. Most cues were near paragraph breaks.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -702,6 +702,7 @@ pip install torch numpy
 | [00525-recsa-call](./00525-recsa-call/) | Learned call passed | The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27. |
 | [00526-recsa-keyprior](./00526-recsa-keyprior/) | Key-only correction retained most of the gain | A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut. |
 | [00527-recsa-assignment](./00527-recsa-assignment/) | Planned | Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain? |
+| [00528-recsa-openings](./00528-recsa-openings/) | Planned | Does the earlier-passage preference improve distant access and actual reading without losing later introductions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
