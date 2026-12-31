@@ -1,0 +1,69 @@
+{
+  "id": "recsa-mixcost",
+  "plan": "llm-fundamentals/tasks/00553-recsa-mixcost.md",
+  "plan_sha256": "6bafeedc116f1b901b6ff50f6617eb2d03dfeca1982bfe11dc065b1e5e5cfea7",
+  "setup": "Use the real F555 combined search and single search controls on F542 with F557 on-demand Found and Shared. Measure end-to-end time and storage on CPU and a 4090.",
+  "claim": "Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Bind F555 index and forecast archives, F557 reader and original models by hash."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind each F542 bank, sampled questions, order and corresponding forecast labels."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "tree",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Compare all reached leaf IDs, finalist order, beam counts and ties with the NumPy reference at both widths."
+    },
+    {
+      "metric": "errors",
+      "group": "lex",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require original ranks, posting visits and complete event counts with eight and sixteen clues."
+    },
+    {
+      "metric": "errors",
+      "group": "mix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require all nominees, the frozen selections and downstream predictions on live samples."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm correct duplicate handling, constant-score tie order and a changed shortlist after damaging bank ordering."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify time and storage accounting and boundaries."
+    }
+  ]
+}

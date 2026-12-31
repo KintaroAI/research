@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F565](llm-fundamentals/00565-recsa-mixcost/README.md) · Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together?
+
 [F564](llm-fundamentals/00564-recsa-phase/README.md) · Does the four-bit trigger retain retrieval quality at arbitrary resumption phases?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

@@ -2786,6 +2786,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F565] will time F555 Mix through Found and Shared against both full single searches and Wide, including a compiled tree traversal and on-demand half keys.
+
 [F564] will place 128-token endings at every phase in 512 consecutive predictions.
 
 [F563] used the earlier 96 and 512 context forecast prices to skip 71.47% of intact and 25.51% of total calls, preserving 97.53% of interrupted gains.
@@ -5026,7 +5028,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1208 numbered reports**. The 663 recent records include replications,
+As of 2026-12-31 the toolbox links all **1209 numbered reports**. The 664 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5034,7 +5036,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 565 | [F22]–[F564] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 566 | [F22]–[F565] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5765,6 +5767,7 @@ Run `./research check` after editing.
 [F562]: llm-fundamentals/00562-recsa-livepost/README.md
 [F563]: llm-fundamentals/00563-recsa-lookback/README.md
 [F564]: llm-fundamentals/00564-recsa-phase/README.md
+[F565]: llm-fundamentals/00565-recsa-mixcost/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
