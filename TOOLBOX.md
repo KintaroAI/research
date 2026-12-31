@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F468] will generate 256 to 2,048 subwords using one reusable graph per number of parent writes.
 
-[F465] will learn a confidence gate on real and interrupted training contexts at three priors. Compare against displaced permissions.
+[F465] learned to improve 4K interrupted first choices from 40 to 122 of 768. The cost on ordinary text was .00648 bits per subword. Priors of 1%, 10% and 50% all missed the joint criterion.
 
 [F464] cut tree KV from 439 to 293 MiB at 65K. First choices agreed on 2,033 of 2,048 queries but 1,234 had at least one changed path.
 

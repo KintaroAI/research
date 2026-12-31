@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00466 · Frozen 28-bit communication replicated on 8,192 fresh passages. Exchanging signs within another 2,048 pairs with identical keyword messages raised prediction cost even for targets absent from both histories. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00465 · A 10% interruption prior raised correct first guesses from 40 to 122 of 768. Ordinary text lost .00648 bits per token. Even a 1% prior missed the .002 limit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -716,6 +716,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F464](00464-recsa-compact/README.md) Compare rounding on each cache insertion to F456. Count KV bytes, loss changes, top IDs and all 16 paths per token.
 
 [F466](00466-subword-keypairs/README.md) Freeze F463 and pair independent stories that select identical Rare IDs in order. Swap only the 28 learned bits and score absent targets separately.
+
+[F465](00465-recsa-permit/README.md) Fit a correction gate to the two forecast distributions on 12,288 histories. Test ordinary words and full-vocabulary recall. Rotate gate outputs as a control.
 
 ## Build & Test Commands
 

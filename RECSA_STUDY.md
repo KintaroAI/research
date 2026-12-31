@@ -125,3 +125,5 @@ includes stable IDs with trainable embeddings.
 * [F464](llm-fundamentals/00464-recsa-compact/README.md) · Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths.
 
 * [F466](llm-fundamentals/00466-subword-keypairs/README.md) · JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets.
+
+* [F465](llm-fundamentals/00465-recsa-permit/README.md) · The learned permission restored first choices after interruption, from 40 to 122 of 768 at 4K. Its ordinary cost was .00648 bits per token against .002 allowed.

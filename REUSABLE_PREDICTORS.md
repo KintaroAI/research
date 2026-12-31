@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F469](llm-fundamentals/00469-subword-bitmerge/README.md) · Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F466](llm-fundamentals/00466-subword-keypairs/README.md) · JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets.
+[F465](llm-fundamentals/00465-recsa-permit/README.md) · The learned permission restored first choices after interruption, from 40 to 122 of 768 at 4K. Its ordinary cost was .00648 bits per token against .002 allowed.
 
-Test recursive composition of compact binary messages against the newest child and direct alternatives.
+Check F454 and F461, then compare correction signals available before the next word. Keep ordinary text guardrails.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F465](llm-fundamentals/00465-recsa-permit/README.md) · [F467](llm-fundamentals/00467-subword-depthbudget/README.md)
-[F468](llm-fundamentals/00468-recsa-rolling/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F467](llm-fundamentals/00467-subword-depthbudget/README.md) · [F468](llm-fundamentals/00468-recsa-rolling/README.md)
+[F469](llm-fundamentals/00469-subword-bitmerge/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

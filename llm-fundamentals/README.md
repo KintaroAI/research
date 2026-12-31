@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 470 experiments listed. [F00466](00466-subword-keypairs/README.md). Frozen 28-bit communication replicated on 8,192 fresh passages. Exchanging signs within another 2,048 pairs with identical keyword messages raised prediction cost even for targets absent from both histories.
+**State (2026-12-30)** · 470 experiments listed. [F00465](00465-recsa-permit/README.md). A 10% interruption prior raised correct first guesses from 40 to 122 of 768. Ordinary text lost .00648 bits per token. Even a 1% prior missed the .002 limit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -639,7 +639,7 @@ pip install torch numpy
 | [00462-recsa-limit](./00462-recsa-limit/) | Primary and top choice missed | A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language. |
 | [00463-subword-envelope](./00463-subword-envelope/) | 28-byte packet passed | JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes. |
 | [00464-recsa-compact](./00464-recsa-compact/) | Fidelity and size passed, routing failed | Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths. |
-| [00465-recsa-permit](./00465-recsa-permit/) | Planned | Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard? |
+| [00465-recsa-permit](./00465-recsa-permit/) | Joint test failed, permission signal passed | The learned permission restored first choices after interruption, from 40 to 122 of 768 at 4K. Its ordinary cost was .00648 bits per token against .002 allowed. |
 | [00466-subword-keypairs](./00466-subword-keypairs/) | Replication and matched pairs passed | JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets. |
 | [00467-subword-depthbudget](./00467-subword-depthbudget/) | Planned | Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel? |
 | [00468-recsa-rolling](./00468-recsa-rolling/) | Planned | Can the graphs reproduce compact eager sampling and state exactly at every position and length? |
