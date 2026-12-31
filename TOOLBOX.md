@@ -2844,7 +2844,7 @@ per target than the selected two read via Eight.
 
 ### Offline attention replay
 
-[F502] will replay the five binary attention policies on edited 4K pairs. Check whether ordinary imitation predicts which original name decisions survive.
+[F502] found Recent preserved all 78 strict Full wins and added five. Tree won 84 pairs overall but lost three. The imitation order scored seven of ten comparisons [7, 7] by retained decisions. No reader solved a pair across the 3,072-ID interruption.
 
 [F498] ranked all ten pairs by KL from the frozen dense reader and seven by actual loss, a difference of three [3, 3]. Time8 best imitated Full, whereas Recent had lowest predictive cost among alternatives. Validation loss ranked all ten predictive pairs correctly.
 

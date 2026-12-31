@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F507](llm-fundamentals/00507-subword-edgecount/README.md) · A count-aware parent trained on Right passes the original Right utility test on all four open panels.
-
-[F506](llm-fundamentals/00506-recsa-aging/README.md) · Does charging a fixed mass per old scale help protect the nearest words and original name decisions?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F499](llm-fundamentals/00499-recsa-swap/README.md) · In frozen DenseLong the eight-way tree rose from 41 to 78 pairs with original rotary positions and group size. It kept 65 of the same 78 dense pairs. Ordinary costs missed parity.
+[F502](llm-fundamentals/00502-subword-namecheck/README.md) · F502 head fidelity ranked seven of ten pairs [7, 7] by retained name decisions. Recent preserved all 78 Full wins. Local lost 13 and added 11, masking a failure on all 24 cues just outside its direct window. The interrupted panel lacked a usable dense baseline.
 
-F504 tests identity retention with more recent openings. F505 combines exact recent reads and bounded summaries beyond the training length.
+Qualify Full on intermediate cue distances beyond the entire local receptive field. Keep identity, first choices and changes in odds separate, and confirm on new stories.
 
 Open work in `/tmp/recsa-1230`
 
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md) · [F502](llm-fundamentals/00502-subword-namecheck/README.md)
-[F504](llm-fundamentals/00504-recsa-nearest/README.md) · [F505](llm-fundamentals/00505-recsa-frontier/README.md)
+[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md)
+[F505](llm-fundamentals/00505-recsa-frontier/README.md) · [F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -62,22 +62,6 @@
     ]
   },
   {
-    "id": "subword-namecheck",
-    "track": "integration",
-    "title": "Does the ordinary imitation ranking predict which attention policy retains the same dense name wins?",
-    "hypothesis": "Replay the five binary attention policies on edited 4K pairs. Check whether ordinary imitation predicts which original name decisions survive.",
-    "test": "Compare F496 binary policies on the original F431 stories at 4K, counting exactly retained paired decisions.",
-    "prerequisite": "Reproduce F431 placements and F499 control count, compare batched and original operators, verify causal isolation and retention scoring.",
-    "stop": "Predict the retained-win ranking on Lead. Test 90% retention and report Gap descriptively unless Full also demonstrates recall.",
-    "cost": "Frozen FP32 inference on shared GPU1, no training. Repeat and audit on CPU.",
-    "evidence": [
-      "F431",
-      "F435",
-      "F496",
-      "F498"
-    ]
-  },
-  {
     "id": "subword-edgepractice",
     "track": "integration",
     "title": "One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates.",

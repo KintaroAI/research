@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00499 · AbsoluteCount saved 1.06987 bits over Rank at 4K, kept 36/41 Rank wins and 65/78 Dense wins. It tied the Dense count but cost .04433 bits more per subword. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00502 · Recent kept all 78 Full wins on nearby name edits and added five. Tree solved 84 pairs but lost three old wins. Mean made the most correct first choices. Across 3,072 intervening IDs every method including Full solved zero pairs. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -794,6 +794,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F503](00503-recsa-position/README.md) Use short resets and frequency changes as controls before interpreting dense failures after extending the input.
 
 [F499](00499-recsa-swap/README.md) Rotate keys at the original positions before averaging. Count the represented words in the final mixture and test the interaction with position handling. Count exact overlaps.
+
+[F502](00502-subword-namecheck/README.md) Track which individual decisions survive edits, split by whether attention can reach the clue directly, and check that the original reader succeeds before attributing any distant failures to compression.
 
 ## Build & Test Commands
 

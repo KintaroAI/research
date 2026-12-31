@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 508 experiments listed. [F00499](00499-recsa-swap/README.md). AbsoluteCount saved 1.06987 bits over Rank at 4K, kept 36/41 Rank wins and 65/78 Dense wins. It tied the Dense count but cost .04433 bits more per subword.
+**State (2026-12-30)** · 508 experiments listed. [F00502](00502-subword-namecheck/README.md). Recent kept all 78 Full wins on nearby name edits and added five. Tree solved 84 pairs but lost three old wins. Mean made the most correct first choices. Across 3,072 intervening IDs every method including Full solved zero pairs.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -676,7 +676,7 @@ pip install torch numpy
 | [00499-recsa-swap](./00499-recsa-swap/) | Improved by count, missed on the same stories | In frozen DenseLong the eight-way tree rose from 41 to 78 pairs with original rotary positions and group size. It kept 65 of the same 78 dense pairs. Ordinary costs missed parity. |
 | [00500-recsa-linebreak](./00500-recsa-linebreak/) | Short control failed again | Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test. |
 | [00501-subword-edgepractice](./00501-subword-edgepractice/) | Planned | One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates. |
-| [00502-subword-namecheck](./00502-subword-namecheck/) | Planned | Does the ordinary imitation ranking predict which attention policy retains the same dense name wins? |
+| [00502-subword-namecheck](./00502-subword-namecheck/) | Imitation missed exact retention | F502 head fidelity ranked seven of ten pairs [7, 7] by retained name decisions. Recent preserved all 78 Full wins. Local lost 13 and added 11, masking a failure on all 24 cues just outside its direct window. The interrupted panel lacked a usable dense baseline. |
 | [00503-recsa-position](./00503-recsa-position/) | Three rotary adjustments missed | The 16K dense deficit remained after three rotary adjustments. Graded recovered 7.30% of the ordinary excess. Bands solved eight intact pairs against 17 unscaled and 78 at 4K. |
 | [00504-recsa-nearest](./00504-recsa-nearest/) | Planned | Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions? |
 | [00505-recsa-frontier](./00505-recsa-frontier/) | Planned | Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention? |
