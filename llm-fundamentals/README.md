@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 582 experiments listed. [F00581](00581-recsa-alarm/README.md). Four plus a suffix test saved .01253 after removal subtraction, gaining .00202 over Four. Lower spent 1,458 calls and kept 66%. HalfBit retained 85.3% with 5,940 calls over the 2,926 limit.
+**State (2026-12-31)** · 583 experiments listed. [F00581](00581-recsa-alarm/README.md). Four plus a suffix test saved .01253 after removal subtraction, gaining .00202 over Four. Lower spent 1,458 calls and kept 66%. HalfBit retained 85.3% with 5,940 calls over the 2,926 limit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -756,6 +756,7 @@ pip install torch numpy
 | [00579-recsa-permute](./00579-recsa-permute/) | Counting from the first returning word exposed delayed calls | Four saved .01051 beyond removal versus .02413 Original, retaining 43.6% at immediate returns. It used 71 intact calls versus 11,704. Most lost gain came in the first 32 positions. |
 | [00580-recsa-firstprior](./00580-recsa-firstprior/) | Positive single-passage calibration cannot change which continuations lose | Positive one-passage weights changed the size of losses, never which continuations lost. Visible went from 93.32% to 93.23% and Address from 93.38% to 93.67%. |
 | [00581-recsa-alarm](./00581-recsa-alarm/) | Earlier suffix evidence helped but missed joint retention and cost | The two-bit suffix detector kept 66.3% at 1,458 calls. A half-bit threshold reached 85.3% with 5,940 intact calls, twice the budget. |
+| [00582-recsa-changeprice](./00582-recsa-changeprice/) | Planned | Can a learned detector retain 80 percent of the source-specific gain while spending at most a quarter of Original calls on intact text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

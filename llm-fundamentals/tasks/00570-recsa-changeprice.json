@@ -1,0 +1,61 @@
+{
+  "id": "recsa-changeprice",
+  "plan": "llm-fundamentals/tasks/00570-recsa-changeprice.md",
+  "plan_sha256": "5bae3e31071cf27a93f1ee1a971b35bb1125845bd321d4e2920df486787bf0f4",
+  "setup": "Fit a local 32-observation change detector on F564 and early F567 prices and set a one-fifth ordinary-call budget on later F567. Freeze before F579.",
+  "claim": "Can a learned detector retain 80 percent of the source-specific gain while spending at most a quarter of Original calls on intact text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Confirm fixed F564, F567, F575, F579 and F581 controls and prices by hash."
+    },
+    {
+      "metric": "errors",
+      "group": "windows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Check actual return offsets, both classes, distinct calibration and held-out time ranges."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Alter future local prices and unrequested passage data. No call can use its own outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recover the original control forecasts and suffix releases on each variant."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "policy",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check alarm orientation, logistic optimum, quota ties and blocked conditions on fixtures."
+    },
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check criterion boundaries, valid budget and score on actual prompts."
+    }
+  ]
+}

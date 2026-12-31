@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-changeprice",
+    "track": "integration",
+    "title": "Can a learned detector retain 80 percent of the source-specific gain while spending at most a quarter of Original calls on intact text?",
+    "hypothesis": "Fit a logistic alarm on earlier prices and calibrate it for one fifth of ordinary calls. Replay F579 without tuning.",
+    "test": "Fit a local 32-observation change detector on F564 and early F567 prices and set a one-fifth ordinary-call budget on later F567. Freeze before F579.",
+    "prerequisite": "Prove chronology, labels and non-overlap of calibration positions, recover controls and check causal perturbations.",
+    "stop": "Keep 80 percent of original source-specific gain at one quarter of ordinary call volume, pass safety and improve on Four.",
+    "cost": "CPU only, archived causal prices. No closed exam or neural fitting.",
+    "evidence": [
+      "F564",
+      "F567",
+      "F579",
+      "F581"
+    ]
+  },
+  {
     "id": "recsa-damped",
     "track": "integration",
     "title": "Can a smaller contribution preserve useful value-selected reads without excess intact cost?",

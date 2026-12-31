@@ -2796,6 +2796,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F582] will fit a logistic alarm on earlier prices and calibrate it for one fifth of ordinary calls. Replay F579 without tuning.
+
 [F581] found a suffix exception saved .00202 over cumulative evidence alone. A two-bit threshold kept 66.3% of Original at 1,458 intact calls.
 
 [F580] found that positive one-passage weights under likelihood updates cannot change which complete continuations lose to Recent. Recalibration kept Visible at 93.23% of Both and raised its total losses on harmed missing trials from 570.6 to 680.2 bits.
@@ -5060,7 +5062,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1225 numbered reports**. The 680 recent records include replications,
+As of 2026-12-31 the toolbox links all **1226 numbered reports**. The 681 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5068,7 +5070,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 582 | [F22]–[F581] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 583 | [F22]–[F582] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5816,6 +5818,7 @@ Run `./research check` after editing.
 [F579]: llm-fundamentals/00579-recsa-permute/README.md
 [F580]: llm-fundamentals/00580-recsa-firstprior/README.md
 [F581]: llm-fundamentals/00581-recsa-alarm/README.md
+[F582]: llm-fundamentals/00582-recsa-changeprice/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
