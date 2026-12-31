@@ -91,7 +91,7 @@ function showStory() {
     const notes = [];
     if (read.opened) notes.push(read.opened[i][edit]+' of 16 head and layer combinations opened the original eight-token group on the final query.');
     if (read.offset) {
-        const n = read.offset[i];
+        const n = Array.isArray(read.offset[i]) ? read.offset[i][edit] : read.offset[i];
         notes.push(n===0 ? 'The locator chose the exact name.' : 'The locator chose a word '+fmt(Math.abs(n))+' positions '+(n>0?'after':'before')+' the name.');
     }
     if (privileged.has(current)) notes.push('The reader received a position hint based on the answer location.');
@@ -105,7 +105,7 @@ el('next').onclick=()=>{i=(i+1)%128; showStory()};
 el('prev').onclick=()=>{i=(i+127)%128; showStory()};
 showMethods();
 
-for (const [scope,label] of [['Graph','Next token · CUDA graph'],['Eager','Next token · eager']]) {
+for (const [scope,label] of [['Sample','Sample 256 words'],['Graph','Known tokens · CUDA graph'],['Eager','Known tokens · eager']]) {
     if (D.steps[scope]) el('scope').add(new Option(label,scope));
 }
 function workload(){
@@ -119,10 +119,10 @@ function graph() {
     const scope = el('scope').value, step = scope!=='Prompt';
     const lengths = D.steps[scope] || D.timing;
     el('units').textContent = step?'Milliseconds per appended token':'Prompt processing time in milliseconds';
-    el('includes').textContent = step?'64 known tokens in sequence, including cache updates and all 10,000 logits.':'All final hidden states, excluding the vocabulary projection.';
+    el('includes').textContent = scope==='Sample'?'256 steps using actual samples. The current ID stays on the GPU.':step?'64 known tokens in sequence, including cache updates and all 10,000 logits.':'All final hidden states, excluding the vocabulary projection.';
     const r = lengths.find(f=>f.n===+el('length').value);
     const x = n => 64+66*Math.log2(n/1024);
-    const floor = scope==='Graph' ? .01 : scope==='Eager' ? .1 : 1;
+    const floor = scope==='Graph' ? .01 : scope==='Eager'||scope==='Sample' ? .1 : 1;
     const y = t => 282-77*Math.log10(t/floor);
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 628 339');
@@ -162,6 +162,13 @@ function graph() {
             line('Dense KV cache',fmt(r.memory[0])+' MiB'),
             line('Tree KV cache',fmt(r.memory[1])+' MiB'),
             line('Raw speed ratios',r.ratios.map(x=>x.toFixed(2)+'×').join(' / ')));
+        if (scope==='Sample') {
+            for (const [i,arm] of ['Dense','Tree'].entries()) {
+                el('measure').append(line(arm+' with setup',r.gross.map(s=>s[i].toFixed(2)+' s').join(' / ')));
+            }
+            el('bench').replaceChildren(src,' · Means of two medians for prepared generation. Below them, total seconds for setup plus 256 samples on each sweep. Setup includes warm steps and can dominate a first run. The two readers have different weights and histories. KV excludes random draws, graph storage and temporary work.');
+            return;
+        }
         const desc = scope==='Graph'?'Graph capture and prefill excluded. Positions are specialized in advance.':'Includes Python dispatch. Prefill excluded.';
         el('bench').replaceChildren(src,' · Mean of two median times, eight repeats each. '+desc+' No sampling. Ratio is dense time divided by tree time. Check ',count,' for streaming fidelity.');
         return;

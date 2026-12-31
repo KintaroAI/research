@@ -17,6 +17,57 @@ Each choice needs a different test. For example, the published
 fall from 97.3% at 4–8K to 36.6% at 512K–1M. That is one retrieval
 test. It does not reveal the underlying implementation.
 
+## How to evaluate a candidate without training
+
+Start with a capable frozen reader. Keep the weights, tokenizer,
+text, positions and number of available reads fixed when comparing
+routing rules. A direct substitution tests compatibility. Its
+results cannot tell us how much a different training recipe might
+help.
+
+| Question | Established test | Adaptation for our small reader |
+|---|---|---|
+| Can it retrieve one fact wherever we put it? | [Lost in the Middle](https://arxiv.org/abs/2307.03172) and [RULER](https://arxiv.org/abs/2404.06654) | Sweep position separately from length. Replace just the fact and require both versions correct. |
+| Can the reader distinguish similar events? | [MRCR](https://huggingface.co/datasets/openai/mrcr/blob/main/README.md) | Repeat an event, vary which occurrence the continuation needs, and keep earlier occurrences as distractors. |
+| Does it rely on matching words? | [NoLiMa](https://arxiv.org/abs/2502.05167) | Remove shared names or exact phrases. First check that the model knows the association at short range. |
+| Can it combine facts? | [BABILong](https://arxiv.org/abs/2406.10149) and [RULER](https://arxiv.org/abs/2404.06654) | Give one character an object and later move that character. Check whether both facts affect the predicted location. |
+| Does prediction improve? | [LongPPL](https://arxiv.org/abs/2410.23771) | Compare identical targets after a short reset and with full history. Show both overall loss and performance on targets that require the old clue. |
+| Does this matter for real tasks? | [LongBench v2](https://arxiv.org/abs/2412.15204) | Reserve instruction and multi-document tests for a reader with demonstrated short-form task competence. |
+
+These examples adapt the tasks to TinyStories. A tiny next-token
+model may fail to follow benchmark instructions even when it
+has found the right evidence. Qualify the task with an easy
+version and a supplied address. Check the strongest local-only
+method has **no path** to the altered earlier evidence when
+testing reach. A long input can contain zero suitable questions.
+
+### Two different candidates
+
+1. **An attention rule.** Save rotated queries, keys, values
+   and reference outputs once. Run [offline replay](ATTENTION_REPLAY.md).
+   Measure output error after combining values, distribution
+   error, actual reads and index traffic. Replay keeps the original
+   query fixed. Run each promising replacement in every layer
+   of the frozen reader and measure the resulting changes in
+   predictions. A hierarchy with its own position rules needs
+   access to the corresponding unrotated tensors.
+2. **A retrieved passage.** Run the same reader with the passage,
+   recent history alone, an unrelated passage and a supplied
+   correct passage. The difference in log probability of identical
+   targets measures how much that passage helped. [REPLUG](https://arxiv.org/abs/2301.12652)
+   also uses a frozen language model to evaluate retrieval.
+   For a live decision use only earlier observations and their
+   realized outcomes. Score on unseen text. Keep a separate
+   missing-source test, recording both the number and size of
+   losses. A reader can favor a candidate on the same text that
+   selected it and gain little on the continuation.
+
+Report speed, storage and quality separately. State what happens
+on the first request, after preparation, and at each query budget.
+A useful context limit needs a predefined quality floor, passing
+short controls and results across several positions. A successful
+kernel launch at a given length establishes capacity only.
+
 ## What the cost depends on
 
 Use T for sequence length, D for model width, B for a block size,

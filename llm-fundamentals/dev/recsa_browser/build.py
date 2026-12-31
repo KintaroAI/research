@@ -55,9 +55,9 @@ def index(data,numbers):
                           (root/'finish.log').read_text(),re.M)
         require(match is not None,f'No decision for F{n}')
         name = md.parent.name[6:]
-        theme = ('Reader' if name.startswith('recsa-') else
-                 'Communication' if n in (418,424,428,434,440,449,453,463,466,469,477,484,487) else
-                 'Changing writers' if n in (417,419,422,425,430,436,437,442,457,471,474,476,479,481,482,483,486,488) else 'Passage search')
+        theme = ('Reader' if name.startswith('recsa-') or n==496 else
+                 'Communication' if n in (418,424,428,434,440,449,453,463,466,469,477,484,487,491,497) else
+                 'Changing writers' if n in (417,419,422,425,430,436,437,442,457,471,474,476,479,481,482,483,486,488,490,493) else 'Passage search')
         yield dict(id=f'F{n}',theme=theme,title=md.read_text().splitlines()[0].lstrip('# ').split(' · ')[-1],
                    tag=tag,revision=rev,sha256=digest,status=match[1],finding=match[2],summary=findings[n],
                    report=render(md.read_text(),md.parent,rev,published),
@@ -106,6 +106,32 @@ def steps(data,numbers):
             curve.append(dict(n=int(name),study=458,dense=dense,tree=tree,ratio=dense/tree,
                               memory=size,ratios=[a/b for a,b in zip(*values)]))
         result[mode] = curve
+    if 473 in numbers:
+        study = folder(data,473)
+        score = read(study/'verified.json')
+        raw = read(checked(study/'measurements.json',score['raw']))
+        curve = []
+        for name in sorted((k for k in raw['records'] if k!='long'),key=int):
+            d = raw['records'][name]
+            arms = ['Dense','Learned']
+            size = [d[arm]['kv']/2**20 for arm in arms]
+            ratios,measured,totals = [],[],[]
+            for i,series in enumerate(raw['series']):
+                log = series[name]
+                rec = score['times'][i][name]
+                median = [np.median([v['results'][a]['wall'] for v in log['series']]) for a in arms]
+                require(len(log['series'])==8 and all(t==rec[k]['wall'] for k,t in zip(arms,median)),
+                        'Sampled latency mismatch')
+                gross = [log['draw']+sum(log[k][v] for v in ['allocation','prefill','prepare','initial'])
+                         for k in arms]
+                require(all(abs(t-rec[k]['gross'])<1.e-6 for k,t in zip(arms,gross)),'Preparation mismatch')
+                totals.append((np.array(gross)/1000).tolist())
+                measured.append(median)
+                ratios.append(median[0]/median[1])
+            dense,tree = np.mean(measured,0)/1000
+            curve.append(dict(n=int(name),study=473,dense=dense,tree=tree,ratio=dense/tree,
+                              memory=size,ratios=ratios,gross=totals))
+        result['Sample'] = curve
     return result
 
 
@@ -207,6 +233,17 @@ def stories(data,cache,done):
         for case in labels[1:5]:
             for key,arm in [("Best match","Local"),("Relative blend","Relative")]:
                 save(450,key,case,record[case+"_"+arm],info[case]["wins"][arm])
+    if 489 in done:
+        record,info = archive(data,489)
+        for case in labels[1:5]:
+            p = case+'_'
+            cue = record[p+'cue'][:,None]
+            for label,arm in [('Send address','Relay'),('Shifted sender','Displaced'),('Move address','Nearby')]:
+                hit = (record[p+arm+'parents']==cue[:,:,None,None,None]//8).any(-1)
+                offsets = record[p+arm+'where']-cue
+                stats = info['actual'][case][arm]
+                require(stats['exact']==(offsets==0).sum(),'Address alignment failed')
+                save(489,label,case,record[p+arm+'scores'],stats['wins'],hit,address=offsets)
     return prompts,results
 
 

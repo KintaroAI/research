@@ -28,10 +28,17 @@ await p.getByRole('button',{name:/Locator/}).click();assert.equal(await p.textCo
 await p.click('#origin');await p.waitForFunction(()=>document.querySelector('#detail h1').textContent.includes('F441'));
 await p.click('#plan');assert.equal(await p.getAttribute('#plan','aria-pressed'),'true');
 await p.click('#report');
+if(await p.getByRole('button',{name:/Send address/}).count()){
+ await p.getByRole('button',{name:/Send address/}).click();
+ assert.equal(await p.textContent('#origin'),'F489');
+ assert(!(await p.textContent('#probe')).includes('NaN'));
+ await p.selectOption('#name','0');
+ assert(!(await p.textContent('#probe')).includes('NaN'));
+}
 await p.selectOption('#length','262144');assert.match(await p.textContent('#speed'),/4.48/);
 await p.locator('#timing').evaluate(e=>e.scrollIntoView());
 if(images) await p.screenshot({path:path.join(images,'time'+width+'.png')});
-if(await p.locator('#scope option').count()===3){
+if(await p.locator('#scope option').count()>=3){
  for(const scope of ['Graph','Eager']){
   await p.selectOption('#scope',scope);
   assert.equal(await p.locator('#length option').count(),6);
@@ -40,6 +47,14 @@ if(await p.locator('#scope option').count()===3){
   assert.match(await p.textContent('#bench'),/F458/);
   await check();
   if(images) await p.screenshot({path:path.join(images,scope+width+'.png')});
+ }
+ if(await p.locator('#scope option[value=Sample]').count()){
+  await p.selectOption('#scope','Sample');
+  await p.selectOption('#length','262144');
+  assert.match(await p.textContent('#speed'),/4.68/);
+  assert.match(await p.textContent('#measure'),/27.57 s/);
+  assert.match(await p.textContent('#bench'),/F473/);
+  await check();
  }
  await p.selectOption('#scope','Prompt');
 }
