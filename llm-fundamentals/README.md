@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 576 experiments listed. [F00572](00572-recsa-vspans/README.md). On interrupted endings adding the passage reader to full phrase votes saved .04646 bits per subword. Adding votes to the reader saved .01305. Both criteria passed.
+**State (2026-12-31)** · 576 experiments listed. [F00573](00573-recsa-selectread/README.md). Gap retained 88.43% of Mix savings. Half retained 90.14% and saved 20.02% of hidden and 18.18% of output rows. Random half kept 89.89% in expectation.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -747,7 +747,7 @@ pip install torch numpy
 | [00570-recsa-backoff](./00570-recsa-backoff/) | Speaker lines explain most extra phrase gains in the plays | In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere. |
 | [00571-recsa-pairclue](./00571-recsa-pairclue/) | Planned | Can paired subword clues improve reading at equal posting visits? |
 | [00572-recsa-vspans](./00572-recsa-vspans/) | Literal copying and reopening a passage each helped | The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote. |
-| [00573-recsa-selectread](./00573-recsa-selectread/) | Planned | Can the score gap keep at least 95 percent of the gains at 15 percent fewer actual positions and output projections? |
+| [00573-recsa-selectread](./00573-recsa-selectread/) | The ranking lead failed to target second reads | Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets. |
 | [00574-recsa-warrant](./00574-recsa-warrant/) | Planned | Can the reader keep eighty percent of passage utility within a small allowance for ordinary text? |
 | [00575-recsa-defer](./00575-recsa-defer/) | Planned | Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value? |
 

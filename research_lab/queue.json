@@ -31,21 +31,6 @@
     ]
   },
   {
-    "id": "recsa-selectread",
-    "track": "integration",
-    "title": "Can the score gap keep at least 95 percent of the gains at 15 percent fewer actual positions and output projections?",
-    "hypothesis": "Compare conditional second readings on F555 Mix against always first, always both and random calls matched within each group of 64.",
-    "test": "Use F555 Mix and Shared on F542. Compare one and two older readings with conditional second calls and matched reassignment.",
-    "prerequisite": "Reproduce original forecasts, top-one scoring, ranking and actual row counts at padding boundaries on both banks.",
-    "stop": "Retain at least 95 percent of balanced savings at 15 percent fewer hidden and vocabulary rows, with missing-source safeguards.",
-    "cost": "One shared GPU1 slot. Frozen reader, CPU verification and exact work counters. No timing or new training.",
-    "evidence": [
-      "F546",
-      "F555",
-      "F565"
-    ]
-  },
-  {
     "id": "recsa-pairclue",
     "track": "integration",
     "title": "Can paired subword clues improve reading at equal posting visits?",

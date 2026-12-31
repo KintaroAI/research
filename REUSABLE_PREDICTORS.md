@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F575](llm-fundamentals/00575-recsa-defer/README.md) · Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F572](llm-fundamentals/00572-recsa-vspans/README.md) · The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote.
+[F573](llm-fundamentals/00573-recsa-selectread/README.md) · Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets.
 
-Start with high prior weight on recent memory and allow the full retrieval path to win by observed predictions.
+Test whether visible evidence from the first passage can target the second reading. Keep random calls matched in each batch and measure harm when the source is missing.
 
 Open work in `/tmp/recsa-1230`
 
 [F566](llm-fundamentals/00566-recsa-spread/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md) · [F571](llm-fundamentals/00571-recsa-pairclue/README.md)
-[F573](llm-fundamentals/00573-recsa-selectread/README.md) · [F574](llm-fundamentals/00574-recsa-warrant/README.md)
+[F574](llm-fundamentals/00574-recsa-warrant/README.md) · [F575](llm-fundamentals/00575-recsa-defer/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

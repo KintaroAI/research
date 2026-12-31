@@ -2262,3 +2262,8 @@ removed the full frequency refresh at every write while preserving all lexical r
 
 **31 December 2026.** [F565](llm-fundamentals/00565-recsa-mixcost/README.md)
 preserved all F555 choices. Two half searches with one common comparison beat full lexical search in both savings and time. Even alone needed less time, storage and only the tree. The tree cost nearly eight seconds per bank to construct.
+
+## Measure conditional reading after padding
+
+**31 December 2026.** [F573](llm-fundamentals/00573-recsa-selectread/README.md)
+found that a narrow Found lead did not reliably identify useful second reads. Selecting half used fewer padded rows than the fixed threshold despite more calls and did no better than random assignment within uncertainty. Keep Both for quality on this panel.

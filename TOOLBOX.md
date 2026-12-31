@@ -2796,7 +2796,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F574] will test a protected path between recent continuation memory and a full passage reader on edited and unedited text.
 
-[F573] will compare conditional second readings on F555 Mix against always first, always both and random calls matched within each group of 64.
+[F573] kept 88.43% of Mix savings with a score threshold and 90.14% when the closest contests received half a batch of second reads. Random assignment of half kept 89.89% in expectation. Always first kept 79.77%.
 
 [F572] found passage reading added .04646 bits per subword over copying on interrupted endings. Literal votes still saved .01305 on top of reading.
 

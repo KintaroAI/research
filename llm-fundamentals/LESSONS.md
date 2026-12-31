@@ -928,3 +928,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F565](00565-recsa-mixcost/README.md) Use a single query encoding for both traversals. Keep identical finalist budgets, include reranking and compare choices, bytes and completions at the measured costs.
 
 [F572](00572-recsa-vspans/README.md) Use identical continuation votes with and without passage retrieval. Remove the source and keep targets, clock and voting rule identical.
+
+[F573](00573-recsa-selectread/README.md) Count padded batches, compare always first and always both, and hold calls fixed within each group for the random assignment. Rank confidence need not price the value of a second read.
