@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F472](llm-fundamentals/00472-subword-lexvote/README.md) · Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one.
+[F475](llm-fundamentals/00475-recsa-nominate/README.md) · Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text.
 
-Confirm direct literal selection for the second place on separate open stories. Test a smaller single-ID table or compact addresses from F471. Keep the missing-source limits and measure lookup work.
+Preserve full suggestions in any future gate. Check F454, F461 and F473 before proceeding.
 
 Open work in `/tmp/recsa-1230`
 
 [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md)
-[F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F474](llm-fundamentals/00474-subword-keychain/README.md) · [F475](llm-fundamentals/00475-recsa-nominate/README.md)
-[F476](llm-fundamentals/00476-subword-tagtest/README.md)
+[F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F474](llm-fundamentals/00474-subword-keychain/README.md) · [F476](llm-fundamentals/00476-subword-tagtest/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

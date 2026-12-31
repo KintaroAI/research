@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 477 experiments listed. [F00472](00472-subword-lexvote/README.md). At the same two reader checks, lexical plus folded rank for second place improved correct choices from 653 to 727 and 500 to 556. Prediction gains cleared zero on both reused panels. The original lexical implementation costs about 1.1 ms extra per query.
+**State (2026-12-30)** · 477 experiments listed. [F00475](00475-recsa-nominate/README.md). With matched features a single name vote yielded 109 correct first choices after interruption. Broad suggestions gave 133 at lower ordinary cost. Both failed the joint limits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -649,7 +649,7 @@ pip install torch numpy
 | [00472-subword-lexvote](./00472-subword-lexvote/) | Combined vote passed | Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one. |
 | [00473-recsa-sampled](./00473-recsa-sampled/) | Planned | Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K? |
 | [00474-subword-keychain](./00474-subword-keychain/) | Planned | Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive? |
-| [00475-recsa-nominate](./00475-recsa-nominate/) | Planned | Can concentrated votes recover edited names while preserving ordinary forecasts at F465 limits? |
+| [00475-recsa-nominate](./00475-recsa-nominate/) | Joint tests negative, individualized gates positive | Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text. |
 | [00476-subword-tagtest](./00476-subword-tagtest/) | Planned | Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

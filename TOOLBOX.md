@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F475] will use a single central word as the source of a forecast correction. Match the gate and recent evidence to a distributed alternative.
+[F475] got 109 interrupted first choices with a single nomination and 133 with a distributed correction at lower cost. Every variant beat displaced gates and missed the ordinary and interrupted limits.
 
 [F473] will compare an advancing compact cache with fixed-position dense generation including on-device sampling.
 

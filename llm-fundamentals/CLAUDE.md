@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00472 · At the same two reader checks, lexical plus folded rank for second place improved correct choices from 653 to 727 and 500 to 556. Prediction gains cleared zero on both reused panels. The original lexical implementation costs about 1.1 ms extra per query. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00475 · With matched features a single name vote yielded 109 correct first choices after interruption. Broad suggestions gave 133 at lower ordinary cost. Both failed the joint limits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -732,6 +732,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F471](00471-subword-tags/README.md) Check how much stable lexical addressing needs on six writing dates. Compare budgets, fixed weights, random tags and rebuilding from changed readouts.
 
 [F472](00472-subword-lexvote/README.md) Keep the first learned finalist. Use distinct subwords and ordered pairs to choose a complementary second one. Shift scores among the same candidates as a control and count lexical work.
+
+[F475](00475-recsa-nominate/README.md) Offer one canonical word versus the retrieved conditional distribution. Test nomination evidence separately and keep the weight below .9.
 
 ## Build & Test Commands
 
