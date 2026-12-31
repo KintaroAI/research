@@ -173,3 +173,5 @@ includes stable IDs with trainable embeddings.
 * [F486](llm-fundamentals/00486-subword-delayread/README.md) · With 96 hidden subwords, the true record won 2,328 of 3,150 times offered. Selective used 298 of those wins. Supplying it still saved 0.206 and 0.207 bits per subword.
 
 * [F473](llm-fundamentals/00473-recsa-sampled/README.md) · Generating 256 actual samples at 262,144 gave 4.68× steady throughput in both sweeps. Tree first use took 27.57 seconds then .85 versus 5.04 then 5.03 for Dense.
+
+* [F487](llm-fundamentals/00487-subword-edgelevel/README.md) · Practicing a shared Q4 parent on four leaves saved .01071 to .01214 bits over matched short practice. Frozen transfer missed. Earlier repeats improved. New targets showed no clear gain.

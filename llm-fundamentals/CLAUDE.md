@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00473 · After setup the rolling tree took .372 ms per sampled token at 262K, versus 1.742 ms for Dense. Including first preparation reversed the advantage on the first sweep. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00487 · One shared Q4 parent worked at two levels after deeper practice. Across three panels it saved .01071 to .01214 bits over equal short-only practice. The frozen tree missed. Shallow retention against continued practice remained inconclusive. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -764,6 +764,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F486](00486-subword-delayread/README.md) Vary the interruption on the same stories. Force the right candidate onto the list and supply its address separately to distinguish ranking, choice and permission to use it.
 
 [F473](00473-recsa-sampled/README.md) Compare samples under shared draws, verify cache contents against eager decoding, and time prefill, preparation and steady decoding separately.
+
+[F487](00487-subword-edgelevel/README.md) Round nonterminal parent outputs to the same 14-byte format as leaves. Share parent weights. Test against a one-step four-leaf reader, latest, broken and prior shallow skills.
 
 ## Build & Test Commands
 

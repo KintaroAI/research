@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 492 experiments listed. [F00473](00473-recsa-sampled/README.md). After setup the rolling tree took .372 ms per sampled token at 262K, versus 1.742 ms for Dense. Including first preparation reversed the advantage on the first sweep.
+**State (2026-12-30)** · 492 experiments listed. [F00487](00487-subword-edgelevel/README.md). One shared Q4 parent worked at two levels after deeper practice. Across three panels it saved .01071 to .01214 bits over equal short-only practice. The frozen tree missed. Shallow retention against continued practice remained inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -661,7 +661,7 @@ pip install torch numpy
 | [00484-subword-edgepack](./00484-subword-edgepack/) | Four-bit child messages passed | Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits. |
 | [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |
 | [00486-subword-delayread](./00486-subword-delayread/) | Delayed benefit replicated, strict use fell sharply | With 96 hidden subwords, the true record won 2,328 of 3,150 times offered. Selective used 298 of those wins. Supplying it still saved 0.206 and 0.207 bits per subword. |
-| [00487-subword-edgelevel](./00487-subword-edgelevel/) | Planned | A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels. |
+| [00487-subword-edgelevel](./00487-subword-edgelevel/) | Practiced recursion passed. Shallow retention inconclusive | Practicing a shared Q4 parent on four leaves saved .01071 to .01214 bits over matched short practice. Frozen transfer missed. Earlier repeats improved. New targets showed no clear gain. |
 | [00488-subword-pairread](./00488-subword-pairread/) | Prediction preserved, permission failed | The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7. |
 | [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |
 | [00490-subword-lateaccess](./00490-subword-lateaccess/) | Planned | Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission? |

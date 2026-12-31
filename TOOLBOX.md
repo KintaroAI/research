@@ -2690,7 +2690,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F491] will practice two and four leaves at matched forecast count. Check the original retention margin, a second assignment seed and two unfamiliar three-leaf compositions.
 
-[F487] will reuse a Q4 parent across two levels. Compare with direct four-leaf access and matched practice. Measure earlier evidence and shallow retention.
+[F487] trained a single Q4 merge at two levels. Four leaves saved .01071 to .01214 bits over matched short practice. Swapping just the first leaf cost .14361 to .14824 on earliest repeats. Against a single direct merge, the worst upper penalty was .00602. Frozen transfer missed and shallow retention stayed inconclusive against continued practice.
 
 [F484] shrank the pair of child messages to 28 bytes at four bits per coordinate. The worst upper penalty against unrounded prediction was .00274 bits across three panels. At equal storage Q4 beat Bit112 by .00846 / .00679 / .00881 bits. Three bits remained inconclusive.
 
