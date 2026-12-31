@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F463](llm-fundamentals/00463-subword-envelope/README.md) · A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions.
+
 [F462](llm-fundamentals/00462-recsa-limit/README.md) · Does capped retrieval save actual name loss while preserving both strict edited-pair recall and ordinary language modeling?
 
 [F461](llm-fundamentals/00461-recsa-address/README.md) · Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?

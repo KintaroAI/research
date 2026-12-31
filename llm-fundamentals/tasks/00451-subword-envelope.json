@@ -1,0 +1,101 @@
+{
+  "id": "subword-envelope",
+  "plan": "llm-fundamentals/tasks/00451-subword-envelope.md",
+  "plan_sha256": "5b6b8d09ce009254a91a40cb8cd8ab034e139b35354f252d6aac7e1903cfc376",
+  "setup": "Compare a 28-bit hard message and 14 literals against 16 literal IDs, keyword controls, continuous messages and a 28-byte Huffman suffix.",
+  "claim": "A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "histories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Verify both previously scored open panels and donors."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1572864,
+      "reason": "Keep the fixed F440 listener region and exclude old-block evaluation prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Keep pilot targets separate from the scored panels."
+    },
+    {
+      "metric": "errors",
+      "group": "early",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2723,
+      "reason": "Count rare repeats unique to the first two old blocks."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "raw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require raw history and displacement gains before fitting."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Reproduce F449 raw 16 forecasts from fixed-width bytes."
+    },
+    {
+      "metric": "errors",
+      "group": "gradients",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test a disposable step under each trained intervention."
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Freeze both language models and the learned writer."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Reparse hard, direct and variable-length records including all padding."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "No first prediction may observe the first target ID."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish success, inconclusive and negative results on controls."
+    }
+  ]
+}

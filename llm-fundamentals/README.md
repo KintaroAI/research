@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 463 experiments listed. [F00455](00455-subword-runfair/README.md). A proportional budget raised correct choices from 16 to 19 on the newest 87 stories. Earlier merging gave 35 and bounded pages gave 33. Pages kept 92.24% of Static savings but missed the 95% target and coverage.
+**State (2026-12-30)** · 464 experiments listed. [F00455](00455-subword-runfair/README.md). A proportional budget raised correct choices from 16 to 19 on the newest 87 stories. Earlier merging gave 35 and bounded pages gave 33. Pages kept 92.24% of Static savings but missed the 95% target and coverage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -637,6 +637,7 @@ pip install torch numpy
 | [00460-subword-pageclose](./00460-subword-pageclose/) | Planned | Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work? |
 | [00461-recsa-address](./00461-recsa-address/) | Planned | Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language? |
 | [00462-recsa-limit](./00462-recsa-limit/) | Planned | Does capped retrieval save actual name loss while preserving both strict edited-pair recall and ordinary language modeling? |
+| [00463-subword-envelope](./00463-subword-envelope/) | Planned | A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
