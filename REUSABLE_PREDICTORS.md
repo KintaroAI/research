@@ -12,23 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F458](llm-fundamentals/00458-recsa-latency/README.md) · Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized?
-
-[F457](llm-fundamentals/00457-subword-reindex/README.md) · Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails?
-
-[F456](llm-fundamentals/00456-recsa-append/README.md) · Can a chronological attention tree finalize summaries once and continue processing tokens without changing predictive quality?
-
-[F455](llm-fundamentals/00455-subword-runfair/README.md) · Can size-based allocation or closing larger content groups recover useful evidence from recent arrivals?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F451](llm-fundamentals/00451-subword-runs/README.md) · Log kept 86.58% of Static savings. Linear merges kept 68.17%, below fixed chunks at 84.41%. Log chose 263 of the oldest 700 correctly, matching Static, but lost 50 wins in the newer half.
+[F456](llm-fundamentals/00456-recsa-append/README.md) · Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K.
 
-Separate the effect of beam allocation from smaller content groups. Hold the Log index fixed and compare reservations with equal-sized blocks. Keep the same end-to-end and missing-source guards.
+Time F456 one-token cache updates in F458 after F446 releases GPU 0. Preserve F454’s equal mixture of intact and interrupted training.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F453](llm-fundamentals/00453-subword-rehearse/README.md)
-[F454](llm-fundamentals/00454-recsa-varied/README.md)
+[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F455](llm-fundamentals/00455-subword-runfair/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
+[F458](llm-fundamentals/00458-recsa-latency/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

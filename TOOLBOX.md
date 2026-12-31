@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F458] will time the incremental tree against FlashAttention on the same GPU in eager and CUDA graph modes.
 
-[F456] will store only finalized tree nodes and compare streaming predictions against complete prefix evaluation before timing generation.
+[F456] closed each chronological group once, preserving 2,038/2,048 full tree choices at 65K. K and V used 439 MiB against 256 dense. Check the loss tail as well as the mean.
 
 [F454] will interleave F446 placements without extra exposure and repeat on a complementary schedule.
 

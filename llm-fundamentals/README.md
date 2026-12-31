@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 459 experiments listed. [F00451](00451-subword-runs/README.md). One global beam kept logarithmic queries. Log retained 86.58% of static savings, Align 68.17% and fixed chunks 84.41%. The newest four chunks received 5.99 of 192 record scores in Log.
+**State (2026-12-30)** · 459 experiments listed. [F00456](00456-recsa-append/README.md). At 65,536 the cache produced 2,038 of 2,048 full evaluation top choices. Both incremental readers met the four fidelity gates at every length.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -630,7 +630,7 @@ pip install torch numpy
 | [00453-subword-rehearse](./00453-subword-rehearse/) | Planned | A listener can learn to use four messages and keep its single-message competence. |
 | [00454-recsa-varied](./00454-recsa-varied/) | Planned | Does interrupted practice interleaved with intact text recover distant facts without losing intact wins? |
 | [00455-subword-runfair](./00455-subword-runfair/) | Planned | Can size-based allocation or closing larger content groups recover useful evidence from recent arrivals? |
-| [00456-recsa-append](./00456-recsa-append/) | Planned | Can a chronological attention tree finalize summaries once and continue processing tokens without changing predictive quality? |
+| [00456-recsa-append](./00456-recsa-append/) | Passed incremental fidelity | Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K. |
 | [00457-subword-reindex](./00457-subword-reindex/) | Planned | Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails? |
 | [00458-recsa-latency](./00458-recsa-latency/) | Planned | Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized? |
 
