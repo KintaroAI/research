@@ -183,4 +183,3 @@ def first(reader,m,split,fresh,data,coefficients):
         r["first"]["position"]=y[2*k+1] if ok and k is not None else None
         r["first"]["oracle"]=r["names"][r["gold"]]
     return rows,ret.compact.render(a),ret.compact.render(reader.embed(b.long()))
-

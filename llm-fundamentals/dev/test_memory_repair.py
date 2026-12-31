@@ -5,7 +5,7 @@ import torch
 from memory_boxes import PEOPLE
 from memory_day_scores import fixtures,delta
 from memory_days import calendars
-from memory_route import fixed,features,follow,fit
+from memory_route import fixed,features,follow
 import numpy as np
 
 

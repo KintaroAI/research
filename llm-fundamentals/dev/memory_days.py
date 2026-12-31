@@ -108,4 +108,3 @@ def prompt(question,day,ids,style,t):
     head = [ids[0],t[" has"],t[" the"],t[" "+question],t[".\n"]]
     tail = [t["Where"],t[" is"],t[" the"],t[" "+question],t[" on"],t[" "+DAYS[day]]]
     return head, declaration(ids,style,t), tail
-
