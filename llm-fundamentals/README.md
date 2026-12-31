@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 559 experiments listed. [F00556](00556-recsa-nested/README.md). Nested saved .08576 bits per interrupted ID over a reader choosing 96 or 512 local, .03893 over a stronger short control. Primary passed, secondary intact cost .00595 missed .005.
+**State (2026-12-31)** · 559 experiments listed. [F00550](00550-recsa-fastpost/README.md). Across 12,288 exact lookups, compiled RareKeys cut total Shared time by 89.55% on F478 and 89.43% on F542. Posting storage fell from 62.8 to 24.8 MiB per bank.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -724,7 +724,7 @@ pip install torch numpy
 | [00547-recsa-unitkey](./00547-recsa-unitkey/) | Address, prediction and precision passed | Unit directions beat sums by 163 first hits and .00333 bits on present questions with unchanged storage and search. Ordered FP16 and FP64 pairs matched in 6,141/6,144 cases. |
 | [00548-recsa-admitted](./00548-recsa-admitted/) | Natural shortlist training repaired the ranking | Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches. |
 | [00549-recsa-repeatread](./00549-recsa-repeatread/) | Shared replicated. Pointer and the joint test missed | On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings. |
-| [00550-recsa-fastpost](./00550-recsa-fastpost/) | Planned | Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost? |
+| [00550-recsa-fastpost](./00550-recsa-fastpost/) | Exact native lookup reduced end-to-end time | The same 1,755,562 scored candidates and all reader inputs were preserved. Shared took 135.3 and 133.3 ms per 128 questions, still over nine times the prompt alone. |
 | [00551-recsa-finalists](./00551-recsa-finalists/) | Better finalist pairs improved both readers | Found improved Shared by .003801 [.002766, .004900] balanced bits on the tree and .001311 [.000554, .002298] with Rare. Pointer improved on both. |
 | [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
 | [00553-recsa-streamrank](./00553-recsa-streamrank/) | Frozen ranking improved Shared on separate stories | Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys. |

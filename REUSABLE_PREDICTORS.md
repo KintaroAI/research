@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F558](llm-fundamentals/00558-recsa-protected/README.md) · Can retrieval outperform a strong local alternative with a hard cap on average damage over the scored block?
-
-[F557](llm-fundamentals/00557-recsa-liverank/README.md) · Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F556](llm-fundamentals/00556-recsa-nested/README.md) · Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact.
+[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · The same 1,755,562 scored candidates and all reader inputs were preserved. Shared took 135.3 and 133.3 ms per 128 questions, still over nine times the prompt alone.
 
-Confirm a conservative prior against the strongest short-context baseline on new stories.
+Combine the exact compiled search with the frozen Found ranking and Shared. Time against cosine with identical shortlists, paying for every feature and transfer.
 
 Open work in `/tmp/recsa-1230`
 
-[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · [F552](llm-fundamentals/00552-recsa-grid/README.md) · [F555](llm-fundamentals/00555-recsa-blendlist/README.md)
+[F552](llm-fundamentals/00552-recsa-grid/README.md) · [F555](llm-fundamentals/00555-recsa-blendlist/README.md) · [F557](llm-fundamentals/00557-recsa-liverank/README.md)
+[F558](llm-fundamentals/00558-recsa-protected/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

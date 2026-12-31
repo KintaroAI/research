@@ -187,3 +187,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F554](llm-fundamentals/00554-recsa-reconnect/README.md) · Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed.
 
 * [F556](llm-fundamentals/00556-recsa-nested/README.md) · Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact.
+
+* [F550](llm-fundamentals/00550-recsa-fastpost/README.md) · The same 1,755,562 scored candidates and all reader inputs were preserved. Shared took 135.3 and 133.3 ms per 128 questions, still over nine times the prompt alone.

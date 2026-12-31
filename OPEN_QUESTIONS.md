@@ -1289,3 +1289,8 @@ spent about 1,231 of 1,297 ms in RareKeys lookup on 128 questions. Compare an op
 
 **31 December 2026.** [F549](llm-fundamentals/00549-recsa-repeatread/README.md)
 found that the copy head lost .022753 bits per nonmatching ID on present RareKeys questions. Check whether visible evidence can protect absent answers while retaining useful exact matches.
+
+## Can frequent index updates keep the savings?
+
+**31 December 2026.** [F550](llm-fundamentals/00550-recsa-fastpost/README.md)
+builds all inverse frequency weights once per insert batch. Change the weight lookup to compute only reached counts, then compare exact scores, live time and allocation under single inserts and batches.

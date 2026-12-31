@@ -2792,7 +2792,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F551] found 231 added and 36 lost sources on the mean tree. The natural comparator improved Shared by .003801 balanced bits per token over exact cosine. Pointer also gained.
 
-[F550] will replace Python posting lookup with a compact native implementation. Compare exact matches, storage, growth and whole-reader timings.
+[F550] preserved all 12,288 ranked lookups and cut Shared time by 89.55% on F478 and 89.43% on F542. Native postings used 24.8 MiB per bank against 62.8 in Python. Shared still took over nine times as long as Recent.
 
 [F549] repeated Shared on the F542 stories. It beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer beat Count and unrelated passages but kept 58.61% and 39.85% of Three savings, short of 60%.
 

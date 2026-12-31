@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00556 · Nested saved .08576 bits per interrupted ID over a reader choosing 96 or 512 local, .03893 over a stronger short control. Primary passed, secondary intact cost .00595 missed .005. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00550 · Across 12,288 exact lookups, compiled RareKeys cut total Shared time by 89.55% on F478 and 89.43% on F542. Posting storage fell from 62.8 to 24.8 MiB per bank. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

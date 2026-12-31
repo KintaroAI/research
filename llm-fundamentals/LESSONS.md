@@ -896,3 +896,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F554](00554-recsa-reconnect/README.md) Compare retrieval with a strong short-context baseline. Use separate odds for how far back to look locally and whether to open an older passage.
 
 [F556](00556-recsa-nested/README.md) Protect a capable short-context baseline separately. Reset local evidence when the chosen address changes while carrying trust in the policy.
+
+[F550](00550-recsa-fastpost/README.md) Keep the search rule fixed, verify even the losing candidates and time through the final forecast. Check the cost of refreshing frequency weights on updates.

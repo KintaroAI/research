@@ -2242,3 +2242,8 @@ cut reader time 50.91% and improved balanced savings by .000486 bits. The live P
 
 **31 December 2026.** [F549](llm-fundamentals/00549-recsa-repeatread/README.md)
 replicated the advantage of using hidden states for both visible and future prices on both searches. Pointer remained useful but missed the required share of Three savings on both.
+
+## Measure retrieval and reading together
+
+**31 December 2026.** [F550](llm-fundamentals/00550-recsa-fastpost/README.md)
+made identical RareKeys predictions much cheaper to serve in batches. Shared had taken only 1.039 times the total time of Pointer on F478 before compilation. Under the compiled lookup it took 1.52 times as long. Keep live lookup and reader timing separate and report both.
