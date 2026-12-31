@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00540 · On 49,152 records recursive summaries ranked 737/3,072 first versus 745 for means at 1,342 comparisons. Full scan found 816. Improve scoring before growing the tree. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00542 · On the same stories the fixed permission rate rose from 54.05% with a tree to 96.92% with RareKeys. A rolling median restored the budget but kept 67.64% of balanced savings versus 79.00% with cosine. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -161,3 +161,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F539](llm-fundamentals/00539-recsa-visible/README.md) · Visible words distinguished matching questions. The extra signal cost 3,072 candidate sequences for 384 cases. It improved strict wins by only two [−8, 13] over Key.
 
 * [F540](llm-fundamentals/00540-recsa-canopy/README.md) · Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed.
+
+* [F542](llm-fundamentals/00542-recsa-calibration/README.md) · Changing search moved fixed admissions from 54.05% to 96.92%. A past-only median cut RareKeys admissions to 52.64% and halved harms, retaining 67.64% of savings. Cosine kept 79.00%.

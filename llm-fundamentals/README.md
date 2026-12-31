@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 546 experiments listed. [F00540](00540-recsa-canopy/README.md). On 49,152 records recursive summaries ranked 737/3,072 first versus 745 for means at 1,342 comparisons. Full scan found 816. Improve scoring before growing the tree.
+**State (2026-12-31)** · 546 experiments listed. [F00542](00542-recsa-calibration/README.md). On the same stories the fixed permission rate rose from 54.05% with a tree to 96.92% with RareKeys. A rolling median restored the budget but kept 67.64% of balanced savings versus 79.00% with cosine.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -716,7 +716,7 @@ pip install torch numpy
 | [00539-recsa-visible](./00539-recsa-visible/) | Visible evidence detected context but missed the reader target | Visible words distinguished matching questions. The extra signal cost 3,072 candidate sequences for 384 cases. It improved strict wins by only two [−8, 13] over Key. |
 | [00540-recsa-canopy](./00540-recsa-canopy/) | Learned parents missed both targets | Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed. |
 | [00541-recsa-floor](./00541-recsa-floor/) | Individual loss bounded, few extra first choices | A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices. |
-| [00542-recsa-calibration](./00542-recsa-calibration/) | Planned | Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains? |
+| [00542-recsa-calibration](./00542-recsa-calibration/) | Negative on prediction. Budget and protection passed | Changing search moved fixed admissions from 54.05% to 96.92%. A past-only median cut RareKeys admissions to 52.64% and halved harms, retaining 67.64% of savings. Cosine kept 79.00%. |
 | [00543-recsa-continuous](./00543-recsa-continuous/) | Planned | Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons? |
 | [00544-recsa-pointer](./00544-recsa-pointer/) | Planned | Can a small copy head retain 60% of Utility savings with one pass of the original reader? |
 | [00545-recsa-interaction](./00545-recsa-interaction/) | Planned | Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets? |

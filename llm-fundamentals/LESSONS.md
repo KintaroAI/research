@@ -870,3 +870,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F539](00539-recsa-visible/README.md) Score already visible words causally after each candidate. Check masked spellings, exchange only the new question input and compare to the untouched ranking separately.
 
 [F540](00540-recsa-canopy/README.md) Fit matching local and recursive summary functions, then compare reach, ranking, full-scan agreement and narrower search.
+
+[F542](00542-recsa-calibration/README.md) Measure shifts in score thresholds and which queries earn calls separately. Compare search on matched questions and preserve complete histories in uncertainty estimates.

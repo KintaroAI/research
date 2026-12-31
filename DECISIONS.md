@@ -2227,3 +2227,8 @@ showed that different input lengths change BF16 projection rounding even before 
 
 **30 December 2026.** [F537](llm-fundamentals/00537-recsa-selective/README.md)
 found little benefit from prompt-only triage. Checking retrieved candidates first preserved 90.01% of the growing-bank benefit while reducing missing harms from 1,451 to 561. Check actual call rates on transfer even if average prediction holds.
+
+## Calibrate the cutoff and test the ranking separately
+
+**31 December 2026.** [F542](llm-fundamentals/00542-recsa-calibration/README.md)
+found that changing search alone raised fixed calls by 42.87 percentage points. A past-only threshold restored the budget. The score transferred poorly even after calibration. Always include the raw key similarity at a comparable number of calls.

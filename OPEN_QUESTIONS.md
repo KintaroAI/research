@@ -1269,3 +1269,8 @@ same cost. [Lily and the lost kite](LEARNED_SUMMARIES.md#can-a-draft-guide-the-n
 
 **30 December 2026.** [F537](llm-fundamentals/00537-recsa-selective/README.md)
 admitted 48.8% of growing-bank trials and 96.8% with RareKeys. Hold questions fixed and vary just search. Test a budget calibrated on earlier unlabeled prompts from each system. Compare its allocation to the source classifier and matched random calls.
+
+## Can one reader pass both check and use a passage?
+
+**31 December 2026.** [F542](llm-fundamentals/00542-recsa-calibration/README.md)
+showed that declining calls from unpriced evidence can lose useful reads. Check whether scoring the visible prompt in the same pass as a candidate forecast can reduce cost while retaining useful ranking and protecting missing sources.

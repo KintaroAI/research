@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F545](llm-fundamentals/00545-recsa-interaction/README.md) · Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F540](llm-fundamentals/00540-recsa-canopy/README.md) · Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed.
+[F542](llm-fundamentals/00542-recsa-calibration/README.md) · Changing search moved fixed admissions from 54.05% to 96.92%. A past-only median cut RareKeys admissions to 52.64% and halved harms, retaining 67.64% of savings. Cosine kept 79.00%.
 
-Try a stronger individual passage scorer. Independently test how much one additional copy head can gain at the original retrieved addresses.
+Compare sharing one pass for visible scoring and prediction against the exact reader. Include raw cosine, harm counts and real timing with vocabulary projections charged.
 
 Open work in `/tmp/recsa-1230`
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F542](llm-fundamentals/00542-recsa-calibration/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md)
-[F544](llm-fundamentals/00544-recsa-pointer/README.md)
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F544](llm-fundamentals/00544-recsa-pointer/README.md)
+[F545](llm-fundamentals/00545-recsa-interaction/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2774,7 +2774,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F544] will compare a small pointer and uniform copying against expensive multi-view forecasts. Score source-present and source-missing stories.
 
-[F542] will Freeze F537 and use only previous unlabelled scores to decide which candidate pairs to price on independent streams.
+[F542] held 3,072 new stories fixed. Changing from a tree to RareKeys raised fixed calls from 54.05% to 96.92%. A median of earlier scores restored the budget and halved harms but kept 67.64% of average savings. Cosine kept 79.00% on fewer calls.
 
 [F537] used cheap candidate evidence to decide when to run the reader. It kept 90.01% of F531 savings and saved 26.58% of time while reducing missing harms from 1,451 to 561. Prompt-only selection resembled random calls. RareKeys admitted 96.8% at the same threshold.
 
