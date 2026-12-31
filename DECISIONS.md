@@ -2191,3 +2191,14 @@ shows why prefill speed and successful local answers inside long inputs are insu
 
 **30 December 2026.** [F440](llm-fundamentals/00440-subword-courier/README.md)
 found that Predict alone gave slightly lower continuation costs. Joint gained roughly 30 percentage points on ordered source readback at a price of about .012 bits per target. Keep both variants until the application specifies which property is needed. Test raw full-context competence before making syntax claims.
+
+## Measure the location and apparent distance of a retrieved group separately
+
+**30 December 2026.** [F516](llm-fundamentals/00516-recsa-transferage/README.md)
+gave the same reader the same earlier keys and values. It recovered zero
+remote pairs at the true positions and 88 at a fixed apparent distance of
+128. [F514](llm-fundamentals/00514-recsa-confirmage/README.md) recovered
+297 when given the address. Keep this task-specific age as a control
+while improving search. Revisit it when changing the reader, context,
+position encoding or placement of the question. Charge each lookup
+and check first choices across the full vocabulary.

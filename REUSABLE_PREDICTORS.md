@@ -12,12 +12,29 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F518](llm-fundamentals/00518-recsa-stratify/README.md) · Hard choices gained 5.026 wins against within-stratum reassignment, p=.0952. Attribution remains uncertain.
+**30 December · [Recursive attention study complete](RECSA_STUDY.md) ·
+[Browse the evidence](/home/user/data/research/2026-12-30-recsa/index.html#locate)**
 
-Keep F517 retention separate from the uncertain effect of assigning permissions to individual examples. Test safety on absent or misleading sources.
+[F508](llm-fundamentals/00508-recsa-width/README.md) kept 256/275 dense
+wins at 4K with .00936 extra bits per subword. Exchanging opening schedules
+lost [208 wins](llm-fundamentals/00513-recsa-exchange/README.md). The
+longest clue there was only 433 subwords away.
 
-Keep the closed exam sealed. Count positions and bits separately.
+At 16K [F516](llm-fundamentals/00516-recsa-transferage/README.md) found
+112/384 distant groups. Giving their keys a fixed apparent distance of
+128 recovered 88 pairs against zero at real positions, with 274/295
+intact answers preserved. [Supplying the group](llm-fundamentals/00514-recsa-confirmage/README.md)
+gave 297. [F517](llm-fundamentals/00517-recsa-permission/README.md) protected
+285/295 intact and 87/88 interrupted wins with two passes. [F518](llm-fundamentals/00518-recsa-stratify/README.md)
+left the benefit of assigning individual permissions uncertain.
+
+**Next test** · Compare two differently grouped searches with one wider
+search at equal cost, opening only the best proposal. Start on
+[F515](llm-fundamentals/00515-recsa-closer/README.md)'s 128 cases.
+Its two groupings won 19 each with only ten in common. Count actual
+selection, missed clues and harm separately. Then test without a supplied
+question time on ordinary text and misleading or absent clues.
+[Details](RECSA_STUDY.md#what-to-do-next) · Keep the closed exam sealed.
 
 ## Earlier tree memory results
 

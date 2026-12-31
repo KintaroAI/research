@@ -2,6 +2,8 @@
 
 **29 December 2026** · [Research handoff](REUSABLE_PREDICTORS.md#where-to-resume) · [Our text experiments](TOOLBOX.md#causal-block-summaries-and-crossed-channels)
 
+[Recursive attention, search and memory over time](RECSA_STUDY.md) · [Inspect 104 experiments](/home/user/data/research/2026-12-30-recsa/index.html) · [Offline notebook](/home/user/data/research/2026-12-30-recsa/notebook.zip)
+
 [30 December · Tree memory study](TREE_MEMORY_STUDY.md) ·
 [Storage comparison](/home/user/data/research/2026-12-30-tree/storage.html)
 · [Reading across updates](/home/user/data/research/2026-12-30-tree/versions.html#second)

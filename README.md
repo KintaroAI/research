@@ -6,6 +6,8 @@ Experimental research artifacts for AGI development.
 
 Can predictors decide when to participate, learn, protect a skill or connect to another predictor? Start with [temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching), then test smaller branches, learned connections and recursive composition.
 
+[Recursive attention, search and memory over time](RECSA_STUDY.md) · [Inspect 104 experiments](/home/user/data/research/2026-12-30-recsa/index.html) · [Offline notebook](/home/user/data/research/2026-12-30-recsa/notebook.zip)
+
 [Tree memory, prediction and keeping old messages readable](TREE_MEMORY_STUDY.md) · [Interactive findings](/home/user/data/research/2026-12-30-tree/findings.html) · [Offline guide, source and verification logs](/home/user/data/research/2026-12-30-tree.zip)
 
 [What can a tree of learned summaries remember?](SUBWORD_STUDY.md) · [Inspect the messages and predictions](/home/user/data/research/2026-12-30-subword/index.html) · [Offline study with code](/home/user/data/research/2026-12-30-subword.zip)

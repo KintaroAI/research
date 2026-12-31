@@ -1247,3 +1247,13 @@ index on a fixed bank. [F389](llm-fundamentals/00389-subword-streambank/README.m
 identified rebuild time as a separate bottleneck. Start from the
 [rolling comparison](TREE_MEMORY_STUDY.md#what-would-justify-the-next-step)
 before changing how the index is maintained.
+
+## Can two search proposals recover more useful memories at the same cost?
+
+**30 December 2026.** In [F515](llm-fundamentals/00515-recsa-closer/README.md)
+the content and shuffled indexes solved 19 interrupted stories each with
+only ten shared wins. Compare the better-scoring proposal across two
+trees against a wider single beam at matched work. Measure actual hits,
+the union of possible hits and selection losses separately. Test missing
+and misleading sources before assuming that an improvement on name pairs
+will carry over to ordinary reading. [Study plan](RECSA_STUDY.md#what-to-do-next).
