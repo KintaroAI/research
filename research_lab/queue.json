@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-mining",
+    "track": "integration",
+    "title": "Does hard negative training improve 16K group retrieval over the original locator and matched random sampling?",
+    "hypothesis": "Compare continuing the locator with a mined distractor or random mention on the same 384 interrupted questions.",
+    "test": "Continue F441 for 2,048 matched steps with either a mined or uniform additional mention, then rank all 384 interrupted F452 questions.",
+    "prerequisite": "Reproduce F452 scan and tree winners, verify all masks, source offsets, training steps and frozen embeddings.",
+    "stop": "Stop on a broken reference, failed visibility control, nonfinite scores or validation below 5% at 512 steps.",
+    "cost": "GPU0 2,048 matched updates per continuation plus frozen replay and CPU recount.",
+    "evidence": [
+      "F441",
+      "F452",
+      "F514",
+      "F516"
+    ]
+  },
+  {
     "id": "recsa-diversity",
     "track": "integration",
     "title": "Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons?",

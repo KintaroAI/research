@@ -1,0 +1,61 @@
+{
+  "id": "recsa-mining",
+  "plan": "llm-fundamentals/tasks/00508-recsa-mining.md",
+  "plan_sha256": "da76148d9f10bba42f35c3817ed46d2ea97ac8b4079382199d07f8b2ff919040",
+  "setup": "Continue F441 for 2,048 matched steps with either a mined or uniform additional mention, then rank all 384 interrupted F452 questions.",
+  "claim": "Does hard negative training improve 16K group retrieval over the original locator and matched random sampling?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind verified F257, F441, F452 and F514 and their inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 135168,
+      "reason": "Verify training and validation offsets, disjoint negative segment, fillers, open source identities and complete context."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "visible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require identical masked candidates and queries on both edits and invisible suffix changes, with every correct group available."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce F441 validation and F452 scan and tree winners on all 384 cases."
+    },
+    {
+      "metric": "errors",
+      "group": "mining",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Confirm harder training negatives, the forward loss, matched updates and frozen embeddings."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check hit arithmetic, confidence and point thresholds."
+    }
+  ]
+}
