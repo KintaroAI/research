@@ -157,3 +157,5 @@ includes stable IDs with trainable embeddings.
 * [F477](llm-fundamentals/00477-subword-edgewidth/README.md) · Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both.
 
 * [F483](llm-fundamentals/00483-subword-silence/README.md) · The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain.
+
+* [F481](llm-fundamentals/00481-subword-pairpost/README.md) · Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered.

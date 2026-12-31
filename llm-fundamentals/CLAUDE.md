@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00483 · Refusing weak passages reduced harmed absent questions from 2,654 to 25 of 3,072 but kept 89.39% of savings against a 90% goal. Raising only the cutoff preserved 97.8% and left 2,654 small or large losses. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00481 · At 524,288 records and a 608-visit cap, unordered tag pairs retained all 221 Full hits and added one. Rescore32 retained 107. Total mean address probes were 5,190 versus 17,848 Full posting visits, at 3.76× address space. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -748,6 +748,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F477](00477-subword-edgewidth/README.md) Compare width and precision at fixed hard delivery, with recency and mismatched practice in every architecture. Measure damage from dropping magnitudes after training.
 
 [F483](00483-subword-silence/README.md) Calibrate on the largest wrong lead across writing schedules on disjoint questions. Compare no retrieval against a small probability and equal-cost displaced permissions.
+
+[F481](00481-subword-pairpost/README.md) Test how many true hits share only one tag before replacing singles with pair lists. Count dictionary reads, address space and net promotions separately.
 
 ## Build & Test Commands
 

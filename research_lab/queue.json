@@ -47,20 +47,6 @@
     ]
   },
   {
-    "id": "subword-pairpost",
-    "track": "integration",
-    "title": "Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold?",
-    "hypothesis": "Test whether indexing pairs of rare tags recovers Full hits at 524,288 records under F479’s posting budget. Count all probes and extra bytes.",
-    "test": "Use sparse unordered pairs among F479's fixed eight tags. Limit posting visits and charge probes and bytes.",
-    "prerequisite": "Match F479 Full and bounded queries, packed pair maps, damaged queries, paired outcomes and address work.",
-    "stop": "Check all 221 hits, at least 95% retained and net parity separately, plus fourfold address bytes and half as many probes as Full visits.",
-    "cost": "CPU-only bounded search on the two open F479 banks. No training.",
-    "evidence": [
-      "F471",
-      "F479"
-    ]
-  },
-  {
     "id": "recsa-layerwise",
     "track": "integration",
     "title": "Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall?",

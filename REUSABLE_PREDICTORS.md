@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F483](llm-fundamentals/00483-subword-silence/README.md) · The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain.
+[F481](llm-fundamentals/00481-subword-pairpost/README.md) · Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered.
 
-Test calibrated retrieval when records are no longer adjacent. Separate the passage offered from its usefulness after a real gap.
+Compare exact passage reads from Full, pair and single-tag shortlists across sizes. Keep the absent-source control and measure actual prediction.
 
 Open work in `/tmp/recsa-1230`
 
 [F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md)
-[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F481](llm-fundamentals/00481-subword-pairpost/README.md) · [F482](llm-fundamentals/00482-subword-keymetric/README.md)
-[F484](llm-fundamentals/00484-subword-edgepack/README.md)
+[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F482](llm-fundamentals/00482-subword-keymetric/README.md) · [F484](llm-fundamentals/00484-subword-edgepack/README.md)
+[F485](llm-fundamentals/00485-recsa-onehead/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

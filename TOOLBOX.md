@@ -2305,7 +2305,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F482] will compare original and mapped queries on six writing dates, then center and whiten both vectors before comparison.
 
-[F481] will test whether indexing pairs of rare tags recovers Full hits at 524,288 records under F479’s posting budget. Count all probes and extra bytes.
+[F481] used unordered pairs of eight fixed tags to keep all 221 Full hits and add one at 524,288 records. F479 retained 107 at the same 608-visit limit. Pair cost 3.76× the address bytes and lost 417 Full hits on the smallest bank.
 
 [F479] searched the shortest lists first and rescored eight tags per reached record. A 512-visit cap got 402 correct top-eight lists versus 408 exhaustive at 65,536. At 524,288 that rule managed 136 versus 221. Full itself fell from 67.1% to 14.4%.
 
