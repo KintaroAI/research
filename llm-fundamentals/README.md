@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 487 experiments listed. [F00481](00481-subword-pairpost/README.md). At 524,288 records and a 608-visit cap, unordered tag pairs retained all 221 Full hits and added one. Rescore32 retained 107. Total mean address probes were 5,190 versus 17,848 Full posting visits, at 3.76× address space.
+**State (2026-12-30)** · 487 experiments listed. [F00482](00482-subword-keymetric/README.md). An original query encoder found 93 of 1,536 sources in an all-original bank. Latest queries with those old keys found 117 and rebuilt keys found 447. Neither joint centering nor whitening fixed old retrieval and mixed-date balance.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -656,7 +656,7 @@ pip install torch numpy
 | [00479-subword-budgetpost](./00479-subword-budgetpost/) | Budget passed, larger scale failed | Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221. |
 | [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
 | [00481-subword-pairpost](./00481-subword-pairpost/) | All 221 source hits retained | Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered. |
-| [00482-subword-keymetric](./00482-subword-keymetric/) | Planned | How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval? |
+| [00482-subword-keymetric](./00482-subword-keymetric/) | Original weakness confirmed, two repairs failed | The first writer found only 93 of 1,536 original records using its own queries. Current queries with old keys found 117 and rebuilding found 447. Both metric changes failed. |
 | [00483-subword-silence](./00483-subword-silence/) | Transfer narrowly missed, assignment passed | The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain. |
 | [00484-subword-edgepack](./00484-subword-edgepack/) | Planned | Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct. |
 | [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |

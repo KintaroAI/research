@@ -159,3 +159,5 @@ includes stable IDs with trainable embeddings.
 * [F483](llm-fundamentals/00483-subword-silence/README.md) · The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain.
 
 * [F481](llm-fundamentals/00481-subword-pairpost/README.md) · Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered.
+
+* [F482](llm-fundamentals/00482-subword-keymetric/README.md) · The first writer found only 93 of 1,536 original records using its own queries. Current queries with old keys found 117 and rebuilding found 447. Both metric changes failed.

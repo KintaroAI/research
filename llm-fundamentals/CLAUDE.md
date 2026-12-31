@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00481 · At 524,288 records and a 608-visit cap, unordered tag pairs retained all 221 Full hits and added one. Rescore32 retained 107. Total mean address probes were 5,190 versus 17,848 Full posting visits, at 3.76× address space. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00482 · An original query encoder found 93 of 1,536 sources in an all-original bank. Latest queries with those old keys found 117 and rebuilt keys found 447. Neither joint centering nor whitening fixed old retrieval and mixed-date balance. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -750,6 +750,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F483](00483-subword-silence/README.md) Calibrate on the largest wrong lead across writing schedules on disjoint questions. Compare no retrieval against a small probability and equal-cost displaced permissions.
 
 [F481](00481-subword-pairpost/README.md) Test how many true hits share only one tag before replacing singles with pair lists. Count dictionary reads, address space and net promotions separately.
+
+[F482](00482-subword-keymetric/README.md) Compare original, current and aligned queries, full refresh and a perfect reader on the same original passages. Separate weak ranking from incompatible scores across dates.
 
 ## Build & Test Commands
 

@@ -2305,7 +2305,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F483] calibrated on F471, then on F476 cut high permissions on absent questions from 201 to 31 of 3,072. Removing the small weight on refusals reduced harmed questions from 2,654 to 25. This kept 89.39% of the present gain, just below 90%.
 
-[F482] will compare original and mapped queries on six writing dates, then center and whiten both vectors before comparison.
+[F482] found that G0 itself offered only 93 of 1,536 targets in an all-G0 bank. G5 queries on G0 keys found 117 and rebuilt keys found 447. Keeping every old encoder could not preserve a good ranking that had never existed here.
 
 [F481] used unordered pairs of eight fixed tags to keep all 221 Full hits and add one at 524,288 records. F479 retained 107 at the same 608-visit limit. Pair cost 3.76× the address bytes and lost 417 Full hits on the smallest bank.
 
