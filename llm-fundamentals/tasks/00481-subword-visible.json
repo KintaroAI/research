@@ -1,0 +1,77 @@
+{
+  "id": "subword-visible",
+  "plan": "llm-fundamentals/tasks/00481-subword-visible.md",
+  "plan_sha256": "bb15c0c349c6fb54bf5d3abbd6ac9e12afe21601c829de3c2ec2293008f52cce",
+  "setup": "Price the last 24 visible IDs with and without the winning passage. Compare matched small grants before continuation.",
+  "claim": "Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify reports, checkpoint, source text and archived outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check disjoint calibration observations and all bank assignments."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baselines",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Recover F490 approvals, candidate addresses and gains in every condition."
+    },
+    {
+      "metric": "errors",
+      "group": "numeric",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Verify 32 preset cases per subgroup against archived visible and continuation costs."
+    },
+    {
+      "metric": "errors",
+      "group": "useful",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify correct immediate sources improve on rotated ones in each calibration bank."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Verify independent cross entropy and corrupt later visible outcomes in CPU reader."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "controls",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify calibration, strict decisions, empty grants and matched work."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify sequence cost, risk, bootstrap and decisions on synthetic data."
+    }
+  ]
+}

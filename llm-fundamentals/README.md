@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 493 experiments listed. [F00490](00490-subword-lateaccess/README.md). After eight observed targets, a second chance raised retained savings from 76.02% to 79.21% at 524,288. It granted 62 of 1,536 missing cases. Keeping a 6.25% stake from the start held 99.72% but cost 1,192 missing cases, only seven by more than .1 bit.
+**State (2026-12-30)** · 494 experiments listed. [F00490](00490-subword-lateaccess/README.md). After eight observed targets, a second chance raised retained savings from 76.02% to 79.21% at 524,288. It granted 62 of 1,536 missing cases. Keeping a 6.25% stake from the start held 99.72% but cost 1,192 missing cases, only seven by more than .1 bit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -667,6 +667,7 @@ pip install torch numpy
 | [00490-subword-lateaccess](./00490-subword-lateaccess/) | Later permission helped but failed transfer | A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft. |
 | [00491-subword-edgemix](./00491-subword-edgemix/) | Planned | One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories. |
 | [00492-recsa-tail](./00492-recsa-tail/) | Planned | Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K? |
+| [00493-subword-visible](./00493-subword-visible/) | Planned | Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

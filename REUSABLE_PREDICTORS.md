@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F493](llm-fundamentals/00493-subword-visible/README.md) · Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F490](llm-fundamentals/00490-subword-lateaccess/README.md) · A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft.
 

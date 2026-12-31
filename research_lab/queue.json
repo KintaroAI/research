@@ -1,5 +1,23 @@
 [
   {
+    "id": "subword-visible",
+    "track": "integration",
+    "title": "Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs?",
+    "hypothesis": "Compare a selected passage to Recent on the last 24 visible subwords. Use separate calibration and match the number of small grants.",
+    "test": "Price the last 24 visible IDs with and without the winning passage. Compare matched small grants before continuation.",
+    "prerequisite": "Check frozen scores and records, CPU reader alignment and causality, matched opening costs, strict cutoff and harm accounting.",
+    "stop": "Beat silence and equal-count controls, then test 90% of Soft gain and missing risk under 3%.",
+    "cost": "CPU evidence passes on the frozen F258 checkpoint, replay archived outcome prices and independently verify. No training.",
+    "evidence": [
+      "F258",
+      "F476",
+      "F483",
+      "F486",
+      "F488",
+      "F490"
+    ]
+  },
+  {
     "id": "recsa-tail",
     "track": "integration",
     "title": "Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K?",

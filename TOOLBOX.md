@@ -2305,6 +2305,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F493] will compare a selected passage to Recent on the last 24 visible subwords. Use separate calibration and match the number of small grants.
+
 [F490] kept earlier forecasts fixed and charged for eight shadow predictions. At 524,288 a second chance retained 79.21% of Soft savings versus 76.02% for permanent silence. The low starting weight retained 99.72% but caused many small penalties. Only seven of 1,192 harmed missing cases cost more than .1 bit.
 
 [F488] read exact stored passages from F481. Pair kept Full forecast savings at both large sizes. At 524,288 it saved .02691 bits per subword versus .01834 after single-tag search. Selective cut missing-source harm from 1,192 to 7 of 1,536 but kept 76% of Soft gain.
@@ -4882,7 +4884,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1136 numbered reports**. The 591 recent records include replications,
+As of 2026-12-30 the toolbox links all **1137 numbered reports**. The 592 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4890,7 +4892,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 493 | [F22]–[F492] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 494 | [F22]–[F493] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5549,6 +5551,7 @@ Run `./research check` after editing.
 [F490]: llm-fundamentals/00490-subword-lateaccess/README.md
 [F491]: llm-fundamentals/00491-subword-edgemix/README.md
 [F492]: llm-fundamentals/00492-recsa-tail/README.md
+[F493]: llm-fundamentals/00493-subword-visible/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
