@@ -1,0 +1,69 @@
+{
+  "id": "recsa-fastpost",
+  "plan": "llm-fundamentals/tasks/00538-recsa-fastpost.md",
+  "plan_sha256": "508f288950a018ecad868ec8009c91bf000ab767b50638d40917a9d0adae91ac",
+  "setup": "Compare the original Python RareKeys posting index and a native implementation on the F546 and F549 reader panels.",
+  "claim": "Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify the frozen inputs, F478 and F542 source data, F546 and F549 forecasts and scorer weights."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind both banks on both panels. Match queries, source conditions and stored keys."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Match Python candidate order, scores, evidence work and final choices in the qualification sample."
+    },
+    {
+      "metric": "errors",
+      "group": "growth",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify allocated memory, posting counts, prefix equivalence and incremental inserts at three capacities."
+    },
+    {
+      "metric": "errors",
+      "group": "reads",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match actual reader scores on routes from each implementation and confirm target timings charge all stages."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "arithmetic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check ties, duplicate clues, fallbacks, term counts, rounded sums and damage."
+    },
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify timing and storage decisions under boundary conditions."
+    }
+  ]
+}

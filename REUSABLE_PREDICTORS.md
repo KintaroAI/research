@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F548](llm-fundamentals/00548-recsa-admitted/README.md) · Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches.
 

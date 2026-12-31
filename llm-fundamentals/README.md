@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 550 experiments listed. [F00548](00548-recsa-admitted/README.md). Training only when search found the source changed Rare first choices from 2 to 1,023/3,072 and Fold from 751 to 1,138. It beat exact cosine on identical lists by 96 and 231 first hits.
+**State (2026-12-31)** · 551 experiments listed. [F00548](00548-recsa-admitted/README.md). Training only when search found the source changed Rare first choices from 2 to 1,023/3,072 and Fold from 751 to 1,138. It beat exact cosine on identical lists by 96 and 231 first hits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -724,6 +724,7 @@ pip install torch numpy
 | [00547-recsa-unitkey](./00547-recsa-unitkey/) | Planned | Does normalizing the final record key at write time improve both address and prediction at the same work? |
 | [00548-recsa-admitted](./00548-recsa-admitted/) | Natural shortlist training repaired the ranking | Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches. |
 | [00549-recsa-repeatread](./00549-recsa-repeatread/) | Planned | Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search? |
+| [00550-recsa-fastpost](./00550-recsa-fastpost/) | Planned | Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

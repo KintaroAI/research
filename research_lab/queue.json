@@ -1,5 +1,22 @@
 [
   {
+    "id": "recsa-fastpost",
+    "track": "integration",
+    "title": "Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost?",
+    "hypothesis": "Replace Python posting lookup with a compact native implementation. Compare exact matches, storage, growth and whole-reader timings.",
+    "test": "Compare the original Python RareKeys posting index and a native implementation on the F546 and F549 reader panels.",
+    "prerequisite": "Require unchanged lexical rankings and scores, fold choices and predictions on both independent F546 and F549 panels and growing prefix tests.",
+    "stop": "Match all candidate lists and forecast references. Halve total Shared time and cut search time by at least 75% at the same query work and no larger posting allocation.",
+    "cost": "Single-threaded compiled and Python search. Frozen F546 readers. Isolated GPU1 timings. No new training.",
+    "evidence": [
+      "F478",
+      "F542",
+      "F544",
+      "F546",
+      "F549"
+    ]
+  },
+  {
     "id": "recsa-repeatread",
     "track": "integration",
     "title": "Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search?",
