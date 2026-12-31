@@ -772,6 +772,7 @@ pip install torch numpy
 | [00595-memory-reuse](./00595-memory-reuse/) | Reuse a saved conclusion after new evidence | A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. |
 | [00596-memory-covariance](./00596-memory-covariance/) | Discover a shared key from neighboring records | Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. |
 | [00597-memory-index](./00597-memory-index/) | Index an association and keep the old versions | At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. |
+| [00598-memory-recall](./00598-memory-recall/) | Recover interrupted activity with a changing record | Planned. Retrieve the latest relevant ownership record after distractors, crossing evidence and word order in a single reader. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
