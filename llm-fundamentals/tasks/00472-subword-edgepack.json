@@ -1,0 +1,85 @@
+{
+  "id": "subword-edgepack",
+  "plan": "llm-fundamentals/tasks/00472-subword-edgepack.md",
+  "plan_sha256": "489d9e7ee52b9d9d15a4ac66c4baddc389e24bd0aceaa202c8ffd9f0cb5ab35c",
+  "setup": "Use frozen F477 checkpoints at six intermediate precisions and compare on both existing panels and an independent set of open stories.",
+  "claim": "Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Two F469 panels and 8192 new stories from open shard 40."
+    },
+    {
+      "metric": "errors",
+      "group": "screened",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9216,
+      "reason": "Exclude exact F257 training hits and canonical document overlaps from the new panel."
+    },
+    {
+      "metric": "errors",
+      "group": "old",
+      "op": "==",
+      "limit": 0,
+      "min_count": 600,
+      "reason": "Preserve at least 200 eligible older-only repeats per panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Match F469 and F477 bytes and predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "utility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Require intact Soft28 and Direct to pass on all panels."
+    },
+    {
+      "metric": "errors",
+      "group": "raw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify earlier raw evidence per panel."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Round-trip all child widths, including both one-bit interpretations, and check final hard packets."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check receiver causality and older-only displacement isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish fixed-sequence passes, point misses and interval misses."
+    }
+  ]
+}

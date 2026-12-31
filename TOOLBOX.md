@@ -2678,6 +2678,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F484] will quantize two frozen Soft28 messages at six widths, charge all bytes and test a new open panel.
+
 [F477] found two FP16 children of 28 values each within .00524 bits of Direct at the worse upper bound, using 112 intermediate bytes and the same 28-byte delivered packet. At the same width, discarding magnitudes after training cost .02014 / .01955 bits. Widening FP16 showed little further benefit.
 
 [F469] found strong disruption from swapping the older 28-bit child, yet only .00307 / .00339 bits saved over training on mismatched pairs. Doubling depth raised costs. Direct compression of both spans saved .03546 / .03869 over recency with more parameters and no intermediate code. Neither panel resolved Direct against Huffman.
@@ -4864,7 +4866,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1127 numbered reports**. The 582 recent records include replications,
+As of 2026-12-30 the toolbox links all **1128 numbered reports**. The 583 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4872,7 +4874,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 484 | [F22]–[F483] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 485 | [F22]–[F484] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5522,6 +5524,7 @@ Run `./research check` after editing.
 [F481]: llm-fundamentals/00481-subword-pairpost/README.md
 [F482]: llm-fundamentals/00482-subword-keymetric/README.md
 [F483]: llm-fundamentals/00483-subword-silence/README.md
+[F484]: llm-fundamentals/00484-subword-edgepack/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

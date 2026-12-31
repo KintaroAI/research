@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F484](llm-fundamentals/00484-subword-edgepack/README.md) · Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct.
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F477](llm-fundamentals/00477-subword-edgewidth/README.md) · Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both.
 

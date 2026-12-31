@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 484 experiments listed. [F00477](00477-subword-edgewidth/README.md). Keeping 28 FP16 values per child put prediction within .00524 bits of Direct at the less favorable paired upper bound. The 112-bit tree used older evidence but missed the .01 tolerance. All models sent the same 28-byte hard packet.
+**State (2026-12-30)** · 485 experiments listed. [F00477](00477-subword-edgewidth/README.md). Keeping 28 FP16 values per child put prediction within .00524 bits of Direct at the less favorable paired upper bound. The 112-bit tree used older evidence but missed the .01 tolerance. All models sent the same 28-byte hard packet.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -658,6 +658,7 @@ pip install torch numpy
 | [00481-subword-pairpost](./00481-subword-pairpost/) | Planned | Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold? |
 | [00482-subword-keymetric](./00482-subword-keymetric/) | Planned | How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval? |
 | [00483-subword-silence](./00483-subword-silence/) | Planned | Can a strict cutoff with causal blending keep 90% of gains while harming at most three percent of absent cases? |
+| [00484-subword-edgepack](./00484-subword-edgepack/) | Planned | Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
