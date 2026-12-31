@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-edgelevel",
+    "track": "integration",
+    "title": "A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels.",
+    "hypothesis": "Reuse a Q4 parent across two levels. Compare with direct four-leaf access and matched practice. Measure earlier evidence and shallow retention.",
+    "test": "Reapply the same Q4 merge one level deeper, using both frozen and practiced models, a direct four-leaf comparison, and matched controls.",
+    "prerequisite": "Reproduce F484 and establish raw evidence in the earliest leaf.",
+    "stop": "Gain .01 over matched controls and .10 on older repeats at fixed delivered bytes.",
+    "cost": "Seven matched 4096-step fits plus frozen checks, fresh replay and CPU audit.",
+    "evidence": [
+      "F484",
+      "F477",
+      "F469"
+    ]
+  },
+  {
     "id": "subword-delayread",
     "track": "integration",
     "title": "Does the reader still choose and use a memory after words are missing between the source and observation?",

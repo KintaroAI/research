@@ -2682,6 +2682,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F487] will reuse a Q4 parent across two levels. Compare with direct four-leaf access and matched practice. Measure earlier evidence and shallow retention.
+
 [F484] will quantize two frozen Soft28 messages at six widths, charge all bytes and test a new open panel.
 
 [F477] found two FP16 children of 28 values each within .00524 bits of Direct at the worse upper bound, using 112 intermediate bytes and the same 28-byte delivered packet. At the same width, discarding magnitudes after training cost .02014 / .01955 bits. Widening FP16 showed little further benefit.
@@ -4870,7 +4872,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1130 numbered reports**. The 585 recent records include replications,
+As of 2026-12-30 the toolbox links all **1131 numbered reports**. The 586 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4878,7 +4880,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 487 | [F22]–[F486] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 488 | [F22]–[F487] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5531,6 +5533,7 @@ Run `./research check` after editing.
 [F484]: llm-fundamentals/00484-subword-edgepack/README.md
 [F485]: llm-fundamentals/00485-recsa-onehead/README.md
 [F486]: llm-fundamentals/00486-subword-delayread/README.md
+[F487]: llm-fundamentals/00487-subword-edgelevel/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

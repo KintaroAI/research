@@ -1,0 +1,101 @@
+{
+  "id": "subword-edgelevel",
+  "plan": "llm-fundamentals/tasks/00475-subword-edgelevel.md",
+  "plan_sha256": "6dcdf7675441d8a067046d406fb84d5b694d096ee3106bbe4049183704cc4c3a",
+  "setup": "Reapply the same Q4 merge one level deeper, using both frozen and practiced models, a direct four-leaf comparison, and matched controls.",
+  "claim": "A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Keep three F484 panels with identical leaves and labels."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Separate pilots from final evaluation."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1048576,
+      "reason": "Use matched 214-ID windows with no forbidden types or evaluation leaf prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "old",
+      "op": "==",
+      "limit": 0,
+      "min_count": 600,
+      "reason": "Require at least 200 older-pair-only targets in each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "earliest",
+      "op": "==",
+      "limit": 0,
+      "min_count": 300,
+      "reason": "Require at least 100 oldest-leaf-only targets in each panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Reproduce F484 leaf records, delivered packet bytes and original two-leaf forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "evidence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Confirm additional raw evidence of the older pair and earliest leaf."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check disposable updates, active paths, gradient isolation and frozen components."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Charge and reparse all intermediate edges and delivered packets."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Confirm hidden answers and donor isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Separate gains, direct evidence, retention and uncertainty."
+    }
+  ]
+}

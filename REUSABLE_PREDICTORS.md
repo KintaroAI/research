@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F487](llm-fundamentals/00487-subword-edgelevel/README.md) · A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels.
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F482](llm-fundamentals/00482-subword-keymetric/README.md) · The first writer found only 93 of 1,536 original records using its own queries. Current queries with old keys found 117 and rebuilding found 447. Both metric changes failed.
 
