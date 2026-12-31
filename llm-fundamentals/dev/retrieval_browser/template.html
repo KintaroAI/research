@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>When to look back · Memory retrieval</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="#top"><svg width="25" height="25" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26V9h26v17M3 18h26M16 26V9" stroke="currentColor" fill="none" stroke-width="2"/><circle cx="16" cy="9" r="5" fill="currentColor"/></svg>Research notes</a>
+<nav aria-label="Sections"><a href="#access">Policy</a><a href="#spending">Budget</a><a href="#trace">Story</a><a href="#scale">Search</a><a href="#copy">Copying</a><a href="#reports">Reports</a></nav>
+</div></header>
+<main id="top" class="wrap">
+<div class="intro">
+<div class="eyebrow">Transformer fundamentals &nbsp; / &nbsp; 31 December 2026</div>
+<h1>When to look back</h1>
+<p class="lead">A reader can recover a story after thousands of unrelated words. Waiting for strong evidence of a change saves lookups, but the first words back are exactly when memory helps most.</p>
+<div class="meta"><a href="#reports"><span id="count"></span> tagged experiments</a> <span>Frozen reader comparisons</span> <span>Open development data</span></div>
+</div>
+<section id="access">
+<div class="eyebrow">01 &nbsp; / &nbsp; The tradeoff</div>
+<h2>How much can the reader skip?</h2>
+<p>The original policy checks for an older passage every 32 subwords. The alternatives wait until a shorter context has explained the recent text better. Choose a rule to see how much of the original benefit survives.</p>
+<div id="policy" class="choices" aria-label="Lookup policy"></div>
+<div class="paper" id="policyBody" aria-live="polite">
+<p id="definition"></p><div id="measures"></div>
+<p id="interpret"></p><div id="quarters"></div>
+</div>
+<p class="note">Retained benefit is the improvement in bits per predicted subword beyond a reader with the same phrase cache. We subtract the improvement when the source is missing. Ending and immediate-return tests use different histories and scoring periods. Lookup savings exclude indexing and local forecasts.</p>
+<p class="refs"><a href="#F574">F574 · protection</a><a href="#F575">F575 · late scoring</a><a href="#F579">F579 · immediate scoring</a></p>
+<details id="alarms"><summary>What if only a few recent words signal a change?</summary><div id="alarmTable"></div></details>
+<div id="triggers">
+<h3>Can a surprising word bring a passage back sooner?</h3>
+<p>Keep every four-bit call. When Original would allow a read, Peak can also open a passage if one of the last 32 predictions cost more than 14.22 bits. Detect uses a learned combination of 102 local signals. Both thresholds were fixed on earlier stories.</p>
+<div id="trial" class="choices" aria-label="Return test"></div>
+<div id="gates" class="paper" aria-live="polite"></div>
+<p class="note">Intact and interrupted calls cover the full 512 predictions. Contact counts returns with at least one read that overlaps the source during the first 128 tokens back. Each test uses different histories. The 95% interval compares the achieved gain with the 80% goal in bits per subword.</p>
+</div>
+</section>
+<section id="spending">
+<div class="eyebrow">02 &nbsp; / &nbsp; Paying for a lookup</div>
+<div id="budgetSection">
+<h2>Can the reader save up for a hard passage?</h2>
+<p>Earn a quarter of a read every time Original would open memory. The reader can save up to eight reads. It can spend one when Detect asks for it. The rule starts empty and can never borrow from later text.</p>
+<div class="choices" id="rate" aria-label="Frequency of interruptions"></div>
+<div id="budgets" class="paper" aria-live="polite"></div>
+<p class="note">Each job contains 512 predictions. Only credit carries across jobs. Every possible starting position in the cycle is tested, so each of the same 2,304 jobs serves as a return once per setting. Reading a quarter overall can still overspend at earlier steps. <a href="#F587">F587 · workload test</a></p>
+</div>
+<div id="speedSection">
+<h3>How much faster are fewer lookups?</h3>
+<p>For this separate timing test, the reader only ran the remote model on issued calls plus batch padding. Local forecasts and phrase matching ran for all 64 windows on every round.</p>
+<div id="kind" class="choices" aria-label="Timing workload"></div>
+<div class="paper" id="times" aria-live="polite"></div>
+<p class="note">Medians over eight paired rounds on one RTX 4090. The selected jobs came from F579. The benchmark used known previous words in batches with the same causal limits. One-token generation and live index updates could cost more. <a href="#F585">F585 · measurement</a></p>
+</div>
+</section>
+<section id="trace">
+<div class="eyebrow">03 &nbsp; / &nbsp; Look inside a forecast</div>
+<h2>Which words did it find?</h2>
+<p>Follow one of the interrupted stories through the original policy or the extra four-bit test. Each strip shows 32 predictions. Step through the return to see the exact passage the reader could use.</p>
+<div class="paper">
+<div class="inputs"><label>Example <select id="example"></select></label>
+<div class="choices" id="mode" aria-label="Replay policy"></div></div>
+<div id="episode"></div>
+<div class="strip-caption"><small>Earlier</small><small>Each step starts at the displayed offset from return</small><small>Later</small></div>
+<div id="steps" aria-label="Forecast windows"></div>
+<div class="legend"><span class="hit">Read overlaps source</span><span class="miss">Read elsewhere</span><span class="skip">Skipped</span></div>
+<div class="step-caption"><button id="prev" aria-label="Previous window">←</button><strong id="position"></strong><button id="next" aria-label="Next window">→</button></div>
+<div id="window" aria-live="polite"></div>
+</div>
+<p id="exampleNotes" class="note"></p>
+<p class="refs"><a href="#F564">F564 · returned stories</a><a href="#F572">F572 · phrase control</a><a href="#F575">F575 · call decisions</a></p>
+</section>
+<section id="scale">
+<div class="eyebrow">04 &nbsp; / &nbsp; Searching a larger archive</div>
+<h2>From a shortlist to two passages</h2>
+<p>In this separate task the reader knows when the story resumes. Select an archive size to compare searches. The predictor reads up to two passages from 16 candidates before predicting the next 32 subwords.</p>
+<div class="choices" id="bankMode" aria-label="Archive size"></div>
+<div id="bank" class="paper" aria-live="polite"></div>
+<p class="note">The final gain averages the cases with and without a source equally. A source in the shortlist can still be discarded. Time is the median for 128 queries including ranking and prediction, excluding index construction. Different panels contribute to the two sizes.</p>
+<p class="refs"><a href="#F555">F555 · mixing</a><a href="#F565">F565 · timing</a><a href="#F571">F571 · word pairs</a><a href="#F578">F578 · compact postings</a><a href="#F583">F583 · full timing</a></p>
+</section>
+<section id="copy">
+<div class="eyebrow">05 &nbsp; / &nbsp; A useful counterexample</div>
+<h2>What did the phrase cache learn?</h2>
+<p>After correcting for a changing vocabulary and one-token transitions, the cache can still copy the continuations of longer phrases. The overall score hides which words benefited.</p>
+<div id="corpus" class="choices" aria-label="Text"></div>
+<div class="paper" id="words" aria-live="polite"></div>
+<p class="note">A whole word here is a single subword with at least three letters, separated from other letters. The speaker heuristic uses lines ending in a colon. These are retrospective labels. No forecast can see them in advance.</p>
+<p class="refs"><a href="#F569">F569 · exact votes</a><a href="#F570">F570 · frequency controls</a></p>
+</section>
+<section id="reports">
+<div class="eyebrow">06 &nbsp; / &nbsp; Evidence</div>
+<h2>Reports and original plans</h2>
+<p id="totals"></p>
+<div class="filters">
+<label>Find a study<input id="search" type="search" placeholder="Number or keyword" autocomplete="off"></label>
+<label>Area<select id="area"><option value="">All areas</option></select></label>
+<label>Outcome<select id="status"><option value="">All outcomes</option></select></label>
+</div>
+<div id="listCount" aria-live="polite"></div>
+<div id="list"></div>
+</section>
+<footer><a href="#top">Back to the beginning ↑</a><a href="experiments.csv" download>Download experiment index</a><a href="SHA256SUMS">Checksums</a></footer>
+</main>
+<dialog id="report" aria-labelledby="reportTitle">
+<div class="reportbar"><strong id="reportTitle"></strong><div class="choices" id="paperMode"></div><button id="close" aria-label="Close report">Close ×</button></div>
+<article id="paper"></article>
+</dialog>
+<script type="application/json" id="payload">@DATA@</script>
+<script>@SCRIPT@</script>
+</body>
+</html>
