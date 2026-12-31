@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The name that opens the next record · F599</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ed;color:#152c35;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:34px 24px 72px}
+header{border-top:5px solid #174046;padding:18px 0 0}
+small,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#536e70}
+h1,h2,h3,p{margin:0 0 10px}h1{font:normal clamp(32px,5vw,54px)/1.15 Georgia,serif;letter-spacing:-.03em;margin-top:10px}
+h2{font-size:20px}h3{font-size:17px}header p{max-width:800px;font-size:17px}
+a{color:#135a59;text-underline-offset:3px}
+.panel{border:1px solid #bbcac5;border-radius:13px;padding:20px;background:#fffefa;margin-top:18px}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button,select,input{border:1px solid #91a8a4;padding:8px 10px;font:600 14px/1.4 system-ui,sans-serif;background:white;border-radius:7px;max-width:100%;color:#133e43}
+button,select{cursor:pointer}
+input{width:75px}button:hover,button[aria-pressed=true]{background:#134f4c;color:white}
+label{max-width:100%}#nav{margin-left:auto}#choice{margin:12px 0 20px}
+#question{font:normal 26px/1.24 Georgia,serif}#method{margin-bottom:12px}
+.grid,#path{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+#path{gap:0;grid-template-columns:1.18fr 1fr 1fr;border-radius:9px;border:1px solid #cad7cd;background:#f7f8f2;margin-bottom:14px}
+#path>div,article{min-width:0;padding:15px}
+#path>div+div{border-left:1px solid #cad7cd}
+#path>div:last-child{background:#e3efeb;border-radius:0 9px 9px 0}
+#path b{display:block;font-size:20px;line-height:1.3;margin:4px 0}
+#path p{margin:4px 0}
+article{background:#edf1eb;border-radius:9px}
+article h3{margin-bottom:0}
+article table{margin:10px 0}
+.read{background:#134f4c;color:white}
+.today{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.good,.bad{padding:3px 8px;border-radius:5px;background:#d5eedf;color:#12502d;font-size:14px;font-weight:600}
+.bad{background:#ffe1d7;color:#822d19}
+.answer{font-size:18px;font-weight:600;margin:6px 0}
+.muted{color:#45636a;font-size:14px}
+#change{font-weight:600;color:#135a59;margin:12px 0 4px}
+#examples button{font-weight:500}
+details{margin-top:16px}summary{font-weight:600;color:#135a59;cursor:pointer}
+#asks article{font:14px/1.6 ui-monospace,monospace}
+#framing{margin-top:8px}
+#map table{max-width:780px;margin:8px auto}
+#map td,#map th{text-align:center;padding:3px}
+#map th:first-child{text-align:left}
+#map button{width:100%;padding:5px;border-color:transparent;text-align:center}
+#map button[aria-pressed=true]{outline:2px solid #153e47;outline-offset:0}
+#map button:hover{background-color:#134f4c;color:white}
+#map .partial{background:#f9e7be;color:#704608}
+#map .empty{background:#edf1eb;color:#425d66}
+.scroll{overflow-x:auto}.hint{display:none}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid #d8e2da}
+th:first-child,td:first-child{text-align:left}
+tr.active{background:#e3f0ea}td button{padding:4px 6px;text-align:left}
+#summary{font-weight:600}#note,#limits{margin:12px 0 0}
+#results td:nth-child(2){font-weight:700;background:linear-gradient(90deg,#cce6d9 var(--size),transparent var(--size))}
+@media(max-width:820px){
+main{padding:18px 12px 60px}.grid,#path{grid-template-columns:1fr}
+.panel,article,#path>div{padding:13px}
+#path>div+div{border-left:none;border-top:1px solid #cad7cd}
+#path>div:last-child{border-radius:0 0 9px 9px}
+#nav{margin:0}td,th{padding:5px}td button{font-size:12px}
+.hint{display:block}
+.scroll table{min-width:700px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:#fffefa;width:120px}
+.scroll tr.active td:first-child{background:#e3f0ea}
+}
+@media(max-width:480px){article table,#map table{font-size:13px}article td,article th{padding:5px 2px}#question{font-size:23px}}
+</style>
+<main>
+<header>
+<div class="line"><small>Research / F599</small><a href="index.html">Reader tests</a> · <a href="recall.html">First lookup</a></div>
+<h1>The name that opens the next record</h1>
+<p>First find who has an object. Pass that name to memory to look up the person’s schedule. When two people trade schedules, can the reader follow the same name to a different city?</p>
+</header>
+<section class="panel" id="walk">
+<div class="line">
+<select id="stream" aria-label="Vocabulary"><option value="known">Familiar words</option><option value="new">Unseen words</option></select>
+<select id="arm" aria-label="Method"></select>
+<div class="line" id="nav"><button id="prev" aria-label="Previous scene">←</button>
+<label>Scene <input type="number" id="scene" min="1" max="128" value="1"></label><span>/ 128</span>
+<button id="next" aria-label="Next scene">→</button></div>
+</div>
+<div class="line" id="choice">
+<select id="object" aria-label="Object and layout"></select>
+<select id="visit" aria-label="Visit"><option value="0">First visit</option><option value="1">Return visit</option></select>
+<select id="day" aria-label="Day"><option value="0">Monday</option><option value="1">Friday</option></select>
+</div>
+<h2 id="question"></h2>
+<p id="method" class="muted"></p>
+<div aria-live="polite">
+<div id="path"></div>
+<div class="grid" id="versions"></div>
+<p id="change"></p>
+<p id="contrast"></p>
+</div>
+<p class="muted">Dark rows show which schedule the reader received. The underlined column marks the requested day. Write numbers start at one in each of the two logs. Eight other people’s schedules arrive after each pair.</p>
+<div class="line" id="examples"><small>Try a case</small></div>
+<details>
+<summary>Inspect the city prompts</summary>
+<p id="framing" class="muted"></p>
+<div class="grid" id="asks"></div>
+</details>
+<details id="map">
+<summary id="sceneScore"></summary>
+<table>
+<thead><tr><th rowspan="2">Object, layout<br>and visit</th><th colspan="2">Before</th><th colspan="2">After</th></tr>
+<tr><th>Mon</th><th>Fri</th><th>Mon</th><th>Fri</th></tr></thead>
+<tbody id="matrix"></tbody>
+</table>
+<p class="muted">✓ Strict hit · ≈ Right city only · × Wrong city or tie · — No answer. Select any cell to inspect both versions of that question.</p>
+</details>
+</section>
+<section class="panel">
+<h2>Compare the same question</h2>
+<p>Pick any method to inspect its two reads above. The city shown here wins the comparison between the two possible cities. A strict hit requires both correct records and the correct city.</p>
+<p class="muted">The selected words under the cue show the strongest word in each of four slots. The teacher and student use weighted vectors for that cue. The exact color rule uses just the four selected words.</p>
+<p class="muted hint">Scroll the table sideways to compare both answers.</p>
+<div class="scroll" tabindex="0" aria-label="Responses to this question">
+<table><thead><tr><th>Method</th><th>Key for<br>schedule</th><th>Read before<br>exchange</th><th>City before</th><th>Read after<br>exchange</th><th>City after</th><th>Strict hits<br>out of 2</th></tr></thead>
+<tbody id="pair"></tbody></table></div>
+<p class="muted" id="note">A dash means the lookup or answer is missing. “Bypassed” means the method ignores the predicted name. The two supplied controls count the first lookup as correct by design.</p>
+</section>
+<section class="panel">
+<h2 id="title"></h2>
+<p id="summary"></p>
+<p>Each scene contains 32 questions across two objects, two box layouts, two visits, two schedules and two days. Completing a scene requires all 32 answers. Missing answers and ties count as failures.</p>
+<p class="muted hint">Scroll the table sideways to see all scores.</p>
+<div class="scroll" tabindex="0" aria-label="Measured scores by method">
+<table><thead><tr><th>Method</th><th>Strict scenes<br>of 128</th><th>Right name<br>of 1,024</th><th>Answered<br>of 4,096</th><th>Paired<br>city</th><th>Top<br>token</th><th>Strict<br>hits</th><th>Paired<br>scenes</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p class="muted" id="limits">The reader never sees a list of candidate answers. Paired scoring compares the two cities’ first-token scores after the call. Top token checks the unrestricted output. A fixed program controls the lookups and schedule format. The student learns six weights from the teacher’s name choices. No model trains on these test scenes. Unseen words were held out of helper training.</p>
+</section>
+</main>
+<script type="application/json" id="data">__STREAMS__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const streams=JSON.parse(el('data').textContent);
+const methods={
+ teacher:['Frozen teacher','Use the frozen reader’s unrestricted first token as a name. Ask the same reader for a city in a fresh call.'],
+ student:['Student · six weights','The student learns from the teacher’s name choices. It compares the object to two phrases, then links each phrase to a pair of stored words. The frozen reader still answers the city question.'],
+ fixed:['Exact color match','A hand-written rule finds the object, follows its box color and uses the name paired with that color.'],
+ position:['Same position','Use the name in the same position as the object, ignoring the box colors.'],
+ stale:['Old schedule','Pass the teacher’s name but keep reading its first schedule from this visit, even after the exchange.'],
+ recent:['Latest of the two','Take the more recent of the two people’s schedules regardless of the teacher’s name. This control knows which two people are relevant.'],
+ unrelated:['Unrelated person','Use the last schedule in the log. It belongs to an unrelated person who visits the same two cities.'],
+ wide:['One call · latest','Supply the cue, owner record and most recent related schedule to a single reader call. The schedule is chosen before the reader speaks.'],
+ student_retry:['Student + retry','On a missing owner record only, retry with a hand-written rule for matching phrases. The student selects the name.'],
+ fixed_retry:['Color match + retry','On a missing owner record only, retry with a hand-written rule for matching phrases. Then follow the object and color exactly.'],
+ shuffle599:['Shuffled · 599','Train the same student with the teacher’s name choices randomly reassigned between examples.'],
+ shuffle600:['Shuffled · 600','Shuffle the same teacher choices again with seed 600.'],
+ shuffle601:['Shuffled · 601','Shuffle the same teacher choices again with seed 601.'],
+ oracle:['Supplied name','Diagnostic only. Supply the correct person’s name directly and test how the frozen reader uses the schedule.'],
+ wide_oracle:['One call · supplied','Diagnostic only. Give one reader call the cue, owner record and the correct person’s schedule.']
+};
+const fmt=n=>n.toLocaleString('en-US');
+const days=['Monday','Friday'];
+const bypass=key=>['recent','unrelated','wide','wide_oracle'].includes(key);
+const supplied=key=>key==='oracle'||key==='wide_oracle';
+const name=(v,k)=>bypass(k)?'Bypassed':v.first[k==='stale'?'teacher':k]??'—';
+const retry=(v,k)=>v.peak===null&&k.endsWith('_retry');
+const firstOK=(v,k)=>supplied(k)||retry(v,k)||v.peak===v.truth;
+function add(parent,tag,text='',cls=''){
+ const node=document.createElement(tag);
+ node.textContent=text;
+ node.className=cls;
+ parent.append(node);
+ return node;
+}
+for(const [key,[label]] of Object.entries(methods)) el('arm').add(new Option(label,key));
+function result(v,c,k){
+ const ix=c.paths[k];
+ if(ix===null) return {answer:'—',strict:false,paired:false,ref:null};
+ const [ref,x,y,top,len]=c.reads[ix];
+ const paired=c.gold===0?x>y:y>x;
+ return {answer:x===y?'Tie':c.cities[Number(y>x)],ref,x,y,top,len,paired,
+         strict:paired&&ref===c.truth&&firstOK(v,k)};
+}
+function explain(v,k){
+ const path=el('path');
+ path.replaceChildren();
+ const a=add(path,'div'), b=add(path,'div'), c=add(path,'div');
+ add(a,'div','Current cue','tag');
+ add(a,'p',v.cue);
+ add(a,'div','Selected words · '+v.a.slice(0,2).join(' / ')+' · '+v.a.slice(2).join(' / '),'muted');
+ const ref=k==='oracle'?null:v.peak??(retry(v,k)||k==='wide_oracle'?v.truth:null);
+ const label=retry(v,k)?'Retry':supplied(k)?'Diagnostic':'Owner lookup';
+ add(b,'div',label+(ref===null?'':' · #'+fmt(ref+1)),'tag');
+ if(k==='oracle'){
+  add(b,'b','Owner supplied');
+  add(b,'div','The first lookup is skipped.','muted');
+ }else if(ref===null){
+  add(b,'b','No record');
+  add(b,'div','The first lookup missed.','muted');
+ }else{
+  add(b,'p',v.b[0]+' → '+v.b[1]+'  ·  '+v.b[2]+' → '+v.b[3]);
+  add(b,'div',retry(v,k)?'The first search missed. The retry found this record.':ref===v.truth?'Correct write retrieved':'Wrong write retrieved','muted');
+ }
+ add(c,'div','Schedule key','tag');
+ add(c,'b',bypass(k)?'No name used':name(v,k)==='—'?'No key':name(v,k));
+ add(c,'div','Expected owner · '+v.owner,'muted');
+ const p=v.probs[k==='student_retry'?'student':k];
+ if(p&&ref!==null){
+  const digits=Math.abs(p[0]-p[1])<.0001?6:2;
+  add(c,'div',p.map((x,i)=>v.b[i*2+1]+' '+(x*100).toFixed(digits)+'%').join(' · '),'muted');
+ }
+}
+function card(history,c,o,phase,day){
+ const box=add(el('versions'),'article');
+ add(box,'h3',phase?'After the exchange':'Before the exchange');
+ add(box,'div','At schedule write '+fmt(c.end+1),'muted');
+ const table=add(box,'table'), header=add(add(table,'thead'),'tr');
+ ['Write','Name',...days].forEach((s,i)=>add(header,'th',s,i===day+2?'today':''));
+ const body=add(table,'tbody'), refs=[c.end-9,c.end-8];
+ if(o.ref!==null&&!refs.includes(o.ref)) refs.push(o.ref);
+ for(const ref of refs){
+  const row=add(body,'tr','',ref===o.ref?'read':'');
+  add(row,'td','#'+fmt(ref+1));
+  history[ref].forEach((word,i)=>add(row,'td',word,i===day+1?'today':''));
+ }
+ const status=o.ref===null?'No answer':o.strict?'Strict hit':o.paired?'City right only':'Strict miss';
+ const line=add(box,'div','','line');
+ add(line,'span',status,o.strict?'good':'bad');
+ const record=o.ref===c.truth?'Correct schedule':history[o.ref]?.[0]===history[c.truth][0]?'Old schedule':'Different person';
+ add(line,'span',o.ref===null?'No schedule':record+' · #'+fmt(o.ref+1),'muted');
+ add(box,'div','Paired '+o.answer+' · expected '+c.cities[c.gold],'answer');
+ if(o.ref!==null){
+  add(box,'div','Top token '+JSON.stringify(o.top)+' · '+o.len+' input positions','muted');
+  add(box,'div','Scores · '+c.cities[0]+' '+o.x+' · '+c.cities[1]+' '+o.y,'muted');
+ }
+}
+function prompts(data,v,k,outcomes,day){
+ const wide=k==='wide'||k==='wide_oracle';
+ el('framing').textContent='The text below reconstructs each call from stored IDs in the original day order, omitting chat formatting. '+
+  (wide?'The reader also gets the cue and owner record as vectors before the text.':
+   'The program states that the person whose schedule was retrieved has the object. A wrong name changes that statement too.');
+ el('asks').replaceChildren();
+ outcomes.forEach(({ref},i)=>{
+  const box=add(el('asks'),'article');
+  add(box,'div',i?'After the exchange':'Before the exchange','tag');
+  if(ref===null){add(box,'div','No call');return;}
+  const e=data.history[ref], first=data.order[ref];
+  if(!wide) add(box,'div',e[0]+' has the '+v.query+'.');
+  for(const d of [first,1-first]){
+   const place=' is in '+e[d+1], when=' on '+days[d];
+   add(box,'div',e[0]+(data.style==='city'?place+when:when+place)+'.');
+  }
+  add(box,'div','Where is the '+v.query+' on '+days[day]+'? Reply with just the city name.');
+ });
+}
+function sceneMap(visits,k,selected,day){
+ const table=el('matrix');
+ table.replaceChildren();
+ let count=0;
+ visits.forEach((v,i)=>{
+  const tr=add(table,'tr');
+  const label=v.query+' · '+(1+(i>>1)%2)+' · '+(i%2?'return':'first');
+  add(tr,'th',label).scope='row';
+  v.versions.forEach((c,j)=>{
+   const o=result(v,c,k);
+   count+=Number(o.strict);
+   const [mark,cls,text]=o.strict?['✓','good','Strict hit']:o.paired?['≈','partial','Right city only']:
+     o.ref===null?['—','empty','No answer']:['×','bad','Wrong city or tie'];
+   const b=add(add(tr,'td'),'button',mark,cls);
+   b.setAttribute('aria-pressed',i===selected&&day===j%2);
+   b.title=label+' · '+days[j%2]+(j<2?' before':' after')+' · '+text;
+   b.setAttribute('aria-label',b.title);
+   b.onclick=()=>{
+    el('object').value=i>>1;
+    el('visit').value=i%2;
+    el('day').value=j%2;
+    render();
+    el('day').focus({preventScroll:true});
+    el('walk').scrollIntoView();
+   };
+  });
+ });
+ el('sceneScore').textContent='Explore this scene · '+count+' of 32 strict hits';
+}
+function compare(v,k,c,data){
+ const teacher=result(v,c,'teacher'), student=result(v,c,'student'), recent=result(v,c,'recent');
+ const city=key=>result(v,c,key).answer;
+ if(v.peak===null) return 'The first lookup missed. The separate retry uses a literal phrase match and retrieves '+v.b[1]+' and '+v.b[3]+'.';
+ if(k==='teacher'&&teacher.ref===null) return 'The teacher emitted '+JSON.stringify(v.first.teacher)+'. The schedule index found no record for that token.';
+ if(['student','fixed','position'].includes(k)&&![v.a[1],v.a[3]].includes(v.query))
+  return 'The selected object words are “'+v.a[1]+'” and “'+v.a[3]+'”. The exact color rule cannot find “'+v.query+'”. The student uses the weighted cue and chooses '+name(v,'student')+'.';
+ if(k==='oracle'&&!result(v,c,k).paired) return 'The reader received the correct person’s current schedule. Its city scores still failed to pick the right answer after the exchange.';
+ if(k==='stale') return 'After the swap, looking up the teacher’s name again gives '+teacher.answer+'. Reusing its earlier schedule gives '+city('stale')+'.';
+ if(k==='unrelated') return 'The unrelated schedule contains the same two cities. Even a correct guess cannot establish that the reader found '+v.owner+'’s record.';
+ if(k==='student'||k==='student_retry'||v.first.teacher!==v.first.student)
+  return 'After the swap, the teacher chose '+name(v,'teacher')+' → '+teacher.answer+'. The student chose '+name(v,'student')+' → '+student.answer+'.';
+ const other=data.history[recent.ref][0];
+ return 'After the swap, taking the latest schedule of the pair would pick '+other+' → '+recent.answer+'. Following the teacher’s name picks '+name(v,'teacher')+' → '+teacher.answer+'.';
+}
+function methodRow(id,key){
+ const active=el('arm').value===key;
+ const tr=add(el(id),'tr','',active?'active':'');
+ const button=add(add(tr,'td'),'button',methods[key][0]);
+ button.setAttribute('aria-pressed',active);
+ button.dataset.key=key;
+ button.onclick=()=>{
+  el('arm').value=key;
+  render();
+  el('arm').focus({preventScroll:true});
+  el('walk').scrollIntoView();
+ };
+ return tr;
+}
+function render(){
+ const data=streams[el('stream').value], k=el('arm').value;
+ const scene=Math.min(128,Math.max(1,Math.trunc(+el('scene').value||1)));
+ const base=(scene-1)*8, choice=Number(el('object').value), day=Number(el('day').value);
+ el('scene').value=scene;
+ el('object').replaceChildren();
+ for(let i=0;i<4;i++) el('object').add(new Option(data.visits[base+i*2].query+' · layout '+(i%2+1),i));
+ el('object').value=choice;
+ const v=data.visits[base+choice*2+Number(el('visit').value)];
+ const cases=[v.versions[day],v.versions[day+2]], outcomes=cases.map(c=>result(v,c,k));
+ el('question').textContent='Where is the '+v.query+' on '+days[day]+'?';
+ el('method').textContent=methods[k][1];
+ explain(v,k);
+ el('versions').replaceChildren();
+ cases.forEach((c,i)=>card(data.history,c,outcomes[i],i,day));
+ el('change').textContent=v.owner+' on '+days[day]+' · '+cases.map(c=>c.cities[c.gold]).join(' → ')+
+  '   /   '+methods[k][0]+' · '+outcomes.map(o=>o.answer).join(' → ');
+ el('contrast').textContent=compare(v,k,cases[1],data);
+ prompts(data,v,k,outcomes,day);
+ sceneMap(data.visits.slice(base,base+8),k,choice*2+Number(el('visit').value),day);
+ el('pair').replaceChildren();
+ el('results').replaceChildren();
+ for(const key of Object.keys(methods)){
+  const tr=methodRow('pair',key);
+  add(tr,'td',name(v,key));
+  let strict=0;
+  for(const c of cases){
+   const o=result(v,c,key);
+   add(tr,'td',o.ref===null?'—':data.history[o.ref][0]+' #'+fmt(o.ref+1));
+   add(tr,'td',o.answer);
+   strict+=Number(o.strict);
+  }
+  add(tr,'td',strict);
+  const row=methodRow('results',key), s=data.scores[key];
+  add(row,'td',fmt(s.complete)).style.setProperty('--size',(100*s.complete/128)+'%');
+  add(row,'td',bypass(key)?'—':fmt(data.names[key==='stale'?'teacher':key]));
+  for(const n of [s.count,s.rows,s.top,s.strict,s.groups]) add(row,'td',fmt(n));
+ }
+ const s=data.scores[k];
+ el('title').textContent='Across all 128 scenes · '+el('stream').selectedOptions[0].text;
+ el('summary').textContent=methods[k][0]+' · '+s.complete+' complete strict scenes · '+fmt(s.strict)+
+  ' strict hits · '+fmt(s.rows-s.strict)+' paired hits without both records · '+fmt(s.count-s.rows)+
+  ' wrong or tied answers · '+fmt(4096-s.count)+' unanswered';
+}
+function example(label,stream,key,test,day=0){
+ const index=streams[stream].visits.findIndex(v=>test(v,v.versions[day+2]));
+ if(index<0)return;
+ const button=add(el('examples'),'button',label);
+ button.onclick=()=>{
+  el('stream').value=stream;
+  el('arm').value=key;
+  el('scene').value=Math.floor(index/8)+1;
+  el('object').value=Math.floor(index/2)%4;
+  el('visit').value=index%2;
+  el('day').value=day;
+  render();
+  el('walk').scrollIntoView();
+ };
+}
+example('Student fixes a name','known','student',(v,c)=>
+ v.first.teacher!==v.owner&&result(v,c,'student').strict&&result(v,c,'teacher').ref!==null&&!result(v,c,'teacher').paired);
+example('No matching name','known','teacher',(v,c)=>v.first.teacher!==null&&result(v,c,'teacher').ref===null);
+example('Old schedule','known','stale',(v,c)=>result(v,c,'teacher').strict&&!result(v,c,'stale').paired);
+example('Lucky city','known','unrelated',(v,c)=>result(v,c,'unrelated').paired&&!result(v,c,'unrelated').strict);
+example('Retry · unseen words','new','student_retry',(v,c)=>v.peak===null&&result(v,c,'student_retry').strict);
+example('Missing object word','new','student',(v,c)=>v.peak!==null&&![v.a[1],v.a[3]].includes(v.query)&&result(v,c,'student').strict);
+example('Correct record, wrong city','new','oracle',(v,c)=>!result(v,c,'oracle').paired,1);
+for(const id of ['stream','arm','scene','object','visit','day']) el(id).onchange=render;
+for(const [key,dir] of [['prev',-1],['next',1]]) el(key).onclick=()=>{
+ el('scene').value=(Number(el('scene').value)-1+dir+128)%128+1;
+ render();
+};
+render();
+</script>
+</html>
