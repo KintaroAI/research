@@ -771,6 +771,7 @@ pip install torch numpy
 | [00594-memory-objective](./00594-memory-objective/) | Compare three signals for choosing words | Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. |
 | [00595-memory-reuse](./00595-memory-reuse/) | Reuse a saved conclusion after new evidence | A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. |
 | [00596-memory-covariance](./00596-memory-covariance/) | Discover a shared key from neighboring records | Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. |
+| [00597-memory-index](./00597-memory-index/) | Find the right version of a binding | Planned. Compare bounded indices on two sequential archives including near duplicates and missing keys. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
