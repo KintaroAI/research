@@ -65,24 +65,6 @@
     ]
   },
   {
-    "id": "recsa-repeatread",
-    "track": "integration",
-    "title": "Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search?",
-    "hypothesis": "Repeat F546 and F544 on F542 questions with the same frozen models, controls and two alternative retrieval selectors.",
-    "test": "Repeat F546 and F544 quality tests on the F542 paired streams under RareKeys and Even.",
-    "prerequisite": "Reproduce the original forecasts, exclude training overlap, verify ordered stories, candidate order, causal prefixes and source eligibility.",
-    "stop": "Apply the original quality and missing-source criteria to Shared and the original gain and control criteria to Pointer. Report them separately.",
-    "cost": "No training. Replay RareKeys and Even on 3072 chronological pairs. Time the indexing work separately in the next test.",
-    "evidence": [
-      "F478",
-      "F524",
-      "F531",
-      "F542",
-      "F544",
-      "F546"
-    ]
-  },
-  {
     "id": "recsa-continuous",
     "track": "integration",
     "title": "Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons?",

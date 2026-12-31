@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F547](llm-fundamentals/00547-recsa-unitkey/README.md) · Unit directions beat sums by 163 first hits and .00333 bits on present questions with unchanged storage and search. Ordered FP16 and FP64 pairs matched in 6,141/6,144 cases.
+[F549](llm-fundamentals/00549-recsa-repeatread/README.md) · On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings.
 
-Check trained comparisons on independent stories. Compare unit and raw ranking with incremental index maintenance.
+Preserve the RareKeys candidates and measure cold construction, updates, memory and total time with a compiled lookup.
 
 Open work in `/tmp/recsa-1230`
 
-[F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F549](llm-fundamentals/00549-recsa-repeatread/README.md) · [F550](llm-fundamentals/00550-recsa-fastpost/README.md)
-[F551](llm-fundamentals/00551-recsa-finalists/README.md) · [F552](llm-fundamentals/00552-recsa-grid/README.md) · [F553](llm-fundamentals/00553-recsa-streamrank/README.md)
+[F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F550](llm-fundamentals/00550-recsa-fastpost/README.md) · [F551](llm-fundamentals/00551-recsa-finalists/README.md)
+[F552](llm-fundamentals/00552-recsa-grid/README.md) · [F553](llm-fundamentals/00553-recsa-streamrank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

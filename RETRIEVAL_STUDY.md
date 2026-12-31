@@ -175,3 +175,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F548](llm-fundamentals/00548-recsa-admitted/README.md) · Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches.
 
 * [F547](llm-fundamentals/00547-recsa-unitkey/README.md) · Unit directions beat sums by 163 first hits and .00333 bits on present questions with unchanged storage and search. Ordered FP16 and FP64 pairs matched in 6,141/6,144 cases.
+
+* [F549](llm-fundamentals/00549-recsa-repeatread/README.md) · On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings.

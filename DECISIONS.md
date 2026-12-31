@@ -2237,3 +2237,8 @@ found that changing search alone raised fixed calls by 42.87 percentage points. 
 
 **31 December 2026.** [F546](llm-fundamentals/00546-recsa-sharedprice/README.md)
 cut reader time 50.91% and improved balanced savings by .000486 bits. The live Python search limited the total saving to 5.53%. Keep a separate cheaper copy head as a comparison.
+
+## Repeat both the primary gain and the lightweight baseline
+
+**31 December 2026.** [F549](llm-fundamentals/00549-recsa-repeatread/README.md)
+replicated the advantage of using hidden states for both visible and future prices on both searches. Pointer remained useful but missed the required share of Three savings on both.

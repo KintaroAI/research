@@ -884,3 +884,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F548](00548-recsa-admitted/README.md) Train the final comparator on questions whose source really survived retrieval. Audit how often inserted answers are the worst matches. Hold candidate lists, first-stage retrieval and update counts fixed.
 
 [F547](00547-recsa-unitkey/README.md) Normalize the sum after combining adjacent keys. Compare original lengths and displaced lengths at identical tree visits, then test the frozen reader.
+
+[F549](00549-recsa-repeatread/README.md) Replicate each reader with its original controls and thresholds. Distinguish a helpful copy head from one that preserves the required share of full forecasts.

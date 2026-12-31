@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00547 · Unit-normalizing the final key at write time raised first hits from 745 to 908 at the same 1,342 comparisons. The reader saved an additional .00333 bits present. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00549 · Shared again beat Three by .000532 bits on RareKeys and .000623 with the tree. Pointer beat both controls but kept 58.61% and 39.85% of Three savings versus a 60% target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

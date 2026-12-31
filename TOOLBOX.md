@@ -2784,7 +2784,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F550] will replace Python posting lookup with a compact native implementation. Compare exact matches, storage, growth and whole-reader timings.
 
-[F549] will repeat F546 and F544 on F542 questions with the same frozen models, controls and two alternative retrieval selectors.
+[F549] repeated Shared on the F542 stories. It beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer beat Count and unrelated passages but kept 58.61% and 39.85% of Three savings, short of 60%.
 
 [F546] used each forecast pass to score visible words as well. Balanced savings on F478 rose from .021398 to .021883 and reader time fell 50.91%. Search dominated, limiting end-to-end time savings to 5.53%. The copy head used 20.8 ms downstream versus 66.7 for Shared.
 

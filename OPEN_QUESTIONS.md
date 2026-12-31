@@ -1284,3 +1284,8 @@ showed a trained pointer can help even if the original source is missing. Copyin
 
 **31 December 2026.** [F546](llm-fundamentals/00546-recsa-sharedprice/README.md)
 spent about 1,231 of 1,297 ms in RareKeys lookup on 128 questions. Compare an optimized posting index against the exact candidate lists, visible costs and end-to-end timing. Include index build and storage.
+
+## Can copying avoid the loss on absent IDs?
+
+**31 December 2026.** [F549](llm-fundamentals/00549-recsa-repeatread/README.md)
+found that the copy head lost .022753 bits per nonmatching ID on present RareKeys questions. Check whether visible evidence can protect absent answers while retaining useful exact matches.

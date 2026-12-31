@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 554 experiments listed. [F00547](00547-recsa-unitkey/README.md). Unit-normalizing the final key at write time raised first hits from 745 to 908 at the same 1,342 comparisons. The reader saved an additional .00333 bits present.
+**State (2026-12-31)** · 554 experiments listed. [F00549](00549-recsa-repeatread/README.md). Shared again beat Three by .000532 bits on RareKeys and .000623 with the tree. Pointer beat both controls but kept 58.61% and 39.85% of Three savings versus a 60% target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -723,7 +723,7 @@ pip install torch numpy
 | [00546-recsa-sharedprice](./00546-recsa-sharedprice/) | Forecast, missing-source and timing checks passed | Shared scored visible and future words together. Reader time fell 50.91%, total time 5.53%. Balanced savings rose from .021398 to .021883 bits. Search dominated. |
 | [00547-recsa-unitkey](./00547-recsa-unitkey/) | Address, prediction and precision passed | Unit directions beat sums by 163 first hits and .00333 bits on present questions with unchanged storage and search. Ordered FP16 and FP64 pairs matched in 6,141/6,144 cases. |
 | [00548-recsa-admitted](./00548-recsa-admitted/) | Natural shortlist training repaired the ranking | Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches. |
-| [00549-recsa-repeatread](./00549-recsa-repeatread/) | Planned | Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search? |
+| [00549-recsa-repeatread](./00549-recsa-repeatread/) | Shared replicated. Pointer and the joint test missed | On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings. |
 | [00550-recsa-fastpost](./00550-recsa-fastpost/) | Planned | Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost? |
 | [00551-recsa-finalists](./00551-recsa-finalists/) | Planned | Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine? |
 | [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
