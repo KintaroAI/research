@@ -762,3 +762,34 @@ both practical thresholds. Sixteen spans reached 81 but opening
 the first page alone got 87. Most names occurred on that page.
 The useful next test is to randomize the earlier location and
 price selection as well as the exact positions read.
+
+## Can a draft guide the next memory search?
+
+**Future idea · 30 December 2026 · Untested.** Train the reader to
+expand its own context as it revises a tentative continuation. The
+important question is whether a clue found on one pass helps it ask
+a better question on the next. Keep the [current retrieval comparisons](RECSA_STUDY.md#what-to-do-next)
+first.
+
+Suppose a passage ends with “Lily and …” and several stories feature
+Lily. The reader recognizes her but is uncertain about her companion.
+A search by writing style and events might recover a passage about a
+lost kite. That passage gives the reader a time and a new search cue.
+It can follow the chronological tree back to the start of that story
+two days earlier, check who brought the kite, then revise the draft.
+If the archive has only token positions, follow their order without
+assuming a wall-clock date.
+
+Let the reader learn which detail is missing, which tree to consult
+next and when to stop. Keep the draft separate from retrieved evidence
+so a guessed name cannot become its own source. Train against the
+actual continuation, rewarding improvement per unit of search and
+reading work. A useful revision could happen entirely in hidden states.
+
+For a first test, give several stories the same character and style.
+Put the identifying event in one passage and the companion's name in
+another. At equal cost compare adaptive searches with one wider search
+and two searches chosen before either result arrives. Shuffle the first
+clue to check whether it really guides the second lookup. Count correct
+revisions and cases where extra searching spoils a good draft, including
+when the archive lacks the answer.

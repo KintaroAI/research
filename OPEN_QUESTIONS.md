@@ -1257,3 +1257,10 @@ trees against a wider single beam at matched work. Measure actual hits,
 the union of possible hits and selection losses separately. Test missing
 and misleading sources before assuming that an improvement on name pairs
 will carry over to ordinary reading. [Study plan](RECSA_STUDY.md#what-to-do-next).
+
+## Can a tentative continuation guide a second memory search?
+
+**For later · 30 December 2026.** Can a reader use a first clue to
+switch between similarity and chronology, recover a missing detail
+and revise its draft? Compare with searches chosen in advance at the
+same cost. [Lily and the lost kite](LEARNED_SUMMARIES.md#can-a-draft-guide-the-next-memory-search).
