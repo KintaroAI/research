@@ -183,3 +183,5 @@ includes stable IDs with trainable embeddings.
 * [F493](llm-fundamentals/00493-subword-visible/README.md) · Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed.
 
 * [F491](llm-fundamentals/00491-subword-edgemix/README.md) · Quarter short practice kept two- and four-leaf gains within the original margins. No three-leaf bracket passed. The earlier pair helped older repeats and the later pair helped overall.
+
+* [F496](llm-fundamentals/00496-subword-replay/README.md) · One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives.

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00491 · With one in four forecasts at short depth, a shared tree still saved .01115 to .01204 bits over short-only practice on three panels. Its worst upper penalty at short depth fell to .00776. Neither unpracticed three-leaf arrangement passed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00496 · CPU replay reconstructed all frozen subword attention policies within .000005. Time8 had least head error. Recent had cheapest forecasts among the alternatives. The screen got 6 of 10 pair orders right and just 2 on the tail. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -774,6 +774,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F493](00493-subword-visible/README.md) Check a winning passage against the no-passage forecast on visible IDs before issuing future predictions. Pair it with the same count of grants by original lead and a rotated control. Check calibration as the bank grows.
 
 [F491](00491-subword-edgemix/README.md) Mix two and four leaves while scoring one forecast per case. Compare shared short forecasts to dedicated short practice and any unseen bracket to both short references.
+
+[F496](00496-subword-replay/README.md) Capture rotated queries, keys, values and outputs. Replay candidate rules on CPU and then run each rule in all layers with unchanged weights. Separate reference fidelity from real prediction cost.
 
 ## Build & Test Commands
 

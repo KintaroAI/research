@@ -2832,7 +2832,7 @@ per target than the selected two read via Eight.
 
 [F498] will compare F496 head-error rankings with full-distribution KL and actual prediction costs on separate windows, including paired validation controls.
 
-[F496] will replay five candidates from one dense 4K subword capture and compare the ordering with actual frozen next-word forecasts.
+[F496] kept a 4K subword model frozen. Time8 ranked first by attention fidelity and fourth by predictive loss. The screen matched six of ten pair orders overall and two at the end. It exactly ranked changes in top choices on this panel.
 
 [F178] **Try new selectors without reloading the model.**
 [Guide](ATTENTION_REPLAY.md) · [Inspect the matrix](/home/user/data/research/llm-fundamentals/exp_00178/001_replay/comparison.html).

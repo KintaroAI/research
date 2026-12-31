@@ -46,21 +46,6 @@
     ]
   },
   {
-    "id": "subword-replay",
-    "track": "integration",
-    "title": "Does ranking candidates without running the model again predict their order after all four layers?",
-    "hypothesis": "Replay five candidates from one dense 4K subword capture and compare the ordering with actual frozen next-word forecasts.",
-    "test": "Replay a frozen 4K attention capture and substitute five search rules in the whole subword reader.",
-    "prerequisite": "Verify F435 scores, causal isolation and F178 compatibility of every captured head.",
-    "stop": "Predict the winner and eight of ten pair orders with a lower bound above five. Measure practical quality independently.",
-    "cost": "Two 4K attention captures, 16 report rows and fresh replay. No training.",
-    "evidence": [
-      "F175",
-      "F178",
-      "F435"
-    ]
-  },
-  {
     "id": "recsa-storytime",
     "track": "integration",
     "title": "Will a child’s name survive a complete story when no local layer chain can reach it?",

@@ -12,20 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F499](llm-fundamentals/00499-recsa-swap/README.md) · Can original dense positions and correcting summary weights rescue RecSA as a direct replacement?
-
-[F498](llm-fundamentals/00498-subword-fidelity/README.md) · Does matching the attention head predict imitation better than next-word quality?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F491](llm-fundamentals/00491-subword-edgemix/README.md) · Quarter short practice kept two- and four-leaf gains within the original margins. No three-leaf bracket passed. The earlier pair helped older repeats and the later pair helped overall.
+[F496](llm-fundamentals/00496-subword-replay/README.md) · One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives.
 
-Test the familiar balanced tree on three passages by reusing one existing leaf. Keep the same overall and earlier-repeat criteria.
+F498 compares imitation with prediction over more rows. F499 applies the eight-way tree to the same frozen dense checkpoint.
 
 Open work in `/tmp/recsa-1230`
 
 [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md)
-[F494](llm-fundamentals/00494-recsa-delegate/README.md) · [F495](llm-fundamentals/00495-recsa-storytime/README.md) · [F496](llm-fundamentals/00496-subword-replay/README.md)
-[F497](llm-fundamentals/00497-subword-edgefill/README.md)
+[F494](llm-fundamentals/00494-recsa-delegate/README.md) · [F495](llm-fundamentals/00495-recsa-storytime/README.md) · [F497](llm-fundamentals/00497-subword-edgefill/README.md)
+[F498](llm-fundamentals/00498-subword-fidelity/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

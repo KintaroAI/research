@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 500 experiments listed. [F00491](00491-subword-edgemix/README.md). With one in four forecasts at short depth, a shared tree still saved .01115 to .01204 bits over short-only practice on three panels. Its worst upper penalty at short depth fell to .00776. Neither unpracticed three-leaf arrangement passed.
+**State (2026-12-30)** · 500 experiments listed. [F00496](00496-subword-replay/README.md). CPU replay reconstructed all frozen subword attention policies within .000005. Time8 had least head error. Recent had cheapest forecasts among the alternatives. The screen got 6 of 10 pair orders right and just 2 on the tail.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -670,7 +670,7 @@ pip install torch numpy
 | [00493-subword-visible](./00493-subword-visible/) | Visible evidence helped after gaps but missed transfer | Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed. |
 | [00494-recsa-delegate](./00494-recsa-delegate/) | Planned | Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts? |
 | [00495-recsa-storytime](./00495-recsa-storytime/) | Planned | Will a child’s name survive a complete story when no local layer chain can reach it? |
-| [00496-subword-replay](./00496-subword-replay/) | Planned | Does ranking candidates without running the model again predict their order after all four layers? |
+| [00496-subword-replay](./00496-subword-replay/) | Prediction ranking missed | One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives. |
 | [00497-subword-edgefill](./00497-subword-edgefill/) | Planned | Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates. |
 | [00498-subword-fidelity](./00498-subword-fidelity/) | Planned | Does matching the attention head predict imitation better than next-word quality? |
 | [00499-recsa-swap](./00499-recsa-swap/) | Planned | Can original dense positions and correcting summary weights rescue RecSA as a direct replacement? |
