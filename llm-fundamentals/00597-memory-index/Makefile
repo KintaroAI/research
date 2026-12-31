@@ -20,3 +20,10 @@ audit:
 .PHONY: precision
 precision:
 	$(PYTHON) -B ../dev/memory_index_precision.py "$(MODEL)" "$(DATA)" "$(OUT)"
+
+PAGE ?= $(HOME)/data/research/2026-12-31-frozen
+.PHONY: page
+page:
+	python3 -B ../dev/memory_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_city_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_index_browser.py "$(DATA)" "$(PAGE)"

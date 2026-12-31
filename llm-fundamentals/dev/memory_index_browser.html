@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which version came back? · F597</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#152c35;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 24px 70px}header{border-top:5px solid #174046;padding:18px 0 0}
+small,.tag{font:600 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.075em;color:#536e70}
+h1,h2,p{margin:0 0 10px}h1{font:normal clamp(32px,5vw,54px)/1.2 Georgia,serif;letter-spacing:-.03em;margin-top:14px}
+h2{font-size:20px}header p{max-width:830px;font-size:17px}a{color:#165d5a;text-underline-offset:3px}
+.panel{border:1px solid #bbcac5;border-radius:13px;padding:20px;background:#fffefa;margin-top:18px}
+.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+nav,button,select{font:600 14px/1.5 system-ui,sans-serif;color:#133e43}nav{display:flex;gap:20px;flex-wrap:wrap}button,select{background:white;border:1px solid #91a8a4;border-radius:7px;max-width:100%;padding:8px 11px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#134f4c;color:white}label{display:inline-grid;gap:3px}
+.muted{color:#45636a;font-size:14px}#explain{margin:12px 0}
+#stats{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);margin:14px 0 8px}
+#stats div{background:#edf1eb;padding:12px;border-radius:9px;display:grid;gap:2px}strong{font-size:24px;line-height:1.25}
+#stats .tag{font-size:11px}#stats div:last-child{background:#f7efe1}
+#graph{display:block;width:100%;margin-top:5px}
+#sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#sizes button{padding:7px 0;font-size:13px}#legend{display:flex;gap:15px;flex-wrap:wrap;font-weight:600;font-size:14px}
+#legend span:first-child{color:#14675f}#legend span:last-child{color:#a3441d}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:8px;border-bottom:1px solid #dfe6e0}th:first-child,td:first-child{text-align:left}
+tr.active{background:#e3f0ea}td button{text-align:left;padding:0;background:none;border:none;text-decoration:underline;text-underline-offset:3px}
+td .muted{font-size:12px;display:block}td.pct{background:linear-gradient(to right,#e6f2ed var(--fill),transparent var(--fill))}thead tr:first-child th.group{text-align:center;border-left:1px solid #dfe6e0}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0}
+@media(max-width:680px){main{padding:18px 10px 45px}.panel{padding:12px}.line{justify-content:flex-start}#stats{grid-template-columns:1fr 1fr}#stats div{padding:9px}#stats strong{font-size:21px}
+nav{gap:10px}table,td button{font-size:12px}th,td{padding:6px 3px}td .muted{font-size:10px}#sizes button{font-size:11px}#legend{font-size:12px}#compare .hide{display:none}#clues td .muted{display:none}}
+@media(max-width:390px){th,td{padding:6px 2px}table,td button{font-size:11px}#sizes button{font-size:10px}#clues td:first-child{max-width:80px}}
+</style>
+<main>
+<header><div class="line"><small>Research / 31 December 2026 / F597</small>
+<nav><a href="index.html">Two records</a><a href="cities.html">A later question</a></nav></div>
+<h1>Which version came back?</h1>
+<p>Two records use the same words but swap the objects in their boxes. Given a clue, find the latest matching record at or before a time limit. Can a short key keep the two stories apart?</p></header>
+<section class="panel">
+<div class="line">
+<label><span class="tag">How to make the key</span><select id="method"></select></label>
+<label><span class="tag">Vocabulary</span><select id="stream"><option value="known">Familiar words</option><option value="new">New words</option></select></label>
+<label><span class="tag">Measure cost for</span><select id="op"><option value="read">Lookups</option><option value="insert">Writes</option></select></label></div>
+<p id="explain"></p>
+<div id="stats" aria-live="polite"></div>
+<p class="muted" id="revised"></p>
+<div class="line"><h2>Nodes visited as the archive grows</h2><div id="legend"></div></div>
+<svg id="graph" role="img"></svg>
+<div id="sizes" role="group" aria-label="Choose number of records written"></div>
+<p class="muted">Select a write count to inspect the results up to that point. Each step quadruples the archive. A node visit means one stored entry inspected on a path through the tree.</p>
+<details><summary>Exact costs and timing</summary>
+<table><thead><tr><th>Writes</th><th>Mean</th><th>Worst</th><th>Height</th><th>Rotations</th></tr></thead><tbody id="costs"></tbody></table>
+<p id="timing" class="muted"></p></details></section>
+<section class="panel"><h2>Does the wording matter?</h2>
+<p id="caption" class="muted"></p>
+<table id="clues"><thead><tr><th></th><th class="group" colspan="2">Familiar words</th><th class="group" colspan="2">New words</th></tr>
+<tr><th>Clue</th><th>Latest</th><th>Past</th><th>Latest</th><th>Past</th></tr></thead><tbody></tbody></table>
+<p class="muted">Latest asks for the current version. Past moves the cutoff back, so a newer record may need to be ignored. The two vocabularies use separate random streams.</p>
+<details><summary>Example clues for a single meaning</summary>
+<p>The key is in the red box. The coin is in the blue box.</p>
+<p>The coin is in the blue box. The key is in the red box.</p>
+<p>The coin lies in the blue box. The key lies in the red box.</p>
+<p>The red box holds the key. The blue box holds the coin.</p></details>
+</section>
+<section class="panel"><h2>Compare all six methods</h2><p id="compared" class="muted"></p>
+<table id="compare"><thead><tr><th>Key</th><th>Correct</th><th class="hide">Missed</th><th class="hide">Wrong</th><th>False<br>returns</th><th>Mean<br>visits</th><th>Worst</th></tr></thead><tbody></tbody></table>
+<p class="muted">Correct, missed and wrong divide the queries with a matching record. A false return means the tree supplied a record for a clue that had never been stored. Those queries are counted separately.</p>
+</section>
+<section class="panel"><h2>What scales here?</h2>
+<p>Each lookup or write follows one path through a balanced tree. With fixed-size keys, the path length grows as O(log n) for n writes. The tree keeps every version, so space grows as O(n).</p>
+<p>The experiment covers 5,880 possible stored meanings per vocabulary, with 840 others reserved for absent clues. Much of the growth comes from repeated updates. The simple rule can use the fact that exactly two words change between sentences.</p>
+<p>Counts cover tree traversal. Encoding the clue, storing entries and reading the retrieved text also have costs. No language model answered questions in this test.</p>
+</section></main>
+<script>
+const D=/*EVIDENCE*/;
+const defs={
+ peak:['Selected pairs','The trained helper selects two words per sentence. Keep each pair together, then sort the two pairs.'],
+ literal:['Sentence rule','Keep the two words in each sentence that are absent from the other. Sort both pairs and keep them together.'],
+ bag:['Word bag','Collect all four changing words together. Swapping objects between boxes leaves this key unchanged.'],
+ common96:['96 bits · uniform','Mix the word vectors within each sentence, multiply the two mixtures element by element and sum across sentences. Store 96 signs of fixed random projections. Give every word a leading space.'],
+ raw96:['96 bits · original','Use the same 96 projections, preserving the original convention for word boundaries. The first slot has no leading space.'],
+ common32:['32 bits · uniform','Keep the first 32 bits of the uniform 96-bit key. Shorter keys can produce more matches and more collisions.']
+};
+const $=s=>document.querySelector(s), num=n=>n.toLocaleString('en-US'), pct=(n,d)=>(n*100/d).toFixed(2)+'%';
+let i=D.size.length-1;
+for(const [k,[name]] of Object.entries(defs))$('#method').add(new Option(name,k));
+const chart=$('#graph'), btns=$('#sizes');
+function graph(){
+ const op=$('#op').value, s=$('#stream').value, key=$('#method').value;
+ const costs=D.size.map(n=>D.methods[s][key][n][op]);
+ const W=Math.round(chart.getBoundingClientRect().width), H=W<500?190:220, M=30, step=(W-M)/6;
+ if(!W)return;
+ const maxY=5*Math.ceil(Math.max(20,...costs.map(t=>t[1]))/5);
+ const x=j=>M+step*(j+.5), y=v=>H-12-(H-30)*v/maxY;
+ btns.style.marginLeft=M+'px';
+ chart.setAttribute('viewBox','0 0 '+W+' '+H);
+ chart.setAttribute('aria-label',op+' mean and worst visits at '+D.size.map((n,j)=>n+' writes '+costs[j][0].toFixed(2)+' and '+costs[j][1]).join(', '));
+ let g='<rect x="'+(x(i)-step*.41)+'" y="4" width="'+(step*.82)+'" height="'+(H-12)+'" fill="#eff2e7" rx="5"/>';
+ for(let v=0;v<=maxY;v+=5)g+='<path stroke="#d7e2db" d="M'+M+' '+y(v)+'H'+W+'"/><text font-size="12" fill="#536e70" x="2" y="'+(y(v)+4)+'">'+v+'</text>';
+ for(const [k,color] of ['#14675f','#a3441d'].entries()){
+  g+='<polyline points="'+costs.map((v,j)=>x(j)+','+y(v[k])).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+  costs.forEach((v,j)=>{g+='<circle cx="'+x(j)+'" cy="'+y(v[k])+'" r="'+(i===j?5:3)+'" fill="'+color+'"><title>'+num(D.size[j])+' writes · '+(k?'worst ':'mean ')+v[k].toFixed(k?0:2)+'</title></circle>'})
+ }
+ chart.innerHTML=g;
+ $('#legend').innerHTML='<span>● Mean '+costs[i][0].toFixed(2)+'</span><span>● Worst '+costs[i][1]+'</span>';
+}
+function render(){
+ const n=D.size[i], key=$('#method').value, s=$('#stream').value, op=$('#op').value;
+ const current=D.methods[s][key][n], term=op==='read'?'lookup':'write';
+ const t=D.costs[s], name=defs[key][0], vocab=s==='known'?'familiar words':'new words';
+ $('#explain').textContent=defs[key][1];
+ $('#stats').innerHTML=[['Version recall',pct(current.right,current.n),num(current.right)+' / '+num(current.n)],['Missed',num(current.miss),'No entry returned'],['Wrong version',num(current.wrong),'Incorrect entry'],['False returns',num(current.false),'Of '+num(current.n)+' absent clues']].map(([a,b,c])=>'<div><span class="tag">'+a+'</span><strong>'+b+'</strong><span class="muted">'+c+'</span></div>').join('');
+ $('#revised').textContent='At '+num(n)+' writes, '+(current.changed[1]?'the tree retrieved the right earlier version in '+num(current.changed[0])+' of '+num(current.changed[1])+' cases with a newer matching entry after the cutoff.':'no past query had a newer matching entry after the cutoff.');
+ [...btns.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ graph();
+ $('#costs').innerHTML=D.size.map((v,j)=>{const a=D.methods[s][key][v];return '<tr class="'+(i===j?'active':'')+'"><td>'+num(v)+'</td><td>'+a[op][0].toFixed(2)+'</td><td>'+a[op][1]+'</td><td>'+a.height+'</td><td>'+num(a.rotations)+'</td></tr>'}).join('');
+ $('#timing').textContent='Across the full stream, '+name+' took '+t[key].toFixed(2)+' s for all 131,072 writes and 131,072 lookups using precomputed keys. Separately, producing all six key types for '+num(t.queries_and_writes)+' uncached records took '+t.stream.toFixed(3)+' s in batches, after initializing the word table. Mean visits include both present and absent clues for lookups. Rotations are cumulative tree rebalancing operations.';
+ $('#caption').textContent=name+' at '+num(n)+' writes. Each cell counts correct versions out of '+num(current.n/8)+' clues with a matching entry.';
+ $('#clues tbody').innerHTML=Object.entries({original:'Original',reverse:'Reversed order',verbs:'New verb + reversal',direct:'Direct wording'}).map(([k,label])=>'<tr><td>'+label+'</td>'+['known','new'].flatMap(v=>['now','past'].map(a=>{let [r,d]=D.methods[v][key][n][k+'.'+a], rate=pct(r,d);return '<td class="pct" style="--fill:'+rate+'">'+rate+'<span class="muted">'+num(r)+' / '+num(d)+'</span></td>'})).join('')+'</tr>').join('');
+ $('#compared').textContent='Select any key to inspect it above. Counts cover '+num(n)+' writes with '+vocab+' and report visits per '+term+'.';
+ $('#compare tbody').innerHTML=Object.entries(defs).map(([k,[title]])=>{
+  const v=D.methods[s][k][n];
+  return '<tr class="'+(k===key?'active':'')+'"><td><button data-key="'+k+'">'+title+'</button></td><td>'+pct(v.right,v.n)+'</td><td class="hide">'+num(v.miss)+'</td><td class="hide">'+num(v.wrong)+'</td><td>'+num(v.false)+'</td><td>'+v[op][0].toFixed(2)+'</td><td>'+v[op][1]+'</td></tr>'
+ }).join('');
+}
+D.size.forEach((n,j)=>{let b=document.createElement('button');b.textContent=num(n);b.onclick=()=>{i=j;render()};btns.append(b)});
+$('#compare tbody').onclick=e=>{let k=e.target.dataset.key;if(k){$('#method').value=k;render();$('#method').focus()}};
+for(let id of ['#method','#stream','#op'])$(id).onchange=render;
+window.onresize=graph;render();
+</script></html>
