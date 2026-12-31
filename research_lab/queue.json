@@ -1,17 +1,18 @@
 [
   {
-    "id": "memory-transfer-roles",
-    "track": "main",
-    "title": "Can an event record preserve who gave what to whom?",
-    "hypothesis": "An order-independent representation must fail under role reversal. A frozen language model may write ordered roles for later use.",
-    "test": "Contrast swapped actors and given versus received statements with identical word bags per verb.",
-    "prerequisite": "Verify correct role and shortcut fixtures, valid prompts and immutable writes.",
-    "stop": "Limit the claim to the supplied roles if only a hand rule works.",
-    "cost": "Single frozen readout test",
+    "id": "memory-transfer-history",
+    "track": "integration",
+    "title": "Recall a changed role in a stream of transfers",
+    "hypothesis": "An ordered record may preserve who had an object across multiple changes with bounded access.",
+    "test": "Use new transfer verbs and people, irrelevant same-name events and missing or conflicting histories. Compare literal rules, English at equal cost and frozen role records.",
+    "prerequisite": "Check both roles before removing the supplied address. Verify latest, earlier and missing versions independently.",
+    "stop": "Reject a claim of reusable meaning if a role or verb fails, or if leaked keys or simple overlaps determine the outcome.",
+    "cost": "One short chronological pilot with frozen Qwen",
     "evidence": [
-      "F596",
-      "F600",
-      "F601"
+      "F597",
+      "F599",
+      "F601",
+      "F602"
     ]
   },
   {

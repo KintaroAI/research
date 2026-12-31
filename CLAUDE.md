@@ -8,20 +8,20 @@ Research repository for AGI development (KintaroAI): small hands-on experiments 
 
 There are four topics. Each is a directory with its own `README.md` (overview, current state, progress table), its own `CLAUDE.md` (how to work in it: read it before working there), numbered experiments, `tasks/` and `dev/`.
 
-### Topics and state (2026-12-29)
+### Topics and state (2026-12-31)
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2026-12-31 | 602 listed. F00601. Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2026-12-31 | 603 listed. F00602. Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. |
 
 ### Current focus (2026-12-31)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Frozen language model](FROZEN_MEMORY.md) follows the [retrieval study](RETRIEVAL_STUDY.md). Qualify both records before testing a compressed interface.
+- **Text memory** · [Frozen language model](FROZEN_MEMORY.md) follows the [retrieval study](RETRIEVAL_STUDY.md). [F602](llm-fundamentals/00602-memory-transfer-roles/README.md) preserved directed roles with two explicit questions. Next, test these records after interleaved transfers.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

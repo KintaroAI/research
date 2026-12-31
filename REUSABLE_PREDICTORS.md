@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F601](llm-fundamentals/00601-memory-insufficient/README.md)
-Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. Thresholds used labeled pilot cases. Each clause had only one possible person and the records were supplied.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F602](llm-fundamentals/00602-memory-transfer-roles/README.md)
+Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs.
 
-**Next** Reverse subject and object while holding the word bag fixed. Compare pooled summaries with a frozen reader that records semantic roles.
-Use two readings of an English transfer and a counterbalanced changed order. Keep the closed exam sealed.
+**Next** Combine the F602 role writer with F599 versioned lookup on an interleaved stream. Hold out transfer verbs and include absent and conflicting evidence as in F601.
+[Inspect the eight offline demonstrations](/home/user/data/research/2026-12-31-frozen/study.html). First compare a literal parser and equal-call English. No runs pending. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

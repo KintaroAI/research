@@ -2350,3 +2350,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Distinguish the reason for refusing an answer
 
 **31 December 2026.** [F601](llm-fundamentals/00601-memory-insufficient/README.md) Count competing links locally. Always include a plain mean when the correct relation can be found by word overlap. Thresholds used labeled pilot cases. Each clause had only one possible person and the records were supplied.
+
+## Test both sides of a transfer on the same words
+
+**31 December 2026.** [F602](llm-fundamentals/00602-memory-transfer-roles/README.md) Use paired role reversals with identical word bags. A frozen writer can record ordered roles for later questions. A template rule solved all 128. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs.

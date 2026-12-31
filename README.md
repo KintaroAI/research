@@ -6,7 +6,7 @@ Experimental research artifacts for AGI development.
 
 Can predictors decide when to participate, learn, protect a skill or connect to another predictor? Start with [temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching), then test smaller branches, learned connections and recursive composition.
 
-[Frozen language model and compressed memory](FROZEN_MEMORY.md) · Follow both records through a change of meaning.
+[Frozen language model and compressed memory](FROZEN_MEMORY.md) · [Eight interactive tests](/home/user/data/research/2026-12-31-frozen/study.html) · [Offline archive](/home/user/data/research/2026-12-31-frozen/frozen-memory.zip)
 
 [Improving memory retrieval](RETRIEVAL_STUDY.md) · [Compare 71 experiments and replay a lookup](/home/user/data/research/2026-12-31-retrieval/index.html) · [Offline report](/home/user/data/research/2026-12-31-retrieval/retrieval.zip)
 
@@ -48,14 +48,14 @@ Our working hypotheses explore how [cortical columns](CORTICAL_COLUMNS.md) might
 
 ## Topics
 
-State as of 2026-12-29. Each topic's README has its own progress table, one row per experiment.
+State as of 2026-12-31. Each topic's README has its own progress table, one row per experiment.
 
 | Topic | Question | Experiments | State |
 |---|---|---|---|
 | [visual-motor-agent](visual-motor-agent/README.md) | What does a small agent learn about its own actions from prediction alone? Can one universal next-token model see, predict and act, learning online in one life? | 488 (through vm-00489) | **Active** since 2026-10-23. The default agent eats 71.6 food and 8.3 poison per 1k ticks in its food world and returns .68 of the balls in Breakout after 60k ticks (vm-00108). Since 2026-11-26 the focus is prediction and memory in worlds the model watches. [vm-00489](visual-motor-agent/00489-cursor-index/README.md) (2026-12-29). A reversible patch index preserved every pixel. With paired flashes, mean storage fell from 12,499 to 3,845 bytes. |
 | [thalamus-sorter](thalamus-sorter/README.md) | Can neurons be arranged so that correlated ones become neighbours, from their temporal signals alone? | 34 (through ts-00035) | [ts-00035](thalamus-sorter/00035-hard-motion/README.md) · Complete · Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | [column](column/README.md) | Can a small cell learn categories online with local Hebbian rules and no backprop (a cortical minicolumn model)? | 121 (through c/00121) | [c/00121](column/00121-selector-noise/README.md) · Complete · With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| [llm-fundamentals](llm-fundamentals/README.md) | How can a frozen model use learned memories? | 602 listed | [F00601](llm-fundamentals/00601-memory-insufficient/README.md) · Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. |
+| [llm-fundamentals](llm-fundamentals/README.md) | How can a frozen model use learned memories? | 603 listed | [F00602](llm-fundamentals/00602-memory-transfer-roles/README.md) · Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. |
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md) connects the four topics. The [March 2026 routed prediction plan](RESEARCH_PLAN.md) records the original questions. Its phases have not been run as written. The [visual-motor architecture](visual-motor-agent/ARCHITECTURE.md) keeps its own plan in sections 13, 15 and 16, prioritizing world prediction and memory, then a state carried between ticks and many small predictors.
 

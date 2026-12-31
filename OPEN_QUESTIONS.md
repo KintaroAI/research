@@ -1358,3 +1358,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Do summaries preserve who gave a box to whom?
 
 **31 December 2026.** [F601](llm-fundamentals/00601-memory-insufficient/README.md) Reverse subject and object while holding the word bag fixed. Compare pooled summaries with a frozen reader that records semantic roles.
+
+## Can an inferred role survive a second transfer and an interruption?
+
+**31 December 2026.** [F602](llm-fundamentals/00602-memory-transfer-roles/README.md) Combine the F602 role writer with F599 versioned lookup on an interleaved stream. Hold out transfer verbs and include absent and conflicting evidence as in F601.

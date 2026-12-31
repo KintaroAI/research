@@ -2,14 +2,57 @@
 
 **31 December 2026.** [Resume](REUSABLE_PREDICTORS.md#where-to-resume) · [Earlier retrieval study](RETRIEVAL_STUDY.md)
 
-[Inspect 25 conditions and change a fact](/home/user/data/research/2026-12-31-frozen/index.html)
-· [Follow a conclusion into a later event](/home/user/data/research/2026-12-31-frozen/cities.html)
+[Open all eight demonstrations](/home/user/data/research/2026-12-31-frozen/study.html) · [Offline copy with reports and code](/home/user/data/research/2026-12-31-frozen/frozen-memory.zip)
 
-**A frozen reader can use a saved conclusion on these open tasks.**
-The largest gain came from deciding who had each object before the
-next observation arrived. Compression by itself has no established
-accuracy advantage. One explicit rule for matching colors remains
-stronger than asking the model to do the same operation.
+## What we learned in thirteen comparisons
+
+**Saving a relation before the next question can help.** The best
+evidence came from changing who acted on whom. In [F602](llm-fundamentals/00602-memory-transfer-roles/README.md)
+we asked a frozen model who owned a box before and after a transfer.
+Later we revealed what the box contained. Saving the two names
+completed 120/128 panels in each vocabulary. With the same number
+of calls, asking about the object after providing the whole English
+story completed 104 and 87. Telling the writer which roles matter is
+a considerable advantage. A parser that knows both templates got
+everything right.
+
+| Question | Evidence | Remaining uncertainty |
+|---|---|---|
+| Can we get useful memory without tuning the reader? | [F595](llm-fundamentals/00595-memory-reuse/README.md) and F602 saved conclusions with frozen Qwen2.5-3B-Instruct. | The program decides when to ask, what to extract and how to read it. |
+| Can archive work grow as N log N? | [F597](llm-fundamentals/00597-memory-index/README.md) used a balanced index of fixed keys and timestamps. At 131,072 writes a lookup visited at most 20 nodes. | One read or write costs O(log N), storage O(N). This assumes bounded keys, a bounded number of lookups per event and short prompts. Dense attention is unchanged. |
+| Can a first answer select another memory? | [F599](llm-fundamentals/00599-memory-repair/README.md) used the real predicted name to read an updated schedule. It solved 77/128 familiar panels. Stale and recent controls solved zero. | Names are exact identifiers. A bad first guess can select a valid but unrelated record. |
+| Can a small helper combine two continuous summaries? | [F600](llm-fundamentals/00600-memory-width/README.md) did so in 17,408/17,408 forced-choice cases using an unfitted greedy rule. [F601](llm-fundamentals/00601-memory-insufficient/README.md) also counted how many plausible links existed before answering. | A trained word selector, fixed clause boundaries, a known sequence of steps and a 32-name readout supply most of the structure. |
+| Did a private semantic language emerge? | [F591](llm-fundamentals/00591-memory-bridge/README.md) reconstructed 492/492 records yet a joint reader solved no complete scenes. Word-aligned slots proved much easier to use. | Reconstruction and high accuracy on shared words are insufficient. We have no evidence for autonomous discovery of roles or free-form reasoning in opaque summary tokens. |
+
+### A useful failure to remember
+
+The binary helper learned to avoid the requested object, then avoid
+the other object's owner. That recovered all the familiar binary
+answers with zero correct first choices. Testing more boxes exposed
+the failure. Fitting from a small positive initialization fixed the
+wider task, but the correct matches were already ranked first before
+training. Following the strongest link at each step sufficed.
+[Inspect the actual probabilities](/home/user/data/research/2026-12-31-frozen/width.html).
+
+On six-box queries the replacement-word errors of the original
+confidence rule were all on “map”. A simple sentence mean did
+better. Swapping the actors in one sentence then defeated the mean.
+**The appropriate test for meaning is to preserve the words and
+change the relation.** This applies both to the initial record and
+to each decision made from it.
+
+### What to build next
+
+Try one uninterrupted stream of transfers with a single active
+context. Write the directed roles from F602 once per event. Index
+the immutable versions as in F597. Follow a predicted name as in
+F599. Require a missing or ambiguous link to produce a request for
+better evidence. Include multiple transfers involving the same
+people and held-out verbs. Score the first wrong step, the eventual
+answer, refusals on valid evidence and how many tokens and lookups
+were spent. Compare with the whole English history at equal calls,
+a template parser and supplied-address controls. These parts have
+been tested separately. Their combined result is still unknown.
 
 ## What did we actually compress?
 
@@ -82,3 +125,7 @@ The original fit got every binary answer right and every first box wrong on fami
 ### [F601](llm-fundamentals/00601-memory-insufficient/README.md) · Know when a summary lacks evidence
 
 Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. Thresholds used labeled pilot cases. Each clause had only one possible person and the records were supplied. Count competing links locally. Always include a plain mean when the correct relation can be found by word overlap.
+
+### [F602](llm-fundamentals/00602-memory-transfer-roles/README.md) · Preserve who gave what to whom
+
+Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs. Use paired role reversals with identical word bags. A frozen writer can record ordered roles for later questions. A template rule solved all 128.

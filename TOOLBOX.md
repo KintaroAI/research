@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Combining two memories in a frozen reader
 
+[F602] Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. Use paired role reversals with identical word bags. A frozen writer can record ordered roles for later questions. A template rule solved all 128. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs.
+
 [F601] Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. Count competing links locally. Always include a plain mean when the correct relation can be found by word overlap. Thresholds used labeled pilot cases. Each clause had only one possible person and the records were supplied.
 
 [F600] The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. Trace both choices. Greedy vector matching without fitting the six coefficients gave 17,408/17,408 in a follow-up. F596 had already learned the slots. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route.
@@ -5102,7 +5104,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1245 numbered reports**. The 700 recent records include replications,
+As of 2026-12-31 the toolbox links all **1246 numbered reports**. The 701 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5110,7 +5112,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 602 | [F22]–[F601] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 603 | [F22]–[F602] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6367,3 +6369,4 @@ Run `./research check` after editing.
 [F599]: llm-fundamentals/00599-memory-repair/README.md
 [F600]: llm-fundamentals/00600-memory-width/README.md
 [F601]: llm-fundamentals/00601-memory-insufficient/README.md
+[F602]: llm-fundamentals/00602-memory-transfer-roles/README.md
