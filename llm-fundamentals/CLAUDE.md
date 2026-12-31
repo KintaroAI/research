@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00497 · Repeating the oldest of three messages in the practiced four-slot tree saved .192 to .229 bits on oldest-only repeats but cost .096 to .124 on latest-only repeats against dedicated Short. Overall gains of .00167 to .00297 missed .005 on all four panels. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00498 · One archived subword capture correctly ranked all ten pairs by full-distribution KL and changes to top choices. It ranked seven by actual loss. Time8 most closely imitated Full. Recent beat Time8 by .00181 bits per ID in actual loss. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -786,6 +786,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F480](00480-recsa-layerwise/README.md) Separate exact local layers from global search. Count evidence outside the local chain before setting a reach criterion.
 
 [F497](00497-subword-edgefill/README.md) Test repeated leaves at constant merger cost. Compare each passage separately, a dedicated short model and replacing the full set of repeated references.
+
+[F498](00498-subword-fidelity/README.md) Rank by offline head output error to check imitation. For actual next-word quality, run the substitutions in all layers and measure actual validation loss. Track first-choice corrections and regressions separately.
 
 ## Build & Test Commands
 

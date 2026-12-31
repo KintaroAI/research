@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F497](llm-fundamentals/00497-subword-edgefill/README.md) · No frozen three-passage arrangement passed both gates. Repeating a passage favored its own repeats at a cost elsewhere. The new open shard confirmed the tradeoff.
+[F498](llm-fundamentals/00498-subword-fidelity/README.md) · F498 on 262,144 targets confirmed an imitation advantage of three pairs [3, 3]. Validation loss using 16 other rows ranked all ten pairs correctly on actual cost. All five replacements met the practical margins.
 
-Check whether a few three-passage practice cases can preserve both early and recent details. Keep one grouping unseen to measure transfer.
+Separate offline head fidelity from actual prediction. Test how many complete validation windows are needed for reliable selection across methods and fresh data.
 
 Open work in `/tmp/recsa-1230`
 
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md) · [F498](llm-fundamentals/00498-subword-fidelity/README.md)
-[F499](llm-fundamentals/00499-recsa-swap/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md)
+[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md)
+[F501](llm-fundamentals/00501-subword-edgepractice/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2834,7 +2834,7 @@ per target than the selected two read via Eight.
 
 ### Offline attention replay
 
-[F498] will compare F496 head-error rankings with full-distribution KL and actual prediction costs on separate windows, including paired validation controls.
+[F498] ranked all ten pairs by KL from the frozen dense reader and seven by actual loss, a difference of three [3, 3]. Time8 best imitated Full, whereas Recent had lowest predictive cost among alternatives. Validation loss ranked all ten predictive pairs correctly.
 
 [F496] kept a 4K subword model frozen. Time8 ranked first by attention fidelity and fourth by predictive loss. The screen matched six of ten pair orders overall and two at the end. It exactly ranked changes in top choices on this panel.
 

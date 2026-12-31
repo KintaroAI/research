@@ -2214,7 +2214,7 @@
     ],
     "inputs": "One causal head after its Q and K transforms. Provide [time,3,width] QKV or the prepared F157 NumPy pack. GPU only for initial capture.",
     "outputs": "Full and estimated attention rows, total variation, weighted value error, exact remote retrieval, routing probes and summary counts.",
-    "evidence": "F178 reproduced 8,192 native head outputs within 0.000003 and exported two complete 8,192 by 8,192 matrices. F179 On report row 32, sharing just the path for 32 bytes retained more than half the RMS gain over recency with one or eight subgroups. F182 The progressive selector reached dense output within 8e-15 on 8192 reads. At 64/248 leaves relative error was below 10% on both report starts. F183 Fitting an allocator to six visible signals cut relative output error by 0.70% and 2.34% against equal sharing. F203 Idle work reached the same final answer as immediate maintenance with 33.75% less foreground arithmetic. F205 Query-based allocation retained all 64 synthetic distractor pairs against zero for fixed allocation. F206 An online balance paid for decision probes, fine reads and optional dense fallbacks without borrowing from future questions. F207 Key grouping reduced P95 error on both starts. F208 Allocating groups within a query cut relative RMS 3.52% and 3.38% against Time8 and 3.85% and 4.17% against shuffled allocation. F209 Two projected directions reduced late pooled error by 3.05% and 3.10% versus Time16. F211 Calibrated static width reduced loss by 0.0040 and 0.0067 bits/byte against Time8. F229 Measure a large merge twice on the same query. Reopening three high-mass branches beat roots and displaced openings. F496 The portable 128 MiB pack enables CPU tests with no weights. Four of five replacements stayed within .02 bits and .5 percentage points in error of Full.",
+    "evidence": "F178 reproduced 8,192 native head outputs within 0.000003 and exported two complete 8,192 by 8,192 matrices. F179 On report row 32, sharing just the path for 32 bytes retained more than half the RMS gain over recency with one or eight subgroups. F182 The progressive selector reached dense output within 8e-15 on 8192 reads. At 64/248 leaves relative error was below 10% on both report starts. F183 Fitting an allocator to six visible signals cut relative output error by 0.70% and 2.34% against equal sharing. F203 Idle work reached the same final answer as immediate maintenance with 33.75% less foreground arithmetic. F205 Query-based allocation retained all 64 synthetic distractor pairs against zero for fixed allocation. F206 An online balance paid for decision probes, fine reads and optional dense fallbacks without borrowing from future questions. F207 Key grouping reduced P95 error on both starts. F208 Allocating groups within a query cut relative RMS 3.52% and 3.38% against Time8 and 3.85% and 4.17% against shuffled allocation. F209 Two projected directions reduced late pooled error by 3.05% and 3.10% versus Time16. F211 Calibrated static width reduced loss by 0.0040 and 0.0067 bits/byte against Time8. F229 Measure a large merge twice on the same query. Reopening three high-mass branches beat roots and displaced openings. F496 The portable 128 MiB pack enables CPU tests with no weights. Four of five replacements stayed within .02 bits and .5 percentage points in error of Full. F498 The same recorded head order identified all ten pairwise changes in first choices, on complete rows and the last quarter. All five methods cleared both registered quality bounds in this panel.",
     "limits": "Recorded queries assume original dense histories. Replay does not propagate approximation errors or create queries for new text. F175 tests four layers together.",
     "negative": {
       "F178": "Lag still hit 74–75% of peak blocks but more than doubled value-output error. Block hits alone are insufficient.",
@@ -2229,7 +2229,8 @@
       "F209": "Moment2 had 26.79% and 25.02% higher error than Time128 at comparable arithmetic. Even Time32 gave lower error.",
       "F211": "The early-layer rule missed both times. Tuned and Static cleared the specified gain only on the second start. Both were slower than Full.",
       "F229": "Mass priority used 40.91% more key dots than Fold128 and lost to recent-first overall. Layer three differed. No prediction claim.",
-      "F496": "One validation row, 16 open report rows and a single checkpoint. Closeness to Dense can coexist with poorer actual forecasts. Recent and Time8 differed by .00173 bits."
+      "F496": "One validation row, 16 open report rows and a single checkpoint. Closeness to Dense can coexist with poorer actual forecasts. Recent and Time8 differed by .00173 bits.",
+      "F498": "One frozen 4K checkpoint, related binary-tree methods and 64 new open report rows. The original ranking predicted only three tail loss pairs. Validation scoring required 96 additional forward passes. No speed, training or general recall claim."
     },
     "code": [
       "llm-fundamentals/dev/attention_replay.py:rows",
@@ -2268,13 +2269,16 @@
       "llm-fundamentals/dev/subword_replay.py",
       "llm-fundamentals/dev/subword_policy.py",
       "llm-fundamentals/dev/subword_ranking.py",
-      "llm-fundamentals/dev/attention_replay.py"
+      "llm-fundamentals/dev/attention_replay.py",
+      "llm-fundamentals/dev/fidelity_prices.py",
+      "llm-fundamentals/dev/fidelity_scores.py",
+      "llm-fundamentals/dev/subword_fidelity.py"
     ],
     "related": {
       "causal-block-summaries-and-crossed-channels": "Check a promising policy in all layers after replay.",
       "searching-a-tree-of-past-tokens": "Verify saved-query selectors and budgets on a complete causal prompt."
     },
-    "next": "Keep a downstream check. F498 compares imitation and prediction on different text."
+    "next": "Check whether smaller sets of actual validation reads suffice to rank prediction and whether imitation transfers to different replacement operators."
   },
   "packing-subwords-into-learned-summaries": {
     "aliases": [

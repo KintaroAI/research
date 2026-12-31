@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 502 experiments listed. [F00497](00497-subword-edgefill/README.md). Repeating the oldest of three messages in the practiced four-slot tree saved .192 to .229 bits on oldest-only repeats but cost .096 to .124 on latest-only repeats against dedicated Short. Overall gains of .00167 to .00297 missed .005 on all four panels.
+**State (2026-12-30)** · 502 experiments listed. [F00498](00498-subword-fidelity/README.md). One archived subword capture correctly ranked all ten pairs by full-distribution KL and changes to top choices. It ranked seven by actual loss. Time8 most closely imitated Full. Recent beat Time8 by .00181 bits per ID in actual loss.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -672,7 +672,7 @@ pip install torch numpy
 | [00495-recsa-storytime](./00495-recsa-storytime/) | Stopped at the short-story control | Five readers solved 46–58 of 64 nearby pairs. Even Dense solved zero with a short story in between. The test stopped before evaluating distant attention. |
 | [00496-subword-replay](./00496-subword-replay/) | Prediction ranking missed | One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives. |
 | [00497-subword-edgefill](./00497-subword-edgefill/) | Negative. Repetition changed which details survived | No frozen three-passage arrangement passed both gates. Repeating a passage favored its own repeats at a cost elsewhere. The new open shard confirmed the tradeoff. |
-| [00498-subword-fidelity](./00498-subword-fidelity/) | Planned | Does matching the attention head predict imitation better than next-word quality? |
+| [00498-subword-fidelity](./00498-subword-fidelity/) | Imitation passed, prediction missed | F498 on 262,144 targets confirmed an imitation advantage of three pairs [3, 3]. Validation loss using 16 other rows ranked all ten pairs correctly on actual cost. All five replacements met the practical margins. |
 | [00499-recsa-swap](./00499-recsa-swap/) | Planned | Can original dense positions and correcting summary weights rescue RecSA as a direct replacement? |
 | [00500-recsa-linebreak](./00500-recsa-linebreak/) | Short control failed again | Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test. |
 | [00501-subword-edgepractice](./00501-subword-edgepractice/) | Planned | One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates. |

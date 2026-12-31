@@ -195,3 +195,5 @@ includes stable IDs with trainable embeddings.
 * [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · Four exact local layers beat Dense by .02452 bits at 4K. They solved 66 intact pairs at 16K against 63 for the tree. All original questions fit in local reach.
 
 * [F497](llm-fundamentals/00497-subword-edgefill/README.md) · No frozen three-passage arrangement passed both gates. Repeating a passage favored its own repeats at a cost elsewhere. The new open shard confirmed the tradeoff.
+
+* [F498](llm-fundamentals/00498-subword-fidelity/README.md) · F498 on 262,144 targets confirmed an imitation advantage of three pairs [3, 3]. Validation loss using 16 other rows ranked all ten pairs correctly on actual cost. All five replacements met the practical margins.
