@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00533 · The trained parent reached 235/384 correct groups among eight versus 210 for means. Raw reader wins rose from 95 to 98, +8 on early introductions and −5 on later ones. Key gave 104 versus 107. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00532 · Following event words reached 312/384 correct groups and selected 150. Asking the original question directly selected 156, wide search 151 and extra random leaves 153 at 280 vector scores. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

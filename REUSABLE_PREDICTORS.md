@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F536](llm-fundamentals/00536-recsa-reciprocal/README.md) · Does learning from sets where all candidates are legitimate sources teach a joint scorer to use the question?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F533](llm-fundamentals/00533-recsa-branchread/README.md) · F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5.
+[F532](llm-fundamentals/00532-recsa-follow/README.md) · Following the best matches by time or word overlap did not beat a wide tree. Event reached 312/384 groups but selected 150 versus 156 using the question directly.
 
-Keep the matched introduction test for any improved selector. A larger pool of reachable groups by itself left later recall worse.
+Keep a direct query control and match posting cost. Test association on separated pieces of evidence and improve the final selector before adding more proposals.
 
 Open work in `/tmp/recsa-1230`
 
-[F531](llm-fundamentals/00531-recsa-stream/README.md) · [F532](llm-fundamentals/00532-recsa-follow/README.md) · [F534](llm-fundamentals/00534-recsa-words/README.md)
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md)
+[F531](llm-fundamentals/00531-recsa-stream/README.md) · [F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md)
+[F536](llm-fundamentals/00536-recsa-reciprocal/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

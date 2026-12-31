@@ -852,3 +852,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F529](00529-recsa-branch/README.md) Keep every leaf fixed and supervise which parent contains the source at each tree level. Exchange sibling messages to test their role.
 
 [F533](00533-recsa-branchread/README.md) Test learned summaries on matched introduction positions and carry the actual read through both edits. Distinguish reach, selection and use.
+
+[F532](00532-recsa-follow/README.md) Spend half on a content tree and use the remaining scores for event-word postings or neighbors. Compare with direct and displaced lookups.

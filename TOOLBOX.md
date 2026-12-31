@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F533] confirmed the learned parent’s shortlist gain on different stories, 235/384 against 210. First hits rose by four and raw reader wins by three. Early gained eight wins while Later lost five. Adding the stored scalar gave 104 wins versus 107 for means.
 
-[F532] will test whether the distinctive words or time neighbors of a match guide a second lookup better than direct search.
+[F532] found 312/384 groups with event links versus 267 with displaced links. Only 150 won the final comparison versus 147 for displaced links and 156 for direct question terms.
 
 [F530] found that a local comparison kept 279 of 294 same-prefix Conflict wins against 218 with Learned and 263 with the same number of exchanged permissions. It retained 78/82 useful distant wins. Exact copies are an unusually favorable case for declining ties.
 
