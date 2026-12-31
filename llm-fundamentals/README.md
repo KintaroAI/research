@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 481 experiments listed. [F00474](00474-subword-keychain/README.md). Chained ridge maps raised the oldest top-eight coverage from 1 to 325 of 1,536, but cut newest coverage from 503 to 41. In a bank containing only oldest records, coverage fell from 117 to 92. Orthogonal maps also failed balance.
+**State (2026-12-30)** · 481 experiments listed. [F00479](00479-subword-budgetpost/README.md). At 65,536 records 512 posting visits and rescoring got 402 top-eight hits versus 408 exhaustive. At 524,288 it fell to 136 versus 221. Four times the cap got 224 but lost 19 individual hits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -653,7 +653,7 @@ pip install torch numpy
 | [00476-subword-tagtest](./00476-subword-tagtest/) | Planned | Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target? |
 | [00477-subword-edgewidth](./00477-subword-edgewidth/) | Planned | Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit. |
 | [00478-subword-lexbank](./00478-subword-lexbank/) | Planned | Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search? |
-| [00479-subword-budgetpost](./00479-subword-budgetpost/) | Planned | Can a logarithmic budget retain 90% of exhaustive hits at 65536 with eight immutable tags per record? |
+| [00479-subword-budgetpost](./00479-subword-budgetpost/) | Budget passed, larger scale failed | Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221. |
 | [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

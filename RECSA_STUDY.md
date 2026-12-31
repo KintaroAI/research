@@ -149,3 +149,5 @@ includes stable IDs with trainable embeddings.
 * [F454](llm-fundamentals/00454-recsa-varied/README.md) · Mixing half intact and half interrupted examples recovered 11–16 intact pairs versus all interruptions. Every arm solved at most one interruption in 128 at 4K and zero at 16K.
 
 * [F474](llm-fundamentals/00474-subword-keychain/README.md) · Mapping new queries to older keys raised the oldest coverage from 1 to 325 of 1,536 but reduced the newest from 503 to 41. Neither chain balanced six dates.
+
+* [F479](llm-fundamentals/00479-subword-budgetpost/README.md) · Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221.

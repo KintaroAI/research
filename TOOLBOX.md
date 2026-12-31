@@ -2299,7 +2299,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F479] will keep eight rare IDs and examine their coverage at four archive sizes with bounded posting visits.
+[F479] searched the shortest lists first and rescored eight tags per reached record. A 512-visit cap got 402 correct top-eight lists versus 408 exhaustive at 65,536. At 524,288 that rule managed 136 versus 221. Full itself fell from 67.1% to 14.4%.
 
 [F476] will confirm compact subword addresses on 3,072 different stories and measure the cost when no source exists.
 

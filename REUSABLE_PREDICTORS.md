@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F474](llm-fundamentals/00474-subword-keychain/README.md) · Mapping new queries to older keys raised the oldest coverage from 1 to 325 of 1,536 but reduced the newest from 503 to 41. Neither chain balanced six dates.
+[F479](llm-fundamentals/00479-subword-budgetpost/README.md) · Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221.
 
-Use separate stable addresses when shared vocabulary is available. F476 checks whether eight rare IDs transfer to new questions and what happens when the right record is absent.
+Test whether an index of pairs can recover the lost coverage at 524,288 with the same visit allowance. Measure the additional memory.
 
 Open work in `/tmp/recsa-1230`
 
 [F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F476](llm-fundamentals/00476-subword-tagtest/README.md)
-[F477](llm-fundamentals/00477-subword-edgewidth/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F479](llm-fundamentals/00479-subword-budgetpost/README.md)
-[F480](llm-fundamentals/00480-recsa-layerwise/README.md)
+[F477](llm-fundamentals/00477-subword-edgewidth/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

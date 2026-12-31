@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00474 · Chained ridge maps raised the oldest top-eight coverage from 1 to 325 of 1,536, but cut newest coverage from 503 to 41. In a bank containing only oldest records, coverage fell from 117 to 92. Orthogonal maps also failed balance. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00479 · At 65,536 records 512 posting visits and rescoring got 402 top-eight hits versus 408 exhaustive. At 524,288 it fell to 136 versus 221. Four times the cap got 224 but lost 19 individual hits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -740,6 +740,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F454](00454-recsa-varied/README.md) Pair each story with both possible layouts across complementary schedules. Count correct branch openings separately from successful answers.
 
 [F474](00474-subword-keychain/README.md) Compare chained and direct alignment on paired fragments without rebuilding. Check indirect retrieval within dates as well as between them.
+
+[F479](00479-subword-budgetpost/README.md) Separate correct passages skipped by the posting budget from those outranked by distractors. Charge the subsequent tag reads.
 
 ## Build & Test Commands
 
