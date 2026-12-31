@@ -1,19 +1,5 @@
 [
   {
-    "id": "recsa-nested",
-    "track": "integration",
-    "title": "Does retrieval still help when the baseline can select a shorter local context after interruption?",
-    "hypothesis": "Test two nested Bayesian decisions, protecting a strong local-only baseline while refreshing trust for each new read.",
-    "test": "Use F554 forecast prices to compare local horizons with one retrieved report. Permit the memory branch to reset trust, and protect local reading.",
-    "prerequisite": "Reproduce previous mixtures and verify causal, sequence and threshold controls.",
-    "stop": "Require .020 interrupted and .010 specific value with .005 local safety and matched controls.",
-    "cost": "CPU-only paired mixtures and validation on F554.",
-    "evidence": [
-      "F543",
-      "F554"
-    ]
-  },
-  {
     "id": "recsa-blendlist",
     "track": "integration",
     "title": "Does a mixed set of sixteen lead to more source hits and better Shared forecasts?",

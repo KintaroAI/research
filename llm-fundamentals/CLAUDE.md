@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00554 · Four reads and a local fallback saved .09405 bits after interruption, yet a shorter local-only context saved .13806. The fallback cost .00781 on intact text, exceeding .005. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00556 · Nested saved .08576 bits per interrupted ID over a reader choosing 96 or 512 local, .03893 over a stronger short control. Primary passed, secondary intact cost .00595 missed .005. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

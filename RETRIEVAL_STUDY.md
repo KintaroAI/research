@@ -185,3 +185,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F551](llm-fundamentals/00551-recsa-finalists/README.md) · Found improved Shared by .003801 [.002766, .004900] balanced bits on the tree and .001311 [.000554, .002298] with Rare. Pointer improved on both.
 
 * [F554](llm-fundamentals/00554-recsa-reconnect/README.md) · Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed.
+
+* [F556](llm-fundamentals/00556-recsa-nested/README.md) · Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact.

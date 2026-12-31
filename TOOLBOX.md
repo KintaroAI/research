@@ -2782,7 +2782,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F556] will test two nested Bayesian decisions, protecting a strong local-only baseline while refreshing trust for each new read.
+[F556] saved .03893 bits per interrupted ID over replacing the retrieval view by 32 local IDs. Carrying confidence across address changes lost .04933.
 
 [F554] found a local 96-ID prompt beat the long fallback and retrieval combination after interruption. The carried mix saved .09405 versus Local512 but lost .00781 intact.
 

@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F556](llm-fundamentals/00556-recsa-nested/README.md) · Does retrieval still help when the baseline can select a shorter local context after interruption?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F554](llm-fundamentals/00554-recsa-reconnect/README.md) · Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed.
+[F556](llm-fundamentals/00556-recsa-nested/README.md) · Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact.
 
-Test a prior that protects both local-only alternatives. Compare carrying and resetting trust across successive memory reads.
+Confirm a conservative prior against the strongest short-context baseline on new stories.
 
 Open work in `/tmp/recsa-1230`
 

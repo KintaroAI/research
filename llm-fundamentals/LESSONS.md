@@ -894,3 +894,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F551](00551-recsa-finalists/README.md) Compare the words actually predicted by reranked passages with the frozen readers. Separate gains on newly available records from score changes on the same ones.
 
 [F554](00554-recsa-reconnect/README.md) Compare retrieval with a strong short-context baseline. Use separate odds for how far back to look locally and whether to open an older passage.
+
+[F556](00556-recsa-nested/README.md) Protect a capable short-context baseline separately. Reset local evidence when the chosen address changes while carrying trust in the policy.
