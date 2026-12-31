@@ -2277,6 +2277,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F457] will test saved, rebuilt, frozen and lexical indexes across six generations on the same records.
+
 [F442] will compare two permanent practice snapshots with rotating writers over three changes from F411. Include the first and latest alone.
 
 [F437] confirmed both probability blends on 1,536 different stories with old thresholds. Updating weights kept 100.07–102.49% and capped excess costs at two bits per question, yet slightly hurt over eight in ten missing cases. Strict missed one retention bound.
@@ -4810,7 +4812,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1100 numbered reports**. The 555 recent records include replications,
+As of 2026-12-30 the toolbox links all **1101 numbered reports**. The 556 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4818,7 +4820,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 457 | [F22]–[F456] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 458 | [F22]–[F457] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5441,6 +5443,7 @@ Run `./research check` after editing.
 [F454]: llm-fundamentals/00454-recsa-varied/README.md
 [F455]: llm-fundamentals/00455-subword-runfair/README.md
 [F456]: llm-fundamentals/00456-recsa-append/README.md
+[F457]: llm-fundamentals/00457-subword-reindex/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

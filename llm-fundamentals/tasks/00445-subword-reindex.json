@@ -1,0 +1,69 @@
+{
+  "id": "subword-reindex",
+  "plan": "llm-fundamentals/tasks/00445-subword-reindex.md",
+  "plan_sha256": "341abbe14531936665eb97e38a428e6c84479818b687a190d749f0c7b78df13d",
+  "setup": "Freeze F442's six dates on F437's 1,536 paired questions. Rotate date assignments, compare saved, refreshed, frozen learned and lexical indexes with true, wrong and literal reads.",
+  "claim": "Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "checkpoints",
+      "op": "==",
+      "limit": 0,
+      "min_count": 15,
+      "reason": "Pin the complete G0 to G5 paths, old packets and frozen conditions."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Verify F437 records, addresses and all balanced rotations."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "read",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require current reads above 85% exact, .10 bits saved over Recent, .20 over displaced."
+    },
+    {
+      "metric": "errors",
+      "group": "rank",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Current learned and lexical routes must offer 10% and 40% with displacement below 5%."
+    },
+    {
+      "metric": "errors",
+      "group": "prices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Recreate original F258 prices and check causal ordering, independent queries and cache identity."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "records",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check full ranking, posting ties, observed selection, coverage and exact recovery."
+    },
+    {
+      "metric": "errors",
+      "group": "tradeoffs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test cutoff direction, Soft, work counts and all verdict boundaries."
+    }
+  ]
+}
