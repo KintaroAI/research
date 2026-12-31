@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-pairstop",
+    "track": "integration",
+    "title": "Can compact pair search preserve every Half decision with fewer probes and fewer bytes?",
+    "hypothesis": "Stop after all ties at the final useful weight, and pack F571 postings. Require identical ordered visits, finalists and decisions while counting bytes and probes.",
+    "test": "Rebuild F571 pair dictionaries in compressed rows with exact descending-weight early stopping.",
+    "prerequisite": "Require F571 verified and audited. Check exact lookup, rotated requests and CPU replay.",
+    "stop": "Both needs exact choices, at most 65% pair bytes and 70% column comparisons, and no more logical pair traffic.",
+    "cost": "CPU replay and native lookup measurements, no training.",
+    "evidence": [
+      "F481",
+      "F561",
+      "F571"
+    ]
+  },
+  {
     "id": "recsa-damped",
     "track": "integration",
     "title": "Can a smaller contribution preserve useful value-selected reads without excess intact cost?",

@@ -1,0 +1,61 @@
+{
+  "id": "recsa-pairstop",
+  "plan": "llm-fundamentals/tasks/00566-recsa-pairstop.md",
+  "plan_sha256": "20869ad24abeb5ded565d2505583164c1452890678c80aad1d043d8c902c773d",
+  "setup": "Rebuild F571 pair dictionaries in compressed rows with exact descending-weight early stopping.",
+  "claim": "Can compact pair search preserve every Half decision with fewer probes and fewer bytes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Pin F571 and upstream histories."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Check source identities and question order."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Reproduce original pair requests, visits and downstream choices in both cohorts and banks."
+    },
+    {
+      "metric": "errors",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Require changed visits after rotating pair requests."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check synthetic ties, misses, repeats, bounds and packed lengths."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify counters, byte model, timing and decision thresholds."
+    }
+  ]
+}

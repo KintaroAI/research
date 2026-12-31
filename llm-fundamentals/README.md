@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 578 experiments listed. [F00566](00566-recsa-spread/README.md). At 98,304 records, Fair16 spread the same mean 65.41 visits over twice as many clues. It reached 1,517 sources versus 1,870 for Sample and gave up .001397 balanced bits. Both cohorts declined.
+**State (2026-12-31)** · 579 experiments listed. [F00566](00566-recsa-spread/README.md). At 98,304 records, Fair16 spread the same mean 65.41 visits over twice as many clues. It reached 1,517 sources versus 1,870 for Sample and gave up .001397 balanced bits. Both cohorts declined.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -752,6 +752,7 @@ pip install torch numpy
 | [00575-recsa-defer](./00575-recsa-defer/) | Planned | Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value? |
 | [00576-recsa-secondvalue](./00576-recsa-secondvalue/) | Planned | Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost? |
 | [00577-recsa-damped](./00577-recsa-damped/) | Planned | Can a smaller contribution preserve useful value-selected reads without excess intact cost? |
+| [00578-recsa-pairstop](./00578-recsa-pairstop/) | Planned | Can compact pair search preserve every Half decision with fewer probes and fewer bytes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

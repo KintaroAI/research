@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F578](llm-fundamentals/00578-recsa-pairstop/README.md) · Can compact pair search preserve every Half decision with fewer probes and fewer bytes?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F566](llm-fundamentals/00566-recsa-spread/README.md) · With the same visits, doubling the clues lost 142 reader pairs and .001397 [.000880, .001906] balanced bits. AllFair16 saved .022116 at 108.12 visits versus .021302 at 65.41 for Sample.
 
