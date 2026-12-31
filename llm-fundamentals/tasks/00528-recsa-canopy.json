@@ -1,0 +1,61 @@
+{
+  "id": "recsa-canopy",
+  "plan": "llm-fundamentals/tasks/00528-recsa-canopy.md",
+  "plan_sha256": "c927715715912c58e482aeb66a2a25d11342cf1185b4ad4a488ed3c95d4c5717",
+  "setup": "Correct F538 internal summaries by a shared network. Compare each mean independently with recursive propagation using F257 for learning.",
+  "claim": "Can corrected parent vectors improve first hits on 49,152-record trees at a fixed search width?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F257, F370, F441, F478 and F538."
+    },
+    {
+      "metric": "errors",
+      "group": "separation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 55296,
+      "reason": "Training windows and validation do not overlap F478."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Reproduce every Wide Fold shortlist and cost."
+    },
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 66,
+      "reason": "Check memberships, protected leaves, update and weight checks."
+    },
+    {
+      "metric": "errors",
+      "group": "algebra",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Reproduce means, preserve child symmetry and damage test."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Budget and paired test boundaries."
+    }
+  ]
+}

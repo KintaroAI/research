@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-canopy",
+    "track": "integration",
+    "title": "Can corrected parent vectors improve first hits on 49,152-record trees at a fixed search width?",
+    "hypothesis": "Compare correcting internal means with propagating corrections up the tree, measuring equal cost and narrower search on 49,152 records.",
+    "test": "Correct F538 internal summaries by a shared network. Compare each mean independently with recursive propagation using F257 for learning.",
+    "prerequisite": "Bind banks and pilot geometry, preserve every Wide list, check training and separation.",
+    "stop": "Stop if unstable. Require 60 gains in reach and 30 in first choice with positive lower bounds at beam 64.",
+    "cost": "Paired 8192-step training and 14-level inference plus control and independent scoring.",
+    "evidence": [
+      "F529",
+      "F533",
+      "F538"
+    ]
+  },
+  {
     "id": "recsa-visible",
     "track": "integration",
     "title": "Can likelihood select a better address than cosine and a matched wrong question, including real reader gains?",
