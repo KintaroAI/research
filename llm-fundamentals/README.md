@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 549 experiments listed. [F00544](00544-recsa-pointer/README.md). A 65,923-parameter copy head kept 68.83% of Utility gains on RareKeys in one original reader pass. Balanced benefit .01473 bits vs .00199 with uniform copy. Missing harm still affected 2,160/3,072.
+**State (2026-12-31)** · 549 experiments listed. [F00545](00545-recsa-interaction/README.md). An inserted source among strong negatives trained a weak comparator. Rare first hits collapsed to 2/3,072. On the same 16 tree candidates cosine raised first hits 745 to 907 and word features alone to 943.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -719,7 +719,7 @@ pip install torch numpy
 | [00542-recsa-calibration](./00542-recsa-calibration/) | Negative on prediction. Budget and protection passed | Changing search moved fixed admissions from 54.05% to 96.92%. A past-only median cut RareKeys admissions to 52.64% and halved harms, retaining 67.64% of savings. Cosine kept 79.00%. |
 | [00543-recsa-continuous](./00543-recsa-continuous/) | Planned | Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons? |
 | [00544-recsa-pointer](./00544-recsa-pointer/) | One-pass pointer passed | One pass plus a pointer saved .02312 present and .00633 missing. Counting words saved .00312 and .00086. Most individual continuations still lost probability. |
-| [00545-recsa-interaction](./00545-recsa-interaction/) | Planned | Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets? |
+| [00545-recsa-interaction](./00545-recsa-interaction/) | Forced-source training failed | Combining word and key features failed with only 2/3,072 first hits on Rare. On the tree simple cosine found 907 versus 745 for sums. |
 | [00546-recsa-sharedprice](./00546-recsa-sharedprice/) | Planned | Can sharing the forward pass preserve forecast quality, protect missing trials and improve both reader and end-to-end time? |
 | [00547-recsa-unitkey](./00547-recsa-unitkey/) | Planned | Does normalizing the final record key at write time improve both address and prediction at the same work? |
 | [00548-recsa-admitted](./00548-recsa-admitted/) | Planned | Does removing artificial target insertion rescue the combined scorer, and does it beat cosine on unchanged finalists? |

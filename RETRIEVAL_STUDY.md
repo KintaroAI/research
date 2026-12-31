@@ -165,3 +165,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F542](llm-fundamentals/00542-recsa-calibration/README.md) · Changing search moved fixed admissions from 54.05% to 96.92%. A past-only median cut RareKeys admissions to 52.64% and halved harms, retaining 67.64% of savings. Cosine kept 79.00%.
 
 * [F544](llm-fundamentals/00544-recsa-pointer/README.md) · One pass plus a pointer saved .02312 present and .00633 missing. Counting words saved .00312 and .00086. Most individual continuations still lost probability.
+
+* [F545](llm-fundamentals/00545-recsa-interaction/README.md) · Combining word and key features failed with only 2/3,072 first hits on Rare. On the tree simple cosine found 907 versus 745 for sums.

@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F544](llm-fundamentals/00544-recsa-pointer/README.md) · One pass plus a pointer saved .02312 present and .00633 missing. Counting words saved .00312 and .00086. Most individual continuations still lost probability.
+[F545](llm-fundamentals/00545-recsa-interaction/README.md) · Combining word and key features failed with only 2/3,072 first hits on Rare. On the tree simple cosine found 907 versus 745 for sums.
 
-Measure shared scoring against Pointer. Check whether better finalist selection improves the realized forecast.
+Test normalizing each final key once and replace forced training positives by real search results.
 
 Open work in `/tmp/recsa-1230`
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F545](llm-fundamentals/00545-recsa-interaction/README.md)
-[F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · [F547](llm-fundamentals/00547-recsa-unitkey/README.md) · [F548](llm-fundamentals/00548-recsa-admitted/README.md)
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F546](llm-fundamentals/00546-recsa-sharedprice/README.md)
+[F547](llm-fundamentals/00547-recsa-unitkey/README.md) · [F548](llm-fundamentals/00548-recsa-admitted/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

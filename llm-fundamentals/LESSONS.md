@@ -874,3 +874,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F542](00542-recsa-calibration/README.md) Measure shifts in score thresholds and which queries earn calls separately. Compare search on matched questions and preserve complete histories in uncertainty estimates.
 
 [F544](00544-recsa-pointer/README.md) Mix Recent with attention over two old records. Compare uniform copy and wrong pairs, charge the projections, and split results by whether the word is available.
+
+[F545](00545-recsa-interaction/README.md) Check how often inserted true examples have the lowest similarity before fitting. Compare against cosine with identical candidates and literal proposals.

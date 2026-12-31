@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F547] will keep the reached memories fixed and reprice them with normalized or displaced folded keys, then evaluate actual predictions.
 
-[F545] will train candidate comparisons combining exact terms with frozen key scores, then transfer across two original proposal sets.
+[F545] found a failure after forcing the true source into each training set. Combine chose 2/3,072 first on Rare. Simple cosine on 16 tree candidates gave 907 versus 745 with summed keys.
 
 [F543] will test the protected content tree and a full scan at every position of continuous passages, with and without an earlier source.
 
