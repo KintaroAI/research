@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00530 · A nearby comparison kept 279/294 original intact wins on misleading duplicates versus 218 for the learned caller and 263 on exchanged permissions. Guard retained 78/82 distant wins and 30/31 both-first. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00528 · The stored score lifted Hard full-scan reader wins from 105 to 119/384, all 14 net gains on early introductions. Correct addresses rose by 23 early but fell by two later, failing the later requirement. A common bank of true mentions fell from 149 identities to 136. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

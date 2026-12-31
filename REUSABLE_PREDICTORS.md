@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F530](llm-fundamentals/00530-recsa-decoy/README.md) · Changing only a copied name made Learned lose 76 correct pairs. A stronger local match blocked all direct copies, cutting this loss to three while giving up four of 82 distant wins.
+[F528](llm-fundamentals/00528-recsa-openings/README.md) · The stored score raised reader wins by 14, all on early introductions. Later hits fell by two, and retrieval missed its registered floor.
 
-Measure natural harm and retrieval usefulness at each real prefix, using the same caller and nearby guard. Keep a matched refusal control and inspect names with no matching remote spelling.
+Test single earlier mentions of nouns, verbs and adjectives, reserving unseen locator targets. Establish that the reader can benefit when given the right memory, then measure natural next-word probabilities and harm on absent sources.
 
 Open work in `/tmp/recsa-1230`
 
-[F528](llm-fundamentals/00528-recsa-openings/README.md) · [F529](llm-fundamentals/00529-recsa-branch/README.md) · [F531](llm-fundamentals/00531-recsa-stream/README.md)
-[F532](llm-fundamentals/00532-recsa-follow/README.md) · [F533](llm-fundamentals/00533-recsa-branchread/README.md)
+[F529](llm-fundamentals/00529-recsa-branch/README.md) · [F531](llm-fundamentals/00531-recsa-stream/README.md) · [F532](llm-fundamentals/00532-recsa-follow/README.md)
+[F533](llm-fundamentals/00533-recsa-branchread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

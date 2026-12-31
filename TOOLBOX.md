@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F529] will replace the average parent vector with two shared learned mergers, retaining the search budget and all leaves.
 
-[F528] will test a stored passage preference on matched pairs of early and later name introductions in new stories, including actual predictions.
+[F528] raised interrupted reader wins from 105 to 119/384 with the stored passage score. All 14 net gains came from early introductions. Retrieval failed the later floor. Among 384 true sources the score reduced correct identities from 149 to 136.
 
 [F526] retained 21 of 24 net tree gains with a stored scalar. Hard Group reached 147/384, full scan 192. Scalar alone scored 57 on full banks and 350/384 target cues were near paragraph breaks.
 

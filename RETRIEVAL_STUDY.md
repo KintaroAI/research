@@ -137,3 +137,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F527](llm-fundamentals/00527-recsa-assignment/README.md) · Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain.
 
 * [F530](llm-fundamentals/00530-recsa-decoy/README.md) · Changing only a copied name made Learned lose 76 correct pairs. A stronger local match blocked all direct copies, cutting this loss to three while giving up four of 82 distant wins.
+
+* [F528](llm-fundamentals/00528-recsa-openings/README.md) · The stored score raised reader wins by 14, all on early introductions. Later hits fell by two, and retrieval missed its registered floor.
