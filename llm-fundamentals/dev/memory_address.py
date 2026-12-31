@@ -35,7 +35,9 @@ def targets(r,role):
 class Sources:
     def __init__(self,reader,rows,role):
         self.texts=sorted({r[role] for r in rows})
-        self.v=Vocabulary(reader,self.texts)
+        # Exactly the F594 table of frozen input embeddings. One score
+        # per word. No cross-record normalization or attention.
+        self.v=Vocabulary(reader,[r[k] for r in rows for k in ("left","right")])
         self.ids=self.v.encode(self.texts)
         mapping={x:i for i,x in enumerate(self.texts)}
         self.refs=torch.tensor([mapping[r[role]] for r in rows],device="cuda")
