@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 589 experiments listed. [F00583](00583-recsa-paircost/README.md). Half took 131.63 ms for 128 trials, 1.17% longer than Sample and 30.99% less than Wide. It preserved the F571 gain. Packing saved 7.88 MB per bank but missed the 2% total speed target.
+**State (2026-12-31)** · 589 experiments listed. [F00586](00586-recsa-period/README.md). Detect retained 85.82% at 20.26% of intact calls. Adding 32 costs retained 82.31%, compared with 70.41% for a single peak. The lower bound on 80% retention remained open.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -760,7 +760,7 @@ pip install torch numpy
 | [00583-recsa-paircost](./00583-recsa-paircost/) | Pair lookup through the final forecast | Half reproduced every F571 selection at 1.012 times Sample, 0.690 times Wide and 8.84 times Recent. A 10.8% pair lookup saving became 0.48% end to end. |
 | [00584-recsa-transfergate](./00584-recsa-transfergate/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
 | [00585-recsa-changeclock](./00585-recsa-changeclock/) | Planned | Does the frozen detector save total time on Intact and avoid regression on Interrupted? |
-| [00586-recsa-period](./00586-recsa-period/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
+| [00586-recsa-period](./00586-recsa-period/) | Clean sentence returns retained most passage value with uncertainty at the 80% floor | After full stops Detect kept 85.82% at 1,159 of 5,721 intact calls. Total kept 82.31%, Peak 70.41%. Detect missed the 80% lower bound by .000157 bits per token. |
 | [00587-recsa-bucket](./00587-recsa-bucket/) | Planned | Can an eight-call token bucket retain 80% of Original net savings with one quarter of all permissions at every prefix? |
 | [00588-recsa-wholejoin](./00588-recsa-wholejoin/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
 

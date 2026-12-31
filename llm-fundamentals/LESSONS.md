@@ -956,3 +956,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F577](00577-recsa-damped/README.md) Test a fixed contribution against equally weighted shifted offsets and the original full opening on different documents. Keep original lookup device and launch shape when small numerical changes can redirect search.
 
 [F583](00583-recsa-paircost/README.md) Time live tag extraction, full lexical rescoring, interleaving, contender encoding and both reads. Charge time relative to a no-memory prediction.
+
+[F586](00586-recsa-period/README.md) Use full stops on both histories to test whether a local surprise alarm depends on broken words. Include the sum as well as the maximum over recent costs.

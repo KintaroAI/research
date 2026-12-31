@@ -2282,3 +2282,8 @@ confirmed a structural limit of likelihood updates. With fixed single-passage fo
 
 **31 December 2026.** [F582](llm-fundamentals/00582-recsa-changeprice/README.md)
 found that a threshold on the largest recent local surprise retained 82.15% of Original at 20.37% of the intact calls. The learned rule kept 82.98% at 19.98%. The difference included zero and neither cleared the required 80% lower bound.
+
+## Use cumulative surprise as a simple control on sentence returns
+
+**31 December 2026.** [F586](llm-fundamentals/00586-recsa-period/README.md)
+found that adding up 32 recent prediction costs retained 82.31% of Original’s source benefit after full stops. The learned rule kept 85.82%, with no clear advantage over the sum. The largest individual surprise retained 70.41%. Keep the sum as a control across both kinds of cut.

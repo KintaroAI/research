@@ -353,3 +353,5 @@ both local baselines on separate evaluation stories.
 * [F577](llm-fundamentals/00577-recsa-damped/README.md) · Two-thirds protected Value saved .02546 bits per interrupted subword and cost .00016 intact. It retained 109.1% of the source advantage of protected Full at 26.89% of the exact reopening cache.
 
 * [F583](llm-fundamentals/00583-recsa-paircost/README.md) · Half reproduced every F571 selection at 1.012 times Sample, 0.690 times Wide and 8.84 times Recent. A 10.8% pair lookup saving became 0.48% end to end.
+
+* [F586](llm-fundamentals/00586-recsa-period/README.md) · After full stops Detect kept 85.82% at 1,159 of 5,721 intact calls. Total kept 82.31%, Peak 70.41%. Detect missed the 80% lower bound by .000157 bits per token.

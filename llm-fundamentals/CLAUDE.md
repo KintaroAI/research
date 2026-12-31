@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00583 · Half took 131.63 ms for 128 trials, 1.17% longer than Sample and 30.99% less than Wide. It preserved the F571 gain. Packing saved 7.88 MB per bank but missed the 2% total speed target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00586 · Detect retained 85.82% at 20.26% of intact calls. Adding 32 costs retained 82.31%, compared with 70.41% for a single peak. The lower bound on 80% retention remained open. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -12,22 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F588](llm-fundamentals/00588-recsa-wholejoin/README.md) · Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?
-
-[F587](llm-fundamentals/00587-recsa-bucket/README.md) · Can an eight-call token bucket retain 80% of Original net savings with one quarter of all permissions at every prefix?
-
-[F586](llm-fundamentals/00586-recsa-period/README.md) · Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?
-
-[F585](llm-fundamentals/00585-recsa-changeclock/README.md) · Does the frozen detector save total time on Intact and avoid regression on Interrupted?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F583](llm-fundamentals/00583-recsa-paircost/README.md) · Half reproduced every F571 selection at 1.012 times Sample, 0.690 times Wide and 8.84 times Recent. A 10.8% pair lookup saving became 0.48% end to end.
+[F586](llm-fundamentals/00586-recsa-period/README.md) · After full stops Detect kept 85.82% at 1,159 of 5,721 intact calls. Total kept 82.31%, Peak 70.41%. Detect missed the 80% lower bound by .000157 bits per token.
 
-Keep the compact pair representation for its storage savings. Test whether selective reading cuts total time while preserving gains against Recent and controlling harm when a source is missing.
+Compare the sum of recent surprise with Detect on matched clean and arbitrary returns. Retest the 80% lower bound on a larger panel and check live cost.
 
 Open work in `/tmp/recsa-1230`
 
-[F584](llm-fundamentals/00584-recsa-transfergate/README.md)
+[F584](llm-fundamentals/00584-recsa-transfergate/README.md) · [F585](llm-fundamentals/00585-recsa-changeclock/README.md) · [F587](llm-fundamentals/00587-recsa-bucket/README.md)
+[F588](llm-fundamentals/00588-recsa-wholejoin/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
