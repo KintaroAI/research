@@ -67,6 +67,11 @@ def apply(rows,inputs,weights,words,arm):
     for row,path,marginal,x in zip(rows,p.tolist(),choices,words,strict=True):
         j = winner(marginal)
         row["arms"][arm] = dict(p=path,y=marginal,words=x,answer=None if j is None else x[j])
+    # Keep full attention maps on a fixed subset for the interactive report.
+    if rows[0]["panel"]<8 and arm in ("zero","positive","soft_positive","shifted","initial_positive","reverse"):
+        for row,matrix in zip(rows,r.tolist(),strict=True):
+            if row["panel"]<8:
+                row["arms"][arm]["attention"] = matrix
     # Access the correct first index only after all deployed decisions.
     first = [truth(row)[0] for row in rows]
     selected = r[torch.arange(len(r),device=r.device),first]
