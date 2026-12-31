@@ -1,0 +1,53 @@
+{
+  "id": "recsa-lookback",
+  "plan": "llm-fundamentals/tasks/00551-recsa-lookback.md",
+  "plan_sha256": "fa5a48bf3a3fd6982855b8ac84e53df6bd41961dddadd4ac08fef94b5758ff36",
+  "setup": "Test for a recent advantage of longer over shorter local text before issuing any distant lookup at F558 block boundaries.",
+  "claim": "Can local evidence save half of the intact reads and still retain 85 percent of the interrupted gain?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check F558 forecast and source bindings."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "capability",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check supplied versus shifted F558 pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check first visible block scores, suffix perturbations and reference prices."
+    },
+    {
+      "metric": "errors",
+      "group": "skip",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check matched rotation and unobserved current outcomes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check mixture endpoints, two limits, sign and verdicts."
+    }
+  ]
+}

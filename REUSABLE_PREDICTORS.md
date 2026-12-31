@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F563](llm-fundamentals/00563-recsa-lookback/README.md) · Can local evidence save half of the intact reads and still retain 85 percent of the interrupted gain?
+
 [F562](llm-fundamentals/00562-recsa-livepost/README.md) · Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
