@@ -1,0 +1,45 @@
+{
+  "id": "recsa-echo",
+  "plan": "llm-fundamentals/tasks/00557-recsa-echo.md",
+  "plan_sha256": "4db977a13a2308a87d781e90e2e28538e2efc49ce6b012459be5d4a3d60ca05e",
+  "setup": "Causal suffix indexing on uninterrupted open streams. Retain at most 16 candidates and maintain separate copy odds for four match lengths.",
+  "claim": "Does a previous continuation improve the same next-token forecasts at a bounded per-token and cumulative cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind F567 and match full original target sequences."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Confirm ages, future independence and caps."
+    },
+    {
+      "metric": "errors",
+      "group": "forecast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check planted cases and posterior normalization."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Bound checks and signed thresholds, intervals and prices."
+    }
+  ]
+}

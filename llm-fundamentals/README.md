@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 569 experiments listed. [F00564](00564-recsa-phase/README.md). Across 512-token streams, History saved .04802 on identical interrupted endings, .04701 specific to the retained source. It skipped 67.27% of intact ending coverage.
+**State (2026-12-31)** · 570 experiments listed. [F00564](00564-recsa-phase/README.md). Across 512-token streams, History saved .04802 on identical interrupted endings, .04701 specific to the retained source. It skipped 67.27% of intact ending coverage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -743,6 +743,7 @@ pip install torch numpy
 | [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
 | [00567-recsa-tape](./00567-recsa-tape/) | Planned | Can earlier passages improve predictions of unedited text at a tolerable local cost? |
 | [00568-recsa-spread](./00568-recsa-spread/) | Planned | Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions? |
+| [00569-recsa-echo](./00569-recsa-echo/) | Planned | Does a previous continuation improve the same next-token forecasts at a bounded per-token and cumulative cost? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

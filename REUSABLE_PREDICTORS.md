@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F569](llm-fundamentals/00569-recsa-echo/README.md) · Does a previous continuation improve the same next-token forecasts at a bounded per-token and cumulative cost?
+
 [F568](llm-fundamentals/00568-recsa-spread/README.md) · Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
