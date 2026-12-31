@@ -5778,7 +5778,7 @@ Run `./research check` after editing.
 [F565]: llm-fundamentals/00565-recsa-mixcost/README.md
 [F566]: llm-fundamentals/00566-recsa-spread/README.md
 [F567]: llm-fundamentals/00567-recsa-tape/README.md
-[F568]: llm-fundamentals/00568-recsa-spread/README.md
+[F568]: llm-fundamentals/00568-recsa-headcache/README.md
 [F569]: llm-fundamentals/00569-recsa-echo/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md

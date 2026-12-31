@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-headcache",
+    "track": "integration",
+    "title": "Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions?",
+    "hypothesis": "Vary which older positions each head retains at a constant number of slots.",
+    "test": "Allocate a compact reopening cache across heads and layers or by local value norm, with phase and association controls at the same F559 locations.",
+    "prerequisite": "Verify compact cache slices, opening support and supplied address controls.",
+    "stop": "Stop for unsupported span, cache mismatches or reader errors.",
+    "cost": "Frozen reader with four compact caches on GPU0 and CPU audit.",
+    "evidence": [
+      "F541",
+      "F543",
+      "F552",
+      "F559"
+    ]
+  },
+  {
     "id": "recsa-echo",
     "track": "integration",
     "title": "Does a previous continuation improve the same next-token forecasts at a bounded per-token and cumulative cost?",

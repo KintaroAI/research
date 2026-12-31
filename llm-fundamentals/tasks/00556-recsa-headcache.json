@@ -1,6 +1,6 @@
 {
-  "id": "recsa-spread",
-  "plan": "llm-fundamentals/tasks/00556-recsa-spread.md",
+  "id": "recsa-headcache",
+  "plan": "llm-fundamentals/tasks/00556-recsa-headcache.md",
   "plan_sha256": "292d2b543e6b9dde83b448eea17ea684e1b087143f918975d379998c581b2bb9",
   "setup": "Allocate a compact reopening cache across heads and layers or by local value norm, with phase and association controls at the same F559 locations.",
   "claim": "Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions?",
