@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F570](llm-fundamentals/00570-recsa-backoff/README.md) · Does the remembered phrase still help after adjusting basic frequencies?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F567](llm-fundamentals/00567-recsa-tape/README.md) · Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays.
+[F569](llm-fundamentals/00569-recsa-echo/README.md) · Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting.
 
-Test phrase continuation votes with online permission to ignore them. Compare to a short cache, damaged values and the reader alone.
+Compare continuation votes to rolling frequency and single-token transition models, including complete words without speaker labels.
 
 Open work in `/tmp/recsa-1230`
 
 [F565](llm-fundamentals/00565-recsa-mixcost/README.md) · [F566](llm-fundamentals/00566-recsa-spread/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md)
-[F569](llm-fundamentals/00569-recsa-echo/README.md)
+[F570](llm-fundamentals/00570-recsa-backoff/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

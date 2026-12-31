@@ -317,3 +317,5 @@ both local baselines on separate evaluation stories.
 * [F561](llm-fundamentals/00561-recsa-doublebank/README.md) · Mix saved .000693 [−.000348, .001735] over full lexical and .004547 [.003490, .005636] over the full tree. Uniform sampling recovered 51 of 92 pair hits lost to posting order and 31.8% of the predictive loss.
 
 * [F567](llm-fundamentals/00567-recsa-tape/README.md) · Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays.
+
+* [F569](llm-fundamentals/00569-recsa-echo/README.md) · Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting.

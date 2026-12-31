@@ -2792,7 +2792,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F570] will compare phrase votes with marginal and conditional frequency controls in both streams.
 
-[F569] will use the observed continuations of matching recent phrases with adaptive probability weights.
+[F569] found rolling continuation votes saved .00358 with 512 vs .00193 with 16,384 on TinyStories. On the plays, 16,384 saved 1.91156 relative to a weak TinyStories reader.
 
 [F567] found History slightly worse on 1,048,576 uninterrupted TinyStories tokens. The Shakespeare advantage nearly vanished against displaced memory.
 

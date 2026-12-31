@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 571 experiments listed. [F00567](00567-recsa-tape/README.md). History lost .000842 against Local on original TinyStories. It saved .003010 on Shakespeare, only .000299 over a displaced read. Safety and call limits held.
+**State (2026-12-31)** · 571 experiments listed. [F00569](00569-recsa-echo/README.md). Adaptive literal continuation saved .00358 with 512 vs .00193 with 16,384 on TinyStories. On the plays it saved 1.30190 vs 1.91156 against a very weak base.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -743,7 +743,7 @@ pip install torch numpy
 | [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
 | [00567-recsa-tape](./00567-recsa-tape/) | Uninterrupted text did not confirm the memory advantage | Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays. |
 | [00568-recsa-headcache](./00568-recsa-headcache/) | Planned | Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions? |
-| [00569-recsa-echo](./00569-recsa-echo/) | Planned | Does a previous continuation improve the same next-token forecasts at a bounded per-token and cumulative cost? |
+| [00569-recsa-echo](./00569-recsa-echo/) | Causal continuation votes helped both streams and preferred different horizons | Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting. |
 | [00570-recsa-backoff](./00570-recsa-backoff/) | Planned | Does the remembered phrase still help after adjusting basic frequencies? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

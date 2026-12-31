@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00567 · History lost .000842 against Local on original TinyStories. It saved .003010 on Shakespeare, only .000299 over a displaced read. Safety and call limits held. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00569 · Adaptive literal continuation saved .00358 with 512 vs .00193 with 16,384 on TinyStories. On the plays it saved 1.30190 vs 1.91156 against a very weak base. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
