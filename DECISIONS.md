@@ -2287,3 +2287,8 @@ found that a threshold on the largest recent local surprise retained 82.15% of O
 
 **31 December 2026.** [F586](llm-fundamentals/00586-recsa-period/README.md)
 found that adding up 32 recent prediction costs retained 82.31% of Original’s source benefit after full stops. The learned rule kept 85.82%, with no clear advantage over the sum. The largest individual surprise retained 70.41%. Keep the sum as a control across both kinds of cut.
+
+## Use two local surprise controls on returns
+
+**31 December 2026.** [F584](llm-fundamentals/00584-recsa-transfergate/README.md)
+met the 80% retention and 25% intact budget test with the learned trigger and also with a single peak or total surprise over the last 32 tokens. Compare with both before crediting a new detector.

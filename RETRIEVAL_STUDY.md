@@ -355,3 +355,5 @@ both local baselines on separate evaluation stories.
 * [F583](llm-fundamentals/00583-recsa-paircost/README.md) · Half reproduced every F571 selection at 1.012 times Sample, 0.690 times Wide and 8.84 times Recent. A 10.8% pair lookup saving became 0.48% end to end.
 
 * [F586](llm-fundamentals/00586-recsa-period/README.md) · After full stops Detect kept 85.82% at 1,159 of 5,721 intact calls. Total kept 82.31%, Peak 70.41%. Detect missed the 80% lower bound by .000157 bits per token.
+
+* [F584](llm-fundamentals/00584-recsa-transfergate/README.md) · Detect retained 89.06% at 20.19% of the original intact lookups on a different shard. Peak kept 87.31% and Total 88.14%.

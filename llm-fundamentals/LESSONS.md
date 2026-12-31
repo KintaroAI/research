@@ -958,3 +958,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F583](00583-recsa-paircost/README.md) Time live tag extraction, full lexical rescoring, interleaving, contender encoding and both reads. Charge time relative to a no-memory prediction.
 
 [F586](00586-recsa-period/README.md) Use full stops on both histories to test whether a local surprise alarm depends on broken words. Include the sum as well as the maximum over recent costs.
+
+[F584](00584-recsa-transfergate/README.md) Freeze the weights and threshold, shift to a second shard, score the first token back and subtract the gain with the source removed. Report the budget separately by workload.
