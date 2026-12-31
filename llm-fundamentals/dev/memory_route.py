@@ -32,8 +32,8 @@ def follow(hops,coeff):
     return y,p
 
 
-def fit(hops,labels,steps=STEPS):
-    w=torch.zeros(6,device=labels.device,requires_grad=True)
+def fit(hops,labels,steps=STEPS,initial=0.):
+    w=torch.full((6,),float(initial),device=labels.device,requires_grad=True)
     opt=torch.optim.Adam([w],lr=.05)
     for _ in range(steps):
         opt.zero_grad(set_to_none=True)
