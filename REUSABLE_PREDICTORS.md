@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F573](llm-fundamentals/00573-recsa-selectread/README.md) · Can the score gap keep at least 95 percent of the gains at 15 percent fewer actual positions and output projections?
+
 [F572](llm-fundamentals/00572-recsa-vspans/README.md) · Does reading a passage help beyond literal phrase recall?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
