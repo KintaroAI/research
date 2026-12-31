@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F558](llm-fundamentals/00558-recsa-protected/README.md) · Can retrieval outperform a strong local alternative with a hard cap on average damage over the scored block?
+
 [F557](llm-fundamentals/00557-recsa-liverank/README.md) · Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

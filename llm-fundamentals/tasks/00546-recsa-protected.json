@@ -1,0 +1,61 @@
+{
+  "id": "recsa-protected",
+  "plan": "llm-fundamentals/tasks/00546-recsa-protected.md",
+  "plan_sha256": "d07dbf87c050d0f5125e54f401873eab6ecb936c224dfd4fddd487ca1b39a831",
+  "setup": "Freeze F534 and F435. Use F552 Fixed and a protected F556 variant. Repeat the filler schedule with fresh evaluation stories.",
+  "claim": "Can retrieval outperform a strong local alternative with a hard cap on average damage over the scored block?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify the reader, frozen locator and filler provenance."
+    },
+    {
+      "metric": "errors",
+      "group": "separation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2176,
+      "reason": "Disjoint pilot and reporting for new stories and suffixes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Supplied source beats shifted neighborhood with fixed causal reader."
+    },
+    {
+      "metric": "errors",
+      "group": "causality",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check fused dense predictions and mutations of unseen futures."
+    },
+    {
+      "metric": "errors",
+      "group": "retrieval",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require chronology, scalar search and vectorized ranking agreement."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "estimates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test bounds, updates and verdicts."
+    }
+  ]
+}

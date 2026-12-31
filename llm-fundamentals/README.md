@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 558 experiments listed. [F00556](00556-recsa-nested/README.md). Nested saved .08576 bits per interrupted ID over a reader choosing 96 or 512 local, .03893 over a stronger short control. Primary passed, secondary intact cost .00595 missed .005.
+**State (2026-12-31)** · 559 experiments listed. [F00556](00556-recsa-nested/README.md). Nested saved .08576 bits per interrupted ID over a reader choosing 96 or 512 local, .03893 over a stronger short control. Primary passed, secondary intact cost .00595 missed .005.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -732,6 +732,7 @@ pip install torch numpy
 | [00555-recsa-blendlist](./00555-recsa-blendlist/) | Planned | Does a mixed set of sixteen lead to more source hits and better Shared forecasts? |
 | [00556-recsa-nested](./00556-recsa-nested/) | Resetting trust in a changing passage helped a protected reader | Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact. |
 | [00557-recsa-liverank](./00557-recsa-liverank/) | Planned | Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels? |
+| [00558-recsa-protected](./00558-recsa-protected/) | Planned | Can retrieval outperform a strong local alternative with a hard cap on average damage over the scored block? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
