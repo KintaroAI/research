@@ -770,6 +770,7 @@ pip install torch numpy
 | [00593-memory-transfer](./00593-memory-transfer/) | Reuse the exact message across questions | The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. |
 | [00594-memory-objective](./00594-memory-objective/) | Compare three signals for choosing words | Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. |
 | [00595-memory-reuse](./00595-memory-reuse/) | Reuse a saved conclusion after new evidence | A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. |
+| [00596-memory-covariance](./00596-memory-covariance/) | Can paired events teach a usable key? | Planned. Keep the reader fixed and compare paired events with shuffled pairs and a counting rule. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
