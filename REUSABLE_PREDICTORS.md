@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F510](llm-fundamentals/00510-recsa-reopen/README.md) · Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences?
+
 [F509](llm-fundamentals/00509-recsa-donor/README.md) · Does the gain from logarithmically many old summaries require information from the actual past?
 
 [F508](llm-fundamentals/00508-recsa-width/README.md) · Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget?

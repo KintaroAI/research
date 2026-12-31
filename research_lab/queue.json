@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-reopen",
+    "track": "integration",
+    "title": "Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences?",
+    "hypothesis": "Replace one 512-token mean with the exact group of eight, matching a wrong address and testing real and nearer virtual positions.",
+    "test": "Frozen F506 Age4 under exact eight-token address and rotary shift interventions at the final question only.",
+    "prerequisite": "Replay all F506 intact and interrupted pairs, check group addresses, prior mass, rotations and causal isolation.",
+    "stop": "Stop on any eligibility, forecast, literal or causality failure. No training or closed exam.",
+    "cost": "Frozen GPU0 reader and CPU recount.",
+    "evidence": [
+      "F438",
+      "F506"
+    ]
+  },
+  {
     "id": "recsa-donor",
     "track": "integration",
     "title": "Does the gain from logarithmically many old summaries require information from the actual past?",

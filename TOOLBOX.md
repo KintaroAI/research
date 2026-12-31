@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F510] will replace one 512-token mean with the exact group of eight, matching a wrong address and testing real and nearer virtual positions.
+
 [F509] will swap the entire older summary bank with a paired donor while keeping the local band, summary positions and total prior weight fixed at two widths.
 
 [F508] will freeze Search16 and compare to a time-only opening rule at the same budget on 384 other identities, plus a narrow baseline.
@@ -4916,7 +4918,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1153 numbered reports**. The 608 recent records include replications,
+As of 2026-12-30 the toolbox links all **1154 numbered reports**. The 609 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4924,7 +4926,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 510 | [F22]–[F509] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 511 | [F22]–[F510] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5600,6 +5602,7 @@ Run `./research check` after editing.
 [F507]: llm-fundamentals/00507-subword-edgecount/README.md
 [F508]: llm-fundamentals/00508-recsa-width/README.md
 [F509]: llm-fundamentals/00509-recsa-donor/README.md
+[F510]: llm-fundamentals/00510-recsa-reopen/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

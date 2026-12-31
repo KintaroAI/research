@@ -1,0 +1,61 @@
+{
+  "id": "recsa-reopen",
+  "plan": "llm-fundamentals/tasks/00498-recsa-reopen.md",
+  "plan_sha256": "1c9e1d93bcc1dab2099bffff2625edd8b66bb31a788a84b923e6ee0cd57a19e9",
+  "setup": "Frozen F506 Age4 under exact eight-token address and rotary shift interventions at the final question only.",
+  "claim": "Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind checkpoint, inputs, F431/F435/F492/F503/F505/F506 archives and reproducible code."
+    },
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check summary size, weights, cue coverage, wrong address and both rotary placements."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce unchanged Gap and Lead forecasts, choices and at least 71 intact retained pairs."
+    },
+    {
+      "metric": "errors",
+      "group": "literal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check every intervention against literal shifted attention and the constant-score prior."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify invisible suffix edits do not affect any question decision."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Confirm strict preferences and decision boundaries with explicit fixtures."
+    }
+  ]
+}
