@@ -12,22 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F516](llm-fundamentals/00516-recsa-transferage/README.md) · Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories?
-
-[F515](llm-fundamentals/00515-recsa-closer/README.md) · Will reducing apparent age from 256 to 128 improve learned-address recall safely?
-
-[F514](llm-fundamentals/00514-recsa-confirmage/README.md) · Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs?
-
-[F513](llm-fundamentals/00513-recsa-exchange/README.md) · Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F510](llm-fundamentals/00510-recsa-reopen/README.md) · The right eight items solved 70/128 after shifting keys closer and zero at their actual distance. The wrong group solved zero at both distances.
+[F511](llm-fundamentals/00511-recsa-fixedage/README.md) · Fixed age 256 solved 39/128 and 153/384 but kept only 38/70 and 145/238 original-distance wins. Age 128 was stronger on the first panel.
 
-Test a fixed virtual distance in F511 on these 128 stories and the 384 other interruptions. Keep address discovery separate from the apparent age of the supplied keys.
+Check F514 for the selected age 128 on the 384 other interrupted stories and keep supplied addresses separate from routing.
 
 Open work in `/tmp/recsa-1230`
 
-[F511](llm-fundamentals/00511-recsa-fixedage/README.md) · [F512](llm-fundamentals/00512-recsa-relocate/README.md)
+[F512](llm-fundamentals/00512-recsa-relocate/README.md) · [F513](llm-fundamentals/00513-recsa-exchange/README.md) · [F514](llm-fundamentals/00514-recsa-confirmage/README.md)
+[F515](llm-fundamentals/00515-recsa-closer/README.md) · [F516](llm-fundamentals/00516-recsa-transferage/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

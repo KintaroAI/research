@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00510 · Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00511 · A group supplied 256 IDs before the query recovered 39/128 and 153/384 interrupted pairs. It retained 38/70 and 145/238 original-distance wins. Exploratory age 128 solved 90 on the first panel. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -814,6 +814,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F507](00507-subword-edgecount/README.md) Supply each child size as a centered scalar. Compare with identical practice without the projection and test reversed or erased sizes at fixed weights.
 
 [F510](00510-recsa-reopen/README.md) Test the location and apparent distance of retrieved keys separately, holding prior weight fixed.
+
+[F511](00511-recsa-fixedage/README.md) Separate a fixed virtual age from the real age of retrieved keys. Check the same retained wins on different stories.
 
 ## Build & Test Commands
 

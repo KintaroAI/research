@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 517 experiments listed. [F00510](00510-recsa-reopen/README.md). Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero.
+**State (2026-12-30)** · 517 experiments listed. [F00511](00511-recsa-fixedage/README.md). A group supplied 256 IDs before the query recovered 39/128 and 153/384 interrupted pairs. It retained 38/70 and 145/238 original-distance wins. Exploratory age 128 solved 90 on the first panel.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -685,7 +685,7 @@ pip install torch numpy
 | [00508-recsa-width](./00508-recsa-width/) | Wider content search passed the standard replacement on other stories | Search16 kept 256/275 dense identities and cost .00936 extra bits. It solved 278 pairs to Recent16’s 96 with the same opening budget. The strict overlap margin crossed zero. |
 | [00509-recsa-donor](./00509-recsa-donor/) | Independent donor text matched the wide reader | Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor. |
 | [00510-recsa-reopen](./00510-recsa-reopen/) | Near passed, distant failed | The right eight items solved 70/128 after shifting keys closer and zero at their actual distance. The wrong group solved zero at both distances. |
-| [00511-recsa-fixedage](./00511-recsa-fixedage/) | Planned | Can a fixed rotary distance preserve the effect of restoring the original time gap? |
+| [00511-recsa-fixedage](./00511-recsa-fixedage/) | Access passed, retention failed | Fixed age 256 solved 39/128 and 153/384 but kept only 38/70 and 145/238 original-distance wins. Age 128 was stronger on the first panel. |
 | [00512-recsa-relocate](./00512-recsa-relocate/) | Planned | Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions? |
 | [00513-recsa-exchange](./00513-recsa-exchange/) | Planned | Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget? |
 | [00514-recsa-confirmage](./00514-recsa-confirmage/) | Planned | Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs? |
