@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F494] will repeat F489 on different open stories and measure the cost of requesting a location on ordinary forecasts.
+
 [F492] will compare seven readers on identical ordinary targets from 1K to 262K. Compare a long reader against a short reset and swap the distant prefixes.
 
 [F489] will ask one supervised head to choose its best visited earlier token and send its location to a second reader.
@@ -4884,7 +4886,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1137 numbered reports**. The 592 recent records include replications,
+As of 2026-12-30 the toolbox links all **1138 numbered reports**. The 593 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4892,7 +4894,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 494 | [F22]–[F493] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 495 | [F22]–[F494] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5552,6 +5554,7 @@ Run `./research check` after editing.
 [F491]: llm-fundamentals/00491-subword-edgemix/README.md
 [F492]: llm-fundamentals/00492-recsa-tail/README.md
 [F493]: llm-fundamentals/00493-subword-visible/README.md
+[F494]: llm-fundamentals/00494-recsa-delegate/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

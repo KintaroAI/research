@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F494](llm-fundamentals/00494-recsa-delegate/README.md) · Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts?
+
 [F493](llm-fundamentals/00493-subword-visible/README.md) · Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

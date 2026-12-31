@@ -1,0 +1,69 @@
+{
+  "id": "recsa-delegate",
+  "plan": "llm-fundamentals/tasks/00482-recsa-delegate.md",
+  "plan_sha256": "96a7fd47604b211a02abda93dc3f17b843d93f4057cb53823f3e1549c9ede730",
+  "setup": "Use F489 without changes on 384 different pairs and 3,840 ordinary targets.",
+  "claim": "Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F441 eligible words, F452 questions and F489 evidence."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Verify distinct identities, original prompts and support for the name-like subset."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Match the first eight pairs at both F489 placements."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check recipient visits, work and unaltered words outside the visible history."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require invariance under intervention on hidden targets."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recount paired counts, first choices, ordinary costs and conditional uncertainty."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check point and bound requirements at the thresholds and zero."
+    }
+  ]
+}
