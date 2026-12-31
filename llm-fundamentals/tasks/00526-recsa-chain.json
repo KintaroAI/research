@@ -1,0 +1,61 @@
+{
+  "id": "recsa-chain",
+  "plan": "llm-fundamentals/tasks/00526-recsa-chain.md",
+  "plan_sha256": "723aebad43e8257d1cc295f19df48369067cb184445de9f3aed5624fdad04b03",
+  "setup": "F478 records split into two archives of 49,152 with independently shuffled addresses. Compare matching by content twice with preserved chronological links.",
+  "claim": "Does finding a related passage improve retrieval of an earlier event at equal vector cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind both F478 banks and their original views."
+    },
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "All stories matched in exactly one archive and no answer words."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Exhaustive comparisons for two cases at each index in both banks."
+    },
+    {
+      "metric": "errors",
+      "group": "self",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Match at least 95 percent of sampled self-lookups."
+    },
+    {
+      "metric": "errors",
+      "group": "planted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Planted association, exchange, budget and independence checks."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Paired changes and boundaries."
+    }
+  ]
+}

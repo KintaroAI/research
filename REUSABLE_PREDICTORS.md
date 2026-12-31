@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F538](llm-fundamentals/00538-recsa-chain/README.md) · Does finding a related passage improve retrieval of an earlier event at equal vector cost?
+
 [F537](llm-fundamentals/00537-recsa-selective/README.md) · Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval?
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
