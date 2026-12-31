@@ -48,21 +48,6 @@
     ]
   },
   {
-    "id": "recsa-branch",
-    "track": "integration",
-    "title": "Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits?",
-    "hypothesis": "Replace the average parent vector with two shared learned mergers, retaining the search budget and all leaves.",
-    "test": "Use F520 Hard, the same partitions, leaves and width eight. Replace mean internal keys only, training on disjoint masked passages.",
-    "prerequisite": "Rebuild matched beam and scan, verify uneven tree averaging, frozen weights and paired scores.",
-    "stop": "Stop on failed controls, nonfinite values or validation loss above 125% of baseline at planned checks.",
-    "cost": "Two matched 4096-step training runs with the 3090 and independent CPU audit.",
-    "evidence": [
-      "F444",
-      "F520",
-      "F526"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F530] found that a local comparison kept 279 of 294 same-prefix Conflict wins against 218 with Learned and 263 with the same number of exchanged permissions. It retained 78/82 useful distant wins. Exact copies are an unusually favorable case for declining ties.
 
-[F529] will replace the average parent vector with two shared learned mergers, retaining the search budget and all leaves.
+[F529] kept 240/384 correct groups among eight versus 199 for averaging, adding 17 [8, 27] first choices. The same 49,536-parameter correction was reused throughout the tree. Weighting alone broke even on first choices.
 
 [F528] raised interrupted reader wins from 105 to 119/384 with the stored passage score. All 14 net gains came from early introductions. Retrieval failed the later floor. Among 384 true sources the score reduced correct identities from 149 to 136.
 

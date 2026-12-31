@@ -139,3 +139,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F530](llm-fundamentals/00530-recsa-decoy/README.md) · Changing only a copied name made Learned lose 76 correct pairs. A stronger local match blocked all direct copies, cutting this loss to three while giving up four of 82 distant wins.
 
 * [F528](llm-fundamentals/00528-recsa-openings/README.md) · The stored score raised reader wins by 14, all on early introductions. Later hits fell by two, and retrieval missed its registered floor.
+
+* [F529](llm-fundamentals/00529-recsa-branch/README.md) · Changing only parent messages raised shortlist hits from 199 to 240 and first choices from 126 to 143 at essentially the same search cost.

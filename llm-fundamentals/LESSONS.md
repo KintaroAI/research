@@ -848,3 +848,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F530](00530-recsa-decoy/README.md) Change the spelling at a remote copy while keeping the true clue intact. Test whether nearby evidence protects the same correct answers at matched read counts.
 
 [F528](00528-recsa-openings/README.md) Match early and late introductions by name pair, source, gap band and placement. Test actual predictions and use a separate bank of plausible true sources as a diagnostic.
+
+[F529](00529-recsa-branch/README.md) Keep every leaf fixed and supervise which parent contains the source at each tree level. Exchange sibling messages to test their role.

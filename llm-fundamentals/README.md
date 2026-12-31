@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 534 experiments listed. [F00528](00528-recsa-openings/README.md). The stored score lifted Hard full-scan reader wins from 105 to 119/384, all 14 net gains on early introductions. Correct addresses rose by 23 early but fell by two later, failing the later requirement. A common bank of true mentions fell from 149 identities to 136.
+**State (2026-12-30)** · 534 experiments listed. [F00529](00529-recsa-branch/README.md). Learning one recursive correction kept 240 of 384 true groups among eight versus 199 for the mean. First choices rose from 126 to 143 with 46,149 versus 46,157 scores. Learned weighting alone gained five shortlists.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -703,7 +703,7 @@ pip install torch numpy
 | [00526-recsa-keyprior](./00526-recsa-keyprior/) | Key-only correction retained most of the gain | A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut. |
 | [00527-recsa-assignment](./00527-recsa-assignment/) | Assignment passed both budgets. Linear passed Three, inconclusive at Two | Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain. |
 | [00528-recsa-openings](./00528-recsa-openings/) | Reader passed, later retrieval missed | The stored score raised reader wins by 14, all on early introductions. Later hits fell by two, and retrieval missed its registered floor. |
-| [00529-recsa-branch](./00529-recsa-branch/) | Planned | Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits? |
+| [00529-recsa-branch](./00529-recsa-branch/) | Residual passed, weighting missed | Changing only parent messages raised shortlist hits from 199 to 240 and first choices from 126 to 143 at essentially the same search cost. |
 | [00530-recsa-decoy](./00530-recsa-decoy/) | Misleading duplicate check passed | Changing only a copied name made Learned lose 76 correct pairs. A stronger local match blocked all direct copies, cutting this loss to three while giving up four of 82 distant wins. |
 | [00531-recsa-stream](./00531-recsa-stream/) | Planned | Can a learned mixture improve forecasts on a changing bank at a comparable measured cost? |
 | [00532-recsa-follow](./00532-recsa-follow/) | Planned | Can a first match guide the next lookup better than the same budget spent on the original question? |

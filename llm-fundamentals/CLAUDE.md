@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00528 · The stored score lifted Hard full-scan reader wins from 105 to 119/384, all 14 net gains on early introductions. Correct addresses rose by 23 early but fell by two later, failing the later requirement. A common bank of true mentions fell from 149 identities to 136. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00529 · Learning one recursive correction kept 240 of 384 true groups among eight versus 199 for the mean. First choices rose from 126 to 143 with 46,149 versus 46,157 scores. Learned weighting alone gained five shortlists. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
