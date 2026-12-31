@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00460 · On separate open stories, closing half a page raised correct selections in that group from 39 to 75 of 238. The average saving changed by only +.000018 bits. Cap matched eager retrieval at full size with 29.8% fewer build projections but kept 93.17% of Static savings. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00464 · At 65,536 positions BF16 keys reduced the live tree cache from 438.84 to 292.56 MiB with 99.27% first-choice agreement. Just 814 of 2,048 queries kept every path. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -712,6 +712,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F463](00463-subword-envelope/README.md) Pack 28 learned signs and 14 literal IDs into 28 bytes. Feed the actual serialized fields to the independent model and compare direct literals, keywords, displacement and variable-length suffixes.
 
 [F460](00460-subword-pageclose/README.md) Hold questions and arrival time fixed across partial and complete page layouts. Track the same records through later closures and measure displaced earlier sources.
+
+[F464](00464-recsa-compact/README.md) Compare rounding on each cache insertion to F456. Count KV bytes, loss changes, top IDs and all 16 paths per token.
 
 ## Build & Test Commands
 

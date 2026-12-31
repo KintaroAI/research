@@ -121,3 +121,5 @@ includes stable IDs with trainable embeddings.
 * [F463](llm-fundamentals/00463-subword-envelope/README.md) · JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes.
 
 * [F460](llm-fundamentals/00460-subword-pageclose/README.md) · Closing a half page lifted selections from 39 to 75 of 238. Earlier losses cancelled the forecast gain overall. Cap matched eager retrieval at full size with 29.8% fewer projections and kept 93.17% of static savings.
+
+* [F464](llm-fundamentals/00464-recsa-compact/README.md) · Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths.

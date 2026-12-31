@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 468 experiments listed. [F00460](00460-subword-pageclose/README.md). On separate open stories, closing half a page raised correct selections in that group from 39 to 75 of 238. The average saving changed by only +.000018 bits. Cap matched eager retrieval at full size with 29.8% fewer build projections but kept 93.17% of Static savings.
+**State (2026-12-30)** · 468 experiments listed. [F00464](00464-recsa-compact/README.md). At 65,536 positions BF16 keys reduced the live tree cache from 438.84 to 292.56 MiB with 99.27% first-choice agreement. Just 814 of 2,048 queries kept every path.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -638,7 +638,7 @@ pip install torch numpy
 | [00461-recsa-address](./00461-recsa-address/) | Planned | Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language? |
 | [00462-recsa-limit](./00462-recsa-limit/) | Primary and top choice missed | A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language. |
 | [00463-subword-envelope](./00463-subword-envelope/) | 28-byte packet passed | JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes. |
-| [00464-recsa-compact](./00464-recsa-compact/) | Planned | Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes? |
+| [00464-recsa-compact](./00464-recsa-compact/) | Fidelity and size passed, routing failed | Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths. |
 | [00465-recsa-permit](./00465-recsa-permit/) | Planned | Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard? |
 | [00466-subword-keypairs](./00466-subword-keypairs/) | Planned | A 28-bit message can beat a 16-ID suffix on new stories and add information beyond the two Rare IDs. |
 | [00467-subword-depthbudget](./00467-subword-depthbudget/) | Planned | Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel? |

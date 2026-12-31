@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F465] will learn a confidence gate on real and interrupted training contexts at three priors. Compare against displaced permissions.
 
-[F464] will halve tree key precision in the cache and measure changes to branches as well as language predictions.
+[F464] cut tree KV from 439 to 293 MiB at 65K. First choices agreed on 2,033 of 2,048 queries but 1,234 had at least one changed path.
 
 [F462] bounded extra loss to .04 bits on every word. Actual interrupted names gained 2.067 bits at 4K. Top-ten hits rose from 216 to 360 but top-one stayed at 40/768, with 92 strict paired wins.
 

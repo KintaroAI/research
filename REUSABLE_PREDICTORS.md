@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F460](llm-fundamentals/00460-subword-pageclose/README.md) · Closing a half page lifted selections from 39 to 75 of 238. Earlier losses cancelled the forecast gain overall. Cap matched eager retrieval at full size with 29.8% fewer projections and kept 93.17% of static savings.
+[F464](llm-fundamentals/00464-recsa-compact/README.md) · Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths.
 
-At fixed search cost test 80, 80, 80, 48, 48, 48 survivors at depths 7–12 against the reverse and a flat 64. Separate lost paths from ranking failures on F460 and the earlier F455 stories.
+F454 and F461 address access after interruption. Keep fidelity and routing claims separate for F464.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F464](llm-fundamentals/00464-recsa-compact/README.md) · [F465](llm-fundamentals/00465-recsa-permit/README.md)
-[F466](llm-fundamentals/00466-subword-keypairs/README.md) · [F467](llm-fundamentals/00467-subword-depthbudget/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F465](llm-fundamentals/00465-recsa-permit/README.md) · [F466](llm-fundamentals/00466-subword-keypairs/README.md)
+[F467](llm-fundamentals/00467-subword-depthbudget/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
