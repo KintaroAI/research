@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F541](llm-fundamentals/00541-recsa-floor/README.md) · Can a floor of 2^(−.05) times each baseline probability keep half the useful retrieval gain and beat guaranteed scalar blends?
+
 [F540](llm-fundamentals/00540-recsa-canopy/README.md) · Can corrected parent vectors improve first hits on 49,152-record trees at a fixed search width?
 
 [F539](llm-fundamentals/00539-recsa-visible/README.md) · Can likelihood select a better address than cosine and a matched wrong question, including real reader gains?

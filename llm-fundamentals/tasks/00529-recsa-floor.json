@@ -1,0 +1,61 @@
+{
+  "id": "recsa-floor",
+  "plan": "llm-fundamentals/tasks/00529-recsa-floor.md",
+  "plan_sha256": "4d7489b9d7ffbbc8b6060130221f8fe77b5bdee5b8deaefe4f99e0530f1feb8b",
+  "setup": "Compare individual loss guarantees on the same F534 forecasts with three ways of preserving baseline vocabulary mass.",
+  "claim": "Can a floor of 2^(−.05) times each baseline probability keep half the useful retrieval gain and beat guaranteed scalar blends?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind F534 verified arrays, source rows, code and forecasts on all four reporting panels."
+    },
+    {
+      "metric": "errors",
+      "group": "alignment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1056,
+      "reason": "Require correct target, group membership, forecast and lookup alignment."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "previous",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2112,
+      "reason": "Restore original next-word costs and first choices before changing forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "forecast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check binary, identity, feasible and harmful cases, permutation, independence, budget and floor examples."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10000,
+      "reason": "Check normalized probability and worst loss across every ID on a real-size damaged fixture."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify paired clustering, ties, mean and decision boundaries."
+    }
+  ]
+}
