@@ -18,21 +18,6 @@
     ]
   },
   {
-    "id": "recsa-admitted",
-    "track": "integration",
-    "title": "Does removing artificial target insertion rescue the combined scorer, and does it beat cosine on unchanged finalists?",
-    "hypothesis": "Fit on naturally reached candidates against equal-sized forced training, with original Fold and Rare records and exact cosine controls.",
-    "test": "Test whether conditioning the fit on real top-16 membership repairs F545's inverted ranking on Rare.",
-    "prerequisite": "Replay F545, verify membership and matched training, controls and split separation.",
-    "stop": "Recover 700 first and 800 two-slot Rare hits over Forced, retain 90% of cosine, reduce inversions and protect Fold. Test gains over cosine separately.",
-    "cost": "Six small 3072-update fits on GPU1, independent CPU qualification and replay. No timing claim.",
-    "evidence": [
-      "F478",
-      "F540",
-      "F545"
-    ]
-  },
-  {
     "id": "recsa-unitkey",
     "track": "integration",
     "title": "Does normalizing the final record key at write time improve both address and prediction at the same work?",

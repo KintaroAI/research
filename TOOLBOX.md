@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F548] will fit on naturally reached candidates against equal-sized forced training, with original Fold and Rare records and exact cosine controls.
+[F548] found that requiring real inclusion during training recovered 1,023 Rare first hits versus two for size-matched forced insertion. The same 16 candidates ranked by exact cosine gave 927. On Fold Found gave 1,138 versus 907 by cosine.
 
 [F547] will keep the reached memories fixed and reprice them with normalized or displaced folded keys, then evaluate actual predictions.
 

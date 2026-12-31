@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00535 · On 65,536 ordinary predictions Guard saved .000934 bits over Learned. It still cost .01455 on 349 names without a remote spelling. Uniform acceptance at the same read count was indistinguishable. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00548 · Training only when search found the source changed Rare first choices from 2 to 1,023/3,072 and Fold from 751 to 1,138. It beat exact cosine on identical lists by 96 and 231 first hits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

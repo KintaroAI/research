@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 550 experiments listed. [F00535](00535-recsa-naturalguard/README.md). On 65,536 ordinary predictions Guard saved .000934 bits over Learned. It still cost .01455 on 349 names without a remote spelling. Uniform acceptance at the same read count was indistinguishable.
+**State (2026-12-31)** · 550 experiments listed. [F00548](00548-recsa-admitted/README.md). Training only when search found the source changed Rare first choices from 2 to 1,023/3,072 and Fold from 751 to 1,138. It beat exact cosine on identical lists by 96 and 231 first hits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -722,7 +722,7 @@ pip install torch numpy
 | [00545-recsa-interaction](./00545-recsa-interaction/) | Forced-source training failed | Combining word and key features failed with only 2/3,072 first hits on Rare. On the tree simple cosine found 907 versus 745 for sums. |
 | [00546-recsa-sharedprice](./00546-recsa-sharedprice/) | Forecast, missing-source and timing checks passed | Shared scored visible and future words together. Reader time fell 50.91%, total time 5.53%. Balanced savings rose from .021398 to .021883 bits. Search dominated. |
 | [00547-recsa-unitkey](./00547-recsa-unitkey/) | Planned | Does normalizing the final record key at write time improve both address and prediction at the same work? |
-| [00548-recsa-admitted](./00548-recsa-admitted/) | Planned | Does removing artificial target insertion rescue the combined scorer, and does it beat cosine on unchanged finalists? |
+| [00548-recsa-admitted](./00548-recsa-admitted/) | Natural shortlist training repaired the ranking | Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches. |
 | [00549-recsa-repeatread](./00549-recsa-repeatread/) | Planned | Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

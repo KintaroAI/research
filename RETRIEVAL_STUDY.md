@@ -171,3 +171,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · Shared scored visible and future words together. Reader time fell 50.91%, total time 5.53%. Balanced savings rose from .021398 to .021883 bits. Search dominated.
 
 * [F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · Guard kept 4,176 of 8,426 calls and cut extra bits from .001791 to .000857. Uniform thinning expected .000860. The missing-name cost exceeded .010.
+
+* [F548](llm-fundamentals/00548-recsa-admitted/README.md) · Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches.

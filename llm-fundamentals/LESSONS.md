@@ -880,3 +880,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F546](00546-recsa-sharedprice/README.md) Reuse forecast states to check visible likelihoods. Audit future invariance, count vocabulary projections, preserve separate timing of lookup and downstream scoring, and compare with a copy head.
 
 [F535](00535-recsa-naturalguard/README.md) Test whether refusing retrieval helps by selecting the right calls or simply by reading less. Compare uniform thinning within each window and measure harm where no matching name exists.
+
+[F548](00548-recsa-admitted/README.md) Train the final comparator on questions whose source really survived retrieval. Audit how often inserted answers are the worst matches. Hold candidate lists, first-stage retrieval and update counts fixed.
