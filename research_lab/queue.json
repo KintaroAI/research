@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-aging",
+    "track": "integration",
+    "title": "Does charging a fixed mass per old scale help protect the nearest words and original name decisions?",
+    "hypothesis": "Charge every older scale the mass of one block. Repeat against matched caps at two local widths and require the same answers.",
+    "test": "Set each active temporal scale to 128 words of total weight. Keep one or four earlier blocks exact at the same frozen weights.",
+    "prerequisite": "Recover F505 frozen checks and compare literal coefficients, histories and masks before pricing.",
+    "stop": "Save .03 over Both1 with positive lower bound. Stay within .03 of reset and keep 90% of the same Both1 pairs. Test utility over Local separately.",
+    "cost": "Four additional forward comparisons at 16K and 65K with fixed weights, replay and CPU audit.",
+    "evidence": [
+      "F435",
+      "F492",
+      "F503",
+      "F505"
+    ]
+  },
+  {
     "id": "recsa-frontier",
     "track": "integration",
     "title": "Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention?",

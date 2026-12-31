@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F506](llm-fundamentals/00506-recsa-aging/README.md) · Does charging a fixed mass per old scale help protect the nearest words and original name decisions?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F499](llm-fundamentals/00499-recsa-swap/README.md) · In frozen DenseLong the eight-way tree rose from 41 to 78 pairs with original rotary positions and group size. It kept 65 of the same 78 dense pairs. Ordinary costs missed parity.
 

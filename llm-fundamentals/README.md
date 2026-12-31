@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 506 experiments listed. [F00499](00499-recsa-swap/README.md). AbsoluteCount saved 1.06987 bits over Rank at 4K, kept 36/41 Rank wins and 65/78 Dense wins. It tied the Dense count but cost .04433 bits more per subword.
+**State (2026-12-30)** · 507 experiments listed. [F00499](00499-recsa-swap/README.md). AbsoluteCount saved 1.06987 bits over Rank at 4K, kept 36/41 Rank wins and 65/78 Dense wins. It tied the Dense count but cost .04433 bits more per subword.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -680,6 +680,7 @@ pip install torch numpy
 | [00503-recsa-position](./00503-recsa-position/) | Three rotary adjustments missed | The 16K dense deficit remained after three rotary adjustments. Graded recovered 7.30% of the ordinary excess. Bands solved eight intact pairs against 17 unscaled and 78 at 4K. |
 | [00504-recsa-nearest](./00504-recsa-nearest/) | Planned | Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions? |
 | [00505-recsa-frontier](./00505-recsa-frontier/) | Planned | Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention? |
+| [00506-recsa-aging](./00506-recsa-aging/) | Planned | Does charging a fixed mass per old scale help protect the nearest words and original name decisions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

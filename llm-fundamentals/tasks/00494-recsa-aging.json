@@ -1,0 +1,53 @@
+{
+  "id": "recsa-aging",
+  "plan": "llm-fundamentals/tasks/00494-recsa-aging.md",
+  "plan_sha256": "ac1b4e56459b68e5336f5be3da3701ffb97ad2bafb82dc85a54a8860c927becd",
+  "setup": "Set each active temporal scale to 128 words of total weight. Keep one or four earlier blocks exact at the same frozen weights.",
+  "claim": "Does charging a fixed mass per old scale help protect the nearest words and original name decisions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check data, model and completed F505 raw digests."
+    },
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Match F505 Local and Both on all 16K histories."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check the exact band and every completed subtree at both lengths and widths."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check suffix independence and literal weights for all arms."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test intervals and same-example retention boundaries."
+    }
+  ]
+}
