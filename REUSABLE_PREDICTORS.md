@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F571](llm-fundamentals/00571-recsa-pairclue/README.md) · Can paired subword clues improve reading at equal posting visits?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F569](llm-fundamentals/00569-recsa-echo/README.md) · Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting.
 

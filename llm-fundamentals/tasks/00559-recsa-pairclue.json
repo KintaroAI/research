@@ -1,0 +1,61 @@
+{
+  "id": "recsa-pairclue",
+  "plan": "llm-fundamentals/tasks/00559-recsa-pairclue.md",
+  "plan_sha256": "45e21316c43a9bc3192dc719d436b2cb8170b64b7209836028c734ff1de514c2",
+  "setup": "Combine unordered pair postings with capped lexical posting lists on the F561 double bank.",
+  "claim": "Can paired subword clues improve reading at equal posting visits?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Verify model and data dependencies including F471 frequencies."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Check source membership, prompt exclusions and fit separation."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Recover F561 counts, proposals, choices, prices and mutated futures."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check supplied source and rotation."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify pair directory contents, allocations and damaged requests."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check caps, counters and paired decision boundaries."
+    }
+  ]
+}

@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F571] will try unordered subword pairs at the same posting visits as F561. Measure exact probes and storage plus both arrival cohorts.
+
 [F568] will test per-head coverage and value-norm selection from the 32-position opening at eight pairs per head, with offset controls.
 
 [F566] will spread the exact F561 posting budget over 16 or 32 clues with original or uniform sampled addresses. Keep the tree, comparator and reader fixed.
@@ -5038,7 +5040,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1214 numbered reports**. The 669 recent records include replications,
+As of 2026-12-31 the toolbox links all **1215 numbered reports**. The 670 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5046,7 +5048,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 571 | [F22]–[F570] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 572 | [F22]–[F571] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5783,6 +5785,7 @@ Run `./research check` after editing.
 [F568]: llm-fundamentals/00568-recsa-headcache/README.md
 [F569]: llm-fundamentals/00569-recsa-echo/README.md
 [F570]: llm-fundamentals/00570-recsa-backoff/README.md
+[F571]: llm-fundamentals/00571-recsa-pairclue/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
