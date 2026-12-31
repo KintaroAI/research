@@ -16,3 +16,7 @@ pilot run verify:
 	timeout 720 $(PYTHON) -Bu ../dev/memory_index.py $@ "$(MODEL)" "$(OUT)" "$(DATA)"
 audit:
 	$(PYTHON) -B ../dev/memory_index_audit.py "$(OUT)"
+
+.PHONY: precision
+precision:
+	$(PYTHON) -B ../dev/memory_index_precision.py "$(MODEL)" "$(DATA)" "$(OUT)"
