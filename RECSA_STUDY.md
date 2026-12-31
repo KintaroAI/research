@@ -101,3 +101,5 @@ includes stable IDs with trainable embeddings.
 * [F449](llm-fundamentals/00449-subword-chain/README.md) · Four Joint messages cost .2126 and .3254 extra bits over one but saved .8500 and 1.0610 on early repeats over two. Three MeanB messages followed by 16 literals saved .03949 and .02646 bits over the latest 22 IDs.
 
 * [F452](llm-fundamentals/00452-recsa-unseen/README.md) · On 384 other stories Relative solved 270 intact and 170 interrupted at 4K. Its 24-win advantage over averaging shrank to nine over shifted weights. Bounded fell to 98 versus 118 interrupted wins at 16K.
+
+* [F451](llm-fundamentals/00451-subword-runs/README.md) · Log kept 86.58% of Static savings. Linear merges kept 68.17%, below fixed chunks at 84.41%. Log chose 263 of the oldest 700 correctly, matching Static, but lost 50 wins in the newer half.

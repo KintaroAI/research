@@ -2511,7 +2511,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F451] will compare a growing content index and a linear merge with Static, Time and fixed chunks. Charge maintenance, metadata and search.
+[F451] kept a single global beam over growing blocks. Log used 7.01 times fewer projections than resetting at every flush. Its newest four chunks received just 5.99 of 192 record scores. Fixed chunks saved .023954 bits against .024572 for Log.
 
 [F447] kept all 1,396 long histories in full batches. No selected source changed. One correct selection crossed the weight threshold. Regroup gained .004822 bits over Wide with the source and .000310 without it.
 

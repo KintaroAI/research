@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F454](llm-fundamentals/00454-recsa-varied/README.md) · Does interrupted practice interleaved with intact text recover distant facts without losing intact wins?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F452](llm-fundamentals/00452-recsa-unseen/README.md) · On 384 other stories Relative solved 270 intact and 170 interrupted at 4K. Its 24-win advantage over averaging shrank to nine over shifted weights. Bounded fell to 98 versus 118 interrupted wins at 16K.
+[F451](llm-fundamentals/00451-subword-runs/README.md) · Log kept 86.58% of Static savings. Linear merges kept 68.17%, below fixed chunks at 84.41%. Log chose 263 of the oldest 700 correctly, matching Static, but lost 50 wins in the newer half.
 
-Track F446 interruption training and F451 append-only indexes. A bounded replacement must protect both recall and ordinary language predictions.
+Separate the effect of beam allocation from smaller content groups. Hold the Log index fixed and compare reservations with equal-sized blocks. Keep the same end-to-end and missing-source guards.
 
 Open work in `/tmp/recsa-1230`
 
-[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F451](llm-fundamentals/00451-subword-runs/README.md)
-[F453](llm-fundamentals/00453-subword-rehearse/README.md)
+[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F453](llm-fundamentals/00453-subword-rehearse/README.md)
+[F454](llm-fundamentals/00454-recsa-varied/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

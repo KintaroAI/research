@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00452 · All 384 other development pairs kept 90% of stronger-view wins by panel with Relative. At 4K it gained 24 over Equal [9, 38] and nine over displaced weights [−5, 23]. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00451 · One global beam kept logarithmic queries. Log retained 86.58% of static savings, Align 68.17% and fixed chunks 84.41%. The newest four chunks received 5.99 of 192 record scores in Log. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -692,6 +692,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F449](00449-subword-chain/README.md) Concatenate independent two-position messages, break only older summaries while preserving every literal, and isolate rare repeats available only in the first two blocks.
 
 [F452](00452-recsa-unseen/README.md) Change story, filler and cut position while retaining every earlier threshold. Displace the soft weights by panel to isolate personalized selection.
+
+[F451](00451-subword-runs/README.md) Use immutable append IDs and one global beam across sorted blocks. Charge burst work, all merge levels and raw tails. Check source coverage by arrival age.
 
 ## Build & Test Commands
 
