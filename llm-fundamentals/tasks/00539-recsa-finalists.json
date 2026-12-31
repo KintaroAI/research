@@ -1,0 +1,53 @@
+{
+  "id": "recsa-finalists",
+  "plan": "llm-fundamentals/tasks/00539-recsa-finalists.md",
+  "plan_sha256": "3519c71c85dc7ad9a0f6c225039382610476152b3a8fb58b1ea7362390f155f5",
+  "setup": "Reconstruct F548 slates, compare choices on F478 using F544 and F546. Two separate model-free transfer checks.",
+  "claim": "Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind previous evidence, split, reader and scoring weights."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Match paired support across both banks and selectors."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "addresses",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Recover original and reranked choices for both proposal sets."
+    },
+    {
+      "metric": "errors",
+      "group": "costs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover F546 readers, causality and swap checks."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify pairing and thresholds."
+    }
+  ]
+}
