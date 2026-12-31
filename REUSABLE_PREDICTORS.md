@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F491](llm-fundamentals/00491-subword-edgemix/README.md) · One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories.
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F486](llm-fundamentals/00486-subword-delayread/README.md) · With 96 hidden subwords, the true record won 2,328 of 3,150 times offered. Selective used 298 of those wins. Supplying it still saved 0.206 and 0.207 bits per subword.
 

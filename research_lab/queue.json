@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-edgemix",
+    "track": "integration",
+    "title": "One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories.",
+    "hypothesis": "Practice two and four leaves at matched forecast count. Check the original retention margin, a second assignment seed and two unfamiliar three-leaf compositions.",
+    "test": "Practice mixed depths on the F487 stream at matched operations and scored examples. Separately test two unfamiliar compositions of three leaves.",
+    "prerequisite": "Replay F487 evidence and require a positive raw three-leaf signal.",
+    "stop": "Retain four-leaf utility and stay within .01 on shallow forecasts and .005 against the practiced tree.",
+    "cost": "Thirteen matched 4096-step fits including a reduced-supervision control, frozen three-leaf probes, replay and CPU audit.",
+    "evidence": [
+      "F487",
+      "F484",
+      "F477"
+    ]
+  },
+  {
     "id": "subword-lateaccess",
     "track": "integration",
     "title": "Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission?",

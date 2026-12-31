@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 491 experiments listed. [F00486](00486-subword-delayread/README.md). Correct addresses saved 0.206 and 0.207 bits per subword after 96 hidden subwords in two fresh panels. Retrieval with a soft weight saved 0.059 and 0.057. Selective saved 0.009 in both, harming 49 missing cases versus 5,327.
+**State (2026-12-30)** · 492 experiments listed. [F00486](00486-subword-delayread/README.md). Correct addresses saved 0.206 and 0.207 bits per subword after 96 hidden subwords in two fresh panels. Retrieval with a soft weight saved 0.059 and 0.057. Selective saved 0.009 in both, harming 49 missing cases versus 5,327.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -665,6 +665,7 @@ pip install torch numpy
 | [00488-subword-pairread](./00488-subword-pairread/) | Prediction preserved, permission failed | The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7. |
 | [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |
 | [00490-subword-lateaccess](./00490-subword-lateaccess/) | Planned | Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission? |
+| [00491-subword-edgemix](./00491-subword-edgemix/) | Planned | One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

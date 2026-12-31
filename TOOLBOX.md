@@ -2688,6 +2688,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F491] will practice two and four leaves at matched forecast count. Check the original retention margin, a second assignment seed and two unfamiliar three-leaf compositions.
+
 [F487] will reuse a Q4 parent across two levels. Compare with direct four-leaf access and matched practice. Measure earlier evidence and shallow retention.
 
 [F484] shrank the pair of child messages to 28 bytes at four bits per coordinate. The worst upper penalty against unrounded prediction was .00274 bits across three panels. At equal storage Q4 beat Bit112 by .00846 / .00679 / .00881 bits. Three bits remained inconclusive.
@@ -4878,7 +4880,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1134 numbered reports**. The 589 recent records include replications,
+As of 2026-12-30 the toolbox links all **1135 numbered reports**. The 590 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4886,7 +4888,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 491 | [F22]–[F490] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 492 | [F22]–[F491] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5543,6 +5545,7 @@ Run `./research check` after editing.
 [F488]: llm-fundamentals/00488-subword-pairread/README.md
 [F489]: llm-fundamentals/00489-recsa-relay/README.md
 [F490]: llm-fundamentals/00490-subword-lateaccess/README.md
+[F491]: llm-fundamentals/00491-subword-edgemix/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

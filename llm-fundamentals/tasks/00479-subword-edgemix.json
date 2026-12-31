@@ -1,0 +1,101 @@
+{
+  "id": "subword-edgemix",
+  "plan": "llm-fundamentals/tasks/00479-subword-edgemix.md",
+  "plan_sha256": "34ae018da812a96a035af95bda26001275da20ee023e3d14f2c7eaf55e9ea9ab",
+  "setup": "Practice mixed depths on the F487 stream at matched operations and scored examples. Separately test two unfamiliar compositions of three leaves.",
+  "claim": "One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Preserve all three open F487 panels."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Keep pilots separate at both depths."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1048576,
+      "reason": "Preserve identical F487 chronology and compressed features."
+    },
+    {
+      "metric": "errors",
+      "group": "earlier",
+      "op": "==",
+      "limit": 0,
+      "min_count": 300,
+      "reason": "Require at least 100 earlier-only targets on the three-leaf task per panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Verify F487 forecasts and merged signals."
+    },
+    {
+      "metric": "errors",
+      "group": "evidence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Require raw evidence in the additional leaf and genuine four-leaf utility."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 13,
+      "reason": "Check routing, isolated gradients and disposable updates for all schedules."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "masks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Verify half-batch mirror, mask nesting and counts."
+    },
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Reparse intermediate Q4 messages and delivered packets."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check input causality."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish retention, improvement, transfer and inconclusive outcomes."
+    }
+  ]
+}
