@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 492 experiments listed. [F00486](00486-subword-delayread/README.md). Correct addresses saved 0.206 and 0.207 bits per subword after 96 hidden subwords in two fresh panels. Retrieval with a soft weight saved 0.059 and 0.057. Selective saved 0.009 in both, harming 49 missing cases versus 5,327.
+**State (2026-12-30)** · 492 experiments listed. [F00473](00473-recsa-sampled/README.md). After setup the rolling tree took .372 ms per sampled token at 262K, versus 1.742 ms for Dense. Including first preparation reversed the advantage on the first sweep.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -647,7 +647,7 @@ pip install torch numpy
 | [00470-recsa-strength](./00470-recsa-strength/) | All three joint tests negative | Absolute evidence and interruption classification both missed 162 paired wins at 4K. Ordinary loss increased by at least .00529 bits over Recent in every variant. |
 | [00471-subword-tags](./00471-subword-tags/) | Compact and migrated addresses passed | 16 rare IDs plus one shared rarity table found 993 of 1,536. Rebuilding from G5 retained 99.78–100.24% of the gain. Eight IDs led on this panel. |
 | [00472-subword-lexvote](./00472-subword-lexvote/) | Combined vote passed | Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one. |
-| [00473-recsa-sampled](./00473-recsa-sampled/) | Planned | Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K? |
+| [00473-recsa-sampled](./00473-recsa-sampled/) | Sampled throughput passed | Generating 256 actual samples at 262,144 gave 4.68× steady throughput in both sweeps. Tree first use took 27.57 seconds then .85 versus 5.04 then 5.03 for Dense. |
 | [00474-subword-keychain](./00474-subword-keychain/) | Oldest-date repair passed, six-date balance failed | Mapping new queries to older keys raised the oldest coverage from 1 to 325 of 1,536 but reduced the newest from 503 to 41. Neither chain balanced six dates. |
 | [00475-recsa-nominate](./00475-recsa-nominate/) | Joint tests negative, individualized gates positive | Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text. |
 | [00476-subword-tagtest](./00476-subword-tagtest/) | Benefit confirmed, missing risk failed | Eight IDs beat sixteen by 77 hits and 0.00781 bits on 3,072 new questions. High weights went to wrong records 6.54% of the time with the source absent. |

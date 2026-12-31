@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F491](llm-fundamentals/00491-subword-edgemix/README.md) · One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F486](llm-fundamentals/00486-subword-delayread/README.md) · With 96 hidden subwords, the true record won 2,328 of 3,150 times offered. Selective used 298 of those wins. Supplying it still saved 0.206 and 0.207 bits per subword.
+[F473](llm-fundamentals/00473-recsa-sampled/README.md) · Generating 256 actual samples at 262,144 gave 4.68× steady throughput in both sweeps. Tree first use took 27.57 seconds then .85 versus 5.04 then 5.03 for Dense.
 
-Test whether evidence spread across the observations can recover more of the delayed gain with the same protection when the source is absent.
+Check ordinary text after adding unrelated history as well as edited recall. F480 tests mixed attention layers and F485 tests a protected search head.
 
 Open work in `/tmp/recsa-1230`
 
-[F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md)
-[F487](llm-fundamentals/00487-subword-edgelevel/README.md) · [F489](llm-fundamentals/00489-recsa-relay/README.md) · [F490](llm-fundamentals/00490-subword-lateaccess/README.md)
+[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F487](llm-fundamentals/00487-subword-edgelevel/README.md)
+[F489](llm-fundamentals/00489-recsa-relay/README.md) · [F490](llm-fundamentals/00490-subword-lateaccess/README.md) · [F491](llm-fundamentals/00491-subword-edgemix/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

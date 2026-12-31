@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F475] got 109 interrupted first choices with a single nomination and 133 with a distributed correction at lower cost. Every variant beat displaced gates and missed the ordinary and interrupted limits.
 
-[F473] will compare an advancing compact cache with fixed-position dense generation including on-device sampling.
+[F473] fed back 256 actual samples. The compact rolling tree cleared a 1.10× speed ratio from 16,384 and reached 4.68× at 262,144. At the latter length a separate 2,048-step tree run took .361–.363 ms per subword.
 
 [F470] found no joint pass under absolute evidence or interruption supervision. All three variants cost at least .00529 extra bits per ordinary wordpiece. The best kept only 151 of 162 required interrupted pairs.
 

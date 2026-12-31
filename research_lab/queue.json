@@ -92,21 +92,6 @@
     ]
   },
   {
-    "id": "recsa-sampled",
-    "track": "integration",
-    "title": "Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K?",
-    "hypothesis": "Compare an advancing compact cache with fixed-position dense generation including on-device sampling.",
-    "test": "Compare 256 sampled subwords in compact rolling and dense fixed-position graphs on six open prefixes.",
-    "prerequisite": "Verify F468 samples, changed draws, cache isolation, replay and measurement.",
-    "stop": "Require 1.10 times dense throughput on both sweeps at 131K and 262K.",
-    "cost": "Isolated 3090 after F461. No training.",
-    "evidence": [
-      "F458",
-      "F464",
-      "F468"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
