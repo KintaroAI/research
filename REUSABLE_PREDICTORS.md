@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F519](llm-fundamentals/00519-recsa-diversity/README.md) · Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) in progress until 02:48 Chicago on 31 December.**
 
 Compare wider and independent searches on [F515](llm-fundamentals/00515-recsa-closer/README.md)

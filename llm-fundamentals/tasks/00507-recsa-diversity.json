@@ -1,0 +1,69 @@
+{
+  "id": "recsa-diversity",
+  "plan": "llm-fundamentals/tasks/00507-recsa-diversity.md",
+  "plan_sha256": "df88e5e3db3856ba5a70d673cd08e41aad779b9404bd88ad5077f18356217f01",
+  "setup": "Spend 280 query-vector scores on one, two or four indexes and read the highest-scoring proposal once.",
+  "claim": "Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Pin locator, fixed reader, original prompts and results."
+    },
+    {
+      "metric": "errors",
+      "group": "visibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify both edits see the same masked information and that hidden suffix changes do not reach the answer."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Reconstruct the original F444 beams, exhaustive scan and exact group identities."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Reproduce Group and Shuffle at 128 on both placements with known whole-pair outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "work",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Account for every charged node, including partial expansions and terminal carries."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "selection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check selected scores, merged ties, an oracle gain lost to the final choice and a damaged control."
+    },
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify identity floors, paired changes, uncertainty and work thresholds."
+    }
+  ]
+}

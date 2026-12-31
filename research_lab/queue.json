@@ -1,5 +1,22 @@
 [
   {
+    "id": "recsa-diversity",
+    "track": "integration",
+    "title": "Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons?",
+    "hypothesis": "Compare one, two and four locator searches on F515 at 280 actual scores per query. Open only the highest-scoring group.",
+    "test": "Spend 280 query-vector scores on one, two or four indexes and read the highest-scoring proposal once.",
+    "prerequisite": "Reproduce the archived controls, exact scan, causal inputs, coverage and query costs.",
+    "stop": "Two must beat One on Gap with a positive lower bound, gain ten over Age4 and keep 90% of its intact wins. Test Four separately.",
+    "cost": "Frozen shared GPU1 reader, CPU search and independent audit. Keep all extra diagnostic reads visible.",
+    "evidence": [
+      "F441",
+      "F444",
+      "F511",
+      "F515",
+      "F516"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

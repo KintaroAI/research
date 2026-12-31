@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 519 experiments listed. [F00518](00518-recsa-stratify/README.md). Hard permission scored 370 combined wins versus 364.974 expected under reassignment within three story strata. The gain barely exceeded five, but 951 of 10,000 permutations matched or exceeded it, p=.0952.
+**State (2026-12-30)** · 520 experiments listed. [F00518](00518-recsa-stratify/README.md). Hard permission scored 370 combined wins versus 364.974 expected under reassignment within three story strata. The gain barely exceeded five, but 951 of 10,000 permutations matched or exceeded it, p=.0952.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -693,6 +693,7 @@ pip install torch numpy
 | [00516-recsa-transferage](./00516-recsa-transferage/) | Learned short-distance reading passed on the other stories | At 16K the tree found 112/384 addresses and used 88 successfully. It kept 274/295 intact wins. At true positions the same groups solved zero. Scan solved 103. |
 | [00517-recsa-permission](./00517-recsa-permission/) | Confidence protected old answers but missed the combined target | Choose and Blend kept 285/295 intact wins and 83/88 or 87/88 recovered interruptions. Both missed ten extra wins. A rotation matched the mixed total. |
 | [00518-recsa-stratify](./00518-recsa-stratify/) | Inconclusive assignment gain | Hard choices gained 5.026 wins against within-stratum reassignment, p=.0952. Attribution remains uncertain. |
+| [00519-recsa-diversity](./00519-recsa-diversity/) | Planned | Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
