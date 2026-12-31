@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F524](llm-fundamentals/00524-recsa-utility/README.md) · Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source?
+
 [F523](llm-fundamentals/00523-recsa-minedread/README.md) · Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

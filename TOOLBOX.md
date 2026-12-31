@@ -2740,6 +2740,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F524] will train a small attention scorer on future prediction costs or source labels, then compare both with Soft on disjoint stories.
+
 [F507] added two learned columns for child size. Reversing sizes changed about 16% of primary packets. Correct counts gave no consistent benefit over reversal or erasure and no grouping passed. All 16 overall comparisons with F501 included zero.
 
 [F501] practiced one of the two three-passage groupings on an eighth of cases. Both training schedules retained the two- and four-leaf results. Neither grouping met both three-leaf goals, even after practicing it. The ordering of the merges still separated overall quality from use of the earliest passage.
@@ -4944,7 +4946,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1167 numbered reports**. The 622 recent records include replications,
+As of 2026-12-30 the toolbox links all **1168 numbered reports**. The 623 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4952,7 +4954,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 524 | [F22]–[F523] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 525 | [F22]–[F524] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5642,6 +5644,7 @@ Run `./research check` after editing.
 [F521]: llm-fundamentals/00521-recsa-trigger/README.md
 [F522]: llm-fundamentals/00522-recsa-rerank/README.md
 [F523]: llm-fundamentals/00523-recsa-minedread/README.md
+[F524]: llm-fundamentals/00524-recsa-utility/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

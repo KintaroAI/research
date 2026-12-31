@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 524 experiments listed. [F00520](00520-recsa-mining/README.md). Continuing F441 with one extra mined competitor per query located 157/384 interrupted groups, up 25 [16, 35] over the original and 20 [12, 29] over matched random sampling. The beam found 126, up 14 [−2, 30] over the original. No live reader test.
+**State (2026-12-30)** · 525 experiments listed. [F00520](00520-recsa-mining/README.md). Continuing F441 with one extra mined competitor per query located 157/384 interrupted groups, up 25 [16, 35] over the original and 20 [12, 29] over matched random sampling. The beam found 126, up 14 [−2, 30] over the original. No live reader test.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -698,6 +698,7 @@ pip install torch numpy
 | [00521-recsa-trigger](./00521-recsa-trigger/) | Planned | Can the reader decide when to retrieve a name while preserving interrupted and intact recall and ordinary precision? |
 | [00522-recsa-rerank](./00522-recsa-rerank/) | Planned | Can joint reading improve Hard Group top-one by ten over prior ordering and five over displaced questions? |
 | [00523-recsa-minedread](./00523-recsa-minedread/) | Planned | Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs? |
+| [00524-recsa-utility](./00524-recsa-utility/) | Planned | Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
