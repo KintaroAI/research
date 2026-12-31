@@ -25,4 +25,4 @@ preflight run verify:
 	timeout 10800 $(PYTHON) -Bu ../dev/recsa_rolling.py $@ $(INPUTS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
-	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit468.py "$(OUT)" "$(F456)" "$(F464)"
+	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit468.py "$(OUT)" "$(F456)" "$(F464)" "$(F257)"
