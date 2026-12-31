@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00468 · Up to five reusable graphs reproduced all 10,240 compact samples and cache writes. Changing key precision changed 31 of 32 continuations within 256 draws. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00470 · Adding absolute match strengths raised first-choice names from 122 to 127 at 4K. It increased ordinary cost to .00966. Interruption supervision alone reduced this to .00529, still above .002. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -724,6 +724,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F467](00467-subword-depthbudget/README.md) Match total comparisons across depths and track where true paths die. Count exact top-two records lost and lower-ranked ones promoted by pruning.
 
 [F468](00468-recsa-rolling/README.md) Bucket by carry depth. Keep the current position and token on device. Feed sampled tokens back and test exact outputs and cache writes under fixed precision.
+
+[F470](00470-recsa-strength/README.md) Add the best local and remote cosine scores to the calibrated gate. Compare log loss against predicting interruption explicitly at the same training prior.
 
 ## Build & Test Commands
 

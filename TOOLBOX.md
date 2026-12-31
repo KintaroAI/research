@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F470] will keep F465 fixed and add absolute match evidence and explicit interruption supervision separately.
+[F470] found no joint pass under absolute evidence or interruption supervision. All three variants cost at least .00529 extra bits per ordinary wordpiece. The best kept only 151 of 162 required interrupted pairs.
 
 [F468] advanced the compact tree with at most five reusable graphs, matching 10,240 samples exactly. Switching key precision changed 31 of 32 continuations within 256 draws. Common openings lasted 95 tokens at the median.
 

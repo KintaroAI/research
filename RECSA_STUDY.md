@@ -133,3 +133,5 @@ includes stable IDs with trainable embeddings.
 * [F467](llm-fundamentals/00467-subword-depthbudget/README.md) · Keep the flat beam. Moving comparisons earlier cost 14 and five correct choices. Moving them later gained nine and lost 15. The flat beam reached 487 and 359 true records that final ranking discarded.
 
 * [F468](llm-fundamentals/00468-recsa-rolling/README.md) · With a graph per carry depth the compact tree reproduced every eager logit in 10,240 generated steps. Switching key precision changed 31 of 32 stories by step 256.
+
+* [F470](llm-fundamentals/00470-recsa-strength/README.md) · Absolute evidence and interruption classification both missed 162 paired wins at 4K. Ordinary loss increased by at least .00529 bits over Recent in every variant.

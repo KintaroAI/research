@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F468](llm-fundamentals/00468-recsa-rolling/README.md) · With a graph per carry depth the compact tree reproduced every eager logit in 10,240 generated steps. Switching key precision changed 31 of 32 stories by step 256.
+[F470](llm-fundamentals/00470-recsa-strength/README.md) · Absolute evidence and interruption classification both missed 162 paired wins at 4K. Ordinary loss increased by at least .00529 bits over Recent in every variant.
 
-Check F454 and F461 on interrupted stories and profile F468 on a free GPU. Keep accuracy and speed claims separate.
+Follow F454 and F461. Separate exact free-running execution from retrieval quality.
 
 Open work in `/tmp/recsa-1230`
 
 [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md)
-[F469](llm-fundamentals/00469-subword-bitmerge/README.md) · [F470](llm-fundamentals/00470-recsa-strength/README.md) · [F471](llm-fundamentals/00471-subword-tags/README.md)
-[F472](llm-fundamentals/00472-subword-lexvote/README.md)
+[F469](llm-fundamentals/00469-subword-bitmerge/README.md) · [F471](llm-fundamentals/00471-subword-tags/README.md) · [F472](llm-fundamentals/00472-subword-lexvote/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
