@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F461](llm-fundamentals/00461-recsa-address/README.md) · Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?
+
 [F460](llm-fundamentals/00460-subword-pageclose/README.md) · Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

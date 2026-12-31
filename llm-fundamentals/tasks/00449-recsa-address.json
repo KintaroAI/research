@@ -1,0 +1,61 @@
+{
+  "id": "recsa-address",
+  "plan": "llm-fundamentals/tasks/00449-recsa-address.md",
+  "plan_sha256": "7cb801c786e7831000fa98f1421cc7d42f8f439a54c263fe0ecd436f66a41b00",
+  "setup": "Repeat the matched F446 interrupted training stream with address supervision in the last reader layer.",
+  "claim": "Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify original F446 endpoints and validation."
+    },
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Check exact content including both candidate addresses."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "noleak",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Validate causal isolation and identical forward logits for different labels."
+    },
+    {
+      "metric": "errors",
+      "group": "update",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify finite auxiliary updates through the fixed pooling operation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "labels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Confirm all three supervised decisions at both offsets."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check success, miss and uncertainty under blocked thresholds."
+    }
+  ]
+}
