@@ -36,3 +36,10 @@ pass an existing screenshot folder as a second argument.
 ```sh
 node llm-fundamentals/dev/recsa_browser/check.cjs ~/data/research/2026-12-30-recsa
 ```
+
+The generation comparison uses F468's sampled continuations.
+Each item checks the exact prompt hash, count of shared IDs,
+sample lengths and all aggregate counts before decoding the two
+strings. A change after a few words can redirect a whole story.
+Only the text and measurements are embedded in the guide. The
+complete logits remain in the numbered data archive.

@@ -127,3 +127,12 @@ footer{padding:25px 0;border-top:1px solid var(--soft);font-size:.8rem;color:var
  .head{display:block}.num{margin-bottom:8px}
  .rowtop{gap:6px}#paper{padding-inline:14px}#source{font-size:.9rem}
 }
+#continuations .excerpt{margin:18px 0 0}
+.excerpt p{font:1.12rem/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;margin:.65rem 0 1.25rem}
+.excerpt p:last-child{margin-bottom:0}
+#given{color:var(--quiet)}
+#firstchange{color:var(--blue);font-weight:650}
+#outputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#outputs[hidden]{display:none}
+.excerpt mark{background:var(--sun);padding:0 .1rem}
+@media(max-width:720px){#outputs{grid-template-columns:minmax(0,1fr)}}

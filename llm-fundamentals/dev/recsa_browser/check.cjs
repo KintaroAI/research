@@ -43,6 +43,20 @@ if(await p.locator('#scope option').count()===3){
  }
  await p.selectOption('#scope','Prompt');
 }
+if(await p.locator('#continuations').isVisible()) {
+ await p.selectOption('#capacity','16384');
+ await p.selectOption('#trajectory','2');
+ assert.equal(await p.textContent('#firstchange'),'All 256 IDs agreed');
+ assert(await p.locator('#outputs').isHidden());
+ await p.selectOption('#capacity','65536');
+ assert.match(await p.textContent('#firstchange'),/subword 6 of 256/);
+ await p.locator('#continuations').evaluate(e=>e.scrollIntoView());
+ if(images) await p.screenshot({path:path.join(images,'story'+width+'.png')});
+ await p.selectOption('#capacity','262144');
+ assert.equal(await p.locator('#trajectory option').count(),1);
+ assert.match(await p.textContent('#firstchange'),/subword 24 of 2,048/);
+ await check();
+}
 await p.fill('#keyword','zzzzzz');assert(await p.locator('#paper').isHidden());
 await p.fill('#keyword','F417');assert(await p.locator('#paper').isVisible());
 await p.fill('#keyword','');

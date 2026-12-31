@@ -266,3 +266,34 @@ document.addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>route());
 list();
 route();
+
+if (D.samples && Object.keys(D.samples).length) {
+    const histories = el('capacity'), rows = el('trajectory');
+    const chooseSample = () => {
+        const panel = D.samples[histories.value];
+        const s = panel[Number(rows.value)];
+        el('given').textContent = '…'+s.context;
+        el('together').textContent = s.common || 'The first sampled IDs differed.';
+        el('together').scrollTop=0;
+        el('outputs').hidden = s.same === s.steps;
+        ['wide','compact'].forEach((key,i)=>{
+            const part = el(key);
+            part.replaceChildren(make('mark',s.first[i]),document.createTextNode(s[key].slice(s.first[i].length)));
+            part.scrollTop=0;
+        });
+        el('firstchange').textContent = s.same === s.steps ? 'All '+fmt(s.steps)+' IDs agreed' :
+            'First difference at subword '+fmt(s.same+1)+' of '+fmt(s.steps);
+        el('agreement').textContent = 'Identical openings across '+panel.length+(panel.length>1?' prompts':' prompt')+'  ·  '+
+            [16,64,256].map(n=>panel.filter(v=>v.same>=n).length+' at '+n+' subwords').join('  /  ');
+    };
+    const chooseCapacity = () => {
+        rows.replaceChildren(...D.samples[histories.value].map((s,i)=>new Option('Prompt '+(i+1),i)));
+        chooseSample();
+    };
+    Object.keys(D.samples).forEach(n=>histories.add(new Option(fmt(Number(n)),n)));
+    histories.value='65536';
+    histories.onchange=chooseCapacity;
+    rows.onchange=chooseSample;
+    chooseCapacity();
+    el('continuations').hidden=false;
+}

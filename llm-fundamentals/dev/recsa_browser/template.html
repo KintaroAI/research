@@ -68,6 +68,23 @@
 <p class="meta" id="bench"></p></div></div>
 <p class="note">The whole prompt can be cheaper even though tree construction and branch selection add overhead. The speed result alone says nothing about which facts a reader will find. See <a href="#F433">F433</a> for separate training measurements.</p>
 </section>
+<section id="continuations" hidden>
+<div class="head"><div class="num">02b</div><div><h2>When the words start to differ</h2>
+<p>Keep the reader and random draws fixed. Round keys in its tree from 32 bits to 16. What changes as the reader feeds its own sampled words back in?</p></div></div>
+<div class="flat filters">
+<label>Cache capacity<select id="capacity"></select></label>
+<label>Prompt<select id="trajectory"></select></label>
+<span id="firstchange" role="status"></span>
+</div>
+<div id="agreement" class="meta"></div>
+<div class="sample excerpt"><h3>What both readers saw</h3><p id="given"></p>
+<h3>What both generated</h3><p id="together"></p></div>
+<div class="grid" id="outputs">
+<article class="sample excerpt"><h3>Original cache · FP32 keys</h3><p id="wide"></p></article>
+<article class="sample excerpt"><h3>Smaller cache · BF16 keys</h3><p id="compact"></p></article>
+</div>
+<p class="meta">Highlights mark the first different subword. After it, the two readers see different histories. Outputs can continue into a new story. The excerpt shows the last 60 prompt IDs and all generated text at temperature 0.85. Counts describe agreement. Story quality was not scored. <a href="#F464">One step</a> · <a href="#F468">Free generation</a></p>
+</section>
 <section id="memory">
 <div class="head"><div class="num">03</div><div><h2>Keeping the past readable</h2>
 <p>A tree can lose a fact when the writer first stores it, when the reader tries to find it, or when the reader interprets it. The three comparisons below separate those failures.</p></div></div>

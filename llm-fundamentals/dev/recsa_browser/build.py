@@ -180,7 +180,8 @@ def stories(data,cache,done):
                     (446,[('Dense · interruptions','DenseResume'),('Tree · interruptions','LearnedResume'),
                           ('Dense · intact','DenseIntact'),('Tree · intact','LearnedIntact')]),
                     (454,[('Dense · mixed 1','DenseFirst'),('Tree · mixed 1','LearnedFirst'),
-                          ('Dense · mixed 2','DenseFlip'),('Tree · mixed 2','LearnedFlip')])]:
+                          ('Dense · mixed 2','DenseFlip'),('Tree · mixed 2','LearnedFlip')]),
+                    (461,[('Tree · address practice','LearnedAddress'),('Tree · shifted practice','LearnedOffset')])]:
         if n in done:
             for key,arm in specs:
                 record,info = archive(data,n,arm,arm)
@@ -200,12 +201,42 @@ def stories(data,cache,done):
     return prompts,results
 
 
+
+def generation(data,done):
+    if 468 not in done:
+        return {}
+    f = folder(data,468)
+    study = read(f/'verified.json')
+    parts = [bytes.fromhex(x) for x in read(folder(data,257)/'pieces.json')]
+    def decode(ids):
+        return b''.join(parts[v] for v in ids).decode(errors='replace')
+    stream = np.memmap(folder(data,257)/'report.bin',mode='r',dtype='<u2')
+    result = {}
+    with np.load(checked(f/'outputs.npz',study['raw'])) as record:
+        for n,row in study['table'].items():
+            windows = []
+            for i,item in enumerate(row['windows']):
+                k = row['samples']
+                start = item['start']
+                history = stream[start:start+int(n)-k+1].astype('i8')
+                require(sha256(history.tobytes()).hexdigest()==item['prompt'],'Prefix mismatch')
+                wide,compact = [record[f'{n}_{i}_{mode}'] for mode in ('wide','compact')]
+                j = int(np.cumprod(wide==compact).sum())
+                require(j==item['same'] and len(wide)==len(compact)==k,'Generation mismatch')
+                windows.append(dict(context=decode(history[-60:]),same=j,steps=k,
+                                    common=decode(wide[:j]),wide=decode(wide[j:]),
+                                    compact=decode(compact[j:]),first=[decode(ids[j:j+1]) for ids in (wide,compact)]))
+            for m,correct in row['matched'].items():
+                require(sum(v['same']>=int(m) for v in windows)==correct,'Wrong shared span')
+            result[n] = windows
+    return result
+
 def build(data,cache,destination,numbers):
     require({423,429,431,435,438,441,444,445}<=set(numbers),'Missing core studies')
     reports = list(index(data,numbers))
     timing = rates(data)
     prompts,results = stories(data,cache,numbers)
-    payload = dict(reports=reports,timing=timing,steps=steps(data,numbers),prompts=prompts,results=results)
+    payload = dict(reports=reports,timing=timing,steps=steps(data,numbers),prompts=prompts,results=results,samples=generation(data,numbers))
     page = (HERE/'template.html').read_text()
     for k,part in [('CSS','style.css'),('NOTES','notes.html'),('JS','app.js')]:
         page = page.replace('__'+k+'__',(HERE/part).read_text())
