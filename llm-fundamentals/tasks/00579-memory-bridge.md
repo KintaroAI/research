@@ -21,3 +21,16 @@ joint eight-answer wins, cost, memory positions, bytes, time per fit and
 per query. The two texts must never be joined inside a writer.
 Register exact fit, readout, decision thresholds and setup checks in this
 file before implementation of training or access to test scores.
+
+## Filler correction before pilot
+
+The repeated period check lost a name and final punctuation in the
+ownership fixtures, with two of the four non-padding strings exact.
+Before seeing any F590 result, switch to the leading IDs of the fixed
+string " It was fun." for the remaining zero to four positions. The
+four miniature fixtures were exact with this suffix. Keep period as a
+negative comparison. Recheck on the full 32 F590 pilot scenes in
+both directions. If merged roots still fail 99% exact records in a
+required cell, diagnose the loss with the original two unmerged leaves
+and use them only after a separate successful qualification. No lowering
+of thresholds or selection of individual rows.
