@@ -56,7 +56,10 @@ def check_clock(d,log,t,doc):
             eq(stamp['capacity'],doc['capacity'][t][k])
             times[k].append(stamp['seconds'])
             if k=='Never':
-                eq(stamp['seconds'][1:4],[0.,0.,0.])
+                eq(stamp['seconds'][1:3],[0.,0.])
+                # Empty output allocation is still timed under tree.
+                eq(stamp['capacity'],[0,0,0])
+                assert arrays['tree'].shape==(0,32)
     base = np.array(base)
     assert base.shape==(8,3) and np.all(base>0)
     def stats(x):
