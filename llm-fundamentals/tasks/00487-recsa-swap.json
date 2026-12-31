@@ -1,0 +1,61 @@
+{
+  "id": "recsa-swap",
+  "plan": "llm-fundamentals/tasks/00487-recsa-swap.md",
+  "plan_sha256": "44ac5f57b08922fab1bfce54c71e39c10e2af0a9b5b3275080f274bb6af8c175",
+  "setup": "Freeze DenseLong and apply eight-way search with both position conventions and two weighting rules.",
+  "claim": "Can original dense positions and correcting summary weights rescue RecSA as a direct replacement?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind the original poolers and readers, dense scores and F431 probe."
+    },
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce all dense prices, choices and paired placements with at least 64 wins."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "operator",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Prove equivalence of the two original operators and the F415 implementation."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify isolation of hidden edits in all six deployments."
+    },
+    {
+      "metric": "errors",
+      "group": "partition",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover full attention and check exact coverage and repeated keys."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test estimation, guard thresholds, strict wins and bootstrap."
+    }
+  ]
+}

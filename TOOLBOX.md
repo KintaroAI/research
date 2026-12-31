@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F499] will swap eight-way search into F496 DenseLong. Factor absolute rotation and the multiplicity of unopened groups, keeping a separately adapted reference.
+
 [F495] will put one name beyond local reach before a child reads an intact story, then move it near the question and compare five readers.
 
 [F494] will repeat F489 on different open stories and measure the cost of requesting a location on ordinary forecasts.
@@ -4894,7 +4896,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1142 numbered reports**. The 597 recent records include replications,
+As of 2026-12-30 the toolbox links all **1143 numbered reports**. The 598 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4902,7 +4904,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 499 | [F22]–[F498] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 500 | [F22]–[F499] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5567,6 +5569,7 @@ Run `./research check` after editing.
 [F496]: llm-fundamentals/00496-subword-replay/README.md
 [F497]: llm-fundamentals/00497-subword-edgefill/README.md
 [F498]: llm-fundamentals/00498-subword-fidelity/README.md
+[F499]: llm-fundamentals/00499-recsa-swap/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

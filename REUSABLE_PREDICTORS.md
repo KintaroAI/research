@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F499](llm-fundamentals/00499-recsa-swap/README.md) · Can original dense positions and correcting summary weights rescue RecSA as a direct replacement?
+
 [F498](llm-fundamentals/00498-subword-fidelity/README.md) · Does matching the attention head predict imitation better than next-word quality?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
