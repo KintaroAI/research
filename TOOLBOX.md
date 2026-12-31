@@ -2786,6 +2786,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F562] will measure single-record insertions and whole ranking times after deferring inverse frequency work to observed query clues.
+
 [F560] found 4,975 reads touching prior text using four lists versus 5,691 taking first place directly. Trail saved .00522 versus the current vote but cost .00322 versus First.
 
 [F558] found that a conservative regular-grid read beat adaptive local by .07115 on fresh interrupted stories, .00186 on Removed. Against Local512 it paid .00440 intact.
@@ -5020,7 +5022,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1205 numbered reports**. The 660 recent records include replications,
+As of 2026-12-31 the toolbox links all **1206 numbered reports**. The 661 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5028,7 +5030,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 562 | [F22]–[F561] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 563 | [F22]–[F562] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5756,6 +5758,7 @@ Run `./research check` after editing.
 [F559]: llm-fundamentals/00559-recsa-span/README.md
 [F560]: llm-fundamentals/00560-recsa-vote/README.md
 [F561]: llm-fundamentals/00561-recsa-doublebank/README.md
+[F562]: llm-fundamentals/00562-recsa-livepost/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

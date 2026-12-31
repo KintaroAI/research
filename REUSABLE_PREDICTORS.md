@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F562](llm-fundamentals/00562-recsa-livepost/README.md) · Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F560](llm-fundamentals/00560-recsa-vote/README.md) · F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote.
 

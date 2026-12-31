@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 562 experiments listed. [F00560](00560-recsa-vote/README.md). Pooling four query lists recovered .00522 over voting within the current eight but lost .00322 to the strongest hit. Earlier text was touched 4,975 times versus 5,691.
+**State (2026-12-31)** · 563 experiments listed. [F00560](00560-recsa-vote/README.md). Pooling four query lists recovered .00522 over voting within the current eight but lost .00322 to the strongest hit. Earlier text was touched 4,975 times versus 5,691.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -736,6 +736,7 @@ pip install torch numpy
 | [00559-recsa-span](./00559-recsa-span/) | Planned | Does more chronological detail at identical addresses improve continuous prediction without excess control loss? |
 | [00560-recsa-vote](./00560-recsa-vote/) | Nearby votes found fewer sources than the first ranked hit | F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote. |
 | [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
+| [00562-recsa-livepost](./00562-recsa-livepost/) | Planned | Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

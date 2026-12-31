@@ -1,0 +1,69 @@
+{
+  "id": "recsa-livepost",
+  "plan": "llm-fundamentals/tasks/00550-recsa-livepost.md",
+  "plan_sha256": "d1d8ddb1930ed35750496d16f2b18f53d02e7006fb3f42a700c3d50118421c2f",
+  "setup": "Compare the original F550 weight refresh, a native eager refresh and computing only reached weights under frequent insertion.",
+  "claim": "Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Bind F550 full rankings, raw tokens, letter rules and archives with checksums."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Both F550 banks per open panel, query order and eligibility."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Match the unmodified F550 search and independent Python weights at changing prefixes, full scores and counts."
+    },
+    {
+      "metric": "errors",
+      "group": "insert",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify frequencies, posting lists, prefix selection and current sizes after single passage inserts."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Detect stale weights where record frequency stays fixed but bank size grows."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm bounded refresh counts and charge the initial scoring allocation."
+    },
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check trial pairing and timing decision boundaries."
+    }
+  ]
+}
