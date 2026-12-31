@@ -107,22 +107,6 @@
     ]
   },
   {
-    "id": "subword-lifespan",
-    "track": "integration",
-    "title": "Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots?",
-    "hypothesis": "Compare two permanent practice snapshots with rotating writers over three changes from F411. Include the first and latest alone.",
-    "test": "Four paths continue F411 for three 6,000-step stages on the same new training stream. Compare first, latest, both and rotating pairs on six generations of saved messages.",
-    "prerequisite": "Require a matching G2 replay, active writer swaps, practice loss and stream checks.",
-    "stop": "Bookends protects each date and both ordering tasks, stays within two points of rotation on G1 and G2.",
-    "cost": "Four paths of 18,000 updates on GPU 1.",
-    "evidence": [
-      "F396",
-      "F403",
-      "F411",
-      "F417"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

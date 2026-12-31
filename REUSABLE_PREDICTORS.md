@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F470](llm-fundamentals/00470-recsa-strength/README.md) · Can a matched correction gate keep ordinary cost under .002 bits while restoring paired and first-choice names?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F465](llm-fundamentals/00465-recsa-permit/README.md) · The learned permission restored first choices after interruption, from 40 to 122 of 768 at 4K. Its ordinary cost was .00648 bits per token against .002 allowed.
+[F442](llm-fundamentals/00442-subword-lifespan/README.md) · After three more changes First, Bookends and Rotate preserved all six formats. Latest kept only 11 perfect original reads despite 93.59% of subwords correct.
 
-Check F454 and F461, then compare correction signals available before the next word. Keep ordinary text guardrails.
+F457 tests the same paths under retrieval, with old keys, rebuilt keys, frozen learned and lexical indexes. Keep the direct-address and missing-source controls.
 
 Open work in `/tmp/recsa-1230`
 
-[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F467](llm-fundamentals/00467-subword-depthbudget/README.md) · [F468](llm-fundamentals/00468-recsa-rolling/README.md)
-[F469](llm-fundamentals/00469-subword-bitmerge/README.md)
+[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md)
+[F467](llm-fundamentals/00467-subword-depthbudget/README.md) · [F468](llm-fundamentals/00468-recsa-rolling/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md)
+[F470](llm-fundamentals/00470-recsa-strength/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

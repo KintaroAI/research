@@ -2295,7 +2295,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F457] will test saved, rebuilt, frozen and lexical indexes across six generations on the same records.
 
-[F442] will compare two permanent practice snapshots with rotating writers over three changes from F411. Include the first and latest alone.
+[F442] kept every archive above 94% exact with the first and preceding writers. The original writer alone passed too. Latest fell from 1,945 correct oldest reads to 11 while continuing to improve at ordering.
 
 [F437] confirmed both probability blends on 1,536 different stories with old thresholds. Updating weights kept 100.07–102.49% and capped excess costs at two bits per question, yet slightly hurt over eight in ten missing cases. Strict missed one retention bound.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 471 experiments listed. [F00465](00465-recsa-permit/README.md). A 10% interruption prior raised correct first guesses from 40 to 122 of 768. Ordinary text lost .00648 bits per token. Even a 1% prior missed the .002 limit.
+**State (2026-12-30)** · 471 experiments listed. [F00442](00442-subword-lifespan/README.md). Practicing the first and preceding writers on current text preserved six generations after 18,000 more updates. Practicing only the latest reduced perfect original reads from 1,945 to 11 of 2,048.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -616,7 +616,7 @@ pip install torch numpy
 | [00439-subword-timefold](./00439-subword-timefold/) | Both tests passed | Regroup used one summed key and chose 3,212 of 7,680 sources versus 2,565 with anchor keys. It saved .036267 bits per subword over recent input on the two F432 banks. |
 | [00440-subword-courier](./00440-subword-courier/) | Natural continuation passed. Syntax blocked | On two panels a second language model reading Joint saved .1988 and .2028 bits over a recency-weighted mean. Predict gained .0123 and .0111 more but lost about 30 points of ordered readback. |
 | [00441-recsa-locate](./00441-recsa-locate/) | Learned lookup passed | Learned retrieval raised interrupted wins from 1 to 26 at 4K and from 1 to 17 at 16K. It cost eight and five intact stories. Even correct first addresses still failed often. |
-| [00442-subword-lifespan](./00442-subword-lifespan/) | Planned | Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots? |
+| [00442-subword-lifespan](./00442-subword-lifespan/) | Two snapshots passed. Latest failed | After three more changes First, Bookends and Rotate preserved all six formats. Latest kept only 11 perfect original reads despite 93.59% of subwords correct. |
 | [00443-subword-repfold](./00443-subword-repfold/) | Both registered tests passed, long missing guard narrow | Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032. |
 | [00444-recsa-index](./00444-recsa-index/) | Both gates missed | The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten. |
 | [00445-recsa-reread](./00445-recsa-reread/) | Copy missed retention, neighbors helped | Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention. |
