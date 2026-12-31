@@ -116,6 +116,112 @@ name. With the original locator and a hard switch, this kept 82 of
 prefixes and 94.27% of the name questions. It cannot tell from
 those 32 tokens alone whether the answer is already nearby.
 
+## Where the next improvement came from
+
+### Search, encoding and rank
+
+In [F529](llm-fundamentals/00529-recsa-branch/README.md), replacing
+the mean at inner nodes by one learned correction moved 41 more
+correct addresses into eight finalists at the same beam width.
+[F533](llm-fundamentals/00533-recsa-branchread/README.md) repeated
+the test on a panel with early and late introductions. The gain
+was 25 in the list, four at first place and three in the final
+paired answers. Accuracy fell on late introductions. At 49,152
+passages [F540](llm-fundamentals/00540-recsa-canopy/README.md)
+found 737 first choices with recursive compression and 745 with
+the mean at 1,342 comparisons. Keep the cheap mean for now.
+
+A more reliable improvement came **after** finding 16 candidates.
+[F547](llm-fundamentals/00547-recsa-unitkey/README.md) normalized
+each stored key, improving first choices from 745 to 908 at the
+same comparison count. The norms had been influencing the answer.
+[F545](llm-fundamentals/00545-recsa-interaction/README.md) added
+a trainable comparison of word matches and vector similarity.
+Training on 15 hard candidates and inserting the true passage taught
+the network an unintended rule. The artificially inserted passage
+was often the least similar one. On literal searches the trained
+model put **two out of 3,072** correct passages first.
+
+[F548](llm-fundamentals/00548-recsa-admitted/README.md) trained
+the same comparator on lists containing a real hit without forced
+insertion. That gave 1,023 correct first choices on the literal
+search and 1,138 on the tree. [F551](llm-fundamentals/00551-recsa-finalists/README.md)
+and [F553](llm-fundamentals/00553-recsa-streamrank/README.md)
+asked whether this helps the same frozen reader. On the second
+panel of 3,072 different stories, taking two passages among 16
+gave these results.
+
+| Search at 49,152 records | Source in 16 | Chosen by cosine | Chosen by trained comparison | Additional bits saved per subword |
+|---|---:|---:|---:|---:|
+| Similarity tree | 1,346 | 982 | 1,160 | .003181 |
+| Literal clues | 1,295 | 1,086 | 1,155 | .001262 |
+
+The last column averages source-present and source-absent readings
+equally. Improvement mainly comes from the present case. Missing
+sources slightly favored cosine. Over half the correct passages
+never enter either individual list. Changing the ranker alone
+cannot solve those cases.
+
+### Does another memory lead to the right one?
+
+[F532](llm-fundamentals/00532-recsa-follow/README.md) reached 312
+of 384 earlier name groups by following rare word links, but chose
+150 against 156 using the question directly at the same budget.
+[F538](llm-fundamentals/00538-recsa-chain/README.md) searched for
+an event near the question and used the event to find an older
+passage. It found 455 older passages against 616 with direct search.
+Giving the right intermediate event by hand raised that to 799.
+Simply storing the two consecutive parts together reached 778.
+This suggests keeping several hypotheses available until new text
+can distinguish them. It does not establish a working two-hop rule.
+
+### Cost of reading and writing
+
+[F546](llm-fundamentals/00546-recsa-sharedprice/README.md) halved
+reader time by scoring the already visible text in the same causal
+pass as its continuation, yet saved only 5.53% overall. The search
+code dominated. [F549](llm-fundamentals/00549-recsa-repeatread/README.md)
+confirmed predictive improvements with two different searches on a
+second panel. The cheaper copying head from [F544](llm-fundamentals/00544-recsa-pointer/README.md)
+retained only 40–59% of the original benefit on this panel.
+
+[F550](llm-fundamentals/00550-recsa-fastpost/README.md) implemented
+the same word and adjacent pair lookups in C++. On an RTX 4090 with
+one CPU thread for lookup, the time through Shared prediction fell
+from about 1,290 to 135 ms for 128 questions. All 12,288 ordered
+lookups matched. The search structure alone fell from 62.8 to
+24.8 MiB per bank, excluding passages, vectors and models. The
+whole computation still took over nine times the cost of Recent.
+It refreshed a frequency table on each insert batch, a problem
+for one-at-a-time writes.
+
+### Is a distant memory useful without a name question?
+
+[F543](llm-fundamentals/00543-recsa-continuous/README.md) searched
+on every prediction in a 128-subword ending. A tree using the
+frozen locator trained on repeated words retained 90.25% of scan
+benefits at 12.81% of the query comparisons. After interruptions
+the reader saved .01548 bits per subword and after removing the
+real source it still saved .00461. Even the better result recovered
+just 3.5% of the penalty for the interruption.
+
+[F554](llm-fundamentals/00554-recsa-reconnect/README.md) tried
+a different reader on those histories. Every 32 tokens it reopened
+128 tokens around a retrieved address followed by the most recent
+32. A separate reader kept the most recent 512 tokens. Their
+adaptive combination saved .09405 after interruptions, yet **96
+recent tokens alone** saved .13806. An interruption makes much
+of the recent history irrelevant.
+
+[F556](llm-fundamentals/00556-recsa-nested/README.md) separated
+trust in a passage from trust in the retrieval procedure. The reader
+reset its odds on every new passage, carrying the outer odds for
+all 128 predictions. That saved .04933 over carrying both sets of
+odds. Replacing a 32-token short-context option with a real memory
+saved .03893 more after interruptions. Against the standard reader
+using 512 tokens it still lost .00595 on intact stories. Verify
+both local baselines on separate evaluation stories.
+
 ## Experiments
 
 * [F520](llm-fundamentals/00520-recsa-mining/README.md) · Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty.
