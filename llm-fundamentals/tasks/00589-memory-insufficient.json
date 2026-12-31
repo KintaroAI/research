@@ -1,0 +1,61 @@
+{
+  "id": "memory-insufficient",
+  "plan": "llm-fundamentals/tasks/00589-memory-insufficient.md",
+  "plan_sha256": "a2b2f415cf07867bcc5ab6e5992f130567ca242917ea723b82eea2ce8916ec22",
+  "setup": "Frozen paired596 and Qwen. Fresh six-clause panels. Calibrate only familiar pilot thresholds.",
+  "claim": "Does greedy matching know when the two supplied summaries have insufficient evidence?",
+  "input": [
+    {
+      "group": "reference",
+      "metric": "accuracy",
+      "op": "==",
+      "limit": 1.0,
+      "min_count": 384,
+      "reason": "Require exact truth and reasons on both pilot sets."
+    },
+    {
+      "group": "coverage",
+      "metric": "minimum",
+      "op": ">=",
+      "limit": 32.0,
+      "min_count": 12,
+      "reason": "Check all variants in both pilot vocabularies."
+    },
+    {
+      "group": "decode",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 128,
+      "reason": "Require high baseline recovery on unique evidence in each vocabulary."
+    }
+  ],
+  "control": [
+    {
+      "group": "shortcut",
+      "metric": "hits",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 128,
+      "reason": "No unique result by matching clause position."
+    },
+    {
+      "group": "linear",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 384,
+      "reason": "Cross check chosen conditional against all pairs."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "fixtures",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Check ties, no matches, conflicts and changed bindings."
+    }
+  ]
+}
