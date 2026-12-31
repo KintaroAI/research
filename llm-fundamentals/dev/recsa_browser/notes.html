@@ -10,3 +10,15 @@
 <p>Two 14-bit positions can carry a learned message about 48 older subwords. Combine it with the latest 14 literals and send 28 bytes. On 8,192 new stories this saved .08555 bits per predicted wordpiece over 16 literal IDs.</p>
 <p>Exchanging the messages between stories with identical keyword pairs still hurt. Ordinary Huffman coding did better if allowed about 25 reader positions at those same bytes.</p>
 <a href="#F463">Packet size</a> · <a href="#F466">Matched keywords</a></article>
+<article><h3>Finding an old message</h3>
+<p>Given the address, a later reader recovered 1,476 of 1,536 original messages exactly. Searching six writing dates using the original keys found only one correct old passage in the top eight.</p>
+<p>Rebuilding keys from old summaries recovered 425. Searching by rare subwords recovered 913. A stored representation and an index need separate tests.</p>
+<a href="#F457">Look up old passages</a> · <a href="#F474">Change the query</a></article>
+<article><h3>Reusing a merge</h3>
+<p>One learned operation combined two or four passages of 48 subwords. Training on two one quarter of the time kept both skills. Neither arrangement of three passages passed.</p>
+<p>Practicing the uneven split or explicitly identifying the size of each child still left a tradeoff between average cost and earlier details.</p>
+<a href="#F491">Mixed practice</a> · <a href="#F501">Uneven splits</a> · <a href="#F507">Child sizes</a></article>
+<article><h3>Testing a frozen replacement</h3>
+<p>Use recorded attention to screen methods cheaply. The best imitation of the original model can still lose to another method on the true next word. Confirm on the entire reader.</p>
+<p>Changing an earlier detail should also change the answer. First prove that the baseline can do this on an easy version. Two proposed longer tests stopped here.</p>
+<a href="#F498">Imitation</a> · <a href="#F495">Short control</a> · <a href="#F500">Boundary check</a></article>

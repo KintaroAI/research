@@ -30,7 +30,7 @@ function condition() {
     const size = el('size').value;
     return size==='1024' ? 'Base' : place+size;
 }
-const privileged = new Set(['Nearby address','Right address','Right passage']);
+const privileged = new Set(['Nearby address','Right address','Right passage','Exact · far','Wrong · far','Exact · shifted','Wrong · shifted']);
 function showMethods() {
     const group = D.results[condition()];
     if (!(current in group)) current = 'Tree';
@@ -40,7 +40,7 @@ function showMethods() {
     for (const k of ['Lead','Gap']) el(k).setAttribute('aria-pressed',place===k && !el('loc').disabled);
     el('filler').textContent = fmt(+el('size').value-1024)+' additional subwords';
     for (const [label, item] of Object.entries(group)) {
-        const given = privileged.has(label);
+        const given = privileged.has(label)||item.hint;
         const row = make('button', null, 'row'+(given?' priv':''));
         row.type = 'button';
         const background = make('span');
@@ -94,7 +94,15 @@ function showStory() {
         const n = Array.isArray(read.offset[i]) ? read.offset[i][edit] : read.offset[i];
         notes.push(n===0 ? 'The locator chose the exact name.' : 'The locator chose a word '+fmt(Math.abs(n))+' positions '+(n>0?'after':'before')+' the name.');
     }
-    if (privileged.has(current)) notes.push('The reader received a position hint based on the answer location.');
+    if (read.n===510) {
+        if (current==='Age4') notes.push('The four previous blocks stay exact. Older words appear as averages.');
+        else notes.push('The reader opens eight words '+(current.startsWith('Exact')?'around the clue':'from the wrong location')+
+            (current.endsWith('shifted')?' and moves the keys 15,360 positions closer.':' at the original clue positions.'));
+    }
+    if (read.age) {
+        notes.push(!read.active||read.active[i]?'The group appears '+read.age+' positions behind the question.':'This group was already visible. Attention stayed unchanged.');
+    }
+    if (privileged.has(current)||read.hint) notes.push('The reader received a position hint based on the answer location.');
     el('probe').textContent = notes.join(' ');
 }
 for (const id of ['Lead','Gap']) el(id).onclick=()=>{place=id; showMethods()};
@@ -381,12 +389,12 @@ if (Object.keys(D.licenses).length) {
     el('permission').onchange=adjust;
     adjust();
 }
-function scoreRows(id,rows,active,update,signed=false) {
-    const box=el(id),max=Math.max(...rows.map(r=>Math.abs(r.value)),.00001);
+function scoreRows(id,rows,active,update,signed=false,digits=5,ceiling=0) {
+    const box=el(id),max=ceiling||Math.max(...rows.map(r=>Math.abs(r.value)),.00001);
     const buttons=rows.map(({key,label,value},i)=>{
         const b=make('button',null,'hrow');
         b.setAttribute('aria-pressed',String(active===key));
-        b.append(make('span',label),make('strong',(signed&&value>0?'+':'')+value.toFixed(5)));
+        b.append(make('span',label),make('strong',(signed&&value>0?'+':'')+value.toFixed(digits)));
         if (!signed) {
             const bar=make('span',null,'track'),part=make('span',null,active===key?'added':'kept');
             part.style.width=(value/max*100)+'%';
@@ -444,4 +452,161 @@ if (D.scorecard.complete) {
     }
     el('part').onchange=imitation;
     imitation();
+}
+if (D.scorecard.width) {
+    el('width').hidden=false;
+    el('navwidth').hidden=false;
+    if (D.scorecard.width.all.rows.Exchange) el('swapped').hidden=false;
+    let selected='Search16';
+    function reach(){
+        const {count,lo,hi,rows}=D.scorecard.width[el('distance').value];
+        const row=rows[selected];
+        el('coverage').textContent=count+' stories · '+lo+'–'+hi+' subwords to the clue';
+        scoreRows('widthbars',Object.keys(rows).map(key=>({key,label:key,value:rows[key].wins})),
+            selected,key=>{selected=key;reach()},false,0,count);
+        el('widthname').textContent=selected;
+        el('widthdata').replaceChildren(
+            line('Kept from Full',row.same+' / '+rows.Full.wins),
+            line('Lost',rows.Full.wins-row.same),
+            line('New wins',row.wins-row.same),
+            line('Opened the clue',row.open+' / '+count),
+            line('Valid scores',row.valid.toFixed(2)),
+            line('Extra bits',row.extra.toFixed(5)));
+    }
+    el('distance').onchange=reach;
+    reach();
+}
+if (D.scorecard.donors) {
+    el('donor').hidden=false;
+    function donor(){
+        const {decision,rows}=D.scorecard.donors[el('band').value][el('donorpanel').value];
+        for (const [id,row] of [['localgain',rows.Local],['othergain',rows.Donor]]){
+            el(id).replaceChildren(line('Bits saved',row.saving[0].toFixed(6)),
+                line('95% interval',row.saving.slice(1).map(x=>x.toFixed(5)).join(' to ')),
+                line('Changed choices',fmt(row.changed)));
+        }
+        el('swapnote').textContent=decision.equivalent==='success'?
+            'The entire interval for swapping histories falls within the ±0.002-bit tolerance. The identity of the history changed decisions with little effect on average loss.':
+            'The interval crosses the 0.002-bit threshold. These results leave open whether using the right history makes a meaningful difference.';
+    }
+    el('band').onchange=donor;
+    el('donorpanel').onchange=donor;
+    donor();
+}
+if (D.scorecard.position) {
+    el('position').hidden=false;
+    let active='TrueNear';
+    const names={Age4:'Age4',TrueOld:'Exact · far',WrongOld:'Wrong · far',TrueNear:'Exact · shifted',WrongNear:'Wrong · shifted'};
+    function position(){
+        const data=D.scorecard.position;
+        scoreRows('positions',Object.keys(names).map(key=>({key,label:names[key],value:data[key].pairs})),
+            active,key=>{active=key;position()},false,0,128);
+        const row=data[active];
+        el('posname').textContent=names[active];
+        el('posdata').replaceChildren(
+            line('Strict wins',row.pairs+' / 128'),
+            line('First in vocabulary',row.first+' / 256'),
+            line('Median edit effect',row.median.toFixed(3)+' bits'),
+            line('Mean peak on slot',active==='Age4'?'Pooled':(100*row.peak).toFixed(3)+'%'));
+    }
+    el('seePos').onclick=()=>{
+        current=names[active];place='Gap';el('size').value='16384';showMethods();
+    };
+    position();
+}
+if (D.scorecard.locator) {
+    el('locate').hidden=false;
+    el('navlocate').hidden=false;
+    const controls=el('whichpanel');
+    for (const n of Object.keys(D.scorecard.locator)) controls.add(new Option(n==='128'?'First 128':'Other 384',n));
+    controls.selectedIndex=controls.options.length-1;
+    const hints={
+        known:'Wins if we always supply the correct group, with its virtual start 128 positions before the question.',
+        hits:'Number of stories where the search opened the correct group of eight.',
+        right:'Both edits favored the right name after search found the correct group.',
+        all:'Strict wins across all stories, including any wins with a different group.',
+        both:'Both edits also won against the entire vocabulary.'
+    };
+    let focus='right';
+    function lookup(){
+        const {rows,n,known}=D.scorecard.locator[controls.value];
+        const r=rows[el('locmethod').value];
+        const bars=[['known','Supplied wins',known],['hits','Found clue',r.hits],['right','Found and used',r.right],
+                    ['all','All wins',r.wins],['both','Full vocabulary',r.both]];
+        scoreRows('located',bars.map(([key,label,value])=>({key,label,value})),focus,
+            key=>{focus=key;lookup()},false,0,+controls.value);
+        el('selectnote').textContent=hints[focus];
+        el('locdetail').replaceChildren(
+            line('Found the clue',r.hits+' / '+controls.value),
+            line('Used when found',r.right+' / '+r.hits),
+            line('Missed despite access',r.hits-r.right),
+            line('Intact answers kept',r.kept+' / '+r.base),
+            line('All intact wins',r.lead+' / '+controls.value),
+            line('Search comparisons',fmt(r.work)));
+        for (const [id,num] of [['locreport',n],['knownreport',n===515?511:514]]) {
+            el(id).href='#F'+num;
+            el(id).textContent=(id==='locreport'?'Learned search':'Supplied location')+' · F'+num;
+        }
+    }
+    controls.onchange=lookup;
+    el('locmethod').onchange=lookup;
+    lookup();
+}
+if (D.scorecard.examples) {
+    const kind=el('examplekind');
+    const indices={used:0,unused:0,miss:0};
+    el('showexample').onclick=()=>{
+        const k=kind.value;
+        const examples=D.scorecard.examples[k];
+        i=examples[(indices[k]++)%examples.length];
+        current='Group · 128';
+        place='Gap';edit=0;
+        el('size').value='16384';
+        showMethods();
+        const methods=el('methods'), row=methods.querySelector('[aria-pressed=true]');
+        methods.scrollTop+=row.getBoundingClientRect().top-methods.getBoundingClientRect().top;
+    };
+}
+if (D.examples.length) {
+    el('trace').hidden=false;
+    const kind=el('pickkind'), chooser=el('pickstory');
+    let side=0;
+    function pick(){
+        const item=D.examples[+chooser.value];
+        for (const [j,id] of ['nameA','nameB'].entries()){
+            el(id).textContent=item.names[j];
+            el(id).setAttribute('aria-pressed',String(side===j));
+            el(id).onclick=()=>{side=j;pick()};
+        }
+        el('snippet').replaceChildren(...item.memory[side].map(word=>{
+            const token=make('span',word.replaceAll(' ','·').replaceAll('\n','↵')||'∅');
+            if (word.trim()===item.names[side] && item.hit) token.className='selected';
+            return token;
+        }));
+        el('asked').textContent='… '+item.question+' ___';
+        el('traceaddr').textContent='The clue is '+fmt(item.distance)+' positions back. '+
+            (!item.opened?'The selected group was already visible.':item.hit?'The retrieved group contains the earlier name.':'The retrieved group missed the earlier name.');
+        const row=(name,arm)=>{
+            const word=item.first[arm][side];
+            return line(name,word,word===item.names[side]?'good':'bad');
+        };
+        el('firstword').replaceChildren(row('Summaries only for old text','Age4'),
+            row('Group at true positions','GroupOld'),row('Group at distance 128','Group'),
+            line('Target',item.names[side]));
+        el('whowon').textContent=({
+            both:'Both edits put the correct name first after repositioning.',
+            pair:'The two-name preference followed both edits. At least one edit had another token in first place.',
+            unused:'The locator found the right group, but the paired preference failed.',
+            miss:'The locator chose a different group. The paired preference failed.'
+        })[item.kind];
+    }
+    function populate(){
+        const eligible=D.examples.map((s,n)=>({...s,n})).filter(s=>s.kind===kind.value);
+        chooser.replaceChildren(...eligible.map(s=>new Option('Row '+s.id,s.n)));
+        if(kind.value==='both')chooser.value=String(eligible.find(s=>s.id===7).n);
+        side=0;pick();
+    }
+    chooser.onchange=pick;
+    kind.onchange=populate;
+    populate();
 }

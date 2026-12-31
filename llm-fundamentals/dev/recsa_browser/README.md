@@ -58,3 +58,36 @@ the archived loss arrays. F498 compares five frozen replacements
 on 64 other windows. Select one strategy to track its rank as the
 criterion changes from matching the original probability distribution
 to predicting the actual next subword.
+
+F508 adds the width comparison. It derives the post hoc distance
+split from the actual leaves of Recent16 and recounts the intersection
+with the original dense wins. Both score budgets exclude indexing and
+projection. F509 compares true and unrelated older summaries, holding
+age and multiplicity fixed. F510 shows the effect of moving the
+supplied group to a nearer position. The link under that chart opens
+the corresponding reader for the currently selected story.
+
+In the 16K story selector, a dagger denotes a position supplied by
+the experiment. F511 tries fixed distances with those hints. F512
+and F515 use the same tree and scan proposals at two different
+apparent distances. Each entry checks alignment to the original
+story and both target names before displaying the margins.
+
+F513 adds a borrowed opening schedule to the width chart. F514 and
+F516 separate correct addresses, correct answers after each edit and
+full-vocabulary wins on 384 other stories. The build verifies the
+answers against the supplied group whenever a locator hits the cue.
+Under Retrieval, open a first-panel example to compare a successful
+reader, a failure after access and a failure to find an otherwise
+usable clue. Each click steps through actual paired predictions.
+
+The F516 name switcher uses saved token IDs, predictions and
+locations on the other 384 stories. It shows each reader's highest
+ranked token. Row 7 was chosen to illustrate the difference between
+finding a group and using it. The selector also offers every miss
+and every failure after a correct lookup.
+
+When all F415 through F518 are included, the expandable overview
+embeds the synthesis from RECSA_STUDY.md. Its numbered report links
+work offline. The published strong result with a supplied address
+is explicitly separate from the learned locator's performance.

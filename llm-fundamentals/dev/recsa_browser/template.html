@@ -10,7 +10,7 @@
 <body>
 <header>
 <div class="bar"><div class="imprint"><i aria-hidden="true"></i>Research <span>/</span> Language</div>
-<nav aria-label="Experiments"><a href="#recall">Recall</a><a href="#timing">Speed</a><a href="#memory">Memory</a><a href="#reports">Reports</a></nav></div>
+<nav aria-label="Experiments"><a href="#recall">Recall</a><a href="#timing">Speed</a><a id="navwidth" hidden href="#width">Width</a><a id="navlocate" hidden href="#locate">Retrieval</a><a href="#memory">Memory</a><a href="#reports">Reports</a></nav></div>
 </header>
 <main>
 <div class="intro">
@@ -18,6 +18,7 @@
 <span class="eyebrow">Lab notebook <span>/</span> 30 December 2026</span>
 <h1>A story<br>interrupted<span>.</span></h1>
 <p class="deck">Can a small Transformer remember who was speaking after thousands of unrelated words?</p>
+<p class="meta"><a href="#trace">Change one name</a> · <a href="#locate">Explore 16K recall</a></p>
 </div>
 <figure id="signal">
 <figcaption>Same story, different interruptions</figcaption>
@@ -25,6 +26,7 @@
 <p class="meta">Paired answers correct at 4,096 positions out of 128. The earlier name changes once. Both answers must follow it. <a href="#F431">F431</a></p>
 </figure>
 </div>
+__OVERVIEW__
 <section id="recall">
 <div class="head">
 <div class="num">01</div>
@@ -104,6 +106,74 @@
 <small>Extra bits per wordpiece over Dense. Lower is better. Select a method in either list to follow it.</small></figure></div>
 <p class="note" id="howclose"></p>
 <p class="meta"><a href="#F496">Replay on CPU</a> · <a href="#F498">64-window confirmation</a></p>
+</section>
+<section id="width" hidden>
+<div class="head"><div class="num">02e</div><div><h2>How far did the reader reach?</h2>
+<p>Every story has 4,096 subwords. The longest gap between the two names is only 433. Compare opening the 16 latest groups at each level with choosing groups by attention score.</p></div></div>
+<div class="flat filters"><label>Where the clue appears<select id="distance">
+<option value="all">All stories</option><option value="short">Within direct recent access</option><option value="long">Beyond direct recent access</option>
+</select></label><span id="coverage" class="meta"></span></div>
+<div class="grid chart">
+<figure><figcaption>Correct after both edits</figcaption><div id="widthbars" class="ranks"></div>
+<small>Select a row to see which answers survived. The distance split was made after the experiment. A clue counts as opened when at least one head reached it on each edit.</small></figure>
+<article class="stats"><h3 id="widthname"></h3><div id="widthdata" aria-live="polite"></div></article></div>
+<p class="note" id="swapped" hidden>Exchange opens the groups selected for another story at exactly the same positions in every head. It keeps this story’s keys, values and scores. This tests how much the search depends on matching the actual input. <a href="#F513">Exchange test</a></p>
+<p class="meta">Forecast costs use all 262,144 ordinary targets, independent of the story filter. Scores count visible candidates per head before softmax. Search8 carries 192 padded positions, Search16 and Recent16 carry 320. Timing requires a separate benchmark. <a href="#F504">First panel</a> · <a href="#F508">Other 384 stories</a></p>
+</section>
+<section id="position" hidden>
+<div class="head"><div class="num">02f</div><div><h2>What if we know where to look?</h2>
+<p>Interrupt a story with 15,360 subwords. At the final question, offer the reader eight old subwords. Choose the correct group or a different one. Change just the positions assigned to their keys.</p></div></div>
+<div class="grid chart">
+<figure><figcaption>Correct after both edits out of 128</figcaption><div id="positions" class="ranks"></div>
+<small>The shifted keys appear 15,360 places closer. The wrong group comes from the same older summary, 64 places away. The peak is the highest attention on the tested slot across heads and layers, averaged across questions. Each row opens its own measurements.</small></figure>
+<article class="stats"><h3 id="posname"></h3><div id="posdata" aria-live="polite"></div></article></div>
+<p class="note">This test supplies the address and interruption length. A working search method has to discover the address. <a href="#F510">Position test</a> · <a href="#recall" id="seePos">Inspect the selected reader on a story</a></p>
+</section>
+<section id="donor" hidden>
+<div class="head"><div class="num">02g</div><div><h2>Did the specific history help?</h2>
+<p>Keep recent text and swap older summaries with a different story stream. Each summary keeps the same age and weight. Compare with omitting the older summaries.</p></div></div>
+<div class="flat filters">
+<label>Previous exact blocks<select id="band"><option value="4">4 × 128</option><option value="1">1 × 128</option></select></label>
+<label>16K windows<select id="donorpanel"><option value="New">84 other windows</option><option value="Old">28 original endpoints</option></select></label></div>
+<div class="grid">
+<article><h3>Gain over local text alone</h3><div id="localgain"></div></article>
+<article><h3>Gain over an unrelated history</h3><div id="othergain"></div></article></div>
+<p id="swapnote" class="note"></p>
+<p class="meta">Gains are bits saved per next subword. Intervals resample 14 pairs of streams. Changes count differences from the reader with its own history. <a href="#F506">Weight by scale</a> · <a href="#F509">Donor comparison</a></p>
+</section>
+<section id="locate" hidden>
+<div class="head"><div class="num">02h</div><div><h2>Finding the clue and using it</h2>
+<p>Keep the same 15,360-subword interruption. A second model looks for earlier mentions. The reader treats the chosen eight subwords as if they began 128 positions back. Compare this with supplying exactly the right group.</p></div></div>
+<div class="flat filters"><label>Open stories<select id="whichpanel"></select></label>
+<label>Locator<select id="locmethod"><option value="Group">Content tree</option><option value="Scan">Full scan</option></select></label></div>
+<div class="grid chart">
+<figure><figcaption>Interrupted stories</figcaption><div class="ranks" id="located"></div><small id="selectnote"></small></figure>
+<article class="stats"><h3>What changed?</h3><div id="locdetail"></div></article></div>
+<p class="note">The locator sees the question and masked contexts of detected earlier mentions. The supplied group is a diagnostic. A reader might find the right group and still prefer the wrong name. The full vocabulary test asks whether the answer also beats every other word on both edits.</p>
+<p class="meta">Comparisons count only scores in the search index. They exclude building the tree, forming keys and running the Transformer. <a id="locreport"></a> · <a id="knownreport"></a></p>
+<div class="flat filters"><label>Inspect a first-panel story
+<select id="examplekind"><option value="used">Found and used</option>
+<option value="unused">Found but misread</option>
+<option value="miss">Missed but usable</option></select></label>
+<a id="showexample" href="#recall">See the two edits</a></div>
+<p class="meta">On the first 128 stories, compare Group · 128 with Known · 128. One uses learned search, the other receives the true location. Changing the name shows how much it sways the prediction. <a href="#trace">Inspect first choices on the other 384 stories</a>.</p>
+</section>
+<section id="trace" hidden>
+<div class="head"><div class="num">02i</div><div><h2>Change one name</h2>
+<p>Switch the earlier name and check the model’s first choice from the full vocabulary. Both versions share the question, the 15,360 inserted subwords and the location chosen by search.</p></div></div>
+<div class="flat filters">
+<label>Result<select id="pickkind"><option value="both">Both names first</option><option value="pair">Won the pair only</option><option value="unused">Found but misread</option><option value="miss">Missed the clue</option></select></label>
+<label>Story<select id="pickstory"></select></label>
+<fieldset><legend>Earlier name</legend><div class="choice"><button type="button" id="nameA"></button><button type="button" id="nameB"></button></div></fieldset>
+</div>
+<div class="grid">
+<article class="stats"><h3>Eight subwords chosen by search</h3><p id="snippet"></p>
+<small>Each box is one token. A dot marks a space and ↵ marks a line break.</small>
+<p class="meta" id="traceaddr"></p>
+<h3>At the question</h3><p class="phrase" id="asked"></p></article>
+<article class="stats"><h3>First choice</h3><div id="firstword" aria-live="polite"></div><p class="meta" id="whowon"></p></article>
+</div>
+<p class="meta">These are the 384 other open stories. The paired test compares only two names. A different word can still rank above both. Examples are grouped by outcome. <a href="#F516">F516</a></p>
 </section>
 <section id="memory">
 <div class="head"><div class="num">03</div><div><h2>Keeping the past readable</h2>

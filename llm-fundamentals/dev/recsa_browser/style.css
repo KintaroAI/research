@@ -148,3 +148,15 @@ button.hrow:hover{border-color:var(--quiet)}
 #condition{max-width:54ch;align-self:center}
 #lookup figure{min-width:0}
 @media(max-width:780px){#permissionviews{grid-template-columns:1fr}.hrow .track{height:6px}#trust .big{font-size:2rem}}
+nav{flex-wrap:wrap;justify-content:center}@media(max-width:590px){nav{gap:8px 14px}}
+.phrase{font:1.28rem/1.4 var(--serif);overflow-wrap:anywhere}#firstword .line{padding:14px 0}
+#snippet{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+#snippet span{padding:5px 7px;font:1rem/1.4 var(--mono);background:var(--bg);border:1px solid var(--soft);border-radius:4px;overflow-wrap:anywhere}
+#snippet .selected{color:var(--sheet);background:var(--blue);border-color:var(--blue)}
+#overview{border-top:1px solid var(--soft);padding:18px 0;overflow-wrap:anywhere}
+#overview summary{color:var(--blue);font-weight:600;cursor:pointer}
+#overview>p,#overview>ul,#overview>ol{max-width:78ch}
+#overview h2,#overview h3{margin:1.2em 0 .7em;font-size:1.7rem}
+#overview table{display:block;overflow:auto;max-width:100%;border-collapse:collapse;font-size:.94rem}
+#overview td,#overview th{padding:6px 10px;border-bottom:1px solid var(--soft)}
+#overview th{background:var(--mist)}

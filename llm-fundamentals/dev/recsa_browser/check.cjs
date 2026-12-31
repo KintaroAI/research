@@ -14,6 +14,13 @@ assert.deepEqual(errors,[]);
 const check=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
 await check();
 if(images) await p.screenshot({path:path.join(images,'top'+width+'.png')});
+if(await p.locator('#overview').count()){
+ await p.click('#overview summary');
+ assert.match(await p.textContent('#overview'),/274 of 295/);
+ assert(await p.locator('#overview a[href="#F516"]').count());
+ await check();
+ await p.click('#overview summary');
+}
 await p.locator('#recall').evaluate(e=>e.scrollIntoView());
 if(images) await p.screenshot({path:path.join(images,'sample'+width+'.png')});
 assert.equal(await p.locator('#story option').count(),128);
@@ -90,6 +97,73 @@ if(await p.locator('#imitation').isVisible()){
  await p.locator('#imitation').evaluate(e=>e.scrollIntoView());
  if(images) await p.screenshot({path:path.join(images,'fidelity'+width+'.png')});
  await check();
+}
+if(await p.locator('#width').isVisible()){
+ assert.match(await p.textContent('#widthdata'),/256 \/ 275/);
+ await p.selectOption('#distance','long');
+ assert.match(await p.textContent('#widthdata'),/169 \/ 188/);
+ await p.locator('#widthbars button').nth(3).click();
+ assert.match(await p.textContent('#widthdata'),/3 \/ 188/);
+ await p.selectOption('#distance','short');
+ assert.match(await p.textContent('#widthdata'),/87 \/ 87/);
+ await check();
+}
+if(await p.locator('#position').isVisible()){
+ assert.match(await p.textContent('#posdata'),/79 \/ 256/);
+ await p.locator('#position').evaluate(e=>e.scrollIntoView());
+ if(images) await p.screenshot({path:path.join(images,'position'+width+'.png')});
+ await p.click('#seePos');
+ assert.equal(await p.textContent('#origin'),'F510');
+ assert.match(await p.textContent('#probe'),/15,360/);
+ await check();
+}
+if(await p.locator('#donor').isVisible()){
+ assert.match(await p.textContent('#othergain'),/-0\.000249/);
+ await p.selectOption('#band','1');
+ assert.match(await p.textContent('#othergain'),/0\.001692/);
+ await p.selectOption('#donorpanel','Old');
+ assert.match(await p.textContent('#localgain'),/0\.015541/);
+ await check();
+}
+if(await p.locator('#locate').isVisible()){
+ if(await p.locator('#whichpanel option[value="384"]').count()){
+  assert.match(await p.textContent('#locdetail'),/112 \/ 384/);
+  assert.match(await p.textContent('#locdetail'),/88 \/ 112/);
+  await p.locator('#locate').evaluate(e=>e.scrollIntoView());
+  if(images) await p.screenshot({path:path.join(images,'lookup'+width+'.png')});
+  await p.selectOption('#locmethod','Scan');
+  assert.match(await p.textContent('#locdetail'),/103 \/ 132/);
+ }
+ await p.selectOption('#whichpanel','128');
+ await p.selectOption('#locmethod','Group');
+ assert.match(await p.textContent('#locdetail'),/19 \/ 32/);
+ await p.locator('#located button').last().click();
+ assert.match(await p.textContent('#selectnote'),/entire vocabulary/);
+ for (const kind of ['used','unused','miss']){
+  await p.selectOption('#examplekind',kind);
+  await p.click('#showexample');
+  assert.equal(await p.textContent('#origin'),'F515');
+  assert.equal((await p.textContent('#verdict'))==='Both edits correct',kind==='used');
+  assert(!(await p.textContent('#probe')).includes('NaN'));
+ }
+ await check();
+}
+if(await p.locator('#trace').isVisible()){
+ assert.equal(await p.locator('#pickstory option').count(),31);
+ assert.equal(await p.textContent('#nameA'),'Tom');
+ assert.match(await p.textContent('#snippet'),/Tom/);
+ assert.equal(await p.locator('#firstword strong').nth(1).textContent(),'Ben');
+ assert.equal(await p.locator('#firstword strong').nth(2).textContent(),'Tom');
+ await p.click('#nameB');
+ assert.equal(await p.locator('#firstword strong').nth(2).textContent(),'Sam');
+ assert.match(await p.textContent('#snippet'),/Sam/);
+ await p.locator('#trace').evaluate(e=>e.scrollIntoView());
+ if(images) await p.screenshot({path:path.join(images,'example'+width+'.png')});
+ for(const [kind,total] of [['pair',57],['unused',24],['miss',272]]){
+  await p.selectOption('#pickkind',kind);
+  assert.equal(await p.locator('#pickstory option').count(),total);
+  await check();
+ }
 }
 if(await p.locator('#lookup').isVisible()){
  assert.equal(await p.locator('#ranks button').count(),5);
