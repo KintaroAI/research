@@ -1,0 +1,45 @@
+{
+  "id": "recsa-defer",
+  "plan": "llm-fundamentals/tasks/00563-recsa-defer.md",
+  "plan_sha256": "f2d56a40301792359e54550e6a3e40bffba6e23b83f023c40cf8e4f1504a4ab4",
+  "setup": "Gate F574 passage retrieval using causal evidence of a failing long prompt. Compare identical anchors, priors and every-128 pacing.",
+  "claim": "Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check all forecast prices, voting events and anchors."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check no use of future labels, denied passages or unavailable votes."
+    },
+    {
+      "metric": "errors",
+      "group": "bounds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check no reads, original schedule and full-window loss cap."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "criteria",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check decisions and clustered intervals."
+    }
+  ]
+}
