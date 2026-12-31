@@ -826,3 +826,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F517](00517-recsa-permission/README.md) Compare always reading, choosing one view and combining two at fixed locations. Rotate the choices to test how well confidence matches each query.
 
 [F518](00518-recsa-stratify/README.md) Move each story’s intact and interrupted decisions together within source and distance strata. Check the exact expectation as well as permutations.
+
+[F520](00520-recsa-mining/README.md) Compare matched mined and random negatives on long interrupted contexts even when short in-batch validation favors random sampling.

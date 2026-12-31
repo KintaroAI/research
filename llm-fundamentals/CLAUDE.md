@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00518 · Hard permission scored 370 combined wins versus 364.974 expected under reassignment within three story strata. The gain barely exceeded five, but 951 of 10,000 permutations matched or exceeded it, p=.0952. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00520 · Continuing F441 with one extra mined competitor per query located 157/384 interrupted groups, up 25 [16, 35] over the original and 20 [12, 29] over matched random sampling. The beam found 126, up 14 [−2, 30] over the original. No live reader test. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

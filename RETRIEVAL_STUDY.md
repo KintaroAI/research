@@ -37,3 +37,5 @@ as well. A known address or the union of several proposals is a diagnostic.
    remains deferred.
 
 ## Experiments
+
+* [F520](llm-fundamentals/00520-recsa-mining/README.md) · Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty.

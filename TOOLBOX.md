@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F521] will trigger the F516 read from predicted name probability on ordinary text and both paired placements.
 
-[F520] will compare continuing the locator with a mined distractor or random mention on the same 384 interrupted questions.
+[F520] found 157/384 groups with one mined negative per query, versus 132 originally and 137 with matched random training. Group reached 126 versus 112, with an uncertain difference. Of its 126 hits, 98 overlapped successful supplied-address reads.
 
 [F519] will compare one, two and four locator searches on F515 at 280 actual scores per query. Open only the highest-scoring group.
 

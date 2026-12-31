@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F522](llm-fundamentals/00522-recsa-rerank/README.md) · Can joint reading improve Hard Group top-one by ten over prior ordering and five over displaced questions?
+**30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
+[F520](llm-fundamentals/00520-recsa-mining/README.md) · Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty.
 
-[F521](llm-fundamentals/00521-recsa-trigger/README.md) · Can the reader decide when to retrieve a name while preserving interrupted and intact recall and ordinary precision?
+Try reranking the eight proposals using both masked contexts together. Count all missing sources, then test how the frozen reader uses the result.
 
-[F520](llm-fundamentals/00520-recsa-mining/README.md) · Does hard negative training improve 16K group retrieval over the original locator and matched random sampling?
+Open work in `/tmp/recsa-1230`
 
-[F519](llm-fundamentals/00519-recsa-diversity/README.md) · Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons?
+[F519](llm-fundamentals/00519-recsa-diversity/README.md) · [F521](llm-fundamentals/00521-recsa-trigger/README.md) · [F522](llm-fundamentals/00522-recsa-rerank/README.md)
 
-**30 December · [Memory retrieval](RETRIEVAL_STUDY.md) in progress until 02:48 Chicago on 31 December.**
-
-Compare wider and independent searches on [F515](llm-fundamentals/00515-recsa-closer/README.md)
-at equal work. Then test the locator and the cost of automatic retrieval.
-Use only the open data.
+Keep the closed exam sealed. Count positions and bits separately.
 
 ## Previous recursive attention study
 
