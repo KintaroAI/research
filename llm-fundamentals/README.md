@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 550 experiments listed. [F00546](00546-recsa-sharedprice/README.md). Using full forecast states for visible likelihoods retained 102.27% of the original gain. Reader time fell 50.91% but total time fell only 5.53%. Live RareKeys search took about 95% of the shared path.
+**State (2026-12-31)** · 550 experiments listed. [F00535](00535-recsa-naturalguard/README.md). On 65,536 ordinary predictions Guard saved .000934 bits over Learned. It still cost .01455 on 349 names without a remote spelling. Uniform acceptance at the same read count was indistinguishable.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -709,7 +709,7 @@ pip install torch numpy
 | [00532-recsa-follow](./00532-recsa-follow/) | No advantage from following the first match | Following the best matches by time or word overlap did not beat a wide tree. Event reached 312/384 groups but selected 150 versus 156 using the question directly. |
 | [00533-recsa-branchread](./00533-recsa-branchread/) | Shortlist passed, first hits and answers failed | F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5. |
 | [00534-recsa-words](./00534-recsa-words/) | Natural words passed. Mining gain uncertain | The adapted locator found 127/384 earlier groups versus 75 before adaptation. Correct next words rose from 40 to 65. Random competitors found 122 groups. |
-| [00535-recsa-naturalguard](./00535-recsa-naturalguard/) | Planned | Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget? |
+| [00535-recsa-naturalguard](./00535-recsa-naturalguard/) | Nearby check reduced harm but failed missing names | Guard kept 4,176 of 8,426 calls and cut extra bits from .001791 to .000857. Uniform thinning expected .000860. The missing-name cost exceeded .010. |
 | [00536-recsa-reciprocal](./00536-recsa-reciprocal/) | Question dependence missed | Training on groups where each passage answered one question gave 97 wins against 98 raw and 99 on exchanged questions. |
 | [00537-recsa-selective](./00537-recsa-selective/) | Primary quality, protection and time passed. Transfer spent nearly all calls | Checking candidates kept 90.01% of the benefit for 26.58% less time. Missing harms fell from 1,451 to 561. The same gate admitted 96.8% on RareKeys. |
 | [00538-recsa-chain](./00538-recsa-chain/) | Combined key passed, chained searches failed | Keeping consecutive passages together found 778/3,072 older sources. Following a retrieved event found 455 versus 616 directly. Supplying the right event gave 799. |

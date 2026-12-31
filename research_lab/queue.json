@@ -64,23 +64,6 @@
     ]
   },
   {
-    "id": "recsa-naturalguard",
-    "track": "integration",
-    "title": "Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget?",
-    "hypothesis": "Check whether nearby evidence protects ordinary next-subword prediction against unnecessary remote reads on 512 new open windows.",
-    "test": "Test the F530 nearby permission on 512 natural windows with frozen F525 trigger and F521 reader.",
-    "prerequisite": "Reproduce earlier trigger, addresses and reader, verify source separation, sufficient missing names, assignment and causal prefixes.",
-    "stop": "Reduce ordinary loss versus Learned with a positive lower bound and meet F525 budget and safety caps plus .010 bits on absent names. Test equal-count assignment separately.",
-    "cost": "Frozen F525 and F521 on GPU1, F441 locator on GPU0, CPU audit. No training or timing claim.",
-    "evidence": [
-      "F441",
-      "F459",
-      "F521",
-      "F525",
-      "F530"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

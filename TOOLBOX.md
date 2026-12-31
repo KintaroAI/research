@@ -1888,7 +1888,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F536] gave 97 reader wins on the F533 panel with clustered one-to-one training versus 98 raw and 99 with an exchanged question. F522 Joint reached 107 but kept 106 with the wrong question.
 
-[F535] will check whether nearby evidence protects ordinary next-subword prediction against unnecessary remote reads on 512 new open windows.
+[F535] found that Guard cut ordinary extra bits from .001791 to .000857 on 65,536 forecasts but expected .000860 under equal-count uniform acceptance. The cost on 349 names without a matching remote spelling was .01455 against a .010 limit.
 
 [F534] raised earlier-group hits from 75 to 127 of 384 on ordinary words held out as locator training centers. Next-word cost fell .810 bits [.584, 1.053] and correct first choices rose from 40 to 65. Random competitors gave 122 hits. Missing-source means passed but 99 of 384 removals lost over .05 bits.
 

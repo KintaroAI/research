@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F549](llm-fundamentals/00549-recsa-repeatread/README.md) · Do both readers retain their respective predictive gains on a separate panel, and are those gains robust to a change in search?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · Shared scored visible and future words together. Reader time fell 50.91%, total time 5.53%. Balanced savings rose from .021398 to .021883 bits. Search dominated.
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · Guard kept 4,176 of 8,426 calls and cut extra bits from .001791 to .000857. Uniform thinning expected .000860. The missing-name cost exceeded .010.
 
-Replicate Shared and Pointer on F542. Optimize the actual search path while preserving candidate quality and missing-source checks.
+Test a signal of passage usefulness beyond raw similarity. Keep equal-count and missing-spelling safety controls on fresh ordinary predictions.
 
 Open work in `/tmp/recsa-1230`
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F547](llm-fundamentals/00547-recsa-unitkey/README.md)
-[F548](llm-fundamentals/00548-recsa-admitted/README.md)
+[F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F547](llm-fundamentals/00547-recsa-unitkey/README.md) · [F548](llm-fundamentals/00548-recsa-admitted/README.md)
+[F549](llm-fundamentals/00549-recsa-repeatread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
