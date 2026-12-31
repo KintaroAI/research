@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F502](llm-fundamentals/00502-subword-namecheck/README.md) · F502 head fidelity ranked seven of ten pairs [7, 7] by retained name decisions. Recent preserved all 78 Full wins. Local lost 13 and added 11, masking a failure on all 24 cues just outside its direct window. The interrupted panel lacked a usable dense baseline.
+[F505](llm-fundamentals/00505-recsa-frontier/README.md) · At 16K a chronological frontier with 16 keys per active scale cost 4.25257 bits. Capping old mass and age cut this to 2.22352. Local alone cost 2.14304 and answered nine more pairs.
 
-Qualify Full on intermediate cue distances beyond the entire local receptive field. Keep identity, first choices and changes in odds separate, and confirm on new stories.
+F506 tests a constant weight per active scale. Compare F504 at 4K where the tree can also reopen exact groups.
 
 Open work in `/tmp/recsa-1230`
 
 [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md)
-[F505](llm-fundamentals/00505-recsa-frontier/README.md) · [F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md)
+[F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

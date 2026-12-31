@@ -205,3 +205,5 @@ includes stable IDs with trainable embeddings.
 * [F499](llm-fundamentals/00499-recsa-swap/README.md) · In frozen DenseLong the eight-way tree rose from 41 to 78 pairs with original rotary positions and group size. It kept 65 of the same 78 dense pairs. Ordinary costs missed parity.
 
 * [F502](llm-fundamentals/00502-subword-namecheck/README.md) · F502 head fidelity ranked seven of ten pairs [7, 7] by retained name decisions. Recent preserved all 78 Full wins. Local lost 13 and added 11, masking a failure on all 24 cues just outside its direct window. The interrupted panel lacked a usable dense baseline.
+
+* [F505](llm-fundamentals/00505-recsa-frontier/README.md) · At 16K a chronological frontier with 16 keys per active scale cost 4.25257 bits. Capping old mass and age cut this to 2.22352. Local alone cost 2.14304 and answered nine more pairs.

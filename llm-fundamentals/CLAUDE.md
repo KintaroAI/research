@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00502 · Recent kept all 78 Full wins on nearby name edits and added five. Tree solved 84 pairs but lost three old wins. Mean made the most correct first choices. Across 3,072 intervening IDs every method including Full solved zero pairs. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00505 · Giving each old group its true multiplicity cost 4.25257 bits at 16K in frozen DenseLong. Capping total multiplicity and age cut this to 2.22352 versus 2.14304 for Local. All missed interruptions. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -796,6 +796,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F499](00499-recsa-swap/README.md) Rotate keys at the original positions before averaging. Count the represented words in the final mixture and test the interaction with position handling. Count exact overlaps.
 
 [F502](00502-subword-namecheck/README.md) Track which individual decisions survive edits, split by whether attention can reach the clue directly, and check that the original reader succeeds before attributing any distant failures to compression.
+
+[F505](00505-recsa-frontier/README.md) Partition the old history in descending powers of two. Keep 16 summaries per scale. Control prior mass independently of the angle of old keys.
 
 ## Build & Test Commands
 
