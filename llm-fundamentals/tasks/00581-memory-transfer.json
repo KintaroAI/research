@@ -1,0 +1,61 @@
+{
+  "id": "memory-transfer",
+  "plan": "llm-fundamentals/tasks/00581-memory-transfer.md",
+  "plan_sha256": "5d916ef15cb8e4b7756865d34dbabc27ae3e3bf033cba9710806f1add635c46d",
+  "setup": "F592 checkpoint 523cb499. Frozen Qwen on 4090, two directions, 32 F590 scenes. Original, fixed-length verb and direct records.",
+  "claim": "Can two independently archived records answer a reversed question and survive wording changes?",
+  "input": [
+    {
+      "group": "left",
+      "metric": "exact",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 62,
+      "reason": "Qualify original object recording."
+    },
+    {
+      "group": "right",
+      "metric": "exact",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 62,
+      "reason": "Qualify original owner recording."
+    },
+    {
+      "group": "recovered",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 256,
+      "reason": "Check identical F592 reader interface."
+    }
+  ],
+  "control": [
+    {
+      "group": "erase",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 64,
+      "reason": "Damaged inputs must never solve the full set."
+    },
+    {
+      "group": "inverse",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.85,
+      "min_count": 256,
+      "reason": "Qualify at least one reverse text representation."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "scores",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Check labels, ties and ablated groups."
+    }
+  ]
+}

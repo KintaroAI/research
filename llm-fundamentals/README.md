@@ -767,6 +767,7 @@ pip install torch numpy
 | [00590-memory-reader](./00590-memory-reader/) | Qualify the two-record reader | Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. |
 | [00591-memory-bridge](./00591-memory-bridge/) | Fit an independent adapter on answer supervision | Both adapters solved 0/128 complete scenes after 1,024 updates. |
 | [00592-memory-ground](./00592-memory-ground/) | Ground four lexical positions independently | A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. |
+| [00593-memory-transfer](./00593-memory-transfer/) | Test a new question and changed wording | Planned. Keep the F592 bridge frozen and compare alignment when only the syntax changes. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
