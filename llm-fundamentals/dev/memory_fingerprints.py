@@ -48,7 +48,7 @@ class Encoder:
         self.word_ids={w:reader.single(" "+w) for w in self.v.words}
         self.ids=torch.tensor([self.word_ids[w] for w in self.v.words],device="cuda")
         self.logits=m(self.v.values[1])
-        self.planes=projection()
+        self.planes=projection().double()
 
     @torch.no_grad()
     def batch(self,texts):
@@ -62,7 +62,9 @@ class Encoder:
         def bits(slots):
             v=slots.bfloat16().float()
             z=v[:,0]*v[:,1]+v[:,2]*v[:,3]
-            code=(z@self.planes>=0).cpu().numpy()
+            # Sum identical products in double precision. A last-bit change
+            # around zero would select a different address.
+            code=(z.to(self.planes.dtype)@self.planes>=0).cpu().numpy()
             packed=np.packbits(code,axis=1)
             return [int.from_bytes(row.tobytes(),"big") for row in packed]
         mixed=bits(pool(self.v.values,raw,p))
