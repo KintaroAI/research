@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the owner changes · F598</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ed;color:#152c35;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:34px 24px 72px}
+header{border-top:5px solid #174046;padding:18px 0 0}
+small,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#536e70}
+h1,h2,h3,p{margin:0 0 10px}h1{font:normal clamp(32px,5vw,56px)/1.15 Georgia,serif;letter-spacing:-.03em;margin-top:10px}
+h2{font-size:20px}h3{font-size:17px}header p{max-width:790px;font-size:17px}
+a{color:#135a59;text-underline-offset:3px}
+.panel{border:1px solid #bbcac5;border-radius:13px;padding:20px;background:#fffefa;margin-top:18px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+article{background:#edf1eb;border-radius:9px;padding:18px;min-width:0}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button,select,input{border:1px solid #91a8a4;padding:8px 10px;font:600 14px/1.4 system-ui,sans-serif;background:white;border-radius:7px;max-width:100%;color:#133e43}
+button,select{cursor:pointer}
+input{width:75px}button:hover,button[aria-pressed=true]{background:#134f4c;color:white}
+label{max-width:100%}#nav{margin-left:auto}#cases{margin:12px 0}
+#cue,.story{font:21px/1.4 Georgia,serif}
+#cue{margin-bottom:2px}#question{margin-bottom:16px}
+#change{margin:12px 0 0;font-weight:600;color:#135a59}
+hr{border:0;border-top:1px solid #c8d5cc;margin:14px 0}
+.good,.bad{padding:3px 8px;border-radius:5px;background:#d5eedf;color:#12502d;font-size:14px;font-weight:600}
+.bad{background:#ffe1d7;color:#822d19}
+.answer{font-size:19px;font-weight:600;margin:8px 0}
+.muted{color:#45636a;font-size:14px}.reader{margin:12px 0 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid #dfe6e0}
+th:first-child,td:first-child{text-align:left}
+tr.active{background:#e3f0ea}td button{padding:4px 6px;text-align:left}
+#summary{font-size:17px;font-weight:600}#holds{margin:12px 0 0}
+@media(max-width:740px){
+main{padding:18px 12px 60px}.grid{grid-template-columns:1fr}.panel,article{padding:13px}
+#nav{margin:0}td,th{padding:5px}td button{font-size:12px}table{min-width:640px}td:first-child,th:first-child{position:sticky;left:0;background:#fffefa;width:105px}
+tr.active td:first-child{background:#e3f0ea}
+}
+</style>
+<main>
+<header>
+<div class="line"><small>Research / F598</small><a href="index.html">Reader tests</a> · <a href="indexing.html">Lookup cost</a></div>
+<h1>When the owner changes</h1>
+<p>Ask the same question twice. Between visits someone else gets the box. Can the frozen reader find the latest matching memory and change its answer?</p>
+</header>
+<section class="panel">
+<div class="line">
+<select id="stream" aria-label="Vocabulary"><option value="known">Familiar words</option><option value="new">Unseen words</option></select>
+<select id="arm" aria-label="Memory method"></select>
+<div class="line" id="nav"><button id="prev" aria-label="Previous scene">←</button>
+<label>Scene <input type="number" id="scene" min="1" max="128" value="1"></label><span>/ 128</span>
+<button id="next" aria-label="Next scene">→</button></div>
+</div>
+<div class="line" id="cases"></div>
+<p id="cue"></p><h2 id="question"></h2>
+<div class="grid" id="visits" aria-live="polite"></div>
+<p id="change"></p>
+<p class="muted reader" id="explain"></p>
+<p class="muted">Numbers count writes from 1. The question arrives after at least 32 intervening writes. The text shows the sources of the memories. Only the owner information from the retrieved record goes to the reader alongside the current cue and question.</p>
+<div class="line">Examples
+<button id="miss">No record · unseen words</button><button id="wrong">Wrong record</button>
+<button id="reader">Right record, wrong answer</button></div>
+</section>
+<section class="panel">
+<h2 id="heading"></h2>
+<p id="summary"></p>
+<p>Each stream has 32,768 writes and 1,024 questions. A scene takes eight correct answers across two objects, two box arrangements and two visits. Choose a method to replay it above.</p>
+<div class="scroll" tabindex="0" aria-label="Methods and scores">
+<table><thead><tr><th>Method</th><th>Record<br>found</th><th>Exact<br>record</th><th>Paired<br>answer</th><th>Top<br>token</th><th>Strict<br>answer</th><th>Paired<br>scenes</th><th>Strict<br>scenes</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p class="muted" id="holds"></p>
+<p class="muted">The reader never sees the list of candidates. Paired scoring compares the two possible owners’ first-token scores, with ties counted as failures. Top token checks the unrestricted prediction. Strict scoring also requires the exact write for every paired answer. The English control bypasses lookup. Unseen words were held out from the memory helper’s training.</p>
+</section>
+</main>
+<script type="application/json" id="data">__STREAMS__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const streams=JSON.parse(el('data').textContent);
+const methods={
+ peak:['Learned pairs · vectors','A trained helper selects word pairs for lookup. Four weighted vectors carry the owner information.'],
+ discrete:['Learned pairs · IDs','The same lookup returns four selected word IDs in place of weighted vectors.'],
+ literal:['Literal pairs','A grammar-specific rule groups changing words by clause. The reader gets four weighted vectors.'],
+ common96:['96-bit key','The index requires an exact match on a projected 96-bit key. The value uses four weighted vectors.'],
+ bag:['Unordered words','The key keeps the changing words but loses which object belongs in which box. The value uses four weighted vectors.'],
+ latest:['Last write','Always use the latest write regardless of its cue. The value uses four weighted vectors.'],
+ supplied:['Supplied · vectors','A perfect address supplies four weighted vectors. This isolates the reader and its input representation.'],
+ full:['Supplied · English','The reader gets the correct owner facts and current cue in English. Lookup and compression are bypassed.']
+};
+for(const [key,[label]] of Object.entries(methods)) el('arm').add(new Option(label,key));
+let choice=0;
+const fmt=n=>n.toLocaleString('en-US');
+function add(parent,tag,text,cls=''){
+ const node=document.createElement(tag);
+ node.textContent=text;
+ node.className=cls;
+ parent.append(node);
+ return node;
+}
+function card(data,pair,v,arm,i){
+ const [ref,x,y,top,len]=v.predictions[arm];
+ const correct=ref===v.truth, win=[x,y][v.gold]>[x,y][1-v.gold];
+ const answer=x===y?'Tie':pair.names[Number(y>x)];
+ const box=add(el('visits'),'article','');
+ add(box,'h3',(i?'Return':'First visit')+' · after '+fmt(v.end+1)+' writes');
+ add(box,'div','Matching write '+fmt(v.truth+1)+' · '+(v.end-v.truth)+' writes ago','tag');
+ add(box,'div',data.sources[v.truth][0],'muted');
+ add(box,'p',data.sources[v.truth][1],'story');
+ add(box,'hr','');
+ const status=arm==='full'?'Supplied English':arm==='supplied'?'Supplied address':correct?'Exact record':ref===null?'No record':'Wrong record';
+ add(box,'span',status,correct?'good':'bad');
+ if(ref===null){
+   add(box,'p','The reader saw only the current cue and question.','reader');
+ }else{
+   add(box,'div','Delivered from write '+fmt(ref+1),'tag reader');
+   if(!correct) add(box,'div',data.sources[ref][0],'muted');
+   add(box,'p',data.sources[ref][1],'story');
+ }
+ add(box,'hr','');
+ add(box,'div','Expected '+pair.names[v.gold]+' · paired '+answer,'answer');
+ const badges=add(box,'div','','line');
+ add(badges,'span',win?'Paired hit':'Paired miss',win?'good':'bad');
+ if(arm!=='full') add(badges,'span',correct&&win?'Strict hit':'Strict miss',correct&&win?'good':'bad');
+ add(box,'div','Logits · '+pair.names[0]+' '+x+' · '+pair.names[1]+' '+y,'reader muted');
+ add(box,'div','Top token '+JSON.stringify(top)+' · '+len+' input positions','muted');
+}
+function render(){
+ const stream=el('stream').value, data=streams[stream], arm=el('arm').value;
+ const scene=Math.min(128,Math.max(1,Math.trunc(Number(el('scene').value)||1)));
+ el('scene').value=scene;
+ const base=(scene-1)*4, pair=data.pairs[base+choice];
+ el('cases').replaceChildren();
+ for(let k=0;k<4;k++){
+   const b=add(el('cases'),'button',data.pairs[base+k].query+' · layout '+(k%2+1));
+   b.setAttribute('aria-pressed',k===choice);
+   b.onclick=()=>{choice=k;render();el('cases').children[k].focus()};
+ }
+ el('cue').textContent=pair.cue;
+ el('question').textContent='Who has the '+pair.query+'?';
+ el('visits').replaceChildren();
+ pair.visits.forEach((v,i)=>card(data,pair,v,arm,i));
+ const expected=pair.visits.map(v=>pair.names[v.gold]);
+ const answers=pair.visits.map(v=>{
+   const [,x,y]=v.predictions[arm];
+   return x===y?'Tie':pair.names[Number(y>x)];
+ });
+ const gap=pair.visits[1].end-pair.visits[0].end;
+ el('change').textContent=fmt(gap)+' writes between visits · expected '+expected.join(' → ')+' · paired prediction '+answers.join(' → ');
+ el('explain').textContent=methods[arm][1];
+ el('heading').textContent='Across all 128 scenes · '+el('stream').selectedOptions[0].text;
+ const stats=data.scores[arm], d=stats.delivered;
+ el('summary').textContent=methods[arm][0]+' · '+fmt(stats.rows)+' paired hits'+(d?
+   ' · '+fmt(d[2])+' strict hits · '+(1024-d[0])+' missing records · '+(d[0]-d[1])+' wrong records · '+(d[1]-d[2])+' answer failures after exact retrieval · '+fmt(stats.rows-d[2])+' paired hits without the correct record':' · English facts supplied directly');
+ el('results').replaceChildren();
+ for(const [key,[label]] of Object.entries(methods)){
+   const s=data.scores[key], a=s.delivered||[];
+   const row=add(el('results'),'tr','',key===arm?'active':'');
+   const b=add(add(row,'td',''),'button',label);
+   b.setAttribute('aria-pressed',arm===key);
+   b.onclick=()=>{el('arm').value=key;render();el('arm').focus();el('arm').scrollIntoView({block:'center'})};
+   for(const n of [a[0],a[1],s.rows,s.unrestricted,a[2],s.groups,a[3]]) add(row,'td',n===undefined?'—':fmt(n));
+ }
+ el('holds').textContent='With the current box assignment held fixed the reader completed '+data.scores.hold_a.groups+' scenes. With the owner assignment held fixed it completed '+data.scores.hold_b.groups+'.';
+}
+function jump(stream,arm,match){
+ const index=streams[stream].pairs.findIndex(p=>p.visits.some(v=>match(v.predictions[arm],v)));
+ if(index<0) throw new Error('No example');
+ el('stream').value=stream;
+ el('arm').value=arm;
+ el('scene').value=Math.floor(index/4)+1;
+ choice=index%4;
+ render();
+ el('cases').scrollIntoView({block:'start'});
+}
+el('miss').onclick=()=>jump('new','peak',([ref,x,y],v)=>ref===null&&[x,y][v.gold]>[x,y][1-v.gold]);
+el('wrong').onclick=()=>jump(el('stream').value,'bag',([ref],v)=>ref!==v.truth);
+el('reader').onclick=()=>jump(el('stream').value,'peak',([ref,x,y],v)=>ref===v.truth&&[x,y][v.gold]<[x,y][1-v.gold]);
+for(const id of ['stream','arm','scene']) el(id).onchange=render;
+for(const [key,dir] of [['prev',-1],['next',1]]) el(key).onclick=()=>{
+ el('scene').value=(Number(el('scene').value)-1+dir+128)%128+1;
+ render();
+};
+render();
+</script>
+</html>
