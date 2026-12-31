@@ -1,0 +1,61 @@
+{
+  "id": "recsa-spread",
+  "plan": "llm-fundamentals/tasks/00554-recsa-spread.md",
+  "plan_sha256": "5ce1c03078fb7e33392899366169c540c5bda353f270d9e19a3e3d572710af7e",
+  "setup": "Allocate the same number of actual visits as F561 across more distinct clues.",
+  "claim": "Does uniform breadth over 16 clues improve paired forecast gains under the old posting count?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Bind F561 and model and data dependencies."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Check unique prompts, sources and historical exclusions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Recover F561 counts, proposals, choices, prices and mutated futures."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check supplied source against a rotation."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify saturation, list truncation and priority order."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify matched work and paired decision boundaries."
+    }
+  ]
+}

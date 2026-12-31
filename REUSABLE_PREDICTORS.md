@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F566](llm-fundamentals/00566-recsa-spread/README.md) · Does uniform breadth over 16 clues improve paired forecast gains under the old posting count?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F562](llm-fundamentals/00562-recsa-livepost/README.md) · Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms.
 
