@@ -982,3 +982,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F595](00595-memory-reuse/README.md) Match reasoning calls. Two owner queries on original English solved 273 groups. The gain over compressed inputs was uncertain.
 
 [F596](00596-memory-covariance/README.md) A counting rule also solved 87/128 original scenes. The mean pairing gain missed 10 points in both primary tests.
+
+[F597](00597-memory-index/README.md) A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%.

@@ -2330,3 +2330,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Discriminate retrieval from the direction of a relationship
 
 **31 December 2026.** [F596](llm-fundamentals/00596-memory-covariance/README.md) A counting rule also solved 87/128 original scenes. The mean pairing gain missed 10 points in both primary tests. Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal.
+
+## Measure address stability across batches and check historical versions
+
+**31 December 2026.** [F597](llm-fundamentals/00597-memory-index/README.md) A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%. Fixed-width grammar, at most 5,880 written meanings per vocabulary. Logarithmic lookup only. No dense attention speed claim.

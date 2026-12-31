@@ -1338,3 +1338,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Which of the local keys survives a growing versioned archive?
 
 **31 December 2026.** [F596](llm-fundamentals/00596-memory-covariance/README.md) Try online insertion and lookup under changing word order and repeated keys. Compare discrete and projected binding keys with a direct clause rule.
+
+## Will indexed recall preserve the reader after an interruption?
+
+**31 December 2026.** [F597](llm-fundamentals/00597-memory-index/README.md) Issue the latest association as a real memory after intervening events and measure frozen reader answers, including misses.

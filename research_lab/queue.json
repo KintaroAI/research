@@ -1,20 +1,5 @@
 [
   {
-    "id": "memory-index",
-    "track": "integration",
-    "title": "Find a memory using a relationship and a bounded index",
-    "hypothesis": "A role binding can supply a compact address even when the two observations use different wording.",
-    "test": "Insert interleaved records online. Compare an exact dictionary, a lexical index and continuous summaries with visits limited per operation.",
-    "prerequisite": "Track duplicates, collisions and words that also occur in distractors. Never use a gold address at retrieval.",
-    "stop": "Same word bags or simpler exact keys matching the learned path would remove the case for a learned address.",
-    "cost": "An increasing CPU archive with complete operation counts",
-    "evidence": [
-      "F593",
-      "F594",
-      "F571"
-    ]
-  },
-  {
     "id": "memory-recall",
     "track": "integration",
     "title": "Check actual answer quality after interleaving",

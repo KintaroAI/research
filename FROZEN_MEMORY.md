@@ -62,3 +62,7 @@ A saved conclusion solved 249/512 location groups versus 83 with one read of the
 ### [F596](llm-fundamentals/00596-memory-covariance/README.md) · Discover a shared key from neighboring records
 
 Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal. A counting rule also solved 87/128 original scenes. The mean pairing gain missed 10 points in both primary tests.
+
+### [F597](llm-fundamentals/00597-memory-index/README.md) · Index an association and keep the old versions
+
+At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. Fixed-width grammar, at most 5,880 written meanings per vocabulary. Logarithmic lookup only. No dense attention speed claim. A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%.

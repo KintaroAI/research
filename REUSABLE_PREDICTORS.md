@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F596](llm-fundamentals/00596-memory-covariance/README.md)
-Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F597](llm-fundamentals/00597-memory-index/README.md)
+At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. Fixed-width grammar, at most 5,880 written meanings per vocabulary. Logarithmic lookup only. No dense attention speed claim.
 
-**Next** Try online insertion and lookup under changing word order and repeated keys. Compare discrete and projected binding keys with a direct clause rule.
-F597 has a qualified 3090 pilot. Next run both ordered histories in addresses-1231. Keep the closed exam sealed.
+**Next** Issue the latest association as a real memory after intervening events and measure frozen reader answers, including misses.
+Use the F598 plan, two chronological streams and fixed F596 first start. Keep the closed exam sealed.
 
 ## Previous retrieval study
 
