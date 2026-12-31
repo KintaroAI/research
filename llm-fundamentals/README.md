@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 578 experiments listed. [F00568](00568-recsa-headcache/README.md). Storing the largest value vector with its exact key per quartet saved .03111 bits per subword on interrupted histories. Full saved .02355. Swapping selection offsets between adjacent quartets cut the saving to .01624. Value required 26.89% of the old exact reopening cache, including offsets, but missed the intact cost limit at .00115. Distributing positions across heads retained only 73.74% of Full.
+**State (2026-12-31)** · 578 experiments listed. [F00566](00566-recsa-spread/README.md). At 98,304 records, Fair16 spread the same mean 65.41 visits over twice as many clues. It reached 1,517 sources versus 1,870 for Sample and gave up .001397 balanced bits. Both cohorts declined.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -740,7 +740,7 @@ pip install torch numpy
 | [00563-recsa-lookback](./00563-recsa-lookback/) | Recent local prices reduced intact lookups | History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present. |
 | [00564-recsa-phase](./00564-recsa-phase/) | Retrieval gains survived unfamiliar alignment to the reset clock | History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories. |
 | [00565-recsa-mixcost](./00565-recsa-mixcost/) | Mixed lookup passed through the final forecast | Mix retained all F555 decisions and took 12.46% longer than Even, 21.64% less than RareKeys and 31.44% less than Wide. The compiled traversal cut total Mix time by 13.44%. |
-| [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
+| [00566-recsa-spread](./00566-recsa-spread/) | More clues at fixed visits cost sources and bits | With the same visits, doubling the clues lost 142 reader pairs and .001397 [.000880, .001906] balanced bits. AllFair16 saved .022116 at 108.12 visits versus .021302 at 65.41 for Sample. |
 | [00567-recsa-tape](./00567-recsa-tape/) | Uninterrupted text did not confirm the memory advantage | Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays. |
 | [00568-recsa-headcache](./00568-recsa-headcache/) | Shared coverage failed. Value selection helped but exceeded intact cost. | Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target. |
 | [00569-recsa-echo](./00569-recsa-echo/) | Causal continuation votes helped both streams and preferred different horizons | Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting. |

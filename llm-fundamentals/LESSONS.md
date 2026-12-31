@@ -934,3 +934,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F574](00574-recsa-warrant/README.md) Keep a strong recent reader with short continuation votes and give a small initial prior to a more flexible reader. Compare to the same flexible reader without passages.
 
 [F568](00568-recsa-headcache/README.md) Select exact key and value pairs during indexing. Compare with swapped local offsets at the same storage and evaluate both intact cost and the contribution of the source.
+
+[F566](00566-recsa-spread/README.md) Count three stages separately. A clue can match the source, its capped list can omit that source, and later scoring can discard it. Match actual posting visits before comparing coverage.

@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F577](llm-fundamentals/00577-recsa-damped/README.md) · Can a smaller contribution preserve useful value-selected reads without excess intact cost?
-
-[F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F568](llm-fundamentals/00568-recsa-headcache/README.md) · Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target.
+[F566](llm-fundamentals/00566-recsa-spread/README.md) · With the same visits, doubling the clues lost 142 reader pairs and .001397 [.000880, .001906] balanced bits. AllFair16 saved .022116 at 108.12 visits versus .021302 at 65.41 for Sample.
 
-Test a two-thirds contribution from protected Value against Full and shifted offsets on different stories, measuring intact costs.
+Use Sample and Mix as fixed-budget controls. Check [F571](llm-fundamentals/00571-recsa-pairclue/README.md) for the effect of unordered pair combinations at the same visits.
 
 Open work in `/tmp/recsa-1230`
 
-[F566](llm-fundamentals/00566-recsa-spread/README.md) · [F571](llm-fundamentals/00571-recsa-pairclue/README.md) · [F575](llm-fundamentals/00575-recsa-defer/README.md)
+[F571](llm-fundamentals/00571-recsa-pairclue/README.md) · [F575](llm-fundamentals/00575-recsa-defer/README.md) · [F576](llm-fundamentals/00576-recsa-secondvalue/README.md)
+[F577](llm-fundamentals/00577-recsa-damped/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

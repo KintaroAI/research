@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00568 · Storing the largest value vector with its exact key per quartet saved .03111 bits per subword on interrupted histories. Full saved .02355. Swapping selection offsets between adjacent quartets cut the saving to .01624. Value required 26.89% of the old exact reopening cache, including offsets, but missed the intact cost limit at .00115. Distributing positions across heads retained only 73.74% of Full. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00566 · At 98,304 records, Fair16 spread the same mean 65.41 visits over twice as many clues. It reached 1,517 sources versus 1,870 for Sample and gave up .001397 balanced bits. Both cohorts declined. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

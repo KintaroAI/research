@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F568] kept the largest value vector and its key per quartet using 26.89% of the old exact reopening cache. This saved .03111 bits per interrupted ID vs .02355 with all 32 and .01624 with shifted offsets. Intact cost .00115 missed the .001 limit. Spreading quarter coverage over heads and layers saved .01737.
 
-[F566] will spread the exact F561 posting budget over 16 or 32 clues with original or uniform sampled addresses. Keep the tree, comparator and reader fixed.
+[F566] found that spreading visits across 16 clues instead of eight increased uncapped matches from 2,041 to 3,465 but cut actual lexical hits from 1,870 to 1,517. It cost 142 final pairs and .001397 balanced bits.
 
 [F561] found an arrival advantage of 1.497 percentage points among pairs at 98,304 records. Uniform sampling recovered 55.4% of the pair gap but 31.8% of the forecast gap. Mix met its targets on later stories only.
 

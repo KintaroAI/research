@@ -331,3 +331,5 @@ both local baselines on separate evaluation stories.
 * [F574](llm-fundamentals/00574-recsa-warrant/README.md) · Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups.
 
 * [F568](llm-fundamentals/00568-recsa-headcache/README.md) · Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target.
+
+* [F566](llm-fundamentals/00566-recsa-spread/README.md) · With the same visits, doubling the clues lost 142 reader pairs and .001397 [.000880, .001906] balanced bits. AllFair16 saved .022116 at 108.12 visits versus .021302 at 65.41 for Sample.

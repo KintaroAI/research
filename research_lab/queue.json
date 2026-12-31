@@ -62,21 +62,6 @@
     ]
   },
   {
-    "id": "recsa-spread",
-    "track": "integration",
-    "title": "Does uniform breadth over 16 clues improve paired forecast gains under the old posting count?",
-    "hypothesis": "Spread the exact F561 posting budget over 16 or 32 clues with original or uniform sampled addresses. Keep the tree, comparator and reader fixed.",
-    "test": "Allocate the same number of actual visits as F561 across more distinct clues.",
-    "prerequisite": "Require F561 verified. Recheck source history, earlier prices, damaged controls, priority and exact quotas.",
-    "stop": "Fair16 needs 120 more sources in 16, 60 in two, .0015 present and .00075 balanced gains over Sample and Mix with safeguards and exact posting counts.",
-    "cost": "Frozen doubled-bank replay, visit and record accounting plus CPU audit.",
-    "evidence": [
-      "F548",
-      "F555",
-      "F561"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
