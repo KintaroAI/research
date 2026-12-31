@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 534 experiments listed. [F00529](00529-recsa-branch/README.md). Learning one recursive correction kept 240 of 384 true groups among eight versus 199 for the mean. First choices rose from 126 to 143 with 46,149 versus 46,157 scores. Learned weighting alone gained five shortlists.
+**State (2026-12-30)** · 535 experiments listed. [F00529](00529-recsa-branch/README.md). Learning one recursive correction kept 240 of 384 true groups among eight versus 199 for the mean. First choices rose from 126 to 143 with 46,149 versus 46,157 scores. Learned weighting alone gained five shortlists.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -708,6 +708,7 @@ pip install torch numpy
 | [00531-recsa-stream](./00531-recsa-stream/) | Planned | Can a learned mixture improve forecasts on a changing bank at a comparable measured cost? |
 | [00532-recsa-follow](./00532-recsa-follow/) | Planned | Can a first match guide the next lookup better than the same budget spent on the original question? |
 | [00533-recsa-branchread](./00533-recsa-branchread/) | Planned | Can the frozen learned parent improve the raw shortlist, first choice and actual reading over the arithmetic mean? |
+| [00534-recsa-words](./00534-recsa-words/) | Planned | Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

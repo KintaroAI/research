@@ -1,0 +1,77 @@
+{
+  "id": "recsa-words",
+  "plan": "llm-fundamentals/tasks/00522-recsa-words.md",
+  "plan_sha256": "8c563583050fca4f127e4de8419df4cfdeda8c2ac009f10c15f46c9d411fbce3",
+  "setup": "Match natural repeats on previously untargeted nouns, verbs and adjectives, and test next-word utility under a frozen reader.",
+  "claim": "Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify F257, F330, F358, F435, F441 and F520, model identities and permitted open text shards."
+    },
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 192,
+      "reason": "Check whole-word tokens, class membership, excluded centers, prior training support and frequency split."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Require disjoint pilot, reporting and singleton stories and 384 matched source removals, with 16 transfer and 16 familiar targets per class."
+    },
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 69632,
+      "reason": "Verify first-to-second training pairs, held-out validation and candidate bank separation, center counts and no masked view overlap."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "visible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1152,
+      "reason": "Verify invisible hidden IDs and masked central word interventions, causal search and every intended candidate."
+    },
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Require .10 bits oracle gain over baseline and wrong intervention and positive subgroup gains in every class."
+    },
+    {
+      "metric": "errors",
+      "group": "model",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce F520 validation, first training steps, matched draws, masks, frozen table and TF-IDF reference."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test utility, access, safety, rank accounting and identity bootstrap fixtures."
+    }
+  ]
+}

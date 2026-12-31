@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F534](llm-fundamentals/00534-recsa-words/README.md) · Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F529](llm-fundamentals/00529-recsa-branch/README.md) · Changing only parent messages raised shortlist hits from 199 to 240 and first choices from 126 to 143 at essentially the same search cost.
 
