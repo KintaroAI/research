@@ -1318,3 +1318,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can isolated content targets preserve assignments?
 
 **31 December 2026.** [F591](llm-fundamentals/00591-memory-bridge/README.md) Supervise the four content embeddings of each compact record without any questions. Compare the resulting continuous messages, a known alphabet and the compact text control.
+
+## Can a learned interface survive paraphrases and new questions?
+
+**31 December 2026.** [F592](llm-fundamentals/00592-memory-ground/README.md) Freeze F592 and change the question, record wording and clause alignment. Require text controls and check whether matching unordered pairs improves search.

@@ -972,3 +972,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F590](00590-memory-reader/README.md) Reverse either assignment, ask about both objects and split by clause order. Direct English got only 1/62 complete scenes in opposite order.
 
 [F591](00591-memory-bridge/README.md) Audit each record through a one-hop question. The original decoder recovered all 492 records, yet the joint adapter scored only 504/1,024 against 961 for English.
+
+[F592](00592-memory-ground/README.md) Separate usable content from similarity. Both original and mapped vectors failed every reordered cosine comparison.

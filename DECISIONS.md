@@ -2310,3 +2310,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Check individual reads before blaming composition
 
 **31 December 2026.** [F591](llm-fundamentals/00591-memory-bridge/README.md) Audit each record through a one-hop question. The original decoder recovered all 492 records, yet the joint adapter scored only 504/1,024 against 961 for English. One frozen reader, two objectives and one seed leave better interfaces open.
+
+## Measure the reader and the search key separately
+
+**31 December 2026.** [F592](llm-fundamentals/00592-memory-ground/README.md) Separate usable content from similarity. Both original and mapped vectors failed every reordered cosine comparison. The translation targets specify roles and words. The 37 positions equal compact text in length.

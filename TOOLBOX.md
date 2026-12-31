@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Combining two memories in a frozen reader
 
+[F592] A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. Separate usable content from similarity. Both original and mapped vectors failed every reordered cosine comparison. The translation targets specify roles and words. The 37 positions equal compact text in length.
+
 [F591] Both adapters solved 0/128 complete scenes after 1,024 updates. Audit each record through a one-hop question. The original decoder recovered all 492 records, yet the joint adapter scored only 504/1,024 against 961 for English. One frozen reader, two objectives and one seed leave better interfaces open.
 
 [F590] Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. Reverse either assignment, ask about both objects and split by clause order. Direct English got only 1/62 complete scenes in opposite order. Both records are supplied and names are scored as a pair.
@@ -5082,7 +5084,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1235 numbered reports**. The 690 recent records include replications,
+As of 2026-12-31 the toolbox links all **1236 numbered reports**. The 691 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5090,7 +5092,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 592 | [F22]–[F591] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 593 | [F22]–[F592] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6337,3 +6339,4 @@ Run `./research check` after editing.
 [V489]: visual-motor-agent/00489-cursor-index/README.md
 [F590]: llm-fundamentals/00590-memory-reader/README.md
 [F591]: llm-fundamentals/00591-memory-bridge/README.md
+[F592]: llm-fundamentals/00592-memory-ground/README.md

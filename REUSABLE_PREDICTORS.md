@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F591](llm-fundamentals/00591-memory-bridge/README.md)
-Both adapters solved 0/128 complete scenes after 1,024 updates. One frozen reader, two objectives and one seed leave better interfaces open.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F592](llm-fundamentals/00592-memory-ground/README.md)
+A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. The translation targets specify roles and words. The 37 positions equal compact text in length.
 
-**Next** Supervise the four content embeddings of each compact record without any questions. Compare the resulting continuous messages, a known alphabet and the compact text control.
-The F592 plan is in llm-fundamentals/tasks/00580-memory-ground.md. Use the frozen-1231 ledger. Keep the closed exam sealed.
+**Next** Freeze F592 and change the question, record wording and clause alignment. Require text controls and check whether matching unordered pairs improves search.
+Use the open boxes probes and the frozen-1231 ledger. No changes to Qwen. The closed exam remains sealed.
 
 ## Previous retrieval study
 
