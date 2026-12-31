@@ -1,0 +1,69 @@
+{
+  "id": "recsa-assignment",
+  "plan": "llm-fundamentals/tasks/00515-recsa-assignment.md",
+  "plan_sha256": "c6951d690eebf6767dea374ddf3ceb23e0f338b15684ee5ce9412695f04ea798",
+  "setup": "Freeze F524 prediction costs. Refit constant and linear rules on F376 and compare with assigned and exchanged weights on F386 and F478 at two budgets.",
+  "claim": "Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain?",
+  "input": [
+    {
+      "group": "archives",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 9,
+      "reason": "Bind F524, its inputs and reader scores."
+    },
+    {
+      "group": "paired",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify distinct documents and paired availability."
+    }
+  ],
+  "control": [
+    {
+      "group": "prior",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce Utility and One decisions and prices on both panels."
+    },
+    {
+      "group": "solver",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Test interior and boundary optima and derivative certificates."
+    },
+    {
+      "group": "exchange",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check donors, orientation, mass and causality on both panels."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "linear",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Test reversed candidates, gradients and matched training order."
+    },
+    {
+      "group": "decisions",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test likelihoods and decision boundaries."
+    }
+  ]
+}

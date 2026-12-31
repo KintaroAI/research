@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F527](llm-fundamentals/00527-recsa-assignment/README.md) · Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F524](llm-fundamentals/00524-recsa-utility/README.md) · Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse.
 

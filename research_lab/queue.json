@@ -1,5 +1,22 @@
 [
   {
+    "id": "recsa-assignment",
+    "track": "integration",
+    "title": "Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain?",
+    "hypothesis": "Compare learned weights to optimized constants and reassigned weights with the same ranking, then test a 43-parameter replacement.",
+    "test": "Freeze F524 prediction costs. Refit constant and linear rules on F376 and compare with assigned and exchanged weights on F386 and F478 at two budgets.",
+    "prerequisite": "Reproduce F524 prices and priors, verify matched support, solver and assignment.",
+    "stop": "Stop on a failed support, solver, replay or numerical check.",
+    "cost": "CPU replay, one 600-step linear fit and independent verification.",
+    "evidence": [
+      "F376",
+      "F386",
+      "F391",
+      "F478",
+      "F524"
+    ]
+  },
+  {
     "id": "recsa-keyprior",
     "track": "integration",
     "title": "Can a correction independent of the question retain at least four fifths of F522’s net tree gain by count?",
