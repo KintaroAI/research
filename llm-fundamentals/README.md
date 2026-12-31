@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 554 experiments listed. [F00549](00549-recsa-repeatread/README.md). Shared again beat Three by .000532 bits on RareKeys and .000623 with the tree. Pointer beat both controls but kept 58.61% and 39.85% of Three savings versus a 60% target.
+**State (2026-12-31)** · 555 experiments listed. [F00549](00549-recsa-repeatread/README.md). Shared again beat Three by .000532 bits on RareKeys and .000623 with the tree. Pointer beat both controls but kept 58.61% and 39.85% of Three savings versus a 60% target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -728,6 +728,7 @@ pip install torch numpy
 | [00551-recsa-finalists](./00551-recsa-finalists/) | Planned | Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine? |
 | [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
 | [00553-recsa-streamrank](./00553-recsa-streamrank/) | Planned | Do the corrected rankings improve retrieval and prediction beyond exact cosine on different stories? |
+| [00554-recsa-reconnect](./00554-recsa-reconnect/) | Planned | Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,0 +1,53 @@
+{
+  "id": "recsa-reconnect",
+  "plan": "llm-fundamentals/tasks/00542-recsa-reconnect.md",
+  "plan_sha256": "e6c9a95b90a92379565e8482e4877f0b4583698cbf66d63747005af859f690ca",
+  "setup": "Freeze all F543 weights, positions and stories. Read one neighborhood every 32 tokens via a short causal prefix. Mix with Local512.",
+  "claim": "Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Pin F435 weights, F543 sources, placements, addresses, costs and offsets."
+    },
+    {
+      "metric": "errors",
+      "group": "separation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2176,
+      "reason": "Disjoint pilot and reporting triplets with fixed suffix."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Supplied wins on pilot and available groups in the correct causal bank."
+    },
+    {
+      "metric": "errors",
+      "group": "dense",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Recheck dense causal formula and suffix mutations."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "statistics",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Verify verdicts, Bayes mixtures and one-bit bound."
+    }
+  ]
+}

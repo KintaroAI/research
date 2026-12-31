@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-reconnect",
+    "track": "integration",
+    "title": "Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions?",
+    "hypothesis": "Recompute a short causal prompt around each F543 read every 32 words and combine its forecast with local text.",
+    "test": "Freeze all F543 weights, positions and stories. Read one neighborhood every 32 tokens via a short causal prefix. Mix with Local512.",
+    "prerequisite": "Validate original stories, pilot address advantage, causality and posterior math.",
+    "stop": "Require .020 improvement and source separation with .005 mean safety on local and removed text.",
+    "cost": "Three placements, 2048 continuous histories with block refresh and CPU audit.",
+    "evidence": [
+      "F435",
+      "F543",
+      "F546"
+    ]
+  },
+  {
     "id": "recsa-streamrank",
     "track": "integration",
     "title": "Do the corrected rankings improve retrieval and prediction beyond exact cosine on different stories?",
