@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00514 · Age 128 solved 297 of the other 384 interrupted pairs, retaining 231/238 original-distance wins and all 153 age-256 wins. The displaced control solved none. Both full-vocabulary choices were right in 120 pairs. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00515 · At 16K, placing Group’s eight retrieved keys at age 128 solved 19 interrupted pairs. Age 256 solved eight. Group kept 76/83 intact wins. Shuffle tied the content tree and Scan solved 27. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -820,6 +820,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F512](00512-recsa-relocate/README.md) Pair the locator with the actual reader. Count address hits, solved hits, first choices and retained intact decisions separately. Compare the very same proposal at real and virtual positions.
 
 [F514](00514-recsa-confirmage/README.md) When a reader can use nearby names, test reassigning rotary positions to retrieved keys at a constant short distance. Keep a displaced source at the same virtual slots.
+
+[F515](00515-recsa-closer/README.md) Test apparent age on the exact same addresses, then count the original intact wins lost. Compare the selected groups with a full locator scan and a shuffled tree.
 
 ## Build & Test Commands
 
