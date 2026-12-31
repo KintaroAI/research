@@ -16,3 +16,7 @@ pilot run verify:
 	timeout 720 $(PYTHON) -Bu ../dev/memory_width.py $@ "$(MODEL)" "$(OUT)" "$(DATA)"
 audit:
 	$(PYTHON) -B ../dev/memory_width_audit.py "$(OUT)"
+
+.PHONY: greedy-pilot greedy-run greedy-verify
+greedy-pilot greedy-run greedy-verify:
+	timeout 480 $(PYTHON) -Bu ../dev/memory_width_greedy.py $(patsubst greedy-%,%,$@) "$(MODEL)" "$(OUT)" "$(DATA)"
