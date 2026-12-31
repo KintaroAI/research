@@ -1,0 +1,93 @@
+{
+  "id": "subword-edgefill",
+  "plan": "llm-fundamentals/tasks/00485-subword-edgefill.md",
+  "plan_sha256": "8839d0a8555565c98ad935d43f5f9c1ac646957212fe1ff2b7f8a783ff9114be",
+  "setup": "Test frozen three-leaf completion at a fixed reader budget and keep shard 39 for transfer.",
+  "claim": "Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Use four open panels of 8192 stories each."
+    },
+    {
+      "metric": "errors",
+      "group": "fresh",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Keep only new cases without exact training or panel hits."
+    },
+    {
+      "metric": "errors",
+      "group": "earlier",
+      "op": "==",
+      "limit": 0,
+      "min_count": 400,
+      "reason": "Require at least 100 Earlier targets on every panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Replay F491 short paths, brackets, donor interventions and packets."
+    },
+    {
+      "metric": "errors",
+      "group": "evidence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require raw forecasts to benefit from the earliest passage."
+    },
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Checkpoint digests and parameter fingerprints agree before and after prediction."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify serialized intermediate messages and fixed delivery."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check that changing excluded input cannot alter predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "masks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check position-specific and New masks."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish positive, negative and interval-only outcomes."
+    }
+  ]
+}

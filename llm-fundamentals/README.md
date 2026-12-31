@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 497 experiments listed. [F00493](00493-subword-visible/README.md). With 96 hidden IDs, 546 of 588 additional small grants went to true passages. Visible more than doubled Selective savings but held 35–38% of Soft. At 524,288 it recovered 18 true passages in 90 new grants versus 24 by original lead. Missing harm reached 4.88%.
+**State (2026-12-30)** · 498 experiments listed. [F00493](00493-subword-visible/README.md). With 96 hidden IDs, 546 of 588 additional small grants went to true passages. Visible more than doubled Selective savings but held 35–38% of Soft. At 524,288 it recovered 18 true passages in 90 new grants versus 24 by original lead. Missing harm reached 4.88%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -671,6 +671,7 @@ pip install torch numpy
 | [00494-recsa-delegate](./00494-recsa-delegate/) | Planned | Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts? |
 | [00495-recsa-storytime](./00495-recsa-storytime/) | Planned | Will a child’s name survive a complete story when no local layer chain can reach it? |
 | [00496-subword-replay](./00496-subword-replay/) | Planned | Does ranking candidates without running the model again predict their order after all four layers? |
+| [00497-subword-edgefill](./00497-subword-edgefill/) | Planned | Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

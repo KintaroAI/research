@@ -2696,6 +2696,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F497] will test three passages in the practiced balanced tree by referencing one message twice. Check which leaf is repeated at matched operations and hold out open shard 39.
+
 [F491] will practice two and four leaves at matched forecast count. Check the original retention margin, a second assignment seed and two unfamiliar three-leaf compositions.
 
 [F487] trained a single Q4 merge at two levels. Four leaves saved .01071 to .01214 bits over matched short practice. Swapping just the first leaf cost .14361 to .14824 on earliest repeats. Against a single direct merge, the worst upper penalty was .00602. Frozen transfer missed and shallow retention stayed inconclusive against continued practice.
@@ -4890,7 +4892,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1140 numbered reports**. The 595 recent records include replications,
+As of 2026-12-30 the toolbox links all **1141 numbered reports**. The 596 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4898,7 +4900,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 497 | [F22]–[F496] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 498 | [F22]–[F497] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5561,6 +5563,7 @@ Run `./research check` after editing.
 [F494]: llm-fundamentals/00494-recsa-delegate/README.md
 [F495]: llm-fundamentals/00495-recsa-storytime/README.md
 [F496]: llm-fundamentals/00496-subword-replay/README.md
+[F497]: llm-fundamentals/00497-subword-edgefill/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
