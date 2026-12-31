@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 496 experiments listed. [F00489](00489-recsa-relay/README.md). Sending a location to frozen F420 gave 84 intact and 25 interrupted pairs at 4K versus 81 and one without it. At 16K only eight interrupted pairs passed.
+**State (2026-12-30)** · 497 experiments listed. [F00489](00489-recsa-relay/README.md). Sending a location to frozen F420 gave 84 intact and 25 interrupted pairs at 4K versus 81 and one without it. At 16K only eight interrupted pairs passed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -670,6 +670,7 @@ pip install torch numpy
 | [00493-subword-visible](./00493-subword-visible/) | Planned | Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs? |
 | [00494-recsa-delegate](./00494-recsa-delegate/) | Planned | Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts? |
 | [00495-recsa-storytime](./00495-recsa-storytime/) | Planned | Will a child’s name survive a complete story when no local layer chain can reach it? |
+| [00496-subword-replay](./00496-subword-replay/) | Planned | Does ranking candidates without running the model again predict their order after all four layers? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

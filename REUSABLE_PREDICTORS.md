@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F496](llm-fundamentals/00496-subword-replay/README.md) · Does ranking candidates without running the model again predict their order after all four layers?
+
 [F495](llm-fundamentals/00495-recsa-storytime/README.md) · Will a child’s name survive a complete story when no local layer chain can reach it?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
