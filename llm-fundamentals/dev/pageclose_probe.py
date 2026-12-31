@@ -9,6 +9,18 @@ eq = np.testing.assert_array_equal
 BLOCK = panel.BLOCK
 
 
+def note(rows,name,record,reads,common,wave):
+    label = name+'-'
+    y = rows['source']
+    hit = rows[label+'won'] = record['winner']==y
+    eq(reads[label+'full'][hit],common['located'][hit])
+    rows[name] = (common['recent']-reads[label+'mix']).mean(1)
+    rows[label+'covered'] = (record['final']==y[:,None]).any(1)
+    rows[label+'reached'] = (record['visited']==y[:,None]).any(1)
+    rows[label+'accepted'] = record['accepted']
+    rows[label+'slots'] = (record['visited']>=(wave-4)*BLOCK).sum(1)
+
+
 def pair(records,data,wave):
     ids = np.concatenate([r['asked'] for r in records])
     y = np.concatenate([r['source'] for r in records])

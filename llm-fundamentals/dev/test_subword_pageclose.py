@@ -52,6 +52,38 @@ class Controls(unittest.TestCase):
                 index.check_views(rows)
             value[0,0] -= 1
 
+    def test_scoring(self):
+        # Expose each bank field to the final paired probe. Include
+        # missing and not-yet-available records at every stopping point.
+        src = np.array([0,47,48,51,55,58,62])*384
+        ids = np.arange(len(src))
+        data = dict(new=ids%2==0,selected=ids)
+        known = np.ones((len(src),32))
+        common = dict(recent=2*known,located=known)
+        work = dict(Cap=dict(dots=1,reference=4),Catch=dict(dots=2))
+        for wave in p.STOPS:
+            valid = src < wave*384
+            top = np.where(valid,src,4)
+            record = dict(winner=top,final=np.column_stack((top,top+1)),
+                          visited=np.column_stack((top,top+1,top+2)),accepted=valid)
+            banks = []
+            for y in (src,np.full_like(src,-1)):
+                rows = dict(source=y,asked=ids,recent=2*known[:,0],located=known[:,0])
+                for name in (index.ARMS if wave==64 else p.ARMS):
+                    reads = {name+'-mix':1.5*known,name+'-full':known}
+                    probe.note(rows,name,record,reads,common,wave)
+                banks.append(rows)
+            table = probe.pair(banks,data,wave)
+            eq(table['Pages-won'][0],np.ones(valid.sum(),bool))
+            self.assertFalse(table['Pages-reached'][1].any())
+            stats = probe.boundary(table,wave,work)
+            self.assertEqual(stats['arms']['Half']['all']['winner'],valid.sum())
+            self.assertEqual(stats['arms']['Cap']['latest']['present'],.5)
+            if wave==56:
+                self.assertEqual(stats['local']['verdict'],'negative')
+            if wave==64:
+                self.assertEqual(stats['transfer']['verdict'],'success')
+
     def test_local(self):
         def row():
             return dict(coverage=[.05,.01],delta=[.001,.0003],relative=[0,0],missing=[0,0])

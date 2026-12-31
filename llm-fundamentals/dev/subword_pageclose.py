@@ -1,4 +1,5 @@
 """F460. Bounded closing levels on the withheld endings of different open stories."""
+import hashlib
 from pathlib import Path
 import sys
 
@@ -21,6 +22,17 @@ CODE = sorted(set(prior.CODE)|{'pageclose_index','pageclose_panel','pageclose_pr
 PIN = 'b773af60e5205df2da6fe299131c052b425a7023758c41d9136a4f8a91468805'
 eq = np.testing.assert_array_equal
 read = prior.read
+
+
+def anchor(raw,endings):
+    # Second stopped attempt reached aggregation with all routes, prices
+    # and forecasts sealed. Reproduce every one before computing metrics.
+    files = {**raw,'endings':endings}
+    assert len(files)==49
+    manifest = ''.join(f'{h}  {k}.npz\n' for k,h in sorted(files.items()))
+    assert hashlib.sha256(manifest.encode()).hexdigest()==(
+        '9d9b6a93cab9411d57d8a3e8b252ad4493f77f6f726b39a48ce6d5a03b01ecf4')
+    print('Matched all 49 files from before the scoring repair',flush=True)
 
 
 def inputs(root):
@@ -99,6 +111,7 @@ def qualify(out,cfg,source,fixed,args):
     test = Controls()
     test.test_prefix()
     test.test_views()
+    test.test_scoring()
     test.test_local()
     test.test_copies()
     paths,_,_,models,previous,_ = args
@@ -156,13 +169,7 @@ def score(data,models,bank,rule,verify,save):
             label = name+'-'
             for field,z in zip(('full','mix'),pred,strict=True):
                 reads[label+field] = panel.restore(z,ids,len(q))
-            hit = rows[label+'-won'] = r['winner']==y
-            eq(reads[label+'full'][hit],common['located'][hit])
-            rows[name] = (common['recent']-reads[label+'mix']).mean(1)
-            rows[label+'-covered'] = (r['final']==y[:,None]).any(1)
-            rows[label+'-reached'] = (r['visited']==y[:,None]).any(1)
-            rows[label+'-accepted'] = r['accepted']
-            rows[label+'-slots'] = (r['visited']>=(k-4)*panel.BLOCK).sum(1)
+            probe.note(rows,name,r,reads,common,k)
         for a,b in index.same(k):
             for key,value in frames[k,a].items():
                 eq(value,frames[k,b][key],strict=True)
@@ -208,6 +215,7 @@ def main(mode,out,root):
         assert pricing.frozen(models)==cfg['frozen']
         banks.append(rows)
         timing.append(times)
+    anchor(raw,digest(out/'endings.npz'))
     results = {}
     for k in panel.STOPS:
         table = probe.pair([r[k] for r in banks],data,k)
