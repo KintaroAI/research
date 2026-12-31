@@ -1,0 +1,61 @@
+{
+  "id": "recsa-sampled",
+  "plan": "llm-fundamentals/tasks/00461-recsa-sampled.md",
+  "plan_sha256": "a0560ff8f5a07df828c38b96084b4c85d81f0e1a7d8e4a5e8e769cc7848cb913",
+  "setup": "Compare 256 sampled subwords in compact rolling and dense fixed-position graphs on six open prefixes.",
+  "claim": "Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stored",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "F468 score fingerprints and archived samples."
+    },
+    {
+      "metric": "errors",
+      "group": "windows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check all six short generations and the long stream."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "advance",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Eager samples, unused cells, draw changes, and identities."
+    },
+    {
+      "metric": "errors",
+      "group": "storage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check live KV bytes and graph counts."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Pair order and wall and event measurements."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify strict, mixed, repeated and failed ratios."
+    }
+  ]
+}

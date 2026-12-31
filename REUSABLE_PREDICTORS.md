@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F473](llm-fundamentals/00473-recsa-sampled/README.md) · Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F457](llm-fundamentals/00457-subword-reindex/README.md) · Saved keys recovered 1 of 1,536 original passages. Rebuilding from intact roots recovered 425 and lexical search 913. Lexical preserved at least 99.40% of literal savings.
 

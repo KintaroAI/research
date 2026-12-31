@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 473 experiments listed. [F00457](00457-subword-reindex/README.md). Bookends could read 1,476 original passages by address yet recovered only one using saved keys. Refresh recovered 425 and lexical overlap 913 of 1,536. Lexical kept 99.40–99.93% of literal prediction savings.
+**State (2026-12-30)** · 474 experiments listed. [F00457](00457-subword-reindex/README.md). Bookends could read 1,476 original passages by address yet recovered only one using saved keys. Refresh recovered 425 and lexical overlap 913 of 1,536. Lexical kept 99.40–99.93% of literal prediction savings.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -647,6 +647,7 @@ pip install torch numpy
 | [00470-recsa-strength](./00470-recsa-strength/) | All three joint tests negative | Absolute evidence and interruption classification both missed 162 paired wins at 4K. Ordinary loss increased by at least .00529 bits over Recent in every variant. |
 | [00471-subword-tags](./00471-subword-tags/) | Planned | Can a 32-byte lexical address keep sources accessible and useful across six writing dates, and can one still be built later? |
 | [00472-subword-lexvote](./00472-subword-lexvote/) | Planned | Can a matched literal vote improve prediction over the original and wrong-score controls while preserving support guards? |
+| [00473-recsa-sampled](./00473-recsa-sampled/) | Planned | Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
