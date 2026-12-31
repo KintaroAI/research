@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F578] will stop after all ties at the final useful weight, and pack F571 postings. Require identical ordered visits, finalists and decisions while counting bytes and probes.
+[F578] kept every F571 visit and both choices on 12,288 trials. Early stopping with packed 24-bit addresses cut pair storage by 35.36% and comparisons by 76.64%. Native lookup time fell 10.8%.
 
 [F577] will confirm the compact Value rule at a two-thirds output weight on F558 histories against a shifted selector and Full.
 

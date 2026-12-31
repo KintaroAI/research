@@ -341,3 +341,5 @@ both local baselines on separate evaluation stories.
 * [F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Visible retained 93.32% of Mix gains, beating random by .000847 bits per target. Address retained 93.38%. All missed 95% at 20.02% fewer hidden and 18.18% fewer output rows.
 
 * [F580](llm-fundamentals/00580-recsa-firstprior/README.md) · Positive one-passage weights changed the size of losses, never which continuations lost. Visible went from 93.32% to 93.23% and Address from 93.38% to 93.67%.
+
+* [F578](llm-fundamentals/00578-recsa-pairstop/README.md) · Both kept every F571 decision at 64.64% of the pair storage, 23.36% of comparisons and 33.05% of logical traffic. Paired median lookup time fell 10.8% on one CPU thread.

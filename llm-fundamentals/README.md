@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 582 experiments listed. [F00580](00580-recsa-firstprior/README.md). Calibrating the single-passage weight on F478 left Visible at 93.23% and Address at 93.67% of Both on F542. The sign of each loss against Recent was fixed for any positive weight.
+**State (2026-12-31)** · 582 experiments listed. [F00578](00578-recsa-pairstop/README.md). Half kept every ordered posting visit and all 12,288 decisions. The pair directory shrank to 14.40 MB per bank and needed 232.74 second-tag comparisons, down from 996.48.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -752,7 +752,7 @@ pip install torch numpy
 | [00575-recsa-defer](./00575-recsa-defer/) | Local evidence eliminated most passage calls on ordinary stories | Four retained .03840 of .04514 source-specific bits while making 123 versus 15,525 calls on ordinary TinyStories. The plays missed the extra cost test. |
 | [00576-recsa-secondvalue](./00576-recsa-secondvalue/) | Learning the value of second readings beat random but missed 95% | Visible retained 93.32% of Mix gains, beating random by .000847 bits per target. Address retained 93.38%. All missed 95% at 20.02% fewer hidden and 18.18% fewer output rows. |
 | [00577-recsa-damped](./00577-recsa-damped/) | Planned | Can a smaller contribution preserve useful value-selected reads without excess intact cost? |
-| [00578-recsa-pairstop](./00578-recsa-pairstop/) | Planned | Can compact pair search preserve every Half decision with fewer probes and fewer bytes? |
+| [00578-recsa-pairstop](./00578-recsa-pairstop/) | Exact early stopping compressed the pair search | Both kept every F571 decision at 64.64% of the pair storage, 23.36% of comparisons and 33.05% of logical traffic. Paired median lookup time fell 10.8% on one CPU thread. |
 | [00579-recsa-permute](./00579-recsa-permute/) | Planned | Can guarded retrieval recognize a return before it has seen the next 128 words? |
 | [00580-recsa-firstprior](./00580-recsa-firstprior/) | Positive single-passage calibration cannot change which continuations lose | Positive one-passage weights changed the size of losses, never which continuations lost. Visible went from 93.32% to 93.23% and Address from 93.38% to 93.67%. |
 | [00581-recsa-alarm](./00581-recsa-alarm/) | Planned | Can a suffix change alarm keep eighty percent of passage-specific benefit from the first token at one quarter of the unedited lookups? |

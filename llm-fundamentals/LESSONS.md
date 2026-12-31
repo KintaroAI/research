@@ -944,3 +944,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F576](00576-recsa-secondvalue/README.md) Train on paired First and Both forecasts from disjoint prompts. Hold exactly 32 second calls per 64 concurrent prompts. Compare ranking inputs alone, visible fit and source identity.
 
 [F580](00580-recsa-firstprior/README.md) With likelihood updates compare the complete continuation under Recent R and one older view O. The mixture minus Recent is p times (O minus R). Changing a positive p alone cannot reverse its sign.
+
+[F578](00578-recsa-pairstop/README.md) Probe query pairs by decreasing rarity weight through the last tied weight. Stop once their total length covers the visit quota. Count row offsets and duplicate tag comparisons.

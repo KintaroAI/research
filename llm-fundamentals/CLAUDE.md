@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00580 · Calibrating the single-passage weight on F478 left Visible at 93.23% and Address at 93.67% of Both on F542. The sign of each loss against Recent was fixed for any positive weight. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00578 · Half kept every ordered posting visit and all 12,288 decisions. The pair directory shrank to 14.40 MB per bank and needed 232.74 second-tag comparisons, down from 996.48. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
