@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F530] will test whether a strong local match blocks F525 from reading a remote misleading duplicate while keeping genuine Gap gains.
+
 [F529] will replace the average parent vector with two shared learned mergers, retaining the search budget and all leaves.
 
 [F528] will test a stored passage preference on matched pairs of early and later name introductions in new stories, including actual predictions.
@@ -4956,7 +4958,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1173 numbered reports**. The 628 recent records include replications,
+As of 2026-12-30 the toolbox links all **1174 numbered reports**. The 629 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4964,7 +4966,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 530 | [F22]–[F529] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 531 | [F22]–[F530] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5660,6 +5662,7 @@ Run `./research check` after editing.
 [F527]: llm-fundamentals/00527-recsa-assignment/README.md
 [F528]: llm-fundamentals/00528-recsa-openings/README.md
 [F529]: llm-fundamentals/00529-recsa-branch/README.md
+[F530]: llm-fundamentals/00530-recsa-decoy/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

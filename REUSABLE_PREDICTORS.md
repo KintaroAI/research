@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F530](llm-fundamentals/00530-recsa-decoy/README.md) · Does a local comparison protect the true clue from a misleading copy without losing useful recalls?
+
 [F529](llm-fundamentals/00529-recsa-branch/README.md) · Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits?
 
 [F528](llm-fundamentals/00528-recsa-openings/README.md) · Does the earlier-passage preference improve distant access and actual reading without losing later introductions?

@@ -1,0 +1,85 @@
+{
+  "id": "recsa-decoy",
+  "plan": "llm-fundamentals/tasks/00518-recsa-decoy.md",
+  "plan_sha256": "29b8498cbba288bfb028f1bd7876e62e6f416ee00eb03cdf025d2585bf3e2a32",
+  "setup": "Put a distant duplicate next to unrelated material and change only its central name across matched interventions.",
+  "claim": "Does a local comparison protect the true clue from a misleading copy without losing useful recalls?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Freeze reader, trigger and locator and verify prior forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "conflict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Check all interventions, alignment, edit balance and isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "visibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Require same masked evidence, stable caller and no hidden suffix access."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Recover F452 scores, selected locations and counts on the original cases."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Ensure sufficient misleading copies actually reached the Learned reader."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Match original F516 first-batch predictions and altered prefix cutoff."
+    },
+    {
+      "metric": "errors",
+      "group": "trigger",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Match F525 prior scores, threshold and strict and full-vocabulary counts."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "arithmetic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify misdirection, pair identities, ties and exact count control."
+    },
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check benefit and retention thresholds."
+    }
+  ]
+}
