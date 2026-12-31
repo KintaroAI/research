@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F544](llm-fundamentals/00544-recsa-pointer/README.md) · Can a small copy head retain 60% of Utility savings with one pass of the original reader?
+
 [F543](llm-fundamentals/00543-recsa-continuous/README.md) · Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons?
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

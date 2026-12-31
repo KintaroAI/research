@@ -1,0 +1,69 @@
+{
+  "id": "recsa-pointer",
+  "plan": "llm-fundamentals/tasks/00532-recsa-pointer.md",
+  "plan_sha256": "87dd7ac0c6bdf5d62c737980cf74bcb7e0dd1c5c7008f690a64dce6a9d1ef8fe",
+  "setup": "Frozen F258 and F370. Learn a token pointer or a uniform copy gate using realistic competing passages. Deploy on F478 and F538.",
+  "claim": "Can a small copy head retain 60% of Utility savings with one pass of the original reader?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind original encoder, reader, memory and controls."
+    },
+    {
+      "metric": "errors",
+      "group": "separation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 36864,
+      "reason": "Confirm exclusive fit, validation and transfer records and questions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "recent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Reproduce every F524 Recent cost and verify supplied benefits."
+    },
+    {
+      "metric": "errors",
+      "group": "retrieval",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Validate archive choices and minimum source access on held-out queries."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Future mutations cannot affect the decision."
+    },
+    {
+      "metric": "errors",
+      "group": "pointer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exchange, direction, normalization and updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "scoring",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Recheck all decision boundaries."
+    }
+  ]
+}

@@ -1,5 +1,22 @@
 [
   {
+    "id": "recsa-pointer",
+    "track": "integration",
+    "title": "Can a small copy head retain 60% of Utility savings with one pass of the original reader?",
+    "hypothesis": "Compare a small pointer and uniform copying against expensive multi-view forecasts. Score source-present and source-missing stories.",
+    "test": "Frozen F258 and F370. Learn a token pointer or a uniform copy gate using realistic competing passages. Deploy on F478 and F538.",
+    "prerequisite": "Verify all F524 recent costs, causal order, frozen weights, bank support, exact words and registered thresholds.",
+    "stop": "Require 60% balanced Utility retention, .010 present savings, .003 advantages over count and wrong, bounded missing cost. Stop on unstable validation.",
+    "cost": "One 4090, paired 8192-step training with one frozen reader pass and verification.",
+    "evidence": [
+      "F478",
+      "F524",
+      "F531",
+      "F537",
+      "F538"
+    ]
+  },
+  {
     "id": "recsa-continuous",
     "track": "integration",
     "title": "Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons?",

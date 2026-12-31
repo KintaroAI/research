@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 544 experiments listed. [F00539](00539-recsa-visible/README.md). F258 visible-word likelihood on F533 finalists beat exchanged questions by 13 wins yet lost nine to cosine. With the stored scalar it won 106 vs 104 from Key and 88 under exchange.
+**State (2026-12-30)** · 545 experiments listed. [F00539](00539-recsa-visible/README.md). F258 visible-word likelihood on F533 finalists beat exchanged questions by 13 wins yet lost nine to cosine. With the stored scalar it won 106 vs 104 from Key and 88 under exchange.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -718,6 +718,7 @@ pip install torch numpy
 | [00541-recsa-floor](./00541-recsa-floor/) | Individual loss bounded, few extra first choices | A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices. |
 | [00542-recsa-calibration](./00542-recsa-calibration/) | Planned | Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains? |
 | [00543-recsa-continuous](./00543-recsa-continuous/) | Planned | Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons? |
+| [00544-recsa-pointer](./00544-recsa-pointer/) | Planned | Can a small copy head retain 60% of Utility savings with one pass of the original reader? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -2770,6 +2770,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F544] will compare a small pointer and uniform copying against expensive multi-view forecasts. Score source-present and source-missing stories.
+
 [F542] will Freeze F537 and use only previous unlabelled scores to decide which candidate pairs to price on independent streams.
 
 [F537] used cheap candidate evidence to decide when to run the reader. It kept 90.01% of F531 savings and saved 26.58% of time while reducing missing harms from 1,451 to 561. Prompt-only selection resembled random calls. RareKeys admitted 96.8% at the same threshold.
@@ -4984,7 +4986,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1187 numbered reports**. The 642 recent records include replications,
+As of 2026-12-30 the toolbox links all **1188 numbered reports**. The 643 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4992,7 +4994,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 544 | [F22]–[F543] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 545 | [F22]–[F544] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5702,6 +5704,7 @@ Run `./research check` after editing.
 [F541]: llm-fundamentals/00541-recsa-floor/README.md
 [F542]: llm-fundamentals/00542-recsa-calibration/README.md
 [F543]: llm-fundamentals/00543-recsa-continuous/README.md
+[F544]: llm-fundamentals/00544-recsa-pointer/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
