@@ -115,3 +115,5 @@ includes stable IDs with trainable embeddings.
 * [F446](llm-fundamentals/00446-recsa-resume/README.md) · At 4K, Dense gained 32 interrupted wins but lost 34 intact versus matched intact practice. Tree gained seven and lost 37. Both solved zero interrupted pairs at 16K.
 
 * [F458](llm-fundamentals/00458-recsa-latency/README.md) · At 262,144 a fixed CUDA graph added known tokens in .349 ms for the tree versus 1.719 dense. Python dispatch gave 1.19 times throughput. Tree KV cost 1.71 times dense.
+
+* [F462](llm-fundamentals/00462-recsa-limit/README.md) · A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language.

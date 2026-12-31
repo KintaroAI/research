@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 465 experiments listed. [F00458](00458-recsa-latency/README.md). Accumulating one precise tree cache and appending known tokens at 262,144 took .349 ms per token in a CUDA graph versus 1.719 for dense. Ordinary Python dispatch reduced the ratio to 1.19.
+**State (2026-12-30)** · 465 experiments listed. [F00462](00462-recsa-limit/README.md). With a .04-bit maximum risk, 4K interrupted names gained 2.067 bits and 144 top-ten hits, but stayed at 40/768 first choices. Cost .000325 bits on ordinary words.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -636,7 +636,7 @@ pip install torch numpy
 | [00459-recsa-ordinary](./00459-recsa-ordinary/) | All missed ordinary cost | On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token. |
 | [00460-subword-pageclose](./00460-subword-pageclose/) | Planned | Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work? |
 | [00461-recsa-address](./00461-recsa-address/) | Planned | Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language? |
-| [00462-recsa-limit](./00462-recsa-limit/) | Planned | Does capped retrieval save actual name loss while preserving both strict edited-pair recall and ordinary language modeling? |
+| [00462-recsa-limit](./00462-recsa-limit/) | Primary and top choice missed | A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language. |
 | [00463-subword-envelope](./00463-subword-envelope/) | Planned | A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions. |
 | [00464-recsa-compact](./00464-recsa-compact/) | Planned | Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes? |
 

@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F464](llm-fundamentals/00464-recsa-compact/README.md) · Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F458](llm-fundamentals/00458-recsa-latency/README.md) · At 262,144 a fixed CUDA graph added known tokens in .349 ms for the tree versus 1.719 dense. Python dispatch gave 1.19 times throughput. Tree KV cost 1.71 times dense.
+[F462](llm-fundamentals/00462-recsa-limit/README.md) · A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language.
 
-F454 is training on mixed interruptions. Check F461 auxiliary signals and F462 bounds before attributing quality gains to faster execution.
+Look for causal evidence that justifies a larger correction only on a subset of histories. Track the mixed-training and address-supervision studies.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F460](llm-fundamentals/00460-subword-pageclose/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F462](llm-fundamentals/00462-recsa-limit/README.md)
-[F463](llm-fundamentals/00463-subword-envelope/README.md)
+[F460](llm-fundamentals/00460-subword-pageclose/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F463](llm-fundamentals/00463-subword-envelope/README.md)
+[F464](llm-fundamentals/00464-recsa-compact/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F464] will halve tree key precision in the cache and measure changes to branches as well as language predictions.
 
-[F462] will cap the worst-case loss from any name-memory suggestion and check true probability as well as paired preference.
+[F462] bounded extra loss to .04 bits on every word. Actual interrupted names gained 2.067 bits at 4K. Top-ten hits rose from 216 to 360 but top-one stayed at 40/768, with 92 strict paired wins.
 
 [F461] will give one attention head an auxiliary loss on the ancestor path during training and remove the hint at inference.
 

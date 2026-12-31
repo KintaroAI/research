@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00458 · Accumulating one precise tree cache and appending known tokens at 262,144 took .349 ms per token in a CUDA graph versus 1.719 for dense. Ordinary Python dispatch reduced the ratio to 1.19. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00462 · With a .04-bit maximum risk, 4K interrupted names gained 2.067 bits and 144 top-ten hits, but stayed at 40/768 first choices. Cost .000325 bits on ordinary words. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -706,6 +706,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F446](00446-recsa-resume/README.md) Move filler within paired training stories while holding the word, position and training schedule fixed. Compare autonomous openings and ordinary language cost.
 
 [F458](00458-recsa-latency/README.md) Time 64 individual cache appends including carries and logits. Separate fixed CUDA graph replay, ordinary dispatch and initial prompt processing.
+
+[F462](00462-recsa-limit/README.md) Limit the blend weight to one minus two to the negative allowed loss in bits. Check exact vocabulary rank and unconditional loss separately from two-way wins.
 
 ## Build & Test Commands
 
