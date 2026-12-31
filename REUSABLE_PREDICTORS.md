@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F557](llm-fundamentals/00557-recsa-liverank/README.md) · Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F556](llm-fundamentals/00556-recsa-nested/README.md) · Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact.
 

@@ -1,0 +1,69 @@
+{
+  "id": "recsa-liverank",
+  "plan": "llm-fundamentals/tasks/00545-recsa-liverank.md",
+  "plan_sha256": "37ded06fbf9afe5ff27c551ca7db97499203d80e0e12071f75c1b899a8bf38ea",
+  "setup": "Compare Found and cosine on the exact native RareKeys lists from F550 with the frozen F551 and F553 readers.",
+  "claim": "Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Pin source and model hashes for F550, F548 and both original outcome archives."
+    },
+    {
+      "metric": "errors",
+      "group": "panels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind queries, text, frozen folded keys, saved references and sampling for both bank pairs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "exact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Match native ordered proposals and work against F550 and the archived candidate lists on actual queries."
+    },
+    {
+      "metric": "errors",
+      "group": "rank",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Compare Found cached and recomputed halves, features and selected pairs. Recover the archived Original and Exact policies."
+    },
+    {
+      "metric": "errors",
+      "group": "reads",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover archived per-target costs of both readers for each choice. Exclude availability and target leakage."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify real features react to the wrong candidate text and check the 16-slot tie rule."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify time and storage decisions at and just above boundaries and charge all stages."
+    }
+  ]
+}
