@@ -4,7 +4,7 @@ import numpy as np
 import recsa_secondvalue_model as model
 import recsa_secondvalue_read as read
 from recsa_selectread_read import route
-from recsa_secondvalue_stats import verdict
+from recsa_secondvalue_stats import verdict,compare
 
 
 def checks():
@@ -45,6 +45,19 @@ def checks():
     assert verdict(row)=='success'
     assert verdict(dict(row,retained=.949))=='negative'
     assert verdict(dict(row,effects=dict(ci,advantage=[.1,-.01])))=='inconclusive'
+    # Exercise the entire decision path with identical non-random and random
+    # budgets, all second calls valuable, no true sources in either shortlist.
+    a = dict(pairs=np.arange(6144).reshape(2,-1),hit=np.zeros((6144,2),bool),
+             recent=np.full((6144,32),2.))
+    example = {}
+    for k in model.MODES:
+        n = dict(First=0,Both=64).get(k,32)
+        take = np.tile(np.arange(64)<n,96)
+        work = [n,n,64*382+255*n,64*224+128*n]
+        example[k] = dict(cost=a['recent']-take[:,None],take=take,counts=np.tile(work,(96,1)))
+    r = compare(a,example)
+    assert r['decision']=='negative' and r['rows']['Visible']['retained']==.5
+    assert r['rows']['Visible']['effects']['advantage']==[0.,0.,0.]
 
 
 if __name__=='__main__':
