@@ -12,4 +12,4 @@ preflight run verify:
 	$(PYTHON) -Bu ../dev/recsa_floor.py $@ $(INPUTS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
-	$(PYTHON) -B ../dev/audit541.py $(INPUTS)
+	$(PYTHON) -B ../dev/audit541_precision.py $(INPUTS)
