@@ -63,9 +63,11 @@ def summarize(records, representations):
     if len(index) != len(records) or any((y, x) not in index for x, y in index):
         raise ValueError("missing or duplicate assignment in source panel")
     pairs = [(i, index[y, x]) for (x, y), i in index.items() if x < y]
-    exact = {f: sum(r["exact"][f] for r in records) for f in FIELDS}
-    exact["all"] = sum(all(r["exact"].values()) for r in records)
-    summary = dict(n=len(records), exact=exact)
+    summary = dict(n=len(records))
+    if "exact" in records[0]:
+        exact = {f: sum(r["exact"][f] for r in records) for f in FIELDS}
+        exact["all"] = sum(all(r["exact"].values()) for r in records)
+        summary["exact"] = exact
     for name in representations:
         gaps = [r[name]["gap"] for r in records]
         summary[name] = dict(correct=sum(g > 0 for g in gaps),
