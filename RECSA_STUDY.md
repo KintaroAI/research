@@ -165,3 +165,5 @@ includes stable IDs with trainable embeddings.
 * [F484](llm-fundamentals/00484-subword-edgepack/README.md) · Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits.
 
 * [F478](llm-fundamentals/00478-subword-lexbank/README.md) · Keeping the learned first and voting by literal overlap on the second improved 819 to 956. Retrieving by rare terms first and using keys second found 988.
+
+* [F488](llm-fundamentals/00488-subword-pairread/README.md) · The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7.

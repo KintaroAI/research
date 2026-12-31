@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00478 · At 49,152 records, a literal second slot improved correct final choices from 819 to 956 on 3,072 separate questions. Inverting the order gave 988 and .02962 bits saved versus .02560 for the tree, with about ten times as many raw IDs read. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00488 · At 524,288 records Pair Selective saved .02691 bits per subword against .02687 Full and .01834 single-tag reranking. Selective reduced absent harm from 1,192 to 7 of 1,536 but kept only 76% of Pair Soft gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -756,6 +756,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F484](00484-subword-edgepack/README.md) Freeze the trained tree. Round each 28-value child to four bits per coordinate and preserve exact bytes. Compare both full and similarly rounded controls.
 
 [F478](00478-subword-lexbank/README.md) Test both orders of literal and learned search. Compare final prediction and the displaced correct answers alongside case counts, memory and lookup work.
+
+[F488](00488-subword-pairread/README.md) Price all eight passages on visible IDs. Compare access with selection and permission separately. Report small negative effects as well as their size and long-tail gains.
 
 ## Build & Test Commands
 

@@ -16,23 +16,6 @@
     ]
   },
   {
-    "id": "subword-pairread",
-    "track": "integration",
-    "title": "Can a 608-visit pair search retain 95% of Full forecast utility and improve on the matched singleton route?",
-    "hypothesis": "Read F481 shortlists with the frozen F258 reader. Compare exact source and absent outcomes at three sizes using both F483 permissions.",
-    "test": "Give F481, Full and single-tag shortlists identical frozen readers with F483 permissions on exact records.",
-    "prerequisite": "Reproduce earlier prices and cutoffs, check supplied and rotated evidence in both banks, score ordering, costs and causal support.",
-    "stop": "Preserve 95% of Full forecast gain at scale, beat singleton at 524,288 and test both absent-source guards and Selective vs Soft.",
-    "cost": "Frozen inference on shared GPU1 with independent CPU verification. No training.",
-    "evidence": [
-      "F457",
-      "F471",
-      "F479",
-      "F481",
-      "F483"
-    ]
-  },
-  {
     "id": "subword-edgelevel",
     "track": "integration",
     "title": "A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels.",

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 490 experiments listed. [F00478](00478-subword-lexbank/README.md). At 49,152 records, a literal second slot improved correct final choices from 819 to 956 on 3,072 separate questions. Inverting the order gave 988 and .02962 bits saved versus .02560 for the tree, with about ten times as many raw IDs read.
+**State (2026-12-30)** · 490 experiments listed. [F00488](00488-subword-pairread/README.md). At 524,288 records Pair Selective saved .02691 bits per subword against .02687 Full and .01834 single-tag reranking. Selective reduced absent harm from 1,192 to 7 of 1,536 but kept only 76% of Pair Soft gain.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -662,7 +662,7 @@ pip install torch numpy
 | [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |
 | [00486-subword-delayread](./00486-subword-delayread/) | Planned | Does the reader still choose and use a memory after words are missing between the source and observation? |
 | [00487-subword-edgelevel](./00487-subword-edgelevel/) | Planned | A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels. |
-| [00488-subword-pairread](./00488-subword-pairread/) | Planned | Can a 608-visit pair search retain 95% of Full forecast utility and improve on the matched singleton route? |
+| [00488-subword-pairread](./00488-subword-pairread/) | Prediction preserved, permission failed | The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7. |
 | [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

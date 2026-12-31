@@ -2303,7 +2303,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F488] will read F481 shortlists with the frozen F258 reader. Compare exact source and absent outcomes at three sizes using both F483 permissions.
+[F488] read exact stored passages from F481. Pair kept Full forecast savings at both large sizes. At 524,288 it saved .02691 bits per subword versus .01834 after single-tag search. Selective cut missing-source harm from 1,192 to 7 of 1,536 but kept 76% of Soft gain.
 
 [F486] will test both frozen reading rules after 0, 32 and 96 hidden subwords, with a forced candidate and a supplied-address intervention.
 
