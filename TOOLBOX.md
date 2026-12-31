@@ -2527,6 +2527,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F467] will spend the same number of comparisons on broader early, broader late or even search. Track lost paths and actual predictive value on two reused open panels.
+
 [F460] will compare bounded page closures against earlier carry completion on different documents and fresh story endings at four matched arrival boundaries.
 
 [F455] gave recent records twice the slots but selected only three more true sources among 87. Completing content groups raised correct selections from 16 to 35. Fixed pages reached 33 at O(N log N) total work, with only 17 of 82 on the earlier unfinished page.
@@ -4830,7 +4832,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1110 numbered reports**. The 565 recent records include replications,
+As of 2026-12-30 the toolbox links all **1111 numbered reports**. The 566 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4838,7 +4840,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 467 | [F22]–[F466] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 468 | [F22]–[F467] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5471,6 +5473,7 @@ Run `./research check` after editing.
 [F464]: llm-fundamentals/00464-recsa-compact/README.md
 [F465]: llm-fundamentals/00465-recsa-permit/README.md
 [F466]: llm-fundamentals/00466-subword-keypairs/README.md
+[F467]: llm-fundamentals/00467-subword-depthbudget/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

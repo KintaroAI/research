@@ -1,0 +1,101 @@
+{
+  "id": "subword-depthbudget",
+  "plan": "llm-fundamentals/tasks/00455-subword-depthbudget.md",
+  "plan_sha256": "78004ee2086a93a304f2282f5c9aa0ac582ef18f1dffe393958fb610ef2ef187",
+  "setup": "Vary beam width by depth at fixed scoring work in two reused open retrieval panels.",
+  "claim": "Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Pin F455 and F460 data, code, rule, weights and reference decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify layouts, disjoint documents, ordered addresses and full controls."
+    },
+    {
+      "metric": "errors",
+      "group": "histories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6219,
+      "reason": "Verify paired support at both boundaries on both panels."
+    },
+    {
+      "metric": "errors",
+      "group": "latest",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require at least 60 latest histories at each stop."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Recover known over damaged and recent, verify future causality."
+    },
+    {
+      "metric": "errors",
+      "group": "restore",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Reproduce Even addresses, prices and predictions on every bank and stop."
+    },
+    {
+      "metric": "errors",
+      "group": "schedules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check exact dot and sorting budgets on both boundaries for each schedule."
+    },
+    {
+      "metric": "errors",
+      "group": "rank",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify lost path and true rank counting including stable ties at both stops."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "synthetic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Run paired mock results through aggregation and independent checks."
+    },
+    {
+      "metric": "errors",
+      "group": "repeat",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check padding, order and agreement of copies in both panels."
+    },
+    {
+      "metric": "errors",
+      "group": "limits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check paired gates and repeated comparison guards."
+    }
+  ]
+}

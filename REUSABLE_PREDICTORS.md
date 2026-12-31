@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F467](llm-fundamentals/00467-subword-depthbudget/README.md) · Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel?
+
 [F466](llm-fundamentals/00466-subword-keypairs/README.md) · A 28-bit message can beat a 16-ID suffix on new stories and add information beyond the two Rare IDs.
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
