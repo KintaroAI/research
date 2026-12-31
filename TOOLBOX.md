@@ -2800,6 +2800,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F586] will freeze F582 weights and cutoffs. Score from the first token back in an independent shard of open stories.
+
 [F584] will freeze F582 weights and cutoffs. Score from the first token back in an independent shard of open stories.
 
 [F582] retained 82.98% of specific savings on unannounced returns with 19.98% of original intact calls. A threshold on the largest recent surprise kept 82.15% with 20.37%. Neither cleared the 80% lower bound.
@@ -5068,7 +5070,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1229 numbered reports**. The 684 recent records include replications,
+As of 2026-12-31 the toolbox links all **1230 numbered reports**. The 685 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5076,7 +5078,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 586 | [F22]–[F585] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 587 | [F22]–[F586] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5828,6 +5830,7 @@ Run `./research check` after editing.
 [F583]: llm-fundamentals/00583-recsa-paircost/README.md
 [F584]: llm-fundamentals/00584-recsa-transfergate/README.md
 [F585]: llm-fundamentals/00585-recsa-changeclock/README.md
+[F586]: llm-fundamentals/00586-recsa-period/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
