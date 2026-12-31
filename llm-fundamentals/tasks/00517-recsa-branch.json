@@ -1,0 +1,61 @@
+{
+  "id": "recsa-branch",
+  "plan": "llm-fundamentals/tasks/00517-recsa-branch.md",
+  "plan_sha256": "9a5868e1f2de25b156bf894e473d1840dc095f48e0915f48b59c76606dbd2a92",
+  "setup": "Use F520 Hard, the same partitions, leaves and width eight. Replace mean internal keys only, training on disjoint masked passages.",
+  "claim": "Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F257, F441 and F520."
+    },
+    {
+      "metric": "errors",
+      "group": "banks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1056,
+      "reason": "All training banks are complete, separate validation pairs, no probe records."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce full scan and every F520 Hard Group result."
+    },
+    {
+      "metric": "errors",
+      "group": "algebra",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check odd and complete trees, symmetry, leaves and optimizer."
+    },
+    {
+      "metric": "errors",
+      "group": "self",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Exhaustive self search."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify uncertainty, controls and scoring."
+    }
+  ]
+}
