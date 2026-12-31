@@ -2796,6 +2796,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F579] will transpose a passage and an intervening 4096-token block in unused F567 positions. Score the first 128 returning IDs across the full clock.
+
 [F576] will train a second-reading gate on disjoint F478 and test on F573 Mix using first-passage evidence at equal real cost.
 
 [F575] will use local evidence to reduce the actual number of distant passages needed by a protected reader.
@@ -5054,7 +5056,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1222 numbered reports**. The 677 recent records include replications,
+As of 2026-12-31 the toolbox links all **1223 numbered reports**. The 678 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5062,7 +5064,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 579 | [F22]–[F578] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 580 | [F22]–[F579] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5807,6 +5809,7 @@ Run `./research check` after editing.
 [F576]: llm-fundamentals/00576-recsa-secondvalue/README.md
 [F577]: llm-fundamentals/00577-recsa-damped/README.md
 [F578]: llm-fundamentals/00578-recsa-pairstop/README.md
+[F579]: llm-fundamentals/00579-recsa-permute/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

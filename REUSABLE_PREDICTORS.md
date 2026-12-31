@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F579](llm-fundamentals/00579-recsa-permute/README.md) · Can guarded retrieval recognize a return before it has seen the next 128 words?
+
 [F578](llm-fundamentals/00578-recsa-pairstop/README.md) · Can compact pair search preserve every Half decision with fewer probes and fewer bytes?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
