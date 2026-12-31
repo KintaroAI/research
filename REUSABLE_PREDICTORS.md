@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F555](llm-fundamentals/00555-recsa-blendlist/README.md) · Does a mixed set of sixteen lead to more source hits and better Shared forecasts?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F553](llm-fundamentals/00553-recsa-streamrank/README.md) · Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys.
 

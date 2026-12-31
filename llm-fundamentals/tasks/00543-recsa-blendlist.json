@@ -1,0 +1,69 @@
+{
+  "id": "recsa-blendlist",
+  "plan": "llm-fundamentals/tasks/00543-recsa-blendlist.md",
+  "plan_sha256": "dfceba3d154dfd8c02c5ee385577809a1b07e2abf67425b7530904aa7b5017e7",
+  "setup": "Combine capped tree and lexical proposals before the frozen Found comparator on F542.",
+  "claim": "Does a mixed set of sixteen lead to more source hits and better Shared forecasts?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "dependencies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Bind F553, F549 and prior source dependencies."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Check source and fit exclusions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Recover F548 scores, F549 pairs and F553 rankings and summaries."
+    },
+    {
+      "metric": "errors",
+      "group": "readers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover Shared forecasts from both banks, future and order controls."
+    },
+    {
+      "metric": "errors",
+      "group": "pilots",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify known source and rotated passage."
+    },
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Recover full beam and postings before testing smaller caps."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check ties, limits, overlap, rotation, grouping and decision rules."
+    }
+  ]
+}
