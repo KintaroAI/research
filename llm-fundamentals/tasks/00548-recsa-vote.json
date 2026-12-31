@@ -1,0 +1,45 @@
+{
+  "id": "recsa-vote",
+  "plan": "llm-fundamentals/tasks/00548-recsa-vote.md",
+  "plan_sha256": "1cc760084fa951a00a17f284e036326964492ad2f1a507113de3faf07d85d88c",
+  "setup": "Keep the F558 lookup lists and issue one memory read using the best supported proposal among the past four lists.",
+  "claim": "Can agreement with earlier hits help the reader choose a more useful passage?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check F558 price, source and model bindings."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Recover the original reader on all three placements and check pilot advantage."
+    },
+    {
+      "metric": "errors",
+      "group": "selection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Match scalar rules, tie order, past intervention and suffix causality."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test primary and secondary decisions, mixtures and ceilings."
+    }
+  ]
+}

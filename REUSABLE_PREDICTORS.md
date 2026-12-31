@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F560](llm-fundamentals/00560-recsa-vote/README.md) · Can agreement with earlier hits help the reader choose a more useful passage?
+
 [F559](llm-fundamentals/00559-recsa-span/README.md) · Does more chronological detail at identical addresses improve continuous prediction without excess control loss?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
