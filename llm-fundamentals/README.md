@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 477 experiments listed. [F00471](00471-subword-tags/README.md). Sixteen rare IDs offered 993 of 1,536 passages versus 951 for the original index and 995 for all IDs with fixed weights. Rebuilding after learning kept 99.78–100.24% of the gains. Eight rare IDs found 1,030 in a secondary comparison.
+**State (2026-12-30)** · 477 experiments listed. [F00472](00472-subword-lexvote/README.md). At the same two reader checks, lexical plus folded rank for second place improved correct choices from 653 to 727 and 500 to 556. Prediction gains cleared zero on both reused panels. The original lexical implementation costs about 1.1 ms extra per query.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -646,7 +646,7 @@ pip install torch numpy
 | [00469-subword-bitmerge](./00469-subword-bitmerge/) | Planned | Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions. |
 | [00470-recsa-strength](./00470-recsa-strength/) | All three joint tests negative | Absolute evidence and interruption classification both missed 162 paired wins at 4K. Ordinary loss increased by at least .00529 bits over Recent in every variant. |
 | [00471-subword-tags](./00471-subword-tags/) | Compact and migrated addresses passed | 16 rare IDs plus one shared rarity table found 993 of 1,536. Rebuilding from G5 retained 99.78–100.24% of the gain. Eight IDs led on this panel. |
-| [00472-subword-lexvote](./00472-subword-lexvote/) | Planned | Can a matched literal vote improve prediction over the original and wrong-score controls while preserving support guards? |
+| [00472-subword-lexvote](./00472-subword-lexvote/) | Combined vote passed | Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one. |
 | [00473-recsa-sampled](./00473-recsa-sampled/) | Planned | Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K? |
 | [00474-subword-keychain](./00474-subword-keychain/) | Planned | Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive? |
 | [00475-recsa-nominate](./00475-recsa-nominate/) | Planned | Can concentrated votes recover edited names while preserving ordinary forecasts at F465 limits? |

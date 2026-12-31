@@ -139,3 +139,5 @@ includes stable IDs with trainable embeddings.
 * [F457](llm-fundamentals/00457-subword-reindex/README.md) · Saved keys recovered 1 of 1,536 original passages. Rebuilding from intact roots recovered 425 and lexical search 913. Lexical preserved at least 99.40% of literal savings.
 
 * [F471](llm-fundamentals/00471-subword-tags/README.md) · 16 rare IDs plus one shared rarity table found 993 of 1,536. Rebuilding from G5 retained 99.78–100.24% of the gain. Eight IDs led on this panel.
+
+* [F472](llm-fundamentals/00472-subword-lexvote/README.md) · Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one.

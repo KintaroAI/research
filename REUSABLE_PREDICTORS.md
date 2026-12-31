@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F476](llm-fundamentals/00476-subword-tagtest/README.md) · Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F471](llm-fundamentals/00471-subword-tags/README.md) · 16 rare IDs plus one shared rarity table found 993 of 1,536. Rebuilding from G5 retained 99.78–100.24% of the gain. Eight IDs led on this panel.
+[F472](llm-fundamentals/00472-subword-lexvote/README.md) · Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one.
 
-F474 tests whether composing maps can preserve six writing dates with projected keys alone. Keep the eight-ID comparison provisional until tested on different questions.
+Confirm direct literal selection for the second place on separate open stories. Test a smaller single-ID table or compact addresses from F471. Keep the missing-source limits and measure lookup work.
 
 Open work in `/tmp/recsa-1230`
 
 [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md)
-[F472](llm-fundamentals/00472-subword-lexvote/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F474](llm-fundamentals/00474-subword-keychain/README.md)
-[F475](llm-fundamentals/00475-recsa-nominate/README.md)
+[F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F474](llm-fundamentals/00474-subword-keychain/README.md) · [F475](llm-fundamentals/00475-recsa-nominate/README.md)
+[F476](llm-fundamentals/00476-subword-tagtest/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00471 · Sixteen rare IDs offered 993 of 1,536 passages versus 951 for the original index and 995 for all IDs with fixed weights. Rebuilding after learning kept 99.78–100.24% of the gains. Eight rare IDs found 1,030 in a secondary comparison. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00472 · At the same two reader checks, lexical plus folded rank for second place improved correct choices from 653 to 727 and 500 to 556. Prediction gains cleared zero on both reused panels. The original lexical implementation costs about 1.1 ms extra per query. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -730,6 +730,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F457](00457-subword-reindex/README.md) Hold passages and readers fixed over six writing dates. Compare mixed and same-date coverage, exact access, missing sources and subword prediction.
 
 [F471](00471-subword-tags/README.md) Check how much stable lexical addressing needs on six writing dates. Compare budgets, fixed weights, random tags and rebuilding from changed readouts.
+
+[F472](00472-subword-lexvote/README.md) Keep the first learned finalist. Use distinct subwords and ordered pairs to choose a complementary second one. Shift scores among the same candidates as a control and count lexical work.
 
 ## Build & Test Commands
 

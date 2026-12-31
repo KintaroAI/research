@@ -62,22 +62,6 @@
     ]
   },
   {
-    "id": "subword-lexvote",
-    "track": "integration",
-    "title": "Can a matched literal vote improve prediction over the original and wrong-score controls while preserving support guards?",
-    "hypothesis": "Combine exact subword and ordered pair overlap with the learned ranking within a fixed shortlist. Include wrong assignments and both support conditions on reused panels.",
-    "test": "Rerank the second reader choice with exact overlapping subwords and adjacent pairs on two reused open panels.",
-    "prerequisite": "Restore F467 Even exactly, verify known shortlist opportunities, score ties, conditional support, synthetic paired checks and cost.",
-    "stop": "Beat Even and shifted scores on deployment with positive F460 lower bounds, agreement on F455, coverage and missing-source margins.",
-    "cost": "CPU event counts and lookup with shared GPU 1 for frozen reader and verification.",
-    "evidence": [
-      "F360",
-      "F386",
-      "F410",
-      "F467"
-    ]
-  },
-  {
     "id": "subword-bitmerge",
     "track": "integration",
     "title": "Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions.",

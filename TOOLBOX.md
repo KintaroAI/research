@@ -2541,7 +2541,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F472] will combine exact subword and ordered pair overlap with the learned ranking within a fixed shortlist. Include wrong assignments and both support conditions on reused panels.
+[F472] used literal overlap to rerank only the second of two finalists. Correct choices rose from 653 to 727 and 500 to 556. It beat the original and a shifted-score control on both reused panels. Giving the second place entirely to literal ranking raised the counts to 792 and 619 but missed one missing-source margin.
 
 [F467] moved an equal search allowance between depths. More early slots lowered mean savings on both open panels. More late slots reversed direction across them. A full scan would find only 92 and 65 net extra finalists. Even already reached 487 and 359 true records discarded by ranking.
 
