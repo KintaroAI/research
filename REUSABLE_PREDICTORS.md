@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F492](llm-fundamentals/00492-recsa-tail/README.md) · Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F487](llm-fundamentals/00487-subword-edgelevel/README.md) · Practicing a shared Q4 parent on four leaves saved .01071 to .01214 bits over matched short practice. Frozen transfer missed. Earlier repeats improved. New targets showed no clear gain.
 

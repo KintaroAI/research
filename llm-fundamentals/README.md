@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 492 experiments listed. [F00487](00487-subword-edgelevel/README.md). One shared Q4 parent worked at two levels after deeper practice. Across three panels it saved .01071 to .01214 bits over equal short-only practice. The frozen tree missed. Shallow retention against continued practice remained inconclusive.
+**State (2026-12-30)** · 493 experiments listed. [F00487](00487-subword-edgelevel/README.md). One shared Q4 parent worked at two levels after deeper practice. Across three panels it saved .01071 to .01214 bits over equal short-only practice. The frozen tree missed. Shallow retention against continued practice remained inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -666,6 +666,7 @@ pip install torch numpy
 | [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |
 | [00490-subword-lateaccess](./00490-subword-lateaccess/) | Planned | Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission? |
 | [00491-subword-edgemix](./00491-subword-edgemix/) | Planned | One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories. |
+| [00492-recsa-tail](./00492-recsa-tail/) | Planned | Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,0 +1,61 @@
+{
+  "id": "recsa-tail",
+  "plan": "llm-fundamentals/tasks/00480-recsa-tail.md",
+  "plan_sha256": "6c03899aec0815303cd6bbe0dfb1f20b6976b1167b955a90155248bacf22e04c",
+  "setup": "Use seven fixed readers, vary the length over identical targets and displace distant prefixes.",
+  "claim": "Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify F420, F435 and F480 weights and scores."
+    },
+    {
+      "metric": "errors",
+      "group": "matched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Check the disjoint blocks, suffix alignment, shifted targets and donor pairs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Reproduce historical 4K per-ID costs."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Verify that future words cannot affect earlier predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check local invariance and absolute versus local rotary positions."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check practical and stability outcomes, boundaries and paired intervals."
+    }
+  ]
+}
