@@ -1,0 +1,77 @@
+{
+  "id": "recsa-grid",
+  "plan": "llm-fundamentals/tasks/00540-recsa-grid.md",
+  "plan_sha256": "58e7f74ef2f292b0a0fe77a07e98fbd4c6a7c5fcbb5a2906be399230455d055b",
+  "setup": "Keep every F543 question and compare regular earlier positions under matched counts, with and without masking, and a fully fixed index.",
+  "claim": "Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F534, F541 and F543, verified prior forecasts, source stories and locator."
+    },
+    {
+      "metric": "errors",
+      "group": "positions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Check bank positions, all 3,702 repeats, possible group coverage and independent histories."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Reproduce the supplied-address comparisons on F543 pilot stories."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Compare each offset for three openings and Age4 against separate literal calls on each layout."
+    },
+    {
+      "metric": "errors",
+      "group": "visible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Check invisible future suffix, masked and visible inputs and lexicon-independent Fixed."
+    },
+    {
+      "metric": "errors",
+      "group": "ranking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Match literal F444 tree ranking and effort on all 128 queries for at least one bank per method."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "projection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10000,
+      "reason": "Reproduce prior floor and normalization on real held examples."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check signed comparisons, paired intervals and decision boundaries."
+    }
+  ]
+}

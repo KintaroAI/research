@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F552](llm-fundamentals/00552-recsa-grid/README.md) · Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary?
+
 [F551](llm-fundamentals/00551-recsa-finalists/README.md) · Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine?
 
 [F550](llm-fundamentals/00550-recsa-fastpost/README.md) · Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost?

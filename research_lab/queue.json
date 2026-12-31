@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-grid",
+    "track": "integration",
+    "title": "Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary?",
+    "hypothesis": "Test matched regular positions, removal of masks and a fixed 1,024-anchor bank on F543 continuous histories.",
+    "test": "Keep every F543 question and compare regular earlier positions under matched counts, with and without masking, and a fully fixed index.",
+    "prerequisite": "Restore earlier reader utility and prior forecasts. Verify fixed positions, causal views, literal calls and protected outputs.",
+    "stop": "Stop on unsupported source, mismatched forecasts, visibility errors, unsafe probabilities or wrong comparison counts.",
+    "cost": "GPU0, three new openings on 2,048 matched triplets, no updates, compact replay and CPU checks.",
+    "evidence": [
+      "F444",
+      "F534",
+      "F541",
+      "F543"
+    ]
+  },
+  {
     "id": "recsa-finalists",
     "track": "integration",
     "title": "Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine?",
