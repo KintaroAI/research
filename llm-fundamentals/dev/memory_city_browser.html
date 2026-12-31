@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where is the object now? · F595</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ed;color:#152c35;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:34px 24px 64px}
+header{padding:18px 0 8px;border-top:5px solid #174046}
+small,.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.075em;color:#496668}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font:normal clamp(34px,5vw,56px)/1.15 Georgia,serif;letter-spacing:-.035em;margin-top:14px}
+h2{font-size:21px}h3{font-size:16px}
+header p{max-width:820px;font-size:17px}
+section{border:1px solid #bbcac5;border-radius:13px;padding:20px;background:#fffefa;margin-top:16px}
+hr{border:0;border-top:1px solid #dce4df;margin:18px 0}
+.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.split{justify-content:space-between}.line>*{margin-block:0}
+button,select,input{font:600 14px/1.5 system-ui,sans-serif;border:1px solid #91a8a4;padding:7px 11px;background:white;color:#133e43;border-radius:7px;max-width:100%}
+input{width:74px}button,select{cursor:pointer}
+a,button.link{color:#145755;text-decoration:underline;text-underline-offset:3px}
+button.link{text-align:left;background:none;border:none;padding:0}
+button:hover,button[aria-pressed=true]{background:#174a47;color:white}
+button.link:hover{color:#072627;background:#dceae4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:10px}
+.grid>*{min-width:0}.box{background:#edf1eb;padding:16px;border-radius:10px}
+.fact{font:21px/1.42 Georgia,serif;margin:7px 0 13px}
+.muted{font-size:14px;color:#45636a;margin:8px 0 0}
+#examples,#paired{margin-top:12px}.tag{display:block}
+.memory{border:1px solid #b1cac4;border-radius:10px;padding:12px 16px}
+.memory .line{justify-content:space-between}.memory strong{font-size:19px}
+.track{margin:8px 0;display:flex;background:#d4dcdd;height:10px;border-radius:6px;overflow:hidden}
+.correct{background:#247461}.foil{background:#b84e25}
+.good,.bad,.tie{padding:3px 8px;border-radius:5px;color:#105335;background:#d9f1df;font-weight:600}
+.bad{color:#822d19;background:#ffe1d7}.tie{color:#4d4e58;background:#e2e6ec}
+.warn{background:#fff0c9;padding:8px 12px;margin:10px 0 0;font-size:14px;border-radius:6px}
+#outcome{display:flex;flex-direction:column;justify-content:center}
+#current{font-size:18px;margin:8px 0 0}
+#cases{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+#cases button{display:grid;gap:2px;text-align:left;padding:8px 12px;border:2px solid transparent}
+#cases button[aria-pressed=true]{border-color:#132f3c;outline:2px solid #ffb54a}
+#cases button span{font-size:12px;font-weight:500}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #dfe6e0}
+th:first-child,td:first-child{text-align:left}
+tr.active{background:#e3f0ea}
+.meter{min-width:92px;background:#e8ece6;border-radius:6px;overflow:hidden}
+.meter b{display:block;height:9px;background:#257661}
+@media(max-width:750px){
+ main{padding:17px 12px 48px}section{padding:14px}.box,.memory{padding:12px}
+ .grid{grid-template-columns:1fr;gap:9px}#cases{grid-template-columns:1fr 1fr;gap:6px}
+ #cases button{padding:7px}th,td{padding:6px 3px}table,td button.link{font-size:12px}
+ .extra{display:none}.fact{font-size:19px}#examples button{font-size:13px}
+}
+</style>
+<main>
+<header><div class="line split"><small>Research / 31 December 2026 / F595</small>
+<a href="index.html">← The first two memories</a></div>
+<h1>Where is the object now?</h1>
+<p>Qwen predicts who has each object before it sees any cities. Can it use the same saved conclusion when the people move? Change one fact at a time to find out.</p></header>
+<section id="view">
+<div class="line split">
+<div class="line"><label for="arm" class="tag">Condition</label><select id="arm"></select></div>
+<div class="line"><button id="prev" aria-label="Previous scene">←</button><label>Scene <input type="number" id="scene" min="1" max="128" value="1"></label><span>/ 128</span><button id="next" aria-label="Next scene">→</button></div>
+</div>
+<div class="line" id="examples"><span class="tag">Examples</span></div>
+<p class="muted">Compare the continuous summary with full English or a single top token. Select an example again to advance to the next matching case.</p>
+<p class="muted" id="method"></p>
+<hr>
+<div class="line split"><h2>1 · What happened earlier</h2><span class="tag" id="order"></span></div>
+<div class="grid">
+<div class="box"><span class="tag">A · Contents</span><p id="a" class="fact"></p><button id="swapA">Swap objects</button></div>
+<div class="box"><span class="tag">B · Ownership</span><p id="b" class="fact"></p>
+<div class="line"><button id="swapB">Swap owners</button><button id="orderB">Reverse order</button></div></div>
+</div>
+<p id="notice" class="warn" hidden></p>
+<hr>
+<div class="line split"><h2 id="stage"></h2><span class="tag" id="record"></span></div>
+<p class="muted" id="memoryInfo"></p>
+<div id="owners" class="grid"></div>
+<p class="muted">The bar shows the writer’s probability for the real owner in green, the other person in orange and every other token combined in gray. Percentages are rounded.</p>
+<hr>
+<h2>3 · A new observation and question</h2>
+<div class="grid">
+<div class="box"><span class="tag">C · Location</span><p id="c" class="fact"></p>
+<div class="line"><button id="swapC">Swap cities</button><button id="orderC">Reverse order</button></div></div>
+<div id="outcome" aria-live="polite">
+<div class="line split"><h2 id="query"></h2><button id="other">Other object</button></div>
+<div class="line" id="current"></div>
+<p class="muted" id="detail"></p>
+</div></div>
+<div class="line" id="paired"></div>
+<p class="muted">The score uses the higher logit of the two cities. Ties fail. The unrestricted answer is the first token Qwen chose across its entire vocabulary.</p>
+</section>
+<section>
+<div class="line split"><h2>All 16 answers for this order</h2><span class="tag" id="count"></span></div>
+<p class="muted">Each object appears in eight versions. A, B and C mark which assignments changed from the original. Select a cell to replay it.</p>
+<div id="cases"></div>
+<p id="whole" class="muted"></p>
+</section>
+<section>
+<h2>Same 128 scenes, ten ways to read them</h2>
+<p class="muted">One perfect group requires all 16 answers. A perfect scene requires all four orders of the two later records, or 64 answers. Opposite counts perfect groups where A and B list the colors in reverse order.</p>
+<table><thead><tr><th>Condition</th><th>Answers<br>/ 8,192</th><th class="extra">Unrestricted<br>/ 8,192</th><th>Groups<br>/ 512</th><th class="extra">Group rate</th><th class="extra">Opposite<br>/ 256</th><th>Scenes<br>/ 128</th></tr></thead>
+<tbody id="scores"></tbody></table>
+<p class="muted">Select a method to compare the same example. The held controls deliberately hide a change in one record. The correct answer always follows the visible facts.</p>
+</section>
+<section><h2>What this tests</h2>
+<p>These are saved answers from frozen Qwen2.5-3B-Instruct. A small helper trained on word roles encodes each earlier record separately. A fixed procedure asks Qwen about both objects, once each. The continuous method stores two owner vectors and two object vectors. Those four vectors take 16 KiB per conclusion.</p>
+<p class="muted" id="frame"></p>
+<p class="muted">The experiment supplies the relevant records and question templates. It tests one controlled relationship with familiar words and new combinations. Search through an archive is a separate question.</p>
+</section>
+</main>
+<script>
+'use strict';
+const d=/*EVIDENCE*/;
+const methods={
+ soft:['Continuous summary','Use four stored vectors plus C. The model cannot reopen A or B.'],
+ hard:['Top token','Store the owner embedding of the single most likely token for each object.'],
+ oracle:['True owners','Give the reader both correct object and owner pairs, bypassing prediction.'],
+ cosine:['Match by color','Match each color slot in A to the most similar color slot in B by cosine. Copy the corresponding owner.'],
+ position:['Match by position','Pair the first object in A with the first owner in B and repeat for the second pair. Ignore color.'],
+ english:['Full English','Give the reader A, B and C in full. It must link all three facts at once.'],
+ compact:['Compact A and B','Give the reader separate compact versions of A and B, followed by C. It must link all three facts at once.'],
+ hold_a:['Hold A fixed','Always use the continuous summary built with the original contents.'],
+ hold_b:['Hold B fixed','Always use the continuous summary built with the original owners.'],
+ hold_c:['Hold C fixed','Use the continuous summary but always show the reader the original city assignment.']
+};
+const el=id=>document.getElementById(id);
+const node=(kind,text,cls='')=>{const e=document.createElement(kind);e.textContent=text;e.className=cls;return e};
+let index=0,arm='soft';
+const refs=i=>(i>>6)*8+((i>>5)&1)*4+((i>>1)&3);
+const city=i=>d.scenes[i>>6].texts[(i>>3&2)|(i&1)];
+const query=i=>d.old[refs(i)].objects[i>>3&1];
+const held={hold_a:4,hold_b:2,hold_c:1};
+const pct=p=>(100*p).toFixed(1)+'%';
+const answer=(i,key)=>{
+ const [x,y,top]=d.trials[key][i], choice=x===y?-1:Number(y>x);
+ const names=d.scenes[i>>6].cities, ok=choice===d.gold[i];
+ return {ok,top,given:names[choice]??'Tie',truth:names[d.gold[i]],gap:Math.abs(x-y),
+         cls:choice<0?'tie':ok?'good':'bad'};
+};
+function choose(i,key=arm){
+ index=i;arm=key;render();
+}
+function showOwner(s,j){
+ const r=s.sweep[j],obj=s.objects[s.order_a^s.a^j];
+ const card=node('div','','memory'), head=node('div','','line');
+ const top=node('span','Top '+JSON.stringify(r.top),r.top===r.owner?'good':'bad');
+ head.append(node('strong',obj),top);
+ const track=node('div','','track');
+ for(const [value,cls] of [[r.p,'correct'],[r.alt,'foil']]){
+   const v=node('b','',cls);v.style.width=100*value+'%';track.append(v)
+ }
+ card.append(head,track,node('span','Owner '+r.owner+' '+pct(r.p)+' · '+r.other+' '+pct(r.alt)+' · Rest '+pct(Math.max(0,1-r.p-r.alt)),'muted'));
+ return card;
+}
+function updateMemory(){
+ const s=d.old[refs(index)], source=index&~(held[arm]||0), r=d.old[refs(source)];
+ el('a').textContent=s.left;el('b').textContent=s.right;el('c').textContent=city(index);
+ el('order').textContent=(s.order_a===s.order_b?'Matching':'Opposite')+' color order';
+ const fixed=arm==='hold_a'?r.left:arm==='hold_b'?r.right:city(source);
+ el('notice').hidden=source===index;
+ el('notice').textContent=source===index?'':'This control used a different '+arm.slice(-1).toUpperCase()+' record. '+fixed;
+ const use=arm==='hard'||arm==='soft'||arm in held;
+ el('stage').textContent=use?'2 · What the writer predicted':'2 · Writer predictions for comparison';
+ el('record').textContent=(use?'Record ':'Reference ')+(refs(source)+1)+' / 1,024';
+ el('memoryInfo').textContent=!use?'This method bypasses the writer’s owner predictions. The same earlier facts would produce these values.':
+   arm==='hard'?'Only the top token is retained for each owner. Change C or the question to reuse the same record.':
+   'Each stored owner vector averages all token embeddings, weighted by these probabilities. The top word is a diagnostic. Change C or the question and the stored vectors stay fixed.';
+ el('owners').replaceChildren(showOwner(r,0),showOwner(r,1));
+}
+function updateAnswer(){
+ const x=answer(index,arm);
+ el('query').textContent='Where is the '+query(index)+'?';
+ el('current').replaceChildren(node('span','Expected '+x.truth),node('strong','Reader '+x.given,x.cls));
+ el('detail').textContent='Unrestricted '+JSON.stringify(x.top)+' · Logit gap '+x.gap.toFixed(3);
+ el('paired').replaceChildren();
+ for(const key of ['soft','hard','english','cosine']){
+   if(key===arm)continue;
+   const y=answer(index,key);
+   const btn=node('button',methods[key][0]+' → '+y.given,'link');
+   btn.onclick=()=>choose(index,key);
+   el('paired').append(btn);
+ }
+}
+function updateGroup(){
+ const group=index&~15, scene=index&~63;
+ const set=el('cases');set.replaceChildren();
+ let n=0,all=0,solved=0;
+ for(let base=scene;base<scene+64;base+=16){
+   let count=0;
+   for(let i=base;i<base+16;i++){
+     const x=answer(i,arm);count+=Number(x.ok);
+     if(base!==group)continue;
+     const btn=node('button','',x.cls);
+     btn.setAttribute('aria-pressed',i===index);
+     const changes=['A','B','C'].filter((v,j)=>i&(4>>j)).join(' + ');
+     btn.append(node('span',changes?'Swap '+changes:'Original'),node('strong',query(i)+' → '+x.given),
+                node('span',x.ok?'Correct':'Expected '+x.truth));
+     btn.onclick=()=>{choose(i);el('stage').scrollIntoView({block:'start'})};
+     set.append(btn);
+   }
+   if(base===group)n=count;
+   all+=count;solved+=Number(count===16);
+ }
+ el('count').textContent=n+' / 16 correct';
+ el('whole').textContent='Across all four orders in this scene, the reader got '+all+' of 64 answers and '+solved+' of 4 groups completely right.';
+}
+function render(){
+ el('arm').value=arm;el('scene').value=(index>>6)+1;el('method').textContent=methods[arm][1];
+ updateMemory();updateAnswer();updateGroup();
+ for(const row of el('scores').children)row.classList.toggle('active',row.dataset.key===arm);
+ for(const [id,mask] of Object.entries(toggles))el(id).setAttribute('aria-pressed',!!(index&mask));
+}
+function condition(key){
+ const totals=d.totals[key],label=methods[key][0];
+ el('arm').append(new Option(label,key));
+ const row=node('tr',''),cell=node('td',''),button=node('button',label,'link');
+ row.dataset.key=key;
+ button.onclick=()=>{choose(index,key);el('view').scrollIntoView()};
+ cell.append(button);
+ const barCell=node('td','','extra'),meter=node('div','','meter'),bar=node('b','');
+ bar.style.width=pct(totals.groups/512);meter.append(bar);barCell.append(meter);
+ row.append(cell,node('td',totals.rows),node('td',totals.unrestricted,'extra'),node('td',totals.groups),
+            barCell,node('td',totals.opposite,'extra'),node('td',totals.scenes));
+ el('scores').append(row);
+}
+function example(label,find){
+ const hits=[];
+ for(let i=0;i<d.gold.length;i++)if(find(i))hits.push(i);
+ if(!hits.length)return;
+ const b=node('button',label);
+ b.title=hits.length+' matching answers. Select again for the next example.';
+ b.onclick=()=>choose(hits.find(i=>i>index)??hits[0],'soft');
+ el('examples').append(b);
+}
+const toggles={swapA:4,swapB:2,swapC:1,orderB:32,orderC:16,other:8};
+for(const [id,mask] of Object.entries(toggles))el(id).onclick=()=>choose(index^mask);
+for(const key in methods)condition(key);
+el('arm').onchange=e=>choose(index,e.target.value);
+el('prev').onclick=()=>choose((index-64+d.gold.length)%d.gold.length);
+el('next').onclick=()=>choose((index+64)%d.gold.length);
+el('scene').onchange=e=>choose((Math.max(1,Math.min(128,Math.round(Number(e.target.value))))-1)*64+(index&63));
+example('English misses',i=>answer(i,'soft').ok&&!answer(i,'english').ok);
+example('English wins',i=>!answer(i,'soft').ok&&answer(i,'english').ok);
+example('Top token misses',i=>answer(i,'soft').ok&&!answer(i,'hard').ok);
+example('Top token wins',i=>!answer(i,'soft').ok&&answer(i,'hard').ok);
+example('Right owners, wrong city',i=>!answer(i,'soft').ok&&d.old[refs(i)].sweep.every(p=>p.top===p.owner));
+el('frame').textContent='For the stored pairs, the reader receives the same fixed frame “'+
+ (d.style==='english'?'[owner] has the [object].':'[owner]: [object].')+'” followed by C. The final prompt is “'+
+ (d.hint?'Find the person who has the object, then find their city. ':'')+'Where is the [object]? Reply with just the city name.”';
+render();
+</script></html>
