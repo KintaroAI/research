@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F511](llm-fundamentals/00511-recsa-fixedage/README.md) · Can a fixed rotary distance preserve the effect of restoring the original time gap?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F509](llm-fundamentals/00509-recsa-donor/README.md) · Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor.
 

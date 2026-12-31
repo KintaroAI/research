@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-fixedage",
+    "track": "integration",
+    "title": "Can a fixed rotary distance preserve the effect of restoring the original time gap?",
+    "hypothesis": "Test fixed apparent distances for known groups and confirm age 256 on the 384 other open stories.",
+    "test": "F510 oracle group at fixed query-relative ages with the same wrong-address controls and disjoint 384-pair confirmation at age 256.",
+    "prerequisite": "Reproduce F510 and qualify the original distance hint on all 384 other pairs. Check addresses, rotation and scoring.",
+    "stop": "Stop on failed source, positive control or causality checks. No training or closed exam.",
+    "cost": "Frozen GPU0 reader and CPU recount.",
+    "evidence": [
+      "F452",
+      "F494",
+      "F506",
+      "F510"
+    ]
+  },
+  {
     "id": "recsa-reopen",
     "track": "integration",
     "title": "Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences?",

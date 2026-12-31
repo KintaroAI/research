@@ -1,0 +1,61 @@
+{
+  "id": "recsa-fixedage",
+  "plan": "llm-fundamentals/tasks/00499-recsa-fixedage.md",
+  "plan_sha256": "32450bdbcf5cb58578b83dd6d41c3952a4445753b310fe01f096a28876bc3d4b",
+  "setup": "F510 oracle group at fixed query-relative ages with the same wrong-address controls and disjoint 384-pair confirmation at age 256.",
+  "claim": "Can a fixed rotary distance preserve the effect of restoring the original time gap?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Pin F452, F494, F506 and F510 studies and source identities."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Verify edits, aligned real groups, summary support, temporal slots and disjoint assignments."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Require the exact F510 ordinary and true-distance forecasts on all 128 pairs."
+    },
+    {
+      "metric": "errors",
+      "group": "confirmation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require original-distance access to solve 120 and gain 90 on the second panel."
+    },
+    {
+      "metric": "errors",
+      "group": "phase",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check literal rotation, paired weights and causal suffix isolation at all four ages."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check scoring, separate access and retention criteria, intersections and boundaries."
+    }
+  ]
+}
