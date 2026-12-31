@@ -1,0 +1,93 @@
+{
+  "id": "memory-recall",
+  "plan": "llm-fundamentals/tasks/00586-memory-recall.md",
+  "plan_sha256": "003f25e26be6c83198f791b52013cf30f6e4cd7199d1ecf106176d79f590d9b5",
+  "setup": "F596 paired596 with Qwen aa8e7253. Fixed-shape causal writes and AVL predecessor, changed cue rows, 8-item scenes, 32-scene pilot.",
+  "claim": "Can selected keys locate a usable payload after interleaved activities?",
+  "input": [
+    {
+      "group": "interface",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 256,
+      "reason": "Check actual record slots, receipts and token boundaries."
+    },
+    {
+      "group": "causal",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 512,
+      "reason": "Both streams use no future or target data."
+    }
+  ],
+  "control": [
+    {
+      "group": "literal",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 1.0,
+      "min_count": 512,
+      "reason": "Match latest meaning by direct clause."
+    },
+    {
+      "group": "bag",
+      "metric": "accuracy",
+      "op": "<=",
+      "limit": 0.5,
+      "min_count": 512,
+      "reason": "Word sets do not distinguish paired assignments."
+    },
+    {
+      "group": "full",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.7,
+      "min_count": 256,
+      "reason": "Read both English premises."
+    },
+    {
+      "group": "full",
+      "metric": "complete",
+      "op": ">=",
+      "limit": 11.0,
+      "min_count": 32,
+      "reason": "Full text across both assignments."
+    },
+    {
+      "group": "supplied",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.7,
+      "min_count": 256,
+      "reason": "Read correctly addressed evidence."
+    },
+    {
+      "group": "supplied",
+      "metric": "complete",
+      "op": ">=",
+      "limit": 11.0,
+      "min_count": 32,
+      "reason": "Supplied soft memory across interventions."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "held",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 128,
+      "reason": "Check both held inputs across both vocabularies."
+    },
+    {
+      "group": "fixtures",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 6,
+      "reason": "Catch answer-only and stale shortcuts."
+    }
+  ]
+}
