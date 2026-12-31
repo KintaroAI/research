@@ -12,24 +12,17 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F463](llm-fundamentals/00463-subword-envelope/README.md) · A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions.
-
-[F462](llm-fundamentals/00462-recsa-limit/README.md) · Does capped retrieval save actual name loss while preserving both strict edited-pair recall and ordinary language modeling?
-
-[F461](llm-fundamentals/00461-recsa-address/README.md) · Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?
-
-[F460](llm-fundamentals/00460-subword-pageclose/README.md) · Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F455](llm-fundamentals/00455-subword-runfair/README.md) · Fair doubled slots for recent records but won only three more. Pages kept 92.24% of Static savings within O(N log N) total work. A half-finished page left the newest records unvisited in 27% of trials.
+[F459](llm-fundamentals/00459-recsa-ordinary/README.md) · On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token.
 
-Try bounded intermediate page closures. Then separate early and late beam losses at fixed search work. Compare the same true records at incomplete and complete boundaries.
+F462 tests a guaranteed per-ID loss limit and actual name probability. F461 will test a training-only address signal inside the chronological reader.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F453](llm-fundamentals/00453-subword-rehearse/README.md)
 [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F458](llm-fundamentals/00458-recsa-latency/README.md)
-[F459](llm-fundamentals/00459-recsa-ordinary/README.md)
+[F460](llm-fundamentals/00460-subword-pageclose/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F462](llm-fundamentals/00462-recsa-limit/README.md)
+[F463](llm-fundamentals/00463-subword-envelope/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

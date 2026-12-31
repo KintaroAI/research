@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00455 · A proportional budget raised correct choices from 16 to 19 on the newest 87 stories. Earlier merging gave 35 and bounded pages gave 33. Pages kept 92.24% of Static savings but missed the 95% target and coverage. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00459 · Typed retained 169/179 interrupted wins by count at 4K but cost .02364 bits on ordinary text. Relative cost .18380. Selective reduced lookup to 6.85% of queries and fell to 129 wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -698,6 +698,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F456](00456-recsa-append/README.md) Build a KV cache with one-time carries. Compare streaming against full evaluation at matched prefixes and poison future cells.
 
 [F455](00455-subword-runfair/README.md) Separate the effect of recent slot allocation from content grouping. Compare completed and incomplete pages and keep a missing-source guard at matched scores.
+
+[F459](00459-recsa-ordinary/README.md) Run retrieval outside known questions. Score name-like and other targets separately and preserve all probability outside the eligible set.
 
 ## Build & Test Commands
 

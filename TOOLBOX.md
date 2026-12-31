@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F461] will give one attention head an auxiliary loss on the ancestor path during training and remove the hint at inference.
 
-[F459] will restrict retrieval to the conditional name distribution, testing every position and edited pairs together.
+[F459] found a hidden cost of .18380 bits per ordinary subword for Relative. Typed kept 169/179 interrupted wins at 4K by count and protected non-name probabilities. Eligible positions still cost .61756 bits each.
 
 [F458] will time the incremental tree against FlashAttention on the same GPU in eager and CUDA graph modes.
 

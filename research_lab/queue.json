@@ -62,22 +62,6 @@
     ]
   },
   {
-    "id": "recsa-ordinary",
-    "track": "integration",
-    "title": "Can restricting retrieval to changing the conditional distribution of name-like IDs preserve interrupted recall and ordinary language quality?",
-    "hypothesis": "Restrict retrieval to the conditional name distribution, testing every position and edited pairs together.",
-    "test": "Run exhaustive near and remote search on every one of 15,360 report positions and both edits of 384 paired examples.",
-    "prerequisite": "Require F452 exact replay, future isolation and normalized probabilities.",
-    "stop": "Retain at least 90% of paired wins and cost at most .002 bits on ordinary text and .05 on names, including upper bounds.",
-    "cost": "No training. Two views per forecast on GPU 0 before the timing run.",
-    "evidence": [
-      "F441",
-      "F445",
-      "F450",
-      "F452"
-    ]
-  },
-  {
     "id": "recsa-latency",
     "track": "integration",
     "title": "Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized?",
