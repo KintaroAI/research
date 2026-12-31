@@ -1,0 +1,61 @@
+{
+  "id": "recsa-nominate",
+  "plan": "llm-fundamentals/tasks/00463-recsa-nominate.md",
+  "plan_sha256": "354e31a19461586c4bf37052b4f444ea296af719c0b27c309d56f50d385c92cc",
+  "setup": "Permit a single retrieved canonical name to compete with the entire second conditional distribution.",
+  "claim": "Can concentrated votes recover edited names while preserving ordinary forecasts at F465 limits?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Recheck stored results including F470."
+    },
+    {
+      "metric": "errors",
+      "group": "proposals",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Match source centers, masking and unaltered recent view."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "before",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce the common gates."
+    },
+    {
+      "metric": "errors",
+      "group": "safety",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check the fixed-history bound including absent evidence."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "guards",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check score, mass, ranks and decision boundaries."
+    },
+    {
+      "metric": "errors",
+      "group": "optimizer",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm only the gate changes and every regime learns."
+    }
+  ]
+}

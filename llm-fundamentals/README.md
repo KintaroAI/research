@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 475 experiments listed. [F00457](00457-subword-reindex/README.md). Bookends could read 1,476 original passages by address yet recovered only one using saved keys. Refresh recovered 425 and lexical overlap 913 of 1,536. Lexical kept 99.40–99.93% of literal prediction savings.
+**State (2026-12-30)** · 476 experiments listed. [F00457](00457-subword-reindex/README.md). Bookends could read 1,476 original passages by address yet recovered only one using saved keys. Refresh recovered 425 and lexical overlap 913 of 1,536. Lexical kept 99.40–99.93% of literal prediction savings.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -649,6 +649,7 @@ pip install torch numpy
 | [00472-subword-lexvote](./00472-subword-lexvote/) | Planned | Can a matched literal vote improve prediction over the original and wrong-score controls while preserving support guards? |
 | [00473-recsa-sampled](./00473-recsa-sampled/) | Planned | Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K? |
 | [00474-subword-keychain](./00474-subword-keychain/) | Planned | Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive? |
+| [00475-recsa-nominate](./00475-recsa-nominate/) | Planned | Can concentrated votes recover edited names while preserving ordinary forecasts at F465 limits? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F475] will use a single central word as the source of a forecast correction. Match the gate and recent evidence to a distributed alternative.
+
 [F473] will compare an advancing compact cache with fixed-position dense generation including on-device sampling.
 
 [F470] found no joint pass under absolute evidence or interruption supervision. All three variants cost at least .00529 extra bits per ordinary wordpiece. The best kept only 151 of 162 required interrupted pairs.
@@ -4846,7 +4848,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1118 numbered reports**. The 573 recent records include replications,
+As of 2026-12-30 the toolbox links all **1119 numbered reports**. The 574 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4854,7 +4856,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 475 | [F22]–[F474] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 476 | [F22]–[F475] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5495,6 +5497,7 @@ Run `./research check` after editing.
 [F472]: llm-fundamentals/00472-subword-lexvote/README.md
 [F473]: llm-fundamentals/00473-recsa-sampled/README.md
 [F474]: llm-fundamentals/00474-subword-keychain/README.md
+[F475]: llm-fundamentals/00475-recsa-nominate/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

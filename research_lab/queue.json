@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-nominate",
+    "track": "integration",
+    "title": "Can concentrated votes recover edited names while preserving ordinary forecasts at F465 limits?",
+    "hypothesis": "Use a single central word as the source of a forecast correction. Match the gate and recent evidence to a distributed alternative.",
+    "test": "Permit a single retrieved canonical name to compete with the entire second conditional distribution.",
+    "prerequisite": "Recover inputs, canonical names, initial gates, probabilities and safeguards.",
+    "stop": "Apply F465 joint criteria with an upper limit of log2(10) bits harm on any word.",
+    "cost": "Four CPU fits on existing predictions.",
+    "evidence": [
+      "F465",
+      "F470"
+    ]
+  },
+  {
     "id": "subword-keychain",
     "track": "integration",
     "title": "Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive?",
