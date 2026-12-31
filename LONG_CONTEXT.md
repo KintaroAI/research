@@ -408,3 +408,25 @@ moving to 16K broke the full reader. [Training at 16K](llm-fundamentals/00254-pa
 partly repaired ordinary loss and left Dense below the recall threshold.
 Keep the longer [speed results](llm-fundamentals/00244-path-precision/README.md)
 separate from evidence of usable memory.
+
+## Which memory should the reader consult?
+
+The [four-hour retrieval comparison](RETRIEVAL_STUDY.md) separated
+two tasks. At known resumption times, a similarity tree and postings
+for words and pairs found complementary sources. At 98,304 records
+per bank, [F583](llm-fundamentals/00583-recsa-paircost/README.md)
+paid 8.84 times the cost of predicting from recent words. For a
+continuous 16K history, keep a strong recent forecast and use local
+surprise to decide whether to open a passage.
+[F585](llm-fundamentals/00585-recsa-changeclock/README.md) saved
+10.01% of prepared-index time on intact text. A strict budget in
+[F587](llm-fundamentals/00587-recsa-bucket/README.md) could save up
+eight reads for bursts. That held up when returns were rare.
+
+Measure **the same target with and without the distant source** and
+also report absolute cost. [F589](llm-fundamentals/00589-recsa-topicjoin/README.md)
+found a larger retrieval gain on a much harder version of the same
+continuations. Compare missing segments within a recognizable story
+and returns after another story. Keep uninterrupted text in the test.
+The evidence does not yet establish a useful second hop, one combined
+deployment or an asymptotic speedup.

@@ -239,12 +239,65 @@ def triggers(data,n):
     return dict(id='F'+str(n),rows=rows)
 
 
+def paired_example(data):
+    """Row 4 has a complete, short story introduction before the missing segment."""
+    a=directory(data,588)
+    b=directory(data,589)
+    stream=checked(b/'stream.bin',read(b/'setup.json')['stream'])
+    checked(a/'stream.bin',digest(stream))
+    text=np.fromfile(stream,dtype='<u2')
+    corpus=directory(data,257)
+    pieces=list(map(bytes.fromhex,read(checked(corpus/'pieces.json',
+        read(corpus/'setup.json')['artifacts']['pieces.json']))))
+    def decode(x):
+        return b''.join(pieces[int(i)] for i in x).decode().strip()
+    with np.load(b/'Interrupted.npz') as r:
+        c,j,w,d=(int(r[k][3]) for k in ['center','phase','width','distance'])
+        q=c+j
+        cut=q-w
+        require(int(text[cut-d])==2311 and d==14,'Wrong example boundary')
+        np.testing.assert_array_equal(text[q:q+128],r['target'][3,j:j+128])
+        return dict(same=decode(text[cut-d:cut]),other=decode(text[cut-d-18:cut-d]),
+                    source=decode(text[cut:q]),actual=decode(text[q:q+12]),width=w)
+
+
+def contexts(data):
+    """Hold source addresses, words and clock fixed for the first 768 paired jobs."""
+    items=[]
+    ref=None
+    for n in (588,589):
+        f=directory(data,n)
+        v=verified(data,n)
+        p=checked(f/'Interrupted.npz',v['files']['Interrupted'])
+        with np.load(p) as r:
+            ix=np.arange(768)[:,None],r['phase'][:768,None]+np.arange(128)
+            matched=[r[k][:768] for k in ('center','phase','width')]+[r['target'][ix]]
+            if ref is None:
+                ref=matched
+            for a,b in zip(ref,matched,strict=True):
+                np.testing.assert_array_equal(a,b)
+            log={k:r[k][ix].mean(1) for k in ('Original','Never','Detect')}
+            calls=int(r['DetectCalls'][:768].sum())
+        with np.load(checked(f/'Removed.npz',v['files']['Removed'])) as r:
+            np.testing.assert_array_equal(ref[-1],r['target'][ix])
+            diff=(log['Never']-log['Detect'])-(r['Never'][ix]-r['Detect'][ix]).mean(1)
+            if n==589:
+                require(abs(diff.mean()-v['cases']['Detect']['ci']['specific'][0])<1.e-10,
+                        'Mismatched source difference')
+        items.append(dict(calls=calls,never=float(log['Never'].mean()),
+                          cost=float(log['Detect'].mean()),gain=float(diff.mean())))
+    return items
+
+
 def build(data,output,numbers):
     output.mkdir(parents=True,exist_ok=True)
     articles_list=list(articles(data,numbers))
     doc=dict(reports=articles_list,examples=examples(data),banks=compare(data,numbers),
              immediate=579 in numbers,rules=schedules(data,numbers),effects=effects(data))
     doc['triggers']=[triggers(data,n) for n in (582,584,586,588,589) if n in numbers]
+    if 589 in numbers:
+        doc['paired']=contexts(data)
+        doc["sample"]=paired_example(data)
     if 585 in numbers:
         v=verified(data,585)
         trace=read(checked(directory(data,585)/'timings.json',v['timing']))

@@ -46,6 +46,12 @@ for(const width of [1360,390]){
   if(size===71){
     await choose('#trial',4);
     await check('#gates',/F589/);
+    await check("#paired",/0.043154/);
+    await check("#paired",/2.83735/);
+    await page.click("#paired summary");
+    await check("#paired",/Mia and Leo/);
+    await at("#paired");
+    await shot("paired");
   }
   await at('#triggers');
   await shot('gate');

@@ -1299,3 +1299,14 @@ builds all inverse frequency weights once per insert batch. Change the weight lo
 
 **31 December 2026.** [F562](llm-fundamentals/00562-recsa-livepost/README.md)
 observed a 91 ms peak alongside median inserts near 16 microseconds. Separate allocator, scheduling and index costs, then compare reserved capacity with incremental resizing.
+
+## Does reopening an introduction recover the local advantage?
+
+**31 December 2026.** [F589](llm-fundamentals/00589-recsa-topicjoin/README.md)
+held source and target fixed while changing the earlier background.
+A distant passage helped substantially more after a switch, yet
+prediction remained .418 bits worse per subword. In a new archive
+keep the introduction accessible in both conditions. Test its value
+at a supplied address before learning any links. Compare with one
+wider read, a length-matched unrelated second read, and the same
+local and copy predictors. Charge both calls and score intact text.

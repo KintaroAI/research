@@ -85,6 +85,24 @@ if(trials.length){
       '<p class="note">Bits saved per subword after subtracting the missing-source control. Total uses the sum of the last 32 costs. Suffix uses the largest advantage of the shorter model on a recent suffix. All triggers use thresholds from the same calibration budget.</p>';
   });
 }else el('triggers').hidden=true;
+if(data.paired){
+  const pair=data.paired,labels=['Same story','Different story'];
+  el('paired').innerHTML='<h3>When a bigger gain still means a worse prediction</h3>'+
+    '<p>The first 768 jobs in the last two tests have the same source and target words. In one version the recent text still includes the beginning of that story. In the other we moved the entire background back to a period in another story.</p>'+
+    table(['Recent ending','No passage','With Detect','Reads','Source gain'],pair.map((v,i)=>
+      [labels[i],fixed(v.never),fixed(v.cost),num(v.calls),fixed(v.gain,6)]))+
+    '<p class="aside">Lower prediction cost is better. With a different story at the end, the passage helped '+fixed(pair[1].gain/pair[0].gain,1)+' times as much, yet the reader still spent '+fixed(pair[1].cost-pair[0].cost,3)+' more bits per token. A useful clue nearby made the first task much easier.</p>'+
+    '<p class="note">Costs cover the first 128 returning tokens, averaged over matching jobs. The last column subtracts the gain with the source removed. This comparison changes the background as a whole. <a href="#F588">F588</a> and <a href="#F589">F589</a></p>';
+  const s=data.sample;
+  el('paired').innerHTML+=`<details><summary>See the same return with two different clues</summary>
+    <p class="note">Example 4 has a short introduction. We placed the same ${s.width} subwords 4,096 positions back in each version.</p>
+    <div class="tile"><div class="tag">Earlier source</div><p class="story">${esc(s.source)}</p></div>
+    <h3>After 4,096 intervening subwords</h3>
+    <div class="grid"><div class="tile"><div class="tag">Recent text in F588</div><p class="story">${esc(s.same)}</p></div>
+    <div class="tile"><div class="tag">Recent text in F589</div><p class="story">${esc(s.other)}</p></div></div>
+    <div class="tile"><div class="tag">Actual continuation in both</div><p class="story">${esc(s.actual)}</p></div>
+    <p class="note">Only the final phrases of the interruptions are shown. These are observed words from the open story, shown to explain the test.</p></details>`;
+}else el('paired').hidden=true;
 if(data.bucket){
   const labels=['Uncapped Detect','Every fourth','Save one','Save eight'];
   chooser('rate',['1 in 16 jobs','1 in 2 jobs','Every job'],0,i=>{

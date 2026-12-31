@@ -12,12 +12,24 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F589](llm-fundamentals/00589-recsa-topicjoin/README.md) · Shifting recent text to another story raised Detect’s source benefit by .036586 [.033367, .039539]. Prediction still cost .4178 more per token. Peak and Four passed. Detect was inconclusive on spending.
+**31 December 2026 · [Memory retrieval study](RETRIEVAL_STUDY.md) complete, F519–F589.**
+[Browse all 71 reports and replay a lookup](/home/user/data/research/2026-12-31-retrieval/index.html).
+[F589](llm-fundamentals/00589-recsa-topicjoin/README.md) held 768 sources
+and targets fixed. Shifting the recent background into another story
+raised the gain from reading the source from .00657 to .04315 bits
+per subword, yet prediction cost .41781 more. Preserve both this
+case and [the missing middle](llm-fundamentals/00588-recsa-wholejoin/README.md).
+[F587](llm-fundamentals/00587-recsa-bucket/README.md) met the hard
+quarter budget with rare returns and missed the retention goal with
+frequent ones. [F585](llm-fundamentals/00585-recsa-changeclock/README.md)
+measured a 10% saving on intact batches with the index ready.
 
-Keep both kinds of return and test whether an extra read of the introduction helps. Count both reads and include unrelated text of equal length.
-
-Keep the closed exam sealed. Count positions and bits separately.
+**Next** compare a second read of a linked introduction with an
+equally long unrelated read and one wider read. Start with supplied
+addresses before adding selection. Keep the strong local and copying
+controls, score absolute cost and source-specific gain, and charge all
+requests. This remains untested. No runs are pending. Keep the closed
+exam sealed.
 
 ## Previous recursive attention study
 
