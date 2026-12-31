@@ -2303,7 +2303,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F476] will confirm compact subword addresses on 3,072 different stories and measure the cost when no source exists.
 
-[F474] will compare chained rotations and regressions against simple mean shifts and rebuilding the entire learned index.
+[F474] found that mapping query coordinates can make old keys dominate. Chained ridge offered 325 oldest passages versus 1 without alignment, but just 41 newest versus 503. Within an all-old bank ridge fell from 117 to 92. Both mappings failed six-date balance.
 
 [F471] put 993 of 1,536 targets in the top eight with 16 rare subwords at 32 bytes plus one 40 KB table. Rebuilding kept 99.78–100.24% of the benefit. All words with fixed weights found 995. Eight rare IDs led at 1,030 on the repeated panel.
 

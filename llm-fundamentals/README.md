@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 481 experiments listed. [F00454](00454-recsa-varied/README.md). At 4K the two dense mixtures solved zero and one of 128 interrupted pairs. Both trees solved zero. Intact scores partially recovered.
+**State (2026-12-30)** · 481 experiments listed. [F00474](00474-subword-keychain/README.md). Chained ridge maps raised the oldest top-eight coverage from 1 to 325 of 1,536, but cut newest coverage from 503 to 41. In a bank containing only oldest records, coverage fell from 117 to 92. Orthogonal maps also failed balance.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -648,7 +648,7 @@ pip install torch numpy
 | [00471-subword-tags](./00471-subword-tags/) | Compact and migrated addresses passed | 16 rare IDs plus one shared rarity table found 993 of 1,536. Rebuilding from G5 retained 99.78–100.24% of the gain. Eight IDs led on this panel. |
 | [00472-subword-lexvote](./00472-subword-lexvote/) | Combined vote passed | Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one. |
 | [00473-recsa-sampled](./00473-recsa-sampled/) | Planned | Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K? |
-| [00474-subword-keychain](./00474-subword-keychain/) | Planned | Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive? |
+| [00474-subword-keychain](./00474-subword-keychain/) | Oldest-date repair passed, six-date balance failed | Mapping new queries to older keys raised the oldest coverage from 1 to 325 of 1,536 but reduced the newest from 503 to 41. Neither chain balanced six dates. |
 | [00475-recsa-nominate](./00475-recsa-nominate/) | Joint tests negative, individualized gates positive | Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text. |
 | [00476-subword-tagtest](./00476-subword-tagtest/) | Planned | Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target? |
 | [00477-subword-edgewidth](./00477-subword-edgewidth/) | Planned | Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit. |

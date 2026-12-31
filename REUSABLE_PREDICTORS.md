@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F454](llm-fundamentals/00454-recsa-varied/README.md) · Mixing half intact and half interrupted examples recovered 11–16 intact pairs versus all interruptions. Every arm solved at most one interruption in 128 at 4K and zero at 16K.
+[F474](llm-fundamentals/00474-subword-keychain/README.md) · Mapping new queries to older keys raised the oldest coverage from 1 to 325 of 1,536 but reduced the newest from 503 to 41. Neither chain balanced six dates.
 
-F461 tests whether a direct cue-location label can train a head to reach the clue without giving it an address at evaluation.
+Use separate stable addresses when shared vocabulary is available. F476 checks whether eight rare IDs transfer to new questions and what happens when the right record is absent.
 
 Open work in `/tmp/recsa-1230`
 
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F474](llm-fundamentals/00474-subword-keychain/README.md)
-[F476](llm-fundamentals/00476-subword-tagtest/README.md) · [F477](llm-fundamentals/00477-subword-edgewidth/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md)
-[F479](llm-fundamentals/00479-subword-budgetpost/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F476](llm-fundamentals/00476-subword-tagtest/README.md)
+[F477](llm-fundamentals/00477-subword-edgewidth/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F479](llm-fundamentals/00479-subword-budgetpost/README.md)
+[F480](llm-fundamentals/00480-recsa-layerwise/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
