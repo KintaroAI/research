@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-unitkey",
+    "track": "integration",
+    "title": "Does normalizing the final record key at write time improve both address and prediction at the same work?",
+    "hypothesis": "Keep the reached memories fixed and reprice them with normalized or displaced folded keys, then evaluate actual predictions.",
+    "test": "Compare storing folded keys as sums, unit directions and directions with displaced lengths. Hold fixed the 192 records, the tree and Utility.",
+    "prerequisite": "Validate all visits, three old forecasts and restricted cosine.",
+    "stop": "Require at least 100 extra first hits, 80 new pairs, .003 present and .0015 balanced bits and safety.",
+    "cost": "Score three frozen retrieval modes and diagnostic exhaustive scans. Carry both finalists through Utility.",
+    "evidence": [
+      "F524",
+      "F538",
+      "F540",
+      "F545"
+    ]
+  },
+  {
     "id": "recsa-sharedprice",
     "track": "integration",
     "title": "Can sharing the forward pass preserve forecast quality, protect missing trials and improve both reader and end-to-end time?",

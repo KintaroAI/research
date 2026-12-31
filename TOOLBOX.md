@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F547] will keep the reached memories fixed and reprice them with normalized or displaced folded keys, then evaluate actual predictions.
+
 [F545] will train candidate comparisons combining exact terms with frozen key scores, then transfer across two original proposal sets.
 
 [F543] will test the protected content tree and a full scan at every position of continuous passages, with and without an earlier source.
@@ -4990,7 +4992,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1190 numbered reports**. The 645 recent records include replications,
+As of 2026-12-31 the toolbox links all **1191 numbered reports**. The 646 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4998,7 +5000,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 547 | [F22]–[F546] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 548 | [F22]–[F547] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5711,6 +5713,7 @@ Run `./research check` after editing.
 [F544]: llm-fundamentals/00544-recsa-pointer/README.md
 [F545]: llm-fundamentals/00545-recsa-interaction/README.md
 [F546]: llm-fundamentals/00546-recsa-sharedprice/README.md
+[F547]: llm-fundamentals/00547-recsa-unitkey/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

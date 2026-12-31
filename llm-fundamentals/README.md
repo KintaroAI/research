@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 547 experiments listed. [F00542](00542-recsa-calibration/README.md). On the same stories the fixed permission rate rose from 54.05% with a tree to 96.92% with RareKeys. A rolling median restored the budget but kept 67.64% of balanced savings versus 79.00% with cosine.
+**State (2026-12-31)** · 548 experiments listed. [F00542](00542-recsa-calibration/README.md). On the same stories the fixed permission rate rose from 54.05% with a tree to 96.92% with RareKeys. A rolling median restored the budget but kept 67.64% of balanced savings versus 79.00% with cosine.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -721,6 +721,7 @@ pip install torch numpy
 | [00544-recsa-pointer](./00544-recsa-pointer/) | Planned | Can a small copy head retain 60% of Utility savings with one pass of the original reader? |
 | [00545-recsa-interaction](./00545-recsa-interaction/) | Planned | Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets? |
 | [00546-recsa-sharedprice](./00546-recsa-sharedprice/) | Planned | Can sharing the forward pass preserve forecast quality, protect missing trials and improve both reader and end-to-end time? |
+| [00547-recsa-unitkey](./00547-recsa-unitkey/) | Planned | Does normalizing the final record key at write time improve both address and prediction at the same work? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

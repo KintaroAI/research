@@ -1,0 +1,61 @@
+{
+  "id": "recsa-unitkey",
+  "plan": "llm-fundamentals/tasks/00535-recsa-unitkey.md",
+  "plan_sha256": "a5e417732e22f2ff93b8a4bf728eb48022437605ff05f7160c324c68dc68c7e3",
+  "setup": "Compare storing folded keys as sums, unit directions and directions with displaced lengths. Hold fixed the 192 records, the tree and Utility.",
+  "claim": "Does normalizing the final record key at write time improve both address and prediction at the same work?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify dependencies, data and reader."
+    },
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Protect question order, support pairing, record identity and disjoint bank contents."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Validate original visits, frozen results, all Recent forecasts and restricted exact cosine."
+    },
+    {
+      "metric": "errors",
+      "group": "utility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Validate utility prices, weights, transfers and future causality."
+    },
+    {
+      "metric": "errors",
+      "group": "changes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check rescaling, tie and paired thresholds including missing-source gate."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "reports",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Measure match, quantization and cost boundaries."
+    }
+  ]
+}
