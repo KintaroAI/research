@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F532] will test whether the distinctive words or time neighbors of a match guide a second lookup better than direct search.
 
-[F530] will test whether a strong local match blocks F525 from reading a remote misleading duplicate while keeping genuine Gap gains.
+[F530] found that a local comparison kept 279 of 294 same-prefix Conflict wins against 218 with Learned and 263 with the same number of exchanged permissions. It retained 78/82 useful distant wins. Exact copies are an unusually favorable case for declining ties.
 
 [F529] will replace the average parent vector with two shared learned mergers, retaining the search budget and all leaves.
 

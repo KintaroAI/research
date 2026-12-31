@@ -844,3 +844,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F523](00523-recsa-minedread/README.md) Count newly solved and newly lost addresses separately. Rerun the actual reader on intact and interrupted pairs. Track the same strict and full-vocabulary wins.
 
 [F527](00527-recsa-assignment/README.md) Hold the memory ranking fixed and exchange the weight given to older text between paired questions. Compare with optimized constant weights and test a smaller linear rule.
+
+[F530](00530-recsa-decoy/README.md) Change the spelling at a remote copy while keeping the true clue intact. Test whether nearby evidence protects the same correct answers at matched read counts.

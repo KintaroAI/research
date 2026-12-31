@@ -48,24 +48,6 @@
     ]
   },
   {
-    "id": "recsa-decoy",
-    "track": "integration",
-    "title": "Does a local comparison protect the true clue from a misleading copy without losing useful recalls?",
-    "hypothesis": "Test whether a strong local match blocks F525 from reading a remote misleading duplicate while keeping genuine Gap gains.",
-    "test": "Put a distant duplicate next to unrelated material and change only its central name across matched interventions.",
-    "prerequisite": "Recover original rankings and forecasts, isolate the changed name, require at least 24 triggered copy hits.",
-    "stop": "Keep ten extra Conflict Local wins with a positive lower bound and retain 90% of the same strict and both-first wins on Conflict, Lead and Gap against their references.",
-    "cost": "F441 locator on GPU0, F525 caller and F516 reader on GPU1, independent CPU audit. No training.",
-    "evidence": [
-      "F441",
-      "F444",
-      "F452",
-      "F516",
-      "F517",
-      "F525"
-    ]
-  },
-  {
     "id": "recsa-branch",
     "track": "integration",
     "title": "Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits?",

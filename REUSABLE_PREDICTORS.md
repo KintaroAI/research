@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F533](llm-fundamentals/00533-recsa-branchread/README.md) · Can the frozen learned parent improve the raw shortlist, first choice and actual reading over the arithmetic mean?
-
-[F532](llm-fundamentals/00532-recsa-follow/README.md) · Can a first match guide the next lookup better than the same budget spent on the original question?
-
-[F531](llm-fundamentals/00531-recsa-stream/README.md) · Can a learned mixture improve forecasts on a changing bank at a comparable measured cost?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F527](llm-fundamentals/00527-recsa-assignment/README.md) · Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain.
+[F530](llm-fundamentals/00530-recsa-decoy/README.md) · Changing only a copied name made Learned lose 76 correct pairs. A stronger local match blocked all direct copies, cutting this loss to three while giving up four of 82 distant wins.
 
-Measure the real cost of scoring visible text and reading the chosen passages on a changing bank. Keep the frozen Utility and Linear rules and include Soft and a single-pass control.
+Measure natural harm and retrieval usefulness at each real prefix, using the same caller and nearby guard. Keep a matched refusal control and inspect names with no matching remote spelling.
 
 Open work in `/tmp/recsa-1230`
 
-[F528](llm-fundamentals/00528-recsa-openings/README.md) · [F529](llm-fundamentals/00529-recsa-branch/README.md) · [F530](llm-fundamentals/00530-recsa-decoy/README.md)
+[F528](llm-fundamentals/00528-recsa-openings/README.md) · [F529](llm-fundamentals/00529-recsa-branch/README.md) · [F531](llm-fundamentals/00531-recsa-stream/README.md)
+[F532](llm-fundamentals/00532-recsa-follow/README.md) · [F533](llm-fundamentals/00533-recsa-branchread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

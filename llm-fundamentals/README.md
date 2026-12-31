@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 534 experiments listed. [F00527](00527-recsa-assignment/README.md). Keeping the same preferred source, learned weighting saved .002572 balanced bits over fitted constants and .003961 over reassigned weights on F386 with three forecasts. The 43-parameter score retained 96.86% of the benefit.
+**State (2026-12-30)** · 534 experiments listed. [F00530](00530-recsa-decoy/README.md). A nearby comparison kept 279/294 original intact wins on misleading duplicates versus 218 for the learned caller and 263 on exchanged permissions. Guard retained 78/82 distant wins and 30/31 both-first.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -704,7 +704,7 @@ pip install torch numpy
 | [00527-recsa-assignment](./00527-recsa-assignment/) | Assignment passed both budgets. Linear passed Three, inconclusive at Two | Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain. |
 | [00528-recsa-openings](./00528-recsa-openings/) | Planned | Does the earlier-passage preference improve distant access and actual reading without losing later introductions? |
 | [00529-recsa-branch](./00529-recsa-branch/) | Planned | Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits? |
-| [00530-recsa-decoy](./00530-recsa-decoy/) | Planned | Does a local comparison protect the true clue from a misleading copy without losing useful recalls? |
+| [00530-recsa-decoy](./00530-recsa-decoy/) | Misleading duplicate check passed | Changing only a copied name made Learned lose 76 correct pairs. A stronger local match blocked all direct copies, cutting this loss to three while giving up four of 82 distant wins. |
 | [00531-recsa-stream](./00531-recsa-stream/) | Planned | Can a learned mixture improve forecasts on a changing bank at a comparable measured cost? |
 | [00532-recsa-follow](./00532-recsa-follow/) | Planned | Can a first match guide the next lookup better than the same budget spent on the original question? |
 | [00533-recsa-branchread](./00533-recsa-branchread/) | Planned | Can the frozen learned parent improve the raw shortlist, first choice and actual reading over the arithmetic mean? |
