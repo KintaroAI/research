@@ -1,0 +1,85 @@
+{
+  "id": "recsa-continuous",
+  "plan": "llm-fundamentals/tasks/00531-recsa-continuous.md",
+  "plan_sha256": "9a6c11ea4e4afca9c0d85d26a7a2050f69974701e4f0607f1dca69df6fac71c7",
+  "setup": "Continuous 128-target windows on 2,048 matched intact, interrupted and missing-source stories without supplied repetition timing.",
+  "claim": "Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Bind F257, F435, F534 and F541, prior source hashes and permitted open text without held-out exam data."
+    },
+    {
+      "metric": "errors",
+      "group": "alignment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2176,
+      "reason": "Check every source, target, filler position, duplicate screen, causal window and placement."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2000,
+      "reason": "Require two thousand repeat opportunities on at least eight hundred reporting documents without selecting for repetition."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "oracle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Verify useful evidence with supplied versus wrong and unchanged on distinct interrupted pilots."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1152,
+      "reason": "Compare every position under three interventions and three placements to separate literal reader calls and replay F534 controls."
+    },
+    {
+      "metric": "errors",
+      "group": "hidden",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Verify causality via multiple future edits and fixed index queries without answer leakage."
+    },
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check content search and literal exhaustive and beam choices, scores, source availability and cost."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "floor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10000,
+      "reason": "Match F541 protection and verify individual guarantees."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check paired story aggregation and decision boundaries."
+    }
+  ]
+}
