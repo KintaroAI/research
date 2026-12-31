@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F482](llm-fundamentals/00482-subword-keymetric/README.md) · How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval?
+
 [F481](llm-fundamentals/00481-subword-pairpost/README.md) · Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

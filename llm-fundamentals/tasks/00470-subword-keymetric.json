@@ -1,0 +1,69 @@
+{
+  "id": "subword-keymetric",
+  "plan": "llm-fundamentals/tasks/00470-subword-keymetric.md",
+  "plan_sha256": "a81e75c36dccdfdec4d014c6cf066e7845c997e420bd33d83fc96db16dabb1f5",
+  "setup": "Use each original query encoder to test preserved ranking. Compare shared centering and whitening on F474's six writing dates.",
+  "claim": "How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "writers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Pin all F474 hashes, key arrays, packet arrays and anchor projections."
+    },
+    {
+      "metric": "errors",
+      "group": "query",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test native held-out queries, half isolation and recorded G2 and G5 inputs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "access",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce Saved, Refresh, Shift and ChainOrth rankings and prices."
+    },
+    {
+      "metric": "errors",
+      "group": "literal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify frozen and exact reads, displaced damage, direct gains and causal cost cache."
+    },
+    {
+      "metric": "errors",
+      "group": "geometry",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check affine transformations, whitening and ties on synthetic controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check dates, rotations and frozen packet reads, covariance inverses and positive definiteness."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check bootstrap signs and gates on origin, within-date metric and mixed balance."
+    }
+  ]
+}

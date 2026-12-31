@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-keymetric",
+    "track": "integration",
+    "title": "How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval?",
+    "hypothesis": "Compare original and mapped queries on six writing dates, then center and whiten both vectors before comparison.",
+    "test": "Use each original query encoder to test preserved ranking. Compare shared centering and whitening on F474's six writing dates.",
+    "prerequisite": "Check native queries, archived keys, no-change controls, original rankings and causal prices.",
+    "stop": "Identify the original ranking gap, recover all-old retrieval and retain 80% of refreshed results at every date.",
+    "cost": "GPU1 frozen Bookends panel with independent CPU checks.",
+    "evidence": [
+      "F409",
+      "F442",
+      "F457",
+      "F474"
+    ]
+  },
+  {
     "id": "subword-pairpost",
     "track": "integration",
     "title": "Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold?",

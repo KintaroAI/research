@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 482 experiments listed. [F00479](00479-subword-budgetpost/README.md). At 65,536 records 512 posting visits and rescoring got 402 top-eight hits versus 408 exhaustive. At 524,288 it fell to 136 versus 221. Four times the cap got 224 but lost 19 individual hits.
+**State (2026-12-30)** · 483 experiments listed. [F00479](00479-subword-budgetpost/README.md). At 65,536 records 512 posting visits and rescoring got 402 top-eight hits versus 408 exhaustive. At 524,288 it fell to 136 versus 221. Four times the cap got 224 but lost 19 individual hits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -656,6 +656,7 @@ pip install torch numpy
 | [00479-subword-budgetpost](./00479-subword-budgetpost/) | Budget passed, larger scale failed | Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221. |
 | [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
 | [00481-subword-pairpost](./00481-subword-pairpost/) | Planned | Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold? |
+| [00482-subword-keymetric](./00482-subword-keymetric/) | Planned | How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
