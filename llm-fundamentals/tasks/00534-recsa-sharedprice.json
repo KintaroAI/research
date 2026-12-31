@@ -1,0 +1,77 @@
+{
+  "id": "recsa-sharedprice",
+  "plan": "llm-fundamentals/tasks/00534-recsa-sharedprice.md",
+  "plan_sha256": "e7299e18cf04d241e3e60be9bffc2e529e06a70a8cd3ecb838c2b21592f15ae8",
+  "setup": "Compare separate and shared scoring of the visible prompt and future continuation with the same F478 RareKeys passages and frozen language model.",
+  "claim": "Can sharing the forward pass preserve forecast quality, protect missing trials and improve both reader and end-to-end time?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Pin the F478, F524, F531, F537, F544, reader and writer archives and source code."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Match both banks per question, exact prompts, target IDs, separate support conditions and supplied savings of .02."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Change all future tokens. Separately perturb each forecast suffix. Require prefix invariant prompt costs and predictions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pricing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Check old 64-subword visible costs, reference, exact prior and complete F524 views. Measure full-passage changes."
+    },
+    {
+      "metric": "errors",
+      "group": "baselines",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Reproduce RareKeys, Pointer, Recent and separate reader costs on both banks."
+    },
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Match chosen addresses with live F478 search and both keys."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "resources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Count input positions, all projections and active views for every benchmarked reader."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check paired savings, mixture normalization, exchange, missing harms and thresholds."
+    }
+  ]
+}

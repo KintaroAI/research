@@ -1,5 +1,23 @@
 [
   {
+    "id": "recsa-sharedprice",
+    "track": "integration",
+    "title": "Can sharing the forward pass preserve forecast quality, protect missing trials and improve both reader and end-to-end time?",
+    "hypothesis": "Compare shared prompt scores and forecast states with exact Three, separate cheap pricing, cosine and the trained Pointer.",
+    "test": "Compare separate and shared scoring of the visible prompt and future continuation with the same F478 RareKeys passages and frozen language model.",
+    "prerequisite": "Recover RareKeys, F524, F531 and F544 forecasts. Test hidden future corruption and target alignment. Check position and vocabulary work.",
+    "stop": "Require Shared to keep 95% of Three savings and protect missing trials, cost at most 85% of its reader time and show a measured end-to-end improvement.",
+    "cost": "Frozen 6144 trials per policy and a short isolated benchmark with live lookup on GPU1.",
+    "evidence": [
+      "F478",
+      "F524",
+      "F531",
+      "F537",
+      "F542",
+      "F544"
+    ]
+  },
+  {
     "id": "recsa-interaction",
     "track": "integration",
     "title": "Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets?",
