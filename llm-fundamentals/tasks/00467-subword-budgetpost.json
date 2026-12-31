@@ -1,0 +1,61 @@
+{
+  "id": "subword-budgetpost",
+  "plan": "llm-fundamentals/tasks/00467-subword-budgetpost.md",
+  "plan_sha256": "591c831d66e9faec275cbd28e73b8259deab91985ecefcef06ceaa66b7246178",
+  "setup": "Test sparse posting lists, limited visits and exact reranking of the reached slots against F471 at scales to 524288.",
+  "claim": "Can a logarithmic budget retain 90% of exhaustive hits at 65536 with eight immutable tags per record?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check F257 and F471 code, data and scores."
+    },
+    {
+      "metric": "errors",
+      "group": "words",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Recover the original queries and selected tags for both banks."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match original support and absence lists exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "sparse",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify empty, partial, tied and unlimited searches with fixed work bounds."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "guards",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify paired decisions and budget thresholds."
+    },
+    {
+      "metric": "errors",
+      "group": "bookkeeping",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify visited, rescored, retained and promoted counts."
+    }
+  ]
+}

@@ -2297,6 +2297,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F479] will keep eight rare IDs and examine their coverage at four archive sizes with bounded posting visits.
+
 [F476] will confirm compact subword addresses on 3,072 different stories and measure the cost when no source exists.
 
 [F474] will compare chained rotations and regressions against simple mean shifts and rebuilding the entire learned index.
@@ -4854,7 +4856,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1122 numbered reports**. The 577 recent records include replications,
+As of 2026-12-30 the toolbox links all **1123 numbered reports**. The 578 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4862,7 +4864,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 479 | [F22]–[F478] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 480 | [F22]–[F479] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5507,6 +5509,7 @@ Run `./research check` after editing.
 [F476]: llm-fundamentals/00476-subword-tagtest/README.md
 [F477]: llm-fundamentals/00477-subword-edgewidth/README.md
 [F478]: llm-fundamentals/00478-subword-lexbank/README.md
+[F479]: llm-fundamentals/00479-subword-budgetpost/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

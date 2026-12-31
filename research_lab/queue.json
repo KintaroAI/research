@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-budgetpost",
+    "track": "integration",
+    "title": "Can a logarithmic budget retain 90% of exhaustive hits at 65536 with eight immutable tags per record?",
+    "hypothesis": "Keep eight rare IDs and examine their coverage at four archive sizes with bounded posting visits.",
+    "test": "Test sparse posting lists, limited visits and exact reranking of the reached slots against F471 at scales to 524288.",
+    "prerequisite": "Replay both banks, exact and unlimited queries and hand fixtures with ties and empty inputs.",
+    "stop": "Retain 90% of exhaustive coverage and 85% of individual hits at 65536 while cutting posting visits fourfold.",
+    "cost": "Open text CPU-only retrieval. No training.",
+    "evidence": [
+      "F389",
+      "F457",
+      "F471"
+    ]
+  },
+  {
     "id": "subword-lexbank",
     "track": "integration",
     "title": "Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search?",
