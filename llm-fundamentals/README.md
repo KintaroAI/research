@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 526 experiments listed. [F00521](00521-recsa-trigger/README.md). Triggering at .10 predicted name mass used 1,000 of 15,360 calls. The mixture kept 51/88 distant wins and 13/31 both-first wins at +.000183 bits per ordinary ID.
+**State (2026-12-30)** · 527 experiments listed. [F00521](00521-recsa-trigger/README.md). Triggering at .10 predicted name mass used 1,000 of 15,360 calls. The mixture kept 51/88 distant wins and 13/31 both-first wins at +.000183 bits per ordinary ID.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -700,6 +700,7 @@ pip install torch numpy
 | [00523-recsa-minedread](./00523-recsa-minedread/) | Planned | Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs? |
 | [00524-recsa-utility](./00524-recsa-utility/) | Planned | Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source? |
 | [00525-recsa-call](./00525-recsa-call/) | Planned | Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit? |
+| [00526-recsa-keyprior](./00526-recsa-keyprior/) | Planned | Can a correction independent of the question retain at least four fifths of F522’s net tree gain by count? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

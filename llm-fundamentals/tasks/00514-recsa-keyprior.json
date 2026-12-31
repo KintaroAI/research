@@ -1,0 +1,61 @@
+{
+  "id": "recsa-keyprior",
+  "plan": "llm-fundamentals/tasks/00514-recsa-keyprior.md",
+  "plan_sha256": "24a1b0eba5bccf95a013e22bb06fc17e64e0cedc86d707647c9cd5d19fa938a4",
+  "setup": "Train one scalar per masked key on F522 lists, reuse it for fixed lists and all-candidate search.",
+  "claim": "Can a correction independent of the question retain at least four fifths of F522’s net tree gain by count?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Bind F257, F441, F452, F514, F520 and F522 and check task and model identities."
+    },
+    {
+      "metric": "errors",
+      "group": "lists",
+      "op": "==",
+      "limit": 0,
+      "min_count": 69632,
+      "reason": "Verify training and validation sources, scores, slots and order."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "visible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Rebuild masked contexts on both edits and hidden-answer changes, reproducing F520 and F522 counts."
+    },
+    {
+      "metric": "errors",
+      "group": "zero",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify a zero correction, objective and one learning step with frozen embeddings."
+    },
+    {
+      "metric": "errors",
+      "group": "key",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Confirm candidate permutation equivariance, no query in scorer and binary feature scoring."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check retained fraction, point threshold, controls and paired decisions."
+    }
+  ]
+}

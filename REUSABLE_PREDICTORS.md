@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F526](llm-fundamentals/00526-recsa-keyprior/README.md) · Can a correction independent of the question retain at least four fifths of F522’s net tree gain by count?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F521](llm-fundamentals/00521-recsa-trigger/README.md) · A .10 probability trigger called on 6.51% of ordinary prefixes, kept 51/88 distant pairs and 13/31 both-first. Equal on all kept 87/88 but just 16/31 both-first.
 
