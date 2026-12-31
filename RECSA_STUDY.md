@@ -191,3 +191,5 @@ includes stable IDs with trainable embeddings.
 * [F495](llm-fundamentals/00495-recsa-storytime/README.md) · Five readers solved 46–58 of 64 nearby pairs. Even Dense solved zero with a short story in between. The test stopped before evaluating distant attention.
 
 * [F500](llm-fundamentals/00500-recsa-linebreak/README.md) · Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test.
+
+* [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · Four exact local layers beat Dense by .02452 bits at 4K. They solved 66 intact pairs at 16K against 63 for the tree. All original questions fit in local reach.

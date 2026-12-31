@@ -1884,7 +1884,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F485] will limit F461 updates to 32,768 query and key weights in one final head and compare the two training labels.
 
-[F480] will replace two layers with local blocks and compare both orders to the all-local and all-tree readers.
+[F480] gave Local the best ordinary 4K cost at 2.02693. Local retained 66 intact 16K pairs, versus 63 for Tree. LLTT improved recall over Local but saved only .01601 bits over Tree.
 
 [F475] got 109 interrupted first choices with a single nomination and 133 with a distributed correction at lower cost. Every variant beat displaced gates and missed the ordinary and interrupted limits.
 

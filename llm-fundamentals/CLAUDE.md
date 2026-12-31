@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00500 · Replacing two blank lines made Dense shift toward the matching name on all 64 short pairs. It solved only five. LLTT solved one. No reader met the 16-win floor and no distant answers were scored. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00480 · LLTT saved .01601 bits against TTTT and kept 333/341 original wins by count. TTLL and Local beat Dense on ordinary text, with only 297 and 305 original wins versus Dense at 386. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -782,6 +782,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F495](00495-recsa-storytime/README.md) Move the name on the same long story and qualify a shorter complete story. Check whether separators in a prompt mark document boundaries in training.
 
 [F500](00500-recsa-linebreak/README.md) Retokenize and verify the exact edit. Distinguish a directional log-odds shift from changing both answers.
+
+[F480](00480-recsa-layerwise/README.md) Separate exact local layers from global search. Count evidence outside the local chain before setting a reach criterion.
 
 ## Build & Test Commands
 

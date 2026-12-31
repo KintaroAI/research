@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 502 experiments listed. [F00500](00500-recsa-linebreak/README.md). Replacing two blank lines made Dense shift toward the matching name on all 64 short pairs. It solved only five. LLTT solved one. No reader met the 16-win floor and no distant answers were scored.
+**State (2026-12-30)** · 502 experiments listed. [F00480](00480-recsa-layerwise/README.md). LLTT saved .01601 bits against TTTT and kept 333/341 original wins by count. TTLL and Local beat Dense on ordinary text, with only 297 and 305 original wins versus Dense at 386.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -654,7 +654,7 @@ pip install torch numpy
 | [00477-subword-edgewidth](./00477-subword-edgewidth/) | Binary primary missed. FP16 alternatives passed | Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both. |
 | [00478-subword-lexbank](./00478-subword-lexbank/) | Literal confirmed, no tree advantage | Keeping the learned first and voting by literal overlap on the second improved 819 to 956. Retrieving by rare terms first and using keys second found 988. |
 | [00479-subword-budgetpost](./00479-subword-budgetpost/) | Budget passed, larger scale failed | Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221. |
-| [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
+| [00480-recsa-layerwise](./00480-recsa-layerwise/) | Local text quality improved while name retention fell | Four exact local layers beat Dense by .02452 bits at 4K. They solved 66 intact pairs at 16K against 63 for the tree. All original questions fit in local reach. |
 | [00481-subword-pairpost](./00481-subword-pairpost/) | All 221 source hits retained | Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered. |
 | [00482-subword-keymetric](./00482-subword-keymetric/) | Original weakness confirmed, two repairs failed | The first writer found only 93 of 1,536 original records using its own queries. Current queries with old keys found 117 and rebuilding found 447. Both metric changes failed. |
 | [00483-subword-silence](./00483-subword-silence/) | Transfer narrowly missed, assignment passed | The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain. |

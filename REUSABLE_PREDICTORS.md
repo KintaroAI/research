@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F500](llm-fundamentals/00500-recsa-linebreak/README.md) · Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test.
+[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · Four exact local layers beat Dense by .02452 bits at 4K. They solved 66 intact pairs at 16K against 63 for the tree. All original questions fit in local reach.
 
-Retire the classroom frame for measuring long-distance access. Require a positive reference on a different probe before making that comparison.
+F492 compares the same readers over long ordinary text. F495 stopped when no reader could pass the short whole-story control.
 
 Open work in `/tmp/recsa-1230`
 
-[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md)
-[F497](llm-fundamentals/00497-subword-edgefill/README.md) · [F498](llm-fundamentals/00498-subword-fidelity/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md)
-[F501](llm-fundamentals/00501-subword-edgepractice/README.md)
+[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md) · [F497](llm-fundamentals/00497-subword-edgefill/README.md)
+[F498](llm-fundamentals/00498-subword-fidelity/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
