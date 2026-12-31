@@ -27,7 +27,8 @@ def check_ordinary(d,x,lex):
             assert abs(w-d['w'][i,j])<1.e-12
         truth = row[-128:]
         np.testing.assert_array_equal(d['target'][i],truth)
-        z = d['raw'][i].astype('f8')
+        bits = d['raw'][i].view('u2').astype('u4') << 16
+        z = bits.view('f4').astype('f8')
         probs = np.exp(z-z.max(2,keepdims=True))
         a,b = probs/probs.sum(2,keepdims=True)
         m,k = [p[:,flag].sum(1,keepdims=True) for p in [a,b]]

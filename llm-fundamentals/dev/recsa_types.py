@@ -70,7 +70,7 @@ def read(reader,views):
         pos = torch.full((len(piece),),1023,device='cuda')
         logits,_ = dist.prompt.batch_read(model,piece,pos,pools)
         assert logits.dtype==torch.bfloat16
-        output.append(logits.half())
+        output.append(logits)
     return torch.cat(output)
 
 
@@ -94,7 +94,7 @@ def ordinary(reader,x,r,subset):
     loss = -probs.gather(2,ids[:,None,None].expand(-1,len(ARMS),1)).squeeze(2).log2()
     return dict(r,target=ids.cpu().numpy(),mass=m[:,0].cpu().numpy(),
                 loss=loss.cpu().numpy(),top=probs.argmax(2).cpu().numpy(),
-                raw=torch.stack([z,t]).cpu().numpy())
+                raw=torch.stack([z,t]).view(torch.int16).cpu().numpy())
 
 
 def paired(reader,old,name,subset,limit):
@@ -112,7 +112,9 @@ def paired(reader,old,name,subset,limit):
             np.testing.assert_allclose(s,old[name+'_'+arm][:limit],rtol=0,atol=1.e-11)
         result[arm] = s
     for arm,v in zip(ARMS,(z,t)):
-        base = v.double().log_softmax(1).gather(1,targets)/np.log(2)
+        # F452 normalizes in batches of four, including the FP64 reduction.
+        base = torch.cat([item.double().log_softmax(-1).gather(-1,ans)/np.log(2)
+                          for item,ans in zip(v.split(4),targets.split(4),strict=True)])
         np.testing.assert_array_equal(base.cpu().numpy().reshape(limit,2,2),old[name+'_'+arm][:limit])
     result['mass'] = m.cpu().numpy().reshape(limit,2)
     result['other'] = t.double().softmax(1)[:,subset].sum(1).cpu().numpy().reshape(limit,2)

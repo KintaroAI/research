@@ -73,7 +73,7 @@ def report(d,flag):
 def qualify(reader,lex,predictor,x,subset,old):
     identities()
     for n in CASES:
-        task.paired(reader,old,n,subset,4)
+        task.paired(reader,old,n,subset,384)
     for row in x[:2]:
         scores = task.retrieve(row,lex,predictor,True)
         a,b = task.splice(row,scores)
