@@ -1,0 +1,61 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00578-memory-reader.md",
+  "plan_sha256": "cbfeb03ac9a2f083b033188ca8e8220f9aa33dce8c3b4a3d019e2d975223819f",
+  "setup": "Qwen2.5-3B-Instruct aa8e7253. BF16 on 4090. 32 independent English boxes pilot scenes per wording. One name scored by next-token logits. Seed 590.",
+  "claim": "Can a frozen instruction model combine both records across independent swaps?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "weights",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require both sharded weights."
+    },
+    {
+      "metric": "errors",
+      "group": "interface",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check the token and embedding paths on the same rows."
+    }
+  ],
+  "control": [
+    {
+      "metric": "accuracy",
+      "group": "direct",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 256,
+      "reason": "Copy explicitly supplied correct answer."
+    },
+    {
+      "metric": "accuracy",
+      "group": "inverse",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 256,
+      "reason": "Copy explicitly supplied correct answer."
+    },
+    {
+      "metric": "errors",
+      "group": "erase",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Neither half can identify every answer."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check perfect, wrong, ties and half controls."
+    }
+  ]
+}

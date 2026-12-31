@@ -1,5 +1,95 @@
 [
   {
+    "id": "memory-reader",
+    "track": "main",
+    "title": "Qualify a pretrained model on two interdependent facts",
+    "hypothesis": "A frozen reader can track a change in each of two independently supplied memories.",
+    "test": "Reverse assignments separately, ask two questions, then erase one record.",
+    "prerequisite": "Check answer tokens, source hashes, forced copies and balance.",
+    "stop": "Do not attribute text failures to a compressor.",
+    "cost": "One open text evaluation",
+    "evidence": [
+      "F293",
+      "F323",
+      "F377"
+    ]
+  },
+  {
+    "id": "memory-bridge",
+    "track": "main",
+    "title": "Read independently compressed events with a frozen LLM",
+    "hypothesis": "An adapter can translate old summary vectors into usable evidence.",
+    "test": "Start with fresh F314 messages and a question-blind adapter. Test held-out pairs.",
+    "prerequisite": "Qualify the text reader and the writer separately before fitting.",
+    "stop": "Check each input and each question. Require intervention transfer.",
+    "cost": "One small helper fit and matched controls",
+    "evidence": [
+      "F293",
+      "F323",
+      "F377"
+    ]
+  },
+  {
+    "id": "memory-ground",
+    "track": "main",
+    "title": "Ground summaries in reusable roles",
+    "hypothesis": "Training on roles without the eventual question can preserve relationships.",
+    "test": "Compare an independent role loss at a fixed summary budget.",
+    "prerequisite": "Qualify every single fact and verify the two writers have no cross access.",
+    "stop": "Reject shortcuts using just one source or the order of actors.",
+    "cost": "One supervised helper and text controls",
+    "evidence": [
+      "F293",
+      "F323",
+      "F377"
+    ]
+  },
+  {
+    "id": "memory-transfer",
+    "track": "main",
+    "title": "Check meaning beyond a two-way swap",
+    "hypothesis": "A grounded message might transfer to unfamiliar wording or operations.",
+    "test": "Change syntax or number of options on unseen questions.",
+    "prerequisite": "Require success on full text and reported scores per group.",
+    "stop": "Separate weak reader groups and reject any one-response shortcut.",
+    "cost": "A held-out inference panel",
+    "evidence": [
+      "F293",
+      "F323",
+      "F377"
+    ]
+  },
+  {
+    "id": "memory-objective",
+    "track": "main",
+    "title": "Compare objectives for learning to summarize",
+    "hypothesis": "A small writer can learn relationships from a teacher.",
+    "test": "Hold the downstream reader fixed and vary the writer objective.",
+    "prerequisite": "Same checks on the new writer and no question leakage.",
+    "stop": "Keep teacher targets out of the open test.",
+    "cost": "Small writer fits with a fixed reader",
+    "evidence": [
+      "F293",
+      "F323",
+      "F377"
+    ]
+  },
+  {
+    "id": "memory-reuse",
+    "track": "main",
+    "title": "Test whether a derived summary supports a new question",
+    "hypothesis": "Reusable summaries can participate in a new composition.",
+    "test": "Reuse the same encoded conclusion with new evidence and two questions.",
+    "prerequisite": "Verify each required premise alone in the actual interface.",
+    "stop": "Stop if an unchanged answer wins a group.",
+    "cost": "One small transfer comparison",
+    "evidence": [
+      "F293",
+      "F323",
+      "F377"
+    ]
+  },
+  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
