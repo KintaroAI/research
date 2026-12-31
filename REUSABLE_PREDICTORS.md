@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F469](llm-fundamentals/00469-subword-bitmerge/README.md) · At 28 bytes and 16 positions Direct saved .03546 / .03869 bits over recency. The binary tree missed its matched controls. Reusing the merge on four leaves raised costs.
+[F454](llm-fundamentals/00454-recsa-varied/README.md) · Mixing half intact and half interrupted examples recovered 11–16 intact pairs versus all interruptions. Every arm solved at most one interruption in 128 at 4K and zero at 16K.
 
-Check whether wider binary or continuous child messages close the gap to Direct at the same 28 delivered bits.
+F461 tests whether a direct cue-location label can train a head to reach the clue without giving it an address at evaluation.
 
 Open work in `/tmp/recsa-1230`
 
-[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md)
-[F474](llm-fundamentals/00474-subword-keychain/README.md) · [F476](llm-fundamentals/00476-subword-tagtest/README.md) · [F477](llm-fundamentals/00477-subword-edgewidth/README.md)
-[F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F479](llm-fundamentals/00479-subword-budgetpost/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F474](llm-fundamentals/00474-subword-keychain/README.md)
+[F476](llm-fundamentals/00476-subword-tagtest/README.md) · [F477](llm-fundamentals/00477-subword-edgewidth/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md)
+[F479](llm-fundamentals/00479-subword-budgetpost/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -110,20 +110,6 @@
     ]
   },
   {
-    "id": "recsa-varied",
-    "track": "integration",
-    "title": "Does interrupted practice interleaved with intact text recover distant facts without losing intact wins?",
-    "hypothesis": "Interleave F446 placements without extra exposure and repeat on a complementary schedule.",
-    "test": "On the F446 schedule mix both layouts exactly half and half in small blocks. Repeat on the complementary assignment.",
-    "prerequisite": "Reproduce F446, confirm exact matched content and real updates first.",
-    "stop": "Require both assignments to pass the original retention goals, and separately test for a useful trade against Resume.",
-    "cost": "Four 32768-step runs, shared GPU 0 and checkpoint replay. Starts after F446.",
-    "evidence": [
-      "F435",
-      "F446"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

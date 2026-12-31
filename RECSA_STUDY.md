@@ -145,3 +145,5 @@ includes stable IDs with trainable embeddings.
 * [F475](llm-fundamentals/00475-recsa-nominate/README.md) · Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text.
 
 * [F469](llm-fundamentals/00469-subword-bitmerge/README.md) · At 28 bytes and 16 positions Direct saved .03546 / .03869 bits over recency. The binary tree missed its matched controls. Reusing the merge on four leaves raised costs.
+
+* [F454](llm-fundamentals/00454-recsa-varied/README.md) · Mixing half intact and half interrupted examples recovered 11–16 intact pairs versus all interruptions. Every arm solved at most one interruption in 128 at 4K and zero at 16K.

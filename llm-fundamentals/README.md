@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 480 experiments listed. [F00469](00469-subword-bitmerge/README.md). Merging two 28-bit messages saved .00688 / .01087 bits over matched recency, only .00307 / .00339 over training on mismatches. A single compressor over all 96 source IDs saved .03546 / .03869 over recency.
+**State (2026-12-30)** · 480 experiments listed. [F00454](00454-recsa-varied/README.md). At 4K the two dense mixtures solved zero and one of 128 interrupted pairs. Both trees solved zero. Intact scores partially recovered.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -628,7 +628,7 @@ pip install torch numpy
 | [00451-subword-runs](./00451-subword-runs/) | Both online merges missed retention and coverage | Log kept 86.58% of Static savings. Linear merges kept 68.17%, below fixed chunks at 84.41%. Log chose 263 of the oldest 700 correctly, matching Static, but lost 50 wins in the newer half. |
 | [00452-recsa-unseen](./00452-recsa-unseen/) | Relative retained, other gates missed | On 384 other stories Relative solved 270 intact and 170 interrupted at 4K. Its 24-win advantage over averaging shrank to nine over shifted weights. Bounded fell to 98 versus 118 interrupted wins at 16K. |
 | [00453-subword-rehearse](./00453-subword-rehearse/) | Primary failed. Thirteen mixed passes | Joint Blend saved .2841 and .3690 bits when reading four messages over matched one-message training but cost .0770 and .0711 more when reading one. Three older MeanB messages plus 16 literals saved .0886 and .0790 over 22 literals. |
-| [00454-recsa-varied](./00454-recsa-varied/) | Planned | Does interrupted practice interleaved with intact text recover distant facts without losing intact wins? |
+| [00454-recsa-varied](./00454-recsa-varied/) | Mixed practice failed | Mixing half intact and half interrupted examples recovered 11–16 intact pairs versus all interruptions. Every arm solved at most one interruption in 128 at 4K and zero at 16K. |
 | [00455-subword-runfair](./00455-subword-runfair/) | All four missed 95% retention | Fair doubled slots for recent records but won only three more. Pages kept 92.24% of Static savings within O(N log N) total work. A half-finished page left the newest records unvisited in 27% of trials. |
 | [00456-recsa-append](./00456-recsa-append/) | Passed incremental fidelity | Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K. |
 | [00457-subword-reindex](./00457-subword-reindex/) | Refresh and the separate lexical index passed | Saved keys recovered 1 of 1,536 original passages. Rebuilding from intact roots recovered 425 and lexical search 913. Lexical preserved at least 99.40% of literal savings. |

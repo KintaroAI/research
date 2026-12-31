@@ -1892,7 +1892,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F456] closed each chronological group once, preserving 2,038/2,048 full tree choices at 65K. K and V used 439 MiB against 256 dense. Check the loss tail as well as the mean.
 
-[F454] will interleave F446 placements without extra exposure and repeat on a complementary schedule.
+[F454] used two complementary 50% schedules. All mixtures gained 11–16 intact wins over all interruptions and still trailed intact practice by 18–26 at 4K. None solved more than one interrupted pair.
 
 [F452] checked 384 more stories with different breaks. Relative got 270 intact and 170 interrupted at 4K, preserving 90% of each stronger view. Its advantage over the displaced weights was uncertain. The beam missed 16K retention.
 
