@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-silence",
+    "track": "integration",
+    "title": "Can a strict cutoff with causal blending keep 90% of gains while harming at most three percent of absent cases?",
+    "hypothesis": "Calibrate a cutoff on missing F471 sources and compare permissions on F476 at matched forecasts.",
+    "test": "Use F471 missing-source margins for one threshold. Test skipping retrieval after weak evidence in F476.",
+    "prerequisite": "Recover visible price rankings, original gains, temporal ordering, calibration separation and mixture guarantees.",
+    "stop": "Keep 90% of present gains and harm at most 3% of absent cases on the new banks.",
+    "cost": "CPU replay without training.",
+    "evidence": [
+      "F436",
+      "F471",
+      "F476"
+    ]
+  },
+  {
     "id": "subword-keymetric",
     "track": "integration",
     "title": "How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval?",

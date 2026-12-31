@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 483 experiments listed. [F00476](00476-subword-tagtest/README.md). Eight rare IDs offered 1,969 of 3,072 targets on new stories versus 1,892 for sixteen. They saved 0.00781 more bits per subword. When the source was absent 6.54% of queries put high weight on a wrong record and 86.39% lost bits.
+**State (2026-12-30)** · 484 experiments listed. [F00476](00476-subword-tagtest/README.md). Eight rare IDs offered 1,969 of 3,072 targets on new stories versus 1,892 for sixteen. They saved 0.00781 more bits per subword. When the source was absent 6.54% of queries put high weight on a wrong record and 86.39% lost bits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -657,6 +657,7 @@ pip install torch numpy
 | [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
 | [00481-subword-pairpost](./00481-subword-pairpost/) | Planned | Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold? |
 | [00482-subword-keymetric](./00482-subword-keymetric/) | Planned | How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval? |
+| [00483-subword-silence](./00483-subword-silence/) | Planned | Can a strict cutoff with causal blending keep 90% of gains while harming at most three percent of absent cases? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

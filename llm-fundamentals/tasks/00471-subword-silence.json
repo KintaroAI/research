@@ -1,0 +1,61 @@
+{
+  "id": "subword-silence",
+  "plan": "llm-fundamentals/tasks/00471-subword-silence.md",
+  "plan_sha256": "61f5123d57082b697fd2e2a1ed955b013eb153d4c848b0fa71757edc646a5ea9",
+  "setup": "Use F471 missing-source margins for one threshold. Test skipping retrieval after weak evidence in F476.",
+  "claim": "Can a strict cutoff with causal blending keep 90% of gains while harming at most three percent of absent cases?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check verified inputs and raw costs on both archives."
+    },
+    {
+      "metric": "errors",
+      "group": "disjoint",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm separate queries and calibration scores aggregated by question."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Recover F476 ranking, prices and frozen reader gains."
+    },
+    {
+      "metric": "errors",
+      "group": "mixture",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify zero mass, cumulative cost bound, strict cutoff and causal updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "work",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Count calibrated false permissions and forwarded positions by condition."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check benefit, risk and shifted-permission outcomes."
+    }
+  ]
+}
