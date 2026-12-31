@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F578] kept every F571 visit and both choices on 12,288 trials. Early stopping with packed 24-bit addresses cut pair storage by 35.36% and comparisons by 76.64%. Native lookup time fell 10.8%.
 
-[F577] will confirm the compact Value rule at a two-thirds output weight on F558 histories against a shifted selector and Full.
+[F577] confirmed value selection on different stories. Two-thirds protected Value saved .02546 bits per interrupted ID versus Age4 and cost .00016 intact. It retained 109.1% of the source advantage of protected Full with 26.89% of the exact cache, though F558 short prompts predicted much better on these histories.
 
 [F571] added 130 correct reader pairs over Sample with .001231 more balanced bits. Letting unordered pairs consume the whole budget lost 172 reader hits against the split. Each pair index added 22.28 MB.
 

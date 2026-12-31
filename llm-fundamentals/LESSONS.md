@@ -952,3 +952,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F581](00581-recsa-alarm/README.md) Check for a suffix of the preceding block where a short local context explains observed IDs better. Verify causality, the first block and false alarms separately.
 
 [F582](00582-recsa-changeprice/README.md) Keep Four and calibrate an exception on a separate earlier segment. Compare maximum surprise against a learned alarm at equal calibration spending and score from the first token back.
+
+[F577](00577-recsa-damped/README.md) Test a fixed contribution against equally weighted shifted offsets and the original full opening on different documents. Keep original lookup device and launch shape when small numerical changes can redirect search.

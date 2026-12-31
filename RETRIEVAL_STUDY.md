@@ -349,3 +349,5 @@ both local baselines on separate evaluation stories.
 * [F581](llm-fundamentals/00581-recsa-alarm/README.md) · The two-bit suffix detector kept 66.3% at 1,458 calls. A half-bit threshold reached 85.3% with 5,940 intact calls, twice the budget.
 
 * [F582](llm-fundamentals/00582-recsa-changeprice/README.md) · Detect retained 82.98% at 2,339 of 11,704 intact calls. Peak retained 82.15% at 2,384. Their difference included zero and both missed the lower bound for 80% retention.
+
+* [F577](llm-fundamentals/00577-recsa-damped/README.md) · Two-thirds protected Value saved .02546 bits per interrupted subword and cost .00016 intact. It retained 109.1% of the source advantage of protected Full at 26.89% of the exact reopening cache.

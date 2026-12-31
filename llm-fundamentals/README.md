@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 584 experiments listed. [F00582](00582-recsa-changeprice/README.md). Detect retained 82.98% at 19.98% of ordinary calls. Peak retained 82.15% at 20.37%. Neither established the 80% lower bound or a need to learn the alarm.
+**State (2026-12-31)** · 584 experiments listed. [F00577](00577-recsa-damped/README.md). A two-thirds contribution from protected Value saved .02546 bits per interrupted subword against Age4 and cost .00016 intact. It retained 109.1% of the source advantage of protected Full with 26.89% of the old exact cache. The matched gain over displacing the selected offsets was .01287 and .00964 after subtracting the difference on Removed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -751,7 +751,7 @@ pip install torch numpy
 | [00574-recsa-warrant](./00574-recsa-warrant/) | A protected reader kept the interruption benefit | Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups. |
 | [00575-recsa-defer](./00575-recsa-defer/) | Local evidence eliminated most passage calls on ordinary stories | Four retained .03840 of .04514 source-specific bits while making 123 versus 15,525 calls on ordinary TinyStories. The plays missed the extra cost test. |
 | [00576-recsa-secondvalue](./00576-recsa-secondvalue/) | Learning the value of second readings beat random but missed 95% | Visible retained 93.32% of Mix gains, beating random by .000847 bits per target. Address retained 93.38%. All missed 95% at 20.02% fewer hidden and 18.18% fewer output rows. |
-| [00577-recsa-damped](./00577-recsa-damped/) | Planned | Can a smaller contribution preserve useful value-selected reads without excess intact cost? |
+| [00577-recsa-damped](./00577-recsa-damped/) | Confirmation passed on different stories | Two-thirds protected Value saved .02546 bits per interrupted subword and cost .00016 intact. It retained 109.1% of the source advantage of protected Full at 26.89% of the exact reopening cache. |
 | [00578-recsa-pairstop](./00578-recsa-pairstop/) | Exact early stopping compressed the pair search | Both kept every F571 decision at 64.64% of the pair storage, 23.36% of comparisons and 33.05% of logical traffic. Paired median lookup time fell 10.8% on one CPU thread. |
 | [00579-recsa-permute](./00579-recsa-permute/) | Counting from the first returning word exposed delayed calls | Four saved .01051 beyond removal versus .02413 Original, retaining 43.6% at immediate returns. It used 71 intact calls versus 11,704. Most lost gain came in the first 32 positions. |
 | [00580-recsa-firstprior](./00580-recsa-firstprior/) | Positive single-passage calibration cannot change which continuations lose | Positive one-passage weights changed the size of losses, never which continuations lost. Visible went from 93.32% to 93.23% and Address from 93.38% to 93.67%. |

@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F582](llm-fundamentals/00582-recsa-changeprice/README.md) · Detect retained 82.98% at 2,339 of 11,704 intact calls. Peak retained 82.15% at 2,384. Their difference included zero and both missed the lower bound for 80% retention.
+[F577](llm-fundamentals/00577-recsa-damped/README.md) · Two-thirds protected Value saved .02546 bits per interrupted subword and cost .00016 intact. It retained 109.1% of the source advantage of protected Full at 26.89% of the exact reopening cache.
 
-Keep Peak as the cheap baseline and compare the frozen thresholds and learned alarm on a larger independent return stream. Preserve first-token and unedited controls.
+Check for additional evidence beyond strong protected short prompts on the same F558 histories, controlling for Age4 alone.
 
 Open work in `/tmp/recsa-1230`
 
-[F577](llm-fundamentals/00577-recsa-damped/README.md) · [F583](llm-fundamentals/00583-recsa-paircost/README.md)
+[F583](llm-fundamentals/00583-recsa-paircost/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
