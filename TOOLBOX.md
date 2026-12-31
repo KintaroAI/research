@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F500] replaced two blank lines by single line breaks. Dense shifted toward the matching name on all 64 short pairs and solved five. LLTT solved one. No reader reached 16 and no distant answers were scored.
 
-[F499] will swap eight-way search into F496 DenseLong. Factor absolute rotation and the multiplicity of unopened groups, keeping a separately adapted reference.
+[F499] kept the dense rotary positions through pooling. Adding group mass then saved .03373 bits. Under local ranks it cost 2.43979 bits. Matching 78 dense wins still exchanged 13 stories each way.
 
 [F495] stopped before comparing distant names. All five readers got 46–58 of 64 pairs with a nearby name and none across a short book. Blank lines also marked document boundaries in training.
 

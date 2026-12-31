@@ -62,23 +62,6 @@
     ]
   },
   {
-    "id": "recsa-swap",
-    "track": "integration",
-    "title": "Can original dense positions and correcting summary weights rescue RecSA as a direct replacement?",
-    "hypothesis": "Swap eight-way search into F496 DenseLong. Factor absolute rotation and the multiplicity of unopened groups, keeping a separately adapted reference.",
-    "test": "Freeze DenseLong and apply eight-way search with both position conventions and two weighting rules.",
-    "prerequisite": "Reproduce F496 Dense prices and F431 controls. Check F415 equivalence, coverage and causality.",
-    "stop": "Gain .05 over Rank and keep 90% of its name wins. Measure dense parity separately.",
-    "cost": "Six frozen tree arms, 16 ordinary windows, 128 name pairs and dense reference. No fitting.",
-    "evidence": [
-      "F415",
-      "F420",
-      "F431",
-      "F435",
-      "F496"
-    ]
-  },
-  {
     "id": "recsa-onehead",
     "track": "integration",
     "title": "Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality?",

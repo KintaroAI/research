@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 506 experiments listed. [F00503](00503-recsa-position/README.md). Changing only the dense rotary table recovered at most 7.30% of the loss increase at 16K. All four variants missed interrupted names.
+**State (2026-12-30)** · 506 experiments listed. [F00499](00499-recsa-swap/README.md). AbsoluteCount saved 1.06987 bits over Rank at 4K, kept 36/41 Rank wins and 65/78 Dense wins. It tied the Dense count but cost .04433 bits more per subword.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -673,7 +673,7 @@ pip install torch numpy
 | [00496-subword-replay](./00496-subword-replay/) | Prediction ranking missed | One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives. |
 | [00497-subword-edgefill](./00497-subword-edgefill/) | Negative. Repetition changed which details survived | No frozen three-passage arrangement passed both gates. Repeating a passage favored its own repeats at a cost elsewhere. The new open shard confirmed the tradeoff. |
 | [00498-subword-fidelity](./00498-subword-fidelity/) | Imitation passed, prediction missed | F498 on 262,144 targets confirmed an imitation advantage of three pairs [3, 3]. Validation loss using 16 other rows ranked all ten pairs correctly on actual cost. All five replacements met the practical margins. |
-| [00499-recsa-swap](./00499-recsa-swap/) | Planned | Can original dense positions and correcting summary weights rescue RecSA as a direct replacement? |
+| [00499-recsa-swap](./00499-recsa-swap/) | Improved by count, missed on the same stories | In frozen DenseLong the eight-way tree rose from 41 to 78 pairs with original rotary positions and group size. It kept 65 of the same 78 dense pairs. Ordinary costs missed parity. |
 | [00500-recsa-linebreak](./00500-recsa-linebreak/) | Short control failed again | Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test. |
 | [00501-subword-edgepractice](./00501-subword-edgepractice/) | Planned | One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates. |
 | [00502-subword-namecheck](./00502-subword-namecheck/) | Planned | Does the ordinary imitation ranking predict which attention policy retains the same dense name wins? |

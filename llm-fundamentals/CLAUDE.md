@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00503 · Changing only the dense rotary table recovered at most 7.30% of the loss increase at 16K. All four variants missed interrupted names. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00499 · AbsoluteCount saved 1.06987 bits over Rank at 4K, kept 36/41 Rank wins and 65/78 Dense wins. It tied the Dense count but cost .04433 bits more per subword. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -792,6 +792,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F492](00492-recsa-tail/README.md) Score identical suffixes at every length, including short resets. Replace earlier content at the same shape to detect remote influence.
 
 [F503](00503-recsa-position/README.md) Use short resets and frequency changes as controls before interpreting dense failures after extending the input.
+
+[F499](00499-recsa-swap/README.md) Rotate keys at the original positions before averaging. Count the represented words in the final mixture and test the interaction with position handling. Count exact overlaps.
 
 ## Build & Test Commands
 
