@@ -49,22 +49,6 @@
     ]
   },
   {
-    "id": "recsa-stream",
-    "track": "integration",
-    "title": "Can a learned mixture improve forecasts on a changing bank at a comparable measured cost?",
-    "hypothesis": "Test whether learning to weight earlier records helps in a growing bank. Measure exact reuse against the original and the approximate single pass.",
-    "test": "Replay F460 Cap and compare frozen learned weights against Soft at the same read budget. Time one-pass and original pricing.",
-    "prerequisite": "Reproduce F460 choices and prices, test causal one-pass scoring and protect hidden targets.",
-    "stop": "Require the matched reader to beat Soft by .001 balanced bits with a positive lower bound, keep missing cost below .005 including the upper bound, and take at most 110% of its median paired time. Test pricing speed separately.",
-    "cost": "One frozen F460 replay, interleaved timings on isolated GPU1 and CPU audit. No training.",
-    "evidence": [
-      "F401",
-      "F460",
-      "F524",
-      "F527"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

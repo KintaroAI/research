@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F532](llm-fundamentals/00532-recsa-follow/README.md) · Following the best matches by time or word overlap did not beat a wide tree. Event reached 312/384 groups but selected 150 versus 156 using the question directly.
+[F531](llm-fundamentals/00531-recsa-stream/README.md) · The learned reader beat Soft by .002242 balanced bits on a growing bank, at 1.41% extra time. Sharing exact computations saved 14.12%. A single pass changed 29 decisions.
 
-Keep a direct query control and match posting cost. Test association on separated pieces of evidence and improve the final selector before adding more proposals.
+Test 413-position pricing with the learned weights. Measure per-question drift and harm against exact 730-position pricing. Include a path that can skip evidence pricing when local evidence suffices.
 
 Open work in `/tmp/recsa-1230`
 
-[F531](llm-fundamentals/00531-recsa-stream/README.md) · [F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md)
-[F536](llm-fundamentals/00536-recsa-reciprocal/README.md)
+[F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F536](llm-fundamentals/00536-recsa-reciprocal/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

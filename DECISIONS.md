@@ -2217,3 +2217,8 @@ trained two identical scorers. Predicting the source favored 1,240 correct passa
 
 **30 December 2026.** [F527](llm-fundamentals/00527-recsa-assignment/README.md)
 showed that a preferred record can stay the same while its appropriate weight varies. Keep constant and exchanged-weight controls. Use the 43-parameter linear rule as a cheap three-forecast baseline. Its two-forecast retention was inconclusive.
+
+## Check causal prefix reuse at the deployed precision
+
+**30 December 2026.** [F531](llm-fundamentals/00531-recsa-stream/README.md)
+showed that different input lengths change BF16 projection rounding even before attention. Sharing only exact operations cut time by 14.12%. Measure drift and changed decisions on the faster approximate path.

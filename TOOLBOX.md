@@ -2760,7 +2760,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F531] will test whether learning to weight earlier records helps in a growing bank. Measure exact reuse against the original and the approximate single pass.
+[F531] replayed growing banks with a frozen reader. Learned passage weights beat Soft by .002242 balanced bits at 1.41% extra time. Sharing matching prefix computations cut total time by 14.12%. A more aggressive pass changed 29 of 3,840 decisions.
 
 [F527] held the preferred passage fixed. Trust learned for each question saved .002572 balanced bits per subword over fitted constants with two old passages and .002299 with one. A 43-parameter linear score retained 96.86% of the larger scorer’s savings with both passages.
 

@@ -145,3 +145,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F533](llm-fundamentals/00533-recsa-branchread/README.md) · F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5.
 
 * [F532](llm-fundamentals/00532-recsa-follow/README.md) · Following the best matches by time or word overlap did not beat a wide tree. Event reached 312/384 groups but selected 150 versus 156 using the question directly.
+
+* [F531](llm-fundamentals/00531-recsa-stream/README.md) · The learned reader beat Soft by .002242 balanced bits on a growing bank, at 1.41% extra time. Sharing exact computations saved 14.12%. A single pass changed 29 decisions.

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 537 experiments listed. [F00532](00532-recsa-follow/README.md). Following event words reached 312/384 correct groups and selected 150. Asking the original question directly selected 156, wide search 151 and extra random leaves 153 at 280 vector scores.
+**State (2026-12-30)** · 537 experiments listed. [F00531](00531-recsa-stream/README.md). On a growing bank, learned weighting beat Soft by .002242 balanced bits per subword at 1.41% extra time. Sharing matching prefix computations cut end-to-end time by 14.12%. The original single-pass shortcut changed 29 of 3,840 decisions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -705,7 +705,7 @@ pip install torch numpy
 | [00528-recsa-openings](./00528-recsa-openings/) | Reader passed, later retrieval missed | The stored score raised reader wins by 14, all on early introductions. Later hits fell by two, and retrieval missed its registered floor. |
 | [00529-recsa-branch](./00529-recsa-branch/) | Residual passed, weighting missed | Changing only parent messages raised shortlist hits from 199 to 240 and first choices from 126 to 143 at essentially the same search cost. |
 | [00530-recsa-decoy](./00530-recsa-decoy/) | Misleading duplicate check passed | Changing only a copied name made Learned lose 76 correct pairs. A stronger local match blocked all direct copies, cutting this loss to three while giving up four of 82 distant wins. |
-| [00531-recsa-stream](./00531-recsa-stream/) | Planned | Can a learned mixture improve forecasts on a changing bank at a comparable measured cost? |
+| [00531-recsa-stream](./00531-recsa-stream/) | Forecast, practical transfer and exact pricing passed | The learned reader beat Soft by .002242 balanced bits on a growing bank, at 1.41% extra time. Sharing exact computations saved 14.12%. A single pass changed 29 decisions. |
 | [00532-recsa-follow](./00532-recsa-follow/) | No advantage from following the first match | Following the best matches by time or word overlap did not beat a wide tree. Event reached 312/384 groups but selected 150 versus 156 using the question directly. |
 | [00533-recsa-branchread](./00533-recsa-branchread/) | Shortlist passed, first hits and answers failed | F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5. |
 | [00534-recsa-words](./00534-recsa-words/) | Planned | Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm? |

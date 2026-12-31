@@ -854,3 +854,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F533](00533-recsa-branchread/README.md) Test learned summaries on matched introduction positions and carry the actual read through both edits. Distinguish reach, selection and use.
 
 [F532](00532-recsa-follow/README.md) Spend half on a content tree and use the remaining scores for event-word postings or neighbors. Compare with direct and displaced lookups.
+
+[F531](00531-recsa-stream/README.md) Time retrieval, pricing and the actual selected forecasts together. Require matching original costs before calling shared prefix evaluation exact. Track approximate timing and changed choices separately.
