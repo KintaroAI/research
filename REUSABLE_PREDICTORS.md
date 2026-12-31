@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F523](llm-fundamentals/00523-recsa-minedread/README.md) · Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F520](llm-fundamentals/00520-recsa-mining/README.md) · Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty.
 

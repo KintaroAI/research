@@ -1,0 +1,69 @@
+{
+  "id": "recsa-minedread",
+  "plan": "llm-fundamentals/tasks/00511-recsa-minedread.md",
+  "plan_sha256": "902e0bb1bd244b72f470f62a9a59dc8c0c4628135b31d16ef2766d37101815ec",
+  "setup": "Compare three frozen locators on the same interrupted and intact stories with one F516 read each.",
+  "claim": "Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Pin locators, frozen reader, prompts and prior outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "visibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Verify identical masked inputs across edits and remove hidden suffixes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Check Base addresses, eligibility and costs plus F520 first proposals on Gap."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Reproduce archived Base answer scores and first choices on both placements and searches."
+    },
+    {
+      "metric": "errors",
+      "group": "fallback",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify local fallback, virtual placement and future masking."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "arithmetic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check strict ties, intersection, oracle overlap, new and lost wins."
+    },
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check safety, work, paired thresholds and uncertainty."
+    }
+  ]
+}
