@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 490 experiments listed. [F00488](00488-subword-pairread/README.md). At 524,288 records Pair Selective saved .02691 bits per subword against .02687 Full and .01834 single-tag reranking. Selective reduced absent harm from 1,192 to 7 of 1,536 but kept only 76% of Pair Soft gain.
+**State (2026-12-30)** · 490 experiments listed. [F00461](00461-recsa-address/README.md). Training one head to favor the matching location gave 168 of 256 openings and 34 of 128 interrupted pairs at 4K. A displaced label gave 47 and 13. Intact recall fell to 44 versus 69 at the start.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -635,7 +635,7 @@ pip install torch numpy
 | [00458-recsa-latency](./00458-recsa-latency/) | Both timing modes passed | At 262,144 a fixed CUDA graph added known tokens in .349 ms for the tree versus 1.719 dense. Python dispatch gave 1.19 times throughput. Tree KV cost 1.71 times dense. |
 | [00459-recsa-ordinary](./00459-recsa-ordinary/) | All missed ordinary cost | On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token. |
 | [00460-subword-pageclose](./00460-subword-pageclose/) | Half inconclusive, Cap negative | Closing a half page lifted selections from 39 to 75 of 238. Earlier losses cancelled the forecast gain overall. Cap matched eager retrieval at full size with 29.8% fewer projections and kept 93.17% of static savings. |
-| [00461-recsa-address](./00461-recsa-address/) | Planned | Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language? |
+| [00461-recsa-address](./00461-recsa-address/) | Access learned, recovery missed | 4K interrupted wins rose from seven to 34 versus 13 for displaced labels. Training the whole reader lost 25 intact wins and added .08493 bits on ordinary 4K targets against the start. |
 | [00462-recsa-limit](./00462-recsa-limit/) | Primary and top choice missed | A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language. |
 | [00463-subword-envelope](./00463-subword-envelope/) | 28-byte packet passed | JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes. |
 | [00464-recsa-compact](./00464-recsa-compact/) | Fidelity and size passed, routing failed | Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths. |

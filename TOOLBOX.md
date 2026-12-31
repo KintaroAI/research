@@ -1890,7 +1890,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F462] bounded extra loss to .04 bits on every word. Actual interrupted names gained 2.067 bits at 4K. Top-ten hits rose from 216 to 360 but top-one stayed at 40/768, with 92 strict paired wins.
 
-[F461] will give one attention head an auxiliary loss on the ancestor path during training and remove the hint at inference.
+[F461] trained a head to choose the earlier address while the whole reader learned. It opened 168 of 256 interrupted cues, against 47 with a displaced address and 43 without auxiliary training. Paired wins were 34, 13 and seven.
 
 [F459] found a hidden cost of .18380 bits per ordinary subword for Relative. Typed kept 169/179 interrupted wins at 4K by count and protected non-name probabilities. Eligible positions still cost .61756 bits each.
 

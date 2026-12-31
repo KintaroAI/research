@@ -167,3 +167,5 @@ includes stable IDs with trainable embeddings.
 * [F478](llm-fundamentals/00478-subword-lexbank/README.md) · Keeping the learned first and voting by literal overlap on the second improved 819 to 956. Retrieving by rare terms first and using keys second found 988.
 
 * [F488](llm-fundamentals/00488-subword-pairread/README.md) · The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7.
+
+* [F461](llm-fundamentals/00461-recsa-address/README.md) · 4K interrupted wins rose from seven to 34 versus 13 for displaced labels. Training the whole reader lost 25 intact wins and added .08493 bits on ordinary 4K targets against the start.

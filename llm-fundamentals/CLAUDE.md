@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00488 · At 524,288 records Pair Selective saved .02691 bits per subword against .02687 Full and .01834 single-tag reranking. Selective reduced absent harm from 1,192 to 7 of 1,536 but kept only 76% of Pair Soft gain. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00461 · Training one head to favor the matching location gave 168 of 256 openings and 34 of 128 interrupted pairs at 4K. A displaced label gave 47 and 13. Intact recall fell to 44 versus 69 at the start. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -758,6 +758,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F478](00478-subword-lexbank/README.md) Test both orders of literal and learned search. Compare final prediction and the displaced correct answers alongside case counts, memory and lookup work.
 
 [F488](00488-subword-pairread/README.md) Price all eight passages on visible IDs. Compare access with selection and permission separately. Report small negative effects as well as their size and long-tail gains.
+
+[F461](00461-recsa-address/README.md) Add an auxiliary address objective to one head at the three branch resolutions. Remove every hint before evaluation.
 
 ## Build & Test Commands
 

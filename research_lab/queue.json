@@ -93,21 +93,6 @@
     ]
   },
   {
-    "id": "recsa-address",
-    "track": "integration",
-    "title": "Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?",
-    "hypothesis": "Give one attention head an auxiliary loss on the ancestor path during training and remove the hint at inference.",
-    "test": "Repeat the matched F446 interrupted training stream with address supervision in the last reader layer.",
-    "prerequisite": "Match F446, both shifted address labels, intervention isolation and auxiliary gradients.",
-    "stop": "Gain 32 openings and 10 paired wins against both controls, reach 32 interrupted pairs and preserve 90% of both skills.",
-    "cost": "Two 32,768-step tree continuations on GPU 0 after F454.",
-    "evidence": [
-      "F438",
-      "F446",
-      "F454"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

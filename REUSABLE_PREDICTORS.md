@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F488](llm-fundamentals/00488-subword-pairread/README.md) · The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7.
+[F461](llm-fundamentals/00461-recsa-address/README.md) · 4K interrupted wins rose from seven to 34 versus 13 for displaced labels. Training the whole reader lost 25 intact wins and added .08493 bits on ordinary 4K targets against the start.
 
-Compare the F483 silent and recalibrated variants separately at 524,288. Use a fixed accepted-record floor and measure how many bits are lost on the low-permission group.
+F485 tests one protected reader and F489 sends a single address to a different reader. F473 checks sampled decoding time.
 
 Open work in `/tmp/recsa-1230`
 
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md)
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F486](llm-fundamentals/00486-subword-delayread/README.md) · [F487](llm-fundamentals/00487-subword-edgelevel/README.md)
-[F489](llm-fundamentals/00489-recsa-relay/README.md)
+[F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md)
+[F486](llm-fundamentals/00486-subword-delayread/README.md) · [F487](llm-fundamentals/00487-subword-edgelevel/README.md) · [F489](llm-fundamentals/00489-recsa-relay/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
