@@ -1,0 +1,53 @@
+{
+  "id": "recsa-follow",
+  "plan": "llm-fundamentals/tasks/00520-recsa-follow.md",
+  "plan_sha256": "427f09bcbf0484abdcc80141923b6013add4809f4293a1171ea1402f62089295",
+  "setup": "F528's matched introductions. Use the same initial beam and give each method 280 real scores. Compare time and word links to independent retrieval.",
+  "claim": "Can a first match guide the next lookup better than the same budget spent on the original question?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require F528 and F441 data, code and setup hashes."
+    },
+    {
+      "metric": "errors",
+      "group": "banks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Masking and positions agree. Test both name edits."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "beam",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce original F528 beam with eight candidates and full-bank first choice."
+    },
+    {
+      "metric": "errors",
+      "group": "planted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Synthetic link, damage, posting costs and edge controls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Counts and paired thresholds."
+    }
+  ]
+}

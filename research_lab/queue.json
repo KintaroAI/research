@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-follow",
+    "track": "integration",
+    "title": "Can a first match guide the next lookup better than the same budget spent on the original question?",
+    "hypothesis": "Test whether the distinctive words or time neighbors of a match guide a second lookup better than direct search.",
+    "test": "F528's matched introductions. Use the same initial beam and give each method 280 real scores. Compare time and word links to independent retrieval.",
+    "prerequisite": "Reproduce F528 controls and check planted words, damage and budget accounting.",
+    "stop": "Stop if reference choices or causal controls fail. Require 12 net extra hits with positive bounds against every planned control.",
+    "cost": "CPU access and independent replay, no new training.",
+    "evidence": [
+      "F519",
+      "F526",
+      "F528"
+    ]
+  },
+  {
     "id": "recsa-stream",
     "track": "integration",
     "title": "Can a learned mixture improve forecasts on a changing bank at a comparable measured cost?",

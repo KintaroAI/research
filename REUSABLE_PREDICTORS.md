@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F532](llm-fundamentals/00532-recsa-follow/README.md) · Can a first match guide the next lookup better than the same budget spent on the original question?
+
 [F531](llm-fundamentals/00531-recsa-stream/README.md) · Can a learned mixture improve forecasts on a changing bank at a comparable measured cost?
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
