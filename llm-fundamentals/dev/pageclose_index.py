@@ -102,11 +102,26 @@ def measure(text,key,v,ids,verify):
                 eq(ledger[name],work,strict=True)
             print('Built',name,'round',turn+1,flush=True)
         timings.append(row)
-    for k in panel.STOPS:
-        a,b = ('Half','Pages') if k in (52,64) else ('Cap','Catch')
-        for label,values in frames[k,a].items():
-            eq(values,frames[k,b][label],strict=True)
-        if k==64:
-            for label,values in frames[k,'Cap'].items():
-                eq(values,frames[k,'Catch'][label],strict=True)
+    check_views(frames)
     return frames,ledger,timings
+
+
+def same(wave):
+    # A four-chunk remainder is split only by Catch. At 60 this follows
+    # a closed half-page, so neither pair is required to coincide globally.
+    pairs = []
+    if wave in (52,64):
+        pairs.append(('Half','Pages'))
+    if wave in (56,64):
+        pairs.append(('Cap','Catch'))
+    return pairs
+
+
+def check_views(frames):
+    for k in panel.STOPS:
+        for a,b in same(k):
+            for label,values in frames[k,a].items():
+                eq(values,frames[k,b][label],strict=True)
+        if k in (52,60):
+            count = (k-4)*panel.BLOCK//3
+            eq(frames[k,'Cap']['order'][:count],frames[k,'Catch']['order'][:count],strict=True)

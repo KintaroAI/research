@@ -35,6 +35,23 @@ class Controls(unittest.TestCase):
             rows.append(state.ids[:12288//3].copy())
         self.assertFalse(np.array_equal(*rows))
 
+    def test_views(self):
+        rows = {(wave,k):dict(order=np.arange(wave*384).reshape(-1,3))
+                for wave in p.STOPS for k in p.ARMS}
+        # The last four chunks are globally regrouped only in Catch.
+        for wave in (52,60):
+            start = (wave-4)*128
+            rows[wave,'Catch']['order'][start:] = rows[wave,'Catch']['order'][start:][::-1]
+        index.check_views(rows)
+        self.assertEqual(index.same(60),[])
+        for wave in (52,56,60,64):
+            key = 'Half' if wave==52 else 'Cap'
+            value = rows[wave,key]['order']
+            value[0,0] += 1
+            with self.assertRaises(AssertionError):
+                index.check_views(rows)
+            value[0,0] -= 1
+
     def test_local(self):
         def row():
             return dict(coverage=[.05,.01],delta=[.001,.0003],relative=[0,0],missing=[0,0])

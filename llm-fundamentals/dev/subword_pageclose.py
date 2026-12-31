@@ -98,6 +98,7 @@ def qualify(out,cfg,source,fixed,args):
     from test_subword_pageclose import Controls
     test = Controls()
     test.test_prefix()
+    test.test_views()
     test.test_local()
     test.test_copies()
     paths,_,_,models,previous,_ = args
@@ -116,12 +117,6 @@ def key_packet(model,text,q,ids):
     a,b = reader.encode(model,text[:,:64]),reader.encode(model,text[:,64:])
     v = reader.encode(model,q[ids])
     return dict(earlier=a,anchor=b,key=reader.index.combine(b,a),v=panel.restore(v,ids,len(q)))
-
-
-def same(wave):
-    if wave==64:
-        return [('Pages','Half'),('Cap','Catch')]
-    return [('Pages','Half')] if wave==52 else [('Cap','Catch')] if wave==56 else []
 
 
 def score(data,models,bank,rule,verify,save):
@@ -168,7 +163,7 @@ def score(data,models,bank,rule,verify,save):
             rows[label+'-reached'] = (r['visited']==y[:,None]).any(1)
             rows[label+'-accepted'] = r['accepted']
             rows[label+'-slots'] = (r['visited']>=(k-4)*panel.BLOCK).sum(1)
-        for a,b in same(k):
+        for a,b in index.same(k):
             for key,value in frames[k,a].items():
                 eq(value,frames[k,b][key],strict=True)
             for field in ('-full','-mix'):
