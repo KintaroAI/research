@@ -25,7 +25,7 @@ class Return:
     def __init__(self,reader,rows):
         self.reader=reader
         self.rows=rows
-        self.choices={"forward":torch.tensor([[reader.ids[v] for v in r["names"]] for r in rows],device="cuda")}
+        self.choices={"forward":torch.tensor([[reader.single(v) for v in r["names"]] for r in rows],device="cuda")}
         self.compact=Compact(Interface(reader))
         self.tail=self.embed([question(r["query"],False)+END for r in rows])
 
