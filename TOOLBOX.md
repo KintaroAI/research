@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F526] will test one reusable score per earlier passage on both fixed shortlists and the full bank.
 
-[F525] will learn a caller from earlier text and test it against calibrated name probability under the same retrieval limits.
+[F525] trained a 32-token caller that kept 82/88 interrupted answers and all 31 full-vocabulary pairs at 14.13% ordinary calls. Against calibrated name mass the gain was 14 [6, 22].
 
 [F523] will check whether F520 mining improves the frozen F516 reader on 384 stories under both placements, against Base and matched Random.
 

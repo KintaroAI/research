@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00524 · Utility trained on continuation likelihood saved .024317 bits per subword with the source and .004647 without. Training the same scorer to identify the source saved .021660 and .002873. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00525 · The 32-token caller retained 82/88 interrupted wins and all 31 both-first wins at 14.13% ordinary calls. Calibrated name mass kept 68 and 27. Displacing calls within the edited panel still kept 82 and 27. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

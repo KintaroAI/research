@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 528 experiments listed. [F00524](00524-recsa-utility/README.md). Utility trained on continuation likelihood saved .024317 bits per subword with the source and .004647 without. Training the same scorer to identify the source saved .021660 and .002873.
+**State (2026-12-30)** · 528 experiments listed. [F00525](00525-recsa-call/README.md). The 32-token caller retained 82/88 interrupted wins and all 31 both-first wins at 14.13% ordinary calls. Calibrated name mass kept 68 and 27. Displacing calls within the edited panel still kept 82 and 27.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -699,7 +699,7 @@ pip install torch numpy
 | [00522-recsa-rerank](./00522-recsa-rerank/) | Reranking gain survived displaced queries | Hard Group reached 150/384 versus 126 originally and 148 when the correction received a different question. |
 | [00523-recsa-minedread](./00523-recsa-minedread/) | Planned | Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs? |
 | [00524-recsa-utility](./00524-recsa-utility/) | Prediction and objective passed | Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse. |
-| [00525-recsa-call](./00525-recsa-call/) | Planned | Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit? |
+| [00525-recsa-call](./00525-recsa-call/) | Learned call passed | The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27. |
 | [00526-recsa-keyprior](./00526-recsa-keyprior/) | Planned | Can a correction independent of the question retain at least four fifths of F522’s net tree gain by count? |
 | [00527-recsa-assignment](./00527-recsa-assignment/) | Planned | Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain? |
 

@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F527](llm-fundamentals/00527-recsa-assignment/README.md) · Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F524](llm-fundamentals/00524-recsa-utility/README.md) · Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse.
+[F525](llm-fundamentals/00525-recsa-call/README.md) · The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27.
 
-Separate the gain from a larger prior on old text from assigning weights to the right questions. Check one and two memory reads against the same Recent view.
+Stress the caller with a remote lookalike contradicting a recent clue. Compare to refusing when the same pattern already occurs in recent memory.
 
 Open work in `/tmp/recsa-1230`
 
-[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F525](llm-fundamentals/00525-recsa-call/README.md) · [F526](llm-fundamentals/00526-recsa-keyprior/README.md)
+[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F526](llm-fundamentals/00526-recsa-keyprior/README.md) · [F527](llm-fundamentals/00527-recsa-assignment/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
