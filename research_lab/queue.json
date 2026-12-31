@@ -1,20 +1,5 @@
 [
   {
-    "id": "memory-covariance",
-    "track": "exploration",
-    "title": "Discover keys from coincident records",
-    "hypothesis": "Two changing words in a sentence may separate by their correlation with a second event.",
-    "test": "Compare paired and shuffled events with a lexical counting rule and new words. Score routing and frozen reader separately.",
-    "prerequisite": "Check controlled losses, actual reader inputs, seed pairing and no answer supervision.",
-    "stop": "No gain from preserving co-occurrence means the proposed credit assignment is unsupported.",
-    "cost": "Six small selector fits and frozen evaluation",
-    "evidence": [
-      "S33",
-      "F593",
-      "F594"
-    ]
-  },
-  {
     "id": "memory-index",
     "track": "integration",
     "title": "Find a memory using a relationship and a bounded index",

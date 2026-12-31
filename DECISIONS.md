@@ -2326,3 +2326,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Compare stepwise recall against the same steps on the full record
 
 **31 December 2026.** [F595](llm-fundamentals/00595-memory-reuse/README.md) Match reasoning calls. Two owner queries on original English solved 273 groups. The gain over compressed inputs was uncertain. Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage.
+
+## Discriminate retrieval from the direction of a relationship
+
+**31 December 2026.** [F596](llm-fundamentals/00596-memory-covariance/README.md) A counting rule also solved 87/128 original scenes. The mean pairing gain missed 10 points in both primary tests. Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal.

@@ -15,3 +15,7 @@ pilot fit run verify:
 	timeout 920 $(PYTHON) -Bu ../dev/memory_keys.py $@ "$(MODEL)" "$(OUT)" "$(DATA)"
 audit:
 	python3 -B ../dev/memory_covariance_audit.py "$(OUT)"
+
+.PHONY: rounding
+rounding:
+	$(PYTHON) -B ../dev/memory_rounding.py "$(MODEL)" "$(DATA)" "$(OUT)"

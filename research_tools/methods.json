@@ -3642,9 +3642,9 @@
     ],
     "inputs": "Two independently written records and one later question in one context. Hold out both actor and object pairs.",
     "outputs": "Paired first-token preferences, full-vocabulary first-token hits and complete eight-answer scenes split by order.",
-    "evidence": "F590 Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. F591 Both adapters solved 0/128 complete scenes after 1,024 updates. F592 A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. F593 The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. F594 Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. F595 A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364.",
+    "evidence": "F590 Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. F591 Both adapters solved 0/128 complete scenes after 1,024 updates. F592 A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. F593 The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. F594 Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. F595 A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. F596 Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles.",
     "limits": "Binary assignments with supplied records can be solved by matching positions when orders agree. Keep the opposite order separate.",
-    "next": "Test whether co-occurring words can teach an address without any word targets. Compare shuffled adjacency, a counting rule and entirely new vocabulary.",
+    "next": "Try online insertion and lookup under changing word order and repeated keys. Compare discrete and projected binding keys with a direct clause rule.",
     "related": {
       "reading-compressed-history-for-prediction": "Test early changes through the interface.",
       "testing-who-did-what-to-whom": "Reverse the binding between actors and objects."
@@ -3655,7 +3655,8 @@
       "F592": "The translation targets specify roles and words. The 37 positions equal compact text in length.",
       "F593": "Neither alignment nor the product key transferred across all wording changes.",
       "F594": "The positive control supplies the desired words and uses a fixed reader scaffold. Only one fit per objective.",
-      "F595": "Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage."
+      "F595": "Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage.",
+      "F596": "Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal."
     },
     "code": [
       "llm-fundamentals/dev/memory_fetch.py",
@@ -3685,7 +3686,12 @@
       "llm-fundamentals/dev/memory_color_probe.py",
       "llm-fundamentals/dev/memory_matched.py",
       "llm-fundamentals/dev/memory_failure.py",
-      "llm-fundamentals/dev/memory_city_browser.py"
+      "llm-fundamentals/dev/memory_city_browser.py",
+      "llm-fundamentals/dev/memory_covariance.py",
+      "llm-fundamentals/dev/memory_address.py",
+      "llm-fundamentals/dev/memory_keys.py",
+      "llm-fundamentals/dev/memory_covariance_audit.py",
+      "llm-fundamentals/dev/memory_rounding.py"
     ]
   }
 }

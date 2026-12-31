@@ -58,3 +58,7 @@ Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels a
 ### [F595](llm-fundamentals/00595-memory-reuse/README.md) · Reuse a saved conclusion after new evidence
 
 A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage. Match reasoning calls. Two owner queries on original English solved 273 groups. The gain over compressed inputs was uncertain.
+
+### [F596](llm-fundamentals/00596-memory-covariance/README.md) · Discover a shared key from neighboring records
+
+Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal. A counting rule also solved 87/128 original scenes. The mean pairing gain missed 10 points in both primary tests.

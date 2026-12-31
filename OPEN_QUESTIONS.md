@@ -1334,3 +1334,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can two events teach a useful shared key by co-occurrence?
 
 **31 December 2026.** [F595](llm-fundamentals/00595-memory-reuse/README.md) Test whether co-occurring words can teach an address without any word targets. Compare shuffled adjacency, a counting rule and entirely new vocabulary.
+
+## Which of the local keys survives a growing versioned archive?
+
+**31 December 2026.** [F596](llm-fundamentals/00596-memory-covariance/README.md) Try online insertion and lookup under changing word order and repeated keys. Compare discrete and projected binding keys with a direct clause rule.

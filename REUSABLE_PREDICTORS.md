@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F595](llm-fundamentals/00595-memory-reuse/README.md)
-A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F596](llm-fundamentals/00596-memory-covariance/README.md)
+Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal.
 
-**Next** Test whether co-occurring words can teach an address without any word targets. Compare shuffled adjacency, a counting rule and entirely new vocabulary.
-F596 has a plan and a pilot for the address study. Start with the planned three paired and three shuffled fits. Keep the closed exam sealed.
+**Next** Try online insertion and lookup under changing word order and repeated keys. Compare discrete and projected binding keys with a direct clause rule.
+F597 has a qualified 3090 pilot. Next run both ordered histories in addresses-1231. Keep the closed exam sealed.
 
 ## Previous retrieval study
 
