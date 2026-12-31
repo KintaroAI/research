@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 491 experiments listed. [F00461](00461-recsa-address/README.md). Training one head to favor the matching location gave 168 of 256 openings and 34 of 128 interrupted pairs at 4K. A displaced label gave 47 and 13. Intact recall fell to 44 versus 69 at the start.
+**State (2026-12-30)** · 491 experiments listed. [F00486](00486-subword-delayread/README.md). Correct addresses saved 0.206 and 0.207 bits per subword after 96 hidden subwords in two fresh panels. Retrieval with a soft weight saved 0.059 and 0.057. Selective saved 0.009 in both, harming 49 missing cases versus 5,327.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -660,7 +660,7 @@ pip install torch numpy
 | [00483-subword-silence](./00483-subword-silence/) | Transfer narrowly missed, assignment passed | The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain. |
 | [00484-subword-edgepack](./00484-subword-edgepack/) | Four-bit child messages passed | Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits. |
 | [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |
-| [00486-subword-delayread](./00486-subword-delayread/) | Planned | Does the reader still choose and use a memory after words are missing between the source and observation? |
+| [00486-subword-delayread](./00486-subword-delayread/) | Delayed benefit replicated, strict use fell sharply | With 96 hidden subwords, the true record won 2,328 of 3,150 times offered. Selective used 298 of those wins. Supplying it still saved 0.206 and 0.207 bits per subword. |
 | [00487-subword-edgelevel](./00487-subword-edgelevel/) | Planned | A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels. |
 | [00488-subword-pairread](./00488-subword-pairread/) | Prediction preserved, permission failed | The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7. |
 | [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |

@@ -47,23 +47,6 @@
     ]
   },
   {
-    "id": "subword-delayread",
-    "track": "integration",
-    "title": "Does the reader still choose and use a memory after words are missing between the source and observation?",
-    "hypothesis": "Test both frozen reading rules after 0, 32 and 96 hidden subwords, with a forced candidate and a supplied-address intervention.",
-    "test": "Use Rare8, G5 and frozen reading policies on the same source across three gaps. Compare two independent sets of four separately mixed banks.",
-    "prerequisite": "Reproduce F476 and F483. Verify both fresh panels, prior exclusions, causal scoring and gap-zero controls.",
-    "stop": "Retain positive prediction utility at distance, assess choice loss and separate access from supplied-address gains on two panels.",
-    "cost": "GPU1 frozen Bookends and Rare8. Separate CPU checks against open shards and training stream.",
-    "evidence": [
-      "F425",
-      "F437",
-      "F471",
-      "F476",
-      "F483"
-    ]
-  },
-  {
     "id": "recsa-onehead",
     "track": "integration",
     "title": "Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality?",

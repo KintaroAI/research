@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00461 · Training one head to favor the matching location gave 168 of 256 openings and 34 of 128 interrupted pairs at 4K. A displaced label gave 47 and 13. Intact recall fell to 44 versus 69 at the start. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00486 · Correct addresses saved 0.206 and 0.207 bits per subword after 96 hidden subwords in two fresh panels. Retrieval with a soft weight saved 0.059 and 0.057. Selective saved 0.009 in both, harming 49 missing cases versus 5,327. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -760,6 +760,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F488](00488-subword-pairread/README.md) Price all eight passages on visible IDs. Compare access with selection and permission separately. Report small negative effects as well as their size and long-tail gains.
 
 [F461](00461-recsa-address/README.md) Add an auxiliary address objective to one head at the three branch resolutions. Remove every hint before evaluation.
+
+[F486](00486-subword-delayread/README.md) Vary the interruption on the same stories. Force the right candidate onto the list and supply its address separately to distinguish ranking, choice and permission to use it.
 
 ## Build & Test Commands
 
