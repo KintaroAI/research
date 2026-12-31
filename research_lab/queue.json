@@ -60,21 +60,6 @@
     ]
   },
   {
-    "id": "memory-reuse",
-    "track": "main",
-    "title": "Test whether a derived summary supports a new question",
-    "hypothesis": "Reusable summaries can participate in a new composition.",
-    "test": "Reuse the same encoded conclusion with new evidence and two questions.",
-    "prerequisite": "Verify each required premise alone in the actual interface.",
-    "stop": "Stop if an unchanged answer wins a group.",
-    "cost": "One small transfer comparison",
-    "evidence": [
-      "F293",
-      "F323",
-      "F377"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

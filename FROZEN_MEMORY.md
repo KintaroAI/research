@@ -2,12 +2,36 @@
 
 **31 December 2026.** [Resume](REUSABLE_PREDICTORS.md#where-to-resume) · [Earlier retrieval study](RETRIEVAL_STUDY.md)
 
-Put two independent records into one context, then ask a new question.
-Start by checking the original reader and the representation. Keep
-correct addresses supplied until this works. A useful change in either
-record should change the answer. Hold out entire object and person
-pairs. Do not assume a smaller context saves storage or that selecting
-among two answers amounts to a general reasoning ability.
+[Inspect 25 conditions and change a fact](/home/user/data/research/2026-12-31-frozen/index.html)
+· [Follow a conclusion into a later event](/home/user/data/research/2026-12-31-frozen/cities.html)
+
+**A frozen reader can use a saved conclusion on these open tasks.**
+The largest gain came from deciding who had each object before the
+next observation arrived. Compression by itself has no established
+accuracy advantage. One explicit rule for matching colors remains
+stronger than asking the model to do the same operation.
+
+## What did we actually compress?
+
+* Two observations are recorded independently. Subsequent questions
+  use the same records. Only one Qwen2.5-3B-Instruct context is active
+  per example. Qwen weights never change. Training adjusts a small
+  writer or adapter, where indicated.
+* The first test changes the object in each colored box and then
+  changes who has each box. Ask about both objects. A scene requires
+  all eight correct answers. An unseen pair uses familiar words in
+  a combination excluded from training.
+* The later test saves two owner predictions. An observation then
+  places the owners in different cities. A group now needs 16 correct
+  answers. Each of 128 scenes has four order combinations. Supplying
+  the right owner vectors still leaves reader errors.
+* The tree writer in F591–F593 produces two 256-dimensional vectors
+  per record. The F594 word selector uses four 2,048-dimensional
+  vectors. F595 stores two object vectors and two predicted owner
+  vectors. These consume more storage than a few token IDs. The
+  prompt scaffold, fixed number of roles and correct addresses
+  in F590–F595 are significant prior knowledge. This stage cannot
+  establish general language understanding or search efficiency.
 
 ## Findings
 
@@ -30,3 +54,7 @@ The same vectors solved 26/128 scenes in reverse versus 94 with English. Changin
 ### [F594](llm-fundamentals/00594-memory-objective/README.md) · Compare three signals for choosing words
 
 Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. The positive control supplies the desired words and uses a fixed reader scaffold. Only one fit per objective. Keep substitution, order and reverse questions separate. Supervised lexical slots passed every paired lookup but only 24/128 reverse scenes.
+
+### [F595](llm-fundamentals/00595-memory-reuse/README.md) · Reuse a saved conclusion after new evidence
+
+A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage. Match reasoning calls. Two owner queries on original English solved 273 groups. The gain over compressed inputs was uncertain.

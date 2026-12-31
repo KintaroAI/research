@@ -2322,3 +2322,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Check what each slot selected before claiming discovery
 
 **31 December 2026.** [F594](llm-fundamentals/00594-memory-objective/README.md) Keep substitution, order and reverse questions separate. Supervised lexical slots passed every paired lookup but only 24/128 reverse scenes. The positive control supplies the desired words and uses a fixed reader scaffold. Only one fit per objective.
+
+## Compare stepwise recall against the same steps on the full record
+
+**31 December 2026.** [F595](llm-fundamentals/00595-memory-reuse/README.md) Match reasoning calls. Two owner queries on original English solved 273 groups. The gain over compressed inputs was uncertain. Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage.

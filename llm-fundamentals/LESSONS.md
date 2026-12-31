@@ -978,3 +978,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F593](00593-memory-transfer/README.md) Check both directions, then separately rephrase each source. Comparing both alignments solved all 246 pure reordering pairs after lexical mapping.
 
 [F594](00594-memory-objective/README.md) Keep substitution, order and reverse questions separate. Supervised lexical slots passed every paired lookup but only 24/128 reverse scenes.
+
+[F595](00595-memory-reuse/README.md) Match reasoning calls. Two owner queries on original English solved 273 groups. The gain over compressed inputs was uncertain.

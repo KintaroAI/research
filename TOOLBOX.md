@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Combining two memories in a frozen reader
 
+[F595] A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. Match reasoning calls. Two owner queries on original English solved 273 groups. The gain over compressed inputs was uncertain. Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage.
+
 [F594] Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. Keep substitution, order and reverse questions separate. Supervised lexical slots passed every paired lookup but only 24/128 reverse scenes. The positive control supplies the desired words and uses a fixed reader scaffold. Only one fit per objective.
 
 [F593] The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. Check both directions, then separately rephrase each source. Comparing both alignments solved all 246 pure reordering pairs after lexical mapping. Neither alignment nor the product key transferred across all wording changes.
@@ -5088,7 +5090,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1238 numbered reports**. The 693 recent records include replications,
+As of 2026-12-31 the toolbox links all **1239 numbered reports**. The 694 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5096,7 +5098,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 595 | [F22]–[F594] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 596 | [F22]–[F595] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6346,3 +6348,4 @@ Run `./research check` after editing.
 [F592]: llm-fundamentals/00592-memory-ground/README.md
 [F593]: llm-fundamentals/00593-memory-transfer/README.md
 [F594]: llm-fundamentals/00594-memory-objective/README.md
+[F595]: llm-fundamentals/00595-memory-reuse/README.md

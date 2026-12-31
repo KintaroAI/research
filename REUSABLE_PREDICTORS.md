@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F594](llm-fundamentals/00594-memory-objective/README.md)
-Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. The positive control supplies the desired words and uses a fixed reader scaffold. Only one fit per objective.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F595](llm-fundamentals/00595-memory-reuse/README.md)
+A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. Two intermediate calls, explicit roles and supplied records. No clear advantage over discrete storage.
 
-**Next** Store a conclusion before receiving a new observation. Ask where both objects are now and change each mapping separately.
-F595 has a plan and pilot under frozen-1231. Requalify the isolated color question, keeping both probes. Keep the closed exam sealed.
+**Next** Test whether co-occurring words can teach an address without any word targets. Compare shuffled adjacency, a counting rule and entirely new vocabulary.
+F596 has a plan and a pilot for the address study. Start with the planned three paired and three shuffled fits. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

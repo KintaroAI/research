@@ -1330,3 +1330,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Will a conclusion written before a later event survive reuse?
 
 **31 December 2026.** [F594](llm-fundamentals/00594-memory-objective/README.md) Store a conclusion before receiving a new observation. Ask where both objects are now and change each mapping separately.
+
+## Can two events teach a useful shared key by co-occurrence?
+
+**31 December 2026.** [F595](llm-fundamentals/00595-memory-reuse/README.md) Test whether co-occurring words can teach an address without any word targets. Compare shuffled adjacency, a counting rule and entirely new vocabulary.
