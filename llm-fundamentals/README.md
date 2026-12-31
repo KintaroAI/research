@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 485 experiments listed. [F00483](00483-subword-silence/README.md). Refusing weak passages reduced harmed absent questions from 2,654 to 25 of 3,072 but kept 89.39% of savings against a 90% goal. Raising only the cutoff preserved 97.8% and left 2,654 small or large losses.
+**State (2026-12-30)** · 486 experiments listed. [F00483](00483-subword-silence/README.md). Refusing weak passages reduced harmed absent questions from 2,654 to 25 of 3,072 but kept 89.39% of savings against a 90% goal. Raising only the cutoff preserved 97.8% and left 2,654 small or large losses.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -659,6 +659,7 @@ pip install torch numpy
 | [00482-subword-keymetric](./00482-subword-keymetric/) | Planned | How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval? |
 | [00483-subword-silence](./00483-subword-silence/) | Transfer narrowly missed, assignment passed | The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain. |
 | [00484-subword-edgepack](./00484-subword-edgepack/) | Planned | Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct. |
+| [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

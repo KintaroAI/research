@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-onehead",
+    "track": "integration",
+    "title": "Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality?",
+    "hypothesis": "Limit F461 updates to 32,768 query and key weights in one final head and compare the two training labels.",
+    "test": "Protect all but one final-layer query and key projection. Repeat F461 on the F446 stream.",
+    "prerequisite": "Confirm reference recovery, address signal and unchanged weights and moments after one update.",
+    "stop": "Find at least 32 interrupted 4K pairs and keep 90% of intact wins with at most .03 extra bits per ID.",
+    "cost": "Two matched 32,768-step open continuations using only one head for updates.",
+    "evidence": [
+      "F435",
+      "F446",
+      "F461"
+    ]
+  },
+  {
     "id": "subword-edgepack",
     "track": "integration",
     "title": "Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct.",

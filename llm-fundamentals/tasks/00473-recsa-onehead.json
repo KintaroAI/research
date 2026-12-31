@@ -1,0 +1,61 @@
+{
+  "id": "recsa-onehead",
+  "plan": "llm-fundamentals/tasks/00473-recsa-onehead.md",
+  "plan_sha256": "a1818d29006e5928ecfd0abcf1a1604af55730b3c7303abb960ee4a59d3e9108",
+  "setup": "Protect all but one final-layer query and key projection. Repeat F461 on the F446 stream.",
+  "claim": "Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Replay the F435 learned validation and F446 Intact and Resume controls."
+    },
+    {
+      "metric": "errors",
+      "group": "row",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Check identical questions, labels, schedules and exposed data."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "signal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm the true and displaced training directions agree with unrestricted gradients before clipping."
+    },
+    {
+      "metric": "errors",
+      "group": "moving",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check a real step and exact protected weights and moments for both labels."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "address",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Recover F461 path, causal alignment and decisions before admission."
+    },
+    {
+      "metric": "errors",
+      "group": "mask",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm QKV row and head mapping, changed rows and complement preservation."
+    }
+  ]
+}

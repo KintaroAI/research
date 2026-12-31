@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F485] will limit F461 updates to 32,768 query and key weights in one final head and compare the two training labels.
+
 [F480] will replace two layers with local blocks and compare both orders to the all-local and all-tree readers.
 
 [F475] got 109 interrupted first choices with a single nomination and 133 with a distributed correction at lower cost. Every variant beat displaced gates and missed the ordinary and interrupted limits.
@@ -4866,7 +4868,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1128 numbered reports**. The 583 recent records include replications,
+As of 2026-12-30 the toolbox links all **1129 numbered reports**. The 584 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4874,7 +4876,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 485 | [F22]–[F484] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 486 | [F22]–[F485] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5525,6 +5527,7 @@ Run `./research check` after editing.
 [F482]: llm-fundamentals/00482-subword-keymetric/README.md
 [F483]: llm-fundamentals/00483-subword-silence/README.md
 [F484]: llm-fundamentals/00484-subword-edgepack/README.md
+[F485]: llm-fundamentals/00485-recsa-onehead/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
