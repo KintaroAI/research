@@ -50,8 +50,7 @@ class Reader:
         return data["input_ids"].cuda()
 
     def logits(self, embeds):
-        hidden = self.net.model(inputs_embeds=embeds, use_cache=False).last_hidden_state[:, -1]
-        return self.net.lm_head(hidden).float()
+        return self.net(inputs_embeds=embeds, logits_to_keep=1, use_cache=False).logits[:, -1].float()
 
     def annotate(self, records, arm, logits, positions):
         names = torch.tensor([[self.ids[n] for n in r["names"]] for r in records], device=logits.device)
