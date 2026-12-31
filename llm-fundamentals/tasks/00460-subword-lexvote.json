@@ -1,0 +1,93 @@
+{
+  "id": "subword-lexvote",
+  "plan": "llm-fundamentals/tasks/00460-subword-lexvote.md",
+  "plan_sha256": "50f62052ee8b3cb8296064d0b3f1bbae26619d6a83b890bf795aba969ac0c8a1",
+  "setup": "Rerank the second reader choice with exact overlapping subwords and adjacent pairs on two reused open panels.",
+  "claim": "Can a matched literal vote improve prediction over the original and wrong-score controls while preserving support guards?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Pin F467 and both input archives and rules."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6219,
+      "reason": "Confirm eligible stories, missing partners and no hidden answers in retrieval."
+    },
+    {
+      "metric": "errors",
+      "group": "shortlist",
+      "op": "==",
+      "limit": 0,
+      "min_count": 473,
+      "reason": "Confirm exact-rank 3–16 cases that Even reached but did not price."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "even",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Reproduce Even routes, finalists, prices, forecasts and full pair savings."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Check access to true evidence and damage hidden answers."
+    },
+    {
+      "metric": "errors",
+      "group": "features",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check document counts, IDF weights, ASCII, pairs, repetition and ties."
+    },
+    {
+      "metric": "errors",
+      "group": "policies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Verify every choice rule including the shifted-score control."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "synthetic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Exercise both data panels through every aggregation check with mock outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "copies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify both full batches and padding changes."
+    },
+    {
+      "metric": "errors",
+      "group": "limits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test the paired efficacy, damaged control and safety gates."
+    }
+  ]
+}

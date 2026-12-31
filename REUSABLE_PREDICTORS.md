@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F472](llm-fundamentals/00472-subword-lexvote/README.md) · Can a matched literal vote improve prediction over the original and wrong-score controls while preserving support guards?
+
 [F471](llm-fundamentals/00471-subword-tags/README.md) · Can a 32-byte lexical address keep sources accessible and useful across six writing dates, and can one still be built later?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

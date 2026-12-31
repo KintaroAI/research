@@ -2533,6 +2533,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F472] will combine exact subword and ordered pair overlap with the learned ranking within a fixed shortlist. Include wrong assignments and both support conditions on reused panels.
+
 [F467] moved an equal search allowance between depths. More early slots lowered mean savings on both open panels. More late slots reversed direction across them. A full scan would find only 92 and 65 net extra finalists. Even already reached 487 and 359 true records discarded by ranking.
 
 [F460] raised true selections from 39 to 75 of 238 by closing a half page. Older stories lost ground. The overall saving changed by only +.000018 bits. At 24,576 records bounded groups matched eager retrieval exactly using 29.8% fewer projections and kept 93.17% of static savings.
@@ -4840,7 +4842,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1115 numbered reports**. The 570 recent records include replications,
+As of 2026-12-30 the toolbox links all **1116 numbered reports**. The 571 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4848,7 +4850,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 472 | [F22]–[F471] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 473 | [F22]–[F472] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5486,6 +5488,7 @@ Run `./research check` after editing.
 [F469]: llm-fundamentals/00469-subword-bitmerge/README.md
 [F470]: llm-fundamentals/00470-recsa-strength/README.md
 [F471]: llm-fundamentals/00471-subword-tags/README.md
+[F472]: llm-fundamentals/00472-subword-lexvote/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
