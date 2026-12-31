@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F513] will exchange intact F508 Search16 schedules at matching positions across independent inputs.
 
-[F512] will combine F444 learned addresses with fixed apparent age in Age4 at 16K. Test Gap gains against unchanged and real positions with intact safety.
+[F512] reused F444 proposals in Age4. Moving Group’s eight supplied keys to age 256 solved eight of 128 interrupted stories against zero at real positions, missing the ten-win target. Group retained 81/83 intact wins. Shuffle and Scan solved ten each.
 
 [F511] placed exact groups 256 tokens before each question. It solved 39/128 and 153/384, against zero with displaced groups. It missed 80% retention twice. Exploratory age 128 solved 90/128.
 

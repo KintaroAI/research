@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 517 experiments listed. [F00511](00511-recsa-fixedage/README.md). A group supplied 256 IDs before the query recovered 39/128 and 153/384 interrupted pairs. It retained 38/70 and 145/238 original-distance wins. Exploratory age 128 solved 90 on the first panel.
+**State (2026-12-30)** · 517 experiments listed. [F00512](00512-recsa-relocate/README.md). The Group locator found 32 of 128 interrupted addresses and Age4 solved eight at apparent age 256. The same proposal at true positions solved zero. Time solved three, Shuffle and Scan ten each. Group kept 81 of 83 intact wins.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -686,7 +686,7 @@ pip install torch numpy
 | [00509-recsa-donor](./00509-recsa-donor/) | Independent donor text matched the wide reader | Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor. |
 | [00510-recsa-reopen](./00510-recsa-reopen/) | Near passed, distant failed | The right eight items solved 70/128 after shifting keys closer and zero at their actual distance. The wrong group solved zero at both distances. |
 | [00511-recsa-fixedage](./00511-recsa-fixedage/) | Access passed, retention failed | Fixed age 256 solved 39/128 and 153/384 but kept only 38/70 and 145/238 original-distance wins. Age 128 was stronger on the first panel. |
-| [00512-recsa-relocate](./00512-recsa-relocate/) | Planned | Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions? |
+| [00512-recsa-relocate](./00512-recsa-relocate/) | Eight gains fell short | F512 at 16K recovered eight interrupted pairs [3, 14] over both controls with learned addresses at age 256. The target was ten. Group retained 81 of 83 intact wins but showed no advantage over shuffling. |
 | [00513-recsa-exchange](./00513-recsa-exchange/) | Planned | Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget? |
 | [00514-recsa-confirmage](./00514-recsa-confirmage/) | Planned | Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs? |
 | [00515-recsa-closer](./00515-recsa-closer/) | Planned | Will reducing apparent age from 256 to 128 improve learned-address recall safely? |
