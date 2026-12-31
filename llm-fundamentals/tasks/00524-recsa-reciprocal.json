@@ -1,0 +1,61 @@
+{
+  "id": "recsa-reciprocal",
+  "plan": "llm-fundamentals/tasks/00524-recsa-reciprocal.md",
+  "plan_sha256": "93adb92110323dbfcb3c9a202d8ef0e957a3a594404d50a524b8e32cadd95299",
+  "setup": "Compare Random and Cluster one-to-one training on F522 data, then choose among F533 shortlists and make actual predictions.",
+  "claim": "Does learning from sets where all candidates are legitimate sources teach a joint scorer to use the question?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify setups, code, F522 learned weights and F533 views."
+    },
+    {
+      "metric": "errors",
+      "group": "assignments",
+      "op": "==",
+      "limit": 0,
+      "min_count": 139264,
+      "reason": "Check labels, paired sources and held-out membership."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "signal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Planted, displaced, raw and prior score checks."
+    },
+    {
+      "metric": "errors",
+      "group": "validation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Both raw validation controls above 20 percent."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 40,
+      "reason": "Reproduce pilot and eight actual forecasts."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify resampling, thresholds and controls."
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F536](llm-fundamentals/00536-recsa-reciprocal/README.md) · Does learning from sets where all candidates are legitimate sources teach a joint scorer to use the question?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F533](llm-fundamentals/00533-recsa-branchread/README.md) · F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5.
 

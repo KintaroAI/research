@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-reciprocal",
+    "track": "integration",
+    "title": "Does learning from sets where all candidates are legitimate sources teach a joint scorer to use the question?",
+    "hypothesis": "Test whether sets of eight valid sources and questions suppress the opening shortcut and improve real answers after retrieval.",
+    "test": "Compare Random and Cluster one-to-one training on F522 data, then choose among F533 shortlists and make actual predictions.",
+    "prerequisite": "Check every label and source pairing, raw performance, reader pilot, archive and actual choices.",
+    "stop": "Stop on failed qualification, instability or validation under 10 percent after 512 updates. Require eight additional wins vs raw and exchanged with no later loss.",
+    "cost": "Two 4096-step fits and frozen reader transfer, CPU audit.",
+    "evidence": [
+      "F522",
+      "F528",
+      "F533"
+    ]
+  },
+  {
     "id": "recsa-naturalguard",
     "track": "integration",
     "title": "Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget?",

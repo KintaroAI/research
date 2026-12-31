@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 536 experiments listed. [F00533](00533-recsa-branchread/README.md). The trained parent reached 235/384 correct groups among eight versus 210 for means. Raw reader wins rose from 95 to 98, +8 on early introductions and −5 on later ones. Key gave 104 versus 107.
+**State (2026-12-30)** · 537 experiments listed. [F00533](00533-recsa-branchread/README.md). The trained parent reached 235/384 correct groups among eight versus 210 for means. Raw reader wins rose from 95 to 98, +8 on early introductions and −5 on later ones. Key gave 104 versus 107.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -710,6 +710,7 @@ pip install torch numpy
 | [00533-recsa-branchread](./00533-recsa-branchread/) | Shortlist passed, first hits and answers failed | F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5. |
 | [00534-recsa-words](./00534-recsa-words/) | Planned | Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm? |
 | [00535-recsa-naturalguard](./00535-recsa-naturalguard/) | Planned | Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget? |
+| [00536-recsa-reciprocal](./00536-recsa-reciprocal/) | Planned | Does learning from sets where all candidates are legitimate sources teach a joint scorer to use the question? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
