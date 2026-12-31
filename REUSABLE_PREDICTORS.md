@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F567](llm-fundamentals/00567-recsa-tape/README.md) · Can earlier passages improve predictions of unedited text at a tolerable local cost?
+
 [F566](llm-fundamentals/00566-recsa-spread/README.md) · Does uniform breadth over 16 clues improve paired forecast gains under the old posting count?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

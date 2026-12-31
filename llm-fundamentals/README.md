@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 567 experiments listed. [F00562](00562-recsa-livepost/README.md). Updating only reached term weights kept all scores. Near 49,152 records a single insert and lookup took 589 and 555 microseconds on F478 and F542 against about 9,500 originally.
+**State (2026-12-31)** · 568 experiments listed. [F00562](00562-recsa-livepost/README.md). Updating only reached term weights kept all scores. Near 49,152 records a single insert and lookup took 589 and 555 microseconds on F478 and F542 against about 9,500 originally.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -741,6 +741,7 @@ pip install torch numpy
 | [00564-recsa-phase](./00564-recsa-phase/) | Planned | Does the four-bit trigger retain retrieval quality at arbitrary resumption phases? |
 | [00565-recsa-mixcost](./00565-recsa-mixcost/) | Planned | Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together? |
 | [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
+| [00567-recsa-tape](./00567-recsa-tape/) | Planned | Can earlier passages improve predictions of unedited text at a tolerable local cost? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-tape",
+    "track": "integration",
+    "title": "Can earlier passages improve predictions of unedited text at a tolerable local cost?",
+    "hypothesis": "Open original uninterrupted text and measure every subword while advancing the bank.",
+    "test": "Uninterrupted F257 report and TinyShakespeare streams with F564 timing. Frozen weights. No artificial passage resumptions.",
+    "prerequisite": "Check byte identity, chronology, alignment, pilot, model, not fitting on evaluation.",
+    "stop": "Require .001 over Local and .0005 over displacement and adjacent on each stream. Separate .005 safety and 40 percent calls saved.",
+    "cost": "Frozen reader, 2752 windows of 512. Recompute all lookups and audit CPU.",
+    "evidence": [
+      "F558",
+      "F563",
+      "F564"
+    ]
+  },
+  {
     "id": "recsa-spread",
     "track": "integration",
     "title": "Does uniform breadth over 16 clues improve paired forecast gains under the old posting count?",

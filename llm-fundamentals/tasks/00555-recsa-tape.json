@@ -1,0 +1,53 @@
+{
+  "id": "recsa-tape",
+  "plan": "llm-fundamentals/tasks/00555-recsa-tape.md",
+  "plan_sha256": "253360a1ed39303f086ac233aba80430be785a9b69d1442b2a86b8fd10c867f4",
+  "setup": "Uninterrupted F257 report and TinyShakespeare streams with F564 timing. Frozen weights. No artificial passage resumptions.",
+  "claim": "Can earlier passages improve predictions of unedited text at a tolerable local cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "bindings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify original models and tokenization."
+    },
+    {
+      "metric": "errors",
+      "group": "sequence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2752,
+      "reason": "Confirm disjoint targets, visible prompts and access times."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "capability",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce supplied advantage and F558 at zero shift."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Check natural text prompts, scalar search, forecast and bounds."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test thresholds and moving block sampling."
+    }
+  ]
+}
