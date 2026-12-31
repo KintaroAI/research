@@ -18,3 +18,7 @@ preflight run verify:
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" timeout 1500 $(PYTHON) -Bu ../dev/audit457.py $(ARGS)
+
+.PHONY: view
+view:
+	$(PYTHON) -B ../dev/reindex_view.py "$(OUT)"
