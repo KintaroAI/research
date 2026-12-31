@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00477 · Keeping 28 FP16 values per child put prediction within .00524 bits of Direct at the less favorable paired upper bound. The 112-bit tree used older evidence but missed the .01 tolerance. All models sent the same 28-byte hard packet. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00483 · Refusing weak passages reduced harmed absent questions from 2,654 to 25 of 3,072 but kept 89.39% of savings against a 90% goal. Raising only the cutoff preserved 97.8% and left 2,654 small or large losses. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -746,6 +746,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F476](00476-subword-tagtest/README.md) Test fixed eight-ID and sixteen-ID addresses on fresh stories. Hold model versions fixed and count high-confidence mistakes separately.
 
 [F477](00477-subword-edgewidth/README.md) Compare width and precision at fixed hard delivery, with recency and mismatched practice in every architecture. Measure damage from dropping magnitudes after training.
+
+[F483](00483-subword-silence/README.md) Calibrate on the largest wrong lead across writing schedules on disjoint questions. Compare no retrieval against a small probability and equal-cost displaced permissions.
 
 ## Build & Test Commands
 

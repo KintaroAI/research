@@ -155,3 +155,5 @@ includes stable IDs with trainable embeddings.
 * [F476](llm-fundamentals/00476-subword-tagtest/README.md) · Eight IDs beat sixteen by 77 hits and 0.00781 bits on 3,072 new questions. High weights went to wrong records 6.54% of the time with the source absent.
 
 * [F477](llm-fundamentals/00477-subword-edgewidth/README.md) · Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both.
+
+* [F483](llm-fundamentals/00483-subword-silence/README.md) · The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain.

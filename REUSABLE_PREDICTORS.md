@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F484](llm-fundamentals/00484-subword-edgepack/README.md) · Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F477](llm-fundamentals/00477-subword-edgewidth/README.md) · Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both.
+[F483](llm-fundamentals/00483-subword-silence/README.md) · The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain.
 
-Test coarse quantization of the 28-value children while preserving the same hard root and matched controls.
+Test calibrated retrieval when records are no longer adjacent. Separate the passage offered from its usefulness after a real gap.
 
 Open work in `/tmp/recsa-1230`
 
 [F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md)
 [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F481](llm-fundamentals/00481-subword-pairpost/README.md) · [F482](llm-fundamentals/00482-subword-keymetric/README.md)
-[F483](llm-fundamentals/00483-subword-silence/README.md)
+[F484](llm-fundamentals/00484-subword-edgepack/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

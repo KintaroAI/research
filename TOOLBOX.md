@@ -2299,7 +2299,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F483] will calibrate a cutoff on missing F471 sources and compare permissions on F476 at matched forecasts.
+[F483] calibrated on F471, then on F476 cut high permissions on absent questions from 201 to 31 of 3,072. Removing the small weight on refusals reduced harmed questions from 2,654 to 25. This kept 89.39% of the present gain, just below 90%.
 
 [F482] will compare original and mapped queries on six writing dates, then center and whiten both vectors before comparison.
 
