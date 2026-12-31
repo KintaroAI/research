@@ -2299,7 +2299,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F474] will compare chained rotations and regressions against simple mean shifts and rebuilding the entire learned index.
 
-[F471] will test compact lexical addresses saved at writing or rebuilt from G5 readouts across six dates.
+[F471] put 993 of 1,536 targets in the top eight with 16 rare subwords at 32 bytes plus one 40 KB table. Rebuilding kept 99.78–100.24% of the benefit. All words with fixed weights found 995. Eight rare IDs led at 1,030 on the repeated panel.
 
 [F457] found 1 of 1,536 oldest passages exactly with saved mixed keys despite 1,476 direct reads. Rebuilding recovered 425. Lexical recovered 913 and kept 99.40–99.93% of literal gains at 117.57 extra bytes per record.
 

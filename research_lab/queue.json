@@ -62,23 +62,6 @@
     ]
   },
   {
-    "id": "subword-tags",
-    "track": "integration",
-    "title": "Can a 32-byte lexical address keep sources accessible and useful across six writing dates, and can one still be built later?",
-    "hypothesis": "Test compact lexical addresses saved at writing or rebuilt from G5 readouts across six dates.",
-    "test": "Use F457's Bookends and Latest mixed archives and F258. Keep 8, 16 or 32 rare IDs per passage and compare frozen and migrated lists against full, random and first-occurrence baselines.",
-    "prerequisite": "Confirm static rarity counts, exact F457 controls, migration, tag budgets, and causal use.",
-    "stop": "Keep 90% of lexical access and savings at 16 IDs, including after migration.",
-    "cost": "Frozen GPU1 replay after F457 verification.",
-    "evidence": [
-      "F425",
-      "F430",
-      "F437",
-      "F442",
-      "F457"
-    ]
-  },
-  {
     "id": "subword-bitmerge",
     "track": "integration",
     "title": "Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions.",

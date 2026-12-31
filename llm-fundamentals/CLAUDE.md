@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00457 · Bookends could read 1,476 original passages by address yet recovered only one using saved keys. Refresh recovered 425 and lexical overlap 913 of 1,536. Lexical kept 99.40–99.93% of literal prediction savings. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00471 · Sixteen rare IDs offered 993 of 1,536 passages versus 951 for the original index and 995 for all IDs with fixed weights. Rebuilding after learning kept 99.78–100.24% of the gains. Eight rare IDs found 1,030 in a secondary comparison. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -728,6 +728,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F470](00470-recsa-strength/README.md) Add the best local and remote cosine scores to the calibrated gate. Compare log loss against predicting interruption explicitly at the same training prior.
 
 [F457](00457-subword-reindex/README.md) Hold passages and readers fixed over six writing dates. Compare mixed and same-date coverage, exact access, missing sources and subword prediction.
+
+[F471](00471-subword-tags/README.md) Check how much stable lexical addressing needs on six writing dates. Compare budgets, fixed weights, random tags and rebuilding from changed readouts.
 
 ## Build & Test Commands
 
