@@ -13,13 +13,9 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F588](llm-fundamentals/00588-recsa-wholejoin/README.md) · Detect kept 74.26% at 24.04% of intact calls. Total kept 70.96%. Every source and return shared a story and the introduction stayed visible.
+[F589](llm-fundamentals/00589-recsa-topicjoin/README.md) · Shifting recent text to another story raised Detect’s source benefit by .036586 [.033367, .039539]. Prediction still cost .4178 more per token. Peak and Four passed. Detect was inconclusive on spending.
 
-Compare with F589 on the same source and continuation, changing the recent background. Keep Total as the simple alternative.
-
-Open work in `/tmp/recsa-1230`
-
-[F589](llm-fundamentals/00589-recsa-topicjoin/README.md)
+Keep both kinds of return and test whether an extra read of the introduction helps. Count both reads and include unrelated text of equal length.
 
 Keep the closed exam sealed. Count positions and bits separately.
 

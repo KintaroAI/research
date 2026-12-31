@@ -2297,3 +2297,8 @@ met the 80% retention and 25% intact budget test with the learned trigger and al
 
 **31 December 2026.** [F588](llm-fundamentals/00588-recsa-wholejoin/README.md)
 left the story introduction immediately before the target on every trial. Detect kept 74.26% of Original’s net benefit, below 80%. Audit the recent prefix as well as the distant source and scored continuation.
+
+## Score the task difficulty alongside the gain from memory
+
+**31 December 2026.** [F589](llm-fundamentals/00589-recsa-topicjoin/README.md)
+held 768 sources and targets fixed. Changing nearby text to a different story increased the benefit from .006568 to .043154 bits per token. Prediction still cost .4178 more. Report both costs and preserve same-story and cross-story controls.

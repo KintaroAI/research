@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00588 · Detect recovered 74.26% of the passage benefit on single-story spans, using 24.04% of intact calls. The introduction stayed in recent context. Total kept 70.96%, Peak 58.00%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00589 · After another story Detect saved .043154 net versus .006568 with the introduction. The shifted forecast still cost .4178 more. Peak and Four passed, Detect missed the spending lower bound. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -2802,7 +2802,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F589] will freeze F582 weights and cutoffs. Score from the first token back in an independent shard of open stories.
+[F589] held 768 sources and continuations fixed. Ending recent text in another story raised Detect’s source benefit from .006568 to .043154 bits per token while prediction still cost .4178 more. Peak and Four passed. Detect missed the spending lower bound.
 
 [F588] kept 74.26% of passage value at 24.04% of intact calls while the story introduction remained visible. The learned alarm missed the 80% target. Summing 32 costs kept 70.96%.
 
