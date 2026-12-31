@@ -1,0 +1,53 @@
+{
+  "id": "recsa-topicjoin",
+  "plan": "llm-fundamentals/tasks/00577-recsa-topicjoin.md",
+  "plan_sha256": "c87179b433fd59c133fa5bf5044ac3e93e68744db7b51a448386735a28d49d7b",
+  "setup": "Freeze F582 detector and spending thresholds. Transfer F579 interruption test to a different open shard and measure from the first token.",
+  "claim": "Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind models, fit, thresholds and corpus."
+    },
+    {
+      "metric": "errors",
+      "group": "shifts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Verify phases, transpositions, target alignment and clock."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Verify known source, timeline, controls and original ability."
+    },
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Perturb the suffix and check all early prices and calls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "criteria",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check intervals, safety and cost requirements on fixtures."
+    }
+  ]
+}

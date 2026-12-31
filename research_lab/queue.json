@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-topicjoin",
+    "track": "integration",
+    "title": "Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?",
+    "hypothesis": "Freeze F582 weights and cutoffs. Score from the first token back in an independent shard of open stories.",
+    "test": "Freeze F582 detector and spending thresholds. Transfer F579 interruption test to a different open shard and measure from the first token.",
+    "prerequisite": "Require the F579 pilot, intact and missing-source controls, and frozen budgets on a new shard.",
+    "stop": "Require .005 raw and net savings, 80 percent retained, at most a quarter of intact calls and at most .002 intact harm with paired limits.",
+    "cost": "768 matched triples, frozen readers, full replay and CPU reconstruction.",
+    "evidence": [
+      "F582",
+      "F586",
+      "F588"
+    ]
+  },
+  {
     "id": "recsa-wholejoin",
     "track": "integration",
     "title": "Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?",

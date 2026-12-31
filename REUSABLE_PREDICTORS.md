@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F589](llm-fundamentals/00589-recsa-topicjoin/README.md) · Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F587](llm-fundamentals/00587-recsa-bucket/README.md) · An eight-call reserve kept 86.15% at 21.89% of the original calls with one return in 16 jobs. It met the hard quarter limit throughout. More frequent returns cut retention to 70.57% or 54.39%.
 
