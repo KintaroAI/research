@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F574](llm-fundamentals/00574-recsa-warrant/README.md) · Can the reader keep eighty percent of passage utility within a small allowance for ordinary text?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F565](llm-fundamentals/00565-recsa-mixcost/README.md) · Mix retained all F555 decisions and took 12.46% longer than Even, 21.64% less than RareKeys and 31.44% less than Wide. The compiled traversal cut total Mix time by 13.44%.
+[F572](llm-fundamentals/00572-recsa-vspans/README.md) · The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote.
 
-Test which queries warrant both searches and the Shared reader without a supplied return time. Keep intact and displaced-memory controls.
+Start with high prior weight on recent memory and allow the full retrieval path to win by observed predictions.
 
 Open work in `/tmp/recsa-1230`
 
 [F566](llm-fundamentals/00566-recsa-spread/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md) · [F571](llm-fundamentals/00571-recsa-pairclue/README.md)
-[F572](llm-fundamentals/00572-recsa-vspans/README.md) · [F573](llm-fundamentals/00573-recsa-selectread/README.md)
+[F573](llm-fundamentals/00573-recsa-selectread/README.md) · [F574](llm-fundamentals/00574-recsa-warrant/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

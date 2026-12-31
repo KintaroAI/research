@@ -323,3 +323,5 @@ both local baselines on separate evaluation stories.
 * [F570](llm-fundamentals/00570-recsa-backoff/README.md) · In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere.
 
 * [F565](llm-fundamentals/00565-recsa-mixcost/README.md) · Mix retained all F555 decisions and took 12.46% longer than Even, 21.64% less than RareKeys and 31.44% less than Wide. The compiled traversal cut total Mix time by 13.44%.
+
+* [F572](llm-fundamentals/00572-recsa-vspans/README.md) · The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote.

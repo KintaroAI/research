@@ -2796,7 +2796,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F573] will compare conditional second readings on F555 Mix against always first, always both and random calls matched within each group of 64.
 
-[F572] will test whether reopening a passage improves on literal continuation votes on interrupted stories.
+[F572] found passage reading added .04646 bits per subword over copying on interrupted endings. Literal votes still saved .01305 on top of reading.
 
 [F570] found speaker lines accounted for 83.6% of phrase savings after frequency controls. Whole words outside those lines lost .08973 bits on the plays.
 

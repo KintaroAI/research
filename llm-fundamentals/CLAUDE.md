@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00565 · For 128 prompted resumptions native Mix took 115.8 ms, Even 102.9, RareKeys 147.4 and Wide 168.8. Mix preserved .024690 bits per subword over Recent. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00572 · On interrupted endings adding the passage reader to full phrase votes saved .04646 bits per subword. Adding votes to the reader saved .01305. Both criteria passed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

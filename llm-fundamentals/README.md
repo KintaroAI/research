@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 575 experiments listed. [F00565](00565-recsa-mixcost/README.md). For 128 prompted resumptions native Mix took 115.8 ms, Even 102.9, RareKeys 147.4 and Wide 168.8. Mix preserved .024690 bits per subword over Recent.
+**State (2026-12-31)** · 575 experiments listed. [F00572](00572-recsa-vspans/README.md). On interrupted endings adding the passage reader to full phrase votes saved .04646 bits per subword. Adding votes to the reader saved .01305. Both criteria passed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -746,7 +746,7 @@ pip install torch numpy
 | [00569-recsa-echo](./00569-recsa-echo/) | Causal continuation votes helped both streams and preferred different horizons | Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting. |
 | [00570-recsa-backoff](./00570-recsa-backoff/) | Speaker lines explain most extra phrase gains in the plays | In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere. |
 | [00571-recsa-pairclue](./00571-recsa-pairclue/) | Planned | Can paired subword clues improve reading at equal posting visits? |
-| [00572-recsa-vspans](./00572-recsa-vspans/) | Planned | Does reading a passage help beyond literal phrase recall? |
+| [00572-recsa-vspans](./00572-recsa-vspans/) | Literal copying and reopening a passage each helped | The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote. |
 | [00573-recsa-selectread](./00573-recsa-selectread/) | Planned | Can the score gap keep at least 95 percent of the gains at 15 percent fewer actual positions and output projections? |
 | [00574-recsa-warrant](./00574-recsa-warrant/) | Planned | Can the reader keep eighty percent of passage utility within a small allowance for ordinary text? |
 

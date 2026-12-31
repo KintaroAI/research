@@ -926,3 +926,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F570](00570-recsa-backoff/README.md) Add frequency and previous-token controls before inferring meaning from a phrase cache. Separate formatting and word fragments for evaluation only.
 
 [F565](00565-recsa-mixcost/README.md) Use a single query encoding for both traversals. Keep identical finalist budgets, include reranking and compare choices, bytes and completions at the measured costs.
+
+[F572](00572-recsa-vspans/README.md) Use identical continuation votes with and without passage retrieval. Remove the source and keep targets, clock and voting rule identical.
