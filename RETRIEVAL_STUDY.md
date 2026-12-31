@@ -183,3 +183,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F553](llm-fundamentals/00553-recsa-streamrank/README.md) · Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys.
 
 * [F551](llm-fundamentals/00551-recsa-finalists/README.md) · Found improved Shared by .003801 [.002766, .004900] balanced bits on the tree and .001311 [.000554, .002298] with Rare. Pointer improved on both.
+
+* [F554](llm-fundamentals/00554-recsa-reconnect/README.md) · Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed.

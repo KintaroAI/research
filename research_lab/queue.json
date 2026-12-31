@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-nested",
+    "track": "integration",
+    "title": "Does retrieval still help when the baseline can select a shorter local context after interruption?",
+    "hypothesis": "Test two nested Bayesian decisions, protecting a strong local-only baseline while refreshing trust for each new read.",
+    "test": "Use F554 forecast prices to compare local horizons with one retrieved report. Permit the memory branch to reset trust, and protect local reading.",
+    "prerequisite": "Reproduce previous mixtures and verify causal, sequence and threshold controls.",
+    "stop": "Require .020 interrupted and .010 specific value with .005 local safety and matched controls.",
+    "cost": "CPU-only paired mixtures and validation on F554.",
+    "evidence": [
+      "F543",
+      "F554"
+    ]
+  },
+  {
     "id": "recsa-blendlist",
     "track": "integration",
     "title": "Does a mixed set of sixteen lead to more source hits and better Shared forecasts?",
@@ -13,21 +27,6 @@
       "F548",
       "F549",
       "F553"
-    ]
-  },
-  {
-    "id": "recsa-reconnect",
-    "track": "integration",
-    "title": "Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions?",
-    "hypothesis": "Recompute a short causal prompt around each F543 read every 32 words and combine its forecast with local text.",
-    "test": "Freeze all F543 weights, positions and stories. Read one neighborhood every 32 tokens via a short causal prefix. Mix with Local512.",
-    "prerequisite": "Validate original stories, pilot address advantage, causality and posterior math.",
-    "stop": "Require .020 improvement and source separation with .005 mean safety on local and removed text.",
-    "cost": "Three placements, 2048 continuous histories with block refresh and CPU audit.",
-    "evidence": [
-      "F435",
-      "F543",
-      "F546"
     ]
   },
   {

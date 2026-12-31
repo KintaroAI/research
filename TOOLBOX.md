@@ -2782,7 +2782,9 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F554] will recompute a short causal prompt around each F543 read every 32 words and combine its forecast with local text.
+[F556] will test two nested Bayesian decisions, protecting a strong local-only baseline while refreshing trust for each new read.
+
+[F554] found a local 96-ID prompt beat the long fallback and retrieval combination after interruption. The carried mix saved .09405 versus Local512 but lost .00781 intact.
 
 [F551] found 231 added and 36 lost sources on the mean tree. The natural comparator improved Shared by .003801 balanced bits per token over exact cosine. Pointer also gained.
 
@@ -5008,7 +5010,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1199 numbered reports**. The 654 recent records include replications,
+As of 2026-12-31 the toolbox links all **1200 numbered reports**. The 655 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5016,7 +5018,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 556 | [F22]–[F555] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 557 | [F22]–[F556] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5738,6 +5740,7 @@ Run `./research check` after editing.
 [F553]: llm-fundamentals/00553-recsa-streamrank/README.md
 [F554]: llm-fundamentals/00554-recsa-reconnect/README.md
 [F555]: llm-fundamentals/00555-recsa-blendlist/README.md
+[F556]: llm-fundamentals/00556-recsa-nested/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

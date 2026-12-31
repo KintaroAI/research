@@ -12,15 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F551](llm-fundamentals/00551-recsa-finalists/README.md) · Found improved Shared by .003801 [.002766, .004900] balanced bits on the tree and .001311 [.000554, .002298] with Rare. Pointer improved on both.
+[F556](llm-fundamentals/00556-recsa-nested/README.md) · Does retrieval still help when the baseline can select a shorter local context after interruption?
 
-Measure the complete pipeline with the trained comparison on real search results. Include independent arrival streams.
+**31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
+[F554](llm-fundamentals/00554-recsa-reconnect/README.md) · Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed.
+
+Test a prior that protects both local-only alternatives. Compare carrying and resetting trust across successive memory reads.
 
 Open work in `/tmp/recsa-1230`
 
-[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · [F552](llm-fundamentals/00552-recsa-grid/README.md) · [F554](llm-fundamentals/00554-recsa-reconnect/README.md)
-[F555](llm-fundamentals/00555-recsa-blendlist/README.md)
+[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · [F552](llm-fundamentals/00552-recsa-grid/README.md) · [F555](llm-fundamentals/00555-recsa-blendlist/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

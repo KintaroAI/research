@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 556 experiments listed. [F00551](00551-recsa-finalists/README.md). On the same 16 proposals a naturally trained comparator improved Shared over cosine by .003801 balanced bits per subword on the tree and .001311 for rare terms. Most present gains came from 231 added addresses.
+**State (2026-12-31)** · 557 experiments listed. [F00554](00554-recsa-reconnect/README.md). Four reads and a local fallback saved .09405 bits after interruption, yet a shorter local-only context saved .13806. The fallback cost .00781 on intact text, exceeding .005.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -728,8 +728,9 @@ pip install torch numpy
 | [00551-recsa-finalists](./00551-recsa-finalists/) | Better finalist pairs improved both readers | Found improved Shared by .003801 [.002766, .004900] balanced bits on the tree and .001311 [.000554, .002298] with Rare. Pointer improved on both. |
 | [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
 | [00553-recsa-streamrank](./00553-recsa-streamrank/) | Frozen ranking improved Shared on separate stories | Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys. |
-| [00554-recsa-reconnect](./00554-recsa-reconnect/) | Planned | Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions? |
+| [00554-recsa-reconnect](./00554-recsa-reconnect/) | Reread helped after interruption but failed intact safety | Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed. |
 | [00555-recsa-blendlist](./00555-recsa-blendlist/) | Planned | Does a mixed set of sixteen lead to more source hits and better Shared forecasts? |
+| [00556-recsa-nested](./00556-recsa-nested/) | Planned | Does retrieval still help when the baseline can select a shorter local context after interruption? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

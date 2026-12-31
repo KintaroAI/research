@@ -1,0 +1,45 @@
+{
+  "id": "recsa-nested",
+  "plan": "llm-fundamentals/tasks/00544-recsa-nested.md",
+  "plan_sha256": "9b0442902d2a28463952298d6a6e6537293c5b3d1ed79304432e7b14035cc87f",
+  "setup": "Use F554 forecast prices to compare local horizons with one retrieved report. Permit the memory branch to reset trust, and protect local reading.",
+  "claim": "Does retrieval still help when the baseline can select a shorter local context after interruption?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Match F554 prices and support in all placements."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "originals",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Reproduce stored mixtures and confirm all bounds."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check future mutations, posterior formulas and sequence guarantees."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check statistical thresholds and work."
+    }
+  ]
+}
