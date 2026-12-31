@@ -41,3 +41,5 @@ as well. A known address or the union of several proposals is a diagnostic.
 * [F520](llm-fundamentals/00520-recsa-mining/README.md) · Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty.
 
 * [F521](llm-fundamentals/00521-recsa-trigger/README.md) · A .10 probability trigger called on 6.51% of ordinary prefixes, kept 51/88 distant pairs and 13/31 both-first. Equal on all kept 87/88 but just 16/31 both-first.
+
+* [F519](llm-fundamentals/00519-recsa-diversity/README.md) · F519 used 280 scores per question. One, two and four trees solved 24, 23 and 24 interrupted pairs on the same 128 stories. The four-tree selector left nine possible wins unused.

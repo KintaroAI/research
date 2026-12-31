@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 527 experiments listed. [F00521](00521-recsa-trigger/README.md). Triggering at .10 predicted name mass used 1,000 of 15,360 calls. The mixture kept 51/88 distant wins and 13/31 both-first wins at +.000183 bits per ordinary ID.
+**State (2026-12-30)** · 527 experiments listed. [F00519](00519-recsa-diversity/README.md). At 280 actual scores per query one wider tree solved 24 interrupted pairs, two solved 23 and four solved 24. Four offered 33 possible wins before final selection. One retained 22/27 Scan wins at under half the search comparisons.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -693,7 +693,7 @@ pip install torch numpy
 | [00516-recsa-transferage](./00516-recsa-transferage/) | Learned short-distance reading passed on the other stories | At 16K the tree found 112/384 addresses and used 88 successfully. It kept 274/295 intact wins. At true positions the same groups solved zero. Scan solved 103. |
 | [00517-recsa-permission](./00517-recsa-permission/) | Confidence protected old answers but missed the combined target | Choose and Blend kept 285/295 intact wins and 83/88 or 87/88 recovered interruptions. Both missed ten extra wins. A rotation matched the mixed total. |
 | [00518-recsa-stratify](./00518-recsa-stratify/) | Inconclusive assignment gain | Hard choices gained 5.026 wins against within-stratum reassignment, p=.0952. Attribution remains uncertain. |
-| [00519-recsa-diversity](./00519-recsa-diversity/) | Planned | Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons? |
+| [00519-recsa-diversity](./00519-recsa-diversity/) | Multiple trees did not improve recall | F519 used 280 scores per question. One, two and four trees solved 24, 23 and 24 interrupted pairs on the same 128 stories. The four-tree selector left nine possible wins unused. |
 | [00520-recsa-mining](./00520-recsa-mining/) | Hard negatives helped the scan | Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty. |
 | [00521-recsa-trigger](./00521-recsa-trigger/) | Negative on recall | A .10 probability trigger called on 6.51% of ordinary prefixes, kept 51/88 distant pairs and 13/31 both-first. Equal on all kept 87/88 but just 16/31 both-first. |
 | [00522-recsa-rerank](./00522-recsa-rerank/) | Planned | Can joint reading improve Hard Group top-one by ten over prior ordering and five over displaced questions? |

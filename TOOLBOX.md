@@ -1882,7 +1882,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F520] found 157/384 groups with one mined negative per query, versus 132 originally and 137 with matched random training. Group reached 126 versus 112, with an uncertain difference. Of its 126 hits, 98 overlapped successful supplied-address reads.
 
-[F519] will compare one, two and four locator searches on F515 at 280 actual scores per query. Open only the highest-scoring group.
+[F519] found no gain from multiple trees at 280 actual scores per question. One, two and four trees solved 24, 23 and 24 of 128 interrupted pairs. Four nominated 33 possible wins. One kept 22 of 27 Scan wins and 76 of 83 intact wins at under half the scan scores.
 
 [F518] found 370 combined wins versus 364.974 expected after reassigning hard choices within story strata. The attribution test was inconclusive (one-sided p=.0952).
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00521 · Triggering at .10 predicted name mass used 1,000 of 15,360 calls. The mixture kept 51/88 distant wins and 13/31 both-first wins at +.000183 bits per ordinary ID. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00519 · At 280 actual scores per query one wider tree solved 24 interrupted pairs, two solved 23 and four solved 24. Four offered 33 possible wins before final selection. One retained 22/27 Scan wins at under half the search comparisons. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

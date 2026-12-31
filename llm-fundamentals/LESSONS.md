@@ -830,3 +830,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F520](00520-recsa-mining/README.md) Compare matched mined and random negatives on long interrupted contexts even when short in-batch validation favors random sampling.
 
 [F521](00521-recsa-trigger/README.md) Check full-vocabulary first choices for both edits even when two-name preferences survive mixing. Separate wrong switches from missed calls.
+
+[F519](00519-recsa-diversity/README.md) Match actual node scores, count reachable and nominated correct groups separately, then evaluate the one proposal a reader can choose.
