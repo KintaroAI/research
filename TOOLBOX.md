@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F534] will test whether one earlier use improves natural predictions on held-out nouns, verbs and adjectives, and whether opening on unrelated passages is harmful.
 
-[F533] will test F529 recursive summaries in the actual F528 reader, measuring both name strata and the additional effect of F526’s stored scalar.
+[F533] confirmed the learned parent’s shortlist gain on different stories, 235/384 against 210. First hits rose by four and raw reader wins by three. Early gained eight wins while Later lost five. Adding the stored scalar gave 104 wins versus 107 for means.
 
 [F532] will test whether the distinctive words or time neighbors of a match guide a second lookup better than direct search.
 

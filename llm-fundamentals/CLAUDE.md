@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00529 · Learning one recursive correction kept 240 of 384 true groups among eight versus 199 for the mean. First choices rose from 126 to 143 with 46,149 versus 46,157 scores. Learned weighting alone gained five shortlists. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00533 · The trained parent reached 235/384 correct groups among eight versus 210 for means. Raw reader wins rose from 95 to 98, +8 on early introductions and −5 on later ones. Key gave 104 versus 107. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

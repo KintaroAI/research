@@ -34,23 +34,6 @@
     ]
   },
   {
-    "id": "recsa-branchread",
-    "track": "integration",
-    "title": "Can the frozen learned parent improve the raw shortlist, first choice and actual reading over the arithmetic mean?",
-    "hypothesis": "Test F529 recursive summaries in the actual F528 reader, measuring both name strata and the additional effect of F526’s stored scalar.",
-    "test": "Replay the F529 recursive merger on F528 matched stories and run its choices through the frozen reader.",
-    "prerequisite": "Reproduce original tree rankings, forecasts, view isolation and F528 supplied-address controls.",
-    "stop": "Judge shortlist gains of 15, first hits of ten and actual gains of eight separately with positive paired bounds, no Later loss and at most 2% more comparisons.",
-    "cost": "CPU routing, shared GPU0 reader and independent CPU audit. No training or timing claim.",
-    "evidence": [
-      "F435",
-      "F520",
-      "F526",
-      "F528",
-      "F529"
-    ]
-  },
-  {
     "id": "recsa-follow",
     "track": "integration",
     "title": "Can a first match guide the next lookup better than the same budget spent on the original question?",

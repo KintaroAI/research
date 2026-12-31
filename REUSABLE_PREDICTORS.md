@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget?
-
-[F534](llm-fundamentals/00534-recsa-words/README.md) · Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F529](llm-fundamentals/00529-recsa-branch/README.md) · Changing only parent messages raised shortlist hits from 199 to 240 and first choices from 126 to 143 at essentially the same search cost.
+[F533](llm-fundamentals/00533-recsa-branchread/README.md) · F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5.
 
-Run the learned parent on the matched F528 early and later introductions. Test actual predictions, including damage, with raw and corrected scoring.
+Keep the matched introduction test for any improved selector. A larger pool of reachable groups by itself left later recall worse.
 
 Open work in `/tmp/recsa-1230`
 
-[F531](llm-fundamentals/00531-recsa-stream/README.md) · [F532](llm-fundamentals/00532-recsa-follow/README.md) · [F533](llm-fundamentals/00533-recsa-branchread/README.md)
+[F531](llm-fundamentals/00531-recsa-stream/README.md) · [F532](llm-fundamentals/00532-recsa-follow/README.md) · [F534](llm-fundamentals/00534-recsa-words/README.md)
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
