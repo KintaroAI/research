@@ -882,3 +882,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F535](00535-recsa-naturalguard/README.md) Test whether refusing retrieval helps by selecting the right calls or simply by reading less. Compare uniform thinning within each window and measure harm where no matching name exists.
 
 [F548](00548-recsa-admitted/README.md) Train the final comparator on questions whose source really survived retrieval. Audit how often inserted answers are the worst matches. Hold candidate lists, first-stage retrieval and update counts fixed.
+
+[F547](00547-recsa-unitkey/README.md) Normalize the sum after combining adjacent keys. Compare original lengths and displaced lengths at identical tree visits, then test the frozen reader.

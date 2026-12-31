@@ -12,22 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F553](llm-fundamentals/00553-recsa-streamrank/README.md) · Do the corrected rankings improve retrieval and prediction beyond exact cosine on different stories?
-
-[F552](llm-fundamentals/00552-recsa-grid/README.md) · Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary?
-
-[F551](llm-fundamentals/00551-recsa-finalists/README.md) · Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine?
-
-[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F548](llm-fundamentals/00548-recsa-admitted/README.md) · Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches.
+[F547](llm-fundamentals/00547-recsa-unitkey/README.md) · Unit directions beat sums by 163 first hits and .00333 bits on present questions with unchanged storage and search. Ordered FP16 and FP64 pairs matched in 6,141/6,144 cases.
 
-Test frozen Found on distinct banks and score continuation loss, including missing-source harms and the price of the final comparison.
+Check trained comparisons on independent stories. Compare unit and raw ranking with incremental index maintenance.
 
 Open work in `/tmp/recsa-1230`
 
-[F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F547](llm-fundamentals/00547-recsa-unitkey/README.md) · [F549](llm-fundamentals/00549-recsa-repeatread/README.md)
+[F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F549](llm-fundamentals/00549-recsa-repeatread/README.md) · [F550](llm-fundamentals/00550-recsa-fastpost/README.md)
+[F551](llm-fundamentals/00551-recsa-finalists/README.md) · [F552](llm-fundamentals/00552-recsa-grid/README.md) · [F553](llm-fundamentals/00553-recsa-streamrank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

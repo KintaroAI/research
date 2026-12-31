@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00548 · Training only when search found the source changed Rare first choices from 2 to 1,023/3,072 and Fold from 751 to 1,138. It beat exact cosine on identical lists by 96 and 231 first hits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00547 · Unit-normalizing the final key at write time raised first hits from 745 to 908 at the same 1,342 comparisons. The reader saved an additional .00333 bits present. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

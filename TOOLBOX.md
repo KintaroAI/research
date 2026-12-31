@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F548] found that requiring real inclusion during training recovered 1,023 Rare first hits versus two for size-matched forced insertion. The same 16 candidates ranked by exact cosine gave 927. On Fold Found gave 1,138 versus 907 by cosine.
 
-[F547] will keep the reached memories fixed and reprice them with normalized or displaced folded keys, then evaluate actual predictions.
+[F547] stored unit directions and found 908/3,072 first versus 745 for sums. The same reader saved .00333 [.00193, .00477] more bits per subword present. No extra query work.
 
 [F545] found a failure after forcing the true source into each training set. Combine chose 2/3,072 first on Rare. Simple cosine on 16 tree candidates gave 907 versus 745 with summed keys.
 
