@@ -156,8 +156,7 @@ def pilot(compact,out,arm):
               changed=checksum(m),params=sum(p.numel() for p in m.parameters()),**reader.info)
     if arm=="teacher":
         info["mass"]=y[2].mean().item()
-        fresh=Panel(reader,"pilot")
-        fresh.rows=list(boxes.rows("pilot","inverse",seed=594))
+        fresh=Panel(reader,"pilot",seed=594)
         probe=Events(fresh.rows,"fresh",compact.io)
         assert torch.equal(probe.context(compact,probe.oracle(fresh.rows),slice(None)),
                            fresh.literal("forward",False,"compact"))

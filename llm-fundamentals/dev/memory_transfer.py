@@ -55,9 +55,9 @@ def scores(rows,arm,direction):
 
 
 class Panel:
-    def __init__(self,reader,split):
+    def __init__(self,reader,split,seed=590):
         self.reader = reader
-        self.rows = list(boxes.rows(split,"inverse"))
+        self.rows = list(boxes.rows(split,"inverse",seed=seed))
         self.choices = {
             "forward":torch.tensor([[reader.single(n) for n in r["names"]] for r in self.rows],device="cuda"),
             "reverse":torch.tensor([[reader.single(" "+n) for n in r["objects"]] for r in self.rows],device="cuda")}
@@ -84,6 +84,10 @@ class Panel:
         for part in x.split(64):
             logits = self.reader.logits(part)
             opts = self.choices[direction][len(result):len(result)+len(part)]
+            # The source options must follow the current panel, including a new scene seed.
+            sample = self.rows[len(result):len(result)+len(part)]
+            labels = [r["names"] if direction=="forward" else [" "+o for o in r["objects"]] for r in sample]
+            assert [[self.reader.tokenizer.decode([i]) for i in pair] for pair in opts.tolist()] == labels
             pairs = logits.gather(1,opts).tolist()
             top=logits.argmax(-1).tolist()
             for choices,word in zip(pairs,top):
