@@ -1,0 +1,53 @@
+{
+  "id": "recsa-stratify",
+  "plan": "llm-fundamentals/tasks/00506-recsa-stratify.md",
+  "plan_sha256": "6c925f70625ef7ea7204b63c446e2b04f73b5e95982286c4733e7c93d6f3ace8",
+  "setup": "Frozen F517 Choose against uniform assignments within the existing three strata, with paired placement decisions.",
+  "claim": "Does the original hard assignment beat a within-stratum control by five wins at one-sided p below .05?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Bind F517 verified arrays, source and setup."
+    },
+    {
+      "metric": "errors",
+      "group": "strata",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require original identifiers and exact three group counts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce both placements and prior half-rotation gains."
+    },
+    {
+      "metric": "errors",
+      "group": "expectation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Match the exact toy permutation average."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify assignment validity, score ties and decision boundaries."
+    }
+  ]
+}

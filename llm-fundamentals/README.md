@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 518 experiments listed. [F00513](00513-recsa-exchange/README.md). Search16 solved 278/384 open stories with its own schedule and 70 with another story’s schedule. It saved .14120 bits per subword on 64 windows. This exchanges addresses throughout the trajectory.
+**State (2026-12-30)** · 519 experiments listed. [F00513](00513-recsa-exchange/README.md). Search16 solved 278/384 open stories with its own schedule and 70 with another story’s schedule. It saved .14120 bits per subword on 64 windows. This exchanges addresses throughout the trajectory.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -692,6 +692,7 @@ pip install torch numpy
 | [00515-recsa-closer](./00515-recsa-closer/) | Age shift passed, grouping missed | F515 placed the same learned-address keys at age 128 and kept all eight Gap wins from 256, adding 11 [5, 17]. It retained 76 of 83 intact Age4 wins. Group tied Shuffle at 19 interrupted wins and Scan got 27. |
 | [00516-recsa-transferage](./00516-recsa-transferage/) | Planned | Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories? |
 | [00517-recsa-permission](./00517-recsa-permission/) | Planned | Can local versus distant evidence protect intact answers while preserving interrupted wins? |
+| [00518-recsa-stratify](./00518-recsa-stratify/) | Planned | Does the original hard assignment beat a within-stratum control by five wins at one-sided p below .05? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
