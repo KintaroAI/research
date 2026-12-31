@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F568](llm-fundamentals/00568-recsa-spread/README.md) · Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F564](llm-fundamentals/00564-recsa-phase/README.md) · History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories.
 
