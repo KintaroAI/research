@@ -1,0 +1,77 @@
+{
+  "id": "recsa-selective",
+  "plan": "llm-fundamentals/tasks/00525-recsa-selective.md",
+  "plan_sha256": "84d9673d829e46769d79655b977ccee3929f19805ca7d383300a67cadba7995a",
+  "setup": "Fit small gates on F455. Compare refusing before search and before visible pricing on F531 and F478.",
+  "claim": "Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Bind F455, F531, F478 and all relevant fitted parameters and sources."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6388,
+      "reason": "Verify 1,396 fitting, 1,920 primary and 3,072 transfer stories with disjoint canonical documents and paired availability."
+    },
+    {
+      "metric": "errors",
+      "group": "leakage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check that source identity, future text, support condition and pricing evidence are inaccessible at gate time."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match stored F455 costs and choices. Require .02 supplied-source savings and both useful and harmful calls on the fitting panel."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Reproduce F531 clocks' reader paths and F478 decisions, including candidate evidence and exact Two weights."
+    },
+    {
+      "metric": "errors",
+      "group": "compact",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Check that bypassing lookup and pricing actually reduces calls and matches offline predictions."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "arithmetic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Test score direction, thresholds, batching, symmetry and counterpart permutations."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Validate matching call counts, paired benefits, harmed stories and retention thresholds on known examples."
+    }
+  ]
+}

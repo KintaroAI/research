@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F537](llm-fundamentals/00537-recsa-selective/README.md) · Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F531](llm-fundamentals/00531-recsa-stream/README.md) · The learned reader beat Soft by .002242 balanced bits on a growing bank, at 1.41% extra time. Sharing exact computations saved 14.12%. A single pass changed 29 decisions.
 

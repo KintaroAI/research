@@ -2760,6 +2760,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F537] will fit causal decisions before search or after seeing two unpriced candidates. Test prediction retention, harm and actual time on F531 plus transfer.
+
 [F531] replayed growing banks with a frozen reader. Learned passage weights beat Soft by .002242 balanced bits at 1.41% extra time. Sharing matching prefix computations cut total time by 14.12%. A more aggressive pass changed 29 of 3,840 decisions.
 
 [F527] held the preferred passage fixed. Trust learned for each question saved .002572 balanced bits per subword over fitted constants with two old passages and .002299 with one. A 43-parameter linear score retained 96.86% of the larger scorer’s savings with both passages.
@@ -4970,7 +4972,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1180 numbered reports**. The 635 recent records include replications,
+As of 2026-12-30 the toolbox links all **1181 numbered reports**. The 636 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4978,7 +4980,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 537 | [F22]–[F536] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 538 | [F22]–[F537] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5681,6 +5683,7 @@ Run `./research check` after editing.
 [F534]: llm-fundamentals/00534-recsa-words/README.md
 [F535]: llm-fundamentals/00535-recsa-naturalguard/README.md
 [F536]: llm-fundamentals/00536-recsa-reciprocal/README.md
+[F537]: llm-fundamentals/00537-recsa-selective/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

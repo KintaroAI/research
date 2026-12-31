@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 537 experiments listed. [F00531](00531-recsa-stream/README.md). On a growing bank, learned weighting beat Soft by .002242 balanced bits per subword at 1.41% extra time. Sharing matching prefix computations cut end-to-end time by 14.12%. The original single-pass shortcut changed 29 of 3,840 decisions.
+**State (2026-12-30)** · 538 experiments listed. [F00531](00531-recsa-stream/README.md). On a growing bank, learned weighting beat Soft by .002242 balanced bits per subword at 1.41% extra time. Sharing matching prefix computations cut end-to-end time by 14.12%. The original single-pass shortcut changed 29 of 3,840 decisions.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -711,6 +711,7 @@ pip install torch numpy
 | [00534-recsa-words](./00534-recsa-words/) | Planned | Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm? |
 | [00535-recsa-naturalguard](./00535-recsa-naturalguard/) | Planned | Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget? |
 | [00536-recsa-reciprocal](./00536-recsa-reciprocal/) | Planned | Does learning from sets where all candidates are legitimate sources teach a joint scorer to use the question? |
+| [00537-recsa-selective](./00537-recsa-selective/) | Planned | Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
