@@ -110,3 +110,17 @@ establish general reasoning or emergent semantics. If these hold,
 the follow-up should test a larger binding problem, a less scripted
 join or actual retrieval. Leave time to replay, audit and archive.
 Keep the closed exam sealed.
+
+### Pilot amendment before admission
+
+The original single-record A question asked for the color of the
+*box*. The compact input only says e.g. “red: key. blue: pen.”
+That probe scored 416/512, below the .85 minimum. Capitalization
+was not the explanation. The case-insensitive top token also
+scored 416. Keep that question in the analysis. Qualify the same
+vectors directly by asking which color is paired with the object.
+Keep the same .85 threshold and test the prompt on the same cases
+as well as the held-out panel. Report the diagnostic prompt
+dependence. This changes only the single-premise check, never
+the sweep or location prompts. The primary comparison remains
+unopened. Preserve the initial setup under pilot-title.

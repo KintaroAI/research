@@ -1,8 +1,8 @@
 {
   "id": "memory-reuse",
   "plan": "llm-fundamentals/tasks/00583-memory-reuse.md",
-  "plan_sha256": "a3b9aa2b39ecc26443818960dc46ee1b880177330703f25982d6d2ac0ada9179",
-  "setup": "Frozen F594 lexical writes, whole-vocabulary owner mixture, later city event and counterbalanced switches.",
+  "plan_sha256": "810a486dbb7a2439aeec2b7dfac60d5dd61dcf9ccfa61b70784003a8a3a13095",
+  "setup": "F594 Lexical ddfc4d4a with F590 Qwen aa8e7253. Seed 595, first-token location logit, 16 rows per order, four orders per scene. Direct color probe.",
   "claim": "Does a continuous conclusion survive new evidence and questions?",
   "input": [
     {

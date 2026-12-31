@@ -77,8 +77,11 @@ def components(join,old,rows,a,b,stored,style):
         return single(inputs.repeat_interleave(2,0),questions,targets)
     def pair(r,key,k):
         return [r[key][k],r[key][1-k]]
-    roles["A"]=query(join.compact.render(a),lambda r,k:(
+    roles["A_box"]=query(join.compact.render(a),lambda r,k:(
         f"What color is the box with the {r['objects'][k]}? Reply with just the color.",
+        [x.title() for x in pair(r,"colors",k^r["a"])]))
+    roles["A"]=query(join.compact.render(a),lambda r,k:(
+        f"Which color is paired with the {r['objects'][k]}? Reply with just the color.",
         [x.title() for x in pair(r,"colors",k^r["a"])]))
     roles["B"]=query(join.compact.render(b),lambda r,k:(
         f"Who has the {r['colors'][k]} box? Reply with just the person's name.",
@@ -157,7 +160,8 @@ def pilot(join,out,data):
     add("identity",len(rows)*4)
     add("isolation",len(old))
     for arm,(wins,n) in roles.items():
-        add(arm,n,wins/n,"accuracy")
+        if arm!="A_box":
+            add(arm,n,wins/n,"accuracy")
     add("AB",sweep["n"],sweep["accuracy"],"accuracy")
     add("TC",len(rows),styles[choice]["rows"]/len(rows),"accuracy")
     add("TC",len(rows)//16,styles[choice]["groups"]*16/len(rows),"complete")
