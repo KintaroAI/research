@@ -70,6 +70,7 @@ def qualify(cfg,paths,models,count,panels,prev,pilot):
             if k in ('Pointer','Count','Wrong'):
                 close(z['cost'],packet['Rare_'+k][ix])
                 close(z['gate'],packet['Rare_'+k+'_gate'][ix])
+    cache(models[0],panels['RareKeys'])
     print('Recovered both banks and historical copy controls.',flush=True)
     for name,a in panels.items():
         traces = {k:deploy(models,count,a,k,ix) for k in ('Three','Two','Shared','Pointer','Count')}
@@ -91,7 +92,8 @@ def cache(lm,a):
     # The CPU copy auditor gets the raw reader states. Neither model sees this cache.
     words = batch(dict(text=np.column_stack((a['query'][:3072],a['target'][:3072]))))['text']
     states,entropy,cost = zip(*(read(lm,t)[:3] for t in words.split(32)))
-    eq(-torch.cat(cost).cpu().numpy()/np.log(2.),a['recent'][:3072])
+    # Match F258's device division before transport for bitwise equivalence.
+    eq((-torch.cat(cost)/np.log(2.)).cpu().numpy(),a['recent'][:3072])
     return dict(hidden=torch.cat(states).cpu().numpy(),entropy=torch.cat(entropy).cpu().numpy())
 
 
