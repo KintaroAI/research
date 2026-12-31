@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F575](llm-fundamentals/00575-recsa-defer/README.md) · Four retained .03840 of .04514 source-specific bits while making 123 versus 15,525 calls on ordinary TinyStories. The plays missed the extra cost test.
+[F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Visible retained 93.32% of Mix gains, beating random by .000847 bits per target. Address retained 93.38%. All missed 95% at 20.02% fewer hidden and 18.18% fewer output rows.
 
-Check F579 to measure the time needed to identify the return and locate the original passage.
+Replicate frozen second-reading decisions on fresh stories and compare a single-passage prior fitted specifically for skipped reads.
 
 Open work in `/tmp/recsa-1230`
 
-[F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · [F577](llm-fundamentals/00577-recsa-damped/README.md) · [F578](llm-fundamentals/00578-recsa-pairstop/README.md)
-[F579](llm-fundamentals/00579-recsa-permute/README.md)
+[F577](llm-fundamentals/00577-recsa-damped/README.md) · [F578](llm-fundamentals/00578-recsa-pairstop/README.md) · [F579](llm-fundamentals/00579-recsa-permute/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

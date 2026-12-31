@@ -2798,7 +2798,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F579] will transpose a passage and an intervening 4096-token block in unused F567 positions. Score the first 128 returning IDs across the full clock.
 
-[F576] will train a second-reading gate on disjoint F478 and test on F573 Mix using first-passage evidence at equal real cost.
+[F576] learned on separate F478 data to prioritize second reads. Visible kept 93.32% of Mix gains versus 89.89% expected at random. Address kept 93.38%. All missed 95%, saving 20.02% of hidden and 18.18% of output rows.
 
 [F575] cut 15,525 calls to 123 on ordinary stories at 85.1% of source-specific interrupted savings. Testing for any positive evidence kept 93.7% at 1,617 calls.
 

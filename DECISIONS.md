@@ -2267,3 +2267,8 @@ preserved all F555 choices. Two half searches with one common comparison beat fu
 
 **31 December 2026.** [F573](llm-fundamentals/00573-recsa-selectread/README.md)
 found that a narrow Found lead did not reliably identify useful second reads. Selecting half used fewer padded rows than the fixed threshold despite more calls and did no better than random assignment within uncertainty. Keep Both for quality on this panel.
+
+## Separate selective spending from the quality floor
+
+**31 December 2026.** [F576](llm-fundamentals/00576-recsa-secondvalue/README.md)
+found that the learned Visible and Address rules beat random assignment but neither met the 95% retention requirement for reading only half the second passages. Keep both for quality. The incremental benefit from the first passage’s visible fit remains uncertain.

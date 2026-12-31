@@ -940,3 +940,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F571](00571-recsa-pairclue/README.md) Spend part of a fixed visit budget on pairs of rare words and preserve visits for other lexical clues. Include dictionary traffic and storage in the cost.
 
 [F575](00575-recsa-defer/README.md) Require cumulative local evidence against 512 recent IDs before a costly read. Update only on issued forecasts and keep unedited call and value controls.
+
+[F576](00576-recsa-secondvalue/README.md) Train on paired First and Both forecasts from disjoint prompts. Hold exactly 32 second calls per 64 concurrent prompts. Compare ranking inputs alone, visible fit and source identity.

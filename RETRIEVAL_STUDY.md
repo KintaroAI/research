@@ -337,3 +337,5 @@ both local baselines on separate evaluation stories.
 * [F571](llm-fundamentals/00571-recsa-pairclue/README.md) · At 98,304 records Half gained 130 [91, 167] correct pairs and .001231 [.000655, .001839] balanced bits over Sample. It used 65.41 posting visits, plus 120 pair requests and 996 column comparisons.
 
 * [F575](llm-fundamentals/00575-recsa-defer/README.md) · Four retained .03840 of .04514 source-specific bits while making 123 versus 15,525 calls on ordinary TinyStories. The plays missed the extra cost test.
+
+* [F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Visible retained 93.32% of Mix gains, beating random by .000847 bits per target. Address retained 93.38%. All missed 95% at 20.02% fewer hidden and 18.18% fewer output rows.

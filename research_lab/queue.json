@@ -47,21 +47,6 @@
     ]
   },
   {
-    "id": "recsa-secondvalue",
-    "track": "integration",
-    "title": "Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost?",
-    "hypothesis": "Train a second-reading gate on disjoint F478 and test on F573 Mix using first-passage evidence at equal real cost.",
-    "test": "Train on F478 RareKeys Found. Route the fixed F573 Mix half budget using first-passage evidence.",
-    "prerequisite": "Reproduce frozen Both and First paths, confirm disjoint prompts and documents, alter unseen evidence and exercise fixed-budget fitting and scoring.",
-    "stop": "Keep 95 percent of gain with positive lower bound over random at 15 percent less work and F573 missing protections.",
-    "cost": "Shared GPU1 at .28 max. CPU ridge fits only. Reused open banks, fresh verification, no timing.",
-    "evidence": [
-      "F548",
-      "F557",
-      "F573"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
