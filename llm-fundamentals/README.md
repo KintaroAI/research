@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 572 experiments listed. [F00569](00569-recsa-echo/README.md). Adaptive literal continuation saved .00358 with 512 vs .00193 with 16,384 on TinyStories. On the plays it saved 1.30190 vs 1.91156 against a very weak base.
+**State (2026-12-31)** · 572 experiments listed. [F00570](00570-recsa-backoff/README.md). Phrase votes added .001060 and .36855 over one-ID transition controls on stories and plays. The whole-word subsets missed both thresholds.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -744,7 +744,7 @@ pip install torch numpy
 | [00567-recsa-tape](./00567-recsa-tape/) | Uninterrupted text did not confirm the memory advantage | Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays. |
 | [00568-recsa-headcache](./00568-recsa-headcache/) | Planned | Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions? |
 | [00569-recsa-echo](./00569-recsa-echo/) | Causal continuation votes helped both streams and preferred different horizons | Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting. |
-| [00570-recsa-backoff](./00570-recsa-backoff/) | Planned | Does the remembered phrase still help after adjusting basic frequencies? |
+| [00570-recsa-backoff](./00570-recsa-backoff/) | Speaker lines explain most extra phrase gains in the plays | In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere. |
 | [00571-recsa-pairclue](./00571-recsa-pairclue/) | Planned | Can paired subword clues improve reading at equal posting visits? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

@@ -2792,7 +2792,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F570] will compare phrase votes with marginal and conditional frequency controls in both streams.
+[F570] found speaker lines accounted for 83.6% of phrase savings after frequency controls. Whole words outside those lines lost .08973 bits on the plays.
 
 [F569] found rolling continuation votes saved .00358 with 512 vs .00193 with 16,384 on TinyStories. On the plays, 16,384 saved 1.91156 relative to a weak TinyStories reader.
 

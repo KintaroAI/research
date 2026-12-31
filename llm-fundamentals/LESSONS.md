@@ -922,3 +922,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F567](00567-recsa-tape/README.md) Keep a natural uninterrupted stream and a displaced earlier passage. Measure bits per byte as well as subword and retain true transition costs.
 
 [F569](00569-recsa-echo/README.md) Keep the last matches of an exact pair, extend the match and vote on the observed successor. Maintain causal copy-weight odds including zero for each match length.
+
+[F570](00570-recsa-backoff/README.md) Add frequency and previous-token controls before inferring meaning from a phrase cache. Separate formatting and word fragments for evaluation only.

@@ -319,3 +319,5 @@ both local baselines on separate evaluation stories.
 * [F567](llm-fundamentals/00567-recsa-tape/README.md) · Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays.
 
 * [F569](llm-fundamentals/00569-recsa-echo/README.md) · Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting.
+
+* [F570](llm-fundamentals/00570-recsa-backoff/README.md) · In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere.

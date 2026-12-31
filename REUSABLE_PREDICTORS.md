@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F571](llm-fundamentals/00571-recsa-pairclue/README.md) · Can paired subword clues improve reading at equal posting visits?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F569](llm-fundamentals/00569-recsa-echo/README.md) · Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting.
+[F570](llm-fundamentals/00570-recsa-backoff/README.md) · In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere.
 
-Compare continuation votes to rolling frequency and single-token transition models, including complete words without speaker labels.
+Check if reopening an older passage helps beyond copying earlier phrases.
 
 Open work in `/tmp/recsa-1230`
 
 [F565](llm-fundamentals/00565-recsa-mixcost/README.md) · [F566](llm-fundamentals/00566-recsa-spread/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md)
-[F570](llm-fundamentals/00570-recsa-backoff/README.md)
+[F571](llm-fundamentals/00571-recsa-pairclue/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
