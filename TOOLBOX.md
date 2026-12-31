@@ -2511,6 +2511,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F455] will compare proportional slots, earlier carries and capped page rebuilding on the F451 stream. Check the newest four chunks at 56 and 64 chunks.
+
 [F451] kept a single global beam over growing blocks. Log used 7.01 times fewer projections than resetting at every flush. Its newest four chunks received just 5.99 of 192 record scores. Fixed chunks saved .023954 bits against .024572 for Log.
 
 [F447] kept all 1,396 long histories in full batches. No selected source changed. One correct selection crossed the weight threshold. Regroup gained .004822 bits over Wide with the source and .000310 without it.
@@ -4806,7 +4808,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1098 numbered reports**. The 553 recent records include replications,
+As of 2026-12-30 the toolbox links all **1099 numbered reports**. The 554 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4814,7 +4816,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 455 | [F22]–[F454] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 456 | [F22]–[F455] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5435,6 +5437,7 @@ Run `./research check` after editing.
 [F452]: llm-fundamentals/00452-recsa-unseen/README.md
 [F453]: llm-fundamentals/00453-subword-rehearse/README.md
 [F454]: llm-fundamentals/00454-recsa-varied/README.md
+[F455]: llm-fundamentals/00455-subword-runfair/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,0 +1,85 @@
+{
+  "id": "subword-runfair",
+  "plan": "llm-fundamentals/tasks/00443-subword-runfair.md",
+  "plan_sha256": "98953f2c4a5292d2faa7a61b155857bad7922d1688e26ec6d7aec74ba7f03a72",
+  "setup": "Reopen F451 on two stream prefixes with proportional selection, earlier merge completion and fixed pages.",
+  "claim": "Can size-based allocation or closing larger content groups recover useful evidence from recent arrivals?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Pin F451 and F447, model state, panel, hardware and all relevant reports."
+    },
+    {
+      "metric": "errors",
+      "group": "portions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2607,
+      "reason": "Confirm paired support for 1211 and 1396 stories, order and immutable addresses."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "readers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2792,
+      "reason": "Restore Recent and known-address controls across both banks, order reversal and damage checks."
+    },
+    {
+      "metric": "errors",
+      "group": "previous",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Match known F451 placements, opening and observed prices on both banks."
+    },
+    {
+      "metric": "errors",
+      "group": "schedule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify earlier and final block ranges, unfinished pages and all carry counts."
+    },
+    {
+      "metric": "errors",
+      "group": "routed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify interleaved prefixes and exhaustive opening of both new schedules."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "limits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check exact prediction, coverage, missing and cost decision boundaries."
+    },
+    {
+      "metric": "errors",
+      "group": "reserved",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test proportional choices, unused slots, ties and altered selection."
+    },
+    {
+      "metric": "errors",
+      "group": "copies",
+      "op": "==",
+      "limit": 0,
+      "min_count": 280,
+      "reason": "Count real queries exactly once in either padded ordering."
+    }
+  ]
+}

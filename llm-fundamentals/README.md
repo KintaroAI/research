@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 455 experiments listed. [F00451](00451-subword-runs/README.md). One global beam kept logarithmic queries. Log retained 86.58% of static savings, Align 68.17% and fixed chunks 84.41%. The newest four chunks received 5.99 of 192 record scores in Log.
+**State (2026-12-30)** · 456 experiments listed. [F00451](00451-subword-runs/README.md). One global beam kept logarithmic queries. Log retained 86.58% of static savings, Align 68.17% and fixed chunks 84.41%. The newest four chunks received 5.99 of 192 record scores in Log.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -629,6 +629,7 @@ pip install torch numpy
 | [00452-recsa-unseen](./00452-recsa-unseen/) | Relative retained, other gates missed | On 384 other stories Relative solved 270 intact and 170 interrupted at 4K. Its 24-win advantage over averaging shrank to nine over shifted weights. Bounded fell to 98 versus 118 interrupted wins at 16K. |
 | [00453-subword-rehearse](./00453-subword-rehearse/) | Planned | A listener can learn to use four messages and keep its single-message competence. |
 | [00454-recsa-varied](./00454-recsa-varied/) | Planned | Does interrupted practice interleaved with intact text recover distant facts without losing intact wins? |
+| [00455-subword-runfair](./00455-subword-runfair/) | Planned | Can size-based allocation or closing larger content groups recover useful evidence from recent arrivals? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
