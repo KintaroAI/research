@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00537 · Checking two retrieved candidates before pricing kept 90.01% of F531 savings, reduced missing harms from 1,451 to 561 and saved 26.58% of wall time. The same rule admitted 96.8% on RareKeys. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00534 · On unseen locator targets the retrained search found 127/384 earlier groups versus 75 for the name locator and 51 for TF-IDF. The frozen reader saved .810 bits [.584, 1.053] and raised first choices from 40 to 65. The matched random continuation found 122. Both missing-source means passed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

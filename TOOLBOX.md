@@ -1882,7 +1882,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F535] will check whether nearby evidence protects ordinary next-subword prediction against unnecessary remote reads on 512 new open windows.
 
-[F534] will test whether one earlier use improves natural predictions on held-out nouns, verbs and adjectives, and whether opening on unrelated passages is harmful.
+[F534] raised earlier-group hits from 75 to 127 of 384 on ordinary words held out as locator training centers. Next-word cost fell .810 bits [.584, 1.053] and correct first choices rose from 40 to 65. Random competitors gave 122 hits. Missing-source means passed but 99 of 384 removals lost over .05 bits.
 
 [F533] confirmed the learned parent’s shortlist gain on different stories, 235/384 against 210. First hits rose by four and raw reader wins by three. Early gained eight wins while Later lost five. Adding the stored scalar gave 104 wins versus 107 for means.
 

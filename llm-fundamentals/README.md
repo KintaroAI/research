@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 542 experiments listed. [F00537](00537-recsa-selective/README.md). Checking two retrieved candidates before pricing kept 90.01% of F531 savings, reduced missing harms from 1,451 to 561 and saved 26.58% of wall time. The same rule admitted 96.8% on RareKeys.
+**State (2026-12-30)** · 542 experiments listed. [F00534](00534-recsa-words/README.md). On unseen locator targets the retrained search found 127/384 earlier groups versus 75 for the name locator and 51 for TF-IDF. The frozen reader saved .810 bits [.584, 1.053] and raised first choices from 40 to 65. The matched random continuation found 122. Both missing-source means passed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -708,7 +708,7 @@ pip install torch numpy
 | [00531-recsa-stream](./00531-recsa-stream/) | Forecast, practical transfer and exact pricing passed | The learned reader beat Soft by .002242 balanced bits on a growing bank, at 1.41% extra time. Sharing exact computations saved 14.12%. A single pass changed 29 decisions. |
 | [00532-recsa-follow](./00532-recsa-follow/) | No advantage from following the first match | Following the best matches by time or word overlap did not beat a wide tree. Event reached 312/384 groups but selected 150 versus 156 using the question directly. |
 | [00533-recsa-branchread](./00533-recsa-branchread/) | Shortlist passed, first hits and answers failed | F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5. |
-| [00534-recsa-words](./00534-recsa-words/) | Planned | Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm? |
+| [00534-recsa-words](./00534-recsa-words/) | Natural words passed. Mining gain uncertain | The adapted locator found 127/384 earlier groups versus 75 before adaptation. Correct next words rose from 40 to 65. Random competitors found 122 groups. |
 | [00535-recsa-naturalguard](./00535-recsa-naturalguard/) | Planned | Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget? |
 | [00536-recsa-reciprocal](./00536-recsa-reciprocal/) | Question dependence missed | Training on groups where each passage answered one question gave 97 wins against 98 raw and 99 on exchanged questions. |
 | [00537-recsa-selective](./00537-recsa-selective/) | Primary quality, protection and time passed. Transfer spent nearly all calls | Checking candidates kept 90.01% of the benefit for 26.58% less time. Missing harms fell from 1,451 to 561. The same gate admitted 96.8% on RareKeys. |

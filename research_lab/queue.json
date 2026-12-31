@@ -63,23 +63,6 @@
     ]
   },
   {
-    "id": "recsa-words",
-    "track": "integration",
-    "title": "Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm?",
-    "hypothesis": "Test whether one earlier use improves natural predictions on held-out nouns, verbs and adjectives, and whether opening on unrelated passages is harmful.",
-    "test": "Match natural repeats on previously untargeted nouns, verbs and adjectives, and test next-word utility under a frozen reader.",
-    "prerequisite": "Require correct address utility on each word class before training, disjoint sources and masked views and a truthful scoring path.",
-    "stop": "Stop for failed support or control, no held-out target benefit from oracle reads, nonfinite values or validation below 5% after 512 updates.",
-    "cost": "GPU0 4,096 matched updates in two continuations, frozen reader tests, replay and audit.",
-    "evidence": [
-      "F353",
-      "F358",
-      "F385",
-      "F520",
-      "F528"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

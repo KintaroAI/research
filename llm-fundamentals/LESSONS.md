@@ -862,3 +862,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F538](00538-recsa-chain/README.md) Compare preserving chronological links with using the best event to guide another search, then intervene on its identity.
 
 [F537](00537-recsa-selective/README.md) Separate declining lookup from declining expensive checks after retrieval. Compare learned benefit with predicting a source hit, an exact call-count expectation and an alternative search method.
+
+[F534](00534-recsa-words/README.md) Keep the known target time, hidden word and search views separate. Test the unchanged reader with a supplied earlier word, a wrong location, a learned choice and a missing source.

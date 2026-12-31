@@ -153,3 +153,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F538](llm-fundamentals/00538-recsa-chain/README.md) · Keeping consecutive passages together found 778/3,072 older sources. Following a retrieved event found 455 versus 616 directly. Supplying the right event gave 799.
 
 * [F537](llm-fundamentals/00537-recsa-selective/README.md) · Checking candidates kept 90.01% of the benefit for 26.58% less time. Missing harms fell from 1,451 to 561. The same gate admitted 96.8% on RareKeys.
+
+* [F534](llm-fundamentals/00534-recsa-words/README.md) · The adapted locator found 127/384 earlier groups versus 75 before adaptation. Correct next words rose from 40 to 65. Random competitors found 122 groups.
