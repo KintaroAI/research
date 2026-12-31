@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 531 experiments listed. [F00527](00527-recsa-assignment/README.md). Keeping the same preferred source, learned weighting saved .002572 balanced bits over fitted constants and .003961 over reassigned weights on F386 with three forecasts. The 43-parameter score retained 96.86% of the benefit.
+**State (2026-12-30)** · 532 experiments listed. [F00527](00527-recsa-assignment/README.md). Keeping the same preferred source, learned weighting saved .002572 balanced bits over fitted constants and .003961 over reassigned weights on F386 with three forecasts. The 43-parameter score retained 96.86% of the benefit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -705,6 +705,7 @@ pip install torch numpy
 | [00528-recsa-openings](./00528-recsa-openings/) | Planned | Does the earlier-passage preference improve distant access and actual reading without losing later introductions? |
 | [00529-recsa-branch](./00529-recsa-branch/) | Planned | Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits? |
 | [00530-recsa-decoy](./00530-recsa-decoy/) | Planned | Does a local comparison protect the true clue from a misleading copy without losing useful recalls? |
+| [00531-recsa-stream](./00531-recsa-stream/) | Planned | Can a learned mixture improve forecasts on a changing bank at a comparable measured cost? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

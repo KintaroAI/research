@@ -1,0 +1,85 @@
+{
+  "id": "recsa-stream",
+  "plan": "llm-fundamentals/tasks/00519-recsa-stream.md",
+  "plan_sha256": "027996904d68cea47e0f8b34c7f4c23a9528ec2d2b835625afe2d222a34866a9",
+  "setup": "Replay F460 Cap and compare frozen learned weights against Soft at the same read budget. Time one-pass and original pricing.",
+  "claim": "Can a learned mixture improve forecasts on a changing bank at a comparable measured cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Bind source, reader, query encoder, fitted scorers and F460 pricing evidence."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1920,
+      "reason": "Confirm paired eligibility, distinct fit documents and active windows extending beyond F386 targets."
+    },
+    {
+      "metric": "errors",
+      "group": "protected",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1920,
+      "reason": "Verify that hidden and future subwords are excluded from the scoring input."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Reproduce the Cap search keys and both candidates on an early snapshot."
+    },
+    {
+      "metric": "errors",
+      "group": "pricing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Compare one-pass pricing, the archived prices and rank decisions on each trial."
+    },
+    {
+      "metric": "errors",
+      "group": "forecast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match stored Recent and accepted or declined Soft forecasts. Require supplied-record savings of at least .02 bits on the complete archive."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Ensure changing late inputs leaves earlier costs and decisions independent of the withheld answers."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "arithmetic",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test budget, swapping and linear inference, causal mixture scoring and eligibility counts."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check the quality, timing and uncertainty decisions."
+    }
+  ]
+}

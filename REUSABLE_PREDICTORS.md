@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F531](llm-fundamentals/00531-recsa-stream/README.md) · Can a learned mixture improve forecasts on a changing bank at a comparable measured cost?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F527](llm-fundamentals/00527-recsa-assignment/README.md) · Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain.
 
