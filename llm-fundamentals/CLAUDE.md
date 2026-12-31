@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00507 · Two learned columns for child size changed the transmitted bits but gave no reliable gain. Against the matching F501 fits, all 16 overall intervals included zero. No three-leaf grouping passed. Left practice retained both original tasks. Right narrowly missed a four-leaf control. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00510 · Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -812,6 +812,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F508](00508-recsa-width/README.md) Keep the budget fixed and force the newest openings. Check retention beyond their direct reach and the longest tested dependency.
 
 [F507](00507-subword-edgecount/README.md) Supply each child size as a centered scalar. Compare with identical practice without the projection and test reversed or erased sizes at fixed weights.
+
+[F510](00510-recsa-reopen/README.md) Test the location and apparent distance of retrieved keys separately, holding prior weight fixed.
 
 ## Build & Test Commands
 

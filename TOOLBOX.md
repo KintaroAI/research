@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F511] will test fixed apparent distances for known groups and confirm age 256 on the 384 other open stories.
 
-[F510] will replace one 512-token mean with the exact group of eight, matching a wrong address and testing real and nearer virtual positions.
+[F510] supplied the correct eight IDs to Age4 at 16K. Advancing their rotary slots by the exact 15,360-ID interruption gave 70/128 paired wins versus zero at the real positions and zero for both displaced controls.
 
 [F509] found equivalent mean loss within ±.002 against an independent history at width four on 43,008 other targets and 14,336 original ones.
 

@@ -221,3 +221,5 @@ includes stable IDs with trainable embeddings.
 * [F508](llm-fundamentals/00508-recsa-width/README.md) · Search16 kept 256/275 dense identities and cost .00936 extra bits. It solved 278 pairs to Recent16’s 96 with the same opening budget. The strict overlap margin crossed zero.
 
 * [F507](llm-fundamentals/00507-subword-edgecount/README.md) · Explicit child sizes left the three-leaf tradeoff intact. Correct counts had no consistent advantage over flipped or erased counts. All overall comparisons with F501 included zero.
+
+* [F510](llm-fundamentals/00510-recsa-reopen/README.md) · The right eight items solved 70/128 after shifting keys closer and zero at their actual distance. The wrong group solved zero at both distances.

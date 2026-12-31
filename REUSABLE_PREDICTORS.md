@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F507](llm-fundamentals/00507-subword-edgecount/README.md) · Explicit child sizes left the three-leaf tradeoff intact. Correct counts had no consistent advantage over flipped or erased counts. All overall comparisons with F501 included zero.
+[F510](llm-fundamentals/00510-recsa-reopen/README.md) · The right eight items solved 70/128 after shifting keys closer and zero at their actual distance. The wrong group solved zero at both distances.
 
-Qualify a direct reader of the three Q4 leaves before changing the shared merge again. Keep the practiced balanced cases and the unbalanced transfer test separate.
+Test a fixed virtual distance in F511 on these 128 stories and the 384 other interruptions. Keep address discovery separate from the apparent age of the supplied keys.
 
 Open work in `/tmp/recsa-1230`
 
-[F510](llm-fundamentals/00510-recsa-reopen/README.md) · [F511](llm-fundamentals/00511-recsa-fixedage/README.md) · [F512](llm-fundamentals/00512-recsa-relocate/README.md)
+[F511](llm-fundamentals/00511-recsa-fixedage/README.md) · [F512](llm-fundamentals/00512-recsa-relocate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 513 experiments listed. [F00507](00507-subword-edgecount/README.md). Two learned columns for child size changed the transmitted bits but gave no reliable gain. Against the matching F501 fits, all 16 overall intervals included zero. No three-leaf grouping passed. Left practice retained both original tasks. Right narrowly missed a four-leaf control.
+**State (2026-12-30)** · 513 experiments listed. [F00510](00510-recsa-reopen/README.md). Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -684,7 +684,7 @@ pip install torch numpy
 | [00507-subword-edgecount](./00507-subword-edgecount/) | Negative. Child sizes changed messages without a reliable gain | Explicit child sizes left the three-leaf tradeoff intact. Correct counts had no consistent advantage over flipped or erased counts. All overall comparisons with F501 included zero. |
 | [00508-recsa-width](./00508-recsa-width/) | Wider content search passed the standard replacement on other stories | Search16 kept 256/275 dense identities and cost .00936 extra bits. It solved 278 pairs to Recent16’s 96 with the same opening budget. The strict overlap margin crossed zero. |
 | [00509-recsa-donor](./00509-recsa-donor/) | Independent donor text matched the wide reader | Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor. |
-| [00510-recsa-reopen](./00510-recsa-reopen/) | Planned | Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences? |
+| [00510-recsa-reopen](./00510-recsa-reopen/) | Near passed, distant failed | The right eight items solved 70/128 after shifting keys closer and zero at their actual distance. The wrong group solved zero at both distances. |
 | [00511-recsa-fixedage](./00511-recsa-fixedage/) | Planned | Can a fixed rotary distance preserve the effect of restoring the original time gap? |
 | [00512-recsa-relocate](./00512-recsa-relocate/) | Planned | Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions? |
 
