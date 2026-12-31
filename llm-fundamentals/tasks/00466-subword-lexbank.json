@@ -1,0 +1,93 @@
+{
+  "id": "subword-lexbank",
+  "plan": "llm-fundamentals/tasks/00466-subword-lexbank.md",
+  "plan_sha256": "dbede31c975e863f56fa8d838d5fba12b40f457f1d0459ff50868476bb11ec66",
+  "setup": "Double bank size and use separate open story documents to test literal ranking against learned and inverted retrieval.",
+  "claim": "Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify earlier models, hashes, lookup rules and prior selections."
+    },
+    {
+      "metric": "errors",
+      "group": "disjoint",
+      "op": "==",
+      "limit": 0,
+      "min_count": 49152,
+      "reason": "Exclude previous documents, overlaps, duplicate conditions and repeated queries."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Demand both present and missing support and balanced shards."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Recover true context versus wrong and recent controls on each shard."
+    },
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Restore Even, Literal and Blend on both F472 banks."
+    },
+    {
+      "metric": "errors",
+      "group": "size",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check larger Cap timing and exhaustive rankings at full size."
+    },
+    {
+      "metric": "errors",
+      "group": "postings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify correct and damaged lexical ranking and tie order."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check paired aggregation from simulated data through independent decisions."
+    },
+    {
+      "metric": "errors",
+      "group": "limits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify target, absence, coverage, substitute and directional limits."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Validate equal reader costs and separate search budgets."
+    }
+  ]
+}

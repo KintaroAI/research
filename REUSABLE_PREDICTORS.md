@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F478](llm-fundamentals/00478-subword-lexbank/README.md) · Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search?
+
 [F477](llm-fundamentals/00477-subword-edgewidth/README.md) · Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit.
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

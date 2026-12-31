@@ -2541,6 +2541,8 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
+[F478] will double the bank to 49,152 records on separate open documents. Compare a literal second finalist against folded keys, shifted scores and capped inverted searches.
+
 [F472] used literal overlap to rerank only the second of two finalists. Correct choices rose from 653 to 727 and 500 to 556. It beat the original and a shifted-score control on both reused panels. Giving the second place entirely to literal ranking raised the counts to 792 and 619 but missed one missing-source margin.
 
 [F467] moved an equal search allowance between depths. More early slots lowered mean savings on both open panels. More late slots reversed direction across them. A full scan would find only 92 and 65 net extra finalists. Even already reached 487 and 359 true records discarded by ranking.
@@ -4852,7 +4854,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1121 numbered reports**. The 576 recent records include replications,
+As of 2026-12-30 the toolbox links all **1122 numbered reports**. The 577 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4860,7 +4862,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 478 | [F22]–[F477] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 479 | [F22]–[F478] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5504,6 +5506,7 @@ Run `./research check` after editing.
 [F475]: llm-fundamentals/00475-recsa-nominate/README.md
 [F476]: llm-fundamentals/00476-subword-tagtest/README.md
 [F477]: llm-fundamentals/00477-subword-edgewidth/README.md
+[F478]: llm-fundamentals/00478-subword-lexbank/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

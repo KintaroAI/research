@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 478 experiments listed. [F00475](00475-recsa-nominate/README.md). With matched features a single name vote yielded 109 correct first choices after interruption. Broad suggestions gave 133 at lower ordinary cost. Both failed the joint limits.
+**State (2026-12-30)** · 479 experiments listed. [F00475](00475-recsa-nominate/README.md). With matched features a single name vote yielded 109 correct first choices after interruption. Broad suggestions gave 133 at lower ordinary cost. Both failed the joint limits.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -652,6 +652,7 @@ pip install torch numpy
 | [00475-recsa-nominate](./00475-recsa-nominate/) | Joint tests negative, individualized gates positive | Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text. |
 | [00476-subword-tagtest](./00476-subword-tagtest/) | Planned | Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target? |
 | [00477-subword-edgewidth](./00477-subword-edgewidth/) | Planned | Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit. |
+| [00478-subword-lexbank](./00478-subword-lexbank/) | Planned | Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
