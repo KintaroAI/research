@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 576 experiments listed. [F00573](00573-recsa-selectread/README.md). Gap retained 88.43% of Mix savings. Half retained 90.14% and saved 20.02% of hidden and 18.18% of output rows. Random half kept 89.89% in expectation.
+**State (2026-12-31)** · 576 experiments listed. [F00574](00574-recsa-warrant/README.md). A .05 prior on the full path kept .04514 of .04550 source-specific bits on interrupted endings. Original TinyStories lost .000036 versus recent copy. Neither natural stream passed the value test.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -748,7 +748,7 @@ pip install torch numpy
 | [00571-recsa-pairclue](./00571-recsa-pairclue/) | Planned | Can paired subword clues improve reading at equal posting visits? |
 | [00572-recsa-vspans](./00572-recsa-vspans/) | Literal copying and reopening a passage each helped | The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote. |
 | [00573-recsa-selectread](./00573-recsa-selectread/) | The ranking lead failed to target second reads | Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets. |
-| [00574-recsa-warrant](./00574-recsa-warrant/) | Planned | Can the reader keep eighty percent of passage utility within a small allowance for ordinary text? |
+| [00574-recsa-warrant](./00574-recsa-warrant/) | A protected reader kept the interruption benefit | Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups. |
 | [00575-recsa-defer](./00575-recsa-defer/) | Planned | Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

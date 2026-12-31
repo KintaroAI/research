@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00573 · Gap retained 88.43% of Mix savings. Half retained 90.14% and saved 20.02% of hidden and 18.18% of output rows. Random half kept 89.89% in expectation. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00574 · A .05 prior on the full path kept .04514 of .04550 source-specific bits on interrupted endings. Original TinyStories lost .000036 versus recent copy. Neither natural stream passed the value test. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

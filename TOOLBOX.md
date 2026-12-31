@@ -2794,7 +2794,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F575] will use local evidence to reduce the actual number of distant passages needed by a protected reader.
 
-[F574] will test a protected path between recent continuation memory and a full passage reader on edited and unedited text.
+[F574] retained .04514 of .04550 source-specific bits with a 5% prior on the full reader. Unedited stories cost .000036 over recent voting.
 
 [F573] kept 88.43% of Mix savings with a score threshold and 90.14% when the closest contests received half a batch of second reads. Random assignment of half kept 89.89% in expectation. Always first kept 79.77%.
 

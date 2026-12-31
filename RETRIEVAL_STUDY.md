@@ -327,3 +327,5 @@ both local baselines on separate evaluation stories.
 * [F572](llm-fundamentals/00572-recsa-vspans/README.md) · The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote.
 
 * [F573](llm-fundamentals/00573-recsa-selectread/README.md) · Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets.
+
+* [F574](llm-fundamentals/00574-recsa-warrant/README.md) · Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups.

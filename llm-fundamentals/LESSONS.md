@@ -930,3 +930,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F572](00572-recsa-vspans/README.md) Use identical continuation votes with and without passage retrieval. Remove the source and keep targets, clock and voting rule identical.
 
 [F573](00573-recsa-selectread/README.md) Count padded batches, compare always first and always both, and hold calls fixed within each group for the random assignment. Rank confidence need not price the value of a second read.
+
+[F574](00574-recsa-warrant/README.md) Keep a strong recent reader with short continuation votes and give a small initial prior to a more flexible reader. Compare to the same flexible reader without passages.
