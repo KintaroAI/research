@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00456 · At 65,536 the cache produced 2,038 of 2,048 full evaluation top choices. Both incremental readers met the four fidelity gates at every length. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00455 · A proportional budget raised correct choices from 16 to 19 on the newest 87 stories. Earlier merging gave 35 and bounded pages gave 33. Pages kept 92.24% of Static savings but missed the 95% target and coverage. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -696,6 +696,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F451](00451-subword-runs/README.md) Use immutable append IDs and one global beam across sorted blocks. Charge burst work, all merge levels and raw tails. Check source coverage by arrival age.
 
 [F456](00456-recsa-append/README.md) Build a KV cache with one-time carries. Compare streaming against full evaluation at matched prefixes and poison future cells.
+
+[F455](00455-subword-runfair/README.md) Separate the effect of recent slot allocation from content grouping. Compare completed and incomplete pages and keep a missing-source guard at matched scores.
 
 ## Build & Test Commands
 

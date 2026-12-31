@@ -105,3 +105,5 @@ includes stable IDs with trainable embeddings.
 * [F451](llm-fundamentals/00451-subword-runs/README.md) · Log kept 86.58% of Static savings. Linear merges kept 68.17%, below fixed chunks at 84.41%. Log chose 263 of the oldest 700 correctly, matching Static, but lost 50 wins in the newer half.
 
 * [F456](llm-fundamentals/00456-recsa-append/README.md) · Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K.
+
+* [F455](llm-fundamentals/00455-subword-runfair/README.md) · Fair doubled slots for recent records but won only three more. Pages kept 92.24% of Static savings within O(N log N) total work. A half-finished page left the newest records unvisited in 27% of trials.

@@ -47,22 +47,6 @@
     ]
   },
   {
-    "id": "subword-runfair",
-    "track": "integration",
-    "title": "Can size-based allocation or closing larger content groups recover useful evidence from recent arrivals?",
-    "hypothesis": "Compare proportional slots, earlier carries and capped page rebuilding on the F451 stream. Check the newest four chunks at 56 and 64 chunks.",
-    "test": "Reopen F451 on two stream prefixes with proportional selection, earlier merge completion and fixed pages.",
-    "prerequisite": "Verify F451, its reader and support, prefix visibility, schedule, quota and price controls.",
-    "stop": "Retain 95% of Static savings with coverage, missing-source and maintenance guards. Report evidence displaced by recent reservations.",
-    "cost": "Single CPU thread for timing, shared GPU 1 for reader controls and verified forecasts. No training.",
-    "evidence": [
-      "F341",
-      "F347",
-      "F447",
-      "F451"
-    ]
-  },
-  {
     "id": "recsa-varied",
     "track": "integration",
     "title": "Does interrupted practice interleaved with intact text recover distant facts without losing intact wins?",

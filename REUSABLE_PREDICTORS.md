@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F459](llm-fundamentals/00459-recsa-ordinary/README.md) · Can restricting retrieval to changing the conditional distribution of name-like IDs preserve interrupted recall and ordinary language quality?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F456](llm-fundamentals/00456-recsa-append/README.md) · Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K.
+[F455](llm-fundamentals/00455-subword-runfair/README.md) · Fair doubled slots for recent records but won only three more. Pages kept 92.24% of Static savings within O(N log N) total work. A half-finished page left the newest records unvisited in 27% of trials.
 
-Time F456 one-token cache updates in F458 after F446 releases GPU 0. Preserve F454’s equal mixture of intact and interrupted training.
+Try bounded intermediate page closures. Then separate early and late beam losses at fixed search work. Compare the same true records at incomplete and complete boundaries.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F453](llm-fundamentals/00453-subword-rehearse/README.md)
-[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F455](llm-fundamentals/00455-subword-runfair/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F458](llm-fundamentals/00458-recsa-latency/README.md)
+[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F458](llm-fundamentals/00458-recsa-latency/README.md)
+[F459](llm-fundamentals/00459-recsa-ordinary/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -2519,7 +2519,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F455] will compare proportional slots, earlier carries and capped page rebuilding on the F451 stream. Check the newest four chunks at 56 and 64 chunks.
+[F455] gave recent records twice the slots but selected only three more true sources among 87. Completing content groups raised correct selections from 16 to 35. Fixed pages reached 33 at O(N log N) total work, with only 17 of 82 on the earlier unfinished page.
 
 [F451] kept a single global beam over growing blocks. Log used 7.01 times fewer projections than resetting at every flush. Its newest four chunks received just 5.99 of 192 record scores. Fixed chunks saved .023954 bits against .024572 for Log.
 
