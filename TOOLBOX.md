@@ -2299,6 +2299,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F481] will test whether indexing pairs of rare tags recovers Full hits at 524,288 records under F479’s posting budget. Count all probes and extra bytes.
+
 [F479] searched the shortest lists first and rescored eight tags per reached record. A 512-visit cap got 402 correct top-eight lists versus 408 exhaustive at 65,536. At 524,288 that rule managed 136 versus 221. Full itself fell from 67.1% to 14.4%.
 
 [F476] will confirm compact subword addresses on 3,072 different stories and measure the cost when no source exists.
@@ -4858,7 +4860,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1124 numbered reports**. The 579 recent records include replications,
+As of 2026-12-30 the toolbox links all **1125 numbered reports**. The 580 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4866,7 +4868,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 481 | [F22]–[F480] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 482 | [F22]–[F481] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5513,6 +5515,7 @@ Run `./research check` after editing.
 [F478]: llm-fundamentals/00478-subword-lexbank/README.md
 [F479]: llm-fundamentals/00479-subword-budgetpost/README.md
 [F480]: llm-fundamentals/00480-recsa-layerwise/README.md
+[F481]: llm-fundamentals/00481-subword-pairpost/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

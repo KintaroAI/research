@@ -1,0 +1,69 @@
+{
+  "id": "subword-pairpost",
+  "plan": "llm-fundamentals/tasks/00469-subword-pairpost.md",
+  "plan_sha256": "c8aa49f78f33950f3f415e211a22b0cc1b97d572c84cc1e21698be3e889cdc70",
+  "setup": "Use sparse unordered pairs among F479's fixed eight tags. Limit posting visits and charge probes and bytes.",
+  "claim": "Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check F257, F471 and F479 inputs, raw tables and tag definitions."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Confirm questions have exactly one true source across the two banks at every size."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Rebuild Full and Rescore32 decisions for all sizes in both original banks."
+    },
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify direct pair maps, missed pairs, partial reads and padded tags."
+    },
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Distinguish matching from damaged queries and test unseen suffix isolation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm hard caps on visits and saved IDs, storage and actual dictionary probes."
+    },
+    {
+      "metric": "errors",
+      "group": "margins",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify recovery, cost, retention and bank-conditioned guards on synthetic data."
+    }
+  ]
+}

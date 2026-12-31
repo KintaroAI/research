@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F481](llm-fundamentals/00481-subword-pairpost/README.md) · Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F479](llm-fundamentals/00479-subword-budgetpost/README.md) · Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221.
 
