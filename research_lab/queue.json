@@ -1,5 +1,21 @@
 [
   {
+    "id": "subword-edgewidth",
+    "track": "integration",
+    "title": "Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit.",
+    "hypothesis": "Compare 28 or 112 binary or FP16 values per child at a fixed hard root. Include direct compression and architecture-matched controls.",
+    "test": "Hold the 28-bit hard root fixed and change only the width and precision of the two intermediate messages, with matched Latest and Broken controls.",
+    "prerequisite": "Replay F469 and require raw older evidence plus exact initial hard signs.",
+    "stop": "Beat matched recency and mismatches and approach Direct within .01 at 28 bytes and 16 positions.",
+    "cost": "Eleven 8192-update fits reusing the F469 stream and baselines, fresh replay and CPU audit.",
+    "evidence": [
+      "F469",
+      "F466",
+      "F463",
+      "F440"
+    ]
+  },
+  {
     "id": "subword-tagtest",
     "track": "integration",
     "title": "Does the secondary eight-ID lead generalize, and does it stay within the earlier missing-source risk target?",

@@ -1,0 +1,93 @@
+{
+  "id": "subword-edgewidth",
+  "plan": "llm-fundamentals/tasks/00465-subword-edgewidth.md",
+  "plan_sha256": "77cf99c30a57061578c590200a57d36cb61d79e8b88a03927c87c75ac2cc3e81",
+  "setup": "Hold the 28-bit hard root fixed and change only the width and precision of the two intermediate messages, with matched Latest and Broken controls.",
+  "claim": "Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Keep both F469 panels exactly fixed."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Keep all pilot stories separate."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2097152,
+      "reason": "Verify identical training examples and order."
+    },
+    {
+      "metric": "errors",
+      "group": "old",
+      "op": "==",
+      "limit": 0,
+      "min_count": 400,
+      "reason": "Preserve eligible older-only repeats in each panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Reproduce original Tree and Direct using terminal weights."
+    },
+    {
+      "metric": "errors",
+      "group": "raw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require earlier raw evidence in each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 11,
+      "reason": "Confirm initial identity, gradients, isolation and disposable updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Reparse child arrays, delivered 224-bit roots and charged Huffman packets."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check first-target causality at the receiver."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Test negative, inconclusive and success paths."
+    }
+  ]
+}

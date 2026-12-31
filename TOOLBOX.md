@@ -2666,6 +2666,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F477] will compare 28 or 112 binary or FP16 values per child at a fixed hard root. Include direct compression and architecture-matched controls.
+
 [F469] will merge two 28-bit messages and reuse the operation over four leaves. Compare direct, frozen, latest and broken training.
 
 [F466] replicated the 28-bit result on 8,192 new passages with .08555 bits saved over the latest 16 IDs. On 2,048 additional story pairs sharing identical keyword messages, swapping signs cost .24930 bits overall and .19835 on new targets. Huffman at the same bytes saved .16241 and .16018 more at about 25 positions.
@@ -4850,7 +4852,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1120 numbered reports**. The 575 recent records include replications,
+As of 2026-12-30 the toolbox links all **1121 numbered reports**. The 576 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4858,7 +4860,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 477 | [F22]–[F476] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 478 | [F22]–[F477] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5501,6 +5503,7 @@ Run `./research check` after editing.
 [F474]: llm-fundamentals/00474-subword-keychain/README.md
 [F475]: llm-fundamentals/00475-recsa-nominate/README.md
 [F476]: llm-fundamentals/00476-subword-tagtest/README.md
+[F477]: llm-fundamentals/00477-subword-edgewidth/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
