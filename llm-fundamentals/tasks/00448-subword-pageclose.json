@@ -1,0 +1,101 @@
+{
+  "id": "subword-pageclose",
+  "plan": "llm-fundamentals/tasks/00448-subword-pageclose.md",
+  "plan_sha256": "d5fc48df1bbc1645f89b2e55998bbad8bea7a98f53aa493b630df37790dfd5c2",
+  "setup": "Evaluate bounded intermediate page closures on separate F386 documents and new ending targets at four arrival boundaries.",
+  "claim": "Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1,
+      "reason": "Pin F455 and upstream sources, hardware, checkpoints and rules."
+    },
+    {
+      "metric": "errors",
+      "group": "documents",
+      "op": "==",
+      "limit": 0,
+      "min_count": 27008,
+      "reason": "Confirm disjoint F386 and F376 documents and exact saved addresses."
+    },
+    {
+      "metric": "errors",
+      "group": "endings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1792,
+      "reason": "Confirm new target positions, no exact training hits and both bank supports."
+    },
+    {
+      "metric": "errors",
+      "group": "whole",
+      "op": "==",
+      "limit": 0,
+      "min_count": 500,
+      "reason": "Require wholly new observation-plus-target windows for a separate diagnostic."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify arrived, affected, older and newest four groups at every snapshot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Check supplied record against rotated and recent contexts."
+    },
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Rebuild F455 endpoint identities and verify strong controls."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Damage later answers and hidden text before checking known inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "index",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check arbitrary prefixes, schedules, exhaustive routes and immutable records."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "repeat",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Enforce copy weighting, reverse order and exact replay controls."
+    },
+    {
+      "metric": "errors",
+      "group": "limits",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check gain, retention, missing, coverage and cost limits."
+    }
+  ]
+}

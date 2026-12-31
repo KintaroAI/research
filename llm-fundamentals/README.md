@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 460 experiments listed. [F00455](00455-subword-runfair/README.md). A proportional budget raised correct choices from 16 to 19 on the newest 87 stories. Earlier merging gave 35 and bounded pages gave 33. Pages kept 92.24% of Static savings but missed the 95% target and coverage.
+**State (2026-12-30)** · 461 experiments listed. [F00455](00455-subword-runfair/README.md). A proportional budget raised correct choices from 16 to 19 on the newest 87 stories. Earlier merging gave 35 and bounded pages gave 33. Pages kept 92.24% of Static savings but missed the 95% target and coverage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -634,6 +634,7 @@ pip install torch numpy
 | [00457-subword-reindex](./00457-subword-reindex/) | Planned | Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails? |
 | [00458-recsa-latency](./00458-recsa-latency/) | Planned | Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized? |
 | [00459-recsa-ordinary](./00459-recsa-ordinary/) | Planned | Can restricting retrieval to changing the conditional distribution of name-like IDs preserve interrupted recall and ordinary language quality? |
+| [00460-subword-pageclose](./00460-subword-pageclose/) | Planned | Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
