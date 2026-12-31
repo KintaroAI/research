@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 568 experiments listed. [F00562](00562-recsa-livepost/README.md). Updating only reached term weights kept all scores. Near 49,152 records a single insert and lookup took 589 and 555 microseconds on F478 and F542 against about 9,500 originally.
+**State (2026-12-31)** · 568 experiments listed. [F00564](00564-recsa-phase/README.md). Across 512-token streams, History saved .04802 on identical interrupted endings, .04701 specific to the retained source. It skipped 67.27% of intact ending coverage.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -738,7 +738,7 @@ pip install torch numpy
 | [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
 | [00562-recsa-livepost](./00562-recsa-livepost/) | Fast individual inserts and exact growing lookup | Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms. |
 | [00563-recsa-lookback](./00563-recsa-lookback/) | Recent local prices reduced intact lookups | History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present. |
-| [00564-recsa-phase](./00564-recsa-phase/) | Planned | Does the four-bit trigger retain retrieval quality at arbitrary resumption phases? |
+| [00564-recsa-phase](./00564-recsa-phase/) | Retrieval gains survived unfamiliar alignment to the reset clock | History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories. |
 | [00565-recsa-mixcost](./00565-recsa-mixcost/) | Planned | Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together? |
 | [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
 | [00567-recsa-tape](./00567-recsa-tape/) | Planned | Can earlier passages improve predictions of unedited text at a tolerable local cost? |

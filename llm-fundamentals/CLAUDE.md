@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00562 · Updating only reached term weights kept all scores. Near 49,152 records a single insert and lookup took 589 and 555 microseconds on F478 and F542 against about 9,500 originally. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00564 · Across 512-token streams, History saved .04802 on identical interrupted endings, .04701 specific to the retained source. It skipped 67.27% of intact ending coverage. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

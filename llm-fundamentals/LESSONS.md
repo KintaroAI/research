@@ -912,3 +912,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F563](00563-recsa-lookback/README.md) Use observed words to decide whether a longer local context is already useful. Charge for scoring that evidence even if no memory is consulted.
 
 [F562](00562-recsa-livepost/README.md) Compute fresh inverse frequencies on the current query instead of refreshing the table at every insert. Verify full rankings on changing prefixes. Reserve scratch for each reader or serialize access.
+
+[F564](00564-recsa-phase/README.md) Randomize the offset of real resumptions against the fixed clock. Evaluate the same ending and report how long it takes to open a useful neighborhood again.

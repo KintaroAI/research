@@ -2792,7 +2792,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F565] will time F555 Mix through Found and Shared against both full single searches and Wide, including a compiled tree traversal and on-demand half keys.
 
-[F564] will place 128-token endings at every phase in 512 consecutive predictions.
+[F564] retained .04802 per interrupted ID at arbitrary clock phase against adaptive local, .04701 specific to having the earlier source. Serving 32.73% of intact endings with a read cost .00430 versus 512.
 
 [F563] used the earlier 96 and 512 context forecast prices to skip 71.47% of intact and 25.51% of total calls, preserving 97.53% of interrupted gains.
 

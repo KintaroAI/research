@@ -47,20 +47,6 @@
     ]
   },
   {
-    "id": "recsa-phase",
-    "track": "integration",
-    "title": "Does the four-bit trigger retain retrieval quality at arbitrary resumption phases?",
-    "hypothesis": "Place 128-token endings at every phase in 512 consecutive predictions.",
-    "test": "Keep F558 source, F563 gate and all weights fixed. Score 512 continuous subwords with an unannounced return and shuffled reset alignment.",
-    "prerequisite": "Check aligned scores, key visibility, pilot, crop, frozen archives and the decision clock.",
-    "stop": "Retain 60 percent of earlier gains without exceeding .005 added cost on intact and removed.",
-    "cost": "Same frozen models. Replay 3.15 million scored IDs on shifted histories with controls, CPU and GPU verification.",
-    "evidence": [
-      "F558",
-      "F563"
-    ]
-  },
-  {
     "id": "recsa-doublebank",
     "track": "integration",
     "title": "Does mixed search retain its advantage after a second set of 49,152 records arrives?",
