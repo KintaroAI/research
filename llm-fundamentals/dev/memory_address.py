@@ -60,7 +60,16 @@ class Sources:
 
 
 class Questions:
-    forecast=Panel.forecast
+    def forecast(self,x,direction,arm):
+        # F590 by_order parses inverse English. Use the same underlying
+        # facts for that recount, keeping changed strings for reads and audit.
+        from types import SimpleNamespace
+        canonical=[]
+        for r in self.rows:
+            a,b=boxes.facts(r,r["a"],r["b"],"inverse")
+            canonical.append(dict(r,left=a,right=b,arms=r.setdefault("arms",{})))
+        view=SimpleNamespace(reader=self.reader,rows=canonical,choices=self.choices)
+        return Panel.forecast(view,x,direction,arm)
 
     def __init__(self,compact,split,form):
         self.compact=compact
