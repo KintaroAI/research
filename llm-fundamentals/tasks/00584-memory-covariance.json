@@ -1,0 +1,77 @@
+{
+  "id": "memory-covariance",
+  "plan": "llm-fundamentals/tasks/00584-memory-covariance.md",
+  "plan_sha256": "5a492095415ce742562352a3a0cdedd7dabd6473515fa25809c52e23081a3375",
+  "setup": "Qwen aa8e7253, F594 selector, paired vs shuffled strings, F590 scenes and four local address changes, three starts.",
+  "claim": "Does excess agreement between records teach the summarizer which words form an address?",
+  "input": [
+    {
+      "group": "oracle",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 768,
+      "reason": "Check every embedding slot and prompt."
+    },
+    {
+      "group": "vocab",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 40,
+      "reason": "Check new vocabulary has no overlap and the intended boundaries."
+    },
+    {
+      "group": "matched",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 3,
+      "reason": "Check same starts and inventories."
+    }
+  ],
+  "control": [
+    {
+      "group": "known",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.85,
+      "min_count": 256,
+      "reason": "Original compact text must be readable."
+    },
+    {
+      "group": "known",
+      "metric": "complete",
+      "op": ">=",
+      "limit": 0.5,
+      "min_count": 32,
+      "reason": "Check complete groups."
+    },
+    {
+      "group": "gradient",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 6,
+      "reason": "Check finite gradients and no reader updates."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "loss",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Check known order, covariance, overlap and reference fixtures."
+    },
+    {
+      "group": "metric",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Check sensitivity to swapped and tied data."
+    }
+  ]
+}

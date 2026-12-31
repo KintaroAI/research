@@ -1,77 +1,62 @@
 [
   {
-    "id": "memory-reader",
-    "track": "main",
-    "title": "Qualify a pretrained model on two interdependent facts",
-    "hypothesis": "A frozen reader can track a change in each of two independently supplied memories.",
-    "test": "Reverse assignments separately, ask two questions, then erase one record.",
-    "prerequisite": "Check answer tokens, source hashes, forced copies and balance.",
-    "stop": "Do not attribute text failures to a compressor.",
-    "cost": "One open text evaluation",
+    "id": "memory-covariance",
+    "track": "exploration",
+    "title": "Discover keys from coincident records",
+    "hypothesis": "Two changing words in a sentence may separate by their correlation with a second event.",
+    "test": "Compare paired and shuffled events with a lexical counting rule and new words. Score routing and frozen reader separately.",
+    "prerequisite": "Check controlled losses, actual reader inputs, seed pairing and no answer supervision.",
+    "stop": "No gain from preserving co-occurrence means the proposed credit assignment is unsupported.",
+    "cost": "Six small selector fits and frozen evaluation",
     "evidence": [
-      "F293",
-      "F323",
-      "F377"
+      "S33",
+      "F593",
+      "F594"
     ]
   },
   {
-    "id": "memory-bridge",
-    "track": "main",
-    "title": "Read independently compressed events with a frozen LLM",
-    "hypothesis": "An adapter can translate old summary vectors into usable evidence.",
-    "test": "Start with fresh F314 messages and a question-blind adapter. Test held-out pairs.",
-    "prerequisite": "Qualify the text reader and the writer separately before fitting.",
-    "stop": "Check each input and each question. Require intervention transfer.",
-    "cost": "One small helper fit and matched controls",
+    "id": "memory-index",
+    "track": "integration",
+    "title": "Find a memory using a relationship and a bounded index",
+    "hypothesis": "A role binding can supply a compact address even when the two observations use different wording.",
+    "test": "Insert interleaved records online. Compare an exact dictionary, a lexical index and continuous summaries with visits limited per operation.",
+    "prerequisite": "Track duplicates, collisions and words that also occur in distractors. Never use a gold address at retrieval.",
+    "stop": "Same word bags or simpler exact keys matching the learned path would remove the case for a learned address.",
+    "cost": "An increasing CPU archive with complete operation counts",
     "evidence": [
-      "F293",
-      "F323",
-      "F377"
+      "F593",
+      "F594",
+      "F571"
     ]
   },
   {
-    "id": "memory-ground",
-    "track": "main",
-    "title": "Ground summaries in reusable roles",
-    "hypothesis": "Training on roles without the eventual question can preserve relationships.",
-    "test": "Compare an independent role loss at a fixed summary budget.",
-    "prerequisite": "Qualify every single fact and verify the two writers have no cross access.",
-    "stop": "Reject shortcuts using just one source or the order of actors.",
-    "cost": "One supervised helper and text controls",
+    "id": "memory-recall",
+    "track": "integration",
+    "title": "Check actual answer quality after interleaving",
+    "hypothesis": "Looking up a summary from a natural cue can preserve reasoning after related interruptions.",
+    "test": "Combine the retrieved memory with new evidence. Compare supplied true memory, no cue, latest memory and limited search.",
+    "prerequisite": "Ensure that the cue does not reveal the requested answer and the question follows the memory.",
+    "stop": "Require reliable intervention pairs on a functioning reader and count the whole read.",
+    "cost": "One end-to-end frozen reader test",
     "evidence": [
-      "F293",
-      "F323",
-      "F377"
+      "F590",
+      "F594",
+      "F589"
     ]
   },
   {
-    "id": "memory-transfer",
-    "track": "main",
-    "title": "Check meaning beyond a two-way swap",
-    "hypothesis": "A grounded message might transfer to unfamiliar wording or operations.",
-    "test": "Change syntax or number of options on unseen questions.",
-    "prerequisite": "Require success on full text and reported scores per group.",
-    "stop": "Separate weak reader groups and reject any one-response shortcut.",
-    "cost": "A held-out inference panel",
+    "id": "memory-repair",
+    "track": "integration",
+    "title": "Can a second look repair a wrong memory?",
+    "hypothesis": "A clue in the first read might select a different and more useful second record.",
+    "test": "Compare targeted and unrelated second reads and an equal-budget first read.",
+    "prerequisite": "Retain an untouched hidden source, a correct address control and a balanced collision case.",
+    "stop": "Drop advice to read twice if more evidence or recency already explains the gain.",
+    "cost": "One bounded read comparison",
     "evidence": [
-      "F293",
-      "F323",
-      "F377"
-    ]
-  },
-  {
-    "id": "memory-objective",
-    "track": "main",
-    "title": "Compare objectives for learning to summarize",
-    "hypothesis": "A small writer can learn relationships from a teacher.",
-    "test": "Hold the downstream reader fixed and vary the writer objective.",
-    "prerequisite": "Same checks on the new writer and no question leakage.",
-    "stop": "Keep teacher targets out of the open test.",
-    "cost": "Small writer fits with a fixed reader",
-    "evidence": [
-      "F293",
-      "F323",
-      "F377"
+      "F571",
+      "F589",
+      "F594"
     ]
   },
   {
