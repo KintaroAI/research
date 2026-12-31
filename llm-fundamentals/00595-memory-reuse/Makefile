@@ -27,3 +27,7 @@ PAGE ?= $(HOME)/data/research/2026-12-31-frozen
 page:
 	python3 -B ../dev/memory_browser.py "$(DATA)" "$(PAGE)"
 	python3 -B ../dev/memory_city_browser.py "$(DATA)" "$(PAGE)"
+
+.PHONY: check-match
+check-match:
+	python3 -B ../dev/memory_failure.py "$(OUT)" matched

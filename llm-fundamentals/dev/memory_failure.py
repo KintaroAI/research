@@ -44,5 +44,28 @@ def trace(path):
     print("Soft and hard outcome",sorted(arm_changes.items()))
 
 
+
+
+def matched(root):
+    path=root/"matched"
+    rows=json.loads((path/"rows.json").read_text())
+    main=json.loads((root/"rows.json").read_text())
+    stats=json.loads((path/"results.json").read_text())
+    for r,b in zip(rows,main,strict=True):
+        assert dict(r,arms=b["arms"])==b
+    def groups(all_rows,arm):
+        return sum(all(hit(x,arm) for x in all_rows[i:i+16]) for i in range(0,len(all_rows),16))
+    for arm in ("original_soft","original_hard"):
+        s=stats[arm]
+        assert s["rows"]==sum(hit(r,arm) for r in rows)
+        assert s["unrestricted"]==sum(r["arms"][arm]["top"]==r["cities"][r["gold"]] for r in rows)
+        assert groups(rows,arm)==s["groups"]
+        for k,(point,low,high) in s["gain"].items():
+            assert point==(s["groups"]-groups(main,k))/512 and low<=point<=high
+    print("PASS English two-call control and gains")
+
+
 if __name__=="__main__":
     trace(Path(sys.argv[1]))
+    if len(sys.argv)>2:
+        matched(Path(sys.argv[1]))
