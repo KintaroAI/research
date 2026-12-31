@@ -886,3 +886,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F547](00547-recsa-unitkey/README.md) Normalize the sum after combining adjacent keys. Compare original lengths and displaced lengths at identical tree visits, then test the frozen reader.
 
 [F549](00549-recsa-repeatread/README.md) Replicate each reader with its original controls and thresholds. Distinguish a helpful copy head from one that preserves the required share of full forecasts.
+
+[F543](00543-recsa-continuous/README.md) Score all IDs of a continuous block. Share an old bank and unmodified causal history, recompute only the current question states, and compare with separate interventions for every offset.

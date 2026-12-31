@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F554](llm-fundamentals/00554-recsa-reconnect/README.md) · Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F549](llm-fundamentals/00549-recsa-repeatread/README.md) · On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings.
+[F543](llm-fundamentals/00543-recsa-continuous/README.md) · Protected retrieval saved .01548 bits/ID on interrupted passages and cost .00065 on intact text. The tree retained 90.25% of scan savings at 12.81% of comparisons.
 
-Preserve the RareKeys candidates and measure cold construction, updates, memory and total time with a compiled lookup.
+Test whether evenly spaced memory anchors retain continuous gains with matched search budget. Include intact and removed-source controls.
 
 Open work in `/tmp/recsa-1230`
 
-[F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F550](llm-fundamentals/00550-recsa-fastpost/README.md) · [F551](llm-fundamentals/00551-recsa-finalists/README.md)
-[F552](llm-fundamentals/00552-recsa-grid/README.md) · [F553](llm-fundamentals/00553-recsa-streamrank/README.md)
+[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · [F551](llm-fundamentals/00551-recsa-finalists/README.md) · [F552](llm-fundamentals/00552-recsa-grid/README.md)
+[F553](llm-fundamentals/00553-recsa-streamrank/README.md) · [F554](llm-fundamentals/00554-recsa-reconnect/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

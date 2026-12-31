@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 555 experiments listed. [F00549](00549-recsa-repeatread/README.md). Shared again beat Three by .000532 bits on RareKeys and .000623 with the tree. Pointer beat both controls but kept 58.61% and 39.85% of Three savings versus a 60% target.
+**State (2026-12-31)** · 555 experiments listed. [F00543](00543-recsa-continuous/README.md). Without supplied question timing, the protected content tree saved .01548 bits per ID on interrupted 128-ID endings, 90.25% of scan savings with 12.81% of comparisons. Removing the prefix left .00461 savings. Intact text cost .00065 extra. Only 15.3% of the interrupted gain came at the 192 dictionary words repeated from the prefix.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -717,7 +717,7 @@ pip install torch numpy
 | [00540-recsa-canopy](./00540-recsa-canopy/) | Learned parents missed both targets | Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed. |
 | [00541-recsa-floor](./00541-recsa-floor/) | Individual loss bounded, few extra first choices | A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices. |
 | [00542-recsa-calibration](./00542-recsa-calibration/) | Negative on prediction. Budget and protection passed | Changing search moved fixed admissions from 54.05% to 96.92%. A past-only median cut RareKeys admissions to 52.64% and halved harms, retaining 67.64% of savings. Cosine kept 79.00%. |
-| [00543-recsa-continuous](./00543-recsa-continuous/) | Planned | Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons? |
+| [00543-recsa-continuous](./00543-recsa-continuous/) | Continuous prediction passed, intact text lost slightly | Protected retrieval saved .01548 bits/ID on interrupted passages and cost .00065 on intact text. The tree retained 90.25% of scan savings at 12.81% of comparisons. |
 | [00544-recsa-pointer](./00544-recsa-pointer/) | One-pass pointer passed | One pass plus a pointer saved .02312 present and .00633 missing. Counting words saved .00312 and .00086. Most individual continuations still lost probability. |
 | [00545-recsa-interaction](./00545-recsa-interaction/) | Forced-source training failed | Combining word and key features failed with only 2/3,072 first hits on Rare. On the tree simple cosine found 907 versus 745 for sums. |
 | [00546-recsa-sharedprice](./00546-recsa-sharedprice/) | Forecast, missing-source and timing checks passed | Shared scored visible and future words together. Reader time fell 50.91%, total time 5.53%. Balanced savings rose from .021398 to .021883 bits. Search dominated. |

@@ -1880,7 +1880,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F545] found a failure after forcing the true source into each training set. Combine chose 2/3,072 first on Rare. Simple cosine on 16 tree candidates gave 907 versus 745 with summed keys.
 
-[F543] will test the protected content tree and a full scan at every position of continuous passages, with and without an earlier source.
+[F543] saved .01548 bits/ID on 2,048 interrupted 128-ID endings without announced repeats. The protected tree retained 90.25% of the scan gain with 12.81% of comparisons. Removing the source left .00461 savings. Intact text cost .00065 bits/ID extra.
 
 [F541] kept .519 of .810 bits per transfer target under a .05-bit worst-case floor. The strongest safe scalar blend kept .244. First choices rose from 40 to 43 versus 65 unprotected. Small losses became more frequent.
 

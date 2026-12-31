@@ -177,3 +177,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F547](llm-fundamentals/00547-recsa-unitkey/README.md) · Unit directions beat sums by 163 first hits and .00333 bits on present questions with unchanged storage and search. Ordered FP16 and FP64 pairs matched in 6,141/6,144 cases.
 
 * [F549](llm-fundamentals/00549-recsa-repeatread/README.md) · On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings.
+
+* [F543](llm-fundamentals/00543-recsa-continuous/README.md) · Protected retrieval saved .01548 bits/ID on interrupted passages and cost .00065 on intact text. The tree retained 90.25% of scan savings at 12.81% of comparisons.

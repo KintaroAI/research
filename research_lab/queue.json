@@ -80,21 +80,6 @@
     ]
   },
   {
-    "id": "recsa-continuous",
-    "track": "integration",
-    "title": "Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons?",
-    "hypothesis": "Test the protected content tree and a full scan at every position of continuous passages, with and without an earlier source.",
-    "test": "Continuous 128-target windows on 2,048 matched intact, interrupted and missing-source stories without supplied repetition timing.",
-    "prerequisite": "Check real support and positive controls, causal input and output mutations, 128 offsets against literal reader calls and exact work accounting.",
-    "stop": "Stop on failed reader, source or support controls, causal violations or exceeded protection bounds.",
-    "cost": "GPU0, no training, 2,048 matched triplets × 128 queries, three reader interventions and fresh replay.",
-    "evidence": [
-      "F444",
-      "F534",
-      "F541"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
