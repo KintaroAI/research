@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F514](llm-fundamentals/00514-recsa-confirmage/README.md) · Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs?
+
 [F513](llm-fundamentals/00513-recsa-exchange/README.md) · Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

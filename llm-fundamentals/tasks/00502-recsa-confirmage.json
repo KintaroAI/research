@@ -1,0 +1,53 @@
+{
+  "id": "recsa-confirmage",
+  "plan": "llm-fundamentals/tasks/00502-recsa-confirmage.md",
+  "plan_sha256": "75c6bbef8e677ba1e2dad429993dab7e68a60acc36fe762a9c48fc4a2240e1fd",
+  "setup": "F511 frozen second panel with the selected group beginning at question minus 128, displaced control, inherited exact-distance and age-256 anchors.",
+  "claim": "Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify F452, F494, F510 and F511 sources, settings and outputs."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Check assignments, actual and virtual addresses, timing and edits."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce all TrueNear and True256 answers, weights and first choices exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "placement",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require the same phase, prior and invisible suffix isolation on true and displaced groups."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check strict scoring, intersections, gain thresholds and uncertainty."
+    }
+  ]
+}

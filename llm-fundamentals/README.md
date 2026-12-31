@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 514 experiments listed. [F00510](00510-recsa-reopen/README.md). Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero.
+**State (2026-12-30)** · 515 experiments listed. [F00510](00510-recsa-reopen/README.md). Age4 solved 70/128 interrupted pairs at 16K when supplied the exact eight words and their original story distance. The same words at real positions and displaced words at either distance solved zero.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -688,6 +688,7 @@ pip install torch numpy
 | [00511-recsa-fixedage](./00511-recsa-fixedage/) | Planned | Can a fixed rotary distance preserve the effect of restoring the original time gap? |
 | [00512-recsa-relocate](./00512-recsa-relocate/) | Planned | Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions? |
 | [00513-recsa-exchange](./00513-recsa-exchange/) | Planned | Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget? |
+| [00514-recsa-confirmage](./00514-recsa-confirmage/) | Planned | Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
