@@ -12,6 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**30 December · [Memory retrieval](RETRIEVAL_STUDY.md) in progress until 02:48 Chicago on 31 December.**
+
+Compare wider and independent searches on [F515](llm-fundamentals/00515-recsa-closer/README.md)
+at equal work. Then test the locator and the cost of automatic retrieval.
+Use only the open data.
+
+## Previous recursive attention study
+
 **30 December · [Recursive attention study complete](RECSA_STUDY.md) ·
 [Browse the evidence](/home/user/data/research/2026-12-30-recsa/index.html#locate)**
 

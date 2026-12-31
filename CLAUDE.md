@@ -21,7 +21,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [F257–F323](SUBWORD_STUDY.md) tested learned subword summaries. [F323](llm-fundamentals/00323-subword-deploy/README.md) points to search as the next problem. Compare remote reads with a protected recent suffix.
+- **Text memory** · [Retrieval study](RETRIEVAL_STUDY.md) follows the [recursive attention results](RECSA_STUDY.md). Measure selection, reading and harm to ordinary text separately.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 
