@@ -2301,6 +2301,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F486] will test both frozen reading rules after 0, 32 and 96 hidden subwords, with a forced candidate and a supplied-address intervention.
+
 [F483] calibrated on F471, then on F476 cut high permissions on absent questions from 201 to 31 of 3,072. Removing the small weight on refusals reduced harmed questions from 2,654 to 25. This kept 89.39% of the present gain, just below 90%.
 
 [F482] will compare original and mapped queries on six writing dates, then center and whiten both vectors before comparison.
@@ -4868,7 +4870,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1129 numbered reports**. The 584 recent records include replications,
+As of 2026-12-30 the toolbox links all **1130 numbered reports**. The 585 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4876,7 +4878,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 486 | [F22]–[F485] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 487 | [F22]–[F486] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5528,6 +5530,7 @@ Run `./research check` after editing.
 [F483]: llm-fundamentals/00483-subword-silence/README.md
 [F484]: llm-fundamentals/00484-subword-edgepack/README.md
 [F485]: llm-fundamentals/00485-recsa-onehead/README.md
+[F486]: llm-fundamentals/00486-subword-delayread/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

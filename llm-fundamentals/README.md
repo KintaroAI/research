@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 486 experiments listed. [F00481](00481-subword-pairpost/README.md). At 524,288 records and a 608-visit cap, unordered tag pairs retained all 221 Full hits and added one. Rescore32 retained 107. Total mean address probes were 5,190 versus 17,848 Full posting visits, at 3.76× address space.
+**State (2026-12-30)** · 487 experiments listed. [F00481](00481-subword-pairpost/README.md). At 524,288 records and a 608-visit cap, unordered tag pairs retained all 221 Full hits and added one. Rescore32 retained 107. Total mean address probes were 5,190 versus 17,848 Full posting visits, at 3.76× address space.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -660,6 +660,7 @@ pip install torch numpy
 | [00483-subword-silence](./00483-subword-silence/) | Transfer narrowly missed, assignment passed | The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain. |
 | [00484-subword-edgepack](./00484-subword-edgepack/) | Planned | Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct. |
 | [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |
+| [00486-subword-delayread](./00486-subword-delayread/) | Planned | Does the reader still choose and use a memory after words are missing between the source and observation? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

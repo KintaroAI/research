@@ -1,0 +1,69 @@
+{
+  "id": "subword-delayread",
+  "plan": "llm-fundamentals/tasks/00474-subword-delayread.md",
+  "plan_sha256": "1bb658cfeaa85eb6c6cfbb51b8d7f4ff28dfe8f410d6706ccdfd20292dd1dc8e",
+  "setup": "Use Rare8, G5 and frozen reading policies on the same source across three gaps. Compare two independent sets of four separately mixed banks.",
+  "claim": "Does the reader still choose and use a memory after words are missing between the source and observation?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Pin shards and tokenizer, exclude prior training and evaluation records and all exact training windows."
+    },
+    {
+      "metric": "errors",
+      "group": "leakage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Confirm visible questions, temporal separation, no duplicate sources, quotes or within-record shortcuts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Replay F476 and F483 frozen lists, choices, gains, missing risks, thresholds and causal prices."
+    },
+    {
+      "metric": "errors",
+      "group": "readable",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Verify exact G5 output at supplied addresses, overall and within every bank and writing date."
+    },
+    {
+      "metric": "errors",
+      "group": "useful",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check gap-zero eligibility, shifted coverage and known-address gains in each bank."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "interventions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify forced inclusion, score ordering, ties, causal mixtures, displacement and missing conditions at each gap."
+    },
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check paired comparisons, margins and threshold directions on both panels."
+    }
+  ]
+}

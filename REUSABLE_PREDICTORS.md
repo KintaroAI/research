@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F486](llm-fundamentals/00486-subword-delayread/README.md) · Does the reader still choose and use a memory after words are missing between the source and observation?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F481](llm-fundamentals/00481-subword-pairpost/README.md) · Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered.
 
