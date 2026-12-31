@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F513](llm-fundamentals/00513-recsa-exchange/README.md) · Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F510](llm-fundamentals/00510-recsa-reopen/README.md) · The right eight items solved 70/128 after shifting keys closer and zero at their actual distance. The wrong group solved zero at both distances.
 

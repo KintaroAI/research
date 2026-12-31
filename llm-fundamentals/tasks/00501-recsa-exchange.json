@@ -1,0 +1,61 @@
+{
+  "id": "recsa-exchange",
+  "plan": "llm-fundamentals/tasks/00501-recsa-exchange.md",
+  "plan_sha256": "1977a3952128bbe7efb4a20641881c6b0c4dd7b0a2fb94691f2e5d6d330c347d",
+  "setup": "Replay independent intact Search16 schedules between F508 inputs at every head and time step under the original frozen weights.",
+  "claim": "Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Verify source prompts, choices, target prices and Full competence."
+    },
+    {
+      "metric": "errors",
+      "group": "windows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Confirm ordinary target order."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check exact self-replay and original decisions on both input types."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Edit donor and recipient suffixes independently."
+    },
+    {
+      "metric": "errors",
+      "group": "prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Verify complete prefix coverage with current open and matched schedule."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check point and confidence limits."
+    }
+  ]
+}

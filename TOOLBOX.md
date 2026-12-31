@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F513] will exchange intact F508 Search16 schedules at matching positions across independent inputs.
+
 [F512] will combine F444 learned addresses with fixed apparent age in Age4 at 16K. Test Gap gains against unchanged and real positions with intact safety.
 
 [F511] will test fixed apparent distances for known groups and confirm age 256 on the 384 other open stories.
@@ -4922,7 +4924,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1156 numbered reports**. The 611 recent records include replications,
+As of 2026-12-30 the toolbox links all **1157 numbered reports**. The 612 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4930,7 +4932,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 513 | [F22]–[F512] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 514 | [F22]–[F513] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5609,6 +5611,7 @@ Run `./research check` after editing.
 [F510]: llm-fundamentals/00510-recsa-reopen/README.md
 [F511]: llm-fundamentals/00511-recsa-fixedage/README.md
 [F512]: llm-fundamentals/00512-recsa-relocate/README.md
+[F513]: llm-fundamentals/00513-recsa-exchange/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
