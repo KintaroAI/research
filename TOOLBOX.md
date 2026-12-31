@@ -2700,6 +2700,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F501] will practice one three-leaf grouping in one eighth of cases. Check the held-out grouping separately and test two- and four-leaf retention on the original budget.
+
 [F497] will test three passages in the practiced balanced tree by referencing one message twice. Check which leaf is repeated at matched operations and hold out open shard 39.
 
 [F491] practiced the same merge on both two and four leaves. One in four short forecasts preserved four-leaf gains and reduced the worst short upper penalty to .00776. Neither three-leaf bracket met both the overall and earlier-repeat requirements.
@@ -4898,7 +4900,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1144 numbered reports**. The 599 recent records include replications,
+As of 2026-12-30 the toolbox links all **1145 numbered reports**. The 600 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4906,7 +4908,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 501 | [F22]–[F500] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 502 | [F22]–[F501] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5573,6 +5575,7 @@ Run `./research check` after editing.
 [F498]: llm-fundamentals/00498-subword-fidelity/README.md
 [F499]: llm-fundamentals/00499-recsa-swap/README.md
 [F500]: llm-fundamentals/00500-recsa-linebreak/README.md
+[F501]: llm-fundamentals/00501-subword-edgepractice/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,0 +1,101 @@
+{
+  "id": "subword-edgepractice",
+  "plan": "llm-fundamentals/tasks/00489-subword-edgepractice.md",
+  "plan_sha256": "c942320961d464ae725b3a2380f2336a30130dd0f5a909d20c7512b8e147d724",
+  "setup": "Replace one eighth of forecasts with one three-leaf shape while retaining F491 Quarter’s exact budget and deep rows.",
+  "claim": "One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Preserve all four F497 open panels for triples."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Use separate pilots on the practiced shapes only."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1048576,
+      "reason": "Preserve the original training windows and Q4 features."
+    },
+    {
+      "metric": "errors",
+      "group": "earlier",
+      "op": "==",
+      "limit": 0,
+      "min_count": 400,
+      "reason": "Require at least 100 B-only targets on each panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Replay F497 references and the F487 original retention controls."
+    },
+    {
+      "metric": "errors",
+      "group": "evidence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require positive raw evidence in the third leaf."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify disposable updates and isolation on each routing plan."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "masks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Check depth assignment, mirrored donors and matched budgets."
+    },
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Verify serialized intermediate messages and delivered packets."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check causal forecast alignment and excluded passages."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish positive, negative and interval-only results."
+    }
+  ]
+}

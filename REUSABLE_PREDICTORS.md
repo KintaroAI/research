@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F501](llm-fundamentals/00501-subword-edgepractice/README.md) · One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates.
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F495](llm-fundamentals/00495-recsa-storytime/README.md) · Five readers solved 46–58 of 64 nearby pairs. Even Dense solved zero with a short story in between. The test stopped before evaluating distant attention.
 

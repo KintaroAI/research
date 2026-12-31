@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 501 experiments listed. [F00495](00495-recsa-storytime/README.md). The readers solved 46 to 58 of 64 pairs with the name seven positions from the question. Every reader scored zero after a short book, so the test stopped before scoring distant names.
+**State (2026-12-30)** · 502 experiments listed. [F00495](00495-recsa-storytime/README.md). The readers solved 46 to 58 of 64 pairs with the name seven positions from the question. Every reader scored zero after a short book, so the test stopped before scoring distant names.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -675,6 +675,7 @@ pip install torch numpy
 | [00498-subword-fidelity](./00498-subword-fidelity/) | Planned | Does matching the attention head predict imitation better than next-word quality? |
 | [00499-recsa-swap](./00499-recsa-swap/) | Planned | Can original dense positions and correcting summary weights rescue RecSA as a direct replacement? |
 | [00500-recsa-linebreak](./00500-recsa-linebreak/) | Planned | Do single newlines restore reachable name recall enough to test distant evidence? |
+| [00501-subword-edgepractice](./00501-subword-edgepractice/) | Planned | One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

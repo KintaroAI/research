@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-edgepractice",
+    "track": "integration",
+    "title": "One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates.",
+    "hypothesis": "Practice one three-leaf grouping in one eighth of cases. Check the held-out grouping separately and test two- and four-leaf retention on the original budget.",
+    "test": "Replace one eighth of forecasts with one three-leaf shape while retaining F491 Quarter’s exact budget and deep rows.",
+    "prerequisite": "Replay F497 controls and F487 evidence, then test six isolated updates.",
+    "stop": "After Right practice, save .005 overall and .10 on B-only targets against both short references and donor B on all four panels.",
+    "cost": "Six matched 4096-step fits, two transfer directions, separate old tasks, replay and CPU audit.",
+    "evidence": [
+      "F497",
+      "F491",
+      "F487"
+    ]
+  },
+  {
     "id": "recsa-linebreak",
     "track": "integration",
     "title": "Do single newlines restore reachable name recall enough to test distant evidence?",
