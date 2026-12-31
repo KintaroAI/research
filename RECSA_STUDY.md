@@ -123,3 +123,5 @@ includes stable IDs with trainable embeddings.
 * [F460](llm-fundamentals/00460-subword-pageclose/README.md) · Closing a half page lifted selections from 39 to 75 of 238. Earlier losses cancelled the forecast gain overall. Cap matched eager retrieval at full size with 29.8% fewer projections and kept 93.17% of static savings.
 
 * [F464](llm-fundamentals/00464-recsa-compact/README.md) · Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths.
+
+* [F466](llm-fundamentals/00466-subword-keypairs/README.md) · JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets.

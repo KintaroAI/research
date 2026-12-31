@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F468](llm-fundamentals/00468-recsa-rolling/README.md) · Can the graphs reproduce compact eager sampling and state exactly at every position and length?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F464](llm-fundamentals/00464-recsa-compact/README.md) · Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths.
+[F466](llm-fundamentals/00466-subword-keypairs/README.md) · JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets.
 
-F454 and F461 address access after interruption. Keep fidelity and routing claims separate for F464.
+Test recursive composition of compact binary messages against the newest child and direct alternatives.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F465](llm-fundamentals/00465-recsa-permit/README.md) · [F466](llm-fundamentals/00466-subword-keypairs/README.md)
-[F467](llm-fundamentals/00467-subword-depthbudget/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F465](llm-fundamentals/00465-recsa-permit/README.md) · [F467](llm-fundamentals/00467-subword-depthbudget/README.md)
+[F468](llm-fundamentals/00468-recsa-rolling/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

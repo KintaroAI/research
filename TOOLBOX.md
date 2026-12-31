@@ -2652,7 +2652,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F466] will freeze F463 and exchange old messages between new stories with exactly the same two Rare IDs.
+[F466] replicated the 28-bit result on 8,192 new passages with .08555 bits saved over the latest 16 IDs. On 2,048 additional story pairs sharing identical keyword messages, swapping signs cost .24930 bits overall and .19835 on new targets. Huffman at the same bytes saved .16241 and .16018 more at about 25 positions.
 
 [F463] learned 28 signs for 48 older subwords and appended 14 recent literals. At 28 bytes and 16 positions a second model saved .06114 and .08023 bits over 16 literals, and .03780 and .03547 over learning on native means. Huffman at 28 bytes saved .16072 and .16785 more with about 25 positions. Count extra weights too.
 
