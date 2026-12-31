@@ -2792,6 +2792,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F574] will test a protected path between recent continuation memory and a full passage reader on edited and unedited text.
+
 [F573] will compare conditional second readings on F555 Mix against always first, always both and random calls matched within each group of 64.
 
 [F572] will test whether reopening a passage improves on literal continuation votes on interrupted stories.
@@ -5044,7 +5046,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1217 numbered reports**. The 672 recent records include replications,
+As of 2026-12-31 the toolbox links all **1218 numbered reports**. The 673 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5052,7 +5054,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 574 | [F22]–[F573] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 575 | [F22]–[F574] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5792,6 +5794,7 @@ Run `./research check` after editing.
 [F571]: llm-fundamentals/00571-recsa-pairclue/README.md
 [F572]: llm-fundamentals/00572-recsa-vspans/README.md
 [F573]: llm-fundamentals/00573-recsa-selectread/README.md
+[F574]: llm-fundamentals/00574-recsa-warrant/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

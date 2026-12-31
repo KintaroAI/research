@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 574 experiments listed. [F00565](00565-recsa-mixcost/README.md). For 128 prompted resumptions native Mix took 115.8 ms, Even 102.9, RareKeys 147.4 and Wide 168.8. Mix preserved .024690 bits per subword over Recent.
+**State (2026-12-31)** · 575 experiments listed. [F00565](00565-recsa-mixcost/README.md). For 128 prompted resumptions native Mix took 115.8 ms, Even 102.9, RareKeys 147.4 and Wide 168.8. Mix preserved .024690 bits per subword over Recent.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -748,6 +748,7 @@ pip install torch numpy
 | [00571-recsa-pairclue](./00571-recsa-pairclue/) | Planned | Can paired subword clues improve reading at equal posting visits? |
 | [00572-recsa-vspans](./00572-recsa-vspans/) | Planned | Does reading a passage help beyond literal phrase recall? |
 | [00573-recsa-selectread](./00573-recsa-selectread/) | Planned | Can the score gap keep at least 95 percent of the gains at 15 percent fewer actual positions and output projections? |
+| [00574-recsa-warrant](./00574-recsa-warrant/) | Planned | Can the reader keep eighty percent of passage utility within a small allowance for ordinary text? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-warrant",
+    "track": "integration",
+    "title": "Can the reader keep eighty percent of passage utility within a small allowance for ordinary text?",
+    "hypothesis": "Test a protected path between recent continuation memory and a full passage reader on edited and unedited text.",
+    "test": "Use one five percent prior for the full retrieval path in both interrupted and ordinary streams. Compare against the same mixture without passages.",
+    "prerequisite": "Check archived prices, sentinel independence, prefix probabilities, bounds and controls.",
+    "stop": "Retain 80% of source-specific benefit within .00015 bits over the near anchor on natural streams and .002 on intact endings.",
+    "cost": "CPU, five cohorts and 4.55M price updates per path.",
+    "evidence": [
+      "F564",
+      "F567",
+      "F569",
+      "F572"
+    ]
+  },
+  {
     "id": "recsa-selectread",
     "track": "integration",
     "title": "Can the score gap keep at least 95 percent of the gains at 15 percent fewer actual positions and output projections?",

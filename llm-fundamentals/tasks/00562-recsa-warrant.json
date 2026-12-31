@@ -1,0 +1,45 @@
+{
+  "id": "recsa-warrant",
+  "plan": "llm-fundamentals/tasks/00562-recsa-warrant.md",
+  "plan_sha256": "ecfa790d420d5b4951d40aae8c31d864f84a824f5c4d813caa1bfa08c9d9407f",
+  "setup": "Use one five percent prior for the full retrieval path in both interrupted and ordinary streams. Compare against the same mixture without passages.",
+  "claim": "Can the reader keep eighty percent of passage utility within a small allowance for ordinary text?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check prices and targets from all F564 and F567 streams, plus literal votes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Verify frozen weights, independence of histories and pre-update probabilities."
+    },
+    {
+      "metric": "errors",
+      "group": "bounds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check joint prices, prefix regret and shifts of an artificial return."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "criteria",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Test predeclared gates and clustered intervals."
+    }
+  ]
+}
