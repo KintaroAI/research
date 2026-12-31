@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-limit",
+    "track": "integration",
+    "title": "Does capped retrieval save actual name loss while preserving both strict edited-pair recall and ordinary language modeling?",
+    "hypothesis": "Cap the worst-case loss from any name-memory suggestion and check true probability as well as paired preference.",
+    "test": "Limit the worst possible excess loss to .04 bits per eligible token while replaying every F459 forecast.",
+    "prerequisite": "Require F459 replay and verify the guarantee on all vocabulary entries.",
+    "stop": "Retain 90% of pair counts, save .25 bits on interrupted names at 4K, hold ordinary and intact costs below the same guards.",
+    "cost": "Frozen F420 on GPU 0 and archived F459 outputs. No training.",
+    "evidence": [
+      "F452",
+      "F459"
+    ]
+  },
+  {
     "id": "recsa-address",
     "track": "integration",
     "title": "Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?",

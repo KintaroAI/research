@@ -1,0 +1,61 @@
+{
+  "id": "recsa-limit",
+  "plan": "llm-fundamentals/tasks/00450-recsa-limit.md",
+  "plan_sha256": "f5f0d9f946340e58d34cd8d6884e7b44f1294af26e6a22ec152024437443acd3",
+  "setup": "Limit the worst possible excess loss to .04 bits per eligible token while replaying every F459 forecast.",
+  "claim": "Does capped retrieval save actual name loss while preserving both strict edited-pair recall and ordinary language modeling?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "controls",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce F459 and both views on every panel."
+    },
+    {
+      "metric": "errors",
+      "group": "choices",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Check targets and vocabulary alignment."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "payment",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check probability bound, mass and unavailable sources."
+    },
+    {
+      "metric": "errors",
+      "group": "raw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm archived BF16 accuracy and top ID rankings with ties."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "trials",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check worst-case budgets and normalization including small probabilities."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify retention and separate top-ID outcomes."
+    }
+  ]
+}
