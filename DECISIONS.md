@@ -2314,3 +2314,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Measure the reader and the search key separately
 
 **31 December 2026.** [F592](llm-fundamentals/00592-memory-ground/README.md) Separate usable content from similarity. Both original and mapped vectors failed every reordered cosine comparison. The translation targets specify roles and words. The 37 positions equal compact text in length.
+
+## Vary surface forms before trusting a memory interface
+
+**31 December 2026.** [F593](llm-fundamentals/00593-memory-transfer/README.md) Check both directions, then separately rephrase each source. Comparing both alignments solved all 246 pure reordering pairs after lexical mapping. Neither alignment nor the product key transferred across all wording changes.

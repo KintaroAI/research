@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 593 experiments listed. [F00592](00592-memory-ground/README.md). A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128.
+**State (2026-12-31)** · 594 experiments listed. [F00593](00593-memory-transfer/README.md). The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -767,7 +767,7 @@ pip install torch numpy
 | [00590-memory-reader](./00590-memory-reader/) | Qualify the two-record reader | Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. |
 | [00591-memory-bridge](./00591-memory-bridge/) | Fit an independent adapter on answer supervision | Both adapters solved 0/128 complete scenes after 1,024 updates. |
 | [00592-memory-ground](./00592-memory-ground/) | Ground four lexical positions independently | A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. |
-| [00593-memory-transfer](./00593-memory-transfer/) | Test a new question and changed wording | Planned. Keep the F592 bridge frozen and compare alignment when only the syntax changes. |
+| [00593-memory-transfer](./00593-memory-transfer/) | Reuse the exact message across questions | The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

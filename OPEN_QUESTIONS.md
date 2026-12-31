@@ -1322,3 +1322,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a learned interface survive paraphrases and new questions?
 
 **31 December 2026.** [F592](llm-fundamentals/00592-memory-ground/README.md) Freeze F592 and change the question, record wording and clause alignment. Require text controls and check whether matching unordered pairs improves search.
+
+## Can a word selector learn roles without lexical targets?
+
+**31 December 2026.** [F593](llm-fundamentals/00593-memory-transfer/README.md) Train a local word selector on one surface form with either answer labels, reader probabilities or known lexical targets. Keep both records isolated and test unfamiliar phrasing.

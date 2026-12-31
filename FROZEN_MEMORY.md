@@ -22,3 +22,7 @@ Both adapters solved 0/128 complete scenes after 1,024 updates. One frozen reade
 ### [F592](llm-fundamentals/00592-memory-ground/README.md) · Ground four lexical positions independently
 
 A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. The translation targets specify roles and words. The 37 positions equal compact text in length. Separate usable content from similarity. Both original and mapped vectors failed every reordered cosine comparison.
+
+### [F593](llm-fundamentals/00593-memory-transfer/README.md) · Reuse the exact message across questions
+
+The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. Neither alignment nor the product key transferred across all wording changes. Check both directions, then separately rephrase each source. Comparing both alignments solved all 246 pure reordering pairs after lexical mapping.

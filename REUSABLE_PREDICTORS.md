@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F592](llm-fundamentals/00592-memory-ground/README.md)
-A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. The translation targets specify roles and words. The 37 positions equal compact text in length.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F593](llm-fundamentals/00593-memory-transfer/README.md)
+The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. Neither alignment nor the product key transferred across all wording changes.
 
-**Next** Freeze F592 and change the question, record wording and clause alignment. Require text controls and check whether matching unordered pairs improves search.
-Use the open boxes probes and the frozen-1231 ledger. No changes to Qwen. The closed exam remains sealed.
+**Next** Train a local word selector on one surface form with either answer labels, reader probabilities or known lexical targets. Keep both records isolated and test unfamiliar phrasing.
+F594 has a numbered plan and three supervised or distilled fits to check in the frozen-1231 campaign. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

@@ -974,3 +974,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F591](00591-memory-bridge/README.md) Audit each record through a one-hop question. The original decoder recovered all 492 records, yet the joint adapter scored only 504/1,024 against 961 for English.
 
 [F592](00592-memory-ground/README.md) Separate usable content from similarity. Both original and mapped vectors failed every reordered cosine comparison.
+
+[F593](00593-memory-transfer/README.md) Check both directions, then separately rephrase each source. Comparing both alignments solved all 246 pure reordering pairs after lexical mapping.
