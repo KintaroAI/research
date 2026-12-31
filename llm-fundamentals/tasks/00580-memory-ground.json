@@ -1,0 +1,69 @@
+{
+  "id": "memory-ground",
+  "plan": "llm-fundamentals/tasks/00580-memory-ground.md",
+  "plan_sha256": "4b22075ada03cc45450972140129ed43fcd88350f5813ec33669810adf2ba9e2",
+  "setup": "F590 Qwen BF16 4090. F591 Eight inverse records. 32 matched pilot scenes and fixed compact punctuation. Seed 591.",
+  "claim": "Can the reader use separately grounded continuous records without seeing original text or answer training?",
+  "input": [
+    {
+      "group": "left",
+      "metric": "exact",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 62,
+      "reason": "Require complete object records."
+    },
+    {
+      "group": "right",
+      "metric": "exact",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 62,
+      "reason": "Require complete owner records."
+    },
+    {
+      "group": "interface",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 256,
+      "reason": "Match true compact embeddings and text."
+    }
+  ],
+  "control": [
+    {
+      "group": "compact",
+      "metric": "groups",
+      "op": ">=",
+      "limit": 64.0,
+      "min_count": 128,
+      "reason": "Verify the F590 original qualification and exact pilot replay path."
+    },
+    {
+      "group": "one-update",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 1,
+      "reason": "Learn only in the MLP."
+    },
+    {
+      "group": "independent",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 124,
+      "reason": "Keep records and adapter outputs independent."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "criteria",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Score fixtures including ties and damaged records."
+    }
+  ]
+}
