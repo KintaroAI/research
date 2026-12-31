@@ -31,6 +31,18 @@ await p.click('#report');
 await p.selectOption('#length','262144');assert.match(await p.textContent('#speed'),/4.48/);
 await p.locator('#timing').evaluate(e=>e.scrollIntoView());
 if(images) await p.screenshot({path:path.join(images,'time'+width+'.png')});
+if(await p.locator('#scope option').count()===3){
+ for(const scope of ['Graph','Eager']){
+  await p.selectOption('#scope',scope);
+  assert.equal(await p.locator('#length option').count(),6);
+  await p.selectOption('#length','131072');
+  assert.match(await p.textContent('#measure'),/KV cache/);
+  assert.match(await p.textContent('#bench'),/F458/);
+  await check();
+  if(images) await p.screenshot({path:path.join(images,scope+width+'.png')});
+ }
+ await p.selectOption('#scope','Prompt');
+}
 await p.fill('#keyword','zzzzzz');assert(await p.locator('#paper').isHidden());
 await p.fill('#keyword','F417');assert(await p.locator('#paper').isVisible());
 await p.fill('#keyword','');

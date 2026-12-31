@@ -57,7 +57,7 @@ def index(data,numbers):
         name = md.parent.name[6:]
         theme = ('Reader' if name.startswith('recsa-') else
                  'Communication' if n in (418,424,428,434,440,449,453) else
-                 'Changing writers' if n in (417,419,422,425,442) else 'Passage search')
+                 'Changing writers' if n in (417,419,422,425,442,457) else 'Passage search')
         yield dict(id=f'F{n}',theme=theme,title=md.read_text().splitlines()[0].lstrip('# ').split(' · ')[-1],
                    tag=tag,revision=rev,sha256=digest,status=match[1],finding=match[2],summary=findings[n],
                    report=render(md.read_text(),md.parent,rev,published),
@@ -83,6 +83,30 @@ def rates(data):
                               memory=[max(get(k))/2**20 for k in ['Densepeak','Fusedpeak']],
                               work=result['counts'][length]))
     return pairs
+
+
+def steps(data,numbers):
+    if 458 not in numbers:
+        return {}
+    study = folder(data,458)
+    score = read(study/'verified.json')
+    raw = read(checked(study/'measurements.json',score['raw']))
+    result = {}
+    for mode in ('Graph','Eager'):
+        curve = []
+        for name in sorted(raw['hashes'],key=int):
+            def median_cost(arm,sweep):
+                costs = [x['pairs'][arm]['wall'] for x in raw['timings'][sweep][name][mode]]
+                require(len(costs)==8 and np.median(costs)==score[mode]['times'][sweep][name][arm]['wall'],
+                        'Bad timing block')
+                return np.median(costs)/1000.
+            values = [[median_cost(arm,i) for i in range(2)] for arm in ('Dense','Learned')]
+            dense,tree = np.mean(values,1)
+            size = [raw['hashes'][name][arm]['end']['bytes']/2**20 for arm in ('Dense','Learned')]
+            curve.append(dict(n=int(name),study=458,dense=dense,tree=tree,ratio=dense/tree,
+                              memory=size,ratios=[a/b for a,b in zip(*values)]))
+        result[mode] = curve
+    return result
 
 
 def archive(data,n,name='outputs',arm=None):
@@ -154,7 +178,9 @@ def stories(data,cache,done):
                 save(445,key,case,reread[p+arm+'_scores'],rc[case][arm]['wins'],address=pos)
     for n,specs in [(435,[('Dense · 4K practice','DenseLong'),('Tree · 4K practice','LearnedLong')]),
                     (446,[('Dense · interruptions','DenseResume'),('Tree · interruptions','LearnedResume'),
-                          ('Dense · intact','DenseIntact'),('Tree · intact','LearnedIntact')])]:
+                          ('Dense · intact','DenseIntact'),('Tree · intact','LearnedIntact')]),
+                    (454,[('Dense · mixed 1','DenseFirst'),('Tree · mixed 1','LearnedFirst'),
+                          ('Dense · mixed 2','DenseFlip'),('Tree · mixed 2','LearnedFlip')])]:
         if n in done:
             for key,arm in specs:
                 record,info = archive(data,n,arm,arm)
@@ -179,7 +205,7 @@ def build(data,cache,destination,numbers):
     reports = list(index(data,numbers))
     timing = rates(data)
     prompts,results = stories(data,cache,numbers)
-    payload = dict(reports=reports,timing=timing,prompts=prompts,results=results)
+    payload = dict(reports=reports,timing=timing,steps=steps(data,numbers),prompts=prompts,results=results)
     page = (HERE/'template.html').read_text()
     for k,part in [('CSS','style.css'),('NOTES','notes.html'),('JS','app.js')]:
         page = page.replace('__'+k+'__',(HERE/part).read_text())
@@ -210,6 +236,16 @@ def build(data,cache,destination,numbers):
                 table.writerow([key,'F'+str(item['n']),case,i,p['id'],*p['names'],*z,int(min(z)>0)])
     save('recall.csv',dump.getvalue())
     files = ['index.html','reports.csv','recall.csv']
+    # Keep the two changing-writer exhibits usable after copying only the zip.
+    for n,stem,module in [(442,'retention','lifespan_view'),(457,'access','reindex_view')]:
+        if n in numbers:
+            root = folder(data,n)
+            view = __import__(module)
+            checked(DEV/(module+'.py'),read(root/'setup.json')['code'][module])
+            inner = view.render(read(root/'verified.json'))
+            require(inner==(root/(stem+'.html')).read_text(),'Missing or outdated exhibit')
+            save(stem+'.html',inner)
+            files.append(stem+'.html')
     save('SHA256SUMS',''.join(checksum(destination/k)+'  '+k+'\n' for k in files))
     file = destination/'notebook.zip'
     with ZipFile(file.with_suffix('.partial'),'w',compression=ZIP_DEFLATED,compresslevel=9) as archive_file:

@@ -58,8 +58,9 @@
 </section>
 <section id="timing">
 <div class="head"><div class="num">02</div><div><h2>When does the tree save time?</h2>
-<p>Measured on one RTX 3090. Each pass reads the prompt and computes all final hidden states. Vocabulary projection, training, token-by-token decoding and the separate name locator are excluded.</p></div></div>
-<div class="grid chart"><figure><figcaption>Prompt processing time in milliseconds</figcaption>
+<p>One RTX 3090 and a single stream. Compare reading the whole prompt with adding one token to a live cache. All tests exclude the separate name locator and training.</p></div></div>
+<div class="flat filters"><label>Workload<select id="scope"><option value="Prompt">Whole prompt</option></select></label><span class="meta" id="includes"></span></div>
+<div class="grid chart"><figure><figcaption id="units">Prompt processing time in milliseconds</figcaption>
 <div class="flat legend"><span>Dense FlashAttention</span><span>Recursive attention</span></div>
 <div id="speedplot"></div><small>Both axes are logarithmic. Select a length to inspect the measurements.</small></figure>
 <div class="stats"><label>Input length<select id="length"></select></label>

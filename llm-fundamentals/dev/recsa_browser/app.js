@@ -105,13 +105,25 @@ el('next').onclick=()=>{i=(i+1)%128; showStory()};
 el('prev').onclick=()=>{i=(i+127)%128; showStory()};
 showMethods();
 
-const lengths = D.timing;
-for (const r of lengths) el('length').add(new Option(fmt(r.n), r.n));
-el('length').value=65536;
+for (const [scope,label] of [['Graph','Next token · CUDA graph'],['Eager','Next token · eager']]) {
+    if (D.steps[scope]) el('scope').add(new Option(label,scope));
+}
+function workload(){
+    const n = +el('length').value || 65536;
+    const lengths = D.steps[el('scope').value] || D.timing;
+    el('length').replaceChildren(...lengths.map(r=>new Option(fmt(r.n), r.n)));
+    el('length').value = lengths.some(r=>r.n===n) ? n : 65536;
+    graph();
+}
 function graph() {
+    const scope = el('scope').value, step = scope!=='Prompt';
+    const lengths = D.steps[scope] || D.timing;
+    el('units').textContent = step?'Milliseconds per appended token':'Prompt processing time in milliseconds';
+    el('includes').textContent = step?'64 known tokens in sequence, including cache updates and all 10,000 logits.':'All final hidden states, excluding the vocabulary projection.';
     const r = lengths.find(f=>f.n===+el('length').value);
     const x = n => 64+66*Math.log2(n/1024);
-    const y = t => 282-77*Math.log10(t);
+    const floor = scope==='Graph' ? .01 : scope==='Eager' ? .1 : 1;
+    const y = t => 282-77*Math.log10(t/floor);
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 628 339');
     svg.setAttribute('aria-label','Mean elapsed time versus input length. Select a point or use the input length menu for values.');
@@ -122,7 +134,7 @@ function graph() {
         svg.append(e);
         return e;
     }
-    for (const t of [1,10,100,1000]) {
+    for (const t of [1,10,100,1000].map(x=>x*floor)) {
         draw('line',{x1:58,x2:604,y1:y(t),y2:y(t),stroke:'#d8ddd4'});
         draw('text',{x:50,y:y(t)+5,'text-anchor':'end'},fmt(t));
     }
@@ -139,6 +151,21 @@ function graph() {
     }
     el('speedplot').replaceChildren(svg);
     el('speed').textContent = r.ratio.toFixed(2)+'× throughput';
+    const src = make('a','F'+r.study);
+    src.href='#F'+r.study;
+    if (step) {
+        const count = make('a','F456');
+        count.href='#F456';
+        el('measure').replaceChildren(
+            line('Dense',r.dense.toFixed(3)+' ms'),
+            line('Tree',r.tree.toFixed(3)+' ms'),
+            line('Dense KV cache',fmt(r.memory[0])+' MiB'),
+            line('Tree KV cache',fmt(r.memory[1])+' MiB'),
+            line('Raw speed ratios',r.ratios.map(x=>x.toFixed(2)+'×').join(' / ')));
+        const desc = scope==='Graph'?'Graph capture and prefill excluded. Positions are specialized in advance.':'Includes Python dispatch. Prefill excluded.';
+        el('bench').replaceChildren(src,' · Mean of two median times, eight repeats each. '+desc+' No sampling. Ratio is dense time divided by tree time. Check ',count,' for streaming fidelity.');
+        return;
+    }
     el('measure').replaceChildren(
         line('Dense',r.dense.toFixed(2)+' ms'),
         line('Tree',r.tree.toFixed(2)+' ms'),
@@ -147,14 +174,23 @@ function graph() {
         line('Tree depth',r.work.depth),
         line('Tree scores per query¹',r.work.valid.toFixed(1)),
         line('Dense scores per query¹',fmt(r.work.dense)));
-    const src = make('a','F'+r.study);
-    src.href='#F'+r.study;
     el('bench').replaceChildren(src,' · Mean of two measured passes. Ratio is dense time divided by tree time. Peaks show the larger pass. ¹ Average valid comparisons per head, excluding padding and tree construction.');
 }
 el('length').onchange=graph;
-graph();
+el('scope').onchange=workload;
+workload();
 
 const byId = Object.fromEntries(D.reports.map(r=>[r.id,r]));
+for (const [num,file,label] of [[442,'retention','Read stored messages across six dates'],[457,'access','Compare four ways to find old records']]) {
+    if (!byId['F'+num]) continue;
+    const anchor = make('a',label+' ↗');
+    anchor.href = file+'.html';
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    const p = make('p');
+    p.append(anchor);
+    el('notes').children[1].append(p);
+}
 const reportText = r => (r.id+' '+r.summary+' '+r.finding+' '+r.title+' '+r.report.replace(/<[^>]*>/g,' ')).toLowerCase();
 const search = Object.fromEntries(D.reports.map(r=>[r.id,reportText(r)]));
 let page = 'report',active='F431';

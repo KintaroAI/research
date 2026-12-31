@@ -10,7 +10,11 @@ llm-fundamentals/dev/venv/bin/python -B llm-fundamentals/dev/recsa_browser/build
 ```
 
 Open `~/data/research/2026-12-30-recsa/index.html` directly. The ZIP
-includes this file, both CSV exports and a SHA-256 manifest. Override
+includes this file, both CSV exports and a SHA-256 manifest.
+When F442 and F457 are present, the build checks their standalone views
+and packages them with the guide. F458 adds two incremental modes to the
+speed chart. Each point shows the mean of two medians at one length,
+including vocabulary scoring. Prompt measurements exclude it. Override
 `--cache`, `--data` or `--output` when needed. The data argument
 points to the folder containing the `exp_*` entries. The default set
 of reports comes from the study's evidence list. For a running study,
