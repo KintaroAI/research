@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-donor",
+    "track": "integration",
+    "title": "Does the gain from logarithmically many old summaries require information from the actual past?",
+    "hypothesis": "Swap the entire older summary bank with a paired donor while keeping the local band, summary positions and total prior weight fixed at two widths.",
+    "test": "Swap the frozen F506 reader’s summary means with a separate donor bank while protecting the exact local band.",
+    "prerequisite": "Verify F506 reference arrays, self replay, temporal causality and donors.",
+    "stop": "Save .002 bits with positive lower bounds over both Local and Donor. Measure equivalence with Donor separately.",
+    "cost": "Frozen 112 windows times six arms, paired cluster controls and CPU audit.",
+    "evidence": [
+      "F492",
+      "F505",
+      "F506"
+    ]
+  },
+  {
     "id": "recsa-width",
     "track": "integration",
     "title": "Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget?",

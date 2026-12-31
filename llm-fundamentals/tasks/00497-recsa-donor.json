@@ -1,0 +1,53 @@
+{
+  "id": "recsa-donor",
+  "plan": "llm-fundamentals/tasks/00497-recsa-donor.md",
+  "plan_sha256": "be566b3c26d02777f2146f0d1fef7e7d843cc8d6103970939ba35b38c7663961",
+  "setup": "Swap the frozen F506 reader’s summary means with a separate donor bank while protecting the exact local band.",
+  "claim": "Does the gain from logarithmically many old summaries require information from the actual past?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind older forecasts, model source and checkpoint."
+    },
+    {
+      "metric": "errors",
+      "group": "originals",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Match original 16K predictions under both exact widths."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "channels",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require layer replay, donor independence, suffix isolation and same-shape intervention."
+    },
+    {
+      "metric": "errors",
+      "group": "targets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 112,
+      "reason": "Match chronological 16K windows and paired unique donors."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "margins",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify grouped comparison and equivalence boundaries."
+    }
+  ]
+}

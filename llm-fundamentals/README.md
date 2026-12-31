@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 509 experiments listed. [F00501](00501-subword-edgepractice/README.md). Replacing 131,072 short cases with Right forecasts preserved the original two- and four-leaf gates. Against Quarter, Right gained .00002 to .00118 bits overall with all intervals containing zero. Neither the trained nor the held-out grouping passed in either direction.
+**State (2026-12-30)** · 510 experiments listed. [F00501](00501-subword-edgepractice/README.md). Replacing 131,072 short cases with Right forecasts preserved the original two- and four-leaf gates. Against Quarter, Right gained .00002 to .00118 bits overall with all intervals containing zero. Neither the trained nor the held-out grouping passed in either direction.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -683,6 +683,7 @@ pip install torch numpy
 | [00506-recsa-aging](./00506-recsa-aging/) | Planned | Does charging a fixed mass per old scale help protect the nearest words and original name decisions? |
 | [00507-subword-edgecount](./00507-subword-edgecount/) | Planned | A count-aware parent trained on Right passes the original Right utility test on all four open panels. |
 | [00508-recsa-width](./00508-recsa-width/) | Planned | Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget? |
+| [00509-recsa-donor](./00509-recsa-donor/) | Planned | Does the gain from logarithmically many old summaries require information from the actual past? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
