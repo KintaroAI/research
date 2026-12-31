@@ -769,6 +769,7 @@ pip install torch numpy
 | [00592-memory-ground](./00592-memory-ground/) | Ground four lexical positions independently | A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. |
 | [00593-memory-transfer](./00593-memory-transfer/) | Reuse the exact message across questions | The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. |
 | [00594-memory-objective](./00594-memory-objective/) | Compare three signals for choosing words | Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. |
+| [00595-memory-reuse](./00595-memory-reuse/) | Can a stored conclusion answer a later question? | Planned. Write a memory of who has each object before finding out where the owners are now. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
