@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F456] will store only finalized tree nodes and compare streaming predictions against complete prefix evaluation before timing generation.
+
 [F454] will interleave F446 placements without extra exposure and repeat on a complementary schedule.
 
 [F452] checked 384 more stories with different breaks. Relative got 270 intact and 170 interrupted at 4K, preserving 90% of each stronger view. Its advantage over the displaced weights was uncertain. The beam missed 16K retention.
@@ -4808,7 +4810,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1099 numbered reports**. The 554 recent records include replications,
+As of 2026-12-30 the toolbox links all **1100 numbered reports**. The 555 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4816,7 +4818,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 456 | [F22]–[F455] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 457 | [F22]–[F456] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5438,6 +5440,7 @@ Run `./research check` after editing.
 [F453]: llm-fundamentals/00453-subword-rehearse/README.md
 [F454]: llm-fundamentals/00454-recsa-varied/README.md
 [F455]: llm-fundamentals/00455-subword-runfair/README.md
+[F456]: llm-fundamentals/00456-recsa-append/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-append",
+    "track": "integration",
+    "title": "Can a chronological attention tree finalize summaries once and continue processing tokens without changing predictive quality?",
+    "hypothesis": "Store only finalized tree nodes and compare streaming predictions against complete prefix evaluation before timing generation.",
+    "test": "Append tokens to the frozen F420 reader and compare with full prefill across four lengths up through 65,536.",
+    "prerequisite": "Reproduce both F431 anchors, verify carries through 4096, mandatory paths and future isolation.",
+    "stop": "At each length require 97% agreement, at most .01 bit mean KL and mean change and at most .5 bit at percentile 99.",
+    "cost": "GPU 0 shared. Dense and tree incremental verification over 8192 predictions each. No timing or training.",
+    "evidence": [
+      "F420",
+      "F423",
+      "F429",
+      "F431"
+    ]
+  },
+  {
     "id": "subword-runfair",
     "track": "integration",
     "title": "Can size-based allocation or closing larger content groups recover useful evidence from recent arrivals?",

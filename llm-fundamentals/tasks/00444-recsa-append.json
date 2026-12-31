@@ -1,0 +1,61 @@
+{
+  "id": "recsa-append",
+  "plan": "llm-fundamentals/tasks/00444-recsa-append.md",
+  "plan_sha256": "c2c22d149d3aa149a6d3027ddd18dec8812831f3a63e257b54353efcb4fb3f43",
+  "setup": "Append tokens to the frozen F420 reader and compare with full prefill across four lengths up through 65,536.",
+  "claim": "Can a chronological attention tree finalize summaries once and continue processing tokens without changing predictive quality?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover historical inputs and weights."
+    },
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check F431 short paired predictions in both readers."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "carry",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Verify tree summaries, causal writes, fixed data and equal ties."
+    },
+    {
+      "metric": "errors",
+      "group": "prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Require independent future edits and prefilled cache parity."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "counts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify storage and carried cells analytically."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm probability and threshold calculations."
+    }
+  ]
+}
