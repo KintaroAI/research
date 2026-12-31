@@ -46,21 +46,6 @@
     ]
   },
   {
-    "id": "subword-edgefill",
-    "track": "integration",
-    "title": "Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates.",
-    "hypothesis": "Test three passages in the practiced balanced tree by referencing one message twice. Check which leaf is repeated at matched operations and hold out open shard 39.",
-    "test": "Test frozen three-leaf completion at a fixed reader budget and keep shard 39 for transfer.",
-    "prerequisite": "Replay F491 short and three-leaf forecasts and require all four panels to show earlier evidence.",
-    "stop": "DoubleB saves .005 overall and .10 on Earlier against both short controls and replacing B on all panels.",
-    "cost": "Two frozen assignments and five three-leaf shapes, fresh panel, independent replay and CPU audit.",
-    "evidence": [
-      "F491",
-      "F487",
-      "F484"
-    ]
-  },
-  {
     "id": "recsa-tail",
     "track": "integration",
     "title": "Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K?",

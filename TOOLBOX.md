@@ -2702,7 +2702,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F501] will practice one three-leaf grouping in one eighth of cases. Check the held-out grouping separately and test two- and four-leaf retention on the original budget.
 
-[F497] will test three passages in the practiced balanced tree by referencing one message twice. Check which leaf is repeated at matched operations and hold out open shard 39.
+[F497] filled three passages into four slots by referencing one message twice. Repeating the oldest saved .192 to .229 bits on its exclusive repeats and cost .096 to .124 on the latest against dedicated Short. The overall gain missed .005 on all four panels.
 
 [F491] practiced the same merge on both two and four leaves. One in four short forecasts preserved four-leaf gains and reduced the worst short upper penalty to .00776. Neither three-leaf bracket met both the overall and earlier-repeat requirements.
 

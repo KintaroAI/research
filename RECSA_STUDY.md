@@ -193,3 +193,5 @@ includes stable IDs with trainable embeddings.
 * [F500](llm-fundamentals/00500-recsa-linebreak/README.md) · Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test.
 
 * [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · Four exact local layers beat Dense by .02452 bits at 4K. They solved 66 intact pairs at 16K against 63 for the tree. All original questions fit in local reach.
+
+* [F497](llm-fundamentals/00497-subword-edgefill/README.md) · No frozen three-passage arrangement passed both gates. Repeating a passage favored its own repeats at a cost elsewhere. The new open shard confirmed the tradeoff.

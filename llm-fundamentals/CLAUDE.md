@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00480 · LLTT saved .01601 bits against TTTT and kept 333/341 original wins by count. TTLL and Local beat Dense on ordinary text, with only 297 and 305 original wins versus Dense at 386. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00497 · Repeating the oldest of three messages in the practiced four-slot tree saved .192 to .229 bits on oldest-only repeats but cost .096 to .124 on latest-only repeats against dedicated Short. Overall gains of .00167 to .00297 missed .005 on all four panels. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -784,6 +784,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F500](00500-recsa-linebreak/README.md) Retokenize and verify the exact edit. Distinguish a directional log-odds shift from changing both answers.
 
 [F480](00480-recsa-layerwise/README.md) Separate exact local layers from global search. Count evidence outside the local chain before setting a reach criterion.
+
+[F497](00497-subword-edgefill/README.md) Test repeated leaves at constant merger cost. Compare each passage separately, a dedicated short model and replacing the full set of repeated references.
 
 ## Build & Test Commands
 
