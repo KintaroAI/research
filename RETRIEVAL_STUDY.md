@@ -49,3 +49,5 @@ as well. A known address or the union of several proposals is a diagnostic.
 * [F524](llm-fundamentals/00524-recsa-utility/README.md) · Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse.
 
 * [F525](llm-fundamentals/00525-recsa-call/README.md) · The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27.
+
+* [F526](llm-fundamentals/00526-recsa-keyprior/README.md) · A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut.

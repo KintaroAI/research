@@ -17,23 +17,6 @@
     ]
   },
   {
-    "id": "recsa-keyprior",
-    "track": "integration",
-    "title": "Can a correction independent of the question retain at least four fifths of F522’s net tree gain by count?",
-    "hypothesis": "Test one reusable score per earlier passage on both fixed shortlists and the full bank.",
-    "test": "Train one scalar per masked key on F522 lists, reuse it for fixed lists and all-candidate search.",
-    "prerequisite": "Reproduce F522 lists and scores, hidden-view equivalence, candidate ordering and single-step learning.",
-    "stop": "Stop on any broken baseline or validation top-one below 10% at 512 steps.",
-    "cost": "GPU0 4,096 matched updates, full-bank scoring, fresh replay and CPU audit.",
-    "evidence": [
-      "F441",
-      "F452",
-      "F514",
-      "F520",
-      "F522"
-    ]
-  },
-  {
     "id": "recsa-minedread",
     "track": "integration",
     "title": "Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?",

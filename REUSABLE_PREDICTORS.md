@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F525](llm-fundamentals/00525-recsa-call/README.md) · The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27.
+[F526](llm-fundamentals/00526-recsa-keyprior/README.md) · A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut.
 
-Stress the caller with a remote lookalike contradicting a recent clue. Compare to refusing when the same pattern already occurs in recent memory.
+Balance the position and style of name introductions in fresh stories. Compare the prior alone, raw locator and their combination before transferring beyond names.
 
 Open work in `/tmp/recsa-1230`
 
-[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F526](llm-fundamentals/00526-recsa-keyprior/README.md) · [F527](llm-fundamentals/00527-recsa-assignment/README.md)
+[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F527](llm-fundamentals/00527-recsa-assignment/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

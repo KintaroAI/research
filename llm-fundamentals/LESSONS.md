@@ -838,3 +838,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F524](00524-recsa-utility/README.md) Compare training on future prediction likelihood with training on the correct address. Keep both candidates and Recent available, and set the initial weights before revealing any targets.
 
 [F525](00525-recsa-call/README.md) Calibrate outside the report stream, record both first choices and check whether a gate detects only that a name is likely.
+
+[F526](00526-recsa-keyprior/README.md) Compute an earlier-passage score once, then compare corrected choices with the score alone, displaced scores and simple introduction features.

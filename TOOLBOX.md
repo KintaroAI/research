@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F526] will test one reusable score per earlier passage on both fixed shortlists and the full bank.
+[F526] retained 21 of 24 net tree gains with a stored scalar. Hard Group reached 147/384, full scan 192. Scalar alone scored 57 on full banks and 350/384 target cues were near paragraph breaks.
 
 [F525] trained a 32-token caller that kept 82/88 interrupted answers and all 31 full-vocabulary pairs at 14.13% ordinary calls. Against calibrated name mass the gain was 14 [6, 22].
 
