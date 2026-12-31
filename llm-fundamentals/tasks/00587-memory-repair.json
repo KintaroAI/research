@@ -1,0 +1,77 @@
+{
+  "id": "memory-repair",
+  "plan": "llm-fundamentals/tasks/00587-memory-repair.md",
+  "plan_sha256": "fa3c25fd2be9910cc3cf668e15ce0daa3c6eed80b9211b6642a2cadd9cb9a1e0",
+  "setup": "F596 paired596. F598 returned payload and unrestricted Qwen name. Seed 599, 1599, two schedule versions and two days, 32-row scenes.",
+  "claim": "Does a generated name fetch an updated memory that improves subsequent answers?",
+  "input": [
+    {
+      "group": "chronology",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 2048,
+      "reason": "Check both snapshots, missing cases and actual latest records."
+    },
+    {
+      "group": "prompts",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 2048,
+      "reason": "Check the lexical schedule and readout embeddings."
+    },
+    {
+      "group": "first",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 512,
+      "reason": "Check the first cue and retrieval with no owner leakage."
+    }
+  ],
+  "control": [
+    {
+      "group": "owner",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.8,
+      "min_count": 256,
+      "reason": "Check actual returned owner before depending on the address."
+    },
+    {
+      "group": "oracle",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.85,
+      "min_count": 1024,
+      "reason": "A correctly returned schedule has to be usable."
+    },
+    {
+      "group": "oracle",
+      "metric": "groups",
+      "op": ">=",
+      "limit": 0.5,
+      "min_count": 32,
+      "reason": "A complete scene tracks both days and updates."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "metric",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Detect wrong versions, incorrect days, incorrect owners, missing and tied answers."
+    },
+    {
+      "group": "frozen",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 1,
+      "reason": "Only the six scalar parameters can be fitted."
+    }
+  ]
+}
