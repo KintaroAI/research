@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 473 experiments listed. [F00470](00470-recsa-strength/README.md). Adding absolute match strengths raised first-choice names from 122 to 127 at 4K. It increased ordinary cost to .00966. Interruption supervision alone reduced this to .00529, still above .002.
+**State (2026-12-30)** · 473 experiments listed. [F00457](00457-subword-reindex/README.md). Bookends could read 1,476 original passages by address yet recovered only one using saved keys. Refresh recovered 425 and lexical overlap 913 of 1,536. Lexical kept 99.40–99.93% of literal prediction savings.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -631,7 +631,7 @@ pip install torch numpy
 | [00454-recsa-varied](./00454-recsa-varied/) | Planned | Does interrupted practice interleaved with intact text recover distant facts without losing intact wins? |
 | [00455-subword-runfair](./00455-subword-runfair/) | All four missed 95% retention | Fair doubled slots for recent records but won only three more. Pages kept 92.24% of Static savings within O(N log N) total work. A half-finished page left the newest records unvisited in 27% of trials. |
 | [00456-recsa-append](./00456-recsa-append/) | Passed incremental fidelity | Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K. |
-| [00457-subword-reindex](./00457-subword-reindex/) | Planned | Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails? |
+| [00457-subword-reindex](./00457-subword-reindex/) | Refresh and the separate lexical index passed | Saved keys recovered 1 of 1,536 original passages. Rebuilding from intact roots recovered 425 and lexical search 913. Lexical preserved at least 99.40% of literal savings. |
 | [00458-recsa-latency](./00458-recsa-latency/) | Both timing modes passed | At 262,144 a fixed CUDA graph added known tokens in .349 ms for the tree versus 1.719 dense. Python dispatch gave 1.19 times throughput. Tree KV cost 1.71 times dense. |
 | [00459-recsa-ordinary](./00459-recsa-ordinary/) | All missed ordinary cost | On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token. |
 | [00460-subword-pageclose](./00460-subword-pageclose/) | Half inconclusive, Cap negative | Closing a half page lifted selections from 39 to 75 of 238. Earlier losses cancelled the forecast gain overall. Cap matched eager retrieval at full size with 29.8% fewer projections and kept 93.17% of static savings. |

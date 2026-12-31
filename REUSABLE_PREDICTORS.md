@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F470](llm-fundamentals/00470-recsa-strength/README.md) · Absolute evidence and interruption classification both missed 162 paired wins at 4K. Ordinary loss increased by at least .00529 bits over Recent in every variant.
+[F457](llm-fundamentals/00457-subword-reindex/README.md) · Saved keys recovered 1 of 1,536 original passages. Rebuilding from intact roots recovered 425 and lexical search 913. Lexical preserved at least 99.40% of literal savings.
 
-Follow F454 and F461. Separate exact free-running execution from retrieval quality.
+F471 tests compact lexical addresses. Measure missing sources, exact recovery and prediction gains independently.
 
 Open work in `/tmp/recsa-1230`
 
-[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md)
-[F469](llm-fundamentals/00469-subword-bitmerge/README.md) · [F471](llm-fundamentals/00471-subword-tags/README.md) · [F472](llm-fundamentals/00472-subword-lexvote/README.md)
+[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md)
+[F471](llm-fundamentals/00471-subword-tags/README.md) · [F472](llm-fundamentals/00472-subword-lexvote/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

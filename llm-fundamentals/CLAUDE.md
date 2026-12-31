@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00470 · Adding absolute match strengths raised first-choice names from 122 to 127 at 4K. It increased ordinary cost to .00966. Interruption supervision alone reduced this to .00529, still above .002. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00457 · Bookends could read 1,476 original passages by address yet recovered only one using saved keys. Refresh recovered 425 and lexical overlap 913 of 1,536. Lexical kept 99.40–99.93% of literal prediction savings. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -726,6 +726,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F468](00468-recsa-rolling/README.md) Bucket by carry depth. Keep the current position and token on device. Feed sampled tokens back and test exact outputs and cache writes under fixed precision.
 
 [F470](00470-recsa-strength/README.md) Add the best local and remote cosine scores to the calibrated gate. Compare log loss against predicting interruption explicitly at the same training prior.
+
+[F457](00457-subword-reindex/README.md) Hold passages and readers fixed over six writing dates. Compare mixed and same-date coverage, exact access, missing sources and subword prediction.
 
 ## Build & Test Commands
 

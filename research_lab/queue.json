@@ -64,23 +64,6 @@
     ]
   },
   {
-    "id": "subword-reindex",
-    "track": "integration",
-    "title": "Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails?",
-    "hypothesis": "Test saved, rebuilt, frozen and lexical indexes across six generations on the same records.",
-    "test": "Freeze F442's six dates on F437's 1,536 paired questions. Rotate date assignments, compare saved, refreshed, frozen learned and lexical indexes with true, wrong and literal reads.",
-    "prerequisite": "Confirm all writers, frozen messages, access controls, cached pricing and causal use.",
-    "stop": "Recover complete G0 searches by refreshing keys and preserve gains with a separate lexical index.",
-    "cost": "Frozen GPU1 replay of F442 versions after verification.",
-    "evidence": [
-      "F417",
-      "F425",
-      "F430",
-      "F437",
-      "F442"
-    ]
-  },
-  {
     "id": "recsa-varied",
     "track": "integration",
     "title": "Does interrupted practice interleaved with intact text recover distant facts without losing intact wins?",

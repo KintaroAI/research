@@ -2295,7 +2295,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F471] will test compact lexical addresses saved at writing or rebuilt from G5 readouts across six dates.
 
-[F457] will test saved, rebuilt, frozen and lexical indexes across six generations on the same records.
+[F457] found 1 of 1,536 oldest passages exactly with saved mixed keys despite 1,476 direct reads. Rebuilding recovered 425. Lexical recovered 913 and kept 99.40–99.93% of literal gains at 117.57 extra bytes per record.
 
 [F442] kept every archive above 94% exact with the first and preceding writers. The original writer alone passed too. Latest fell from 1,945 correct oldest reads to 11 while continuing to improve at ordering.
 
