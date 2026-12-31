@@ -1,0 +1,53 @@
+{
+  "id": "memory-transfer-roles",
+  "plan": "llm-fundamentals/tasks/00590-memory-transfer-roles.md",
+  "plan_sha256": "5b60256492321a7b7ccaea4c3f86ca07c9fc396714a4a22baf9344a076117360",
+  "setup": "Frozen Qwen and paired596. 16 pilot panels per vocabulary, verb and subject reversals.",
+  "claim": "Does an explicit before and after record preserve transfer roles lost by pooling?",
+  "input": [
+    {
+      "group": "prompts",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 512,
+      "reason": "Verify actual token inputs and exact embedding lookup."
+    },
+    {
+      "group": "identity",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 128,
+      "reason": "Require balanced transfer panels and valid lexical identity."
+    }
+  ],
+  "control": [
+    {
+      "group": "exact",
+      "metric": "accuracy",
+      "op": "==",
+      "limit": 1.0,
+      "min_count": 256,
+      "reason": "Verify reference readout on both roles."
+    },
+    {
+      "group": "shortcut",
+      "metric": "complete",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 32,
+      "reason": "Position shortcut and canonical word bag must fail all panels."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "fixtures",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 3,
+      "reason": "Reject omissions, reversals and ties."
+    }
+  ]
+}
