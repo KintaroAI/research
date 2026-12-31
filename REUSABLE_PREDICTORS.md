@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F472](llm-fundamentals/00472-subword-lexvote/README.md) · Can a matched literal vote improve prediction over the original and wrong-score controls while preserving support guards?
-
-[F471](llm-fundamentals/00471-subword-tags/README.md) · Can a 32-byte lexical address keep sources accessible and useful across six writing dates, and can one still be built later?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F467](llm-fundamentals/00467-subword-depthbudget/README.md) · Keep the flat beam. Moving comparisons earlier cost 14 and five correct choices. Moving them later gained nine and lost 15. The flat beam reached 487 and 359 true records that final ranking discarded.
+[F468](llm-fundamentals/00468-recsa-rolling/README.md) · With a graph per carry depth the compact tree reproduced every eager logit in 10,240 generated steps. Switching key precision changed 31 of 32 stories by step 256.
 
-Try a literal vote on the second finalist among the same best 16 visited records. Keep one folded choice, two reader checks, displaced-hit counts and the paired missing controls. Both F467 panels are reused open evidence.
+Check F454 and F461 on interrupted stories and profile F468 on a free GPU. Keep accuracy and speed claims separate.
 
 Open work in `/tmp/recsa-1230`
 
 [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md)
-[F468](llm-fundamentals/00468-recsa-rolling/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md) · [F470](llm-fundamentals/00470-recsa-strength/README.md)
+[F469](llm-fundamentals/00469-subword-bitmerge/README.md) · [F470](llm-fundamentals/00470-recsa-strength/README.md) · [F471](llm-fundamentals/00471-subword-tags/README.md)
+[F472](llm-fundamentals/00472-subword-lexvote/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

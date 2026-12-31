@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F470] will keep F465 fixed and add absolute match evidence and explicit interruption supervision separately.
 
-[F468] will generate 256 to 2,048 subwords using one reusable graph per number of parent writes.
+[F468] advanced the compact tree with at most five reusable graphs, matching 10,240 samples exactly. Switching key precision changed 31 of 32 continuations within 256 draws. Common openings lasted 95 tokens at the median.
 
 [F465] learned to improve 4K interrupted first choices from 40 to 122 of 768. The cost on ordinary text was .00648 bits per subword. Priors of 1%, 10% and 50% all missed the joint criterion.
 

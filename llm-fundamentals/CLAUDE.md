@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00467 · A wider early beam reduced full-bank selections by 14 and five on two reused open panels. A wider late beam gained nine and lost 15. Even already reached 487 and 359 correct records that final ranking discarded. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00468 · Up to five reusable graphs reproduced all 10,240 compact samples and cache writes. Changing key precision changed 31 of 32 continuations within 256 draws. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -722,6 +722,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F442](00442-subword-lifespan/README.md) Follow six writing dates across three more updates. Compare one or two practice formats against rotating all earlier writers through two slots.
 
 [F467](00467-subword-depthbudget/README.md) Match total comparisons across depths and track where true paths die. Count exact top-two records lost and lower-ranked ones promoted by pruning.
+
+[F468](00468-recsa-rolling/README.md) Bucket by carry depth. Keep the current position and token on device. Feed sampled tokens back and test exact outputs and cache writes under fixed precision.
 
 ## Build & Test Commands
 

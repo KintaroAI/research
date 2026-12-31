@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 473 experiments listed. [F00467](00467-subword-depthbudget/README.md). A wider early beam reduced full-bank selections by 14 and five on two reused open panels. A wider late beam gained nine and lost 15. Even already reached 487 and 359 correct records that final ranking discarded.
+**State (2026-12-30)** · 473 experiments listed. [F00468](00468-recsa-rolling/README.md). Up to five reusable graphs reproduced all 10,240 compact samples and cache writes. Changing key precision changed 31 of 32 continuations within 256 draws.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -642,7 +642,7 @@ pip install torch numpy
 | [00465-recsa-permit](./00465-recsa-permit/) | Joint test failed, permission signal passed | The learned permission restored first choices after interruption, from 40 to 122 of 768 at 4K. Its ordinary cost was .00648 bits per token against .002 allowed. |
 | [00466-subword-keypairs](./00466-subword-keypairs/) | Replication and matched pairs passed | JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets. |
 | [00467-subword-depthbudget](./00467-subword-depthbudget/) | Both reallocations negative | Keep the flat beam. Moving comparisons earlier cost 14 and five correct choices. Moving them later gained nine and lost 15. The flat beam reached 487 and 359 true records that final ranking discarded. |
-| [00468-recsa-rolling](./00468-recsa-rolling/) | Planned | Can the graphs reproduce compact eager sampling and state exactly at every position and length? |
+| [00468-recsa-rolling](./00468-recsa-rolling/) | Advancing graphs passed | With a graph per carry depth the compact tree reproduced every eager logit in 10,240 generated steps. Switching key precision changed 31 of 32 stories by step 256. |
 | [00469-subword-bitmerge](./00469-subword-bitmerge/) | Planned | Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions. |
 | [00470-recsa-strength](./00470-recsa-strength/) | Planned | Can a matched correction gate keep ordinary cost under .002 bits while restoring paired and first-choice names? |
 | [00471-subword-tags](./00471-subword-tags/) | Planned | Can a 32-byte lexical address keep sources accessible and useful across six writing dates, and can one still be built later? |

@@ -131,3 +131,5 @@ includes stable IDs with trainable embeddings.
 * [F442](llm-fundamentals/00442-subword-lifespan/README.md) · After three more changes First, Bookends and Rotate preserved all six formats. Latest kept only 11 perfect original reads despite 93.59% of subwords correct.
 
 * [F467](llm-fundamentals/00467-subword-depthbudget/README.md) · Keep the flat beam. Moving comparisons earlier cost 14 and five correct choices. Moving them later gained nine and lost 15. The flat beam reached 487 and 359 true records that final ranking discarded.
+
+* [F468](llm-fundamentals/00468-recsa-rolling/README.md) · With a graph per carry depth the compact tree reproduced every eager logit in 10,240 generated steps. Switching key precision changed 31 of 32 stories by step 256.
