@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F593](llm-fundamentals/00593-memory-transfer/README.md)
-The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. Neither alignment nor the product key transferred across all wording changes.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F594](llm-fundamentals/00594-memory-objective/README.md)
+Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. The positive control supplies the desired words and uses a fixed reader scaffold. Only one fit per objective.
 
-**Next** Train a local word selector on one surface form with either answer labels, reader probabilities or known lexical targets. Keep both records isolated and test unfamiliar phrasing.
-F594 has a numbered plan and three supervised or distilled fits to check in the frozen-1231 campaign. Keep the closed exam sealed.
+**Next** Store a conclusion before receiving a new observation. Ask where both objects are now and change each mapping separately.
+F595 has a plan and pilot under frozen-1231. Requalify the isolated color question, keeping both probes. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

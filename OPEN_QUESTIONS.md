@@ -1326,3 +1326,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a word selector learn roles without lexical targets?
 
 **31 December 2026.** [F593](llm-fundamentals/00593-memory-transfer/README.md) Train a local word selector on one surface form with either answer labels, reader probabilities or known lexical targets. Keep both records isolated and test unfamiliar phrasing.
+
+## Will a conclusion written before a later event survive reuse?
+
+**31 December 2026.** [F594](llm-fundamentals/00594-memory-objective/README.md) Store a conclusion before receiving a new observation. Ask where both objects are now and change each mapping separately.

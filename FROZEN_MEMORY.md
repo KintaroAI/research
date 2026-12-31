@@ -26,3 +26,7 @@ A frozen reader solved 76/128 complete scenes from continuous vectors with punct
 ### [F593](llm-fundamentals/00593-memory-transfer/README.md) · Reuse the exact message across questions
 
 The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. Neither alignment nor the product key transferred across all wording changes. Check both directions, then separately rephrase each source. Comparing both alignments solved all 246 pure reordering pairs after lexical mapping.
+
+### [F594](llm-fundamentals/00594-memory-objective/README.md) · Compare three signals for choosing words
+
+Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. The positive control supplies the desired words and uses a fixed reader scaffold. Only one fit per objective. Keep substitution, order and reverse questions separate. Supervised lexical slots passed every paired lookup but only 24/128 reverse scenes.
