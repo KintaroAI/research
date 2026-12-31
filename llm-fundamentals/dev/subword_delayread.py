@@ -58,7 +58,7 @@ def archives(out, root, cache):
     checked = load(out/'sources.json')
     assert checked['raw'] == digest(out/'selection.npz')
     assert checked['code'] == digest(HERE/'delayread_data.py')
-    cfg.update(protocol=digest(SPEC), f483=F483, selection=digest(out/'sources.json'), device=state['device'],
+    cfg.update(parent_plan=cfg['spec_sha256'], spec_sha256=digest(SPEC), f483=F483, selection=digest(out/'sources.json'), device=state['device'],
                torch=state['torch'], weights=state['weights'], reader=state['reader'])
     cfg['code'].update(state['code'])
     cfg['code'].update({k: digest(HERE/(k+'.py')) for k in CODE})
