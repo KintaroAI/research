@@ -23,7 +23,7 @@ article strong{display:block;font-size:18px}
 .fact{display:grid;grid-template-columns:minmax(120px,1.3fr) 1fr 64px;gap:7px;align-items:center;font-size:14px;padding:6px 0;border-top:1px solid #d1dfd5}
 .fact b{text-align:right}.fact.pass{font-weight:650;color:#075449}
 .track{background:#d9e2de;height:10px;position:relative;border-radius:3px}
-.track i{height:100%;display:block;background:#94a8ad;border-radius:3px}
+.track i{position:absolute;height:100%;display:block;background:#94a8ad;border-radius:3px}
 .pass .track i{background:#137360}
 .track:after{content:"";position:absolute;height:18px;top:-4px;border-left:2px solid #a95c18;left:var(--t)}
 .exact{grid-template-columns:1fr auto}.decision{font-weight:650;margin-top:9px}
@@ -60,7 +60,7 @@ button,select{padding:6px 8px}table{min-width:750px}th:first-child,td:first-chil
 <h2 id="heading"></h2>
 <p>Each column counts exact decisions across 256 panels. A refusal must identify the right problem at the right step. A complete panel gets all six variants right.</p>
 <div class="scroll" tabindex="0" aria-label="Comparison of all methods">
-<table><thead><tr><th>Method</th><th>Complete<br>panels</th><th>Unique</th><th>Other<br>conflict</th><th>Object<br>absent</th><th>Object<br>twice</th><th>Owner<br>absent</th><th>Owners<br>twice</th><th>False<br>guesses</th></tr></thead><tbody id="scores"></tbody></table>
+<table><thead><tr><th>Method</th><th>Complete<br>panels</th><th>Unique</th><th>Other<br>conflict</th><th>Object<br>absent</th><th>Object<br>twice</th><th>Owner<br>absent</th><th>Two<br>owners</th><th>False<br>guesses</th></tr></thead><tbody id="scores"></tbody></table>
 </div>
 <p id="notes" class="muted">False guesses count names given across 1,024 questions with insufficient evidence. All methods receive both records. The two thresholds for each vector method were fixed on 32 separate familiar panels. This tests a fixed two-step decision with six boxes and a known grammar.</p>
 </section>
@@ -84,18 +84,24 @@ function step(r,key,side,source,stopped){
  const box=add(el('steps'),'article');
  add(box,'h3',first?'1 · Find the box':'2 · Find the owner');
  const skip=stopped||key==='refuse';
- add(box,'p',skip?'Skipped · reference only':(first?'Object · ':'Box · ')+source+(scores?' · threshold '+t.toFixed(2):' · exact match'),'muted');
+ add(box,'p',(skip?'Skipped · reference only':(first?'Object · ':'Box · ')+source)+(scores?' · threshold '+t.toFixed(2):' · exact match'),'muted');
  const hits=[],best=scores?scores.indexOf(Math.max(...scores)):-1;
- const max=scores?Math.max(t,...scores)*1.04:1;
+ const low=scores?Math.min(0,...scores):0, span=scores?Math.max(t,...scores)*1.04-low:1;
  pairs.forEach(([color,word],i)=>{
   const pass=scores?scores[i]>=t:source===(first?word:color);
   if(pass)hits.push(i);
   const row=add(box,'div','','fact'+(scores?'':' exact')+(pass&&!skip?' pass':''));
-  add(row,'span',first?word+' → '+color:color+' → '+word);
+  const label=add(row,'span',first?word+' → '+color:color+' → '+word);
+  if(key==='peaks'){
+   const [c,w]=(first?r.x:r.y)[i];
+   if(c!==color||w!==word)add(label,'div','Fact · '+(first?w+' → '+c:c+' → '+w),'muted');
+  }
   if(scores){
    const track=add(row,'div','','track');
-   track.style.setProperty('--t',(100*t/max)+'%');
-   add(track,'i').style.width=(100*Math.max(0,scores[i])/max)+'%';
+   track.style.setProperty('--t',(100*(t-low)/span)+'%');
+   const bar=add(track,'i');
+   bar.style.left=(100*(Math.min(0,scores[i])-low)/span)+'%';
+   bar.style.width=(100*Math.abs(scores[i])/span)+'%';
    add(row,'b',scores[i].toFixed(4)).title=scores[i].toString();
   }else add(row,'b',skip?'—':pass?'Match':'');
  });
@@ -125,7 +131,7 @@ function render(){
  el('reason').textContent=win?(variant===1?'The conflict affects another object. The requested path stays unique.':variant<2?'The method found the right owner.':'The method stopped at the correct step and identified the problem.'):
  messages[a]?(variant<2?'The method refused a question with a unique answer.':'It refused but did not identify the exact missing or ambiguous link.'):
  variant<2?'The method named the wrong owner.':'This is a false guess. The facts do not establish a unique owner.';
- el('legend').textContent=r.raw[key]?'Orange lines mark the cutoffs. Each score at or above its cutoff counts as a match. The second set of scores uses the strongest first match, even when shown only for inspection after a stop.':'The two lists show the evidence available at each step. No numerical thresholds apply.';
+ el('legend').textContent=r.raw[key]?'Each chart scales independently. Orange lines mark the cutoffs. Each score at or above its cutoff counts as a match. The second set of scores uses the strongest first match, even when shown only for inspection after a stop.':'The two lists show the evidence available at each step. No numerical thresholds apply.';
  el('heading').textContent='Across all panels · '+el('words').selectedOptions[0].text;
  el('scores').replaceChildren();
  for(const [id,label] of Object.entries(labels)){
