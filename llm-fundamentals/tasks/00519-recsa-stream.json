@@ -1,8 +1,8 @@
 {
   "id": "recsa-stream",
   "plan": "llm-fundamentals/tasks/00519-recsa-stream.md",
-  "plan_sha256": "027996904d68cea47e0f8b34c7f4c23a9528ec2d2b835625afe2d222a34866a9",
-  "setup": "Replay F460 Cap and compare frozen learned weights against Soft at the same read budget. Time one-pass and original pricing.",
+  "plan_sha256": "72db1da9aeb3e65330aa099855fbccf8b15458860d340817067924ea8f235022",
+  "setup": "Replay F460 Cap with original and shared exact pricing. Time frozen learned weights against Soft. Measure single-pass drift on the same trials.",
   "claim": "Can a learned mixture improve forecasts on a changing bank at a comparable measured cost?",
   "input": [
     {
@@ -45,7 +45,7 @@
       "op": "==",
       "limit": 0,
       "min_count": 32,
-      "reason": "Compare one-pass pricing, the archived prices and rank decisions on each trial."
+      "reason": "Require the exact shortcut to reproduce all F460 prices and rank decisions. Single must match on each unchanged block."
     },
     {
       "metric": "errors",

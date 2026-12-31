@@ -10,7 +10,7 @@ export MKL_NUM_THREADS := 1
 test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_recsa_stream.py
 preflight run verify:
-	timeout 3000 $(PYTHON) -Bu ../dev/recsa_stream.py $@ "$(OUT)" "$(DATA)"
+	timeout 3000 $(PYTHON) -Bu ../dev/recsa_stream_bench.py $@ "$(OUT)" "$(DATA)"
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit531.py "$(OUT)" "$(DATA)"
