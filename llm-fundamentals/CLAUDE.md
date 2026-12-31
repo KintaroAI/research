@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00531 · On a growing bank, learned weighting beat Soft by .002242 balanced bits per subword at 1.41% extra time. Sharing matching prefix computations cut end-to-end time by 14.12%. The original single-pass shortcut changed 29 of 3,840 decisions. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00536 · In sets of eight valid sources the locator already scored 85–91% in validation. On the real shortlists Cluster gave 97 reader wins against 98 raw and 99 when it saw a different question. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

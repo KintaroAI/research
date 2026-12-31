@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F538](llm-fundamentals/00538-recsa-chain/README.md) · Does finding a related passage improve retrieval of an earlier event at equal vector cost?
-
-[F537](llm-fundamentals/00537-recsa-selective/README.md) · Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F531](llm-fundamentals/00531-recsa-stream/README.md) · The learned reader beat Soft by .002242 balanced bits on a growing bank, at 1.41% extra time. Sharing exact computations saved 14.12%. A single pass changed 29 decisions.
+[F536](llm-fundamentals/00536-recsa-reciprocal/README.md) · Training on groups where each passage answered one question gave 97 wins against 98 raw and 99 on exchanged questions.
 
-Test 413-position pricing with the learned weights. Measure per-question drift and harm against exact 730-position pricing. Include a path that can skip evidence pricing when local evidence suffices.
+Compare how well competing passages predict already visible text. Require improvement after actual retrieval and include a wrong-question comparison.
 
 Open work in `/tmp/recsa-1230`
 
-[F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F536](llm-fundamentals/00536-recsa-reciprocal/README.md)
+[F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F537](llm-fundamentals/00537-recsa-selective/README.md)
+[F538](llm-fundamentals/00538-recsa-chain/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

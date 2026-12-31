@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F538] will test whether finding an event improves a subsequent search in a separate earlier archive, comparing with keeping the chronological link.
 
-[F536] will test whether sets of eight valid sources and questions suppress the opening shortcut and improve real answers after retrieval.
+[F536] gave 97 reader wins on the F533 panel with clustered one-to-one training versus 98 raw and 99 with an exchanged question. F522 Joint reached 107 but kept 106 with the wrong question.
 
 [F535] will check whether nearby evidence protects ordinary next-subword prediction against unnecessary remote reads on 512 new open windows.
 

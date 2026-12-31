@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 539 experiments listed. [F00531](00531-recsa-stream/README.md). On a growing bank, learned weighting beat Soft by .002242 balanced bits per subword at 1.41% extra time. Sharing matching prefix computations cut end-to-end time by 14.12%. The original single-pass shortcut changed 29 of 3,840 decisions.
+**State (2026-12-30)** · 539 experiments listed. [F00536](00536-recsa-reciprocal/README.md). In sets of eight valid sources the locator already scored 85–91% in validation. On the real shortlists Cluster gave 97 reader wins against 98 raw and 99 when it saw a different question.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -710,7 +710,7 @@ pip install torch numpy
 | [00533-recsa-branchread](./00533-recsa-branchread/) | Shortlist passed, first hits and answers failed | F533 transferred a +25 [12, 39] shortlist gain. Only nine extra solvable groups reached the beam. Raw first hits changed by +4, reader wins by +3 and later wins by −5. |
 | [00534-recsa-words](./00534-recsa-words/) | Planned | Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm? |
 | [00535-recsa-naturalguard](./00535-recsa-naturalguard/) | Planned | Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget? |
-| [00536-recsa-reciprocal](./00536-recsa-reciprocal/) | Planned | Does learning from sets where all candidates are legitimate sources teach a joint scorer to use the question? |
+| [00536-recsa-reciprocal](./00536-recsa-reciprocal/) | Question dependence missed | Training on groups where each passage answered one question gave 97 wins against 98 raw and 99 on exchanged questions. |
 | [00537-recsa-selective](./00537-recsa-selective/) | Planned | Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval? |
 | [00538-recsa-chain](./00538-recsa-chain/) | Planned | Does finding a related passage improve retrieval of an earlier event at equal vector cost? |
 
