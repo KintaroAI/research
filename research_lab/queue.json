@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-paircost",
+    "track": "integration",
+    "title": "Does the compact pair route retain its gains at affordable full prediction time?",
+    "hypothesis": "Time F578 in the complete F571 prediction path. Include live proposals, selection and Shared readings with F561 controls.",
+    "test": "Replay the F571 and F561 mixed searches with live nominee selection, then time the full path.",
+    "prerequisite": "Require F571 and F578 verified. Check both banks, real prices, proposals, damage and timing.",
+    "stop": "Half needs exact decisions, time at most 1.10 times Mix and Sample and .95 of Wide. Test .98 versus Original separately.",
+    "cost": "One CPU thread and GPU1 timing plus full open replay.",
+    "evidence": [
+      "F561",
+      "F565",
+      "F571",
+      "F578"
+    ]
+  },
+  {
     "id": "recsa-changeprice",
     "track": "integration",
     "title": "Can a learned detector retain 80 percent of the source-specific gain while spending at most a quarter of Original calls on intact text?",

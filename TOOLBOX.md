@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F583] will time F578 in the complete F571 prediction path. Include live proposals, selection and Shared readings with F561 controls.
+
 [F578] kept every F571 visit and both choices on 12,288 trials. Early stopping with packed 24-bit addresses cut pair storage by 35.36% and comparisons by 76.64%. Native lookup time fell 10.8%.
 
 [F577] will confirm the compact Value rule at a two-thirds output weight on F558 histories against a shifted selector and Full.
@@ -5062,7 +5064,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1226 numbered reports**. The 681 recent records include replications,
+As of 2026-12-31 the toolbox links all **1227 numbered reports**. The 682 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5070,7 +5072,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 583 | [F22]–[F582] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 584 | [F22]–[F583] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5819,6 +5821,7 @@ Run `./research check` after editing.
 [F580]: llm-fundamentals/00580-recsa-firstprior/README.md
 [F581]: llm-fundamentals/00581-recsa-alarm/README.md
 [F582]: llm-fundamentals/00582-recsa-changeprice/README.md
+[F583]: llm-fundamentals/00583-recsa-paircost/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

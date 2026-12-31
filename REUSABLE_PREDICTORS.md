@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F583](llm-fundamentals/00583-recsa-paircost/README.md) · Does the compact pair route retain its gains at affordable full prediction time?
+
 [F582](llm-fundamentals/00582-recsa-changeprice/README.md) · Can a learned detector retain 80 percent of the source-specific gain while spending at most a quarter of Original calls on intact text?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

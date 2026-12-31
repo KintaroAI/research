@@ -1,0 +1,61 @@
+{
+  "id": "recsa-paircost",
+  "plan": "llm-fundamentals/tasks/00571-recsa-paircost.md",
+  "plan_sha256": "ba15a032fc29645ea85ee5c07f04776559db662f8ff7a8c02d18d9c68ddf04f3",
+  "setup": "Replay the F571 and F561 mixed searches with live nominee selection, then time the full path.",
+  "claim": "Does the compact pair route retain its gains at affordable full prediction time?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Verify immutable models and source records."
+    },
+    {
+      "metric": "errors",
+      "group": "separate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Check sources and both arrival cohorts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover exact nominees, work and forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "rotated",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Detect changed proposals under rotation."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check pair layouts, legal limits and activation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test timing and both decision boundaries."
+    }
+  ]
+}
