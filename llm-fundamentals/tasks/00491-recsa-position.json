@@ -1,0 +1,61 @@
+{
+  "id": "recsa-position",
+  "plan": "llm-fundamentals/tasks/00491-recsa-position.md",
+  "plan_sha256": "28450103defeb1f11c35c71db98c0c92b9fa9f00bfdc5e22f2daaffc105ebd69",
+  "setup": "Keep the F435 DenseLong reader at 16K. Change only its rotary frequencies with three fixed formulas.",
+  "claim": "Can preserving fast rotations and slowing low frequencies recover dense predictions on long input?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind all sources, fixed DenseLong parameters and matched baselines."
+    },
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Reproduce F435 16K scores on both placements and F492 ordinary predictions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "angles",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Compare frequencies, length-one ratio and original coordinates."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Future edits must not affect preceding answers."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check distance against local control and paired placements."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify paired accounting and qualification boundaries."
+    }
+  ]
+}

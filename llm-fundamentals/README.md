@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 503 experiments listed. [F00498](00498-subword-fidelity/README.md). One archived subword capture correctly ranked all ten pairs by full-distribution KL and changes to top choices. It ranked seven by actual loss. Time8 most closely imitated Full. Recent beat Time8 by .00181 bits per ID in actual loss.
+**State (2026-12-30)** · 504 experiments listed. [F00498](00498-subword-fidelity/README.md). One archived subword capture correctly ranked all ten pairs by full-distribution KL and changes to top choices. It ranked seven by actual loss. Time8 most closely imitated Full. Recent beat Time8 by .00181 bits per ID in actual loss.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -677,6 +677,7 @@ pip install torch numpy
 | [00500-recsa-linebreak](./00500-recsa-linebreak/) | Short control failed again | Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test. |
 | [00501-subword-edgepractice](./00501-subword-edgepractice/) | Planned | One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates. |
 | [00502-subword-namecheck](./00502-subword-namecheck/) | Planned | Does the ordinary imitation ranking predict which attention policy retains the same dense name wins? |
+| [00503-recsa-position](./00503-recsa-position/) | Planned | Can preserving fast rotations and slowing low frequencies recover dense predictions on long input? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

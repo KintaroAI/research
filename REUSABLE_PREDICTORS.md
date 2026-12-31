@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F503](llm-fundamentals/00503-recsa-position/README.md) · Can preserving fast rotations and slowing low frequencies recover dense predictions on long input?
+
 [F502](llm-fundamentals/00502-subword-namecheck/README.md) · Does the ordinary imitation ranking predict which attention policy retains the same dense name wins?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
