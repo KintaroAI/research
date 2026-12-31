@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F574](llm-fundamentals/00574-recsa-warrant/README.md) · Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups.
+[F568](llm-fundamentals/00568-recsa-headcache/README.md) · Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target.
 
-Test a release based on cumulative evidence for shorter context and measure missed passage benefit.
+Test a two-thirds contribution from protected Value against Full and shifted offsets on different stories, measuring intact costs.
 
 Open work in `/tmp/recsa-1230`
 
-[F566](llm-fundamentals/00566-recsa-spread/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md) · [F571](llm-fundamentals/00571-recsa-pairclue/README.md)
-[F575](llm-fundamentals/00575-recsa-defer/README.md)
+[F566](llm-fundamentals/00566-recsa-spread/README.md) · [F571](llm-fundamentals/00571-recsa-pairclue/README.md) · [F575](llm-fundamentals/00575-recsa-defer/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

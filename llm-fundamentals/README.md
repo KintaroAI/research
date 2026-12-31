@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 576 experiments listed. [F00574](00574-recsa-warrant/README.md). A .05 prior on the full path kept .04514 of .04550 source-specific bits on interrupted endings. Original TinyStories lost .000036 versus recent copy. Neither natural stream passed the value test.
+**State (2026-12-31)** · 576 experiments listed. [F00568](00568-recsa-headcache/README.md). Storing the largest value vector with its exact key per quartet saved .03111 bits per subword on interrupted histories. Full saved .02355. Swapping selection offsets between adjacent quartets cut the saving to .01624. Value required 26.89% of the old exact reopening cache, including offsets, but missed the intact cost limit at .00115. Distributing positions across heads retained only 73.74% of Full.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -742,7 +742,7 @@ pip install torch numpy
 | [00565-recsa-mixcost](./00565-recsa-mixcost/) | Mixed lookup passed through the final forecast | Mix retained all F555 decisions and took 12.46% longer than Even, 21.64% less than RareKeys and 31.44% less than Wide. The compiled traversal cut total Mix time by 13.44%. |
 | [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
 | [00567-recsa-tape](./00567-recsa-tape/) | Uninterrupted text did not confirm the memory advantage | Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays. |
-| [00568-recsa-headcache](./00568-recsa-headcache/) | Planned | Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions? |
+| [00568-recsa-headcache](./00568-recsa-headcache/) | Shared coverage failed. Value selection helped but exceeded intact cost. | Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target. |
 | [00569-recsa-echo](./00569-recsa-echo/) | Causal continuation votes helped both streams and preferred different horizons | Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting. |
 | [00570-recsa-backoff](./00570-recsa-backoff/) | Speaker lines explain most extra phrase gains in the plays | In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere. |
 | [00571-recsa-pairclue](./00571-recsa-pairclue/) | Planned | Can paired subword clues improve reading at equal posting visits? |

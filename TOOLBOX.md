@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F571] will try unordered subword pairs at the same posting visits as F561. Measure exact probes and storage plus both arrival cohorts.
 
-[F568] will test per-head coverage and value-norm selection from the 32-position opening at eight pairs per head, with offset controls.
+[F568] kept the largest value vector and its key per quartet using 26.89% of the old exact reopening cache. This saved .03111 bits per interrupted ID vs .02355 with all 32 and .01624 with shifted offsets. Intact cost .00115 missed the .001 limit. Spreading quarter coverage over heads and layers saved .01737.
 
 [F566] will spread the exact F561 posting budget over 16 or 32 clues with original or uniform sampled addresses. Keep the tree, comparator and reader fixed.
 

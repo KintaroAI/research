@@ -329,3 +329,5 @@ both local baselines on separate evaluation stories.
 * [F573](llm-fundamentals/00573-recsa-selectread/README.md) · Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets.
 
 * [F574](llm-fundamentals/00574-recsa-warrant/README.md) · Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups.
+
+* [F568](llm-fundamentals/00568-recsa-headcache/README.md) · Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target.

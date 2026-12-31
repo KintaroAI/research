@@ -932,3 +932,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F573](00573-recsa-selectread/README.md) Count padded batches, compare always first and always both, and hold calls fixed within each group for the random assignment. Rank confidence need not price the value of a second read.
 
 [F574](00574-recsa-warrant/README.md) Keep a strong recent reader with short continuation votes and give a small initial prior to a more flexible reader. Compare to the same flexible reader without passages.
+
+[F568](00568-recsa-headcache/README.md) Select exact key and value pairs during indexing. Compare with swapped local offsets at the same storage and evaluate both intact cost and the contribution of the source.
