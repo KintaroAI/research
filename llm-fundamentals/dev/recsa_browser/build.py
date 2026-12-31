@@ -55,8 +55,8 @@ def index(data,numbers):
                           (root/'finish.log').read_text(),re.M)
         require(match is not None,f'No decision for F{n}')
         name = md.parent.name[6:]
-        theme = ('Reader' if name.startswith('recsa-') or n==496 else
-                 'Communication' if n in (418,424,428,434,440,449,453,463,466,469,477,484,487,491,497) else
+        theme = ('Reader' if name.startswith('recsa-') or n in (496,498,502) else
+                 'Communication' if n in (418,424,428,434,440,449,453,463,466,469,477,484,487,491,497,501) else
                  'Changing writers' if n in (417,419,422,425,430,436,437,442,457,471,474,476,479,481,482,483,486,488,490,493) else 'Passage search')
         yield dict(id=f'F{n}',theme=theme,title=md.read_text().splitlines()[0].lstrip('# ').split(' · ')[-1],
                    tag=tag,revision=rev,sha256=digest,status=match[1],finding=match[2],summary=findings[n],
@@ -318,12 +318,47 @@ def permissions(data,numbers):
     return result
 
 
+def scorecard(data,numbers):
+    sets = {}
+    if 498 in numbers:
+        root = folder(data,498)
+        r = read(root/'verified.json')
+        for key in ['complete','tail']:
+            info = r['report'][key]
+            rank = info['tests']['head']['comparisons']
+            require(rank['kl']['pairs'][0]==10 and rank['changed']['pairs'][0]==10,
+                    'Unexpected fidelity ranking')
+            sets[key] = dict(table=info['table'],order=rank['kl']['order'],
+                             correct=rank['loss']['pairs'][0])
+    if 492 in numbers:
+        root = folder(data,492)
+        r = read(root/'verified.json')
+        checked(root/'outputs.npz',r['raw'])
+        table = {}
+        with np.load(root/'outputs.npz') as a:
+            for n in (4096,16384,65536,131072,262144):
+                k = str(n)
+                stride = max(1,n//65536)
+                reset = a['DenseLong4096'][stride-1::stride]
+                row = {}
+                for arm in ['DenseLong','LearnedLong','LocalFirstLong','TreeFirstLong','LocalLong']:
+                    ref = r['results'][arm][k]
+                    bits = a[arm+k]
+                    require(bits.shape==reset.shape==(ref['blocks'],512),'Unmatched histories')
+                    require(bits.mean()==ref['bits'] and
+                            (bits-reset).mean(1).mean()==ref['dense4k'][0],'Forecast changed')
+                    row[arm] = dict(bits=ref['bits'],delta=ref['dense4k'])
+                table[k] = dict(base=float(reset.mean()),count=len(reset),row=row)
+        sets['history'] = table
+    return sets
+
+
 def build(data,cache,destination,numbers):
     require({423,429,431,435,438,441,444,445}<=set(numbers),'Missing core studies')
     reports = list(index(data,numbers))
     timing = rates(data)
     prompts,results = stories(data,cache,numbers)
-    payload = dict(reports=reports,indexes=addresses(data,numbers),licenses=permissions(data,numbers),
+    payload = dict(reports=reports,scorecard=scorecard(data,numbers),indexes=addresses(data,numbers),licenses=permissions(data,numbers),
                    timing=timing,steps=steps(data,numbers),prompts=prompts,results=results,samples=generation(data,numbers))
     page = (HERE/'template.html').read_text()
     for k,part in [('CSS','style.css'),('NOTES','notes.html'),('JS','app.js')]:

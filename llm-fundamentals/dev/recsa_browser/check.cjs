@@ -72,6 +72,25 @@ if(await p.locator('#continuations').isVisible()) {
  assert.match(await p.textContent('#firstchange'),/subword 24 of 2,048/);
  await check();
 }
+if(await p.locator('#history').isVisible()){
+ assert.match(await p.textContent('#historyscore'),/2\.11288/);
+ await p.selectOption('#historylength','262144');
+ assert.match(await p.textContent('#historysample'),/3,584 targets/);
+ await p.locator('#histories button').first().click();
+ assert.match(await p.textContent('#historyscore'),/7\.26292/);
+ await check();
+}
+if(await p.locator('#imitation').isVisible()){
+ assert.match(await p.textContent('#pairs'),/7 of 10/);
+ await p.selectOption('#part','tail');
+ assert.match(await p.textContent('#pairs'),/3 of 10/);
+ assert.match(await p.textContent('#howclose'),/5 of 5 for prediction/);
+ await p.locator('#byloss button').first().click();
+ assert.match(await p.textContent('#howclose'),/Mean ranked/);
+ await p.locator('#imitation').evaluate(e=>e.scrollIntoView());
+ if(images) await p.screenshot({path:path.join(images,'fidelity'+width+'.png')});
+ await check();
+}
 if(await p.locator('#lookup').isVisible()){
  assert.equal(await p.locator('#ranks button').count(),5);
  assert((await p.textContent('#indexscore')).includes('221 / 221'));

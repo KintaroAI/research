@@ -51,3 +51,10 @@ The confidence controls use the six F483 policies on the F476
 questions. The missing and present columns share identical questions.
 The browser displays a replay of frozen results. Changing a control
 does not start a model or search over new passages.
+
+F492 matches the last 512 targets per window to the same reader
+inputs reset at 4K. The display checks every plotted mean against
+the archived loss arrays. F498 compares five frozen replacements
+on 64 other windows. Select one strategy to track its rank as the
+criterion changes from matching the original probability distribution
+to predicting the actual next subword.

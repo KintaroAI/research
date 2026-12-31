@@ -47,6 +47,34 @@ causal head after position transformations, with standard dot-product
 scaling. An arbitrary model may require different scaling, extra biases,
 cross-attention masks or a different query-to-KV head mapping.
 
+## Replay a frozen subword reader
+
+[F496](llm-fundamentals/00496-subword-replay/README.md)
+provides another [capture](/home/user/data/research/llm-fundamentals/exp_00496/001_replay/pack/manifest.json)
+with 4,096 subwords per window, a 10,000-item text vocabulary
+and four heads in each of four layers. The saved queries and
+keys already include the dense model's rotary transformation.
+
+```bash
+pack="$HOME/data/research/llm-fundamentals/exp_00496/001_replay/pack"
+python3 llm-fundamentals/dev/attention_replay.py "$pack" \
+  --case validation --layer 2 --head 1 --positions 2047,4095 \
+  --methods Full,Recent,Mean,Tree,Time8
+```
+
+Use `validation` for development and `report` for a second example.
+[F498](llm-fundamentals/00498-subword-fidelity/README.md) tested
+the ranking against running each method in every layer of the
+same frozen reader. On 64 further windows the single-capture
+ranking got all ten pair comparisons right for agreement with
+the original distribution, seven for actual wordpiece loss and
+only three for loss in the last quarter. Scoring 16 full
+validation windows ranked all ten correctly on overall loss.
+These were five related alternatives at 4K. Test other operators
+separately. In particular the learned pooling and local ranks of
+[F499](llm-fundamentals/00499-recsa-swap/README.md) require keys
+and queries from **before** dense rotation.
+
 ## What information is available?
 
 At position t, take the recorded query q and append just the new K and V

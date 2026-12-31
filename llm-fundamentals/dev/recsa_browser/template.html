@@ -85,6 +85,26 @@
 </div>
 <p class="meta">Highlights mark the first different subword. After it, the two readers see different histories. Outputs can continue into a new story. The excerpt shows the last 60 prompt IDs and all generated text at temperature 0.85. Counts describe agreement. Story quality was not scored. <a href="#F464">One step</a> · <a href="#F468">Free generation</a></p>
 </section>
+<section id="history" hidden>
+<div class="head"><div class="num">02c</div><div><h2>Does more history help?</h2>
+<p>Give five readers the same final 512 predictions in each window. The reference always sees the most recent 4,096 subwords. Select a length to see what changes when a reader gets more of the story stream.</p></div></div>
+<div class="flat filters"><label>Visible subwords<select id="historylength"></select></label><span class="meta" id="historysample"></span></div>
+<div class="grid chart"><figure><figcaption>Extra bits per subword against the 4K reference</figcaption>
+<div id="histories" class="ranks"></div><small>Each length has its own matched baseline. Select a row for its paired interval.</small></figure>
+<div class="stats"><p class="big" id="historychoice"></p><div id="historyscore"></div><p class="meta" id="historymethod"></p></div></div>
+<p class="note">Negative differences mean better prediction. The long inputs contain many unrelated short stories. Ignoring faraway words can work well here. All readers trained at 4K. Dense uses unscaled rotations. <a href="#F480">Layer order</a> · <a href="#F492">Matched text</a></p>
+</section>
+<section id="imitation" hidden>
+<div class="head"><div class="num">02d</div><div><h2>Imitating the model or predicting the story?</h2>
+<p>Record attention from one window. Rank five alternatives by their ability to reproduce the original head outputs. Now change all layers and check the ranking on 64 other windows. Both tests use the same frozen model.</p></div></div>
+<div class="flat filters"><label>Positions scored<select id="part"><option value="complete">All 4,096</option><option value="tail">Final 1,024</option></select></label><span class="meta" id="pairs"></span></div>
+<div class="grid"><figure><figcaption>Closest to the original probabilities</figcaption><div class="ranks" id="bykl"></div>
+<small>KL divergence from the dense distribution in bits. Lower is closer. This ranking matches the offline replay.</small></figure>
+<figure><figcaption>Best prediction of the actual words</figcaption><div class="ranks" id="byloss"></div>
+<small>Extra bits per wordpiece over Dense. Lower is better. Select a method in either list to follow it.</small></figure></div>
+<p class="note" id="howclose"></p>
+<p class="meta"><a href="#F496">Replay on CPU</a> · <a href="#F498">64-window confirmation</a></p>
+</section>
 <section id="memory">
 <div class="head"><div class="num">03</div><div><h2>Keeping the past readable</h2>
 <p>A tree can lose a fact when the writer first stores it, when the reader tries to find it, or when the reader interprets it. The three comparisons below separate those failures.</p></div></div>

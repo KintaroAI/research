@@ -381,3 +381,67 @@ if (Object.keys(D.licenses).length) {
     el('permission').onchange=adjust;
     adjust();
 }
+function scoreRows(id,rows,active,update,signed=false) {
+    const box=el(id),max=Math.max(...rows.map(r=>Math.abs(r.value)),.00001);
+    const buttons=rows.map(({key,label,value},i)=>{
+        const b=make('button',null,'hrow');
+        b.setAttribute('aria-pressed',String(active===key));
+        b.append(make('span',label),make('strong',(signed&&value>0?'+':'')+value.toFixed(5)));
+        if (!signed) {
+            const bar=make('span',null,'track'),part=make('span',null,active===key?'added':'kept');
+            part.style.width=(value/max*100)+'%';
+            bar.append(part);
+            b.append(bar);
+        }
+        b.onclick=()=>{update(key);box.children[i].focus({preventScroll:true})};
+        return b;
+    });
+    box.replaceChildren(...buttons);
+}
+if (D.scorecard.history) {
+    el('history').hidden=false;
+    let active='TreeFirstLong';
+    const definitions={
+        DenseLong:['Dense','Every position can attend to all previous subwords.'],
+        LearnedLong:['Tree','Each layer searches chronological groups of eight.'],
+        LocalFirstLong:['Local then tree','Only the final two layers use global search.'],
+        TreeFirstLong:['Tree then local','The first two layers have access to the entire tree. The last two read locally.'],
+        LocalLong:['Local only','A layer can use the preceding block and the current block up to the query. Each block contains 128 subwords.']
+    };
+    for (const n of Object.keys(D.scorecard.history)) el('historylength').add(new Option(fmt(+n),n));
+    el('historylength').value='65536';
+    function price() {
+        const {base,count,row}=D.scorecard.history[el('historylength').value];
+        const items=Object.keys(definitions).map(key=>({key,label:definitions[key][0],value:row[key].delta[0]}));
+        el('historysample').textContent=fmt(count*512)+' targets · '+count+' windows';
+        scoreRows('histories',items,active,key=>{active=key;price()},true);
+        const result=row[active];
+        el('historychoice').textContent=definitions[active][0];
+        el('historymethod').textContent=definitions[active][1];
+        el('historyscore').replaceChildren(
+            line('Reader bits',result.bits.toFixed(5)),
+            line('Dense at 4K',base.toFixed(5)),
+            line('Difference',result.delta[0].toFixed(5)),
+            line('95% interval',result.delta.slice(1).map(x=>x.toFixed(4)).join(' to ')));
+    }
+    el('historylength').onchange=price;
+    price();
+}
+if (D.scorecard.complete) {
+    el('imitation').hidden=false;
+    let active='Time8';
+    function imitation(){
+        const {table,order,correct}=D.scorecard[el('part').value];
+        el('pairs').textContent='Replay ranked '+correct+' of 10 prediction comparisons correctly.';
+        const costs=order.map(key=>({key,label:key,value:table[key].loss-table.Full.loss})).sort((a,b)=>a.value-b.value);
+        const choose=key=>{active=key;imitation()};
+        scoreRows('bykl',order.map(key=>({key,label:key,value:table[key].kl})),active,choose);
+        scoreRows('byloss',costs,active,choose);
+        const r=table[active];
+        el('howclose').textContent=active+' ranked '+(order.indexOf(active)+1)+' of 5 for imitation and '+
+            (costs.findIndex(c=>c.key===active)+1)+' of 5 for prediction. Its first choice corrected '+
+            fmt(r.improved)+' errors and lost '+fmt(r.lost)+' correct answers. Dense cost '+table.Full.loss.toFixed(5)+' bits per subword.';
+    }
+    el('part').onchange=imitation;
+    imitation();
+}
