@@ -361,3 +361,5 @@ both local baselines on separate evaluation stories.
 * [F585](llm-fundamentals/00585-recsa-changeclock/README.md) · Detect cut calls from 489 to 94 on 64 intact windows and saved 10.01% of total time. Peak kept 102 and saved 10.57%. Interrupted savings were 4.37% and 5.30%.
 
 * [F587](llm-fundamentals/00587-recsa-bucket/README.md) · An eight-call reserve kept 86.15% at 21.89% of the original calls with one return in 16 jobs. It met the hard quarter limit throughout. More frequent returns cut retention to 70.57% or 54.39%.
+
+* [F588](llm-fundamentals/00588-recsa-wholejoin/README.md) · Detect kept 74.26% at 24.04% of intact calls. Total kept 70.96%. Every source and return shared a story and the introduction stayed visible.

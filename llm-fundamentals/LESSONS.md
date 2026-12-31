@@ -964,3 +964,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F585](00585-recsa-changeclock/README.md) Pack admitted remote calls before encoding and search. Time the common local forecasts, votes, padding and alarm. Separate existing-index throughput from building each new index.
 
 [F587](00587-recsa-bucket/README.md) Accumulate credit from permissions across jobs. Test bursts, prefix limits and average demand at different interruption rates on the same evidence.
+
+[F588](00588-recsa-wholejoin/README.md) Check what survived in local history. Moving an interior passage away can leave the introduction right before the target, changing the reader’s task.

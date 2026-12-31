@@ -2292,3 +2292,8 @@ found that adding up 32 recent prediction costs retained 82.31% of Original’s 
 
 **31 December 2026.** [F584](llm-fundamentals/00584-recsa-transfergate/README.md)
 met the 80% retention and 25% intact budget test with the learned trigger and also with a single peak or total surprise over the last 32 tokens. Compare with both before crediting a new detector.
+
+## Distinguish a missing passage from a return after another story
+
+**31 December 2026.** [F588](llm-fundamentals/00588-recsa-wholejoin/README.md)
+left the story introduction immediately before the target on every trial. Detect kept 74.26% of Original’s net benefit, below 80%. Audit the recent prefix as well as the distant source and scored continuation.

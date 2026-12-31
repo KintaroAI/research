@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 590 experiments listed. [F00587](00587-recsa-bucket/README.md). With a return every 16 jobs, an eight-call reserve kept 86.15% of the net benefit of Original while spending 21.89% of its permissions. It stayed within the 25% allowance at every prefix. At a return every second job it retained 70.57%, falling to 54.39% when every job included a return.
+**State (2026-12-31)** · 590 experiments listed. [F00588](00588-recsa-wholejoin/README.md). Detect recovered 74.26% of the passage benefit on single-story spans, using 24.04% of intact calls. The introduction stayed in recent context. Total kept 70.96%, Peak 58.00%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -762,7 +762,7 @@ pip install torch numpy
 | [00585-recsa-changeclock](./00585-recsa-changeclock/) | Real remote skips saved a tenth of prediction time on intact histories | Detect cut calls from 489 to 94 on 64 intact windows and saved 10.01% of total time. Peak kept 102 and saved 10.57%. Interrupted savings were 4.37% and 5.30%. |
 | [00586-recsa-period](./00586-recsa-period/) | Clean sentence returns retained most passage value with uncertainty at the 80% floor | After full stops Detect kept 85.82% at 1,159 of 5,721 intact calls. Total kept 82.31%, Peak 70.41%. Detect missed the 80% lower bound by .000157 bits per token. |
 | [00587-recsa-bucket](./00587-recsa-bucket/) | Passed for rare returns | An eight-call reserve kept 86.15% at 21.89% of the original calls with one return in 16 jobs. It met the hard quarter limit throughout. More frequent returns cut retention to 70.57% or 54.39%. |
-| [00588-recsa-wholejoin](./00588-recsa-wholejoin/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
+| [00588-recsa-wholejoin](./00588-recsa-wholejoin/) | Detector missed the 80% test when a story introduction stayed visible | Detect kept 74.26% at 24.04% of intact calls. Total kept 70.96%. Every source and return shared a story and the introduction stayed visible. |
 | [00589-recsa-topicjoin](./00589-recsa-topicjoin/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

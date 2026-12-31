@@ -2804,7 +2804,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F589] will freeze F582 weights and cutoffs. Score from the first token back in an independent shard of open stories.
 
-[F588] will freeze F582 weights and cutoffs. Score from the first token back in an independent shard of open stories.
+[F588] kept 74.26% of passage value at 24.04% of intact calls while the story introduction remained visible. The learned alarm missed the 80% target. Summing 32 costs kept 70.96%.
 
 [F586] kept 85.82% of the passage benefit at 20.26% of intact calls on clean sentence returns. Summing 32 local costs kept 82.31% and their maximum 70.41%. The detector narrowly missed the lower bound on 80% retention.
 
