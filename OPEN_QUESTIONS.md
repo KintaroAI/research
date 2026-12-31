@@ -1314,3 +1314,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can continuous summaries support the same answer changes?
 
 **31 December 2026.** [F590](llm-fundamentals/00590-memory-reader/README.md) Train a question-blind adapter on independent F314 records. Use inverse wording and check opposite clause order separately.
+
+## Can isolated content targets preserve assignments?
+
+**31 December 2026.** [F591](llm-fundamentals/00591-memory-bridge/README.md) Supervise the four content embeddings of each compact record without any questions. Compare the resulting continuous messages, a known alphabet and the compact text control.

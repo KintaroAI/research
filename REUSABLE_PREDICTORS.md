@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F590](llm-fundamentals/00590-memory-reader/README.md)
-Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. Both records are supplied and names are scored as a pair.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F591](llm-fundamentals/00591-memory-bridge/README.md)
+Both adapters solved 0/128 complete scenes after 1,024 updates. One frozen reader, two objectives and one seed leave better interfaces open.
 
-**Next** Train a question-blind adapter on independent F314 records. Use inverse wording and check opposite clause order separately.
-F591 writer pilot recovered all 248 distinct records with fixed natural fill. Register training before fitting. The frozen-1231 ledger is under ~/data/research/lab. Keep the closed exam sealed.
+**Next** Supervise the four content embeddings of each compact record without any questions. Compare the resulting continuous messages, a known alphabet and the compact text control.
+The F592 plan is in llm-fundamentals/tasks/00580-memory-ground.md. Use the frozen-1231 ledger. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

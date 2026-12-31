@@ -2306,3 +2306,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Check order before crediting integration
 
 **31 December 2026.** [F590](llm-fundamentals/00590-memory-reader/README.md) Reverse either assignment, ask about both objects and split by clause order. Direct English got only 1/62 complete scenes in opposite order. Both records are supplied and names are scored as a pair.
+
+## Check individual reads before blaming composition
+
+**31 December 2026.** [F591](llm-fundamentals/00591-memory-bridge/README.md) Audit each record through a one-hop question. The original decoder recovered all 492 records, yet the joint adapter scored only 504/1,024 against 961 for English. One frozen reader, two objectives and one seed leave better interfaces open.

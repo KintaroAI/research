@@ -970,3 +970,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F589](00589-recsa-topicjoin/README.md) Preserve both a missing passage within a familiar story and a real return after another story. Compare absolute prediction cost alongside the benefit attributable to retrieval.
 
 [F590](00590-memory-reader/README.md) Reverse either assignment, ask about both objects and split by clause order. Direct English got only 1/62 complete scenes in opposite order.
+
+[F591](00591-memory-bridge/README.md) Audit each record through a one-hop question. The original decoder recovered all 492 records, yet the joint adapter scored only 504/1,024 against 961 for English.
