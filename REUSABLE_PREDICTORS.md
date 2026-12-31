@@ -13,13 +13,9 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F517](llm-fundamentals/00517-recsa-permission/README.md) · Choose and Blend kept 285/295 intact wins and 83/88 or 87/88 recovered interruptions. Both missed ten extra wins. A rotation matched the mixed total.
+[F518](llm-fundamentals/00518-recsa-stratify/README.md) · Hard choices gained 5.026 wins against within-stratum reassignment, p=.0952. Attribution remains uncertain.
 
-F518 controls the story-type imbalance in the rotated hard choices. Bring ordinary text and missing sources into the next comparison.
-
-Open work in `/tmp/recsa-1230`
-
-[F518](llm-fundamentals/00518-recsa-stratify/README.md)
+Keep F517 retention separate from the uncertain effect of assigning permissions to individual examples. Test safety on absent or misleading sources.
 
 Keep the closed exam sealed. Count positions and bits separately.
 

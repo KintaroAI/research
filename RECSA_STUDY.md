@@ -237,3 +237,5 @@ includes stable IDs with trainable embeddings.
 * [F516](llm-fundamentals/00516-recsa-transferage/README.md) · At 16K the tree found 112/384 addresses and used 88 successfully. It kept 274/295 intact wins. At true positions the same groups solved zero. Scan solved 103.
 
 * [F517](llm-fundamentals/00517-recsa-permission/README.md) · Choose and Blend kept 285/295 intact wins and 83/88 or 87/88 recovered interruptions. Both missed ten extra wins. A rotation matched the mixed total.
+
+* [F518](llm-fundamentals/00518-recsa-stratify/README.md) · Hard choices gained 5.026 wins against within-stratum reassignment, p=.0952. Attribution remains uncertain.

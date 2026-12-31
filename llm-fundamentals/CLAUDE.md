@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00517 · Blend kept 285/295 intact and 87/88 interrupted successes. Equal weights finished one answer behind. Choose gained 13 over a cross-panel rotation but only five over always using Group. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00518 · Hard permission scored 370 combined wins versus 364.974 expected under reassignment within three story strata. The gain barely exceeded five, but 951 of 10,000 permutations matched or exceeded it, p=.0952. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -828,6 +828,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F516](00516-recsa-transferage/README.md) Change only the rotary positions of the selected group. Report how many clues the search reached, wins among those and losses on intact stories.
 
 [F517](00517-recsa-permission/README.md) Compare always reading, choosing one view and combining two at fixed locations. Rotate the choices to test how well confidence matches each query.
+
+[F518](00518-recsa-stratify/README.md) Move each story’s intact and interrupted decisions together within source and distance strata. Check the exact expectation as well as permutations.
 
 ## Build & Test Commands
 

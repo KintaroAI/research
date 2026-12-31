@@ -1,18 +1,5 @@
 [
   {
-    "id": "recsa-stratify",
-    "track": "integration",
-    "title": "Does the original hard assignment beat a within-stratum control by five wins at one-sided p below .05?",
-    "hypothesis": "Reassign F517 hard permissions inside each original stratum with paired intact and interrupted decisions.",
-    "test": "Frozen F517 Choose against uniform assignments within the existing three strata, with paired placement decisions.",
-    "prerequisite": "Bind F517 forecasts, reproduce hard and rotated choices and verify exact expectation on toy permutations.",
-    "stop": "Stop on any archived mismatch, invalid assignment or failed control. No new forecasts.",
-    "cost": "CPU only and 10,000 assignments.",
-    "evidence": [
-      "F517"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

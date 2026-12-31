@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F518] will reassign F517 hard permissions inside each original stratum with paired intact and interrupted decisions.
+[F518] found 370 combined wins versus 364.974 expected after reassigning hard choices within story strata. The attribution test was inconclusive (one-sided p=.0952).
 
 [F517] kept 285/295 intact and 87/88 interrupted wins when mixing the short-distance proposal with Age4. The nine extra combined answers missed ten.
 
