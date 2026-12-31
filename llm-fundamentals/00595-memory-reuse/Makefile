@@ -16,3 +16,7 @@ pilot run verify:
 	timeout 1380 $(PYTHON) -Bu ../dev/memory_reuse.py $@ "$(MODEL)" "$(OUT)" "$(DATA)"
 audit:
 	python3 -B ../dev/memory_reuse_audit.py "$(OUT)"
+
+.PHONY: match rematch
+match rematch:
+	timeout 620 $(PYTHON) -Bu ../dev/memory_matched.py "$(MODEL)" "$(OUT)" "$(DATA)" $@
