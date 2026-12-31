@@ -67,22 +67,6 @@
     ]
   },
   {
-    "id": "recsa-relay",
-    "track": "integration",
-    "title": "Can a supervised routing head provide a useful address to another frozen reader without harming intact recall?",
-    "hypothesis": "Ask one supervised head to choose its best visited earlier token and send its location to a second reader.",
-    "test": "Select a single address from the final head of the trained F461 sender, opening that branch in the frozen F420 recipient.",
-    "prerequisite": "Reproduce the trained sender paths, the frozen reader and its forced interventions without using hidden information.",
-    "stop": "Beat all three route controls after interruption and retain 90% of intact recall.",
-    "cost": "Four open panels on frozen GPU0 checkpoints. No training.",
-    "evidence": [
-      "F420",
-      "F438",
-      "F441",
-      "F461"
-    ]
-  },
-  {
     "id": "recsa-onehead",
     "track": "integration",
     "title": "Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality?",

@@ -177,3 +177,5 @@ includes stable IDs with trainable embeddings.
 * [F487](llm-fundamentals/00487-subword-edgelevel/README.md) · Practicing a shared Q4 parent on four leaves saved .01071 to .01214 bits over matched short practice. Frozen transfer missed. Earlier repeats improved. New targets showed no clear gain.
 
 * [F490](llm-fundamentals/00490-subword-lateaccess/README.md) · A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft.
+
+* [F489](llm-fundamentals/00489-recsa-relay/README.md) · At 4K the trained head sent the right group on both edits for 34 pairs. A second reader solved 25 interrupted pairs versus one alone, keeping 84 intact. At 16K it solved eight interrupted.

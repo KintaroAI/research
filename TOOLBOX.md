@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F492] will compare seven readers on identical ordinary targets from 1K to 262K. Compare a long reader against a short reset and swap the distant prefixes.
 
-[F489] will ask one supervised head to choose its best visited earlier token and send its location to a second reader.
+[F489] sent one address from F461 to F420. Interrupted 4K wins rose from one to 25 versus 13 for displaced supervision and ten for nearby addresses. Intact wins were 84 versus 81 unassisted.
 
 [F485] will limit F461 updates to 32,768 query and key weights in one final head and compare the two training labels.
 

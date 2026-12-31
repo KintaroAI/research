@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00490 · After eight observed targets, a second chance raised retained savings from 76.02% to 79.21% at 524,288. It granted 62 of 1,536 missing cases. Keeping a 6.25% stake from the start held 99.72% but cost 1,192 missing cases, only seven by more than .1 bit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00489 · Sending a location to frozen F420 gave 84 intact and 25 interrupted pairs at 4K versus 81 and one without it. At 16K only eight interrupted pairs passed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -768,6 +768,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F487](00487-subword-edgelevel/README.md) Round nonterminal parent outputs to the same 14-byte format as leaves. Share parent weights. Test against a one-step four-leaf reader, latest, broken and prior shallow skills.
 
 [F490](00490-subword-lateaccess/README.md) Price rejected candidates in shadow on the first eight outcomes. Keep those issued prices unchanged. Charge 103 positions even on final refusals and rotate late grants to match work. Measure the number and severity of errors.
+
+[F489](00489-recsa-relay/README.md) Ask a trained routing head to send one earlier location to a separate reader. Keep both models frozen and test a shifted address and a differently trained sender.
 
 ## Build & Test Commands
 

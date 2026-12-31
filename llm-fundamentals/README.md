@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 495 experiments listed. [F00490](00490-subword-lateaccess/README.md). After eight observed targets, a second chance raised retained savings from 76.02% to 79.21% at 524,288. It granted 62 of 1,536 missing cases. Keeping a 6.25% stake from the start held 99.72% but cost 1,192 missing cases, only seven by more than .1 bit.
+**State (2026-12-30)** · 495 experiments listed. [F00489](00489-recsa-relay/README.md). Sending a location to frozen F420 gave 84 intact and 25 interrupted pairs at 4K versus 81 and one without it. At 16K only eight interrupted pairs passed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -663,7 +663,7 @@ pip install torch numpy
 | [00486-subword-delayread](./00486-subword-delayread/) | Delayed benefit replicated, strict use fell sharply | With 96 hidden subwords, the true record won 2,328 of 3,150 times offered. Selective used 298 of those wins. Supplying it still saved 0.206 and 0.207 bits per subword. |
 | [00487-subword-edgelevel](./00487-subword-edgelevel/) | Practiced recursion passed. Shallow retention inconclusive | Practicing a shared Q4 parent on four leaves saved .01071 to .01214 bits over matched short practice. Frozen transfer missed. Earlier repeats improved. New targets showed no clear gain. |
 | [00488-subword-pairread](./00488-subword-pairread/) | Prediction preserved, permission failed | The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7. |
-| [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |
+| [00489-recsa-relay](./00489-recsa-relay/) | One address helped at 4K and missed at 16K | At 4K the trained head sent the right group on both edits for 34 pairs. A second reader solved 25 interrupted pairs versus one alone, keeping 84 intact. At 16K it solved eight interrupted. |
 | [00490-subword-lateaccess](./00490-subword-lateaccess/) | Later permission helped but failed transfer | A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft. |
 | [00491-subword-edgemix](./00491-subword-edgemix/) | Planned | One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories. |
 | [00492-recsa-tail](./00492-recsa-tail/) | Planned | Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K? |

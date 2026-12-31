@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F494](llm-fundamentals/00494-recsa-delegate/README.md) · Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts?
-
-[F493](llm-fundamentals/00493-subword-visible/README.md) · Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F490](llm-fundamentals/00490-subword-lateaccess/README.md) · A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft.
+[F489](llm-fundamentals/00489-recsa-relay/README.md) · At 4K the trained head sent the right group on both edits for 34 pairs. A second reader solved 25 interrupted pairs versus one alone, keeping 84 intact. At 16K it solved eight interrupted.
 
-Try a permission test comparing passage evidence to a recent-only forecast on the visible span, keeping the 6.25% weight for accepted borderline cases. Preserve the any-harm count along with the severity tail.
+F494 rechecks address reuse on 384 other pairs and ordinary words. F492 checks ordinary prediction out to 262K once F480 finishes.
 
 Open work in `/tmp/recsa-1230`
 
-[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F489](llm-fundamentals/00489-recsa-relay/README.md)
-[F491](llm-fundamentals/00491-subword-edgemix/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md)
+[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F491](llm-fundamentals/00491-subword-edgemix/README.md)
+[F492](llm-fundamentals/00492-recsa-tail/README.md) · [F493](llm-fundamentals/00493-subword-visible/README.md) · [F494](llm-fundamentals/00494-recsa-delegate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
