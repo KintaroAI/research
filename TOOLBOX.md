@@ -2305,7 +2305,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F490] will test a single later permission on F476, F488 and F486. Count all declined shadow forecasts and preserve past prices.
+[F490] kept earlier forecasts fixed and charged for eight shadow predictions. At 524,288 a second chance retained 79.21% of Soft savings versus 76.02% for permanent silence. The low starting weight retained 99.72% but caused many small penalties. Only seven of 1,192 harmed missing cases cost more than .1 bit.
 
 [F488] read exact stored passages from F481. Pair kept Full forecast savings at both large sizes. At 524,288 it saved .02691 bits per subword versus .01834 after single-tag search. Selective cut missing-source harm from 1,192 to 7 of 1,536 but kept 76% of Soft gain.
 

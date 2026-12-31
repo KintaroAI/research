@@ -32,22 +32,6 @@
     ]
   },
   {
-    "id": "subword-lateaccess",
-    "track": "integration",
-    "title": "Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission?",
-    "hypothesis": "Test a single later permission on F476, F488 and F486. Count all declined shadow forecasts and preserve past prices.",
-    "test": "Replay declined retrieval in shadow on eight targets. Freeze earlier predictions and compare later access with silence and equal-cost rotation.",
-    "prerequisite": "Verify the frozen margins, prices and support. Check causal boundaries, matched opening counts and work, paired inference and two-bit protection.",
-    "stop": "Keep 90% of Soft gain, missing permission and harm under 3% and beat equal-work rotation and Selective.",
-    "cost": "CPU replay only. No training or new reader calls.",
-    "evidence": [
-      "F476",
-      "F483",
-      "F486",
-      "F488"
-    ]
-  },
-  {
     "id": "recsa-relay",
     "track": "integration",
     "title": "Can a supervised routing head provide a useful address to another frozen reader without harming intact recall?",

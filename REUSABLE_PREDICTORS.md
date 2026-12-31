@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F492](llm-fundamentals/00492-recsa-tail/README.md) · Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F487](llm-fundamentals/00487-subword-edgelevel/README.md) · Practicing a shared Q4 parent on four leaves saved .01071 to .01214 bits over matched short practice. Frozen transfer missed. Earlier repeats improved. New targets showed no clear gain.
+[F490](llm-fundamentals/00490-subword-lateaccess/README.md) · A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft.
 
-Preserve two-leaf prediction while practicing the same Q4 merge at two levels. Retest matched controls and the original four-leaf gains.
+Try a permission test comparing passage evidence to a recent-only forecast on the visible span, keeping the 6.25% weight for accepted borderline cases. Preserve the any-harm count along with the severity tail.
 
 Open work in `/tmp/recsa-1230`
 
 [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F489](llm-fundamentals/00489-recsa-relay/README.md)
-[F490](llm-fundamentals/00490-subword-lateaccess/README.md) · [F491](llm-fundamentals/00491-subword-edgemix/README.md)
+[F491](llm-fundamentals/00491-subword-edgemix/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
