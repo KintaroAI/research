@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F541](llm-fundamentals/00541-recsa-floor/README.md) · A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices.
+[F539](llm-fundamentals/00539-recsa-visible/README.md) · Visible words distinguished matching questions. The extra signal cost 3,072 candidate sequences for 384 cases. It improved strict wins by only two [−8, 13] over Key.
 
-Evaluate every next ID of continuous passages without target timing and compare the protected content tree with a scan on identical banks.
+Use a calibration set of real competing finalists to limit disruptive changes. Test against unchanged ranking and exchanged questions, then confirm on separate stories.
 
 Open work in `/tmp/recsa-1230`
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F539](llm-fundamentals/00539-recsa-visible/README.md) · [F540](llm-fundamentals/00540-recsa-canopy/README.md)
-[F542](llm-fundamentals/00542-recsa-calibration/README.md)
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F540](llm-fundamentals/00540-recsa-canopy/README.md) · [F542](llm-fundamentals/00542-recsa-calibration/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

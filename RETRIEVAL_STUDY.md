@@ -157,3 +157,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F534](llm-fundamentals/00534-recsa-words/README.md) · The adapted locator found 127/384 earlier groups versus 75 before adaptation. Correct next words rose from 40 to 65. Random competitors found 122 groups.
 
 * [F541](llm-fundamentals/00541-recsa-floor/README.md) · A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices.
+
+* [F539](llm-fundamentals/00539-recsa-visible/README.md) · Visible words distinguished matching questions. The extra signal cost 3,072 candidate sequences for 384 cases. It improved strict wins by only two [−8, 13] over Key.

@@ -866,3 +866,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F534](00534-recsa-words/README.md) Keep the known target time, hidden word and search views separate. Test the unchanged reader with a supplied earlier word, a wrong location, a learned choice and a missing source.
 
 [F541](00541-recsa-floor/README.md) From baseline A and retrieval R choose max(tA, cR) per ID and solve for one normalizing c. With t = 2^(−b), extra log loss on any ID at this history is at most b.
+
+[F539](00539-recsa-visible/README.md) Score already visible words causally after each candidate. Check masked spellings, exchange only the new question input and compare to the untouched ranking separately.

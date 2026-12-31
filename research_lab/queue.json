@@ -31,23 +31,6 @@
     ]
   },
   {
-    "id": "recsa-visible",
-    "track": "integration",
-    "title": "Can likelihood select a better address than cosine and a matched wrong question, including real reader gains?",
-    "hypothesis": "Test whether F258 likelihood on the visible, masked question improves F533 actual reader wins beyond cosine, exchanged questions and a Key baseline.",
-    "test": "Use the frozen F258 reader to score the visible question under each of F533's eight finalists.",
-    "prerequisite": "Reproduce F533 choices, F528 forecasts and in-domain positives under masked causal scoring.",
-    "stop": "Gain eight strict wins over both Raw and exchanged questions with positive paired bounds and no Later loss. Separately test the added value over Key.",
-    "cost": "Frozen F258 and F435 readers on shared GPU0, independent CPU audit. No timing claim.",
-    "evidence": [
-      "F258",
-      "F441",
-      "F526",
-      "F528",
-      "F533"
-    ]
-  },
-  {
     "id": "recsa-naturalguard",
     "track": "integration",
     "title": "Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget?",

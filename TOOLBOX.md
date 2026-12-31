@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F540] will compare correcting internal means with propagating corrections up the tree, measuring equal cost and narrower search on 49,152 records.
 
-[F539] will test whether F258 likelihood on the visible, masked question improves F533 actual reader wins beyond cosine, exchanged questions and a Key baseline.
+[F539] found that adding visible-word likelihood to cosine won 89 vs 76 under exchange but 98 without the extra score. Adding likelihood to Key achieved 106 vs 88 exchanged and 104 without. A query signal can still disrupt a stronger ranking.
 
 [F538] found 778 earlier records with summed directions versus 616 in direct search and 455 by following the best later event, all at 2,684 comparisons. Supplying the later event gave 799.
 

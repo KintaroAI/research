@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00541 · At .05 bits of worst-case loss, the per-ID floor kept .519 of the .810 bits saved on 384 F534 transfer questions. Fixed and query-specific blends saved .222 and .244. Correct first choices rose from 40 to 43 versus 65 unprotected. No ID exceeded the bound. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00539 · F258 visible-word likelihood on F533 finalists beat exchanged questions by 13 wins yet lost nine to cosine. With the stored scalar it won 106 vs 104 from Key and 88 under exchange. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
