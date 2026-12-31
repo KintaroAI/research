@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F505](llm-fundamentals/00505-recsa-frontier/README.md) · Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F492](llm-fundamentals/00492-recsa-tail/README.md) · Tree then local and Local beat a 4K dense reset at both 16K and 65K. Replacing 61K earlier positions changed 154 tree-then-local choices with no clear average gain from the original past.
 

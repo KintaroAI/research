@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-frontier",
+    "track": "integration",
+    "title": "Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention?",
+    "hypothesis": "Combine exact recent attention with 16 summaries per completed binary subtree. Vary positional range and multiplicity at fixed text and weights.",
+    "test": "Apply a chronological frontier to frozen DenseLong. Keep exact local projections and vary the old summary ages and total multiplicity.",
+    "prerequisite": "Recover the dense reset and verify every partition, local mask, phase shift, constant-key limit, future isolation and paired scores.",
+    "stop": "Stay within .03 bits and .005 error and keep the same 90% of 4K name wins. Require separate advantages over Local and on interrupted pairs.",
+    "cost": "Frozen 16K and 65K subword histories on GPU0. Replay and CPU audit.",
+    "evidence": [
+      "F435",
+      "F480",
+      "F492",
+      "F503"
+    ]
+  },
+  {
     "id": "recsa-nearest",
     "track": "integration",
     "title": "Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions?",

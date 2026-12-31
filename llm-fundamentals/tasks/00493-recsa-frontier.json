@@ -1,0 +1,61 @@
+{
+  "id": "recsa-frontier",
+  "plan": "llm-fundamentals/tasks/00493-recsa-frontier.md",
+  "plan_sha256": "acdcd50a51641ce30e70670cfa6fc45804249966604f9ad584170f5fa194fd97",
+  "setup": "Apply a chronological frontier to frozen DenseLong. Keep exact local projections and vary the old summary ages and total multiplicity.",
+  "claim": "Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match source digests, trained checkpoint and earlier controls."
+    },
+    {
+      "metric": "errors",
+      "group": "reset",
+      "op": "==",
+      "limit": 0,
+      "min_count": 28,
+      "reason": "Recover the 4K ordinary baseline on corresponding positions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check chronological partition and exposure for all positions at 16K and 65K."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Protect the prefix under hidden edits."
+    },
+    {
+      "metric": "errors",
+      "group": "literal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check literal reference, rotation, local and repeated keys."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check intersections, precision and cutoffs."
+    }
+  ]
+}

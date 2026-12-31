@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 505 experiments listed. [F00492](00492-recsa-tail/README.md). At 65K Tree then local and Local cost 2.11288 and 2.10281 against a Dense 4K reset at 2.14265. Replacing earlier text changed 154 and zero first predictions respectively.
+**State (2026-12-30)** · 506 experiments listed. [F00492](00492-recsa-tail/README.md). At 65K Tree then local and Local cost 2.11288 and 2.10281 against a Dense 4K reset at 2.14265. Replacing earlier text changed 154 and zero first predictions respectively.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -679,6 +679,7 @@ pip install torch numpy
 | [00502-subword-namecheck](./00502-subword-namecheck/) | Planned | Does the ordinary imitation ranking predict which attention policy retains the same dense name wins? |
 | [00503-recsa-position](./00503-recsa-position/) | Planned | Can preserving fast rotations and slowing low frequencies recover dense predictions on long input? |
 | [00504-recsa-nearest](./00504-recsa-nearest/) | Planned | Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions? |
+| [00505-recsa-frontier](./00505-recsa-frontier/) | Planned | Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
