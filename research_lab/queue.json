@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-trigger",
+    "track": "integration",
+    "title": "Can the reader decide when to retrieve a name while preserving interrupted and intact recall and ordinary precision?",
+    "hypothesis": "Trigger the F516 read from predicted name probability on ordinary text and both paired placements.",
+    "test": "Apply a fixed trigger to actual F516 probabilities and every F459 ordinary target using a temporary read at the current position.",
+    "prerequisite": "Bind F459 and F516, check time, missing sources, both edits and single-query agreement.",
+    "stop": "Stop on failed controls. Require recall retention, ordinary bit safety, name safety and sparse calls.",
+    "cost": "Frozen 4090 reader plus CPU replay.",
+    "evidence": [
+      "F459",
+      "F516",
+      "F517",
+      "F518"
+    ]
+  },
+  {
     "id": "recsa-mining",
     "track": "integration",
     "title": "Does hard negative training improve 16K group retrieval over the original locator and matched random sampling?",

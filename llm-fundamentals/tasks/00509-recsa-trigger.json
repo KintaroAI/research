@@ -1,0 +1,69 @@
+{
+  "id": "recsa-trigger",
+  "plan": "llm-fundamentals/tasks/00509-recsa-trigger.md",
+  "plan_sha256": "7a48304cf0c15e62073115992876879c0930cef14c3d91e9a347fa50a83e2af9",
+  "setup": "Apply a fixed trigger to actual F516 probabilities and every F459 ordinary target using a temporary read at the current position.",
+  "claim": "Can the reader decide when to retrieve a name while preserving interrupted and intact recall and ordinary precision?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind model, checkpoints, F516 paired scores and F459 windows."
+    },
+    {
+      "metric": "errors",
+      "group": "names",
+      "op": "==",
+      "limit": 0,
+      "min_count": 588,
+      "reason": "Check all 404 capitalized IDs and ordinary target counts."
+    },
+    {
+      "metric": "errors",
+      "group": "absent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 50,
+      "reason": "Require examples with no remote spelling available."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pairs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce known correct and failed decisions on both placements from F516."
+    },
+    {
+      "metric": "errors",
+      "group": "parallel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Compare independent simultaneous forecasts with exact sequential attention."
+    },
+    {
+      "metric": "errors",
+      "group": "prefix",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Test causal isolation and search on isolated prefixes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check scoring, thresholds and probabilities."
+    }
+  ]
+}

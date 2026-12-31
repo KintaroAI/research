@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 521 experiments listed. [F00518](00518-recsa-stratify/README.md). Hard permission scored 370 combined wins versus 364.974 expected under reassignment within three story strata. The gain barely exceeded five, but 951 of 10,000 permutations matched or exceeded it, p=.0952.
+**State (2026-12-30)** · 522 experiments listed. [F00518](00518-recsa-stratify/README.md). Hard permission scored 370 combined wins versus 364.974 expected under reassignment within three story strata. The gain barely exceeded five, but 951 of 10,000 permutations matched or exceeded it, p=.0952.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -695,6 +695,7 @@ pip install torch numpy
 | [00518-recsa-stratify](./00518-recsa-stratify/) | Inconclusive assignment gain | Hard choices gained 5.026 wins against within-stratum reassignment, p=.0952. Attribution remains uncertain. |
 | [00519-recsa-diversity](./00519-recsa-diversity/) | Planned | Do two differently grouped locator searches beat a single wider tree at equal actual query comparisons? |
 | [00520-recsa-mining](./00520-recsa-mining/) | Planned | Does hard negative training improve 16K group retrieval over the original locator and matched random sampling? |
+| [00521-recsa-trigger](./00521-recsa-trigger/) | Planned | Can the reader decide when to retrieve a name while preserving interrupted and intact recall and ordinary precision? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
