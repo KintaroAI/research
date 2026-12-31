@@ -988,3 +988,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F598](00598-memory-recall/README.md) Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams.
 
 [F599](00599-memory-repair/README.md) Changing the address after reading the first record beat the most recent relevant record, even with all misses charged. Check each internal choice.
+
+[F600](00600-memory-width/README.md) Trace both choices. Greedy vector matching without fitting the six coefficients gave 17,408/17,408 in a follow-up. F596 had already learned the slots.

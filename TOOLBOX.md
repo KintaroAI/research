@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Combining two memories in a frozen reader
 
+[F600] The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. Trace both choices. Greedy vector matching without fitting the six coefficients gave 17,408/17,408 in a follow-up. F596 had already learned the slots. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route.
+
 [F599] A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108. Changing the address after reading the first record beat the most recent relevant record, even with all misses charged. Check each internal choice. Two inverted decisions can cancel. The grammar, timing and query sequence are fixed.
 
 [F598] The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams. Four IDs stored only the payload. Current cues were continuous and fixed templates supplied structure.
@@ -5098,7 +5100,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1243 numbered reports**. The 698 recent records include replications,
+As of 2026-12-31 the toolbox links all **1244 numbered reports**. The 699 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5106,7 +5108,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 600 | [F22]–[F599] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 601 | [F22]–[F600] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6361,3 +6363,4 @@ Run `./research check` after editing.
 [F597]: llm-fundamentals/00597-memory-index/README.md
 [F598]: llm-fundamentals/00598-memory-recall/README.md
 [F599]: llm-fundamentals/00599-memory-repair/README.md
+[F600]: llm-fundamentals/00600-memory-width/README.md

@@ -2342,3 +2342,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Test the generated address on both versions of the same schedule
 
 **31 December 2026.** [F599](llm-fundamentals/00599-memory-repair/README.md) Changing the address after reading the first record beat the most recent relevant record, even with all misses charged. Check each internal choice. Two inverted decisions can cancel. The grammar, timing and query sequence are fixed.
+
+## Make the intermediate decision observable before trusting binary success
+
+**31 December 2026.** [F600](llm-fundamentals/00600-memory-width/README.md) Trace both choices. Greedy vector matching without fitting the six coefficients gave 17,408/17,408 in a follow-up. F596 had already learned the slots. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route.

@@ -74,3 +74,7 @@ The learned key found 1,024/1,024 familiar records and 924 with new words. Four 
 ### [F599](llm-fundamentals/00599-memory-repair/README.md) · Let a predicted name choose the next read
 
 A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108. Two inverted decisions can cancel. The grammar, timing and query sequence are fixed. Changing the address after reading the first record beat the most recent relevant record, even with all misses charged. Check each internal choice.
+
+### [F600](llm-fundamentals/00600-memory-width/README.md) · Test the two-choice shortcut on larger sets
+
+The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route. Trace both choices. Greedy vector matching without fitting the six coefficients gave 17,408/17,408 in a follow-up. F596 had already learned the slots.

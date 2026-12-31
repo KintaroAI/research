@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F599](llm-fundamentals/00599-memory-repair/README.md)
-A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108. Two inverted decisions can cancel. The grammar, timing and query sequence are fixed.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F600](llm-fundamentals/00600-memory-width/README.md)
+The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route.
 
-**Next** Check whether the same six coefficients still work on three, four and eight choices, and measure the first choice directly.
-See the [transfer test](llm-fundamentals/tasks/00588-memory-width.md). Use the archived F599 labels and the F596 writer. Keep the closed exam sealed.
+**Next** Test a linear scan of the summaries on fresh six-box questions, including missing matches and conflicting cues.
+Use the frozen F596 selector, no router training and open probes only. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

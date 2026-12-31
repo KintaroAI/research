@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 600 experiments listed. [F00599](00599-memory-repair/README.md). A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108.
+**State (2026-12-31)** · 601 experiments listed. [F00600](00600-memory-width/README.md). The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -774,7 +774,7 @@ pip install torch numpy
 | [00597-memory-index](./00597-memory-index/) | Index an association and keep the old versions | At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. |
 | [00598-memory-recall](./00598-memory-recall/) | Return to an activity after other writes | The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. |
 | [00599-memory-repair](./00599-memory-repair/) | Let a predicted name choose the next read | A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108. |
-| [00600-memory-width](./00600-memory-width/) | Test the two-choice shortcut on larger sets | Planned. Check internal addresses and final choices when the F599 learned calculation must handle more boxes. |
+| [00600-memory-width](./00600-memory-width/) | Test the two-choice shortcut on larger sets | The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

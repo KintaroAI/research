@@ -1350,3 +1350,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Did the helper actually follow the intended record?
 
 **31 December 2026.** [F599](llm-fundamentals/00599-memory-repair/README.md) Check whether the same six coefficients still work on three, four and eight choices, and measure the first choice directly.
+
+## Can a greedy route detect when a summary is insufficient?
+
+**31 December 2026.** [F600](llm-fundamentals/00600-memory-width/README.md) Test a linear scan of the summaries on fresh six-box questions, including missing matches and conflicting cues.
