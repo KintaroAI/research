@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 497 experiments listed. [F00489](00489-recsa-relay/README.md). Sending a location to frozen F420 gave 84 intact and 25 interrupted pairs at 4K versus 81 and one without it. At 16K only eight interrupted pairs passed.
+**State (2026-12-30)** · 497 experiments listed. [F00493](00493-subword-visible/README.md). With 96 hidden IDs, 546 of 588 additional small grants went to true passages. Visible more than doubled Selective savings but held 35–38% of Soft. At 524,288 it recovered 18 true passages in 90 new grants versus 24 by original lead. Missing harm reached 4.88%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -667,7 +667,7 @@ pip install torch numpy
 | [00490-subword-lateaccess](./00490-subword-lateaccess/) | Later permission helped but failed transfer | A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft. |
 | [00491-subword-edgemix](./00491-subword-edgemix/) | Planned | One quarter shallow practice preserves both practiced depths while retaining F487's evidence gains on longer histories. |
 | [00492-recsa-tail](./00492-recsa-tail/) | Planned | Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K? |
-| [00493-subword-visible](./00493-subword-visible/) | Planned | Can relative visible evidence earn useful small permissions at scale and after 96 omitted IDs? |
+| [00493-subword-visible](./00493-subword-visible/) | Visible evidence helped after gaps but missed transfer | Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed. |
 | [00494-recsa-delegate](./00494-recsa-delegate/) | Planned | Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts? |
 | [00495-recsa-storytime](./00495-recsa-storytime/) | Planned | Will a child’s name survive a complete story when no local layer chain can reach it? |
 | [00496-subword-replay](./00496-subword-replay/) | Planned | Does ranking candidates without running the model again predict their order after all four layers? |

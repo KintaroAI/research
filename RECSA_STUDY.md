@@ -179,3 +179,5 @@ includes stable IDs with trainable embeddings.
 * [F490](llm-fundamentals/00490-subword-lateaccess/README.md) · A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft.
 
 * [F489](llm-fundamentals/00489-recsa-relay/README.md) · At 4K the trained head sent the right group on both edits for 34 pairs. A second reader solved 25 interrupted pairs versus one alone, keeping 84 intact. At 16K it solved eight interrupted.
+
+* [F493](llm-fundamentals/00493-subword-visible/README.md) · Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed.

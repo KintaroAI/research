@@ -2309,7 +2309,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
-[F493] will compare a selected passage to Recent on the last 24 visible subwords. Use separate calibration and match the number of small grants.
+[F493] compared the selected passage with Recent on the last 24 visible IDs. At a gap of 96, 546 of 588 new permissions were correct. Both panels more than doubled Selective gains, but kept 35–38% of Soft. At 524,288 the original lead chose 24 true records versus 18 at the same count.
 
 [F490] kept earlier forecasts fixed and charged for eight shadow predictions. At 524,288 a second chance retained 79.21% of Soft savings versus 76.02% for permanent silence. The low starting weight retained 99.72% but caused many small penalties. Only seven of 1,192 harmed missing cases cost more than .1 bit.
 

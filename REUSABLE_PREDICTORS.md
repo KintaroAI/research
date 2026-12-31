@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F496](llm-fundamentals/00496-subword-replay/README.md) · Does ranking candidates without running the model again predict their order after all four layers?
-
-[F495](llm-fundamentals/00495-recsa-storytime/README.md) · Will a child’s name survive a complete story when no local layer chain can reach it?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F489](llm-fundamentals/00489-recsa-relay/README.md) · At 4K the trained head sent the right group on both edits for 34 pairs. A second reader solved 25 interrupted pairs versus one alone, keeping 84 intact. At 16K it solved eight interrupted.
+[F493](llm-fundamentals/00493-subword-visible/README.md) · Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed.
 
-F494 rechecks address reuse on 384 other pairs and ordinary words. F492 checks ordinary prediction out to 262K once F480 finishes.
+Test separate selection and permission evidence. Track both the lost shortlist hits from shorter observations and the false grants as bank size changes.
 
 Open work in `/tmp/recsa-1230`
 
 [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F491](llm-fundamentals/00491-subword-edgemix/README.md)
-[F492](llm-fundamentals/00492-recsa-tail/README.md) · [F493](llm-fundamentals/00493-subword-visible/README.md) · [F494](llm-fundamentals/00494-recsa-delegate/README.md)
+[F492](llm-fundamentals/00492-recsa-tail/README.md) · [F494](llm-fundamentals/00494-recsa-delegate/README.md) · [F495](llm-fundamentals/00495-recsa-storytime/README.md)
+[F496](llm-fundamentals/00496-subword-replay/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
