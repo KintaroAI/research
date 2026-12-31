@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 527 experiments listed. [F00519](00519-recsa-diversity/README.md). At 280 actual scores per query one wider tree solved 24 interrupted pairs, two solved 23 and four solved 24. Four offered 33 possible wins before final selection. One retained 22/27 Scan wins at under half the search comparisons.
+**State (2026-12-30)** · 527 experiments listed. [F00522](00522-recsa-rerank/README.md). Joint reranking raised Hard Group from 126 to 150/384, but giving only the correction another query gave 148. Its gain of two [−4, 8] against displacement missed the five-hit requirement. Scan rose from 157 to 192 versus 188 displaced.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -696,7 +696,7 @@ pip install torch numpy
 | [00519-recsa-diversity](./00519-recsa-diversity/) | Multiple trees did not improve recall | F519 used 280 scores per question. One, two and four trees solved 24, 23 and 24 interrupted pairs on the same 128 stories. The four-tree selector left nine possible wins unused. |
 | [00520-recsa-mining](./00520-recsa-mining/) | Hard negatives helped the scan | Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty. |
 | [00521-recsa-trigger](./00521-recsa-trigger/) | Negative on recall | A .10 probability trigger called on 6.51% of ordinary prefixes, kept 51/88 distant pairs and 13/31 both-first. Equal on all kept 87/88 but just 16/31 both-first. |
-| [00522-recsa-rerank](./00522-recsa-rerank/) | Planned | Can joint reading improve Hard Group top-one by ten over prior ordering and five over displaced questions? |
+| [00522-recsa-rerank](./00522-recsa-rerank/) | Reranking gain survived displaced queries | Hard Group reached 150/384 versus 126 originally and 148 when the correction received a different question. |
 | [00523-recsa-minedread](./00523-recsa-minedread/) | Planned | Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs? |
 | [00524-recsa-utility](./00524-recsa-utility/) | Planned | Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source? |
 | [00525-recsa-call](./00525-recsa-call/) | Planned | Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit? |

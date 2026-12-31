@@ -832,3 +832,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F521](00521-recsa-trigger/README.md) Check full-vocabulary first choices for both edits even when two-name preferences survive mixing. Separate wrong switches from missed calls.
 
 [F519](00519-recsa-diversity/README.md) Match actual node scores, count reachable and nominated correct groups separately, then evaluate the one proposal a reader can choose.
+
+[F522](00522-recsa-rerank/README.md) Hold the first locator scores fixed while replacing only the extra reader’s question. Count every shortlist without the right group as a miss.

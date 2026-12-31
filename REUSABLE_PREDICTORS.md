@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F519](llm-fundamentals/00519-recsa-diversity/README.md) · F519 used 280 scores per question. One, two and four trees solved 24, 23 and 24 interrupted pairs on the same 128 stories. The four-tree selector left nine possible wins unused.
+[F522](llm-fundamentals/00522-recsa-rerank/README.md) · Hard Group reached 150/384 versus 126 originally and 148 when the correction received a different question.
 
-Check whether F520 mining translates into F516 reader gains on the other 384 stories. Keep separate counts for reaching the right block, selecting it and using it.
+Test a key-only score that can be computed when a memory is written and used on both shortlists and all candidates. Then test transfer beyond names.
 
 Open work in `/tmp/recsa-1230`
 
-[F522](llm-fundamentals/00522-recsa-rerank/README.md) · [F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F524](llm-fundamentals/00524-recsa-utility/README.md)
-[F525](llm-fundamentals/00525-recsa-call/README.md) · [F526](llm-fundamentals/00526-recsa-keyprior/README.md)
+[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F524](llm-fundamentals/00524-recsa-utility/README.md) · [F525](llm-fundamentals/00525-recsa-call/README.md)
+[F526](llm-fundamentals/00526-recsa-keyprior/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

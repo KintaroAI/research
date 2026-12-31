@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F523] will check whether F520 mining improves the frozen F516 reader on 384 stories under both placements, against Base and matched Random.
 
-[F522] will test a trained joint-context correction on eight fixed proposals, with displaced questions and all missing groups retained.
+[F522] raised Hard Group hits from 126 to 150/384, but displacing only the correction’s questions still gave 148. The extra matching test failed. The correct address was absent from 185 lists.
 
 [F521] kept 51/88 interrupted preferences with a .10 trigger and 13/31 both-first wins. Trigger added .000183 bits in 15,360 ordinary forecasts. Unconditional averaging kept 87/88 preferences but only 16/31 first choices.
 
