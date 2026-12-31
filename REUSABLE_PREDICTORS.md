@@ -18,6 +18,8 @@ Saving the previous and current owners solved 120/128 panels per vocabulary. Ask
 **Next** Combine the F602 role writer with F599 versioned lookup on an interleaved stream. Hold out transfer verbs and include absent and conflicting evidence as in F601.
 [Inspect the eight offline demonstrations](/home/user/data/research/2026-12-31-frozen/study.html). First compare a literal parser and equal-call English. No runs pending. Keep the closed exam sealed.
 
+**Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the interleaved memory test first.
+
 ## Previous retrieval study
 
 **31 December 2026 · [Memory retrieval study](RETRIEVAL_STUDY.md) complete, F519–F589.**
@@ -319,6 +321,44 @@ advantage while retaining the new spelling.
 The [decision history](DECISIONS.md) records paused tests,
 including [Shakespeare parent messages](DECISIONS.md#pause-shakespeare-parent-messages).
 Keep the closed exam sealed.
+
+## A small reasoning model from scratch
+
+**Planned after the first usable context implementation.** How small can a Transformer be and still
+combine familiar facts to solve an unfamiliar problem? We want a model we can retrain locally and
+inspect at every step. Keep Qwen2.5-3B-Instruct frozen as a reference and optional teacher.
+
+A practical sign that we are ready is being able to replay one stream of interleaved activities,
+return after an interruption and inspect which version of a fact reached the model. We should be
+able to compare the same question with retrieved evidence, correct evidence supplied directly and
+memory switched off. That will help separate a missed lookup from a reasoning mistake.
+
+### First comparison
+
+Start with a conventional dense Transformer and a shared subword tokenizer. Compare **1M, 5M, 10M,
+30M and 100M parameters** as a proposed size range. Begin with one small pilot, measure actual
+throughput and memory use, then budget the sweep. Keep training examples, token budgets and open
+evaluation cases matched. Find the smallest model that generalizes before adding architecture changes.
+
+1. Learn simple English from [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories).
+2. Learn relationships from [bAbI](https://github.com/facebookarchive/bAbI-tasks) and generated
+   transfers. The simulator can verify who held each object at every step.
+3. Combine facts across events. Hold out verbs, combinations of actors and objects, and longer
+   chains. Later, try [HotpotQA](https://hotpotqa.github.io/) for questions grounded in several passages.
+4. Connect the same model to our context implementation. Test when to write a summary, retrieve
+   another fact or ask for evidence. Compare reasoning directly over summary vectors with reading text.
+5. Continue learning during interruptions and measure acquisition, retention and recovery separately.
+
+**A test worth keeping.** If John gives Mary a box, Mary goes to the kitchen and gives the box
+to Peter there, who had it before Peter, and where did the handoff happen? Swap two actors, change
+the location, insert an unrelated transfer or remove the location clue. Score each intermediate
+fact and require the answer to change only when the evidence warrants it.
+[F600](llm-fundamentals/00600-memory-width/README.md) showed how two wrong choices can cancel.
+[F602](llm-fundamentals/00602-memory-transfer-roles/README.md) showed why an exact grammar rule
+is a useful control. Keep both tests when comparing model sizes.
+
+Once we have a reproducible baseline, use it to test Butterfly or Cycle projections, hierarchical
+memory, competing predictors and fast or slow updates one change at a time.
 
 ## Research priorities
 

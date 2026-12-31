@@ -2354,3 +2354,11 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Test both sides of a transfer on the same words
 
 **31 December 2026.** [F602](llm-fundamentals/00602-memory-transfer-roles/README.md) Use paired role reversals with identical word bags. A frozen writer can record ordered roles for later questions. A template rule solved all 128. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs.
+
+## Build the first usable context before training our own reasoning model
+
+**31 December 2026.** Keep the interleaved transfer experiment first. Once we can comfortably
+replay a memory lookup and inspect its evidence, the next major project is to
+[train a small reasoning model from scratch](REUSABLE_PREDICTORS.md#a-small-reasoning-model-from-scratch).
+Using the same context with frozen Qwen and a locally trained model will help us distinguish
+retrieval failures from limits of the reader.
