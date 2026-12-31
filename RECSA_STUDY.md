@@ -199,3 +199,5 @@ includes stable IDs with trainable embeddings.
 * [F498](llm-fundamentals/00498-subword-fidelity/README.md) · F498 on 262,144 targets confirmed an imitation advantage of three pairs [3, 3]. Validation loss using 16 other rows ranked all ten pairs correctly on actual cost. All five replacements met the practical margins.
 
 * [F492](llm-fundamentals/00492-recsa-tail/README.md) · Tree then local and Local beat a 4K dense reset at both 16K and 65K. Replacing 61K earlier positions changed 154 tree-then-local choices with no clear average gain from the original past.
+
+* [F503](llm-fundamentals/00503-recsa-position/README.md) · The 16K dense deficit remained after three rotary adjustments. Graded recovered 7.30% of the ordinary excess. Bands solved eight intact pairs against 17 unscaled and 78 at 4K.

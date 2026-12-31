@@ -31,21 +31,6 @@
     ]
   },
   {
-    "id": "recsa-position",
-    "track": "integration",
-    "title": "Can preserving fast rotations and slowing low frequencies recover dense predictions on long input?",
-    "hypothesis": "Change only the rotary table for frozen 16K dense reads. Measure how much of the 4K reset gap and nearby name recall comes back.",
-    "test": "Keep the F435 DenseLong reader at 16K. Change only its rotary frequencies with three fixed formulas.",
-    "prerequisite": "Reproduce both 16K placements, ordinary prices and causal isolation on all four position tables.",
-    "stop": "Recover 90% of dense excess cost and intact name counts. Test practical parity with reset separately.",
-    "cost": "Frozen 16K reads of the original two placements plus 28 ordinary histories. CPU audit.",
-    "evidence": [
-      "F435",
-      "F480",
-      "F492"
-    ]
-  },
-  {
     "id": "subword-namecheck",
     "track": "integration",
     "title": "Does the ordinary imitation ranking predict which attention policy retains the same dense name wins?",

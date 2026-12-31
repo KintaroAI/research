@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F504] will keep F499 absolute positions and multiplicity fixed. Compare four of eight recent slots with equal-work Search and Early controls. Test 16 slots separately.
 
-[F503] will change only the rotary table for frozen 16K dense reads. Measure how much of the 4K reset gap and nearby name recall comes back.
+[F503] changed only rotational frequencies. Three controls all fell short of 90% recovery and missed all interrupted pairs. Graded was best for word loss at 4.97909 against 2.14265 reset.
 
 [F500] replaced two blank lines by single line breaks. Dense shifted toward the matching name on all 64 short pairs and solved five. LLTT solved one. No reader reached 16 and no distant answers were scored.
 

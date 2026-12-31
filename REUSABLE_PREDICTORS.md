@@ -12,17 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F505](llm-fundamentals/00505-recsa-frontier/README.md) · Can a logarithmic set of summaries protect the actual dense decisions at 16K, and do they help over local attention?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F492](llm-fundamentals/00492-recsa-tail/README.md) · Tree then local and Local beat a 4K dense reset at both 16K and 65K. Replacing 61K earlier positions changed 154 tree-then-local choices with no clear average gain from the original past.
+[F503](llm-fundamentals/00503-recsa-position/README.md) · The 16K dense deficit remained after three rotary adjustments. Graded recovered 7.30% of the ordinary excess. Bands solved eight intact pairs against 17 unscaled and 78 at 4K.
 
-F503 checks whether changing only rotary frequencies restores Dense at 16K. F504 tests a small reservation for nearby words inside the corrected tree.
+F505 compares local predictions with chronological summaries. F504 checks identity retention and a recent reservation at two search widths.
 
 Open work in `/tmp/recsa-1230`
 
 [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md)
-[F502](llm-fundamentals/00502-subword-namecheck/README.md) · [F503](llm-fundamentals/00503-recsa-position/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md)
+[F502](llm-fundamentals/00502-subword-namecheck/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md) · [F505](llm-fundamentals/00505-recsa-frontier/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
