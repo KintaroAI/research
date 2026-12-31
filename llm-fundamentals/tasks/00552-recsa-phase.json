@@ -1,0 +1,61 @@
+{
+  "id": "recsa-phase",
+  "plan": "llm-fundamentals/tasks/00552-recsa-phase.md",
+  "plan_sha256": "c3fb37654af20723f56f6bf15bfa80e66ead2ab56f5e1c75812adddb7c95f738",
+  "setup": "Keep F558 source, F563 gate and all weights fixed. Score 512 continuous subwords with an unannounced return and shuffled reset alignment.",
+  "claim": "Does the four-bit trigger retain retrieval quality at arbitrary resumption phases?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "bindings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind frozen models, fresh inputs and earlier margins."
+    },
+    {
+      "metric": "errors",
+      "group": "histories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2176,
+      "reason": "Check full history, target alignment, phases and key availability."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce original pilot positive."
+    },
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Match forced alignment with known addresses, gate choices and forecast prices."
+    },
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Match scalar and vectorized queries. Reject any future influence."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "statistics",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify endings, bounds, bootstrap and threshold signs."
+    }
+  ]
+}

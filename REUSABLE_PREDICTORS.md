@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F564](llm-fundamentals/00564-recsa-phase/README.md) · Does the four-bit trigger retain retrieval quality at arbitrary resumption phases?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F563](llm-fundamentals/00563-recsa-lookback/README.md) · History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present.
 

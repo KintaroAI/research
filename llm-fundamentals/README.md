@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 564 experiments listed. [F00563](00563-recsa-lookback/README.md). Comparing recent local prices before retrieval cut 71.47% of intact calls and retained 97.53% of F558 interrupted gains. Removed and Interrupted always called together.
+**State (2026-12-31)** · 565 experiments listed. [F00563](00563-recsa-lookback/README.md). Comparing recent local prices before retrieval cut 71.47% of intact calls and retained 97.53% of F558 interrupted gains. Removed and Interrupted always called together.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -738,6 +738,7 @@ pip install torch numpy
 | [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
 | [00562-recsa-livepost](./00562-recsa-livepost/) | Planned | Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead? |
 | [00563-recsa-lookback](./00563-recsa-lookback/) | Recent local prices reduced intact lookups | History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present. |
+| [00564-recsa-phase](./00564-recsa-phase/) | Planned | Does the four-bit trigger retain retrieval quality at arbitrary resumption phases? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
