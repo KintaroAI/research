@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-damped",
+    "track": "integration",
+    "title": "Can a smaller contribution preserve useful value-selected reads without excess intact cost?",
+    "hypothesis": "Confirm the compact Value rule at a two-thirds output weight on F558 histories against a shifted selector and Full.",
+    "test": "Move F568 to different stories with a fixed two-thirds contribution of protected reads.",
+    "prerequisite": "Confirm earlier archives, disjoint questions, support, literal calls, causal search and bounded projection.",
+    "stop": "Stop on a failure of support, replay, cache or mixture controls.",
+    "cost": "GPU0, all 128 questions with three openings on the F558 histories, compact audit records.",
+    "evidence": [
+      "F541",
+      "F558",
+      "F559",
+      "F568"
+    ]
+  },
+  {
     "id": "recsa-secondvalue",
     "track": "integration",
     "title": "Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost?",

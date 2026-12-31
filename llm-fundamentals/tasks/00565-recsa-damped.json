@@ -1,0 +1,85 @@
+{
+  "id": "recsa-damped",
+  "plan": "llm-fundamentals/tasks/00565-recsa-damped.md",
+  "plan_sha256": "a015f43f298358253369fd55d6df4481bb5f9b91af8ac3d10b93eb6bfd49901f",
+  "setup": "Move F568 to different stories with a fixed two-thirds contribution of protected reads.",
+  "claim": "Can a smaller contribution preserve useful value-selected reads without excess intact cost?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind F558 and F568 archives, models and code."
+    },
+    {
+      "metric": "errors",
+      "group": "histories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Verify disjoint documents, original stories, targets, placements and support."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Confirm supplied-address utility against displaced and baseline."
+    },
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Confirm literal traversal and original four frozen choices on a pilot bank."
+    },
+    {
+      "metric": "errors",
+      "group": "cache",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check direct and swapped selection inside the physical compact caches."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Check literal forecasts at all positions in all layouts."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Verify earlier choices and forecasts after replacing unseen suffixes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "protection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10000,
+      "reason": "Verify calibrated output probabilities, floor and mixture bound."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check paired prices and threshold cases."
+    }
+  ]
+}

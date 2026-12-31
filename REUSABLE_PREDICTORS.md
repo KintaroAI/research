@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F577](llm-fundamentals/00577-recsa-damped/README.md) · Can a smaller contribution preserve useful value-selected reads without excess intact cost?
+
 [F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
