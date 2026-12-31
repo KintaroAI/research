@@ -1,0 +1,69 @@
+{
+  "id": "subword-namecheck",
+  "plan": "llm-fundamentals/tasks/00490-subword-namecheck.md",
+  "plan_sha256": "548293f20639d52702622f6b3bd5a5d6b966462cacbe1d35e1a0ba8f53f31988",
+  "setup": "Compare F496 binary policies on the original F431 stories at 4K, counting exactly retained paired decisions.",
+  "claim": "Does the ordinary imitation ranking predict which attention policy retains the same dense name wins?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check all pinned sources, placements and frozen predictions."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover both edits, answer IDs, cuts, prompts and offsets at 4K."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Recover Dense prices and the F499 control count of 78 on Lead."
+    },
+    {
+      "metric": "errors",
+      "group": "batch",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Match each batched policy to original single-sequence computation."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify future isolation for every method and identical local Gap answers."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Distinguish strict wins, half log odds effect, first choices and retained wins."
+    },
+    {
+      "metric": "errors",
+      "group": "rankings",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check paired ordering criteria, ties, eligibility and relative thresholds."
+    }
+  ]
+}

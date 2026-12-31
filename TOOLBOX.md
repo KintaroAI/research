@@ -2834,6 +2834,8 @@ per target than the selected two read via Eight.
 
 ### Offline attention replay
 
+[F502] will replay the five binary attention policies on edited 4K pairs. Check whether ordinary imitation predicts which original name decisions survive.
+
 [F498] ranked all ten pairs by KL from the frozen dense reader and seven by actual loss, a difference of three [3, 3]. Time8 best imitated Full, whereas Recent had lowest predictive cost among alternatives. Validation loss ranked all ten predictive pairs correctly.
 
 [F496] kept a 4K subword model frozen. Time8 ranked first by attention fidelity and fourth by predictive loss. The screen matched six of ten pair orders overall and two at the end. It exactly ranked changes in top choices on this panel.
@@ -4900,7 +4902,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1145 numbered reports**. The 600 recent records include replications,
+As of 2026-12-30 the toolbox links all **1146 numbered reports**. The 601 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4908,7 +4910,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 502 | [F22]–[F501] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 503 | [F22]–[F502] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5576,6 +5578,7 @@ Run `./research check` after editing.
 [F499]: llm-fundamentals/00499-recsa-swap/README.md
 [F500]: llm-fundamentals/00500-recsa-linebreak/README.md
 [F501]: llm-fundamentals/00501-subword-edgepractice/README.md
+[F502]: llm-fundamentals/00502-subword-namecheck/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
