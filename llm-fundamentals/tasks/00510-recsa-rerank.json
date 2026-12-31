@@ -1,0 +1,69 @@
+{
+  "id": "recsa-rerank",
+  "plan": "llm-fundamentals/tasks/00510-recsa-rerank.md",
+  "plan_sha256": "4c5caabaf57060cf655d268b14b9f171c8840690f3b1642a2118013baf7bb9b1",
+  "setup": "Rerank F520 eight-address lists with one trained joint masked-context encoder, without test source injection.",
+  "claim": "Can joint reading improve Hard Group top-one by ten over prior ordering and five over displaced questions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind F257, F441, F452, F514 and F520 and verify prior winners."
+    },
+    {
+      "metric": "errors",
+      "group": "sources",
+      "op": "==",
+      "limit": 0,
+      "min_count": 69632,
+      "reason": "Check fresh positive offsets, full views, separate negative banks and distinct old training, validation and open probe sources."
+    },
+    {
+      "metric": "errors",
+      "group": "coverage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require at least 180 covered and 150 missing Hard Group lists. Reproduce all baseline hits."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "visible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Rebuild masked inputs on both edits and after changing hidden answers, without address labels entering the scorer."
+    },
+    {
+      "metric": "errors",
+      "group": "mining",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Rebuild the top seven with randomized target slots and require validation top-one above 20% before reranking."
+    },
+    {
+      "metric": "errors",
+      "group": "correction",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify zero-initial ordering, single optimization step and unchanged source and word table."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test swaps, hit arithmetic and confidence thresholds."
+    }
+  ]
+}

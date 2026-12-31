@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-rerank",
+    "track": "integration",
+    "title": "Can joint reading improve Hard Group top-one by ten over prior ordering and five over displaced questions?",
+    "hypothesis": "Test a trained joint-context correction on eight fixed proposals, with displaced questions and all missing groups retained.",
+    "test": "Rerank F520 eight-address lists with one trained joint masked-context encoder, without test source injection.",
+    "prerequisite": "Reproduce F520 and qualify disjoint masked training data, first-step optimization and absent addresses.",
+    "stop": "Stop for broken controls, nonfinite scores or validation top-one below 10% at 512 steps.",
+    "cost": "GPU0 4,096 updates at 32 lists per step, fresh replay and CPU audit.",
+    "evidence": [
+      "F441",
+      "F452",
+      "F514",
+      "F520"
+    ]
+  },
+  {
     "id": "recsa-trigger",
     "track": "integration",
     "title": "Can the reader decide when to retrieve a name while preserving interrupted and intact recall and ordinary precision?",

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F522](llm-fundamentals/00522-recsa-rerank/README.md) · Can joint reading improve Hard Group top-one by ten over prior ordering and five over displaced questions?
+
 [F521](llm-fundamentals/00521-recsa-trigger/README.md) · Can the reader decide when to retrieve a name while preserving interrupted and intact recall and ordinary precision?
 
 [F520](llm-fundamentals/00520-recsa-mining/README.md) · Does hard negative training improve 16K group retrieval over the original locator and matched random sampling?
