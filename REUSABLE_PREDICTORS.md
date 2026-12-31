@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget?
+
 [F534](llm-fundamentals/00534-recsa-words/README.md) · Can hard-negative adaptation transfer beyond name recognition and improve actual next-word probabilities without false-source harm?
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

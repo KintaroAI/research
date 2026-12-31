@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F535] will check whether nearby evidence protects ordinary next-subword prediction against unnecessary remote reads on 512 new open windows.
+
 [F534] will test whether one earlier use improves natural predictions on held-out nouns, verbs and adjectives, and whether opening on unrelated passages is harmful.
 
 [F533] will test F529 recursive summaries in the actual F528 reader, measuring both name strata and the additional effect of F526’s stored scalar.
@@ -4966,7 +4968,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1178 numbered reports**. The 633 recent records include replications,
+As of 2026-12-30 the toolbox links all **1179 numbered reports**. The 634 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4974,7 +4976,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 535 | [F22]–[F534] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 536 | [F22]–[F535] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5675,6 +5677,7 @@ Run `./research check` after editing.
 [F532]: llm-fundamentals/00532-recsa-follow/README.md
 [F533]: llm-fundamentals/00533-recsa-branchread/README.md
 [F534]: llm-fundamentals/00534-recsa-words/README.md
+[F535]: llm-fundamentals/00535-recsa-naturalguard/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

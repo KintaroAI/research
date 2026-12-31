@@ -1,0 +1,85 @@
+{
+  "id": "recsa-naturalguard",
+  "plan": "llm-fundamentals/tasks/00523-recsa-naturalguard.md",
+  "plan_sha256": "ea012aa7bb35e13a04b1c002055249a31f66cdf21a5eff20d0f624334932eb33",
+  "setup": "Test the F530 nearby permission on 512 natural windows with frozen F525 trigger and F521 reader.",
+  "claim": "Does checking nearby evidence reduce ordinary loss versus Learned while respecting safety margins and search budget?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Bind the original models, calibrated threshold, prior panels and their inputs."
+    },
+    {
+      "metric": "errors",
+      "group": "windows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Check source disjointness, encoding, window lengths and observed histories."
+    },
+    {
+      "metric": "errors",
+      "group": "names",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1600,
+      "reason": "Keep adequate name targets including every original story."
+    },
+    {
+      "metric": "errors",
+      "group": "absent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 200,
+      "reason": "Count names lacking a remote spelling separately."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "old",
+      "op": "==",
+      "limit": 0,
+      "min_count": 15360,
+      "reason": "Reconstruct original trigger outcomes, budgets and ordinary costs."
+    },
+    {
+      "metric": "errors",
+      "group": "forecast",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Recover fresh prior-window model outputs, rankings, charge and eligibility."
+    },
+    {
+      "metric": "errors",
+      "group": "causality",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check earlier prefixes against future word and address changes."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "random",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Compare uniform thinning expectation with enumerated selections and empty calls."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm margins, assignments, uncertainty and subgroup arithmetic."
+    }
+  ]
+}
