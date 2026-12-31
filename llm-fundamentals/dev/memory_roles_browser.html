@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can a frozen reader remember?</title>
+<style>
+__STYLES__
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps a{background:#fffefa;border:1px solid #bbcac5;border-radius:12px;display:block;text-decoration:none;line-height:1.4;padding:16px}
+.steps strong{display:block;font:23px/1.2 Georgia,serif;margin:6px 0}
+.steps a:hover{background:#e0efe6}.steps div{font-size:14px;color:#415c63}
+#panel{font-size:16px;max-width:74px;padding:8px;border-radius:6px;border:1px solid #729188}
+#event{font:26px/1.4 Georgia,serif;margin-top:5px}
+.qa{padding:17px;border-radius:10px;background:#eef3ed;margin:18px 0}
+#roleRows tr td:first-child{font-weight:600}.ok{background:#e8f4e8}.wrong{background:#ffe2d6;color:#742d16}
+td,th{white-space:nowrap} #info{margin-top:16px}
+@media(max-width:780px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:500px){.steps{grid-template-columns:1fr}}
+</style>
+<main>
+<header>
+<small>31 December 2026 · Qwen2.5-3B-Instruct · F590–F602</small>
+<h1>What can a frozen reader remember?</h1>
+<p>A model can save a conclusion, use it to retrieve a newer fact and answer a later question. The biggest risk is getting the answer right for the wrong reason. Change one fact in any of these tests to see what the model relied on.</p>
+</header>
+<div class="steps">
+<a href="index.html"><small>01 · F590–594</small><strong>Two records →</strong><div>Change an object or owner. Compare English, tree vectors and selected words.</div></a>
+<a href="cities.html"><small>02 · F595</small><strong>A later question →</strong><div>Save an owner before learning the destination. Follow that choice to a city.</div></a>
+<a href="indexing.html"><small>03 · F596–597</small><strong>Cost of lookup →</strong><div>Measure visited nodes, missing records and changed word order up to 131,072 writes.</div></a>
+<a href="recall.html"><small>04 · F598</small><strong>After an interruption →</strong><div>Revisit an activity after other writes. Inspect exactly which version returned.</div></a>
+<a href="repair.html"><small>05 · F599</small><strong>Follow a name →</strong><div>Let the first answer select the next record. Then swap two people's schedules.</div></a>
+<a href="width.html"><small>06 · F600</small><strong>Two wrong choices →</strong><div>Inspect the attention paths. Try the same binary helper on three, four and eight boxes.</div></a>
+<a href="evidence.html"><small>07 · F601</small><strong>When to abstain →</strong><div>Find the missing fact, choose between competing owners or ignore an unrelated conflict.</div></a>
+<a href="#roles"><small>08 · F602</small><strong>Who gave it to whom? ↓</strong><div>Swap two names in a sentence. Compare storing a mean with asking for two roles.</div></a>
+</div>
+<section id="roles">
+<small>08 / F602 · Directed transfers</small>
+<h2 style="margin-top:6px">Can the reader remember both sides?</h2>
+<p>At the time of the transfer the model only knows about a box. It can save who had it before and afterwards. Later we reveal what the box contained. The stored answers are read directly. The English control asks Qwen about the object with all the facts present.</p>
+<div class="line"><label for="words">Words</label><select id="words"><option value="known">Familiar</option><option value="new">Replacement</option></select>
+<label for="panel">Panel</label><input id="panel" type="number" min="1" max="128" value="1"><small>of 128</small></div>
+<div class="qa">
+<small>Original observation</small><p id="event"></p>
+<div class="line"><button id="swap" aria-pressed="false">Swap people</button><button id="verb" aria-pressed="false">Change verb</button><button id="different">Find a disagreement</button></div>
+</div>
+<p id="late"></p>
+<div class="scroll"><table id="roleRows"></table></div>
+<p id="info" class="muted"></p>
+<details><summary>What did each method see?</summary>
+<p>Each role query receives the original transfer and asks about the box before or after the event. The continuous variant uses the mean input embedding weighted by the entire next-token distribution. The name is read by cosine similarity to 32 names. The unrestricted variant uses Qwen’s top token. Both have explicit slots for time.</p>
+<p>The sentence mean and the earlier word selector pool each word independently, so word order disappears. Reusing the latest owner also discards the earlier role. A hand rule knows which position each verb implies. It is an exact reference for these two templates.</p></details>
+</section>
+<p class="muted" style="margin-top:18px">All examples are saved open probes. No server or model is needed. Each comparison has its own denominator. The frozen reader, writer, routing rules and index carry different costs.</p>
+</main>
+<script>
+"use strict";
+const data=__ROLES__,el=id=>document.getElementById(id);
+const methods={exact:"Correct roles · grammar",record:"Saved roles · top token",soft:"Saved roles · vectors",direct:"All facts · English",mean:"Sentence mean",slot:"F596 word selector",position:"First, then second",reuse:"Use latest twice"};
+let order=0,verb=0;
+function choose(){
+ const words=el("words").value,index=Math.min(128,Math.max(1,Math.round(Number(el("panel").value)||1)));
+ el("panel").value=index;
+ return [words,4*(index-1)+2*order+verb];
+}
+function render(){
+ const [tag,i]=choose(),r=data[tag][i],s=data.results[tag].scores,correct=r.arms.exact;
+ el("event").textContent=r.event;
+ el("late").textContent="Later we learn that the "+r.color+" box contains the "+r.item+". Who had the "+r.item+" before and after the transfer?";
+ el("verb").setAttribute("aria-pressed",!!verb);el("swap").setAttribute("aria-pressed",!!order);
+ const table=el("roleRows");table.innerHTML="<thead><tr><th>Approach</th><th>Before</th><th>After</th><th>Answers / 1,024</th><th>Panels / 128</th></tr></thead>";
+ const body=table.createTBody();
+ for(const [key,label] of Object.entries(methods)){
+   let tr=body.insertRow();tr.insertCell().textContent=label;
+   for(let j=0;j<2;j++){
+     let td=tr.insertCell(),value=r.arms[key][j];
+     td.className=value===correct[j]?"ok":"wrong";
+     td.textContent=value.trim()===value&&value?value:JSON.stringify(value);
+   }
+   for(const field of ["rows","complete"])tr.insertCell().textContent=s[key][field];
+ }
+ el("info").textContent="Panel "+String(r.panel+1)+" of 128. A panel requires eight correct answers across both orders, both verbs and both roles. Red marks a missed role. Quoted values show whitespace or empty predictions.";
+}
+el("swap").onclick=()=>{order^=1;render()};el("verb").onclick=()=>{verb^=1;render()};
+el("words").onchange=render;el("panel").onchange=render;
+el("different").onclick=()=>{
+ const [tag,i]=choose();
+ for(let d=1;d<=512;d++){
+   const n=(i+d)%512,arms=data[tag][n].arms;
+   if(arms.record.every((v,j)=>arms.direct[j]===v))continue;
+   el("panel").value=1+Math.floor(n/4);order=Math.floor(n/2)%2;verb=n%2;
+   render();return;
+ }
+};
+render();
+</script>
+</html>

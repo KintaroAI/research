@@ -15,3 +15,18 @@ pilot run verify:
 	timeout 135 $(PYTHON) -Bu ../dev/memory_roles.py $@ "$(MODEL)" "$(OUT)" "$(DATA)"
 audit:
 	$(PYTHON) -B ../dev/memory_roles_audit.py "$(OUT)"
+PAGE ?= $(HOME)/data/research/2026-12-31-frozen
+.PHONY: page
+page:
+	python3 -B ../dev/memory_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_city_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_index_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_recall_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_repair_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_width_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_insufficient_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_roles_browser.py "$(DATA)" "$(PAGE)"
+
+.PHONY: clusters
+clusters:
+	$(PYTHON) -B ../dev/memory_role_clusters.py "$(OUT)"
