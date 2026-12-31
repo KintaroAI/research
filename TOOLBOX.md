@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F499] will swap eight-way search into F496 DenseLong. Factor absolute rotation and the multiplicity of unopened groups, keeping a separately adapted reference.
 
-[F495] will put one name beyond local reach before a child reads an intact story, then move it near the question and compare five readers.
+[F495] stopped before comparing distant names. All five readers got 46–58 of 64 pairs with a nearby name and none across a short book. Blank lines also marked document boundaries in training.
 
 [F494] read a transmitted address on 384 additional pairs. Interrupted wins rose from two to 87 versus 30 for both controls. Ordinary prediction saved .01832 bits, but the name-like upper bound was +.07873.
 
