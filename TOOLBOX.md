@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F514] confirmed a fixed virtual age of 128 on 384 other 16K interruptions. Supplied addresses solved 297 pairs versus 153 at age 256 and zero with displaced groups. The same 231/238 original-distance wins survived.
 
-[F513] will exchange intact F508 Search16 schedules at matching positions across independent inputs.
+[F513] found a 208-story advantage [189, 226] and .14120 bits saved when Search16 kept its own schedules instead of another input’s. Candidate counts matched on every head.
 
 [F512] reused F444 proposals in Age4. Moving Group’s eight supplied keys to age 256 solved eight of 128 interrupted stories against zero at real positions, missing the ten-win target. Group retained 81/83 intact wins. Shuffle and Scan solved ten each.
 

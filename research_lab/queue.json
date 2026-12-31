@@ -29,20 +29,6 @@
     ]
   },
   {
-    "id": "recsa-exchange",
-    "track": "integration",
-    "title": "Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget?",
-    "hypothesis": "Exchange intact F508 Search16 schedules at matching positions across independent inputs.",
-    "test": "Replay independent intact Search16 schedules between F508 inputs at every head and time step under the original frozen weights.",
-    "prerequisite": "Check self-replay, suffix isolation, exact source prices, current access and coverage.",
-    "stop": "Require 20 additional strict answers and separately .01 saved bits over exchanged schedules with positive paired lower bounds.",
-    "cost": "Frozen search and exchange on 384 Lead 4K stories and 64 matched windows, full replay and CPU audit.",
-    "evidence": [
-      "F508",
-      "F504"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

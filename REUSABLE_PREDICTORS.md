@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F517](llm-fundamentals/00517-recsa-permission/README.md) · Can local versus distant evidence protect intact answers while preserving interrupted wins?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F515](llm-fundamentals/00515-recsa-closer/README.md) · F515 placed the same learned-address keys at age 128 and kept all eight Gap wins from 256, adding 11 [5, 17]. It retained 76 of 83 intact Age4 wins. Group tied Shuffle at 19 interrupted wins and Scan got 27.
+[F513](llm-fundamentals/00513-recsa-exchange/README.md) · Exchange solved 70 to Search16’s 278 and Recent16’s 96. Keeping the reader’s own opening schedule saved .14120 bits [.13563, .14702] over the swap.
 
-Use F516 to check age 128 with the same safety requirement on other stories. A possible follow-up is a second independently grouped proposal versus one equal-cost wider search.
+Try preserving recent groups during the schedule swap. Isolate address alignment at the answer from earlier state changes.
 
 Open work in `/tmp/recsa-1230`
 
-[F513](llm-fundamentals/00513-recsa-exchange/README.md) · [F516](llm-fundamentals/00516-recsa-transferage/README.md)
+[F516](llm-fundamentals/00516-recsa-transferage/README.md) · [F517](llm-fundamentals/00517-recsa-permission/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
