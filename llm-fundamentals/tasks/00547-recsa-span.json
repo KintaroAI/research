@@ -1,0 +1,77 @@
+{
+  "id": "recsa-span",
+  "plan": "llm-fundamentals/tasks/00547-recsa-span.md",
+  "plan_sha256": "a8e8bb568817494e5f6acb6a2a2e1ef5142b3f9778278a3cc162a26d537944eb",
+  "setup": "At each of the 128 F552 Fixed addresses compare the original eight with the surrounding 32 exact, averaged or evenly subsampled.",
+  "claim": "Does more chronological detail at identical addresses improve continuous prediction without excess control loss?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Bind original F543 and F552 outputs, models and setup code."
+    },
+    {
+      "metric": "errors",
+      "group": "geometry",
+      "op": "==",
+      "limit": 0,
+      "min_count": 786432,
+      "reason": "Validate all chosen parents, widths, positions and coverage."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Reproduce the supplied-address reader positive and displaced controls."
+    },
+    {
+      "metric": "errors",
+      "group": "layout",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check independent hand-built wide windows, short fallback, RoPE shifts and total mass."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Match literal Age4 and three new readers at every offset per layout."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Alter unseen suffixes with no effect on prior predictions."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "projection",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10000,
+      "reason": "Verify the same floor algorithm and normalization."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify signed differences, cluster draws and decision fixtures."
+    }
+  ]
+}

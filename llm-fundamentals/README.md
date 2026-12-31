@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 559 experiments listed. [F00555](00555-recsa-blendlist/README.md). Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common.
+**State (2026-12-31)** · 560 experiments listed. [F00555](00555-recsa-blendlist/README.md). Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -733,6 +733,7 @@ pip install torch numpy
 | [00556-recsa-nested](./00556-recsa-nested/) | Resetting trust in a changing passage helped a protected reader | Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact. |
 | [00557-recsa-liverank](./00557-recsa-liverank/) | Planned | Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels? |
 | [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |
+| [00559-recsa-span](./00559-recsa-span/) | Planned | Does more chronological detail at identical addresses improve continuous prediction without excess control loss? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

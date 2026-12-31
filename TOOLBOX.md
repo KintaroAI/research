@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F559] will compare eight original keys against the enclosing 32, averaged, sampled or exact at unchanged F552 regular addresses.
+
 [F555] put 1,319 sources in two slots by alternating distinct proposals from two narrower searches. Full tree and lexical search alone reached 1,160 and 1,155. Shared gained .002797 and .001878 balanced bits per subword over those controls.
 
 [F553] confirmed Found on different stories. It put 178 more sources in the Even pair than exact cosine and 69 more on RareKeys. Shared saved another .003181 and .001262 balanced bits per subword respectively. Even added 24 harmed missing continuations.
@@ -5014,7 +5016,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1202 numbered reports**. The 657 recent records include replications,
+As of 2026-12-31 the toolbox links all **1203 numbered reports**. The 658 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5022,7 +5024,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 559 | [F22]–[F558] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 560 | [F22]–[F559] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5747,6 +5749,7 @@ Run `./research check` after editing.
 [F556]: llm-fundamentals/00556-recsa-nested/README.md
 [F557]: llm-fundamentals/00557-recsa-liverank/README.md
 [F558]: llm-fundamentals/00558-recsa-protected/README.md
+[F559]: llm-fundamentals/00559-recsa-span/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
