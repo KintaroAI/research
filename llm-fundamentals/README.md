@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 556 experiments listed. [F00553](00553-recsa-streamrank/README.md). On different stories Found put 178 more sources into the two Even slots than exact cosine and 69 more on RareKeys. Shared gained .003181 and .001262 balanced bits per subword respectively.
+**State (2026-12-31)** · 556 experiments listed. [F00551](00551-recsa-finalists/README.md). On the same 16 proposals a naturally trained comparator improved Shared over cosine by .003801 balanced bits per subword on the tree and .001311 for rare terms. Most present gains came from 231 added addresses.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -725,7 +725,7 @@ pip install torch numpy
 | [00548-recsa-admitted](./00548-recsa-admitted/) | Natural shortlist training repaired the ranking | Found beat cosine by 195 top-two hits on Fold and 63 on Rare. Forcing the target trained the same model to pick from the bottom four cosines on 6,020 of 6,144 Rare searches. |
 | [00549-recsa-repeatread](./00549-recsa-repeatread/) | Shared replicated. Pointer and the joint test missed | On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings. |
 | [00550-recsa-fastpost](./00550-recsa-fastpost/) | Planned | Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost? |
-| [00551-recsa-finalists](./00551-recsa-finalists/) | Planned | Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine? |
+| [00551-recsa-finalists](./00551-recsa-finalists/) | Better finalist pairs improved both readers | Found improved Shared by .003801 [.002766, .004900] balanced bits on the tree and .001311 [.000554, .002298] with Rare. Pointer improved on both. |
 | [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
 | [00553-recsa-streamrank](./00553-recsa-streamrank/) | Frozen ranking improved Shared on separate stories | Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys. |
 | [00554-recsa-reconnect](./00554-recsa-reconnect/) | Planned | Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions? |

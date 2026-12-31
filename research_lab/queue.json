@@ -47,22 +47,6 @@
     ]
   },
   {
-    "id": "recsa-finalists",
-    "track": "integration",
-    "title": "Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine?",
-    "hypothesis": "Measure how reranking 16 records affects actual forecasts with fixed proposal sets and frozen readers.",
-    "test": "Reconstruct F548 slates, compare choices on F478 using F544 and F546. Two separate model-free transfer checks.",
-    "prerequisite": "Verify recovered finalists and paired arms plus reference forecasts.",
-    "stop": "Require .003 present and .0015 balanced bits with missing and baseline safeguards on Fold.",
-    "cost": "Two proposals times five finalist policies times two readers including paired bootstrap and CPU replay.",
-    "evidence": [
-      "F544",
-      "F545",
-      "F546",
-      "F548"
-    ]
-  },
-  {
     "id": "recsa-fastpost",
     "track": "integration",
     "title": "Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost?",

@@ -2784,7 +2784,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F554] will recompute a short causal prompt around each F543 read every 32 words and combine its forecast with local text.
 
-[F551] will measure how reranking 16 records affects actual forecasts with fixed proposal sets and frozen readers.
+[F551] found 231 added and 36 lost sources on the mean tree. The natural comparator improved Shared by .003801 balanced bits per token over exact cosine. Pointer also gained.
 
 [F550] will replace Python posting lookup with a compact native implementation. Compare exact matches, storage, growth and whole-reader timings.
 

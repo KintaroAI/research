@@ -890,3 +890,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F543](00543-recsa-continuous/README.md) Score all IDs of a continuous block. Share an old bank and unmodified causal history, recompute only the current question states, and compare with separate interventions for every offset.
 
 [F553](00553-recsa-streamrank/README.md) Freeze the comparator and reader. On identical lists compare continuation prices with and without a source. Separate gains from newly recovered passages from changes when the source stayed out.
+
+[F551](00551-recsa-finalists/README.md) Compare the words actually predicted by reranked passages with the frozen readers. Separate gains on newly available records from score changes on the same ones.
