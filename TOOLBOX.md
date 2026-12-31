@@ -2531,7 +2531,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F467] will spend the same number of comparisons on broader early, broader late or even search. Track lost paths and actual predictive value on two reused open panels.
+[F467] moved an equal search allowance between depths. More early slots lowered mean savings on both open panels. More late slots reversed direction across them. A full scan would find only 92 and 65 net extra finalists. Even already reached 487 and 359 true records discarded by ranking.
 
 [F460] raised true selections from 39 to 75 of 238 by closing a half page. Older stories lost ground. The overall saving changed by only +.000018 bits. At 24,576 records bounded groups matched eager retrieval exactly using 29.8% fewer projections and kept 93.17% of static savings.
 

@@ -13,15 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F442](llm-fundamentals/00442-subword-lifespan/README.md) · After three more changes First, Bookends and Rotate preserved all six formats. Latest kept only 11 perfect original reads despite 93.59% of subwords correct.
+[F467](llm-fundamentals/00467-subword-depthbudget/README.md) · Keep the flat beam. Moving comparisons earlier cost 14 and five correct choices. Moving them later gained nine and lost 15. The flat beam reached 487 and 359 true records that final ranking discarded.
 
-F457 tests the same paths under retrieval, with old keys, rebuilt keys, frozen learned and lexical indexes. Keep the direct-address and missing-source controls.
+Try a literal vote on the second finalist among the same best 16 visited records. Keep one folded choice, two reader checks, displaced-hit counts and the paired missing controls. Both F467 panels are reused open evidence.
 
 Open work in `/tmp/recsa-1230`
 
 [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md)
-[F467](llm-fundamentals/00467-subword-depthbudget/README.md) · [F468](llm-fundamentals/00468-recsa-rolling/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md)
-[F470](llm-fundamentals/00470-recsa-strength/README.md)
+[F468](llm-fundamentals/00468-recsa-rolling/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md) · [F470](llm-fundamentals/00470-recsa-strength/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

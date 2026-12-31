@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 471 experiments listed. [F00442](00442-subword-lifespan/README.md). Practicing the first and preceding writers on current text preserved six generations after 18,000 more updates. Practicing only the latest reduced perfect original reads from 1,945 to 11 of 2,048.
+**State (2026-12-30)** · 471 experiments listed. [F00467](00467-subword-depthbudget/README.md). A wider early beam reduced full-bank selections by 14 and five on two reused open panels. A wider late beam gained nine and lost 15. Even already reached 487 and 359 correct records that final ranking discarded.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -641,7 +641,7 @@ pip install torch numpy
 | [00464-recsa-compact](./00464-recsa-compact/) | Fidelity and size passed, routing failed | Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths. |
 | [00465-recsa-permit](./00465-recsa-permit/) | Joint test failed, permission signal passed | The learned permission restored first choices after interruption, from 40 to 122 of 768 at 4K. Its ordinary cost was .00648 bits per token against .002 allowed. |
 | [00466-subword-keypairs](./00466-subword-keypairs/) | Replication and matched pairs passed | JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets. |
-| [00467-subword-depthbudget](./00467-subword-depthbudget/) | Planned | Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel? |
+| [00467-subword-depthbudget](./00467-subword-depthbudget/) | Both reallocations negative | Keep the flat beam. Moving comparisons earlier cost 14 and five correct choices. Moving them later gained nine and lost 15. The flat beam reached 487 and 359 true records that final ranking discarded. |
 | [00468-recsa-rolling](./00468-recsa-rolling/) | Planned | Can the graphs reproduce compact eager sampling and state exactly at every position and length? |
 | [00469-subword-bitmerge](./00469-subword-bitmerge/) | Planned | Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions. |
 | [00470-recsa-strength](./00470-recsa-strength/) | Planned | Can a matched correction gate keep ordinary cost under .002 bits while restoring paired and first-choice names? |

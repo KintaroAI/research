@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00442 · Practicing the first and preceding writers on current text preserved six generations after 18,000 more updates. Practicing only the latest reduced perfect original reads from 1,945 to 11 of 2,048. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00467 · A wider early beam reduced full-bank selections by 14 and five on two reused open panels. A wider late beam gained nine and lost 15. Even already reached 487 and 359 correct records that final ranking discarded. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -720,6 +720,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F465](00465-recsa-permit/README.md) Fit a correction gate to the two forecast distributions on 12,288 histories. Test ordinary words and full-vocabulary recall. Rotate gate outputs as a control.
 
 [F442](00442-subword-lifespan/README.md) Follow six writing dates across three more updates. Compare one or two practice formats against rotating all earlier writers through two slots.
+
+[F467](00467-subword-depthbudget/README.md) Match total comparisons across depths and track where true paths die. Count exact top-two records lost and lower-ranked ones promoted by pruning.
 
 ## Build & Test Commands
 
