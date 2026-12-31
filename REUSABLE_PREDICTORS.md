@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F474](llm-fundamentals/00474-subword-keychain/README.md) · Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive?
+
 [F473](llm-fundamentals/00473-recsa-sampled/README.md) · Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

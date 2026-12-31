@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-keychain",
+    "track": "integration",
+    "title": "Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive?",
+    "hypothesis": "Compare chained rotations and regressions against simple mean shifts and rebuilding the entire learned index.",
+    "test": "Calibrate adjacent changes of key coordinates on paired F257 training fragments. Recover F457's Bookends search by transforming each G5 query once per writing date.",
+    "prerequisite": "Reproduce all keys and query prices, held-out anchor controls and affine composition.",
+    "stop": "Recover half the oldest coverage loss and retain 80% of refreshed coverage and gains at every date.",
+    "cost": "Frozen GPU1 replay of F457 with no lexical features in ranking.",
+    "evidence": [
+      "F409",
+      "F419",
+      "F422",
+      "F442",
+      "F457"
+    ]
+  },
+  {
     "id": "recsa-sampled",
     "track": "integration",
     "title": "Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K?",

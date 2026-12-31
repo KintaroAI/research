@@ -2295,6 +2295,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F474] will compare chained rotations and regressions against simple mean shifts and rebuilding the entire learned index.
+
 [F471] will test compact lexical addresses saved at writing or rebuilt from G5 readouts across six dates.
 
 [F457] found 1 of 1,536 oldest passages exactly with saved mixed keys despite 1,476 direct reads. Rebuilding recovered 425. Lexical recovered 913 and kept 99.40–99.93% of literal gains at 117.57 extra bytes per record.
@@ -4844,7 +4846,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1117 numbered reports**. The 572 recent records include replications,
+As of 2026-12-30 the toolbox links all **1118 numbered reports**. The 573 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4852,7 +4854,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 474 | [F22]–[F473] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 475 | [F22]–[F474] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5492,6 +5494,7 @@ Run `./research check` after editing.
 [F471]: llm-fundamentals/00471-subword-tags/README.md
 [F472]: llm-fundamentals/00472-subword-lexvote/README.md
 [F473]: llm-fundamentals/00473-recsa-sampled/README.md
+[F474]: llm-fundamentals/00474-subword-keychain/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

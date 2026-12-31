@@ -1,0 +1,69 @@
+{
+  "id": "subword-keychain",
+  "plan": "llm-fundamentals/tasks/00462-subword-keychain.md",
+  "plan_sha256": "342befdca16867b7e933c6dbad43991fdb81c1263b9eafb2c89512921a7d268f",
+  "setup": "Calibrate adjacent changes of key coordinates on paired F257 training fragments. Recover F457's Bookends search by transforming each G5 query once per writing date.",
+  "claim": "Can a sequence of compact affine maps restore old learned addresses without re-encoding the archive?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "writers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Pin every F442 writer and reproduce F457 keys and queries."
+    },
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Check disjoint calibration and validation positions, held-out self matches and displaced controls."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "access",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Reproduce Saved, Refresh and Fixed mixed rankings and outcomes including G0 retrieval."
+    },
+    {
+      "metric": "errors",
+      "group": "perturb",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Confirm shared price identities and causality. Verify eligibility after dropping exact anchor hits."
+    },
+    {
+      "metric": "errors",
+      "group": "geometry",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Test known transforms, wrong pairings, half-span isolation, normalization and ridge solutions."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "mixed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify composition, chronology, ranking, slot ties and unchanged packets."
+    },
+    {
+      "metric": "errors",
+      "group": "margins",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify threshold directions, pairing, utility, repair and balance decisions."
+    }
+  ]
+}
