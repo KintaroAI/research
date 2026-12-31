@@ -1,0 +1,69 @@
+{
+  "id": "memory-bridge",
+  "plan": "llm-fundamentals/tasks/00579-memory-bridge.md",
+  "plan_sha256": "7cd4b8e2387cb57a2848a0152a615531d093b53a4da1a726240ed10171eda079",
+  "setup": "Frozen Qwen F590, inverse English. F314 Eight, two 16-ID messages. Pilot seed 590 and fit seed 591. Run both GPUs using the same inputs.",
+  "claim": "Can answer training communicate two independent records without text expansion?",
+  "input": [
+    {
+      "group": "left",
+      "metric": "exact",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 62,
+      "reason": "Recover every object assignment on the original reader."
+    },
+    {
+      "group": "right",
+      "metric": "exact",
+      "op": ">=",
+      "limit": 0.99,
+      "min_count": 62,
+      "reason": "Check owner names before fitting."
+    },
+    {
+      "group": "frozen",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 2,
+      "reason": "Both Qwen copies must be frozen and share the exact hashes."
+    }
+  ],
+  "control": [
+    {
+      "group": "interface",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 64,
+      "reason": "Pass original text and embeddings through the same scorer."
+    },
+    {
+      "group": "one-update",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 2,
+      "reason": "Update just the adapter on each GPU."
+    },
+    {
+      "group": "independent",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 124,
+      "reason": "Reordering records must preserve the message."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "criteria",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Check exact successes, ties, wrong and partial answers."
+    }
+  ]
+}

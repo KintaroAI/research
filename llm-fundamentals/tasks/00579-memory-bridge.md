@@ -34,3 +34,50 @@ both directions. If merged roots still fail 99% exact records in a
 required cell, diagnose the loss with the original two unmerged leaves
 and use them only after a separate successful qualification. No lowering
 of thresholds or selection of individual rows.
+
+## Fit and scoring locked after the F590 text test
+
+Only inverse wording qualifies (961/1,024, 88/128 whole scenes).
+Use two four-vector soft prefixes, one per record, in the same chat
+template as F590 with the suffix question unchanged. A shared MLP
+sees one flattened root at a time. Normalize and expand 512 input
+coordinates to four Qwen embeddings via 512 hidden units. No embedding
+lookup by the adapter, no text expansion, no original memory cache,
+no learned per-scene ID. One initialization and 4,096 training
+scenes with disjoint object and person pairs. Use BF16 Qwen, FP32
+adapter, AdamW at .0003 with clip 1. Identical seed 591 and sampled
+rows for both fits. 1,536 updates each, 32 rows each. Compare:
+
+* Single. Alternate the question (which color contains this item,
+who has this color) on each record alone. No joint answer training.
+* Joint. Train directly on who has this item using both messages.
+
+Use full-vocabulary answer cross entropy on the first token. In
+Single only the question suffix and target depend on which relation
+is asked. Use the actual corresponding color as the query for the
+second independent task. These are supervised component probes.
+Joint is primary. Hardware differs (4090 Joint, 3090 Single), so
+compare quality rather than training speed. Check pilot progress
+at 0, 128, 512, 1,024 and 1,536. Stop on nonfinite values or the
+campaign deadline. Early futility at 1,024 if both trained-answer
+and joint pilot accuracies are below 55% at both 512 and 1,024.
+Evaluate terminal checkpoints once on the test panel, independently
+replay predictions and CPU audit. Include A or B held constant within
+scene and swap the A or B assignment counterfactually.
+
+Check correct Qwen token/embedding alignment and original F590 panel,
+each role's exact recovery on unique pilot records, repeated-independent
+message consistency, known positives and damaged metric fixtures.
+Rehearse a disposable update in each arm, require a finite nonzero
+gradient and a parameter change only in the adapter. Both arms must
+start identically. Check the second GPU on the same model with the same
+fixtures. Report one-hop accuracy including unrestricted first token.
+
+Signal of composition requires >=70% paired rows (20 points over
+either erased ceiling), at least half of inverse English's complete
+wins overall (44/128) and on opposite order (13/62), and a positive
+lower 95% paired scene gain vs either erasure. A point miss is
+negative. Crossing the confidence threshold only is inconclusive.
+These pilot floors ask if the method retains a substantial fraction
+of F590. Report both answer margins and unrestricted hits. One tested
+seed and supplied memories cannot establish general reasoning.

@@ -765,6 +765,7 @@ pip install torch numpy
 | [00588-recsa-wholejoin](./00588-recsa-wholejoin/) | Detector missed the 80% test when a story introduction stayed visible | Detect kept 74.26% at 24.04% of intact calls. Total kept 70.96%. Every source and return shared a story and the introduction stayed visible. |
 | [00589-recsa-topicjoin](./00589-recsa-topicjoin/) | A nearby introduction changed the benefit of retrieving the same source | Shifting recent text to another story raised Detect’s source benefit by .036586 [.033367, .039539]. Prediction still cost .4178 more per token. Peak and Four passed. Detect was inconclusive on spending. |
 | [00590-memory-reader](./00590-memory-reader/) | Qualify the two-record reader | Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. |
+| [00591-memory-bridge](./00591-memory-bridge/) | Train a shared adapter through the frozen reader | Planned. Two answer objectives on independent records. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
