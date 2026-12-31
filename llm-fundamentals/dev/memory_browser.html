@@ -29,6 +29,7 @@ mark{background:#f5d599;color:#613b03;padding:2px 5px;border-radius:5px}.chip{di
 .chip.a{background:#cee5eb;color:#104c61}.chip.b{background:#f7dfb8;color:#6b4410}
 #chosen{margin-left:auto}#view{scroll-margin:10px}#weights{margin-top:15px}
 @media(max-width:740px){main{padding:18px 12px 60px}.grid{grid-template-columns:1fr}#cases{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}.box p{min-height:0}#chosen{margin:0}.barcell{display:none}td,th{padding:5px}td button{font-size:12px}.answer{font-size:19px}}
+@media(max-width:350px){td,th{padding:4px 2px}}
 </style>
 <main>
 <header><small>Research / 31 December 2026 / F590–F594</small>
@@ -42,7 +43,7 @@ mark{background:#f5d599;color:#613b03;padding:2px 5px;border-radius:5px}.chip{di
 <div class="box"><div class="tag">Memory A · Contents</div><p id="left"></p><button id="swapA">Swap objects</button></div>
 <div class="box"><div class="tag">Memory B · Ownership</div><p id="right"></p><button id="swapB">Swap owners</button></div></div>
 <div id="weights"></div><hr>
-<div class="line"><h2 id="question"></h2><button id="other">Ask about the other one</button></div>
+<div class="muted">Question in brief</div><div class="line"><h2 id="question"></h2><button id="other">Ask about the other one</button></div>
 <div id="answer" class="answer" aria-live="polite"></div><p class="muted" id="detail"></p>
 <hr>
 <div class="line"><h2>All eight answers</h2><span id="whole" class="tag"></span></div>
