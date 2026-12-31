@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the reader remember? · Open memory tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#152c35;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:34px 24px 72px}header{border-top:5px solid #174046;padding:18px 0 8px}
+small,.tag{font:600 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em;color:#536e70}
+h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(32px,5vw,56px)/1.2 Georgia,serif;letter-spacing:-.03em;margin-top:14px}
+h2{font-size:20px}h3{font-size:16px}header p{max-width:800px;font-size:17px}
+.panel{border:1px solid #bbcac5;border-radius:13px;padding:20px;background:#fffeFA;margin-top:18px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}.box{background:#edf1eb;border-radius:9px;padding:18px}
+.box p{font:22px/1.45 Georgia,serif;min-height:64px}.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+button,select,input{border:1px solid #91a8a4;padding:8px 12px;font:600 14px/1.5 system-ui,sans-serif;background:white;border-radius:7px;max-width:100%;color:#133e43}
+input{width:78px}button,select{cursor:pointer}button:hover,.on{background:#134f4c;color:white}
+hr{border:0;border-top:1px solid #dce4df;margin:18px 0}
+.tag{margin-bottom:8px}.answer{font-size:23px;font-weight:600}
+.good,.bad,.tie{padding:3px 9px;border-radius:5px;background:#d9f1df;color:#12502d;font-weight:600}
+.bad{background:#ffe1d7;color:#822d19}.tie{background:#e2e6ec;color:#4d4e58}
+details{padding:10px 0}summary{cursor:pointer;font-weight:600}
+#cases{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}#cases button{display:grid;text-align:left;border:2px solid transparent;padding:12px}
+#cases button[aria-pressed=true]{border-color:#132f3c;outline:2px solid #ffb54a}#cases button:hover{background:#173936;color:white}
+#cases button span{font-size:12px;opacity:.82;font-weight:400}
+.muted{color:#45636a;font-size:14px}.stat{font-variant-numeric:tabular-nums}
+table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid #dfe6e0}th:first-child,td:first-child{text-align:left}
+tr.active{background:#e3f0ea}td button{text-align:left;padding:0;background:none;border:none;text-decoration:underline;text-underline-offset:3px}
+.bar{height:9px;min-width:64px;background:#eaeae2;border-radius:5px;overflow:hidden}.bar b{display:block;height:100%;background:#297568}
+mark{background:#f5d599;color:#613b03;padding:2px 5px;border-radius:5px}.chip{display:inline-block;padding:1px 8px;border-radius:5px;margin:0 2px;font-weight:600}
+.chip.a{background:#cee5eb;color:#104c61}.chip.b{background:#f7dfb8;color:#6b4410}
+#chosen{margin-left:auto}#view{scroll-margin:10px}#weights{margin-top:15px}
+@media(max-width:740px){main{padding:18px 12px 60px}.grid{grid-template-columns:1fr}#cases{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}.box p{min-height:0}#chosen{margin:0}.barcell{display:none}td,th{padding:5px}td button{font-size:12px}.answer{font-size:19px}}
+</style>
+<main>
+<header><small>Research / 31 December 2026 / F590–F594</small>
+<h1>What did the reader remember?</h1>
+<p>Follow two objects through two boxes. Change one relationship and the correct answer changes with it. Every prediction below comes from a saved Qwen run.</p></header>
+<section class="panel" id="view">
+<div class="line"><label for="mode" class="tag">Condition</label><select id="mode"></select>
+<div id="chosen" class="line"><button id="prev" aria-label="Previous scene">←</button><label>Scene <input type="number" id="scene" min="1" max="128" value="1"></label><span>/ 128</span><button id="next" aria-label="Next scene">→</button></div></div>
+<p id="note" class="muted"></p><hr>
+<div class="grid">
+<div class="box"><div class="tag">Memory A · Contents</div><p id="left"></p><button id="swapA">Swap objects</button></div>
+<div class="box"><div class="tag">Memory B · Ownership</div><p id="right"></p><button id="swapB">Swap owners</button></div></div>
+<div id="weights"></div><hr>
+<div class="line"><h2 id="question"></h2><button id="other">Ask about the other one</button></div>
+<div id="answer" class="answer" aria-live="polite"></div><p class="muted" id="detail"></p>
+<hr>
+<div class="line"><h2>All eight answers</h2><span id="whole" class="tag"></span></div>
+<div id="cases"></div>
+<p class="muted">Select a cell to inspect it. A tie counts as a miss. The unrestricted token shows the model's first choice across its whole vocabulary.</p>
+</section>
+<section class="panel">
+<h2>Compare the same 128 scenes</h2>
+<p class="muted">Select any condition. Each scene has eight questions across the two assignments of each record. Opposite order counts scenes where the second record lists the colors in reverse.</p>
+<table><thead><tr><th>Condition</th><th>Answers<br>/ 1,024</th><th>Scenes<br>/ 128</th><th class="barcell">Complete</th><th>Opposite<br>/ 62</th></tr></thead><tbody id="scores"></tbody></table>
+</section>
+<section class="panel"><h2>Reading the evidence</h2>
+<p>All conditions use the same frozen 3B language model. The two relevant records are supplied. These tests isolate whether the reader can use them. They do not measure retrieval through a growing archive.</p>
+<p>F591 and F592 use fixed tree messages. F593 reuses F592 with a different question or equivalent wording. F594 selects words directly from each sentence. Color and value slots in the explicitly supervised conditions come from a supplied convention.</p>
+<p class="muted">A complete scene can still be solved by matching word order when the colors line up. Check both orders. The first-token scores cover a controlled task with familiar words and unseen pairs.</p></section>
+</main>
+<script>
+const d=/*EVIDENCE*/;
+const el=id=>document.getElementById(id), keys=Object.keys(d.trials);
+let k=keys.indexOf('F592 · Four slots'), i=0, a=0, b=0, q=0;
+const labels=['Original','Swap B','Swap A','Swap both'];
+function sentence(s,f,x,y){
+ const ca=[s.a,s.a^1], cb=[s.b,s.b^1];
+ return [ca.map(z=>{const c=s.colors[z],v=s.objects[z^x];return f==='direct_ab'?'The '+c+' box holds the '+v+'.':'The '+v+(f==='verb_ab'?' lies in':' is in')+' the '+c+' box.'}).join(' '),
+ cb.map(z=>{const c=s.colors[z],v=s.names[z^y];return f==='direct_ab'?v+' has the '+c+' box.':'The '+c+' box '+(f==='verb_ab'?'belongs to ':'is with ')+v+'.'}).join(' ')]
+}
+function read(t,idx){
+ const s=d.scenes[Math.floor(idx/8)],r=t.runs[idx],y=idx%8,g=(y>>2)^((y>>1)&1)^(y&1),h=r[0]===r[1]?-1:Number(r[1]>r[0]);
+ const options=t.reverse?s.objects:s.names,subject=(t.reverse?s.names:s.objects)[y>>2];
+ return {good:g===h,source:subject,truth:options[g],given:h<0?'Tie':options[h],cls:h<0?'tie':h===g?'good':'bad',r:r}
+}
+function change(n){i=(n+128)%128;q=a=b=0;render()}
+function select(x){k=x;render();el('view').scrollIntoView({behavior:'smooth'})}
+function node(tag,text,cls=''){let x=document.createElement(tag);x.textContent=text;x.className=cls;return x}
+function attention(name,texts){
+ const w=el('weights');w.replaceChildren();
+ if(!name.startsWith('F594'))return;
+ const arm=name.split(' · ')[1].split(' / ')[0].toLowerCase();
+ w.append(node('div','Highest attention in each of the two slots per sentence','tag'));
+ let grid=node('div','','grid');w.append(grid);
+ for(const t of texts){
+   const box=node('div','');grid.append(box);
+   for(const line of d.attention[arm][t]){
+     let z=node('div','','line');box.append(z);
+     line.p.forEach((p,j)=>{let mx=Math.max(...p);let chip=node('span',line.words[p.indexOf(mx)]+' '+(mx*100).toFixed(1)+'%','chip '+(j?'b':'a'));chip.title=line.words.map((s,i)=>s+' '+(100*p[i]).toFixed(2)+'%').join(' · ');z.append(chip)})
+   }
+ }
+ w.append(node('div','Each slot uses a weighted mixture. Hover over a word to see the full distribution.','muted'));
+}
+function render(){
+ const name=keys[k],t=d.trials[name],s=d.scenes[i],idx=i*8+4*q+2*a+b,h=read(t,idx);
+ el('mode').selectedIndex=k;el('scene').value=i+1;
+ let texts=sentence(s,t.form,a,b);
+ el('left').textContent=texts[0];el('right').textContent=texts[1];attention(name,texts);
+ el('swapA').classList.toggle('on',a===1);el('swapB').classList.toggle('on',b===1);
+ el('note').textContent=(s.a===s.b?'Matching':'Opposite')+' color order. These are the original source records. The condition determines how the reader received them.';
+ el('question').textContent=t.reverse?'What object does '+h.source+' have?':'Who has the '+h.source+'?';
+ el('answer').replaceChildren(node('span','Expected '+h.truth+'   '),node('span','Reader '+h.given,h.cls));
+ el('detail').textContent='First choice across all tokens '+JSON.stringify(h.r[2])+' · Two-choice logit gap '+Math.abs(h.r[1]-h.r[0]).toFixed(3)+(t.reverse?' · Reverse questions prefill “The object is the”.':'');
+ let n=0;el('cases').replaceChildren();
+ for(let j=0;j<8;j++){
+  const row=read(t,i*8+j),button=node('button','',row.cls);
+  n+=Number(row.good);button.setAttribute('aria-pressed',j===idx%8);
+  button.append(node('span',labels[j%4]),node('strong',row.source+' → '+row.given),node('span',row.good?'Correct':'Expected '+row.truth));
+  button.onclick=()=>{q=j>>2;a=(j>>1)&1;b=j&1;render()};el('cases').append(button);
+ }
+ el('whole').textContent=n+' / 8 correct';
+ Array.from(el('scores').children).forEach((v,j)=>v.classList.toggle('active',j===k))
+}
+keys.forEach((name,j)=>{
+ const t=d.trials[name], opt=node('option',name);el('mode').append(opt);
+ let row=node('tr',''),cell=node('td',''),btn=node('button',name);
+ btn.onclick=()=>select(j);cell.append(btn);row.append(cell,node('td',t.correct),node('td',t.groups));
+ const meter=node('td','','barcell'),bar=node('div','','bar'),fill=node('b','');fill.style.width=t.groups/1.28+'%';bar.append(fill);meter.append(bar);row.append(meter);
+ let opp=0;
+ d.scenes.forEach((s,index)=>{if(s.a!==s.b&&[0,1,2,3,4,5,6,7].every(z=>read(t,index*8+z).good))opp++});
+ row.append(node('td',opp));el('scores').append(row)
+});
+el('mode').onchange=e=>{k=e.target.selectedIndex;render()};
+el('scene').onchange=e=>change(Math.min(128,Math.max(1,Math.round(+e.target.value||1)))-1);
+el('next').onclick=()=>change(i+1);el('prev').onclick=()=>change(i-1);
+el('swapA').onclick=()=>{a^=1;render()};el('swapB').onclick=()=>{b^=1;render()};
+el('other').onclick=()=>{q^=1;render()};
+render()
+</script></html>

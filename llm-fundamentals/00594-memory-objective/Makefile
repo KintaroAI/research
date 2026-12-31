@@ -16,3 +16,7 @@ pilot combine train score verify:
 	timeout 2650 $(PYTHON) -Bu ../dev/memory_objective.py $@ "$(MODEL)" "$(OUT)" "$(DATA)" "$(ARM)"
 audit:
 	python3 -B ../dev/memory_objective_audit.py "$(OUT)"
+PAGE ?= $(HOME)/data/research/2026-12-31-frozen
+.PHONY: page
+page:
+	python3 -B ../dev/memory_browser.py "$(DATA)" "$(PAGE)"
