@@ -1,106 +1,173 @@
-"""F560. Carry recently retrieved proposals without adding extra reader passes."""
-import sys
-from pathlib import Path
+"""F475. A retrieved passage can recommend one name, or offer its distribution."""
 import numpy as np
 import torch
 
-from subword_common import HERE,digest,load,write,observations
-from recsa_mining import save
-from recsa_eval import load_reader
-from recsa_vote_policy import ARMS,vote,issue,score
-from recsa_reconnect_read import evaluate,pilot
-from recsa_reconnect_data import plan,inputs,VIEWS,eq
-from recsa_nested_mix import mix
-
-SPEC=HERE.parent/'tasks/00548-recsa-vote.json'
-CODE=('recsa_vote recsa_vote_policy audit560 test_recsa_vote audit558 recsa_mining recsa_eval '
-      'recsa_reconnect_data recsa_reconnect_read recsa_nested_mix subword_model audit257 subword_common').split()
+from recsa_absolute import initial
+from recsa_permission import standard,explain
+from recsa_budget import order
+from recsa_splice import CENTER
+from recsa_types import STOP,splice
 
 
-def sources(root):
-    path=root/'exp_00558/001_protected'
-    setup=load(path/'setup.json')
-    stats=load(path/'verified.json')
-    assert stats==load(path/'scores.json') and digest(path/'setup.json')==stats['setup']
-    assert stats['decision']=='success'
-    assert setup['source']==digest(path/'source.json')
-    assert load(path/'source.json')['panel']==digest(path/'panel.npz')
-    assert load(SPEC)['plan_sha256']==digest(SPEC.with_suffix('.md'))
-    model=root/'exp_00435/001_length/DenseLong-16384.pt'
-    assert digest(model)==setup['reader']
-    views={}
-    for tag,value in stats['files'].items():
-        assert digest(path/(tag+'.npz'))==value
-        f=dict(np.load(path/(tag+'.npz')))
-        assert f['hits'].shape==(2048,4,8) and np.all(f['work']==126)
-        assert np.all(np.diff(np.sort(f['hits'],axis=-1),axis=-1)>0)
-        eq(f['hits'][:,:,0],f['address'])
-        short=mix(f['Local96'],f['Local32'],.5,32)[0]
-        f['Local']=mix(f['Local512'],short,.25,128)[0]
-        cost=issue(f['Local'],f['Local96'],f['Tree']).mean()
-        assert abs(cost-stats['summary'][tag]['cost']['Protected'])<1.e-11
-        views[tag]=f
-    eq(views['Intact']['hits'],views['Removed']['hits'])
-    cfg=dict(code={k:digest(HERE/(k+'.py')) for k in CODE},spec_sha256=digest(SPEC),
-             torch=str(torch.__version__),device=torch.cuda.get_device_name(),
-             f558=digest(path/'verified.json'),model=digest(model))
-    return load_reader(model),dict(np.load(path/'panel.npz')),views,cfg
+MODES = ('Vote','Broad','Single','Whole')
+POINT = ('Vote','Single')
+RICH = ('Vote','Broad')
 
 
-def read(lm,rows,address):
-    parts=plan(address)['Tree']
-    result={}
-    evaluate(lm,inputs(rows,parts),result,'Tree')
+def ordinary(stream,hist):
+    words = stream[:120*16385].reshape(120,16385)
+    recent,copy = [],[]
+    for i,row in enumerate(words):
+        a,b = splice(row,dict(pos=hist['pos'][i]))
+        np.testing.assert_array_equal(row[STOP+1],hist['target'][i])
+        recent.append(a)
+        copy.append(b)
+    return np.vstack(recent),np.vstack(copy),hist['pos'].ravel()>=0
+
+
+def context(name,story,hist,text):
+    if name=='ordinary':
+        return ordinary(text,hist)
+    recent,copy = [story[name+'_'+k+'_ids'].reshape(-1,1024) for k in ('Recent','Copy')]
+    return recent,copy,np.ones(len(copy),bool)
+
+
+def extract(a,b,candidate,recent,lex):
+    """Two conditional scores and five flags, all visible at prediction time."""
+    ix = torch.arange(len(candidate))
+    flag = torch.as_tensor(lex>0)
+    indexes = torch.as_tensor(candidate.astype('i8'))
+    out = []
+    for p in (a,b):
+        total = p[:,flag].sum(1)
+        out.append((p[ix,indexes]/total).log())
+        out.append(p.masked_fill(~flag,-1).argmax(1)==indexes)
+    covered = lex[recent]==candidate[:,None]
+    for sl in [slice(-32,None),slice(-512,-32),slice(None,-512)]:
+        out.append(torch.as_tensor(covered[:,sl].any(1)))
+    result = torch.stack(out,1)
+    result[indexes==0] = 0.
     return result
 
 
-@torch.no_grad()
-def main(mode,out,root):
-    torch.set_num_threads(1)
-    torch.set_float32_matmul_precision('highest')
-    torch.cuda.set_per_process_memory_fraction(.19)
-    out.mkdir(exist_ok=True,parents=True)
-    lm,panel,views,cfg=sources(root)
-    setup=out/'setup.json'
-    if mode=='preflight':
-        from test_recsa_vote import tests
-        tests()
-        cfg['pilot']=pilot(lm,panel)
-        for tag,f in views.items():
-            check=read(lm,panel[tag][128:160],f['hits'][:32,:,0])
-            for k in ['Tree','Tree_target','Tree_norm']:
-                eq(check[k],f[k][:32])
-        cfg['observations']=observations(SPEC,dict(archives=(0,3),reader=(0,96),
-                                                  selection=(0,20),thresholds=(0,10)))
-        write(setup,cfg)
-        print('F560 passed all reader and vote checks',cfg['pilot'])
-        return
-    info=load(setup)
-    assert all(info[k]==v for k,v in cfg.items()) and all(r['value']==0 for r in info['observations'])
-    verify=mode=='verify'
-    raw={}
-    for tag in VIEWS:
-        f=views[tag]
-        r=dict(Local512=f['Local512'])
-        for name in ARMS:
-            addr,steps=vote(f['hits'],name)
-            r[name+'_address']=addr
-            r[name+'_steps']=np.array(steps)
-            opened=f if name=='First' else read(lm,panel[tag][128:],addr)
-            for suffix in ('_target','_norm','_sequence'):
-                r[name+suffix]=opened['Tree'+suffix]
-            r[name]=issue(f['Local'],f['Local96'],opened['Tree'])
-            print(tag,name,r[name].mean(),flush=True)
-        raw[tag]=r
-    stats=score(raw,panel['source'][128:])
-    stats.update(files={tag:save(out/(tag+'.npz'),r,verify) for tag,r in raw.items()},
-                 setup=digest(setup))
-    print(stats['decision'],stats['ci']['Trail'])
-    if verify:
-        assert stats==load(out/'scores.json')
-    write(out/('verified.json' if verify else 'scores.json'),stats)
+def distributions(raw,w,flag):
+    a,b = torch.as_tensor(raw).view(torch.bfloat16).double().softmax(-1)
+    common,broad = explain(a,b,torch.tensor(w),flag)
+    return common,a,b,broad
 
 
-if __name__=='__main__':
-    assert __debug__ and sys.argv[1] in ('preflight','run','verify')
-    main(sys.argv[1],*map(Path,sys.argv[2:4]))
+def features(raw,w,inputs,lex,prior):
+    recent,copy,present = inputs
+    np.testing.assert_array_equal(recent[:,-32:],copy[:,-32:])
+    np.testing.assert_array_equal(recent[:,:-81],copy[:,:-81])
+    z = np.where(present,lex[copy[:,CENTER]],0)
+    assert (z[present]>0).all() and np.array_equal(lex[z],z)
+    x = []
+    for i in range(0,len(w),128):
+        sl = slice(i,i+128)
+        common,a,b,_ = distributions(raw[:,sl],w[sl],torch.tensor(lex>0))
+        np.testing.assert_allclose(common.numpy(),prior[sl],atol=1.e-10)
+        x.append(extract(a,b,z[sl],recent[sl],lex))
+    return torch.cat((torch.from_numpy(prior),torch.cat(x)),1),z
+
+
+def endpoints(raw,w,y,z,lex):
+    logs = []
+    flag = torch.tensor(lex>0)
+    for i in range(0,len(w),128):
+        sl = slice(i,i+128)
+        _,a,b,c = distributions(raw[:,sl],w[sl],flag)
+        ids = torch.as_tensor(y[sl].astype('i8'))
+        ix = torch.arange(len(ids))
+        assert flag[ids].all()
+        mass = a[:,flag].sum(1)
+        pick = ids==torch.tensor(z[sl])
+        logs.append(torch.stack((a[ix,ids],c[ix,ids],pick*mass),1))
+    return torch.cat(logs)
+
+
+def select(x,arm):
+    assert arm in MODES
+    return x if arm in RICH else x[:,:16].contiguous()
+
+
+def learn(arm,x,z,p,steps):
+    x = select(x,arm)
+    mean,sd = standard(x)
+    data = (x-mean)/sd
+    g = initial(x.size(1))
+    active = torch.from_numpy(z>0).double()
+    with torch.no_grad():
+        torch.testing.assert_close(g(data),initial(16)(data[:,:16].contiguous()),rtol=0,atol=1.e-12)
+    opt = torch.optim.AdamW(g.parameters(),lr=.01,weight_decay=.01)
+    history = []
+    candidate = p[:,2 if arm in POINT else 1]
+    for _ in range(steps):
+        opt.zero_grad(set_to_none=True)
+        u = .9*g(data)[:,0].sigmoid()*active
+        cost = -((1-u)*p[:,0]+u*candidate).log().view(3,-1).mean(1)
+        loss = torch.dot(cost,x.new_tensor([.1,.45,.45]))
+        loss.backward()
+        opt.step()
+        history.append(torch.cat((cost.detach(),loss.detach()[None])))
+    trace = torch.stack(history).numpy()
+    assert np.isfinite(trace).all() and trace[-1,-1]<trace[0,-1]
+    return (g.requires_grad_(False),mean,sd),trace
+
+
+def nominate(a,flag,z):
+    candidate = a.clone()
+    candidate[:,flag] = 0.
+    mask = z>0
+    candidate[mask,z[mask]] = a[mask][:,flag].sum(1)
+    candidate[~mask] = a[~mask]
+    return candidate
+
+
+def blend(a,c,flag,u):
+    assert u.min()>=0 and u.max()<=.9
+    p = torch.where(flag,(1.-u[:,None])*a+u[:,None]*c,a)
+    assert (p.sum(1)-1).abs().max()<1.e-11
+    assert (p>=a*(.1-1.e-12)).all()
+    return p
+
+
+def forecast(raw,w,y,x,z,models,lex,paired):
+    flag = torch.as_tensor(lex>0)
+    result = dict(features=x.numpy(),choice=z)
+    permission = {}
+    for arm,(g,mean,sd) in models.items():
+        pred = (.9*g((select(x,arm)-mean)/sd)[:,0].sigmoid()).numpy()
+        permission[arm] = np.where(z>0,pred,0.)
+        permission[arm+'Shift'] = np.where(z>0,np.roll(pred,len(z)//2),0.)
+    outcomes = []
+    for i in range(0,len(x),128):
+        sl = slice(i,i+128)
+        _,a,_,c = distributions(raw[:,sl],w[sl],flag)
+        ids = torch.tensor(z[sl].astype('i8'))
+        single = nominate(a,flag,ids)
+        t = torch.tensor(y[sl].astype('i8'))
+        foil = t.reshape(-1,2).flip(1).flatten() if paired else t
+        rows = []
+        for code,u in permission.items():
+            q = single if code.removesuffix('Shift') in POINT else c
+            p = blend(a,q,flag,torch.from_numpy(u[sl]))
+            truth = p.gather(1,t[:,None])[:,0]
+            ahead = truth>p.gather(1,foil[:,None])[:,0]
+            rows.append(torch.stack((-truth.log2(),order(p,t),ahead),1))
+        outcomes.append(torch.stack(rows).numpy())
+    result.update(zip(permission,np.concatenate(outcomes,1),strict=True))
+    result.update({'permit'+k:v for k,v in permission.items()})
+    return result
+
+
+def controls():
+    a = torch.tensor([[.1,.7,.2],[.9,.05,.05]],dtype=torch.double)
+    z = torch.tensor([2,0])
+    flag = torch.tensor([False,True,True])
+    vote = nominate(a,flag,z)
+    torch.testing.assert_close(vote,torch.tensor([[.1,0.,.9],[.9,.05,.05]],dtype=torch.double))
+    for value in [0.,.1,.9]:
+        p = blend(a,vote,flag,a.new_tensor([value,0.]))
+        assert torch.equal(p[1],a[1]) and p[0,0]==.1
+        assert abs(p[0,2]-(.2+.7*value))<1.e-15

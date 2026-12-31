@@ -13,7 +13,7 @@ INPUTS = "$(OUT)" "$(DATA)" "$(CACHE)"
 test:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/test_recsa_vote.py
 preflight run verify:
-	timeout 6900 $(PYTHON) -Bu ../dev/recsa_vote.py $@ $(INPUTS)
+	timeout 6900 $(PYTHON) -Bu ../dev/recsa_neighborhood.py $@ $(INPUTS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	CUDA_VISIBLE_DEVICES="" $(PYTHON) -B ../dev/audit560.py $(INPUTS)
