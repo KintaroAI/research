@@ -1,0 +1,77 @@
+{
+  "id": "memory-width",
+  "plan": "llm-fundamentals/tasks/00588-memory-width.md",
+  "plan_sha256": "120421851d9e39e65cf011fb409c6427a649a0e26e1c85dddcb0fb16c9a165aa",
+  "setup": "Frozen paired596 and Qwen. F599 labels and seed controls. Deranged 2, 3, 4 and 8 clause inputs.",
+  "claim": "Does a change of initial sign recover a reusable composition beyond the binary task?",
+  "input": [
+    {
+      "group": "literal",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 2176,
+      "reason": "Check all perfect compact prompts and unambiguous reference labels."
+    },
+    {
+      "group": "roles",
+      "metric": "familiar",
+      "op": ">=",
+      "limit": 0.98,
+      "min_count": 4,
+      "reason": "Require 98 percent of the requested roles to survive familiar encoding even at the worst width."
+    },
+    {
+      "group": "roles",
+      "metric": "new",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 4,
+      "reason": "Require at least 90 percent on unseen words in the worst cell."
+    }
+  ],
+  "control": [
+    {
+      "group": "reference",
+      "metric": "accuracy",
+      "op": "==",
+      "limit": 1.0,
+      "min_count": 2176,
+      "reason": "Require the reference calculation to work on all assignments and question positions."
+    },
+    {
+      "group": "position",
+      "metric": "accuracy",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 2176,
+      "reason": "Derangements must defeat every perfect-slot positional read."
+    },
+    {
+      "group": "names",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 8,
+      "reason": "Check minimum continuous name recovery in each width and vocabulary."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "replay",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 4096,
+      "reason": "Reproduce F599 decisions and the original fitted weights on identical teacher outputs."
+    },
+    {
+      "group": "fixture",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Check tied scores, owner substitution, stale records and binary identity."
+    }
+  ]
+}
