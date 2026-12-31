@@ -29,23 +29,6 @@
     ]
   },
   {
-    "id": "subword-envelope",
-    "track": "integration",
-    "title": "A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions.",
-    "hypothesis": "Test 28 hard signs and 14 literal IDs against a matched literal suffix, keywords and Huffman, scoring from serialized bytes.",
-    "test": "Compare a 28-bit hard message and 14 literals against 16 literal IDs, keyword controls, continuous messages and a 28-byte Huffman suffix.",
-    "prerequisite": "Reproduce literal forecasts from disk and verify hard-only messages and donor controls.",
-    "stop": "Beat 16 raw IDs and keyword controls at the same 28 bytes and 16 positions.",
-    "cost": "Six 6144-step adapter fits, serialization tests and independent CPU audit.",
-    "evidence": [
-      "F453",
-      "F449",
-      "F440",
-      "F282",
-      "F287"
-    ]
-  },
-  {
     "id": "recsa-address",
     "track": "integration",
     "title": "Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?",

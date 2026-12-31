@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00462 · With a .04-bit maximum risk, 4K interrupted names gained 2.067 bits and 144 top-ten hits, but stayed at 40/768 first choices. Cost .000325 bits on ordinary words. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00463 · At 28 bytes and 16 positions, another Transformer benefited from 28 learned signs about 48 older IDs. The same byte budget could send more literal positions with Huffman and improve further. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -708,6 +708,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F458](00458-recsa-latency/README.md) Time 64 individual cache appends including carries and logits. Separate fixed CUDA graph replay, ordinary dispatch and initial prompt processing.
 
 [F462](00462-recsa-limit/README.md) Limit the blend weight to one minus two to the negative allowed loss in bits. Check exact vocabulary rank and unconditional loss separately from two-way wins.
+
+[F463](00463-subword-envelope/README.md) Pack 28 learned signs and 14 literal IDs into 28 bytes. Feed the actual serialized fields to the independent model and compare direct literals, keywords, displacement and variable-length suffixes.
 
 ## Build & Test Commands
 

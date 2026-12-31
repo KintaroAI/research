@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 466 experiments listed. [F00462](00462-recsa-limit/README.md). With a .04-bit maximum risk, 4K interrupted names gained 2.067 bits and 144 top-ten hits, but stayed at 40/768 first choices. Cost .000325 bits on ordinary words.
+**State (2026-12-30)** · 466 experiments listed. [F00463](00463-subword-envelope/README.md). At 28 bytes and 16 positions, another Transformer benefited from 28 learned signs about 48 older IDs. The same byte budget could send more literal positions with Huffman and improve further.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -637,7 +637,7 @@ pip install torch numpy
 | [00460-subword-pageclose](./00460-subword-pageclose/) | Planned | Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work? |
 | [00461-recsa-address](./00461-recsa-address/) | Planned | Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language? |
 | [00462-recsa-limit](./00462-recsa-limit/) | Primary and top choice missed | A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language. |
-| [00463-subword-envelope](./00463-subword-envelope/) | Planned | A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions. |
+| [00463-subword-envelope](./00463-subword-envelope/) | 28-byte packet passed | JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes. |
 | [00464-recsa-compact](./00464-recsa-compact/) | Planned | Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes? |
 | [00465-recsa-permit](./00465-recsa-permit/) | Planned | Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard? |
 

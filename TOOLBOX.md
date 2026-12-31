@@ -2648,7 +2648,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F463] will test 28 hard signs and 14 literal IDs against a matched literal suffix, keywords and Huffman, scoring from serialized bytes.
+[F463] learned 28 signs for 48 older subwords and appended 14 recent literals. At 28 bytes and 16 positions a second model saved .06114 and .08023 bits over 16 literals, and .03780 and .03547 over learning on native means. Huffman at 28 bytes saved .16072 and .16785 more with about 25 positions. Count extra weights too.
 
 [F453] found Joint Blend saved .2841 and .3690 bits when reading four over matched additional training on one. Reading a single cost .0770 and .0711 extra. All twelve longer schedules passed with three older messages then 16 recent literals. MeanB Four saved .0886 and .0790 over 22 literal IDs.
 

@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F465](llm-fundamentals/00465-recsa-permit/README.md) · Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F462](llm-fundamentals/00462-recsa-limit/README.md) · A .04-bit cap raised interrupted 4K name probability about fourfold and top-ten accuracy from 216 to 360 of 768. First choices stayed at 40. No fixed cap kept both recall and ordinary language.
+[F463](llm-fundamentals/00463-subword-envelope/README.md) · JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes.
 
-Look for causal evidence that justifies a larger correction only on a subset of histories. Track the mixed-training and address-supervision studies.
+Check whether fixed 28-bit messages generalize to longer gaps and fresh stories. Continue distinguishing reader positions, packet size and model cost.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F460](llm-fundamentals/00460-subword-pageclose/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F463](llm-fundamentals/00463-subword-envelope/README.md)
-[F464](llm-fundamentals/00464-recsa-compact/README.md)
+[F460](llm-fundamentals/00460-subword-pageclose/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F464](llm-fundamentals/00464-recsa-compact/README.md)
+[F465](llm-fundamentals/00465-recsa-permit/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
