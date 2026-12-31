@@ -43,3 +43,11 @@ sample lengths and all aggregate counts before decoding the two
 strings. A change after a few words can redirect a whole story.
 Only the text and measurements are embedded in the guide. The
 complete logits remain in the numbered data archive.
+
+When F481 is included, the archive explorer verifies the same counts
+in F479 and F481 before plotting the four bank sizes. Click a row
+to inspect retained, lost and added hits as well as address storage.
+The confidence controls use the six F483 policies on the F476
+questions. The missing and present columns share identical questions.
+The browser displays a replay of frozen results. Changing a control
+does not start a model or search over new passages.

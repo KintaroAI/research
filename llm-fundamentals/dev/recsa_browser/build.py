@@ -56,8 +56,8 @@ def index(data,numbers):
         require(match is not None,f'No decision for F{n}')
         name = md.parent.name[6:]
         theme = ('Reader' if name.startswith('recsa-') else
-                 'Communication' if n in (418,424,428,434,440,449,453) else
-                 'Changing writers' if n in (417,419,422,425,442,457) else 'Passage search')
+                 'Communication' if n in (418,424,428,434,440,449,453,463,466,469,477,484,487) else
+                 'Changing writers' if n in (417,419,422,425,430,436,437,442,457,471,474,476,479,481,482,483,486,488) else 'Passage search')
         yield dict(id=f'F{n}',theme=theme,title=md.read_text().splitlines()[0].lstrip('# ').split(' · ')[-1],
                    tag=tag,revision=rev,sha256=digest,status=match[1],finding=match[2],summary=findings[n],
                    report=render(md.read_text(),md.parent,rev,published),
@@ -188,6 +188,15 @@ def stories(data,cache,done):
                 for case in labels[:5]:
                     save(n,key,case,record[case+'_scores'],info[arm][case],
                          record.get(case+'_hit'),info[arm]['opened'].get(case))
+    if 480 in done or 485 in done:
+        for n,arms in [(480,[('Local first','LocalFirstLong'),('Tree first','TreeFirstLong'),('All local','LocalLong')]),
+                       (485,[('Train one head','LearnedAddress'),('Shift one head','LearnedOffset')])]:
+            if n in done:
+                for key,arm in arms:
+                    record,info = archive(data,n,arm,arm)
+                    for case in labels[:5]:
+                        save(n,key,case,record[case+'_scores'],info[arm][case],
+                             record.get(case+'_hit'),info[arm]['opened'].get(case))
     if 448 in done:
         record,info = archive(data,448)
         for case in labels[1:5]:
@@ -231,12 +240,54 @@ def generation(data,done):
             result[n] = windows
     return result
 
+def addresses(data,numbers):
+    if 481 not in numbers:
+        return []
+    pairs = read(folder(data,481)/'verified.json')['sizes']
+    singles = read(folder(data,479)/'verified.json')['sizes']
+    result = []
+    for length in sorted(pairs,key=int):
+        size = int(length)
+        folder_result = pairs[length]
+        methods = {}
+        for method in ('Full','Rescore32','Rescore128','Pair','Hybrid'):
+            info = folder_result['rows'][method]
+            source = info['present']
+            if method in singles[length]['rows']:
+                old = singles[length]['rows'][method]
+                require(info['hits']==old['top8'] and info['retained']==old['retained'],'Hit mismatch')
+            require(info['hits']==info['retained']+info['added'],'Promotion mismatch')
+            require(info['lost']+info['retained']==folder_result['rows']['Full']['hits'],'Drop mismatch')
+            storage = dict(Pair='pair',Hybrid='hybrid').get(method,'singleton')
+            bank = np.mean([v[storage] for v in folder_result['space']])
+            methods[method] = dict(hits=info['hits'],missed=info['lost'],added=info['added'],
+                                   kept=info['retained'],first=info['first'],exact=source['exact'],
+                                   visits=source['visits'],tags=source['tags'],space=bank,
+                                   probes=source.get('probes'))
+        result.append(dict(records=size,cap=32*(size-1).bit_length(),methods=methods))
+    return result
+
+
+def permissions(data,numbers):
+    if 483 not in numbers:
+        return {}
+    rows = read(folder(data,483)/'verified.json')['rows']
+    result = {}
+    for k in ['Soft','Silent','Recalibrated','Selective','Hard','Reversed']:
+        a,m = [rows[p+k] for p in ('Present','Missing')]
+        require(a['n']==m['n']==3072 and m['high']==m['wrong']['n'],'False permission counts')
+        result[k] = dict(gain=a['gain'],mistakes=m['high'],harmed=m['harmed'],
+                         worst=m['worst'],positions=m['positions'],missing=m['gain'])
+    return result
+
+
 def build(data,cache,destination,numbers):
     require({423,429,431,435,438,441,444,445}<=set(numbers),'Missing core studies')
     reports = list(index(data,numbers))
     timing = rates(data)
     prompts,results = stories(data,cache,numbers)
-    payload = dict(reports=reports,timing=timing,steps=steps(data,numbers),prompts=prompts,results=results,samples=generation(data,numbers))
+    payload = dict(reports=reports,indexes=addresses(data,numbers),licenses=permissions(data,numbers),
+                   timing=timing,steps=steps(data,numbers),prompts=prompts,results=results,samples=generation(data,numbers))
     page = (HERE/'template.html').read_text()
     for k,part in [('CSS','style.css'),('NOTES','notes.html'),('JS','app.js')]:
         page = page.replace('__'+k+'__',(HERE/part).read_text())

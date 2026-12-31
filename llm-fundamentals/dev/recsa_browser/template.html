@@ -90,6 +90,30 @@
 <p>A tree can lose a fact when the writer first stores it, when the reader tries to find it, or when the reader interprets it. The three comparisons below separate those failures.</p></div></div>
 <div class="findings" id="notes">__NOTES__</div>
 </section>
+<section id="lookup" hidden>
+<div class="head"><div class="num">03b</div><div><h2>Searching a larger archive</h2>
+<p>Keep 1,536 questions fixed and add passages to each of two banks. Each record has eight rare subwords as its address. How often does the correct record reach the shortlist of eight?</p></div></div>
+<div class="flat filters"><label>Passages per bank<select id="volume"></select></label>
+<span id="cap" class="meta"></span></div>
+<div class="grid chart">
+<figure><figcaption>Correct shortlists out of 1,536</figcaption>
+<div id="ranks" class="ranks" aria-label="Select a search method"></div>
+<p class="meta">Each row uses the same scale. Green counts hits kept from exhaustive lookup. Orange counts new hits when competing passages drop out.</p></figure>
+<article class="stats"><h3 id="indexname"></h3><p class="meta" id="rule"></p>
+<div id="indexscore" aria-live="polite"></div></article></div>
+<p class="note">At small sizes even one word in common can identify the passage. At the largest size, the more expensive pair index retained every hit from exhaustive search. Most questions still missed their source. Visits and reads are operation counts. The index size excludes the stored passage and shared tables. <a href="#F479">F479</a> · <a href="#F481">F481</a></p>
+</section>
+<section id="trust" hidden>
+<div class="head"><div class="num">03c</div><div><h2>When should the reader say no?</h2>
+<p>Give each of 3,072 new questions to a bank with its source and another without it. Compare how the same forecasts perform when we change the confidence needed to trust a memory.</p></div></div>
+<div class="flat filters"><label>Rule<select id="permission"></select></label><span class="meta" id="condition"></span></div>
+<div class="grid" id="permissionviews">
+<article><h3>With the source</h3><p id="gains" class="big"></p>
+<div id="retained"></div></article>
+<article><h3>Without the source</h3><p id="losses" class="big"></p>
+<div id="penalty"></div></article></div>
+<p class="meta">A positive gain means fewer bits per wordpiece compared with using the recent context alone. A harmed question costs more over the 32-wordpiece continuation. The target was to retain at least 90% of the original gain while harming at most 3% when the source was absent. <a href="#F476">F476</a> · <a href="#F483">F483</a></p>
+</section>
 <section id="reports">
 <div class="head"><div class="num">04</div><div><h2>Experiment records</h2>
 <p>Each report includes its decision, controls and limitations. Open the registered plan to see what counted as a pass. These experiments often reuse open development stories. The closed exam stayed sealed.</p></div></div>

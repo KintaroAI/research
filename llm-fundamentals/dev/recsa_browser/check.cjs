@@ -57,6 +57,25 @@ if(await p.locator('#continuations').isVisible()) {
  assert.match(await p.textContent('#firstchange'),/subword 24 of 2,048/);
  await check();
 }
+if(await p.locator('#lookup').isVisible()){
+ assert.equal(await p.locator('#ranks button').count(),5);
+ assert((await p.textContent('#indexscore')).includes('221 / 221'));
+ await p.locator('#lookup').evaluate(e=>e.scrollIntoView());
+ if(images) await p.screenshot({path:path.join(images,'index'+width+'.png')});
+ await p.selectOption('#volume','1024');
+ assert((await p.textContent('#indexscore')).includes('417 / 1'));
+ for(const k of [0,1,2,3,4]){
+  await p.locator('#ranks button').nth(k).click();
+  await check();
+ }
+}
+if(await p.locator('#trust').isVisible()){
+ assert.equal(await p.textContent('#losses'),'25 harmed');
+ assert.equal(await p.textContent('#gains'),'89.39% kept');
+ await p.selectOption('#permission','Soft');
+ assert.equal(await p.textContent('#losses'),'2,654 harmed');
+ await check();
+}
 await p.fill('#keyword','zzzzzz');assert(await p.locator('#paper').isHidden());
 await p.fill('#keyword','F417');assert(await p.locator('#paper').isVisible());
 await p.fill('#keyword','');

@@ -136,3 +136,15 @@ footer{padding:25px 0;border-top:1px solid var(--soft);font-size:.8rem;color:var
 #outputs[hidden]{display:none}
 .excerpt mark{background:var(--sun);padding:0 .1rem}
 @media(max-width:720px){#outputs{grid-template-columns:minmax(0,1fr)}}
+.ranks{margin:1rem 0}
+button.hrow{display:grid;grid-template-columns:auto auto;gap:7px 0;width:100%;padding:10px 12px;text-align:left;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;letter-spacing:normal;font:500 1rem/1.4 system-ui}
+button.hrow[aria-pressed=true]{background:var(--sheet);border-color:var(--blue);color:var(--blue)}
+button.hrow:hover{border-color:var(--quiet)}
+.hrow strong{text-align:right;font-family:var(--mono)}
+.track{grid-column:1/-1;display:flex;height:8px;background:var(--soft);border-radius:2px;overflow:hidden}
+.track .kept{background:var(--blue)}
+.track .added{background:var(--rust)}
+#permissionviews{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-bottom:20px}
+#condition{max-width:54ch;align-self:center}
+#lookup figure{min-width:0}
+@media(max-width:780px){#permissionviews{grid-template-columns:1fr}.hrow .track{height:6px}#trust .big{font-size:2rem}}

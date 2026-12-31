@@ -297,3 +297,80 @@ if (D.samples && Object.keys(D.samples).length) {
     chooseCapacity();
     el('continuations').hidden=false;
 }
+
+if (D.indexes.length) {
+    el('lookup').hidden=false;
+    const labels={
+        Full:['Exhaustive','Visit every matching list. The shortlist contains the eight highest scores.'],
+        Rescore32:['Single words','Read shorter lists first. Compare every reached record with the complete query.'],
+        Rescore128:['Single words · 4× cap','Hold the single-word ranking fixed and spend four times the visit budget.'],
+        Pair:['Word pairs','Index two words together. Read the rarest pairs first, then rescore the records.'],
+        Hybrid:['Pairs + singles','Spend up to three quarters of the budget on pairs and use single words for the fallback.']
+    };
+    let active='Pair';
+    for(const row of D.indexes) el('volume').add(new Option(fmt(row.records),row.records));
+    el('volume').value=D.indexes.at(-1).records;
+    function lookup() {
+        const selected=D.indexes.find(r=>r.records===+el('volume').value);
+        el('cap').textContent='Base limit of '+fmt(selected.cap)+' list entries per question.';
+        const box=el('ranks');
+        const buttons=[];
+        for(const [name,[label]] of Object.entries(labels)){
+            const v=selected.methods[name];
+            const b=make('button',null,'hrow'), path=make('span',null,'track');
+            b.setAttribute('aria-pressed',String(name===active));
+            for (const k of ['kept','added']) {
+                const part=make('span',null,k);
+                part.style.width=v[k]/1536*100+'%';
+                path.append(part);
+            }
+            b.append(make('span',label),make('strong',fmt(v.hits)),path);
+            b.onclick=()=>{active=name;lookup();box.children[buttons.indexOf(b)].focus({preventScroll:true})};
+            buttons.push(b);
+        }
+        box.replaceChildren(...buttons);
+        const r=selected.methods[active];
+        el('indexname').textContent=labels[active][0];
+        el('rule').textContent=labels[active][1];
+        el('indexscore').replaceChildren(
+            line('First choice correct',fmt(r.first)),
+            line('Exhaustive hits kept',fmt(r.kept)+' / '+fmt(selected.methods.Full.hits)),
+            line('Lost / added',fmt(r.missed)+' / '+fmt(r.added)),
+            line('Identical shortlists',fmt(r.exact)+' / 1,536'),
+            line('List visits per question',r.visits.toFixed(1)),
+            line('Extra tag reads',r.tags.toFixed(1)),
+            ...(r.probes ? [line('Probes including dictionary',fmt(Math.round(r.probes)))] : []),
+            line('Index per bank',(r.space/(2**20)).toFixed(2)+' MiB'));
+    }
+    el('volume').onchange=lookup;
+    lookup();
+}
+if (Object.keys(D.licenses).length) {
+    el('trust').hidden=false;
+    const modes={
+        Soft:['Original','Trust the passage at 75% or 6.25% and update after each wordpiece.'],
+        Silent:['Skip weak passages','Set the lower weight to zero.'],
+        Recalibrated:['Raise the cutoff','Require more evidence for 75%. Keep the lower weight.'],
+        Selective:['Raise cutoff and skip','Require more evidence and skip the passage on refusal.'],
+        Hard:['Pick one forecast','Use only the passing view. Fall back to recent words otherwise.'],
+        Reversed:['Displaced decisions','Move each decision by half a bank. Keep the same number of approvals.']
+    };
+    for (const [k,[v]] of Object.entries(modes)) el('permission').add(new Option(v,k));
+    el('permission').value='Selective';
+    function adjust() {
+        const name=el('permission').value,r=D.licenses[name];
+        el('condition').textContent=modes[name][1];
+        el('gains').textContent=(100*r.gain/D.licenses.Soft.gain).toFixed(2)+'% kept';
+        el('losses').textContent=fmt(r.harmed)+' harmed';
+        el('retained').replaceChildren(
+            line('Bits saved per wordpiece',r.gain.toFixed(5)),
+            line('Original saving',D.licenses.Soft.gain.toFixed(5)));
+        el('penalty').replaceChildren(
+            line('High confidence in a wrong record',fmt(r.mistakes)),
+            line('Bits saved per wordpiece',r.missing.toFixed(5)),
+            line('Worst loss per question',r.worst.toFixed(2)+' bits'),
+            line('Scored positions',fmt(r.positions)));
+    }
+    el('permission').onchange=adjust;
+    adjust();
+}
