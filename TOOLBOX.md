@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F508] will freeze Search16 and compare to a time-only opening rule at the same budget on 384 other identities, plus a narrow baseline.
 
-[F506] will charge every older scale the mass of one block. Repeat against matched caps at two local widths and require the same answers.
+[F506] saved .11033 bits at 16K with 512 previous exact positions. Age4 met the preservation rule with 77/78 original dense answers.
 
 [F505] kept at most 16 groups per scale plus the two exact local blocks. Limiting the old weight to 3840 words cut loss by 1.90297 bits at 16K.
 

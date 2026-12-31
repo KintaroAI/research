@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F504](llm-fundamentals/00504-recsa-nearest/README.md) · Search16 kept 73 of 78 dense wins and passed the .02-bit and .005-error guards at 4K. Padded scores grew from 192 to 320. Forced recent reservations missed at both widths.
+[F506](llm-fundamentals/00506-recsa-aging/README.md) · Giving every occupied scale a fixed weight helped at both exact widths. Age4 preserved 77/78 original answers. Local4 alone solved one more story and both missed all interrupted pairs.
 
-F508 checks whether the new width generalizes. F509 and F510 test whether the old history actually influences useful answers.
+F509 compares unrelated histories. F510 checks whether old words can help at a supplied address. F508 tests wider search at 4K.
 
 Open work in `/tmp/recsa-1230`
 
-[F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F508](llm-fundamentals/00508-recsa-width/README.md)
-[F509](llm-fundamentals/00509-recsa-donor/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md)
+[F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F508](llm-fundamentals/00508-recsa-width/README.md) · [F509](llm-fundamentals/00509-recsa-donor/README.md)
+[F510](llm-fundamentals/00510-recsa-reopen/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

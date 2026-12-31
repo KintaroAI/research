@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00504 · Opening 16 groups covered 73/78 original dense wins and cost .01115 added bits. Reserving four recent slots at width eight hurt. Neither reservation helped. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00506 · At 16K a fixed weight per scale saved .09602 and .11033 bits at the two widths. Age4 preserved 77/78 dense answers. Local4 won 84 pairs to its 83. Neither solved any interrupted pair. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -804,6 +804,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F485](00485-recsa-onehead/README.md) Isolate one head by masking all gradient rows outside its query and key maps. Audit both optimizer moments and test the choices after training.
 
 [F504](00504-recsa-nearest/README.md) Compare a reservation with the same number of openings chosen by score. Record valid and padded work as well as the intersection of retained answers.
+
+[F506](00506-recsa-aging/README.md) Hold virtual positions and stored averages fixed. Compare counting original tokens with giving each occupied scale one block of total weight.
 
 ## Build & Test Commands
 

@@ -213,3 +213,5 @@ includes stable IDs with trainable embeddings.
 * [F485](llm-fundamentals/00485-recsa-onehead/README.md) · Changing 0.4844% of the Transformer taught a head to find 165 of 256 earlier mentions. Interrupted wins rose to 27 versus 12 displaced. Intact wins fell from 69 to 31.
 
 * [F504](llm-fundamentals/00504-recsa-nearest/README.md) · Search16 kept 73 of 78 dense wins and passed the .02-bit and .005-error guards at 4K. Padded scores grew from 192 to 320. Forced recent reservations missed at both widths.
+
+* [F506](llm-fundamentals/00506-recsa-aging/README.md) · Giving every occupied scale a fixed weight helped at both exact widths. Age4 preserved 77/78 original answers. Local4 alone solved one more story and both missed all interrupted pairs.

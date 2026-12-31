@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 511 experiments listed. [F00504](00504-recsa-nearest/README.md). Opening 16 groups covered 73/78 original dense wins and cost .01115 added bits. Reserving four recent slots at width eight hurt. Neither reservation helped.
+**State (2026-12-30)** · 511 experiments listed. [F00506](00506-recsa-aging/README.md). At 16K a fixed weight per scale saved .09602 and .11033 bits at the two widths. Age4 preserved 77/78 dense answers. Local4 won 84 pairs to its 83. Neither solved any interrupted pair.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -680,7 +680,7 @@ pip install torch numpy
 | [00503-recsa-position](./00503-recsa-position/) | Three rotary adjustments missed | The 16K dense deficit remained after three rotary adjustments. Graded recovered 7.30% of the ordinary excess. Bands solved eight intact pairs against 17 unscaled and 78 at 4K. |
 | [00504-recsa-nearest](./00504-recsa-nearest/) | Wider replacement passed, forced priority missed | Search16 kept 73 of 78 dense wins and passed the .02-bit and .005-error guards at 4K. Padded scores grew from 192 to 320. Forced recent reservations missed at both widths. |
 | [00505-recsa-frontier](./00505-recsa-frontier/) | Bounding old weights helped but Local still led | At 16K a chronological frontier with 16 keys per active scale cost 4.25257 bits. Capping old mass and age cut this to 2.22352. Local alone cost 2.14304 and answered nine more pairs. |
-| [00506-recsa-aging](./00506-recsa-aging/) | Planned | Does charging a fixed mass per old scale help protect the nearest words and original name decisions? |
+| [00506-recsa-aging](./00506-recsa-aging/) | Give each occupied scale the weight of one block | Giving every occupied scale a fixed weight helped at both exact widths. Age4 preserved 77/78 original answers. Local4 alone solved one more story and both missed all interrupted pairs. |
 | [00507-subword-edgecount](./00507-subword-edgecount/) | Planned | A count-aware parent trained on Right passes the original Right utility test on all four open panels. |
 | [00508-recsa-width](./00508-recsa-width/) | Planned | Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget? |
 | [00509-recsa-donor](./00509-recsa-donor/) | Planned | Does the gain from logarithmically many old summaries require information from the actual past? |
