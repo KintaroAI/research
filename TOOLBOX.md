@@ -2768,6 +2768,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F542] will Freeze F537 and use only previous unlabelled scores to decide which candidate pairs to price on independent streams.
+
 [F537] used cheap candidate evidence to decide when to run the reader. It kept 90.01% of F531 savings and saved 26.58% of time while reducing missing harms from 1,451 to 561. Prompt-only selection resembled random calls. RareKeys admitted 96.8% at the same threshold.
 
 [F531] replayed growing banks with a frozen reader. Learned passage weights beat Soft by .002242 balanced bits at 1.41% extra time. Sharing matching prefix computations cut total time by 14.12%. A more aggressive pass changed 29 of 3,840 decisions.
@@ -4980,7 +4982,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1185 numbered reports**. The 640 recent records include replications,
+As of 2026-12-30 the toolbox links all **1186 numbered reports**. The 641 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4988,7 +4990,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 542 | [F22]–[F541] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 543 | [F22]–[F542] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5696,6 +5698,7 @@ Run `./research check` after editing.
 [F539]: llm-fundamentals/00539-recsa-visible/README.md
 [F540]: llm-fundamentals/00540-recsa-canopy/README.md
 [F541]: llm-fundamentals/00541-recsa-floor/README.md
+[F542]: llm-fundamentals/00542-recsa-calibration/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

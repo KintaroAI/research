@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F542](llm-fundamentals/00542-recsa-calibration/README.md) · Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F534](llm-fundamentals/00534-recsa-words/README.md) · The adapted locator found 127/384 earlier groups versus 75 before adaptation. Correct next words rose from 40 to 65. Random competitors found 122 groups.
 

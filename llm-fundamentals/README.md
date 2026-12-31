@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 542 experiments listed. [F00534](00534-recsa-words/README.md). On unseen locator targets the retrained search found 127/384 earlier groups versus 75 for the name locator and 51 for TF-IDF. The frozen reader saved .810 bits [.584, 1.053] and raised first choices from 40 to 65. The matched random continuation found 122. Both missing-source means passed.
+**State (2026-12-30)** · 543 experiments listed. [F00534](00534-recsa-words/README.md). On unseen locator targets the retrained search found 127/384 earlier groups versus 75 for the name locator and 51 for TF-IDF. The frozen reader saved .810 bits [.584, 1.053] and raised first choices from 40 to 65. The matched random continuation found 122. Both missing-source means passed.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -716,6 +716,7 @@ pip install torch numpy
 | [00539-recsa-visible](./00539-recsa-visible/) | Planned | Can likelihood select a better address than cosine and a matched wrong question, including real reader gains? |
 | [00540-recsa-canopy](./00540-recsa-canopy/) | Planned | Can corrected parent vectors improve first hits on 49,152-record trees at a fixed search width? |
 | [00541-recsa-floor](./00541-recsa-floor/) | Planned | Can a floor of 2^(−.05) times each baseline probability keep half the useful retrieval gain and beat guaranteed scalar blends? |
+| [00542-recsa-calibration](./00542-recsa-calibration/) | Planned | Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

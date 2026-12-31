@@ -1,0 +1,77 @@
+{
+  "id": "recsa-calibration",
+  "plan": "llm-fundamentals/tasks/00530-recsa-calibration.md",
+  "plan_sha256": "8acd9c3391c9b96a1ed7575d8518422841fd366cc74f9b40ff4b956f5afb7f1e",
+  "setup": "Freeze F537. Compare fixed and past-only thresholds under different retrieval selectors on the same story streams.",
+  "claim": "Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Pin F537, F478 and their reader, writer, vocabulary and learned scores."
+    },
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Verify eligible fresh paired stories, independent pilots, canonical exclusions and no training-window overlaps."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify two shards in source order with histories isolated by reader, bank, score and stream."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify supplied-source savings above .02 bits per subword vs Recent and a smaller shuffled gain."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match F478 candidates and F537 RareKeys scores and calls with both banks checked."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Damage future scores, test cold start, independent resets, declines and the exact rolling window."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "costs",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify matched random controls, paired accounting, bootstrap grouping, cold and late position costs."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check fixed, previous panel and previous-only medians and verdict boundaries."
+    }
+  ]
+}

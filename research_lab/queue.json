@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-calibration",
+    "track": "integration",
+    "title": "Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains?",
+    "hypothesis": "Freeze F537 and use only previous unlabelled scores to decide which candidate pairs to price on independent streams.",
+    "test": "Freeze F537. Compare fixed and past-only thresholds under different retrieval selectors on the same story streams.",
+    "prerequisite": "Match F478 and F537, screen two additional shards, verify exact replay, chronological isolation and the supplied source.",
+    "stop": "Require half the RareKeys calls within five points, retention of 85% present and 80% balanced benefit, superiority to matched random calls and half the missing harms.",
+    "cost": "Read a frozen model on up to 3072 paired stories under each of two search rules. Audit early and late logical positions.",
+    "evidence": [
+      "F478",
+      "F524",
+      "F531",
+      "F537"
+    ]
+  },
+  {
     "id": "recsa-floor",
     "track": "integration",
     "title": "Can a floor of 2^(−.05) times each baseline probability keep half the useful retrieval gain and beat guaranteed scalar blends?",
