@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F512](llm-fundamentals/00512-recsa-relocate/README.md) · Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions?
+
 [F511](llm-fundamentals/00511-recsa-fixedage/README.md) · Can a fixed rotary distance preserve the effect of restoring the original time gap?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

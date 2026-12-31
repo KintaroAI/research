@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 512 experiments listed. [F00509](00509-recsa-donor/README.md). With four previous exact blocks, Age saved .002122 bits over Local and −.000249 against unrelated summaries on 43,008 other targets. The latter interval fell inside ±.002. One block gave .001692.
+**State (2026-12-30)** · 513 experiments listed. [F00509](00509-recsa-donor/README.md). With four previous exact blocks, Age saved .002122 bits over Local and −.000249 against unrelated summaries on 43,008 other targets. The latter interval fell inside ±.002. One block gave .001692.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -686,6 +686,7 @@ pip install torch numpy
 | [00509-recsa-donor](./00509-recsa-donor/) | Independent donor text matched the wide reader | Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor. |
 | [00510-recsa-reopen](./00510-recsa-reopen/) | Planned | Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences? |
 | [00511-recsa-fixedage](./00511-recsa-fixedage/) | Planned | Can a fixed rotary distance preserve the effect of restoring the original time gap? |
+| [00512-recsa-relocate](./00512-recsa-relocate/) | Planned | Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

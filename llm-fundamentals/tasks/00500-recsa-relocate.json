@@ -1,0 +1,61 @@
+{
+  "id": "recsa-relocate",
+  "plan": "llm-fundamentals/tasks/00500-recsa-relocate.md",
+  "plan_sha256": "40fcb6128f2da5705e340943b5054edb694fa332d68be5b7e5689cac393d5a40",
+  "setup": "Open one learned eight-ID group in F506 Age4, controlling for real position and search method.",
+  "claim": "Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Pin original archives and frozen model."
+    },
+    {
+      "metric": "errors",
+      "group": "address",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify proposals and locator views for both edits of each prompt."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "age",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Reproduce Age4 paired preferences and first choices across devices."
+    },
+    {
+      "metric": "errors",
+      "group": "attention",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Compare old and near slots, real and virtual positions and fallback."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Confirm future isolation and original complement under controlled edits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test identity, win and confidence gates."
+    }
+  ]
+}

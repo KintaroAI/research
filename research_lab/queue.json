@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-relocate",
+    "track": "integration",
+    "title": "Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions?",
+    "hypothesis": "Combine F444 learned addresses with fixed apparent age in Age4 at 16K. Test Gap gains against unchanged and real positions with intact safety.",
+    "test": "Open one learned eight-ID group in F506 Age4, controlling for real position and search method.",
+    "prerequisite": "Match source prompts, learned proposals, Age4 anchors, virtual positions and future isolation.",
+    "stop": "Ten additional Gap wins versus each control with positive lower bounds and 90% identical intact wins. No training.",
+    "cost": "Frozen shared GPU1 reader and CPU recount.",
+    "evidence": [
+      "F441",
+      "F444",
+      "F506",
+      "F510"
+    ]
+  },
+  {
     "id": "recsa-fixedage",
     "track": "integration",
     "title": "Can a fixed rotary distance preserve the effect of restoring the original time gap?",
