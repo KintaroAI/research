@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 587 experiments listed. [F00583](00583-recsa-paircost/README.md). Half took 131.63 ms for 128 trials, 1.17% longer than Sample and 30.99% less than Wide. It preserved the F571 gain. Packing saved 7.88 MB per bank but missed the 2% total speed target.
+**State (2026-12-31)** · 588 experiments listed. [F00583](00583-recsa-paircost/README.md). Half took 131.63 ms for 128 trials, 1.17% longer than Sample and 30.99% less than Wide. It preserved the F571 gain. Packing saved 7.88 MB per bank but missed the 2% total speed target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -761,6 +761,7 @@ pip install torch numpy
 | [00584-recsa-transfergate](./00584-recsa-transfergate/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
 | [00585-recsa-changeclock](./00585-recsa-changeclock/) | Planned | Does the frozen detector save total time on Intact and avoid regression on Interrupted? |
 | [00586-recsa-period](./00586-recsa-period/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
+| [00587-recsa-bucket](./00587-recsa-bucket/) | Planned | Can an eight-call token bucket retain 80% of Original net savings with one quarter of all permissions at every prefix? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

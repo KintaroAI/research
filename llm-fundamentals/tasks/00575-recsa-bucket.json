@@ -1,0 +1,61 @@
+{
+  "id": "recsa-bucket",
+  "plan": "llm-fundamentals/tasks/00575-recsa-bucket.md",
+  "plan_sha256": "4d7a8c1a90f53c99a9b62937dfe940925b3c9cbad2bfc0fea0a37fb1b8e96f99",
+  "setup": "Use the frozen local request detector with carried credit and a hard ceiling at three rates of returning jobs.",
+  "claim": "Can an eight-call token bucket retain 80% of Original net savings with one quarter of all permissions at every prefix?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify all three archived sets of prices and permissions from F584."
+    },
+    {
+      "metric": "errors",
+      "group": "clocks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2304,
+      "reason": "Check chronological job identity, aligned return windows and support."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "frozen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Reproduce local schedules on all placements and paired equality for Removed."
+    },
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check Original, Detect and Never against saved outcomes and positive Original net savings."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify burst ceilings, overflow, future invisibility and limited calls."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "criteria",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check threshold decisions, block uncertainty and signed contrasts."
+    }
+  ]
+}

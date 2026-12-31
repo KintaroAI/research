@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F587](llm-fundamentals/00587-recsa-bucket/README.md) · Can an eight-call token bucket retain 80% of Original net savings with one quarter of all permissions at every prefix?
+
 [F586](llm-fundamentals/00586-recsa-period/README.md) · Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?
 
 [F585](llm-fundamentals/00585-recsa-changeclock/README.md) · Does the frozen detector save total time on Intact and avoid regression on Interrupted?
