@@ -2207,3 +2207,8 @@ and check first choices across the full vocabulary.
 
 **30 December 2026.** [F521](llm-fundamentals/00521-recsa-trigger/README.md)
 preserved 87 of 88 interrupted preferences with equal mixing but only 16 of 31 both-first successes. Require both criteria when deciding whether to keep a retrieval rule.
+
+## Measure retrieval by the prediction it enables
+
+**30 December 2026.** [F524](llm-fundamentals/00524-recsa-utility/README.md)
+trained two identical scorers. Predicting the source favored 1,240 correct passages, against 1,232 when training on predictive utility. Utility improved balanced log loss by .002216 bits. Keep source hits as a separate diagnostic.

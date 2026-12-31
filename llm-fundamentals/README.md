@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 527 experiments listed. [F00522](00522-recsa-rerank/README.md). Joint reranking raised Hard Group from 126 to 150/384, but giving only the correction another query gave 148. Its gain of two [−4, 8] against displacement missed the five-hit requirement. Scan rose from 157 to 192 versus 188 displaced.
+**State (2026-12-30)** · 527 experiments listed. [F00524](00524-recsa-utility/README.md). Utility trained on continuation likelihood saved .024317 bits per subword with the source and .004647 without. Training the same scorer to identify the source saved .021660 and .002873.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -698,7 +698,7 @@ pip install torch numpy
 | [00521-recsa-trigger](./00521-recsa-trigger/) | Negative on recall | A .10 probability trigger called on 6.51% of ordinary prefixes, kept 51/88 distant pairs and 13/31 both-first. Equal on all kept 87/88 but just 16/31 both-first. |
 | [00522-recsa-rerank](./00522-recsa-rerank/) | Reranking gain survived displaced queries | Hard Group reached 150/384 versus 126 originally and 148 when the correction received a different question. |
 | [00523-recsa-minedread](./00523-recsa-minedread/) | Planned | Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs? |
-| [00524-recsa-utility](./00524-recsa-utility/) | Planned | Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source? |
+| [00524-recsa-utility](./00524-recsa-utility/) | Prediction and objective passed | Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse. |
 | [00525-recsa-call](./00525-recsa-call/) | Planned | Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit? |
 | [00526-recsa-keyprior](./00526-recsa-keyprior/) | Planned | Can a correction independent of the question retain at least four fifths of F522’s net tree gain by count? |
 

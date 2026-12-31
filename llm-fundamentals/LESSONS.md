@@ -834,3 +834,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F519](00519-recsa-diversity/README.md) Match actual node scores, count reachable and nominated correct groups separately, then evaluate the one proposal a reader can choose.
 
 [F522](00522-recsa-rerank/README.md) Hold the first locator scores fixed while replacing only the extra reader’s question. Count every shortlist without the right group as a miss.
+
+[F524](00524-recsa-utility/README.md) Compare training on future prediction likelihood with training on the correct address. Keep both candidates and Recent available, and set the initial weights before revealing any targets.

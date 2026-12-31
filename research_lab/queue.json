@@ -32,23 +32,6 @@
     ]
   },
   {
-    "id": "recsa-utility",
-    "track": "integration",
-    "title": "Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source?",
-    "hypothesis": "Train a small attention scorer on future prediction costs or source labels, then compare both with Soft on disjoint stories.",
-    "test": "Fit the same tiny attention scorer for source identification or for predictive utility on F376, then evaluate frozen predictions on F386 and F478.",
-    "prerequisite": "Check both candidate prices, source separation, paired availability and known predictive controls.",
-    "stop": "Stop on missing support, failed causal checks or any nonfinite fit.",
-    "cost": "GPU1 frozen F258 scoring and two matched CPU fits of 600 steps plus verification.",
-    "evidence": [
-      "F370",
-      "F376",
-      "F386",
-      "F391",
-      "F478"
-    ]
-  },
-  {
     "id": "recsa-minedread",
     "track": "integration",
     "title": "Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?",

@@ -45,3 +45,5 @@ as well. A known address or the union of several proposals is a diagnostic.
 * [F519](llm-fundamentals/00519-recsa-diversity/README.md) · F519 used 280 scores per question. One, two and four trees solved 24, 23 and 24 interrupted pairs on the same 128 stories. The four-tree selector left nine possible wins unused.
 
 * [F522](llm-fundamentals/00522-recsa-rerank/README.md) · Hard Group reached 150/384 versus 126 originally and 148 when the correction received a different question.
+
+* [F524](llm-fundamentals/00524-recsa-utility/README.md) · Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse.

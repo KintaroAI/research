@@ -2744,7 +2744,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F524] will train a small attention scorer on future prediction costs or source labels, then compare both with Soft on disjoint stories.
+[F524] learned initial weights for Recent and two retrieved passages. Present savings reached .024317 bits per new subword versus .018757 for Soft and .021660 for the matched source classifier. Reading one chosen passage plus Recent saved .023797 at Soft’s reader budget.
 
 [F507] added two learned columns for child size. Reversing sizes changed about 16% of primary packets. Correct counts gave no consistent benefit over reversal or erasure and no grouping passed. All 16 overall comparisons with F501 included zero.
 

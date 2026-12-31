@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F522](llm-fundamentals/00522-recsa-rerank/README.md) · Hard Group reached 150/384 versus 126 originally and 148 when the correction received a different question.
+[F524](llm-fundamentals/00524-recsa-utility/README.md) · Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse.
 
-Test a key-only score that can be computed when a memory is written and used on both shortlists and all candidates. Then test transfer beyond names.
+Separate the gain from a larger prior on old text from assigning weights to the right questions. Check one and two memory reads against the same Recent view.
 
 Open work in `/tmp/recsa-1230`
 
-[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F524](llm-fundamentals/00524-recsa-utility/README.md) · [F525](llm-fundamentals/00525-recsa-call/README.md)
-[F526](llm-fundamentals/00526-recsa-keyprior/README.md)
+[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F525](llm-fundamentals/00525-recsa-call/README.md) · [F526](llm-fundamentals/00526-recsa-keyprior/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
