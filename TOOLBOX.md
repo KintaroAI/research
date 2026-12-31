@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F541] will test how much of F534’s gain survives a .05-bit individual loss guarantee against two protected blends.
+[F541] kept .519 of .810 bits per transfer target under a .05-bit worst-case floor. The strongest safe scalar blend kept .244. First choices rose from 40 to 43 versus 65 unprotected. Small losses became more frequent.
 
 [F540] will compare correcting internal means with propagating corrections up the tree, measuring equal cost and narrower search on 49,152 records.
 

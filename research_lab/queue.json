@@ -16,20 +16,6 @@
     ]
   },
   {
-    "id": "recsa-floor",
-    "track": "integration",
-    "title": "Can a floor of 2^(−.05) times each baseline probability keep half the useful retrieval gain and beat guaranteed scalar blends?",
-    "hypothesis": "Test how much of F534’s gain survives a .05-bit individual loss guarantee against two protected blends.",
-    "test": "Compare individual loss guarantees on the same F534 forecasts with three ways of preserving baseline vocabulary mass.",
-    "prerequisite": "Bind F534, match prior scores and rankings, check guaranteed forecasts and literal examples.",
-    "stop": "Stop on mismatched sources, invalid distributions, label dependence or failed guarantees.",
-    "cost": "CPU only, four saved panels with seven budgets and an independent replay.",
-    "evidence": [
-      "F517",
-      "F534"
-    ]
-  },
-  {
     "id": "recsa-canopy",
     "track": "integration",
     "title": "Can corrected parent vectors improve first hits on 49,152-record trees at a fixed search width?",

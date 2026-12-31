@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00534 · On unseen locator targets the retrained search found 127/384 earlier groups versus 75 for the name locator and 51 for TF-IDF. The frozen reader saved .810 bits [.584, 1.053] and raised first choices from 40 to 65. The matched random continuation found 122. Both missing-source means passed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00541 · At .05 bits of worst-case loss, the per-ID floor kept .519 of the .810 bits saved on 384 F534 transfer questions. Fixed and query-specific blends saved .222 and .244. Correct first choices rose from 40 to 43 versus 65 unprotected. No ID exceeded the bound. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -155,3 +155,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F537](llm-fundamentals/00537-recsa-selective/README.md) · Checking candidates kept 90.01% of the benefit for 26.58% less time. Missing harms fell from 1,451 to 561. The same gate admitted 96.8% on RareKeys.
 
 * [F534](llm-fundamentals/00534-recsa-words/README.md) · The adapted locator found 127/384 earlier groups versus 75 before adaptation. Correct next words rose from 40 to 65. Random competitors found 122 groups.
+
+* [F541](llm-fundamentals/00541-recsa-floor/README.md) · A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices.
