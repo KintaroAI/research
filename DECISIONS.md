@@ -2252,3 +2252,8 @@ made identical RareKeys predictions much cheaper to serve in batches. Shared had
 
 **31 December 2026.** [F557](llm-fundamentals/00557-recsa-liverank/README.md)
 preserved every Found comparison input with 24 MiB less storage per bank at 4.25% and 4.36% extra total time through Shared. Compare all stages when deciding which intermediate representations to retain.
+
+## Charge only required frequency weights at query time
+
+**31 December 2026.** [F562](llm-fundamentals/00562-recsa-livepost/README.md)
+removed the full frequency refresh at every write while preserving all lexical rankings and scores. The query now refreshes at most 191 weights and uses private scratch.

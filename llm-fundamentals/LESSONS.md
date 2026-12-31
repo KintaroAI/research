@@ -910,3 +910,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F557](00557-recsa-liverank/README.md) Gather the 16 finalists before computing their features. Compare live Found ranking over these tiny batches with cosine, including all transfers and forecasts.
 
 [F563](00563-recsa-lookback/README.md) Use observed words to decide whether a longer local context is already useful. Charge for scoring that evidence even if no memory is consulted.
+
+[F562](00562-recsa-livepost/README.md) Compute fresh inverse frequencies on the current query instead of refreshing the table at every insert. Verify full rankings on changing prefixes. Reserve scratch for each reader or serialize access.

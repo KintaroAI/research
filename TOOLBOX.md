@@ -2792,7 +2792,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F563] used the earlier 96 and 512 context forecast prices to skip 71.47% of intact and 25.51% of total calls, preserving 97.53% of interrupted gains.
 
-[F562] will measure single-record insertions and whole ranking times after deferring inverse frequency work to observed query clues.
+[F562] checked 12,288 queries during growth. Refreshing the weights for only the observed terms preserved every lexical score. Near 49,152 records, insert and lookup together took 6.22% and 5.85% of F550 time on F478 and F542.
 
 [F560] found 4,975 reads touching prior text using four lists versus 5,691 taking first place directly. Trail saved .00522 versus the current vote but cost .00322 versus First.
 

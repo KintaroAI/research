@@ -307,3 +307,5 @@ both local baselines on separate evaluation stories.
 * [F557](llm-fundamentals/00557-recsa-liverank/README.md) · Computing the 16 pairs of half keys on demand saved 24 MiB per bank. Recomputed Found Shared took 4.25% and 4.36% longer than Cached, preserving all 12,288 decisions.
 
 * [F563](llm-fundamentals/00563-recsa-lookback/README.md) · History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present.
+
+* [F562](llm-fundamentals/00562-recsa-livepost/README.md) · Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms.

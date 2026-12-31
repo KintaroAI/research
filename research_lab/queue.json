@@ -31,21 +31,6 @@
     ]
   },
   {
-    "id": "recsa-livepost",
-    "track": "integration",
-    "title": "Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead?",
-    "hypothesis": "Measure single-record insertions and whole ranking times after deferring inverse frequency work to observed query clues.",
-    "test": "Compare the original F550 weight refresh, a native eager refresh and computing only reached weights under frequent insertion.",
-    "prerequisite": "Verify all chronological and final rankings with independent control for compiled weight computation.",
-    "stop": "Keep every score. Cut insert time by 90 percent vs native eager and mixed time by 50 percent vs Original on large banks at most 20 percent slower in lookup, with unchanged final capacity.",
-    "cost": "One CPU thread. Existing text IDs. No training or GPU timing.",
-    "evidence": [
-      "F478",
-      "F542",
-      "F550"
-    ]
-  },
-  {
     "id": "recsa-doublebank",
     "track": "integration",
     "title": "Does mixed search retain its advantage after a second set of 49,152 records arrives?",

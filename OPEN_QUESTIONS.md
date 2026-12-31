@@ -1294,3 +1294,8 @@ found that the copy head lost .022753 bits per nonmatching ID on present RareKey
 
 **31 December 2026.** [F550](llm-fundamentals/00550-recsa-fastpost/README.md)
 builds all inverse frequency weights once per insert batch. Change the weight lookup to compute only reached counts, then compare exact scores, live time and allocation under single inserts and batches.
+
+## How can a growing memory bound its slowest inserts?
+
+**31 December 2026.** [F562](llm-fundamentals/00562-recsa-livepost/README.md)
+observed a 91 ms peak alongside median inserts near 16 microseconds. Separate allocator, scheduling and index costs, then compare reserved capacity with incremental resizing.

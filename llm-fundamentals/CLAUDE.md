@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00563 · Comparing recent local prices before retrieval cut 71.47% of intact calls and retained 97.53% of F558 interrupted gains. Removed and Interrupted always called together. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00562 · Updating only reached term weights kept all scores. Near 49,152 records a single insert and lookup took 589 and 555 microseconds on F478 and F542 against about 9,500 originally. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

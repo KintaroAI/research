@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F565](llm-fundamentals/00565-recsa-mixcost/README.md) · Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together?
-
-[F564](llm-fundamentals/00564-recsa-phase/README.md) · Does the four-bit trigger retain retrieval quality at arbitrary resumption phases?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F563](llm-fundamentals/00563-recsa-lookback/README.md) · History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present.
+[F562](llm-fundamentals/00562-recsa-livepost/README.md) · Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms.
 
-Move the scoring window away from known resumptions. Test whether the reader notices when local text stops being sufficient.
+Time F555 Mix and Wide against the single searches through Found and Shared, with storage and index costs charged separately.
 
 Open work in `/tmp/recsa-1230`
 
-[F559](llm-fundamentals/00559-recsa-span/README.md) · [F561](llm-fundamentals/00561-recsa-doublebank/README.md) · [F562](llm-fundamentals/00562-recsa-livepost/README.md)
+[F559](llm-fundamentals/00559-recsa-span/README.md) · [F561](llm-fundamentals/00561-recsa-doublebank/README.md) · [F564](llm-fundamentals/00564-recsa-phase/README.md)
+[F565](llm-fundamentals/00565-recsa-mixcost/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

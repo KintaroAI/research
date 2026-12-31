@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 566 experiments listed. [F00563](00563-recsa-lookback/README.md). Comparing recent local prices before retrieval cut 71.47% of intact calls and retained 97.53% of F558 interrupted gains. Removed and Interrupted always called together.
+**State (2026-12-31)** · 566 experiments listed. [F00562](00562-recsa-livepost/README.md). Updating only reached term weights kept all scores. Near 49,152 records a single insert and lookup took 589 and 555 microseconds on F478 and F542 against about 9,500 originally.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -736,7 +736,7 @@ pip install torch numpy
 | [00559-recsa-span](./00559-recsa-span/) | Planned | Does more chronological detail at identical addresses improve continuous prediction without excess control loss? |
 | [00560-recsa-vote](./00560-recsa-vote/) | Nearby votes found fewer sources than the first ranked hit | F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote. |
 | [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
-| [00562-recsa-livepost](./00562-recsa-livepost/) | Planned | Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead? |
+| [00562-recsa-livepost](./00562-recsa-livepost/) | Fast individual inserts and exact growing lookup | Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms. |
 | [00563-recsa-lookback](./00563-recsa-lookback/) | Recent local prices reduced intact lookups | History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present. |
 | [00564-recsa-phase](./00564-recsa-phase/) | Planned | Does the four-bit trigger retain retrieval quality at arbitrary resumption phases? |
 | [00565-recsa-mixcost](./00565-recsa-mixcost/) | Planned | Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together? |
