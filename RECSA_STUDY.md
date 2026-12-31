@@ -151,3 +151,5 @@ includes stable IDs with trainable embeddings.
 * [F474](llm-fundamentals/00474-subword-keychain/README.md) · Mapping new queries to older keys raised the oldest coverage from 1 to 325 of 1,536 but reduced the newest from 503 to 41. Neither chain balanced six dates.
 
 * [F479](llm-fundamentals/00479-subword-budgetpost/README.md) · Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221.
+
+* [F476](llm-fundamentals/00476-subword-tagtest/README.md) · Eight IDs beat sixteen by 77 hits and 0.00781 bits on 3,072 new questions. High weights went to wrong records 6.54% of the time with the source absent.

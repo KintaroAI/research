@@ -2305,7 +2305,7 @@ corpus and tokenizer were shared with the earlier experiment.
 
 [F479] searched the shortest lists first and rescored eight tags per reached record. A 512-visit cap got 402 correct top-eight lists versus 408 exhaustive at 65,536. At 524,288 that rule managed 136 versus 221. Full itself fell from 67.1% to 14.4%.
 
-[F476] will confirm compact subword addresses on 3,072 different stories and measure the cost when no source exists.
+[F476] confirmed eight rare IDs beat sixteen by 77 targets out of 3,072 and 0.00781 bits per subword on fresh stories. High weights on missing records reached 6.54%, above the 5% target.
 
 [F474] found that mapping query coordinates can make old keys dominate. Chained ridge offered 325 oldest passages versus 1 without alignment, but just 41 newest versus 503. Within an all-old bank ridge fell from 117 to 92. Both mappings failed six-date balance.
 

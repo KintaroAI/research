@@ -12,19 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F482](llm-fundamentals/00482-subword-keymetric/README.md) · How much did query drift cost, and can changing the metric restore all-G0 search and mixed retrieval?
-
-[F481](llm-fundamentals/00481-subword-pairpost/README.md) · Can 608 visits retain every Full hit, or at least 95 percent, at 524288 records while keeping address bytes within fourfold?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F479](llm-fundamentals/00479-subword-budgetpost/README.md) · Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221.
+[F476](llm-fundamentals/00476-subword-tagtest/README.md) · Eight IDs beat sixteen by 77 hits and 0.00781 bits on 3,072 new questions. High weights went to wrong records 6.54% of the time with the source absent.
 
-Test whether an index of pairs can recover the lost coverage at 524,288 with the same visit allowance. Measure the additional memory.
+Separate retrieval quality from confidence in a retrieved passage. Test calibration on different questions from the final report, and preserve controls for missing records.
 
 Open work in `/tmp/recsa-1230`
 
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F476](llm-fundamentals/00476-subword-tagtest/README.md)
-[F477](llm-fundamentals/00477-subword-edgewidth/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F477](llm-fundamentals/00477-subword-edgewidth/README.md)
+[F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F481](llm-fundamentals/00481-subword-pairpost/README.md)
+[F482](llm-fundamentals/00482-subword-keymetric/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

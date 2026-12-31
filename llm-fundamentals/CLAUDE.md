@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00479 · At 65,536 records 512 posting visits and rescoring got 402 top-eight hits versus 408 exhaustive. At 524,288 it fell to 136 versus 221. Four times the cap got 224 but lost 19 individual hits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00476 · Eight rare IDs offered 1,969 of 3,072 targets on new stories versus 1,892 for sixteen. They saved 0.00781 more bits per subword. When the source was absent 6.54% of queries put high weight on a wrong record and 86.39% lost bits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -742,6 +742,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F474](00474-subword-keychain/README.md) Compare chained and direct alignment on paired fragments without rebuilding. Check indirect retrieval within dates as well as between them.
 
 [F479](00479-subword-budgetpost/README.md) Separate correct passages skipped by the posting budget from those outranked by distractors. Charge the subsequent tag reads.
+
+[F476](00476-subword-tagtest/README.md) Test fixed eight-ID and sixteen-ID addresses on fresh stories. Hold model versions fixed and count high-confidence mistakes separately.
 
 ## Build & Test Commands
 
