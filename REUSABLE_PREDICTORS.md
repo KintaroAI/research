@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F488](llm-fundamentals/00488-subword-pairread/README.md) · Can a 608-visit pair search retain 95% of Full forecast utility and improve on the matched singleton route?
+
 [F487](llm-fundamentals/00487-subword-edgelevel/README.md) · A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels.
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

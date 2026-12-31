@@ -1,0 +1,77 @@
+{
+  "id": "subword-pairread",
+  "plan": "llm-fundamentals/tasks/00476-subword-pairread.md",
+  "plan_sha256": "667d12c9394e566e0a6b107db20ec58de08e6f8e62b25e0c311542f9d6297e42",
+  "setup": "Give F481, Full and single-tag shortlists identical frozen readers with F483 permissions on exact records.",
+  "claim": "Can a 608-visit pair search retain 95% of Full forecast utility and improve on the matched singleton route?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check all frozen checkpoints, source records, archive hashes and permission thresholds."
+    },
+    {
+      "metric": "errors",
+      "group": "support",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Recover both bank labelings, source and opposite, at three sizes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "references",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Reproduce Recent and observed and future F457 literal prices."
+    },
+    {
+      "metric": "errors",
+      "group": "supplied",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Verify known context helps each original bank against both damaged and recent."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Verify future corruption cannot change earlier scores."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "permissions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check strict cutoff, zero weight and posterior causality."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm logical work and two-bit bounds."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test paired decisions and gate boundaries on synthetic fixtures."
+    }
+  ]
+}
