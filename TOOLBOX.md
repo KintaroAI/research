@@ -2652,6 +2652,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F469] will merge two 28-bit messages and reuse the operation over four leaves. Compare direct, frozen, latest and broken training.
+
 [F466] replicated the 28-bit result on 8,192 new passages with .08555 bits saved over the latest 16 IDs. On 2,048 additional story pairs sharing identical keyword messages, swapping signs cost .24930 bits overall and .19835 on new targets. Huffman at the same bytes saved .16241 and .16018 more at about 25 positions.
 
 [F463] learned 28 signs for 48 older subwords and appended 14 recent literals. At 28 bytes and 16 positions a second model saved .06114 and .08023 bits over 16 literals, and .03780 and .03547 over learning on native means. Huffman at 28 bytes saved .16072 and .16785 more with about 25 positions. Count extra weights too.
@@ -4834,7 +4836,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1112 numbered reports**. The 567 recent records include replications,
+As of 2026-12-30 the toolbox links all **1113 numbered reports**. The 568 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4842,7 +4844,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 469 | [F22]–[F468] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 470 | [F22]–[F469] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5477,6 +5479,7 @@ Run `./research check` after editing.
 [F466]: llm-fundamentals/00466-subword-keypairs/README.md
 [F467]: llm-fundamentals/00467-subword-depthbudget/README.md
 [F468]: llm-fundamentals/00468-recsa-rolling/README.md
+[F469]: llm-fundamentals/00469-subword-bitmerge/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

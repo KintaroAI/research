@@ -1,0 +1,93 @@
+{
+  "id": "subword-bitmerge",
+  "plan": "llm-fundamentals/tasks/00457-subword-bitmerge.md",
+  "plan_sha256": "c121ffc2addf43730f15249a95bcb9c61363069ab34cff6857a43e1255c3fcdf",
+  "setup": "Train one hard binary merge of two F463 messages against recent-only, broken, frozen and direct controls. Reuse it one level deeper.",
+  "claim": "Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Keep paired F348 cases and a fresh open panel."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Separate pilots from reporting."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2097152,
+      "reason": "Exclude withheld types, crossings and exact evaluation leaf prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "old",
+      "op": "==",
+      "limit": 0,
+      "min_count": 800,
+      "reason": "Count eligible older-only repeats by depth and panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Reproduce the original F348 JointBit packet and forecast."
+    },
+    {
+      "metric": "errors",
+      "group": "raw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify evidence in the earlier raw spans at both depths and panels."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Confirm hard edges, branch isolation, no unwanted gradients and actual updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Reparse 56-bit intermediate pairs and final 224-bit records."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check first-target causality with the real readout."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish point failures from interval-only misses and successes."
+    }
+  ]
+}

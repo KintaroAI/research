@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 469 experiments listed. [F00466](00466-subword-keypairs/README.md). Frozen 28-bit communication replicated on 8,192 fresh passages. Exchanging signs within another 2,048 pairs with identical keyword messages raised prediction cost even for targets absent from both histories.
+**State (2026-12-30)** · 470 experiments listed. [F00466](00466-subword-keypairs/README.md). Frozen 28-bit communication replicated on 8,192 fresh passages. Exchanging signs within another 2,048 pairs with identical keyword messages raised prediction cost even for targets absent from both histories.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -643,6 +643,7 @@ pip install torch numpy
 | [00466-subword-keypairs](./00466-subword-keypairs/) | Replication and matched pairs passed | JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets. |
 | [00467-subword-depthbudget](./00467-subword-depthbudget/) | Planned | Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel? |
 | [00468-recsa-rolling](./00468-recsa-rolling/) | Planned | Can the graphs reproduce compact eager sampling and state exactly at every position and length? |
+| [00469-subword-bitmerge](./00469-subword-bitmerge/) | Planned | Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
