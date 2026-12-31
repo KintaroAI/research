@@ -95,22 +95,6 @@
     ]
   },
   {
-    "id": "subword-bitmerge",
-    "track": "integration",
-    "title": "Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions.",
-    "hypothesis": "Merge two 28-bit messages and reuse the operation over four leaves. Compare direct, frozen, latest and broken training.",
-    "test": "Train one hard binary merge of two F463 messages against recent-only, broken, frozen and direct controls. Reuse it one level deeper.",
-    "prerequisite": "Reproduce F463 and prove both older raw histories help.",
-    "stop": "Beat an intact recent leaf and matched recency and displacement with one 28-byte delivered packet.",
-    "cost": "Five 8192-update fits with serialized edges, deeper frozen reuse and CPU audit.",
-    "evidence": [
-      "F466",
-      "F463",
-      "F453",
-      "F440"
-    ]
-  },
-  {
     "id": "recsa-address",
     "track": "integration",
     "title": "Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language?",

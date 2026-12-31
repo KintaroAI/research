@@ -2672,7 +2672,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F477] will compare 28 or 112 binary or FP16 values per child at a fixed hard root. Include direct compression and architecture-matched controls.
 
-[F469] will merge two 28-bit messages and reuse the operation over four leaves. Compare direct, frozen, latest and broken training.
+[F469] found strong disruption from swapping the older 28-bit child, yet only .00307 / .00339 bits saved over training on mismatched pairs. Doubling depth raised costs. Direct compression of both spans saved .03546 / .03869 over recency with more parameters and no intermediate code. Neither panel resolved Direct against Huffman.
 
 [F466] replicated the 28-bit result on 8,192 new passages with .08555 bits saved over the latest 16 IDs. On 2,048 additional story pairs sharing identical keyword messages, swapping signs cost .24930 bits overall and .19835 on new targets. Huffman at the same bytes saved .16241 and .16018 more at about 25 positions.
 

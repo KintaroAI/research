@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00475 · With matched features a single name vote yielded 109 correct first choices after interruption. Broad suggestions gave 133 at lower ordinary cost. Both failed the joint limits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00469 · Merging two 28-bit messages saved .00688 / .01087 bits over matched recency, only .00307 / .00339 over training on mismatches. A single compressor over all 96 source IDs saved .03546 / .03869 over recency. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -734,6 +734,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F472](00472-subword-lexvote/README.md) Keep the first learned finalist. Use distinct subwords and ordered pairs to choose a complementary second one. Shift scores among the same candidates as a control and count lexical work.
 
 [F475](00475-recsa-nominate/README.md) Offer one canonical word versus the retrieved conditional distribution. Test nomination evidence separately and keep the weight below .9.
+
+[F469](00469-subword-bitmerge/README.md) Serialize every tree edge before combining. Compare training on real, duplicate and unrelated children at equal steps. Test the identical merge one level deeper.
 
 ## Build & Test Commands
 

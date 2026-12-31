@@ -143,3 +143,5 @@ includes stable IDs with trainable embeddings.
 * [F472](llm-fundamentals/00472-subword-lexvote/README.md) · Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one.
 
 * [F475](llm-fundamentals/00475-recsa-nominate/README.md) · Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text.
+
+* [F469](llm-fundamentals/00469-subword-bitmerge/README.md) · At 28 bytes and 16 positions Direct saved .03546 / .03869 bits over recency. The binary tree missed its matched controls. Reusing the merge on four leaves raised costs.

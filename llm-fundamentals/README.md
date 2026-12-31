@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 480 experiments listed. [F00475](00475-recsa-nominate/README.md). With matched features a single name vote yielded 109 correct first choices after interruption. Broad suggestions gave 133 at lower ordinary cost. Both failed the joint limits.
+**State (2026-12-30)** · 480 experiments listed. [F00469](00469-subword-bitmerge/README.md). Merging two 28-bit messages saved .00688 / .01087 bits over matched recency, only .00307 / .00339 over training on mismatches. A single compressor over all 96 source IDs saved .03546 / .03869 over recency.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -643,7 +643,7 @@ pip install torch numpy
 | [00466-subword-keypairs](./00466-subword-keypairs/) | Replication and matched pairs passed | JointBit saved .08555 bits over 16 literals in 8,192 fresh cases. Swapping learned signs within 2,048 pairs with identical keywords cost .24930 bits overall and .19835 on new targets. |
 | [00467-subword-depthbudget](./00467-subword-depthbudget/) | Both reallocations negative | Keep the flat beam. Moving comparisons earlier cost 14 and five correct choices. Moving them later gained nine and lost 15. The flat beam reached 487 and 359 true records that final ranking discarded. |
 | [00468-recsa-rolling](./00468-recsa-rolling/) | Advancing graphs passed | With a graph per carry depth the compact tree reproduced every eager logit in 10,240 generated steps. Switching key precision changed 31 of 32 stories by step 256. |
-| [00469-subword-bitmerge](./00469-subword-bitmerge/) | Planned | Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions. |
+| [00469-subword-bitmerge](./00469-subword-bitmerge/) | Negative for the tree. Direct passed | At 28 bytes and 16 positions Direct saved .03546 / .03869 bits over recency. The binary tree missed its matched controls. Reusing the merge on four leaves raised costs. |
 | [00470-recsa-strength](./00470-recsa-strength/) | All three joint tests negative | Absolute evidence and interruption classification both missed 162 paired wins at 4K. Ordinary loss increased by at least .00529 bits over Recent in every variant. |
 | [00471-subword-tags](./00471-subword-tags/) | Compact and migrated addresses passed | 16 rare IDs plus one shared rarity table found 993 of 1,536. Rebuilding from G5 retained 99.78–100.24% of the gain. Eight IDs led on this panel. |
 | [00472-subword-lexvote](./00472-subword-lexvote/) | Combined vote passed | Reranking only the second finalist lifted correct selections by 74 and 56 on two reused panels. Literal alone gained 139 and 119 but narrowly missed the missing-source lower margin on one. |

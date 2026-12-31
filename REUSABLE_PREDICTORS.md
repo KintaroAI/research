@@ -12,21 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F479](llm-fundamentals/00479-subword-budgetpost/README.md) · Can a logarithmic budget retain 90% of exhaustive hits at 65536 with eight immutable tags per record?
-
-[F478](llm-fundamentals/00478-subword-lexbank/README.md) · Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search?
-
-[F477](llm-fundamentals/00477-subword-edgewidth/README.md) · Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F475](llm-fundamentals/00475-recsa-nominate/README.md) · Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text.
+[F469](llm-fundamentals/00469-subword-bitmerge/README.md) · At 28 bytes and 16 positions Direct saved .03546 / .03869 bits over recency. The binary tree missed its matched controls. Reusing the merge on four leaves raised costs.
 
-Preserve full suggestions in any future gate. Check F454, F461 and F473 before proceeding.
+Check whether wider binary or continuous child messages close the gap to Direct at the same 28 delivered bits.
 
 Open work in `/tmp/recsa-1230`
 
-[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F469](llm-fundamentals/00469-subword-bitmerge/README.md)
-[F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F474](llm-fundamentals/00474-subword-keychain/README.md) · [F476](llm-fundamentals/00476-subword-tagtest/README.md)
+[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md)
+[F474](llm-fundamentals/00474-subword-keychain/README.md) · [F476](llm-fundamentals/00476-subword-tagtest/README.md) · [F477](llm-fundamentals/00477-subword-edgewidth/README.md)
+[F478](llm-fundamentals/00478-subword-lexbank/README.md) · [F479](llm-fundamentals/00479-subword-budgetpost/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
