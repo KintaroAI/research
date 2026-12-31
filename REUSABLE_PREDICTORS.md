@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F584](llm-fundamentals/00584-recsa-transfergate/README.md) · Detect retained 89.06% at 20.19% of the original intact lookups on a different shard. Peak kept 87.31% and Total 88.14%.
+[F585](llm-fundamentals/00585-recsa-changeclock/README.md) · Detect cut calls from 489 to 94 on 64 intact windows and saved 10.01% of total time. Peak kept 102 and saved 10.57%. Interrupted savings were 4.37% and 5.30%.
 
-Verify actual latency, clean sentence returns and a strict permission budget on mixed jobs.
+Keep local and index costs visible. Compare the sum of 32 costs with Detect on clean sentence joins and test the same policies without packing across decision times.
 
 Open work in `/tmp/recsa-1230`
 
-[F585](llm-fundamentals/00585-recsa-changeclock/README.md) · [F587](llm-fundamentals/00587-recsa-bucket/README.md) · [F588](llm-fundamentals/00588-recsa-wholejoin/README.md)
+[F587](llm-fundamentals/00587-recsa-bucket/README.md) · [F588](llm-fundamentals/00588-recsa-wholejoin/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

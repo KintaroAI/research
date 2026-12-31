@@ -960,3 +960,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F586](00586-recsa-period/README.md) Use full stops on both histories to test whether a local surprise alarm depends on broken words. Include the sum as well as the maximum over recent costs.
 
 [F584](00584-recsa-transfergate/README.md) Freeze the weights and threshold, shift to a second shard, score the first token back and subtract the gain with the source removed. Report the budget separately by workload.
+
+[F585](00585-recsa-changeclock/README.md) Pack admitted remote calls before encoding and search. Time the common local forecasts, votes, padding and alarm. Separate existing-index throughput from building each new index.

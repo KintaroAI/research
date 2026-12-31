@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00584 · Detect passed on 2,304 fresh interruptions, retaining 89.06% of Original’s source-specific savings at 20.19% of intact calls. Peak retained 87.31% and Total 88.14% without learning. Intact targets still cost .000116 more for Detect. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00585 · With existing indexes, Detect saved 10.01% on Intact and 4.37% on Interrupted. Peak saved 10.57% and 5.30%. All forecasts and issued addresses matched exactly. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

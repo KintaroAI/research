@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F587] will test a strict prefix budget on rare and frequent interruptions, with matched missing-source streams.
 
-[F585] will time F582 alarms on sampled F579 windows with actual skipped lookups and all local forecasts included.
+[F585] physically skipped calls in a batched replay. Detect saved 10.01% on intact windows and 4.37% on interrupted ones. Peak saved 10.57% and 5.30%. Common local work took roughly 78–80% of Original with existing indexes.
 
 [F583] found 130 more sources than Sample on the F571 panel with 1.17% extra total time, at 8.84 times Recent. Packing cut 7.88 MB per bank but missed the 2% total speed target.
 

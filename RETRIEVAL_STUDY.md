@@ -357,3 +357,5 @@ both local baselines on separate evaluation stories.
 * [F586](llm-fundamentals/00586-recsa-period/README.md) · After full stops Detect kept 85.82% at 1,159 of 5,721 intact calls. Total kept 82.31%, Peak 70.41%. Detect missed the 80% lower bound by .000157 bits per token.
 
 * [F584](llm-fundamentals/00584-recsa-transfergate/README.md) · Detect retained 89.06% at 20.19% of the original intact lookups on a different shard. Peak kept 87.31% and Total 88.14%.
+
+* [F585](llm-fundamentals/00585-recsa-changeclock/README.md) · Detect cut calls from 489 to 94 on 64 intact windows and saved 10.01% of total time. Peak kept 102 and saved 10.57%. Interrupted savings were 4.37% and 5.30%.
