@@ -842,3 +842,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F526](00526-recsa-keyprior/README.md) Compute an earlier-passage score once, then compare corrected choices with the score alone, displaced scores and simple introduction features.
 
 [F523](00523-recsa-minedread/README.md) Count newly solved and newly lost addresses separately. Rerun the actual reader on intact and interrupted pairs. Track the same strict and full-vocabulary wins.
+
+[F527](00527-recsa-assignment/README.md) Hold the memory ranking fixed and exchange the weight given to older text between paired questions. Compare with optimized constant weights and test a smaller linear rule.

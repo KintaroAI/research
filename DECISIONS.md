@@ -2212,3 +2212,8 @@ preserved 87 of 88 interrupted preferences with equal mixing but only 16 of 31 b
 
 **30 December 2026.** [F524](llm-fundamentals/00524-recsa-utility/README.md)
 trained two identical scorers. Predicting the source favored 1,240 correct passages, against 1,232 when training on predictive utility. Utility improved balanced log loss by .002216 bits. Keep source hits as a separate diagnostic.
+
+## Measure how much to trust retrieval separately from ranking
+
+**30 December 2026.** [F527](llm-fundamentals/00527-recsa-assignment/README.md)
+showed that a preferred record can stay the same while its appropriate weight varies. Keep constant and exchanged-weight controls. Use the 43-parameter linear rule as a cheap three-forecast baseline. Its two-forecast retention was inconclusive.

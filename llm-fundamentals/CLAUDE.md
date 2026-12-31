@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00523 · Hard Scan answered 127/384 interruptions, up from 103 and 109 with Base and Random. It kept exactly 266 of 295 intact wins. Hard Group won 98 and kept 93 of the 127 Scan wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00527 · Keeping the same preferred source, learned weighting saved .002572 balanced bits over fitted constants and .003961 over reassigned weights on F386 with three forecasts. The 43-parameter score retained 96.86% of the benefit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

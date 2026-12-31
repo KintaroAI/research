@@ -2750,7 +2750,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F527] will compare learned weights to optimized constants and reassigned weights with the same ranking, then test a 43-parameter replacement.
+[F527] held the preferred passage fixed. Trust learned for each question saved .002572 balanced bits per subword over fitted constants with two old passages and .002299 with one. A 43-parameter linear score retained 96.86% of the larger scorer’s savings with both passages.
 
 [F524] learned initial weights for Recent and two retrieved passages. Present savings reached .024317 bits per new subword versus .018757 for Soft and .021660 for the matched source classifier. Reading one chosen passage plus Recent saved .023797 at Soft’s reader budget.
 

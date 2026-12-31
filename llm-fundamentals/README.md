@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 531 experiments listed. [F00523](00523-recsa-minedread/README.md). Hard Scan answered 127/384 interruptions, up from 103 and 109 with Base and Random. It kept exactly 266 of 295 intact wins. Hard Group won 98 and kept 93 of the 127 Scan wins.
+**State (2026-12-30)** · 531 experiments listed. [F00527](00527-recsa-assignment/README.md). Keeping the same preferred source, learned weighting saved .002572 balanced bits over fitted constants and .003961 over reassigned weights on F386 with three forecasts. The 43-parameter score retained 96.86% of the benefit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -701,7 +701,7 @@ pip install torch numpy
 | [00524-recsa-utility](./00524-recsa-utility/) | Prediction and objective passed | Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse. |
 | [00525-recsa-call](./00525-recsa-call/) | Learned call passed | The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27. |
 | [00526-recsa-keyprior](./00526-recsa-keyprior/) | Key-only correction retained most of the gain | A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut. |
-| [00527-recsa-assignment](./00527-recsa-assignment/) | Planned | Does learned trust beat optimized constants and reassigned weights, and can a linear score preserve 95% of the utility gain? |
+| [00527-recsa-assignment](./00527-recsa-assignment/) | Assignment passed both budgets. Linear passed Three, inconclusive at Two | Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain. |
 | [00528-recsa-openings](./00528-recsa-openings/) | Planned | Does the earlier-passage preference improve distant access and actual reading without losing later introductions? |
 | [00529-recsa-branch](./00529-recsa-branch/) | Planned | Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits? |
 | [00530-recsa-decoy](./00530-recsa-decoy/) | Planned | Does a local comparison protect the true clue from a misleading copy without losing useful recalls? |

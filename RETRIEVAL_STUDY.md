@@ -133,3 +133,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F526](llm-fundamentals/00526-recsa-keyprior/README.md) · A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut.
 
 * [F523](llm-fundamentals/00523-recsa-minedread/README.md) · F523 confirmed all F520 interrupted gains with the actual reader. Hard Scan kept 103 and added 24 wins. It met the intact floor exactly. The updated tree gained 30 and lost 20 against its own baseline.
+
+* [F527](llm-fundamentals/00527-recsa-assignment/README.md) · Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain.

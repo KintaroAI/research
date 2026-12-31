@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F523](llm-fundamentals/00523-recsa-minedread/README.md) · F523 confirmed all F520 interrupted gains with the actual reader. Hard Scan kept 103 and added 24 wins. It met the intact floor exactly. The updated tree gained 30 and lost 20 against its own baseline.
+[F527](llm-fundamentals/00527-recsa-assignment/README.md) · Question-specific trust beat fitted constants with one or two old passages. A 43-parameter linear rule retained 96.86% of the three-forecast gain. Two-forecast retention was uncertain.
 
-Check whether a better ordering on the fixed Hard lists improves the frozen reader without increasing the loss of intact answers. Separate ranking gains from changed tree partitions.
+Measure the real cost of scoring visible text and reading the chosen passages on a changing bank. Keep the frozen Utility and Linear rules and include Soft and a single-pass control.
 
 Open work in `/tmp/recsa-1230`
 
-[F527](llm-fundamentals/00527-recsa-assignment/README.md) · [F528](llm-fundamentals/00528-recsa-openings/README.md) · [F529](llm-fundamentals/00529-recsa-branch/README.md)
-[F530](llm-fundamentals/00530-recsa-decoy/README.md)
+[F528](llm-fundamentals/00528-recsa-openings/README.md) · [F529](llm-fundamentals/00529-recsa-branch/README.md) · [F530](llm-fundamentals/00530-recsa-decoy/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
