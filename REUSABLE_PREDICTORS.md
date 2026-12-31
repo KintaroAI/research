@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F497](llm-fundamentals/00497-subword-edgefill/README.md) · Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F493](llm-fundamentals/00493-subword-visible/README.md) · Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed.
+[F491](llm-fundamentals/00491-subword-edgemix/README.md) · Quarter short practice kept two- and four-leaf gains within the original margins. No three-leaf bracket passed. The earlier pair helped older repeats and the later pair helped overall.
 
-Test separate selection and permission evidence. Track both the lost shortlist hits from shorter observations and the false grants as bank size changes.
+Test the familiar balanced tree on three passages by reusing one existing leaf. Keep the same overall and earlier-repeat criteria.
 
 Open work in `/tmp/recsa-1230`
 
-[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F491](llm-fundamentals/00491-subword-edgemix/README.md)
-[F492](llm-fundamentals/00492-recsa-tail/README.md) · [F494](llm-fundamentals/00494-recsa-delegate/README.md) · [F495](llm-fundamentals/00495-recsa-storytime/README.md)
-[F496](llm-fundamentals/00496-subword-replay/README.md)
+[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md)
+[F494](llm-fundamentals/00494-recsa-delegate/README.md) · [F495](llm-fundamentals/00495-recsa-storytime/README.md) · [F496](llm-fundamentals/00496-subword-replay/README.md)
+[F497](llm-fundamentals/00497-subword-edgefill/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

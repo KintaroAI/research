@@ -2698,7 +2698,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F497] will test three passages in the practiced balanced tree by referencing one message twice. Check which leaf is repeated at matched operations and hold out open shard 39.
 
-[F491] will practice two and four leaves at matched forecast count. Check the original retention margin, a second assignment seed and two unfamiliar three-leaf compositions.
+[F491] practiced the same merge on both two and four leaves. One in four short forecasts preserved four-leaf gains and reduced the worst short upper penalty to .00776. Neither three-leaf bracket met both the overall and earlier-repeat requirements.
 
 [F487] trained a single Q4 merge at two levels. Four leaves saved .01071 to .01214 bits over matched short practice. Swapping just the first leaf cost .14361 to .14824 on earliest repeats. Against a single direct merge, the worst upper penalty was .00602. Frozen transfer missed and shallow retention stayed inconclusive against continued practice.
 

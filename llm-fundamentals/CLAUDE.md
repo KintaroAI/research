@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00493 · With 96 hidden IDs, 546 of 588 additional small grants went to true passages. Visible more than doubled Selective savings but held 35–38% of Soft. At 524,288 it recovered 18 true passages in 90 new grants versus 24 by original lead. Missing harm reached 4.88%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00491 · With one in four forecasts at short depth, a shared tree still saved .01115 to .01204 bits over short-only practice on three panels. Its worst upper penalty at short depth fell to .00776. Neither unpracticed three-leaf arrangement passed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -772,6 +772,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F489](00489-recsa-relay/README.md) Ask a trained routing head to send one earlier location to a separate reader. Keep both models frozen and test a shifted address and a differently trained sender.
 
 [F493](00493-subword-visible/README.md) Check a winning passage against the no-passage forecast on visible IDs before issuing future predictions. Pair it with the same count of grants by original lead and a rotated control. Check calibration as the bank grows.
+
+[F491](00491-subword-edgemix/README.md) Mix two and four leaves while scoring one forecast per case. Compare shared short forecasts to dedicated short practice and any unseen bracket to both short references.
 
 ## Build & Test Commands
 
