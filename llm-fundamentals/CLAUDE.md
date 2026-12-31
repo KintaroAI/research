@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00526 · One scalar per earlier mention raised Hard Group to 147/384 from 126, retaining 21 of F522’s 24 net extra hits. Full scan rose from 157 to 192. Without any question at all, the scalar alone still found 57 correct groups in the full bank. Most cues were near paragraph breaks. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00523 · Hard Scan answered 127/384 interruptions, up from 103 and 109 with Base and Random. It kept exactly 266 of 295 intact wins. Hard Group won 98 and kept 93 of the 127 Scan wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -1880,7 +1880,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F525] trained a 32-token caller that kept 82/88 interrupted answers and all 31 full-vocabulary pairs at 14.13% ordinary calls. Against calibrated name mass the gain was 14 [6, 22].
 
-[F523] will check whether F520 mining improves the frozen F516 reader on 384 stories under both placements, against Base and matched Random.
+[F523] confirmed the mined locator’s full-scan advantage with the frozen reader. Hard Scan kept all 103 previous interrupted wins and added 24, vs 109 total for Random. It retained exactly 266/295 intact wins. Hard Group gained 30 and lost 20, net +10 [−4, 24].
 
 [F522] raised Hard Group hits from 126 to 150/384, but displacing only the correction’s questions still gave 148. The extra matching test failed. The correct address was absent from 185 lists.
 

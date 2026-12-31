@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 531 experiments listed. [F00526](00526-recsa-keyprior/README.md). One scalar per earlier mention raised Hard Group to 147/384 from 126, retaining 21 of F522’s 24 net extra hits. Full scan rose from 157 to 192. Without any question at all, the scalar alone still found 57 correct groups in the full bank. Most cues were near paragraph breaks.
+**State (2026-12-30)** · 531 experiments listed. [F00523](00523-recsa-minedread/README.md). Hard Scan answered 127/384 interruptions, up from 103 and 109 with Base and Random. It kept exactly 266 of 295 intact wins. Hard Group won 98 and kept 93 of the 127 Scan wins.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -697,7 +697,7 @@ pip install torch numpy
 | [00520-recsa-mining](./00520-recsa-mining/) | Hard negatives helped the scan | Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty. |
 | [00521-recsa-trigger](./00521-recsa-trigger/) | Negative on recall | A .10 probability trigger called on 6.51% of ordinary prefixes, kept 51/88 distant pairs and 13/31 both-first. Equal on all kept 87/88 but just 16/31 both-first. |
 | [00522-recsa-rerank](./00522-recsa-rerank/) | Reranking gain survived displaced queries | Hard Group reached 150/384 versus 126 originally and 148 when the correction received a different question. |
-| [00523-recsa-minedread](./00523-recsa-minedread/) | Planned | Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs? |
+| [00523-recsa-minedread](./00523-recsa-minedread/) | Full scan passed, tree inconclusive | F523 confirmed all F520 interrupted gains with the actual reader. Hard Scan kept 103 and added 24 wins. It met the intact floor exactly. The updated tree gained 30 and lost 20 against its own baseline. |
 | [00524-recsa-utility](./00524-recsa-utility/) | Prediction and objective passed | Learning predictive utility saved .02432 bits on present stories versus .01876 for Soft. The matched identity model favored eight more correct passages but predicted worse. |
 | [00525-recsa-call](./00525-recsa-call/) | Learned call passed | The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27. |
 | [00526-recsa-keyprior](./00526-recsa-keyprior/) | Key-only correction retained most of the gain | A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut. |

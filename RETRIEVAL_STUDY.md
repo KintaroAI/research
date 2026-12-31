@@ -131,3 +131,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F525](llm-fundamentals/00525-recsa-call/README.md) · The learned caller retained 82/88 interrupted answers and 31/31 both-first at 14.13% calls. Displaced calls retained 82 and 27.
 
 * [F526](llm-fundamentals/00526-recsa-keyprior/README.md) · A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut.
+
+* [F523](llm-fundamentals/00523-recsa-minedread/README.md) · F523 confirmed all F520 interrupted gains with the actual reader. Hard Scan kept 103 and added 24 wins. It met the intact floor exactly. The updated tree gained 30 and lost 20 against its own baseline.

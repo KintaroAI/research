@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F530](llm-fundamentals/00530-recsa-decoy/README.md) · Does a local comparison protect the true clue from a misleading copy without losing useful recalls?
-
-[F529](llm-fundamentals/00529-recsa-branch/README.md) · Does a learned recursive merger recover at least 15 additional correct shortlists without losing useful first hits?
-
-[F528](llm-fundamentals/00528-recsa-openings/README.md) · Does the earlier-passage preference improve distant access and actual reading without losing later introductions?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F526](llm-fundamentals/00526-recsa-keyprior/README.md) · A precomputed key score retained 21 of 24 net reranking gains. A question-free scan still hit 57 groups, warning that story openings may be a shortcut.
+[F523](llm-fundamentals/00523-recsa-minedread/README.md) · F523 confirmed all F520 interrupted gains with the actual reader. Hard Scan kept 103 and added 24 wins. It met the intact floor exactly. The updated tree gained 30 and lost 20 against its own baseline.
 
-Balance the position and style of name introductions in fresh stories. Compare the prior alone, raw locator and their combination before transferring beyond names.
+Check whether a better ordering on the fixed Hard lists improves the frozen reader without increasing the loss of intact answers. Separate ranking gains from changed tree partitions.
 
 Open work in `/tmp/recsa-1230`
 
-[F523](llm-fundamentals/00523-recsa-minedread/README.md) · [F527](llm-fundamentals/00527-recsa-assignment/README.md)
+[F527](llm-fundamentals/00527-recsa-assignment/README.md) · [F528](llm-fundamentals/00528-recsa-openings/README.md) · [F529](llm-fundamentals/00529-recsa-branch/README.md)
+[F530](llm-fundamentals/00530-recsa-decoy/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

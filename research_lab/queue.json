@@ -68,24 +68,6 @@
     ]
   },
   {
-    "id": "recsa-minedread",
-    "track": "integration",
-    "title": "Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?",
-    "hypothesis": "Check whether F520 mining improves the frozen F516 reader on 384 stories under both placements, against Base and matched Random.",
-    "test": "Compare three frozen locators on the same interrupted and intact stories with one F516 read each.",
-    "prerequisite": "Check archived rankings, score drift, masks, eligible inputs, frozen reader outputs and strict ties.",
-    "stop": "Hard Scan must gain ten over Base and Random with positive lower bounds and preserve 90% of Age4 and Base intact wins. Test Group separately.",
-    "cost": "Frozen shared GPU1 reader, fresh replay and independent CPU audit, no training.",
-    "evidence": [
-      "F441",
-      "F444",
-      "F452",
-      "F514",
-      "F516",
-      "F520"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

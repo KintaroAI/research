@@ -840,3 +840,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F525](00525-recsa-call/README.md) Calibrate outside the report stream, record both first choices and check whether a gate detects only that a name is likely.
 
 [F526](00526-recsa-keyprior/README.md) Compute an earlier-passage score once, then compare corrected choices with the score alone, displaced scores and simple introduction features.
+
+[F523](00523-recsa-minedread/README.md) Count newly solved and newly lost addresses separately. Rerun the actual reader on intact and interrupted pairs. Track the same strict and full-vocabulary wins.
