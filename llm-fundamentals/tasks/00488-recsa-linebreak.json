@@ -1,0 +1,69 @@
+{
+  "id": "recsa-linebreak",
+  "plan": "llm-fundamentals/tasks/00488-recsa-linebreak.md",
+  "plan_sha256": "249647e31b4cca50ea66844235ffd8e53efb218a85f23ec49533ea22b9c1999d",
+  "setup": "Replace only the two blank lines with single newlines. Requalify the same F495 stories, five readers and anchors before any Long test.",
+  "claim": "Do single newlines restore reachable name recall enough to test distant evidence?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prior",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Pin previous controls, checkpoint identity, reader orders and original anchors."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Keep all bodies and compare every retokenized row to exactly two deleted IDs."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Replay original F495 near, short and erased comparisons on this device."
+    },
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Require all readers to pass Near and one global reader to pass both Near and Short."
+    },
+    {
+      "metric": "errors",
+      "group": "blind",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check erased answers, literal copying and trailing answer isolation."
+    },
+    {
+      "metric": "errors",
+      "group": "reach",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Confirm structural and numerical all-local blockade on every long edit."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify paired win thresholds, sign, ties and bounds."
+    }
+  ]
+}

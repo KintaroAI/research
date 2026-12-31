@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 500 experiments listed. [F00494](00494-recsa-delegate/README.md). The 4K sender improved interrupted preferences on 384 other identities and helped ordinary prediction overall. The name-like target guard remained unresolved.
+**State (2026-12-30)** · 501 experiments listed. [F00494](00494-recsa-delegate/README.md). The 4K sender improved interrupted preferences on 384 other identities and helped ordinary prediction overall. The name-like target guard remained unresolved.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -674,6 +674,7 @@ pip install torch numpy
 | [00497-subword-edgefill](./00497-subword-edgefill/) | Planned | Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates. |
 | [00498-subword-fidelity](./00498-subword-fidelity/) | Planned | Does matching the attention head predict imitation better than next-word quality? |
 | [00499-recsa-swap](./00499-recsa-swap/) | Planned | Can original dense positions and correcting summary weights rescue RecSA as a direct replacement? |
+| [00500-recsa-linebreak](./00500-recsa-linebreak/) | Planned | Do single newlines restore reachable name recall enough to test distant evidence? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

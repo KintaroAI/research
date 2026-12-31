@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F500](llm-fundamentals/00500-recsa-linebreak/README.md) · Do single newlines restore reachable name recall enough to test distant evidence?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F494](llm-fundamentals/00494-recsa-delegate/README.md) · On 384 other pairs Relay solved 87 interruptions versus two unassisted and 30 for either control. It gained 59 paired wins over Sender across placements. Name-like costs remained uncertain.
 

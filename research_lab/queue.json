@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-linebreak",
+    "track": "integration",
+    "title": "Do single newlines restore reachable name recall enough to test distant evidence?",
+    "hypothesis": "Replace only blank lines with ordinary line breaks, replay the F495 questions and require the same nearby and short controls.",
+    "test": "Replace only the two blank lines with single newlines. Requalify the same F495 stories, five readers and anchors before any Long test.",
+    "prerequisite": "Verify F495 assignments and outcomes on this device, exact edits, prior readers, scores and controls.",
+    "stop": "Require nearby and shorter story controls before any Long comparison. Stop on another failed control.",
+    "cost": "GPU1 frozen readers and CPU recount.",
+    "evidence": [
+      "F435",
+      "F480",
+      "F495"
+    ]
+  },
+  {
     "id": "recsa-swap",
     "track": "integration",
     "title": "Can original dense positions and correcting summary weights rescue RecSA as a direct replacement?",
