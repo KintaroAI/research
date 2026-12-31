@@ -179,3 +179,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F549](llm-fundamentals/00549-recsa-repeatread/README.md) · On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings.
 
 * [F543](llm-fundamentals/00543-recsa-continuous/README.md) · Protected retrieval saved .01548 bits/ID on interrupted passages and cost .00065 on intact text. The tree retained 90.25% of scan savings at 12.81% of comparisons.
+
+* [F553](llm-fundamentals/00553-recsa-streamrank/README.md) · Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys.

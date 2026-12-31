@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F553] will transfer F548 Found to F542 streams on identical F549 proposals and test actual Shared and Pointer predictions against exact cosine.
+[F553] confirmed Found on different stories. It put 178 more sources in the Even pair than exact cosine and 69 more on RareKeys. Shared saved another .003181 and .001262 balanced bits per subword respectively. Even added 24 harmed missing continuations.
 
 [F552] will test matched regular positions, removal of masks and a fixed 1,024-anchor bank on F543 continuous histories.
 

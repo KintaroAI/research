@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F543](llm-fundamentals/00543-recsa-continuous/README.md) · Protected retrieval saved .01548 bits/ID on interrupted passages and cost .00065 on intact text. The tree retained 90.25% of scan savings at 12.81% of comparisons.
+[F553](llm-fundamentals/00553-recsa-streamrank/README.md) · Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys.
 
-Test whether evenly spaced memory anchors retain continuous gains with matched search budget. Include intact and removed-source controls.
+With Found and Shared frozen, compare diverse candidate lists at matched search and reranking costs. Measure coverage, actual continuation savings and missing harms.
 
 Open work in `/tmp/recsa-1230`
 
 [F550](llm-fundamentals/00550-recsa-fastpost/README.md) · [F551](llm-fundamentals/00551-recsa-finalists/README.md) · [F552](llm-fundamentals/00552-recsa-grid/README.md)
-[F553](llm-fundamentals/00553-recsa-streamrank/README.md) · [F554](llm-fundamentals/00554-recsa-reconnect/README.md)
+[F554](llm-fundamentals/00554-recsa-reconnect/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

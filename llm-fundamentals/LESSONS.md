@@ -888,3 +888,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F549](00549-recsa-repeatread/README.md) Replicate each reader with its original controls and thresholds. Distinguish a helpful copy head from one that preserves the required share of full forecasts.
 
 [F543](00543-recsa-continuous/README.md) Score all IDs of a continuous block. Share an old bank and unmodified causal history, recompute only the current question states, and compare with separate interventions for every offset.
+
+[F553](00553-recsa-streamrank/README.md) Freeze the comparator and reader. On identical lists compare continuation prices with and without a source. Separate gains from newly recovered passages from changes when the source stayed out.

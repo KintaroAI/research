@@ -15,22 +15,6 @@
     ]
   },
   {
-    "id": "recsa-streamrank",
-    "track": "integration",
-    "title": "Do the corrected rankings improve retrieval and prediction beyond exact cosine on different stories?",
-    "hypothesis": "Transfer F548 Found to F542 streams on identical F549 proposals and test actual Shared and Pointer predictions against exact cosine.",
-    "test": "Transfer the fixed corrected F548 scorer to F542 streams and compare actual Shared and Pointer predictions.",
-    "prerequisite": "Recover F548 ranking and every original pair with supplied-address, causal prefix and source separation checks.",
-    "stop": "On Even require .003 present and .0015 balanced Shared gains over exact cosine with safeguards, RareKeys half those thresholds. Test Pointer separately.",
-    "cost": "Frozen F549 reader replay, compact traces, fresh verification and independent CPU audit. No timing claim.",
-    "evidence": [
-      "F542",
-      "F548",
-      "F549",
-      "F551"
-    ]
-  },
-  {
     "id": "recsa-grid",
     "track": "integration",
     "title": "Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary?",

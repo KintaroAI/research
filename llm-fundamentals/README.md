@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 555 experiments listed. [F00543](00543-recsa-continuous/README.md). Without supplied question timing, the protected content tree saved .01548 bits per ID on interrupted 128-ID endings, 90.25% of scan savings with 12.81% of comparisons. Removing the prefix left .00461 savings. Intact text cost .00065 extra. Only 15.3% of the interrupted gain came at the 192 dictionary words repeated from the prefix.
+**State (2026-12-31)** · 555 experiments listed. [F00553](00553-recsa-streamrank/README.md). On different stories Found put 178 more sources into the two Even slots than exact cosine and 69 more on RareKeys. Shared gained .003181 and .001262 balanced bits per subword respectively.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -727,7 +727,7 @@ pip install torch numpy
 | [00550-recsa-fastpost](./00550-recsa-fastpost/) | Planned | Can the index cut time while preserving every shortlist and exact downstream input at no higher storage cost? |
 | [00551-recsa-finalists](./00551-recsa-finalists/) | Planned | Do 16-way comparisons trained with naturally retrieved sources lead to better future predictions than cosine? |
 | [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
-| [00553-recsa-streamrank](./00553-recsa-streamrank/) | Planned | Do the corrected rankings improve retrieval and prediction beyond exact cosine on different stories? |
+| [00553-recsa-streamrank](./00553-recsa-streamrank/) | Frozen ranking improved Shared on separate stories | Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys. |
 | [00554-recsa-reconnect](./00554-recsa-reconnect/) | Planned | Does reading a neighborhood in a new prompt help after an interruption and still protect intact predictions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
