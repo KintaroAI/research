@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-closer",
+    "track": "integration",
+    "title": "Will reducing apparent age from 256 to 128 improve learned-address recall safely?",
+    "hypothesis": "Repeat F512 on the same open Gap and Lead stories with virtual age 128 and the same fixed addresses.",
+    "test": "Change only the rotary positions of F512's learned addresses to question minus 128.",
+    "prerequisite": "Verify F512 forecasts for unchanged, original-position and Group at 256. Test the closer positions and causal isolation.",
+    "stop": "Require ten net interrupted wins over original and unshifted, positive lower bounds and 90% identical intact wins. Separately compare to 256.",
+    "cost": "Frozen GPU1 reader and CPU recount. No tuning or training.",
+    "evidence": [
+      "F441",
+      "F444",
+      "F511",
+      "F512"
+    ]
+  },
+  {
     "id": "recsa-confirmage",
     "track": "integration",
     "title": "Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs?",

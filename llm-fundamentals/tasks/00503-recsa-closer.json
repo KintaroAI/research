@@ -1,0 +1,53 @@
+{
+  "id": "recsa-closer",
+  "plan": "llm-fundamentals/tasks/00503-recsa-closer.md",
+  "plan_sha256": "abcaea232309ff0459aca3823283c4f129efed806efac3c4e33cb7298d002f38",
+  "setup": "Change only the rotary positions of F512's learned addresses to question minus 128.",
+  "claim": "Will reducing apparent age from 256 to 128 improve learned-address recall safely?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Pin reader, placement and archived scores."
+    },
+    {
+      "metric": "errors",
+      "group": "placements",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Preserve learned proposals, visibility and actual source slots."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce unchanged reader, GroupOld and Group at age 256."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Test new virtual coordinates and suffix isolation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify paired gains, overlap and thresholds."
+    }
+  ]
+}
