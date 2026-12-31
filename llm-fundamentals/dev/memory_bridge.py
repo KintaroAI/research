@@ -250,6 +250,7 @@ def score(io,writer,out,arm,verify):
     fit = load(out/"fit.json")
     assert digest(out/"weights.pt")==fit["checkpoint"]
     m,_ = new_adapter(io)
+    m.rms = fit["rms"]
     m.load_state_dict(torch.load(out/"weights.pt", map_location="cuda", weights_only=True))
     panel = Bank(io,writer,"test",True)
     timing,results = {},{}
@@ -265,9 +266,17 @@ def score(io,writer,out,arm,verify):
         assert results[k]["groups"] == 0
         results[k]["gain"] = mm.delta(panel.rows,"learned",k)
     results["exact"]=panel.exact
+    from memory_endpoint import details
+    observations = {}
     for t in ("left","right"):
-        results[t]=evaluate(m,io,panel,t)
-        print(t,results[t])
+        for text in (False,True):
+            name = t+("_text" if text else "")
+            results[name], observations[name] = details(m,io,panel,t,text)
+            print(name,results[name])
+    if verify:
+        assert observations == load(out/"components.json")
+    else:
+        save(out/"components.json",observations)
     timing.update(peak_bytes=torch.cuda.max_memory_allocated(),**metadata(m,io,writer))
     store_results(out,panel.rows,dict(inverse=results),timing,verify)
 
