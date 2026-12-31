@@ -773,6 +773,7 @@ pip install torch numpy
 | [00596-memory-covariance](./00596-memory-covariance/) | Discover a shared key from neighboring records | Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. |
 | [00597-memory-index](./00597-memory-index/) | Index an association and keep the old versions | At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. |
 | [00598-memory-recall](./00598-memory-recall/) | Return to an activity after other writes | The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. |
+| [00599-memory-repair](./00599-memory-repair/) | Let a predicted name choose the next read | Planned. Follow the most recent schedule of a predicted owner and compare with a distilled address rule. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
