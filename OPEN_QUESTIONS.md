@@ -1354,3 +1354,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a greedy route detect when a summary is insufficient?
 
 **31 December 2026.** [F600](llm-fundamentals/00600-memory-width/README.md) Test a linear scan of the summaries on fresh six-box questions, including missing matches and conflicting cues.
+
+## Do summaries preserve who gave a box to whom?
+
+**31 December 2026.** [F601](llm-fundamentals/00601-memory-insufficient/README.md) Reverse subject and object while holding the word bag fixed. Compare pooled summaries with a frozen reader that records semantic roles.

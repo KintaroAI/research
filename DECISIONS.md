@@ -2346,3 +2346,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Make the intermediate decision observable before trusting binary success
 
 **31 December 2026.** [F600](llm-fundamentals/00600-memory-width/README.md) Trace both choices. Greedy vector matching without fitting the six coefficients gave 17,408/17,408 in a follow-up. F596 had already learned the slots. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route.
+
+## Distinguish the reason for refusing an answer
+
+**31 December 2026.** [F601](llm-fundamentals/00601-memory-insufficient/README.md) Count competing links locally. Always include a plain mean when the correct relation can be found by word overlap. Thresholds used labeled pilot cases. Each clause had only one possible person and the records were supplied.

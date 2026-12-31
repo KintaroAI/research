@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 601 experiments listed. [F00600](00600-memory-width/README.md). The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040.
+**State (2026-12-31)** · 602 experiments listed. [F00601](00601-memory-insufficient/README.md). Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -775,7 +775,7 @@ pip install torch numpy
 | [00598-memory-recall](./00598-memory-recall/) | Return to an activity after other writes | The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. |
 | [00599-memory-repair](./00599-memory-repair/) | Let a predicted name choose the next read | A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108. |
 | [00600-memory-width](./00600-memory-width/) | Test the two-choice shortcut on larger sets | The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. |
-| [00601-memory-insufficient](./00601-memory-insufficient/) | Know when a summary lacks evidence | Planned. Test missing, conflicting and irrelevant evidence while reading one clause at a time. |
+| [00601-memory-insufficient](./00601-memory-insufficient/) | Know when a summary lacks evidence | Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

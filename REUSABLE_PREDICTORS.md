@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F600](llm-fundamentals/00600-memory-width/README.md)
-The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F601](llm-fundamentals/00601-memory-insufficient/README.md)
+Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. Thresholds used labeled pilot cases. Each clause had only one possible person and the records were supplied.
 
-**Next** Test a linear scan of the summaries on fresh six-box questions, including missing matches and conflicting cues.
-Use the frozen F596 selector, no router training and open probes only. Keep the closed exam sealed.
+**Next** Reverse subject and object while holding the word bag fixed. Compare pooled summaries with a frozen reader that records semantic roles.
+Use two readings of an English transfer and a counterbalanced changed order. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

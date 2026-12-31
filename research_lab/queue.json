@@ -1,17 +1,17 @@
 [
   {
-    "id": "memory-insufficient",
+    "id": "memory-transfer-roles",
     "track": "main",
-    "title": "Recognize missing or conflicting evidence",
-    "hypothesis": "A useful lookup needs to distinguish missing or ambiguous evidence from a unique match.",
-    "test": "Scan one set at a time. Compare a confidence gate with greedy matching, literal rules and simpler pooling.",
-    "prerequisite": "Check true slots, valid evidence, negative cases and exact answer verification.",
-    "stop": "Reject blind guessing or rules that discard too many valid answers.",
-    "cost": "Single frozen comparison on fresh inputs",
+    "title": "Can an event record preserve who gave what to whom?",
+    "hypothesis": "An order-independent representation must fail under role reversal. A frozen language model may write ordered roles for later use.",
+    "test": "Contrast swapped actors and given versus received statements with identical word bags per verb.",
+    "prerequisite": "Verify correct role and shortcut fixtures, valid prompts and immutable writes.",
+    "stop": "Limit the claim to the supplied roles if only a hand rule works.",
+    "cost": "Single frozen readout test",
     "evidence": [
       "F596",
-      "F598",
-      "F600"
+      "F600",
+      "F601"
     ]
   },
   {

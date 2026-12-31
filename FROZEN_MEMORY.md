@@ -78,3 +78,7 @@ A predicted owner recovered 77/128 complete scenes with updated schedules. The d
 ### [F600](llm-fundamentals/00600-memory-width/README.md) · Test the two-choice shortcut on larger sets
 
 The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. Two supplied records, a unique answer and a fixed 32-name readout. No benefit over the strongest unfitted route. Trace both choices. Greedy vector matching without fitting the six coefficients gave 17,408/17,408 in a follow-up. F596 had already learned the slots.
+
+### [F601](llm-fundamentals/00601-memory-insufficient/README.md) · Know when a summary lacks evidence
+
+Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. Thresholds used labeled pilot cases. Each clause had only one possible person and the records were supplied. Count competing links locally. Always include a plain mean when the correct relation can be found by word overlap.
