@@ -185,3 +185,5 @@ includes stable IDs with trainable embeddings.
 * [F491](llm-fundamentals/00491-subword-edgemix/README.md) · Quarter short practice kept two- and four-leaf gains within the original margins. No three-leaf bracket passed. The earlier pair helped older repeats and the later pair helped overall.
 
 * [F496](llm-fundamentals/00496-subword-replay/README.md) · One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives.
+
+* [F494](llm-fundamentals/00494-recsa-delegate/README.md) · On 384 other pairs Relay solved 87 interruptions versus two unassisted and 30 for either control. It gained 59 paired wins over Sender across placements. Name-like costs remained uncertain.

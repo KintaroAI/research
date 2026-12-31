@@ -62,23 +62,6 @@
     ]
   },
   {
-    "id": "recsa-delegate",
-    "track": "integration",
-    "title": "Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts?",
-    "hypothesis": "Repeat F489 on different open stories and measure the cost of requesting a location on ordinary forecasts.",
-    "test": "Use F489 without changes on 384 different pairs and 3,840 ordinary targets.",
-    "prerequisite": "Match F489 choices on controlled examples, check the F452 construction and verify causal isolation.",
-    "stop": "Replicate 75 interrupted wins with 90% intact retention, paying under .002 bits overall and .05 on name-like targets.",
-    "cost": "Frozen F461 and F420, 384 pairs and 3,840 ordinary queries. GPU 0.",
-    "evidence": [
-      "F441",
-      "F452",
-      "F461",
-      "F465",
-      "F489"
-    ]
-  },
-  {
     "id": "recsa-tail",
     "track": "integration",
     "title": "Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K?",

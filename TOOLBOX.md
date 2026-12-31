@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F495] will put one name beyond local reach before a child reads an intact story, then move it near the question and compare five readers.
 
-[F494] will repeat F489 on different open stories and measure the cost of requesting a location on ordinary forecasts.
+[F494] read a transmitted address on 384 additional pairs. Interrupted wins rose from two to 87 versus 30 for both controls. Ordinary prediction saved .01832 bits, but the name-like upper bound was +.07873.
 
 [F492] will compare seven readers on identical ordinary targets from 1K to 262K. Compare a long reader against a short reset and swap the distant prefixes.
 

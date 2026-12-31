@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 500 experiments listed. [F00496](00496-subword-replay/README.md). CPU replay reconstructed all frozen subword attention policies within .000005. Time8 had least head error. Recent had cheapest forecasts among the alternatives. The screen got 6 of 10 pair orders right and just 2 on the tail.
+**State (2026-12-30)** · 500 experiments listed. [F00494](00494-recsa-delegate/README.md). The 4K sender improved interrupted preferences on 384 other identities and helped ordinary prediction overall. The name-like target guard remained unresolved.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -668,7 +668,7 @@ pip install torch numpy
 | [00491-subword-edgemix](./00491-subword-edgemix/) | Mixed practice passed. Three-leaf transfer missed | Quarter short practice kept two- and four-leaf gains within the original margins. No three-leaf bracket passed. The earlier pair helped older repeats and the later pair helped overall. |
 | [00492-recsa-tail](./00492-recsa-tail/) | Planned | Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K? |
 | [00493-subword-visible](./00493-subword-visible/) | Visible evidence helped after gaps but missed transfer | Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed. |
-| [00494-recsa-delegate](./00494-recsa-delegate/) | Planned | Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts? |
+| [00494-recsa-delegate](./00494-recsa-delegate/) | Address reuse transferred at 4K, subset uncertainty remained | On 384 other pairs Relay solved 87 interruptions versus two unassisted and 30 for either control. It gained 59 paired wins over Sender across placements. Name-like costs remained uncertain. |
 | [00495-recsa-storytime](./00495-recsa-storytime/) | Planned | Will a child’s name survive a complete story when no local layer chain can reach it? |
 | [00496-subword-replay](./00496-subword-replay/) | Prediction ranking missed | One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives. |
 | [00497-subword-edgefill](./00497-subword-edgefill/) | Planned | Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates. |

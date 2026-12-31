@@ -13,15 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F496](llm-fundamentals/00496-subword-replay/README.md) · One frozen subword capture ranked candidates by head error. It got six of ten forecast comparisons right, and two in the last quarter. Time8 best imitated Dense. Recent had the smallest overall loss among alternatives.
+[F494](llm-fundamentals/00494-recsa-delegate/README.md) · On 384 other pairs Relay solved 87 interruptions versus two unassisted and 30 for either control. It gained 59 paired wins over Sender across placements. Name-like costs remained uncertain.
 
-F498 compares imitation with prediction over more rows. F499 applies the eight-way tree to the same frozen dense checkpoint.
+F485 isolates one trained search head. F492 checks ordinary forecasts against dense resets. F499 checks replacement without fitting.
 
 Open work in `/tmp/recsa-1230`
 
 [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md)
-[F494](llm-fundamentals/00494-recsa-delegate/README.md) · [F495](llm-fundamentals/00495-recsa-storytime/README.md) · [F497](llm-fundamentals/00497-subword-edgefill/README.md)
-[F498](llm-fundamentals/00498-subword-fidelity/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md)
+[F495](llm-fundamentals/00495-recsa-storytime/README.md) · [F497](llm-fundamentals/00497-subword-edgefill/README.md) · [F498](llm-fundamentals/00498-subword-fidelity/README.md)
+[F499](llm-fundamentals/00499-recsa-swap/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
