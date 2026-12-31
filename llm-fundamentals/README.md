@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 464 experiments listed. [F00453](00453-subword-rehearse/README.md). Practicing one and four messages improved reading four, but cost more than the tolerance on one. Every longer schedule passed with the last 16 literal IDs kept.
+**State (2026-12-30)** · 464 experiments listed. [F00446](00446-recsa-resume/README.md). Interruption practice gained 32 interrupted dense pairs and seven tree pairs at 4K, losing 34 and 37 intact. Neither transferred to 16K.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -620,7 +620,7 @@ pip install torch numpy
 | [00443-subword-repfold](./00443-subword-repfold/) | Both registered tests passed, long missing guard narrow | Regroup saved an extra .004894 bits at gaps 0 and 32 on F376. Its .004742 advantage at gap 96 passed, but dropping 39 partial-batch stories moved the missing-source lower bound to −.001032. |
 | [00444-recsa-index](./00444-recsa-index/) | Both gates missed | The 16K content index solved 12/128 interrupted pairs for 18.83% of scan comparisons versus 17 with a scan. Time solved eight and shuffled grouping ten. |
 | [00445-recsa-reread](./00445-recsa-reread/) | Copy missed retention, neighbors helped | Reading the 49-token passage raised 4K interrupted recall from 26 to 60 and 16K from 17 to 38. At 4K intact recall fell from 85 with recent text to 62, missing retention. |
-| [00446-recsa-resume](./00446-recsa-resume/) | Planned | Can next-token training on interrupted text recover distant names while preserving ordinary text? |
+| [00446-recsa-resume](./00446-recsa-resume/) | Both missed recovery | At 4K, Dense gained 32 interrupted wins but lost 34 intact versus matched intact practice. Tree gained seven and lost 37. Both solved zero interrupted pairs at 16K. |
 | [00447-subword-padfold](./00447-subword-padfold/) | Prediction, paired controls and both missing-source limits passed | Full batches on all 1,396 stories left all source choices unchanged. Regroup gained .004822 bits at gap 96. The missing-source lower bound stayed above −.001 at −.000943. |
 | [00448-recsa-accept](./00448-recsa-accept/) | Both blending goals missed | The adaptive gate put just 13.58% mean weight on retrieval at interrupted 4K queries. It solved 85 intact and 16 interrupted pairs against 82 and 48 for a fixed blend. |
 | [00449-subword-chain](./00449-subword-chain/) | Four failed. Mixed MeanB passed | Four Joint messages cost .2126 and .3254 extra bits over one but saved .8500 and 1.0610 on early repeats over two. Three MeanB messages followed by 16 literals saved .03949 and .02646 bits over the latest 22 IDs. |

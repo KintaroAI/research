@@ -111,3 +111,5 @@ includes stable IDs with trainable embeddings.
 * [F459](llm-fundamentals/00459-recsa-ordinary/README.md) · On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token.
 
 * [F453](llm-fundamentals/00453-subword-rehearse/README.md) · Joint Blend saved .2841 and .3690 bits when reading four messages over matched one-message training but cost .0770 and .0711 more when reading one. Three older MeanB messages plus 16 literals saved .0886 and .0790 over 22 literals.
+
+* [F446](llm-fundamentals/00446-recsa-resume/README.md) · At 4K, Dense gained 32 interrupted wins but lost 34 intact versus matched intact practice. Tree gained seven and lost 37. Both solved zero interrupted pairs at 16K.

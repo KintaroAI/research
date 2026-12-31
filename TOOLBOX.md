@@ -1888,7 +1888,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F448] weighted two contexts by their fit to 32 visible IDs. Adaptive mixing solved 85 intact and 16 interrupted pairs at 4K. Equal mixing solved 82 and 48.
 
-[F446] will give dense and chronological readers paired 4K practice with the same repeated-word loss and shift only the filler.
+[F446] upweighted one repeated word in each of 32,768 stories. At 4K the dense reader gained 32 interrupted pairs at a cost of 34 intact. The tree gained seven and lost 37. At 16K neither solved a break.
 
 [F445] held lookup fixed and copied 49 IDs into short context. Interrupted wins rose from 26 to 60/128 at 4K. The word alone gave eight. Intact wins fell from 85 recent to 62.
 

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00453 · Practicing one and four messages improved reading four, but cost more than the tolerance on one. Every longer schedule passed with the last 16 literal IDs kept. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00446 · Interruption practice gained 32 interrupted dense pairs and seven tree pairs at 4K, losing 34 and 37 intact. Neither transferred to 16K. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -702,6 +702,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F459](00459-recsa-ordinary/README.md) Run retrieval outside known questions. Score name-like and other targets separately and preserve all probability outside the eligible set.
 
 [F453](00453-subword-rehearse/README.md) Practice different numbers of messages with the same operations and targets. Test the original task as well as extension, including literal suffixes.
+
+[F446](00446-recsa-resume/README.md) Move filler within paired training stories while holding the word, position and training schedule fixed. Compare autonomous openings and ordinary language cost.
 
 ## Build & Test Commands
 

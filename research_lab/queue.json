@@ -107,21 +107,6 @@
     ]
   },
   {
-    "id": "recsa-resume",
-    "track": "integration",
-    "title": "Can next-token training on interrupted text recover distant names while preserving ordinary text?",
-    "hypothesis": "Give dense and chronological readers paired 4K practice with the same repeated-word loss and shift only the filler.",
-    "test": "Give dense and recursive readers identical words, repeated-target loss and update budget. Change only whether filler separates mentions.",
-    "prerequisite": "Reproduce both F435 starting readers and independently recover paired training streams.",
-    "stop": "Require 32 at 4K, ten more than Intact and preserve ordinary performance. Test 16K extension separately.",
-    "cost": "GPU 0. Four runs of 32,768 updates at 4,096 targets. Fresh checkpoint evaluation.",
-    "evidence": [
-      "F431",
-      "F435",
-      "F441"
-    ]
-  },
-  {
     "id": "subword-lifespan",
     "track": "integration",
     "title": "Can the first and most recent writers preserve unpracticed intermediate archives as well as rotating all previous writers through two slots?",
