@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F580](llm-fundamentals/00580-recsa-firstprior/README.md) · Can recalibrating one passage increase Visible savings and reach the original 95 percent target at the same quota?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Visible retained 93.32% of Mix gains, beating random by .000847 bits per target. Address retained 93.38%. All missed 95% at 20.02% fewer hidden and 18.18% fewer output rows.
 

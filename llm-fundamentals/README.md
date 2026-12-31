@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 580 experiments listed. [F00576](00576-recsa-secondvalue/README.md). A gate fitted on disjoint F478 stories kept 93.32% of Mix savings at half the second reads. Predicting the second source kept 93.38%. Random allocation kept 89.89% in expectation.
+**State (2026-12-31)** · 581 experiments listed. [F00576](00576-recsa-secondvalue/README.md). A gate fitted on disjoint F478 stories kept 93.32% of Mix savings at half the second reads. Predicting the second source kept 93.38%. Random allocation kept 89.89% in expectation.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -754,6 +754,7 @@ pip install torch numpy
 | [00577-recsa-damped](./00577-recsa-damped/) | Planned | Can a smaller contribution preserve useful value-selected reads without excess intact cost? |
 | [00578-recsa-pairstop](./00578-recsa-pairstop/) | Planned | Can compact pair search preserve every Half decision with fewer probes and fewer bytes? |
 | [00579-recsa-permute](./00579-recsa-permute/) | Planned | Can guarded retrieval recognize a return before it has seen the next 128 words? |
+| [00580-recsa-firstprior](./00580-recsa-firstprior/) | Planned | Can recalibrating one passage increase Visible savings and reach the original 95 percent target at the same quota? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
