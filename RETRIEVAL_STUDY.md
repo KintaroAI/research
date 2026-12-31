@@ -321,3 +321,5 @@ both local baselines on separate evaluation stories.
 * [F569](llm-fundamentals/00569-recsa-echo/README.md) · Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting.
 
 * [F570](llm-fundamentals/00570-recsa-backoff/README.md) · In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere.
+
+* [F565](llm-fundamentals/00565-recsa-mixcost/README.md) · Mix retained all F555 decisions and took 12.46% longer than Even, 21.64% less than RareKeys and 31.44% less than Wide. The compiled traversal cut total Mix time by 13.44%.

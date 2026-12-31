@@ -77,23 +77,6 @@
     ]
   },
   {
-    "id": "recsa-mixcost",
-    "track": "integration",
-    "title": "Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together?",
-    "hypothesis": "Time F555 Mix through Found and Shared against both full single searches and Wide, including a compiled tree traversal and on-demand half keys.",
-    "test": "Use the real F555 combined search and single search controls on F542 with F557 on-demand Found and Shared. Measure end-to-end time and storage on CPU and a 4090.",
-    "prerequisite": "Recover all visited leaves, proposals, work counters, pair selections and forecasts on F542.",
-    "stop": "Match every decision. Mix costs at most 1.25 times each full single search, at most .95 times Wide. Separate .95 threshold over NumPy Mix.",
-    "cost": "Single CPU thread. Frozen readers, isolated GPU1 during measurement. No training.",
-    "evidence": [
-      "F542",
-      "F550",
-      "F553",
-      "F555",
-      "F557"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

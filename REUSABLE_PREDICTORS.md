@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F573](llm-fundamentals/00573-recsa-selectread/README.md) · Can the score gap keep at least 95 percent of the gains at 15 percent fewer actual positions and output projections?
-
-[F572](llm-fundamentals/00572-recsa-vspans/README.md) · Does reading a passage help beyond literal phrase recall?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F570](llm-fundamentals/00570-recsa-backoff/README.md) · In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere.
+[F565](llm-fundamentals/00565-recsa-mixcost/README.md) · Mix retained all F555 decisions and took 12.46% longer than Even, 21.64% less than RareKeys and 31.44% less than Wide. The compiled traversal cut total Mix time by 13.44%.
 
-Check if reopening an older passage helps beyond copying earlier phrases.
+Test which queries warrant both searches and the Shared reader without a supplied return time. Keep intact and displaced-memory controls.
 
 Open work in `/tmp/recsa-1230`
 
-[F565](llm-fundamentals/00565-recsa-mixcost/README.md) · [F566](llm-fundamentals/00566-recsa-spread/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md)
-[F571](llm-fundamentals/00571-recsa-pairclue/README.md)
+[F566](llm-fundamentals/00566-recsa-spread/README.md) · [F568](llm-fundamentals/00568-recsa-headcache/README.md) · [F571](llm-fundamentals/00571-recsa-pairclue/README.md)
+[F572](llm-fundamentals/00572-recsa-vspans/README.md) · [F573](llm-fundamentals/00573-recsa-selectread/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

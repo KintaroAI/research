@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 574 experiments listed. [F00570](00570-recsa-backoff/README.md). Phrase votes added .001060 and .36855 over one-ID transition controls on stories and plays. The whole-word subsets missed both thresholds.
+**State (2026-12-31)** · 574 experiments listed. [F00565](00565-recsa-mixcost/README.md). For 128 prompted resumptions native Mix took 115.8 ms, Even 102.9, RareKeys 147.4 and Wide 168.8. Mix preserved .024690 bits per subword over Recent.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -739,7 +739,7 @@ pip install torch numpy
 | [00562-recsa-livepost](./00562-recsa-livepost/) | Fast individual inserts and exact growing lookup | Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms. |
 | [00563-recsa-lookback](./00563-recsa-lookback/) | Recent local prices reduced intact lookups | History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present. |
 | [00564-recsa-phase](./00564-recsa-phase/) | Retrieval gains survived unfamiliar alignment to the reset clock | History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories. |
-| [00565-recsa-mixcost](./00565-recsa-mixcost/) | Planned | Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together? |
+| [00565-recsa-mixcost](./00565-recsa-mixcost/) | Mixed lookup passed through the final forecast | Mix retained all F555 decisions and took 12.46% longer than Even, 21.64% less than RareKeys and 31.44% less than Wide. The compiled traversal cut total Mix time by 13.44%. |
 | [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
 | [00567-recsa-tape](./00567-recsa-tape/) | Uninterrupted text did not confirm the memory advantage | Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays. |
 | [00568-recsa-headcache](./00568-recsa-headcache/) | Planned | Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions? |

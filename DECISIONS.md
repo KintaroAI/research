@@ -2257,3 +2257,8 @@ preserved every Found comparison input with 24 MiB less storage per bank at 4.25
 
 **31 December 2026.** [F562](llm-fundamentals/00562-recsa-livepost/README.md)
 removed the full frequency refresh at every write while preserving all lexical rankings and scores. The query now refreshes at most 191 weights and uses private scratch.
+
+## Separate serving cost from index construction
+
+**31 December 2026.** [F565](llm-fundamentals/00565-recsa-mixcost/README.md)
+preserved all F555 choices. Two half searches with one common comparison beat full lexical search in both savings and time. Even alone needed less time, storage and only the tree. The tree cost nearly eight seconds per bank to construct.

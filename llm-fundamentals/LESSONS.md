@@ -924,3 +924,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F569](00569-recsa-echo/README.md) Keep the last matches of an exact pair, extend the match and vote on the observed successor. Maintain causal copy-weight odds including zero for each match length.
 
 [F570](00570-recsa-backoff/README.md) Add frequency and previous-token controls before inferring meaning from a phrase cache. Separate formatting and word fragments for evaluation only.
+
+[F565](00565-recsa-mixcost/README.md) Use a single query encoding for both traversals. Keep identical finalist budgets, include reranking and compare choices, bytes and completions at the measured costs.

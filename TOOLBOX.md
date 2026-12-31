@@ -2802,7 +2802,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F567] found History slightly worse on 1,048,576 uninterrupted TinyStories tokens. The Shakespeare advantage nearly vanished against displaced memory.
 
-[F565] will time F555 Mix through Found and Shared against both full single searches and Wide, including a compiled tree traversal and on-demand half keys.
+[F565] measured the full F555 mixed reader over 128 questions. Mix saved .024690 bits in 115.8 ms, Even .021893 in 102.9 ms, RareKeys .022812 in 147.4 ms and Wide .027372 in 168.8 ms. Recent took 14.4 ms.
 
 [F564] retained .04802 per interrupted ID at arbitrary clock phase against adaptive local, .04701 specific to having the earlier source. Serving 32.73% of intact endings with a read cost .00430 versus 512.
 
