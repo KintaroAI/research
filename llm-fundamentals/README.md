@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 505 experiments listed. [F00498](00498-subword-fidelity/README.md). One archived subword capture correctly ranked all ten pairs by full-distribution KL and changes to top choices. It ranked seven by actual loss. Time8 most closely imitated Full. Recent beat Time8 by .00181 bits per ID in actual loss.
+**State (2026-12-30)** · 505 experiments listed. [F00492](00492-recsa-tail/README.md). At 65K Tree then local and Local cost 2.11288 and 2.10281 against a Dense 4K reset at 2.14265. Replacing earlier text changed 154 and zero first predictions respectively.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -666,7 +666,7 @@ pip install torch numpy
 | [00489-recsa-relay](./00489-recsa-relay/) | One address helped at 4K and missed at 16K | At 4K the trained head sent the right group on both edits for 34 pairs. A second reader solved 25 interrupted pairs versus one alone, keeping 84 intact. At 16K it solved eight interrupted. |
 | [00490-subword-lateaccess](./00490-subword-lateaccess/) | Later permission helped but failed transfer | A single late opportunity improved on permanent silence at both large sizes but did not meet the joint transfer guard. At a gap of 96 it more than doubled Selective savings while retaining only about a third of Soft. |
 | [00491-subword-edgemix](./00491-subword-edgemix/) | Mixed practice passed. Three-leaf transfer missed | Quarter short practice kept two- and four-leaf gains within the original margins. No three-leaf bracket passed. The earlier pair helped older repeats and the later pair helped overall. |
-| [00492-recsa-tail](./00492-recsa-tail/) | Planned | Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K? |
+| [00492-recsa-tail](./00492-recsa-tail/) | Tree then local stayed competitive and Local led | Tree then local and Local beat a 4K dense reset at both 16K and 65K. Replacing 61K earlier positions changed 154 tree-then-local choices with no clear average gain from the original past. |
 | [00493-subword-visible](./00493-subword-visible/) | Visible evidence helped after gaps but missed transfer | Visible candidate savings over Recent helped more than rotating the same permissions. The gap panels improved on the original lead by .00330 and .00268 bits, with only the first interval clear. At 524,288, 75 of 1,536 missing cases were harmed. |
 | [00494-recsa-delegate](./00494-recsa-delegate/) | Address reuse transferred at 4K, subset uncertainty remained | On 384 other pairs Relay solved 87 interruptions versus two unassisted and 30 for either control. It gained 59 paired wins over Sender across placements. Name-like costs remained uncertain. |
 | [00495-recsa-storytime](./00495-recsa-storytime/) | Stopped at the short-story control | Five readers solved 46–58 of 64 nearby pairs. Even Dense solved zero with a short story in between. The test stopped before evaluating distant attention. |

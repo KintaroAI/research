@@ -78,23 +78,6 @@
     ]
   },
   {
-    "id": "recsa-tail",
-    "track": "integration",
-    "title": "Can a tree preserve ordinary prediction quality at long lengths and compete with resetting Dense to 4K?",
-    "hypothesis": "Compare seven readers on identical ordinary targets from 1K to 262K. Compare a long reader against a short reset and swap the distant prefixes.",
-    "test": "Use seven fixed readers, vary the length over identical targets and displace distant prefixes.",
-    "prerequisite": "Recover F435 and F480 exact loss arrays. Check causal behavior, rotary placement and all-local invariance.",
-    "stop": "Keep the upper cost within .03 bits of the same reader at 4K and Dense reset to 4K.",
-    "cost": "Seven frozen readers on 28 open windows. Wait for F480. GPU 0.",
-    "evidence": [
-      "F420",
-      "F431",
-      "F435",
-      "F473",
-      "F480"
-    ]
-  },
-  {
     "id": "recsa-onehead",
     "track": "integration",
     "title": "Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality?",

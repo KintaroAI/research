@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00498 · One archived subword capture correctly ranked all ten pairs by full-distribution KL and changes to top choices. It ranked seven by actual loss. Time8 most closely imitated Full. Recent beat Time8 by .00181 bits per ID in actual loss. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00492 · At 65K Tree then local and Local cost 2.11288 and 2.10281 against a Dense 4K reset at 2.14265. Replacing earlier text changed 154 and zero first predictions respectively. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -788,6 +788,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F497](00497-subword-edgefill/README.md) Test repeated leaves at constant merger cost. Compare each passage separately, a dedicated short model and replacing the full set of repeated references.
 
 [F498](00498-subword-fidelity/README.md) Rank by offline head output error to check imitation. For actual next-word quality, run the substitutions in all layers and measure actual validation loss. Track first-choice corrections and regressions separately.
+
+[F492](00492-recsa-tail/README.md) Score identical suffixes at every length, including short resets. Replace earlier content at the same shape to detect remote influence.
 
 ## Build & Test Commands
 

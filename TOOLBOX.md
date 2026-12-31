@@ -1882,7 +1882,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F494] read a transmitted address on 384 additional pairs. Interrupted wins rose from two to 87 versus 30 for both controls. Ordinary prediction saved .01832 bits, but the name-like upper bound was +.07873.
 
-[F492] will compare seven readers on identical ordinary targets from 1K to 262K. Compare a long reader against a short reset and swap the distant prefixes.
+[F492] checked the same 14,336 predictions. Tree then local and Local beat Dense reset by .02977 and .03985 bits at 65K. Changing the earlier 61K changed 154 and zero first predictions.
 
 [F489] sent one address from F461 to F420. Interrupted 4K wins rose from one to 25 versus 13 for displaced supervision and ten for nearby addresses. Intact wins were 84 versus 81 unassisted.
 

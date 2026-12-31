@@ -12,21 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F504](llm-fundamentals/00504-recsa-nearest/README.md) · Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions?
-
-[F503](llm-fundamentals/00503-recsa-position/README.md) · Can preserving fast rotations and slowing low frequencies recover dense predictions on long input?
-
-[F502](llm-fundamentals/00502-subword-namecheck/README.md) · Does the ordinary imitation ranking predict which attention policy retains the same dense name wins?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F498](llm-fundamentals/00498-subword-fidelity/README.md) · F498 on 262,144 targets confirmed an imitation advantage of three pairs [3, 3]. Validation loss using 16 other rows ranked all ten pairs correctly on actual cost. All five replacements met the practical margins.
+[F492](llm-fundamentals/00492-recsa-tail/README.md) · Tree then local and Local beat a 4K dense reset at both 16K and 65K. Replacing 61K earlier positions changed 154 tree-then-local choices with no clear average gain from the original past.
 
-Separate offline head fidelity from actual prediction. Test how many complete validation windows are needed for reliable selection across methods and fresh data.
+F503 checks whether changing only rotary frequencies restores Dense at 16K. F504 tests a small reservation for nearby words inside the corrected tree.
 
 Open work in `/tmp/recsa-1230`
 
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md)
-[F501](llm-fundamentals/00501-subword-edgepractice/README.md)
+[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md) · [F501](llm-fundamentals/00501-subword-edgepractice/README.md)
+[F502](llm-fundamentals/00502-subword-namecheck/README.md) · [F503](llm-fundamentals/00503-recsa-position/README.md) · [F504](llm-fundamentals/00504-recsa-nearest/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
