@@ -163,3 +163,5 @@ includes stable IDs with trainable embeddings.
 * [F482](llm-fundamentals/00482-subword-keymetric/README.md) · The first writer found only 93 of 1,536 original records using its own queries. Current queries with old keys found 117 and rebuilding found 447. Both metric changes failed.
 
 * [F484](llm-fundamentals/00484-subword-edgepack/README.md) · Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits.
+
+* [F478](llm-fundamentals/00478-subword-lexbank/README.md) · Keeping the learned first and voting by literal overlap on the second improved 819 to 956. Retrieving by rare terms first and using keys second found 988.

@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F489](llm-fundamentals/00489-recsa-relay/README.md) · Can a supervised routing head provide a useful address to another frozen reader without harming intact recall?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F484](llm-fundamentals/00484-subword-edgepack/README.md) · Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits.
+[F478](llm-fundamentals/00478-subword-lexbank/README.md) · Keeping the learned first and voting by literal overlap on the second improved 819 to 956. Retrieving by rare terms first and using keys second found 988.
 
-Test the 14-byte child format with a second merge at the next level up the tree.
+Reduce the number of raw IDs read by RareKeys. Repeat both orders with the same learned key and permission controls on a distinct population.
 
 Open work in `/tmp/recsa-1230`
 
-[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F478](llm-fundamentals/00478-subword-lexbank/README.md)
-[F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F486](llm-fundamentals/00486-subword-delayread/README.md)
-[F487](llm-fundamentals/00487-subword-edgelevel/README.md) · [F488](llm-fundamentals/00488-subword-pairread/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F473](llm-fundamentals/00473-recsa-sampled/README.md) · [F480](llm-fundamentals/00480-recsa-layerwise/README.md)
+[F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F486](llm-fundamentals/00486-subword-delayread/README.md) · [F487](llm-fundamentals/00487-subword-edgelevel/README.md)
+[F488](llm-fundamentals/00488-subword-pairread/README.md) · [F489](llm-fundamentals/00489-recsa-relay/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

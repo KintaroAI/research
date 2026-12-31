@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 490 experiments listed. [F00484](00484-subword-edgepack/README.md). Four bits per coordinate reduced storage of both children from 112 to 28 bytes. The largest upper cost penalty was .00274 bits per subword against FP16 and .00530 against Direct. Three bits remained inconclusive.
+**State (2026-12-30)** · 490 experiments listed. [F00478](00478-subword-lexbank/README.md). At 49,152 records, a literal second slot improved correct final choices from 819 to 956 on 3,072 separate questions. Inverting the order gave 988 and .02962 bits saved versus .02560 for the tree, with about ten times as many raw IDs read.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -652,7 +652,7 @@ pip install torch numpy
 | [00475-recsa-nominate](./00475-recsa-nominate/) | Joint tests negative, individualized gates positive | Single-name votes lost information. With the same evidence a broad correction reached 133 of 768 interrupted first choices, versus 109 from one name. Neither protected ordinary text. |
 | [00476-subword-tagtest](./00476-subword-tagtest/) | Benefit confirmed, missing risk failed | Eight IDs beat sixteen by 77 hits and 0.00781 bits on 3,072 new questions. High weights went to wrong records 6.54% of the time with the source absent. |
 | [00477-subword-edgewidth](./00477-subword-edgewidth/) | Binary primary missed. FP16 alternatives passed | Two 28-value FP16 children came within .00131 / .00231 bits of Direct at a fixed hard root. The 112-bit tree missed .01 tolerance. Earlier evidence helped in both. |
-| [00478-subword-lexbank](./00478-subword-lexbank/) | Planned | Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search? |
+| [00478-subword-lexbank](./00478-subword-lexbank/) | Literal confirmed, no tree advantage | Keeping the learned first and voting by literal overlap on the second improved 819 to 956. Retrieving by rare terms first and using keys second found 988. |
 | [00479-subword-budgetpost](./00479-subword-budgetpost/) | Budget passed, larger scale failed | Rescoring eight tags at 65,536 recovered 402 of 1,536 versus 408 exhaustive while reading 4.35× fewer postings. At 524,288 the same rule reached 136 versus 221. |
 | [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
 | [00481-subword-pairpost](./00481-subword-pairpost/) | All 221 source hits retained | Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered. |

@@ -2559,7 +2559,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 ### Training a search key on paired text
 
-[F478] will double the bank to 49,152 records on separate open documents. Compare a literal second finalist against folded keys, shifted scores and capped inverted searches.
+[F478] confirmed literal second-place selection on 3,072 fresh questions. Correct choices improved from 819 to 956. Using capped postings first and learned ranking second found 988 without the tree, at roughly 9.6 times the extra record reads.
 
 [F472] used literal overlap to rerank only the second of two finalists. Correct choices rose from 653 to 727 and 500 to 556. It beat the original and a shifted-score control on both reused panels. Giving the second place entirely to literal ranking raised the counts to 792 and 619 but missed one missing-source margin.
 

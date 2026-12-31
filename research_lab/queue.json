@@ -95,22 +95,6 @@
     ]
   },
   {
-    "id": "subword-lexbank",
-    "track": "integration",
-    "title": "Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search?",
-    "hypothesis": "Double the bank to 49,152 records on separate open documents. Compare a literal second finalist against folded keys, shifted scores and capped inverted searches.",
-    "test": "Double bank size and use separate open story documents to test literal ranking against learned and inverted retrieval.",
-    "prerequisite": "Pin F472, check immediate evidence, controls, exhaustive lookup, balanced support, disjoint sources and paired aggregation.",
-    "stop": "Improve deployment over Even and a shifted vote. Separately assess any tree advantage or sufficient inverted substitute under matched reader budgets.",
-    "cost": "CPU preparation and verification with shared GPU 1 for frozen inference. No training.",
-    "evidence": [
-      "F360",
-      "F460",
-      "F467",
-      "F472"
-    ]
-  },
-  {
     "id": "recsa-sampled",
     "track": "integration",
     "title": "Does the rolling tree sustain 1.1 times dense throughput for sampled generation above 131K?",
