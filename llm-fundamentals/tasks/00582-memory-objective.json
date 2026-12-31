@@ -1,0 +1,69 @@
+{
+  "id": "memory-objective",
+  "plan": "llm-fundamentals/tasks/00582-memory-objective.md",
+  "plan_sha256": "2ad899f8b37448aab686cccc67826ecc6d0cb27cbddf6b03c036e94410598920",
+  "setup": "Frozen F590 Qwen BF16. F591 training scenes and F590 pilot. Independent pooled words, punctuation, two directions. Seed 594.",
+  "claim": "Can attention learn an arrangement from teacher probabilities that supports unseen wording?",
+  "input": [
+    {
+      "group": "oracle",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 768,
+      "reason": "Check all roles across inverse, verb and direct texts."
+    },
+    {
+      "group": "independent",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 256,
+      "reason": "Shared word scorer cannot access the paired memory or question."
+    },
+    {
+      "group": "frozen",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 3,
+      "reason": "Check all three training paths."
+    }
+  ],
+  "control": [
+    {
+      "group": "compact",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.85,
+      "min_count": 256,
+      "reason": "Pilot reader recovers known ground truth words."
+    },
+    {
+      "group": "compact",
+      "metric": "complete",
+      "op": ">=",
+      "limit": 16.0,
+      "min_count": 32,
+      "reason": "Reader handles swaps."
+    },
+    {
+      "group": "teacher",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 32,
+      "reason": "Verify teacher labels against full logits."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "roles",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 5,
+      "reason": "Verify fixtures including a permuted and missing role."
+    }
+  ]
+}
