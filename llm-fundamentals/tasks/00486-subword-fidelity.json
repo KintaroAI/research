@@ -1,0 +1,77 @@
+{
+  "id": "subword-fidelity",
+  "plan": "llm-fundamentals/tasks/00486-subword-fidelity.md",
+  "plan_sha256": "3ba2f1a200f2959cb16ff57c52bdbc40269f3aed73f4ffc7787974df0dedc9ec",
+  "setup": "Rank F496 replacements by offline head error, validation KL and validation loss. Compare full KL and predictive price on 64 untouched report windows.",
+  "claim": "Does matching the attention head predict imitation better than next-word quality?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Verify F496, its controls, F435 parameters and F257 streams."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 80,
+      "reason": "Preserve all 4,096 shifted next-word targets, disjoint from F496 scored positions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "anchor",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Recover all original first-window FP32 choices and prices exactly."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Confirm suffix isolation and dense reference compatibility."
+    },
+    {
+      "metric": "errors",
+      "group": "probability",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Compare complete FP64 distributions and KL against independent CPU softmax."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "fixtures",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify tied choices, a poor reference, zero KL and sequence labels."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify rank tests, paired uncertainty and practical thresholds."
+    },
+    {
+      "metric": "errors",
+      "group": "accounting",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Count all forward calls and all 10,000 logits per position."
+    }
+  ]
+}

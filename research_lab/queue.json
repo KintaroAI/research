@@ -1,5 +1,19 @@
 [
   {
+    "id": "subword-fidelity",
+    "track": "integration",
+    "title": "Does matching the attention head predict imitation better than next-word quality?",
+    "hypothesis": "Compare F496 head-error rankings with full-distribution KL and actual prediction costs on separate windows, including paired validation controls.",
+    "test": "Rank F496 replacements by offline head error, validation KL and validation loss. Compare full KL and predictive price on 64 untouched report windows.",
+    "prerequisite": "Recover F496 choices and losses exactly, compare full KL with independent CPU calculations, and verify boundaries and paired ranking controls.",
+    "stop": "Require correct best, 8/10 pairs and lower bound above five. Separate imitation from actual prediction at a positive paired lower bound.",
+    "cost": "Frozen FP32 inference on shared GPU0 with CPU audit. No training or timing claim.",
+    "evidence": [
+      "F435",
+      "F496"
+    ]
+  },
+  {
     "id": "subword-edgefill",
     "track": "integration",
     "title": "Repeating the oldest leaf allows the practiced balanced tree to use three passages without new information or updates.",

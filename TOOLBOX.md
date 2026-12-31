@@ -2828,6 +2828,8 @@ per target than the selected two read via Eight.
 
 ### Offline attention replay
 
+[F498] will compare F496 head-error rankings with full-distribution KL and actual prediction costs on separate windows, including paired validation controls.
+
 [F496] will replay five candidates from one dense 4K subword capture and compare the ordering with actual frozen next-word forecasts.
 
 [F178] **Try new selectors without reloading the model.**
@@ -4892,7 +4894,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1141 numbered reports**. The 596 recent records include replications,
+As of 2026-12-30 the toolbox links all **1142 numbered reports**. The 597 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4900,7 +4902,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 498 | [F22]–[F497] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 499 | [F22]–[F498] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5564,6 +5566,7 @@ Run `./research check` after editing.
 [F495]: llm-fundamentals/00495-recsa-storytime/README.md
 [F496]: llm-fundamentals/00496-subword-replay/README.md
 [F497]: llm-fundamentals/00497-subword-edgefill/README.md
+[F498]: llm-fundamentals/00498-subword-fidelity/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
