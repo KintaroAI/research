@@ -950,3 +950,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F579](00579-recsa-permute/README.md) Transpose two earlier blocks at arbitrary subword boundaries. Evaluate from the first token, count contacts and report costs by time since the return.
 
 [F581](00581-recsa-alarm/README.md) Check for a suffix of the preceding block where a short local context explains observed IDs better. Verify causality, the first block and false alarms separately.
+
+[F582](00582-recsa-changeprice/README.md) Keep Four and calibrate an exception on a separate earlier segment. Compare maximum surprise against a learned alarm at equal calibration spending and score from the first token back.

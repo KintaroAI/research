@@ -347,3 +347,5 @@ both local baselines on separate evaluation stories.
 * [F579](llm-fundamentals/00579-recsa-permute/README.md) · Four saved .01051 beyond removal versus .02413 Original, retaining 43.6% at immediate returns. It used 71 intact calls versus 11,704. Most lost gain came in the first 32 positions.
 
 * [F581](llm-fundamentals/00581-recsa-alarm/README.md) · The two-bit suffix detector kept 66.3% at 1,458 calls. A half-bit threshold reached 85.3% with 5,940 intact calls, twice the budget.
+
+* [F582](llm-fundamentals/00582-recsa-changeprice/README.md) · Detect retained 82.98% at 2,339 of 11,704 intact calls. Peak retained 82.15% at 2,384. Their difference included zero and both missed the lower bound for 80% retention.

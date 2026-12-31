@@ -2277,3 +2277,8 @@ found that the learned Visible and Address rules beat random assignment but neit
 
 **31 December 2026.** [F580](llm-fundamentals/00580-recsa-firstprior/README.md)
 confirmed a structural limit of likelihood updates. With fixed single-passage forecasts, mixture likelihood minus Recent is proportional to the positive initial weight. Test exact abstention or change the reader if harm frequency is the goal.
+
+## Keep maximum surprise as a cheap return control
+
+**31 December 2026.** [F582](llm-fundamentals/00582-recsa-changeprice/README.md)
+found that a threshold on the largest recent local surprise retained 82.15% of Original at 20.37% of the intact calls. The learned rule kept 82.98% at 19.98%. The difference included zero and neither cleared the required 80% lower bound.

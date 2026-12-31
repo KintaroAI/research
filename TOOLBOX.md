@@ -2798,7 +2798,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F582] will fit a logistic alarm on earlier prices and calibrate it for one fifth of ordinary calls. Replay F579 without tuning.
+[F582] retained 82.98% of specific savings on unannounced returns with 19.98% of original intact calls. A threshold on the largest recent surprise kept 82.15% with 20.37%. Neither cleared the 80% lower bound.
 
 [F581] found a suffix exception saved .00202 over cumulative evidence alone. A two-bit threshold kept 66.3% of Original at 1,458 intact calls.
 

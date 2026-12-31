@@ -12,18 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F583](llm-fundamentals/00583-recsa-paircost/README.md) · Does the compact pair route retain its gains at affordable full prediction time?
-
-[F582](llm-fundamentals/00582-recsa-changeprice/README.md) · Can a learned detector retain 80 percent of the source-specific gain while spending at most a quarter of Original calls on intact text?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F581](llm-fundamentals/00581-recsa-alarm/README.md) · The two-bit suffix detector kept 66.3% at 1,458 calls. A half-bit threshold reached 85.3% with 5,940 intact calls, twice the budget.
+[F582](llm-fundamentals/00582-recsa-changeprice/README.md) · Detect retained 82.98% at 2,339 of 11,704 intact calls. Peak retained 82.15% at 2,384. Their difference included zero and both missed the lower bound for 80% retention.
 
-Check a detector learned on separate pilots against the same F579 interruption and ordinary-call controls.
+Keep Peak as the cheap baseline and compare the frozen thresholds and learned alarm on a larger independent return stream. Preserve first-token and unedited controls.
 
 Open work in `/tmp/recsa-1230`
 
-[F577](llm-fundamentals/00577-recsa-damped/README.md)
+[F577](llm-fundamentals/00577-recsa-damped/README.md) · [F583](llm-fundamentals/00583-recsa-paircost/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

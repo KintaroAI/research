@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00581 · Four plus a suffix test saved .01253 after removal subtraction, gaining .00202 over Four. Lower spent 1,458 calls and kept 66%. HalfBit retained 85.3% with 5,940 calls over the 2,926 limit. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00582 · Detect retained 82.98% at 19.98% of ordinary calls. Peak retained 82.15% at 20.37%. Neither established the 80% lower bound or a need to learn the alarm. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
