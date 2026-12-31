@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F509] found equivalent mean loss within ±.002 against an independent history at width four on 43,008 other targets and 14,336 original ones.
 
-[F508] will freeze Search16 and compare to a time-only opening rule at the same budget on 384 other identities, plus a narrow baseline.
+[F508] confirmed wider search on the other 384 stories. It kept 256/275 answers with .00936 extra bits. All 182 gains over recent selection came outside its direct reach.
 
 [F506] saved .11033 bits at 16K with 512 previous exact positions. Age4 met the preservation rule with 77/78 original dense answers.
 

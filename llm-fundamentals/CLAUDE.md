@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00509 · With four previous exact blocks, Age saved .002122 bits over Local and −.000249 against unrelated summaries on 43,008 other targets. The latter interval fell inside ±.002. One block gave .001692. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00508 · At 4K Search16 kept 256 of 275 dense wins on the other 384 identities. It added .00936 bits over Dense on 262,144 forecasts. The stronger overlap test was inconclusive. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -808,6 +808,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F506](00506-recsa-aging/README.md) Hold virtual positions and stored averages fixed. Compare counting original tokens with giving each occupied scale one block of total weight.
 
 [F509](00509-recsa-donor/README.md) Exchange only old summary banks across two histories. Keep age, counts and the local stream. Resample both directions of each donor pair together.
+
+[F508](00508-recsa-width/README.md) Keep the budget fixed and force the newest openings. Check retention beyond their direct reach and the longest tested dependency.
 
 ## Build & Test Commands
 

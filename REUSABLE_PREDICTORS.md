@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F512](llm-fundamentals/00512-recsa-relocate/README.md) · Can a learned address recover interrupted names at a fixed apparent distance without losing intact decisions?
-
-[F511](llm-fundamentals/00511-recsa-fixedage/README.md) · Can a fixed rotary distance preserve the effect of restoring the original time gap?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F509](llm-fundamentals/00509-recsa-donor/README.md) · Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor.
+[F508](llm-fundamentals/00508-recsa-width/README.md) · Search16 kept 256/275 dense identities and cost .00936 extra bits. It solved 278 pairs to Recent16’s 96 with the same opening budget. The strict overlap margin crossed zero.
 
-F510 separates supplied addresses and position on remote questions. F508 checks wider content search at 4K.
+F510–F512 separate retrieval, true distance and apparent position for distant evidence at 16K.
 
 Open work in `/tmp/recsa-1230`
 
-[F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F508](llm-fundamentals/00508-recsa-width/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md)
+[F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md) · [F511](llm-fundamentals/00511-recsa-fixedage/README.md)
+[F512](llm-fundamentals/00512-recsa-relocate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

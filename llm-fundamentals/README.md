@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 513 experiments listed. [F00509](00509-recsa-donor/README.md). With four previous exact blocks, Age saved .002122 bits over Local and −.000249 against unrelated summaries on 43,008 other targets. The latter interval fell inside ±.002. One block gave .001692.
+**State (2026-12-30)** · 513 experiments listed. [F00508](00508-recsa-width/README.md). At 4K Search16 kept 256 of 275 dense wins on the other 384 identities. It added .00936 bits over Dense on 262,144 forecasts. The stronger overlap test was inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -682,7 +682,7 @@ pip install torch numpy
 | [00505-recsa-frontier](./00505-recsa-frontier/) | Bounding old weights helped but Local still led | At 16K a chronological frontier with 16 keys per active scale cost 4.25257 bits. Capping old mass and age cut this to 2.22352. Local alone cost 2.14304 and answered nine more pairs. |
 | [00506-recsa-aging](./00506-recsa-aging/) | Give each occupied scale the weight of one block | Giving every occupied scale a fixed weight helped at both exact widths. Age4 preserved 77/78 original answers. Local4 alone solved one more story and both missed all interrupted pairs. |
 | [00507-subword-edgecount](./00507-subword-edgecount/) | Planned | A count-aware parent trained on Right passes the original Right utility test on all four open panels. |
-| [00508-recsa-width](./00508-recsa-width/) | Planned | Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget? |
+| [00508-recsa-width](./00508-recsa-width/) | Wider content search passed the standard replacement on other stories | Search16 kept 256/275 dense identities and cost .00936 extra bits. It solved 278 pairs to Recent16’s 96 with the same opening budget. The strict overlap margin crossed zero. |
 | [00509-recsa-donor](./00509-recsa-donor/) | Independent donor text matched the wide reader | Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor. |
 | [00510-recsa-reopen](./00510-recsa-reopen/) | Planned | Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences? |
 | [00511-recsa-fixedage](./00511-recsa-fixedage/) | Planned | Can a fixed rotary distance preserve the effect of restoring the original time gap? |
