@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-strength",
+    "track": "integration",
+    "title": "Can a matched correction gate keep ordinary cost under .002 bits while restoring paired and first-choice names?",
+    "hypothesis": "Keep F465 fixed and add absolute match evidence and explicit interruption supervision separately.",
+    "test": "Add absolute scores and interruption labels independently to F465 with identical initialization and inputs.",
+    "prerequisite": "Require identical inputs and untrained outputs, F465 replay and objective controls.",
+    "stop": "Match the original paired, first-choice and ordinary loss limits without new reader training.",
+    "cost": "CPU fits on archived predictions.",
+    "evidence": [
+      "F465",
+      "F462"
+    ]
+  },
+  {
     "id": "subword-bitmerge",
     "track": "integration",
     "title": "Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions.",

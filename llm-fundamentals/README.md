@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 470 experiments listed. [F00465](00465-recsa-permit/README.md). A 10% interruption prior raised correct first guesses from 40 to 122 of 768. Ordinary text lost .00648 bits per token. Even a 1% prior missed the .002 limit.
+**State (2026-12-30)** · 471 experiments listed. [F00465](00465-recsa-permit/README.md). A 10% interruption prior raised correct first guesses from 40 to 122 of 768. Ordinary text lost .00648 bits per token. Even a 1% prior missed the .002 limit.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -644,6 +644,7 @@ pip install torch numpy
 | [00467-subword-depthbudget](./00467-subword-depthbudget/) | Planned | Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel? |
 | [00468-recsa-rolling](./00468-recsa-rolling/) | Planned | Can the graphs reproduce compact eager sampling and state exactly at every position and length? |
 | [00469-subword-bitmerge](./00469-subword-bitmerge/) | Planned | Two 28-bit messages can merge to 28 bits and add useful history beyond matched recency at the same 28 bytes and 16 reader positions. |
+| [00470-recsa-strength](./00470-recsa-strength/) | Planned | Can a matched correction gate keep ordinary cost under .002 bits while restoring paired and first-choice names? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

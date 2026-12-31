@@ -1,0 +1,61 @@
+{
+  "id": "recsa-strength",
+  "plan": "llm-fundamentals/tasks/00458-recsa-strength.md",
+  "plan_sha256": "dff82e6a83c1582f9f275e3a0b2104949bad69a48066bcd2ca11bd3408890721",
+  "setup": "Add absolute scores and interruption labels independently to F465 with identical initialization and inputs.",
+  "claim": "Can a matched correction gate keep ordinary cost under .002 bits while restoring paired and first-choice names?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stored",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify sources and the earlier verdict."
+    },
+    {
+      "metric": "errors",
+      "group": "scores",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Recreate relative weights from the two absolute strengths across all panels."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "initial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm shared initial predictions for the two feature sets and both losses."
+    },
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Recompute the earlier gate on all training rows."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check decision thresholds, displacement and rank convention."
+    },
+    {
+      "metric": "errors",
+      "group": "cost",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check both weighted training objectives."
+    }
+  ]
+}

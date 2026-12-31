@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F470] will keep F465 fixed and add absolute match evidence and explicit interruption supervision separately.
+
 [F468] will generate 256 to 2,048 subwords using one reusable graph per number of parent writes.
 
 [F465] learned to improve 4K interrupted first choices from 40 to 122 of 768. The cost on ordinary text was .00648 bits per subword. Priors of 1%, 10% and 50% all missed the joint criterion.
@@ -4836,7 +4838,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1113 numbered reports**. The 568 recent records include replications,
+As of 2026-12-30 the toolbox links all **1114 numbered reports**. The 569 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4844,7 +4846,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 470 | [F22]–[F469] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 471 | [F22]–[F470] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5480,6 +5482,7 @@ Run `./research check` after editing.
 [F467]: llm-fundamentals/00467-subword-depthbudget/README.md
 [F468]: llm-fundamentals/00468-recsa-rolling/README.md
 [F469]: llm-fundamentals/00469-subword-bitmerge/README.md
+[F470]: llm-fundamentals/00470-recsa-strength/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
