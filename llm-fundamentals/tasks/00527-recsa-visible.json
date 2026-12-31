@@ -1,0 +1,77 @@
+{
+  "id": "recsa-visible",
+  "plan": "llm-fundamentals/tasks/00527-recsa-visible.md",
+  "plan_sha256": "f015daad8236968b87b52b29ccaaf2a2f7c48f167bdaf6a123de1a58595055b1",
+  "setup": "Use the frozen F258 reader to score the visible question under each of F533's eight finalists.",
+  "claim": "Can likelihood select a better address than cosine and a matched wrong question, including real reader gains?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify scorer, original panels, reader and recursive search."
+    },
+    {
+      "metric": "errors",
+      "group": "masked",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Check identical candidate, query and target eligibility across edits and suffix changes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "visible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Recover at least one fifth of true sources from eight familiar keys and beat exchanged questions."
+    },
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reconstruct the 235 covered groups, both baselines and deployed outcomes."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match F528 supplied-address and wrong-address controls."
+    },
+    {
+      "metric": "errors",
+      "group": "forecasts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Match archived Raw and Key predictions and first choices."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match prefix scoring, loss alignment, exclusions and neutral values."
+    },
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm matched comparisons, exchange, ties and negative and uncertain gates."
+    }
+  ]
+}

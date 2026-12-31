@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F539](llm-fundamentals/00539-recsa-visible/README.md) · Can likelihood select a better address than cosine and a matched wrong question, including real reader gains?
+
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F536](llm-fundamentals/00536-recsa-reciprocal/README.md) · Training on groups where each passage answered one question gave 97 wins against 98 raw and 99 on exchanged questions.
 
