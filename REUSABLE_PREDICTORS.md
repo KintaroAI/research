@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F508](llm-fundamentals/00508-recsa-width/README.md) · Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F501](llm-fundamentals/00501-subword-edgepractice/README.md) · One eighth three-leaf practice retained the original tasks. Both the trained and unseen groupings missed. Right favored average cost and Left favored older repeats, under either schedule.
 

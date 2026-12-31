@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-width",
+    "track": "integration",
+    "title": "Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget?",
+    "hypothesis": "Freeze Search16 and compare to a time-only opening rule at the same budget on 384 other identities, plus a narrow baseline.",
+    "test": "Test Search16 under original positions on 384 other 4K stories and 64 matched ordinary windows, with same-width recent-only opening and narrower search.",
+    "prerequisite": "Reproduce dense word costs, both F504 settings, coverage, eligibility, ordering and causal isolation.",
+    "stop": "Retain 90% of the same dense wins within .02 bits and .005 error. Check the advantage over recency and width eight separately.",
+    "cost": "Other 4K open windows, three sparse arms, dense control, full replay and CPU audit.",
+    "evidence": [
+      "F452",
+      "F498",
+      "F502",
+      "F504"
+    ]
+  },
+  {
     "id": "subword-edgecount",
     "track": "integration",
     "title": "A count-aware parent trained on Right passes the original Right utility test on all four open panels.",

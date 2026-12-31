@@ -1,0 +1,61 @@
+{
+  "id": "recsa-width",
+  "plan": "llm-fundamentals/tasks/00496-recsa-width.md",
+  "plan_sha256": "1622944c57dc98721efa9e36c001d6b0a0cad3221121765db83be19b84053bed",
+  "setup": "Test Search16 under original positions on 384 other 4K stories and 64 matched ordinary windows, with same-width recent-only opening and narrower search.",
+  "claim": "Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Confirm saved prompts, weights, choices and scores."
+    },
+    {
+      "metric": "errors",
+      "group": "matched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require disjoint F431/F452 identities and a competent dense reference."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "width",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce the old paired answers under both search widths."
+    },
+    {
+      "metric": "errors",
+      "group": "temporal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Compare literal latest groups and exact coverage with full priority."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Keep all answers isolated from future subwords."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check integer overlap and decision boundaries."
+    }
+  ]
+}

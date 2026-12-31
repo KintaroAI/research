@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F508] will freeze Search16 and compare to a time-only opening rule at the same budget on 384 other identities, plus a narrow baseline.
+
 [F506] will charge every older scale the mass of one block. Repeat against matched caps at two local widths and require the same answers.
 
 [F505] kept at most 16 groups per scale plus the two exact local blocks. Limiting the old weight to 3840 words cut loss by 1.90297 bits at 16K.
@@ -4912,7 +4914,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1151 numbered reports**. The 606 recent records include replications,
+As of 2026-12-30 the toolbox links all **1152 numbered reports**. The 607 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4920,7 +4922,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 508 | [F22]–[F507] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 509 | [F22]–[F508] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5594,6 +5596,7 @@ Run `./research check` after editing.
 [F505]: llm-fundamentals/00505-recsa-frontier/README.md
 [F506]: llm-fundamentals/00506-recsa-aging/README.md
 [F507]: llm-fundamentals/00507-subword-edgecount/README.md
+[F508]: llm-fundamentals/00508-recsa-width/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
