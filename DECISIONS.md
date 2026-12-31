@@ -2272,3 +2272,8 @@ found that a narrow Found lead did not reliably identify useful second reads. Se
 
 **31 December 2026.** [F576](llm-fundamentals/00576-recsa-secondvalue/README.md)
 found that the learned Visible and Address rules beat random assignment but neither met the 95% retention requirement for reading only half the second passages. Keep both for quality. The incremental benefit from the first passage’s visible fit remains uncertain.
+
+## Positive one-passage trust cannot change the losing set
+
+**31 December 2026.** [F580](llm-fundamentals/00580-recsa-firstprior/README.md)
+confirmed a structural limit of likelihood updates. With fixed single-passage forecasts, mixture likelihood minus Recent is proportional to the positive initial weight. Test exact abstention or change the reader if harm frequency is the goal.

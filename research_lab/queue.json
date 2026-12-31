@@ -15,21 +15,6 @@
     ]
   },
   {
-    "id": "recsa-firstprior",
-    "track": "integration",
-    "title": "Can recalibrating one passage increase Visible savings and reach the original 95 percent target at the same quota?",
-    "hypothesis": "Fit on F478 First alone and apply frozen scalar corrections on F542 Mix. Keep every F576 gate assignment fixed.",
-    "test": "Use F478 First only for calibration and transfer unchanged to F542 Visible, Address, Random and always one.",
-    "prerequisite": "Verify original paths, disjointness, decisions, causal likelihoods, quota and calibration on known fixtures.",
-    "stop": "Improve with a positive lower bound and keep 95 percent of Both with the original missing and quota safeguards.",
-    "cost": "CPU only. Replay archived outcomes. No new LM work or changes to the gate.",
-    "evidence": [
-      "F527",
-      "F573",
-      "F576"
-    ]
-  },
-  {
     "id": "recsa-permute",
     "track": "integration",
     "title": "Can guarded retrieval recognize a return before it has seen the next 128 words?",

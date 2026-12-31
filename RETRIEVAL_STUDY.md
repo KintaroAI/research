@@ -339,3 +339,5 @@ both local baselines on separate evaluation stories.
 * [F575](llm-fundamentals/00575-recsa-defer/README.md) · Four retained .03840 of .04514 source-specific bits while making 123 versus 15,525 calls on ordinary TinyStories. The plays missed the extra cost test.
 
 * [F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Visible retained 93.32% of Mix gains, beating random by .000847 bits per target. Address retained 93.38%. All missed 95% at 20.02% fewer hidden and 18.18% fewer output rows.
+
+* [F580](llm-fundamentals/00580-recsa-firstprior/README.md) · Positive one-passage weights changed the size of losses, never which continuations lost. Visible went from 93.32% to 93.23% and Address from 93.38% to 93.67%.

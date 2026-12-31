@@ -2798,7 +2798,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F581] will check whether a favorable recent suffix or an unexpected earlier match can justify the first passage lookup before long-run evidence accumulates.
 
-[F580] will fit on F478 First alone and apply frozen scalar corrections on F542 Mix. Keep every F576 gate assignment fixed.
+[F580] found that positive one-passage weights under likelihood updates cannot change which complete continuations lose to Recent. Recalibration kept Visible at 93.23% of Both and raised its total losses on harmed missing trials from 570.6 to 680.2 bits.
 
 [F579] will transpose a passage and an intervening 4096-token block in unused F567 positions. Score the first 128 returning IDs across the full clock.
 

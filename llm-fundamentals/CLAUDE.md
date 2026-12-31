@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00576 · A gate fitted on disjoint F478 stories kept 93.32% of Mix savings at half the second reads. Predicting the second source kept 93.38%. Random allocation kept 89.89% in expectation. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00580 · Calibrating the single-passage weight on F478 left Visible at 93.23% and Address at 93.67% of Both on F542. The sign of each loss against Recent was fixed for any positive weight. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
