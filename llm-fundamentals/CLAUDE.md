@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00561 · Mix gained 256 pair hits over full lexical on 6,144 stories but only .000693 balanced bits against a .00075 target. It passed only on later arrivals. Favorable posting order gave 92 additional pair hits. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00567 · History lost .000842 against Local on original TinyStories. It saved .003010 on Shakespeare, only .000299 over a displaced read. Safety and call limits held. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

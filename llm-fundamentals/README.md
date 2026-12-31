@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 570 experiments listed. [F00561](00561-recsa-doublebank/README.md). Mix gained 256 pair hits over full lexical on 6,144 stories but only .000693 balanced bits against a .00075 target. It passed only on later arrivals. Favorable posting order gave 92 additional pair hits.
+**State (2026-12-31)** · 570 experiments listed. [F00567](00567-recsa-tape/README.md). History lost .000842 against Local on original TinyStories. It saved .003010 on Shakespeare, only .000299 over a displaced read. Safety and call limits held.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -741,7 +741,7 @@ pip install torch numpy
 | [00564-recsa-phase](./00564-recsa-phase/) | Retrieval gains survived unfamiliar alignment to the reset clock | History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories. |
 | [00565-recsa-mixcost](./00565-recsa-mixcost/) | Planned | Can the half-search combination preserve the original gains at no more than 25 percent overhead versus each full single search, beating both full searches together? |
 | [00566-recsa-spread](./00566-recsa-spread/) | Planned | Does uniform breadth over 16 clues improve paired forecast gains under the old posting count? |
-| [00567-recsa-tape](./00567-recsa-tape/) | Planned | Can earlier passages improve predictions of unedited text at a tolerable local cost? |
+| [00567-recsa-tape](./00567-recsa-tape/) | Uninterrupted text did not confirm the memory advantage | Retrieval lost .000842 on unedited TinyStories. On Shakespeare it helped over Local but tied displaced reads. The model itself is weak on the plays. |
 | [00568-recsa-headcache](./00568-recsa-headcache/) | Planned | Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions? |
 | [00569-recsa-echo](./00569-recsa-echo/) | Planned | Does a previous continuation improve the same next-token forecasts at a bounded per-token and cumulative cost? |
 

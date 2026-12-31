@@ -2792,7 +2792,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F569] will use the observed continuations of matching recent phrases with adaptive probability weights.
 
-[F567] will open original uninterrupted text and measure every subword while advancing the bank.
+[F567] found History slightly worse on 1,048,576 uninterrupted TinyStories tokens. The Shakespeare advantage nearly vanished against displaced memory.
 
 [F565] will time F555 Mix through Found and Shared against both full single searches and Wide, including a compiled tree traversal and on-demand half keys.
 

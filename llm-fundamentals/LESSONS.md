@@ -918,3 +918,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F559](00559-recsa-span/README.md) Hold the address, temporal shift and overall prior fixed. Compare exact, pooled and sampled readings of the same span and subtract improvement after source removal.
 
 [F561](00561-recsa-doublebank/README.md) Test identical questions with oldest and newest addresses at each posting cap. Keep the tree and physical IDs fixed. Separate each arrival cohort before pooling.
+
+[F567](00567-recsa-tape/README.md) Keep a natural uninterrupted stream and a displaced earlier passage. Measure bits per byte as well as subword and retain true transition costs.
