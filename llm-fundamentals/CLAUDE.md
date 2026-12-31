@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00558 · On 2,048 new triplets a regular index and a protected reread every 32 subwords saved .07115 over adaptive local after interruption, .00186 after removal and lost .00440 against Local512 intact. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00555 · Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 559 experiments listed. [F00558](00558-recsa-protected/README.md). On 2,048 new triplets a regular index and a protected reread every 32 subwords saved .07115 over adaptive local after interruption, .00186 after removal and lost .00440 against Local512 intact.
+**State (2026-12-31)** · 559 experiments listed. [F00555](00555-recsa-blendlist/README.md). Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -729,7 +729,7 @@ pip install torch numpy
 | [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
 | [00553-recsa-streamrank](./00553-recsa-streamrank/) | Frozen ranking improved Shared on separate stories | Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys. |
 | [00554-recsa-reconnect](./00554-recsa-reconnect/) | Reread helped after interruption but failed intact safety | Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed. |
-| [00555-recsa-blendlist](./00555-recsa-blendlist/) | Planned | Does a mixed set of sixteen lead to more source hits and better Shared forecasts? |
+| [00555-recsa-blendlist](./00555-recsa-blendlist/) | Mixing smaller searches improved Shared | Mix gained .002797 [.001529, .004031] balanced bits over the full tree and .001878 [.000597, .003293] over full lexical search. It uses both indexes, 671 vector scores and 43.96 lexical scans on average before 16 nominee comparisons. |
 | [00556-recsa-nested](./00556-recsa-nested/) | Resetting trust in a changing passage helped a protected reader | Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact. |
 | [00557-recsa-liverank](./00557-recsa-liverank/) | Planned | Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels? |
 | [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |

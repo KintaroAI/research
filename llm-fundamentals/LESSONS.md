@@ -900,3 +900,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F550](00550-recsa-fastpost/README.md) Keep the search rule fixed, verify even the losing candidates and time through the final forecast. Check the cost of refreshing frequency weights on updates.
 
 [F558](00558-recsa-protected/README.md) Try one neighborhood with low prior mass behind a mixture of long and short local histories. Reset trust in the individual passage while carrying the policy odds.
+
+[F555](00555-recsa-blendlist/README.md) Alternate distinct candidates from separately capped tree and lexical searches. Audit overlap, both single searches and a rotated second list. Charge lexical record scans before reranking.

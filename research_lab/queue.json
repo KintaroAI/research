@@ -16,22 +16,6 @@
     ]
   },
   {
-    "id": "recsa-blendlist",
-    "track": "integration",
-    "title": "Does a mixed set of sixteen lead to more source hits and better Shared forecasts?",
-    "hypothesis": "Alternate distinct finalists from half-size tree and lexical searches at fixed model work. Compare to the same searches alone, full singles and shifted lexical lists.",
-    "test": "Combine capped tree and lexical proposals before the frozen Found comparator on F542.",
-    "prerequisite": "Require F553 anchors, original searches and pilot, causality, pairing and candidate checks.",
-    "stop": "Against both full singles require 60 more sources in 16, 30 in two and .0015 present and .00075 balanced Shared gains with safeguards. Also beat both half singles and Shift on the same proposals.",
-    "cost": "Frozen F542 reranking, charged search costs and fresh reader replay with CPU audit.",
-    "evidence": [
-      "F542",
-      "F548",
-      "F549",
-      "F553"
-    ]
-  },
-  {
     "id": "recsa-grid",
     "track": "integration",
     "title": "Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary?",

@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F555] will alternate distinct finalists from half-size tree and lexical searches at fixed model work. Compare to the same searches alone, full singles and shifted lexical lists.
+[F555] put 1,319 sources in two slots by alternating distinct proposals from two narrower searches. Full tree and lexical search alone reached 1,160 and 1,155. Shared gained .002797 and .001878 balanced bits per subword over those controls.
 
 [F553] confirmed Found on different stories. It put 178 more sources in the Even pair than exact cosine and 69 more on RareKeys. Shared saved another .003181 and .001262 balanced bits per subword respectively. Even added 24 harmed missing continuations.
 

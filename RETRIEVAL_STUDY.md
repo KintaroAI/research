@@ -297,3 +297,5 @@ both local baselines on separate evaluation stories.
 * [F550](llm-fundamentals/00550-recsa-fastpost/README.md) · The same 1,755,562 scored candidates and all reader inputs were preserved. Shared took 135.3 and 133.3 ms per 128 questions, still over nine times the prompt alone.
 
 * [F558](llm-fundamentals/00558-recsa-protected/README.md) · On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440.
+
+* [F555](llm-fundamentals/00555-recsa-blendlist/README.md) · Mix gained .002797 [.001529, .004031] balanced bits over the full tree and .001878 [.000597, .003293] over full lexical search. It uses both indexes, 671 vector scores and 43.96 lexical scans on average before 16 nominee comparisons.

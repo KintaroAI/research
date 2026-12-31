@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F558](llm-fundamentals/00558-recsa-protected/README.md) · On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440.
+[F555](llm-fundamentals/00555-recsa-blendlist/README.md) · Mix gained .002797 [.001529, .004031] balanced bits over the full tree and .001878 [.000597, .003293] over full lexical search. It uses both indexes, 671 vector scores and 43.96 lexical scans on average before 16 nominee comparisons.
 
-Test whether the eight nominees and earlier queries can select a better neighborhood at the same read count.
+Test Mix at 98,304 passages. Compare arrival cohorts with original, reversed and uniformly sampled posting admission.
 
 Open work in `/tmp/recsa-1230`
 
-[F552](llm-fundamentals/00552-recsa-grid/README.md) · [F555](llm-fundamentals/00555-recsa-blendlist/README.md) · [F557](llm-fundamentals/00557-recsa-liverank/README.md)
+[F552](llm-fundamentals/00552-recsa-grid/README.md) · [F557](llm-fundamentals/00557-recsa-liverank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
