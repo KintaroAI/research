@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 489 experiments listed. [F00484](00484-subword-edgepack/README.md). Four bits per coordinate reduced storage of both children from 112 to 28 bytes. The largest upper cost penalty was .00274 bits per subword against FP16 and .00530 against Direct. Three bits remained inconclusive.
+**State (2026-12-30)** · 490 experiments listed. [F00484](00484-subword-edgepack/README.md). Four bits per coordinate reduced storage of both children from 112 to 28 bytes. The largest upper cost penalty was .00274 bits per subword against FP16 and .00530 against Direct. Three bits remained inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -663,6 +663,7 @@ pip install torch numpy
 | [00486-subword-delayread](./00486-subword-delayread/) | Planned | Does the reader still choose and use a memory after words are missing between the source and observation? |
 | [00487-subword-edgelevel](./00487-subword-edgelevel/) | Planned | A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels. |
 | [00488-subword-pairread](./00488-subword-pairread/) | Planned | Can a 608-visit pair search retain 95% of Full forecast utility and improve on the matched singleton route? |
+| [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F489](llm-fundamentals/00489-recsa-relay/README.md) · Can a supervised routing head provide a useful address to another frozen reader without harming intact recall?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F484](llm-fundamentals/00484-subword-edgepack/README.md) · Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits.
 

@@ -1,0 +1,61 @@
+{
+  "id": "recsa-relay",
+  "plan": "llm-fundamentals/tasks/00477-recsa-relay.md",
+  "plan_sha256": "f01a3e166b0f5d5ef17c998118458e95dbe540de948404182b3988a77d056fda",
+  "setup": "Select a single address from the final head of the trained F461 sender, opening that branch in the frozen F420 recipient.",
+  "claim": "Can a supervised routing head provide a useful address to another frozen reader without harming intact recall?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F431, F438 and F461 inputs and scores."
+    },
+    {
+      "metric": "errors",
+      "group": "branches",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Recover the actual leaf groups used by both trained heads at 4K."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "opening",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce F438 Free and Exact at 4K and their work counts."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Ensure future information cannot change a route or answer."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "rules",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test masks, ties, invalid leaves and local displacement."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm verdicts and paired counts on hand fixtures."
+    }
+  ]
+}

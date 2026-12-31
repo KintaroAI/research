@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F489] will ask one supervised head to choose its best visited earlier token and send its location to a second reader.
+
 [F485] will limit F461 updates to 32,768 query and key weights in one final head and compare the two training labels.
 
 [F480] will replace two layers with local blocks and compare both orders to the all-local and all-tree readers.
@@ -4874,7 +4876,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1132 numbered reports**. The 587 recent records include replications,
+As of 2026-12-30 the toolbox links all **1133 numbered reports**. The 588 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4882,7 +4884,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 489 | [F22]–[F488] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 490 | [F22]–[F489] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5537,6 +5539,7 @@ Run `./research check` after editing.
 [F486]: llm-fundamentals/00486-subword-delayread/README.md
 [F487]: llm-fundamentals/00487-subword-edgelevel/README.md
 [F488]: llm-fundamentals/00488-subword-pairread/README.md
+[F489]: llm-fundamentals/00489-recsa-relay/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
