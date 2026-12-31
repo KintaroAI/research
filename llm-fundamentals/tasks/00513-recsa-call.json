@@ -1,0 +1,61 @@
+{
+  "id": "recsa-call",
+  "plan": "llm-fundamentals/tasks/00513-recsa-call.md",
+  "plan_sha256": "dfe09e53bedab59cd57d6d46797f7c618c452fc733aa429b932cc385314ce270",
+  "setup": "Train a two-layer detector of F441 returns. Compare hard reading to a calibrated name-mass rule on F521 data.",
+  "claim": "Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify models, text, raw scores and all dependencies."
+    },
+    {
+      "metric": "errors",
+      "group": "data",
+      "op": "==",
+      "limit": 0,
+      "min_count": 135168,
+      "reason": "Check all supervised prefixes and training split offsets."
+    },
+    {
+      "metric": "errors",
+      "group": "words",
+      "op": "==",
+      "limit": 0,
+      "min_count": 588,
+      "reason": "Check ordinary and missing name-like targets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce exact archived winners by identity and first choice."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Change future tokens, test score and optimizer isolation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "verdict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check threshold and cost decisions with positive and damaged fixtures."
+    }
+  ]
+}

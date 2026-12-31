@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F525] will learn a caller from earlier text and test it against calibrated name probability under the same retrieval limits.
+
 [F523] will check whether F520 mining improves the frozen F516 reader on 384 stories under both placements, against Base and matched Random.
 
 [F522] will test a trained joint-context correction on eight fixed proposals, with displaced questions and all missing groups retained.
@@ -4946,7 +4948,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1168 numbered reports**. The 623 recent records include replications,
+As of 2026-12-30 the toolbox links all **1169 numbered reports**. The 624 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4954,7 +4956,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 525 | [F22]–[F524] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 526 | [F22]–[F525] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5645,6 +5647,7 @@ Run `./research check` after editing.
 [F522]: llm-fundamentals/00522-recsa-rerank/README.md
 [F523]: llm-fundamentals/00523-recsa-minedread/README.md
 [F524]: llm-fundamentals/00524-recsa-utility/README.md
+[F525]: llm-fundamentals/00525-recsa-call/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-call",
+    "track": "integration",
+    "title": "Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit?",
+    "hypothesis": "Learn a caller from earlier text and test it against calibrated name probability under the same retrieval limits.",
+    "test": "Train a two-layer detector of F441 returns. Compare hard reading to a calibrated name-mass rule on F521 data.",
+    "prerequisite": "Verify F521 controls, causal isolation, calibration and matched splits.",
+    "stop": "Stop if held-out discrimination at step 2048 is below 60% or inputs fail.",
+    "cost": "4096 updates, one 4090, one training seed, independent forecast audits.",
+    "evidence": [
+      "F441",
+      "F516",
+      "F521"
+    ]
+  },
+  {
     "id": "recsa-utility",
     "track": "integration",
     "title": "Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source?",

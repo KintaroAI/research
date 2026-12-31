@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F525](llm-fundamentals/00525-recsa-call/README.md) · Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit?
+
 [F524](llm-fundamentals/00524-recsa-utility/README.md) · Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source?
 
 [F523](llm-fundamentals/00523-recsa-minedread/README.md) · Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?
