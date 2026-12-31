@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F548](llm-fundamentals/00548-recsa-admitted/README.md) · Does removing artificial target insertion rescue the combined scorer, and does it beat cosine on unchanged finalists?
+
 [F547](llm-fundamentals/00547-recsa-unitkey/README.md) · Does normalizing the final record key at write time improve both address and prediction at the same work?
 
 [F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · Can sharing the forward pass preserve forecast quality, protect missing trials and improve both reader and end-to-end time?

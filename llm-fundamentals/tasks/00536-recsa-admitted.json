@@ -1,0 +1,77 @@
+{
+  "id": "recsa-admitted",
+  "plan": "llm-fundamentals/tasks/00536-recsa-admitted.md",
+  "plan_sha256": "c3c48183be9458d17de6d36dcbb175b6c4f8dc542fcdf26d42ec64f99a681072",
+  "setup": "Test whether conditioning the fit on real top-16 membership repairs F545's inverted ranking on Rare.",
+  "claim": "Does removing artificial target insertion rescue the combined scorer, and does it beat cosine on unchanged finalists?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 7,
+      "reason": "Check F257, F370, F441, F478, F538, F540 and F545."
+    },
+    {
+      "metric": "errors",
+      "group": "separation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 55296,
+      "reason": "Bind windows, features and original test exclusions."
+    },
+    {
+      "metric": "errors",
+      "group": "fit",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10000,
+      "reason": "Confirm enough genuine top-16 training targets."
+    },
+    {
+      "metric": "errors",
+      "group": "validate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1000,
+      "reason": "Confirm natural validation coverage."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "historical",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Recover F545 candidates, references and catastrophic Rare failure."
+    },
+    {
+      "metric": "errors",
+      "group": "membership",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check genuine top-16 sets and failures against independent FP64 rankings."
+    },
+    {
+      "metric": "errors",
+      "group": "learning",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check shared scores, exact budgets, initialization and updates."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify recovery, independent usefulness, failed and uncertain cases."
+    }
+  ]
+}
