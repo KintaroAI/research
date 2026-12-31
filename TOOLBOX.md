@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F459] found a hidden cost of .18380 bits per ordinary subword for Relative. Typed kept 169/179 interrupted wins at 4K by count and protected non-name probabilities. Eligible positions still cost .61756 bits each.
 
-[F458] will time the incremental tree against FlashAttention on the same GPU in eager and CUDA graph modes.
+[F458] measured 4.92–4.93× throughput for appending known tokens at 262K in fixed CUDA graphs, 3.02× at 131K. Python dispatch gave 1.19× at 262K. Graph setup, sampling and prefill were excluded.
 
 [F456] closed each chronological group once, preserving 2,038/2,048 full tree choices at 65K. K and V used 439 MiB against 256 dense. Check the loss tail as well as the mean.
 

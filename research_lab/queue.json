@@ -62,20 +62,6 @@
     ]
   },
   {
-    "id": "recsa-latency",
-    "track": "integration",
-    "title": "Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized?",
-    "hypothesis": "Time the incremental tree against FlashAttention on the same GPU in eager and CUDA graph modes.",
-    "test": "Compare F456 cache-based one-token steps on the same RTX 3090 at six lengths, using eager and CUDA graph versions.",
-    "prerequisite": "Require F456 fidelity, new input sensitivity and exact cache replay.",
-    "stop": "Two sweeps must show at least 1.10x speedup with CUDA graphs at both 131K and 262K.",
-    "cost": "No training. Isolate the 3090 for timing after F446.",
-    "evidence": [
-      "F429",
-      "F456"
-    ]
-  },
-  {
     "id": "subword-reindex",
     "track": "integration",
     "title": "Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails?",

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 464 experiments listed. [F00446](00446-recsa-resume/README.md). Interruption practice gained 32 interrupted dense pairs and seven tree pairs at 4K, losing 34 and 37 intact. Neither transferred to 16K.
+**State (2026-12-30)** · 464 experiments listed. [F00458](00458-recsa-latency/README.md). Accumulating one precise tree cache and appending known tokens at 262,144 took .349 ms per token in a CUDA graph versus 1.719 for dense. Ordinary Python dispatch reduced the ratio to 1.19.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -632,7 +632,7 @@ pip install torch numpy
 | [00455-subword-runfair](./00455-subword-runfair/) | All four missed 95% retention | Fair doubled slots for recent records but won only three more. Pages kept 92.24% of Static savings within O(N log N) total work. A half-finished page left the newest records unvisited in 27% of trials. |
 | [00456-recsa-append](./00456-recsa-append/) | Passed incremental fidelity | Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K. |
 | [00457-subword-reindex](./00457-subword-reindex/) | Planned | Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails? |
-| [00458-recsa-latency](./00458-recsa-latency/) | Planned | Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized? |
+| [00458-recsa-latency](./00458-recsa-latency/) | Both timing modes passed | At 262,144 a fixed CUDA graph added known tokens in .349 ms for the tree versus 1.719 dense. Python dispatch gave 1.19 times throughput. Tree KV cost 1.71 times dense. |
 | [00459-recsa-ordinary](./00459-recsa-ordinary/) | All missed ordinary cost | On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token. |
 | [00460-subword-pageclose](./00460-subword-pageclose/) | Planned | Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work? |
 | [00461-recsa-address](./00461-recsa-address/) | Planned | Can an auxiliary training signal on one head recover autonomous recall across interruptions without damaging retained language? |

@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00446 · Interruption practice gained 32 interrupted dense pairs and seven tree pairs at 4K, losing 34 and 37 intact. Neither transferred to 16K. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00458 · Accumulating one precise tree cache and appending known tokens at 262,144 took .349 ms per token in a CUDA graph versus 1.719 for dense. Ordinary Python dispatch reduced the ratio to 1.19. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -704,6 +704,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F453](00453-subword-rehearse/README.md) Practice different numbers of messages with the same operations and targets. Test the original task as well as extension, including literal suffixes.
 
 [F446](00446-recsa-resume/README.md) Move filler within paired training stories while holding the word, position and training schedule fixed. Compare autonomous openings and ordinary language cost.
+
+[F458](00458-recsa-latency/README.md) Time 64 individual cache appends including carries and logits. Separate fixed CUDA graph replay, ordinary dispatch and initial prompt processing.
 
 ## Build & Test Commands
 
