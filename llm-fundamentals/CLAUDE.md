@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00463 · At 28 bytes and 16 positions, another Transformer benefited from 28 learned signs about 48 older IDs. The same byte budget could send more literal positions with Huffman and improve further. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00460 · On separate open stories, closing half a page raised correct selections in that group from 39 to 75 of 238. The average saving changed by only +.000018 bits. Cap matched eager retrieval at full size with 29.8% fewer build projections but kept 93.17% of Static savings. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -710,6 +710,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F462](00462-recsa-limit/README.md) Limit the blend weight to one minus two to the negative allowed loss in bits. Check exact vocabulary rank and unconditional loss separately from two-way wins.
 
 [F463](00463-subword-envelope/README.md) Pack 28 learned signs and 14 literal IDs into 28 bytes. Feed the actual serialized fields to the independent model and compare direct literals, keywords, displacement and variable-length suffixes.
+
+[F460](00460-subword-pageclose/README.md) Hold questions and arrival time fixed across partial and complete page layouts. Track the same records through later closures and measure displaced earlier sources.
 
 ## Build & Test Commands
 

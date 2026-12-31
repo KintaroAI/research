@@ -12,20 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F467](llm-fundamentals/00467-subword-depthbudget/README.md) · Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel?
-
-[F466](llm-fundamentals/00466-subword-keypairs/README.md) · A 28-bit message can beat a 16-ID suffix on new stories and add information beyond the two Rare IDs.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F463](llm-fundamentals/00463-subword-envelope/README.md) · JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes.
+[F460](llm-fundamentals/00460-subword-pageclose/README.md) · Closing a half page lifted selections from 39 to 75 of 238. Earlier losses cancelled the forecast gain overall. Cap matched eager retrieval at full size with 29.8% fewer projections and kept 93.17% of static savings.
 
-Check whether fixed 28-bit messages generalize to longer gaps and fresh stories. Continue distinguishing reader positions, packet size and model cost.
+At fixed search cost test 80, 80, 80, 48, 48, 48 survivors at depths 7–12 against the reverse and a flat 64. Separate lost paths from ranking failures on F460 and the earlier F455 stories.
 
 Open work in `/tmp/recsa-1230`
 
 [F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md)
-[F460](llm-fundamentals/00460-subword-pageclose/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F464](llm-fundamentals/00464-recsa-compact/README.md)
-[F465](llm-fundamentals/00465-recsa-permit/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F464](llm-fundamentals/00464-recsa-compact/README.md) · [F465](llm-fundamentals/00465-recsa-permit/README.md)
+[F466](llm-fundamentals/00466-subword-keypairs/README.md) · [F467](llm-fundamentals/00467-subword-depthbudget/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

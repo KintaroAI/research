@@ -77,22 +77,6 @@
     ]
   },
   {
-    "id": "subword-pageclose",
-    "track": "integration",
-    "title": "Can closing eight chunks improve prediction on the unfinished page, and can a fixed cap retain static savings with O(N log N) total work?",
-    "hypothesis": "Compare bounded page closures against earlier carry completion on different documents and fresh story endings at four matched arrival boundaries.",
-    "test": "Evaluate bounded intermediate page closures on separate F386 documents and new ending targets at four arrival boundaries.",
-    "prerequisite": "Require F455 replication, fresh positions, disjoint document sets, no exact training hits, verified support, causal pilot and all boundary budgets.",
-    "stop": "Gain coverage and prediction on the half page and test retention of 95% of static savings at full size with missing-case and cost guards.",
-    "cost": "Single CPU thread for timing plus shared GPU 1 for quality and replay. No training.",
-    "evidence": [
-      "F386",
-      "F447",
-      "F451",
-      "F455"
-    ]
-  },
-  {
     "id": "subword-reindex",
     "track": "integration",
     "title": "Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails?",

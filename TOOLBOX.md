@@ -2529,7 +2529,7 @@ with a one-to-one constraint got 99.77%, a different task.
 
 [F467] will spend the same number of comparisons on broader early, broader late or even search. Track lost paths and actual predictive value on two reused open panels.
 
-[F460] will compare bounded page closures against earlier carry completion on different documents and fresh story endings at four matched arrival boundaries.
+[F460] raised true selections from 39 to 75 of 238 by closing a half page. Older stories lost ground. The overall saving changed by only +.000018 bits. At 24,576 records bounded groups matched eager retrieval exactly using 29.8% fewer projections and kept 93.17% of static savings.
 
 [F455] gave recent records twice the slots but selected only three more true sources among 87. Completing content groups raised correct selections from 16 to 35. Fixed pages reached 33 at O(N log N) total work, with only 17 of 82 on the earlier unfinished page.
 
