@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should the reader stop? · F601</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#152c35;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:34px 24px 72px}header{border-top:5px solid #174046;padding:18px 0 0}
+small,.tag{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#45636a}
+h1,h2,h3,p{margin:0 0 10px}h1{font:normal clamp(32px,5vw,54px)/1.2 Georgia,serif;letter-spacing:-.03em;margin-top:14px}
+h2{font-size:20px}h3{font-size:17px}header p{font-size:17px;max-width:780px}a{color:#00594f}
+section{background:#fffefa;border:1px solid #bbcac5;border-radius:14px;padding:20px;margin-top:18px}
+nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+select,button,input{border:1px solid #91a8a4;padding:8px 10px;font:600 14px/1.45 system-ui,sans-serif;background:white;color:inherit;border-radius:7px;max-width:100%}
+select,button{cursor:pointer}input{width:72px}
+button[aria-pressed=true],button:hover{background:#134f4c;color:white}
+.muted{font-size:14px;color:#405e65}#variants{margin-top:12px}#nav{margin-left:auto}
+#question{font:normal 26px/1.3 Georgia,serif;margin:16px 0 6px}
+#steps,#answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0}
+#answers{grid-template-columns:repeat(3,1fr)}
+article{padding:15px;border-radius:9px;background:#eef3ec;min-width:0}
+article strong{display:block;font-size:18px}
+.hit{background:#dfefe5;color:#135745}.miss{background:#ffe5db;color:#8d3216}
+.fact{display:grid;grid-template-columns:minmax(120px,1.3fr) 1fr 64px;gap:7px;align-items:center;font-size:14px;padding:6px 0;border-top:1px solid #d1dfd5}
+.fact b{text-align:right}.fact.pass{font-weight:650;color:#075449}
+.track{background:#d9e2de;height:10px;position:relative;border-radius:3px}
+.track i{height:100%;display:block;background:#94a8ad;border-radius:3px}
+.pass .track i{background:#137360}
+.track:after{content:"";position:absolute;height:18px;top:-4px;border-left:2px solid #a95c18;left:var(--t)}
+.exact{grid-template-columns:1fr auto}.decision{font-weight:650;margin-top:9px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px;text-align:right;border-bottom:1px solid #d9e4df}th:first-child,td:first-child{text-align:left}
+td button{padding:4px 6px;text-align:left}tr.active{background:#edf3ea}
+#notes{margin-top:12px}
+@media(max-width:780px){main{padding:16px 10px 44px}section,article{padding:12px}#nav{margin:0}#steps,#answers{grid-template-columns:1fr;gap:8px}
+button,select{padding:6px 8px}table{min-width:750px}th:first-child,td:first-child{position:sticky;left:0;background:#fffefa;width:124px}
+.fact{grid-template-columns:minmax(108px,1.3fr) 1fr 55px;font-size:13px}.exact{grid-template-columns:1fr auto}}
+</style>
+<main>
+<header><nav><small>Research / F601</small><a href="index.html">Reader tests</a> · <a href="width.html">More boxes</a></nav>
+<h1>When should the reader stop?</h1>
+<p>Find an object’s box, then find the owner of that box. Change one link and watch whether the method guesses, gives the right name or explains why the evidence falls short.</p></header>
+<section id="walk">
+<div class="line">
+<select id="words" aria-label="Vocabulary"><option value="known">Familiar words</option><option value="new">Replacement words</option></select>
+<select id="method" aria-label="Method"></select>
+<div class="line" id="nav"><button id="prev" aria-label="Previous panel">←</button><label>Panel <input id="panel" type="number" min="1" max="256" value="1"></label> / 256 <button id="next" aria-label="Next panel">→</button></div>
+</div>
+<div class="line" id="variants"></div>
+<div aria-live="polite">
+<h2 id="question"></h2>
+<p id="about" class="muted"></p>
+<div id="steps"></div>
+<div id="answers"></div>
+<p id="reason"></p>
+</div>
+<p class="muted" id="legend"></p>
+<div class="line" id="examples"><small>Try a case</small></div>
+</section>
+<section>
+<h2 id="heading"></h2>
+<p>Each column counts exact decisions across 256 panels. A refusal must identify the right problem at the right step. A complete panel gets all six variants right.</p>
+<div class="scroll" tabindex="0" aria-label="Comparison of all methods">
+<table><thead><tr><th>Method</th><th>Complete<br>panels</th><th>Unique</th><th>Other<br>conflict</th><th>Object<br>absent</th><th>Object<br>twice</th><th>Owner<br>absent</th><th>Owners<br>twice</th><th>False<br>guesses</th></tr></thead><tbody id="scores"></tbody></table>
+</div>
+<p id="notes" class="muted">False guesses count names given across 1,024 questions with insufficient evidence. All methods receive both records. The two thresholds for each vector method were fixed on 32 separate familiar panels. This tests a fixed two-step decision with six boxes and a known grammar.</p>
+</section>
+</main>
+<script type="application/json" id="data">__EVIDENCE__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), D=JSON.parse(el('data').textContent);
+const labels={original:'Original vectors',spaced:'Consistent spacing',mean:'Sentence mean',original_forced:'Original · forced',spaced_forced:'Spacing · forced',mean_forced:'Mean · forced',peaks:'Selected words',literal:'Original facts',refuse:'Always refuse'};
+const kinds=['Unique','Other conflict','Object absent','Object twice','Owner absent','Two owners'];
+const messages={missing_a:'No object match',multiple_a:'Several object matches',missing_b:'No owner match',multiple_b:'Several owner matches',abstain:'Refused without a reason'};
+const describe=x=>messages[x]||x;
+const info={original:'Compare continuous summaries using the original spacing of the first word.',spaced:'Use a leading space for every word to make the same color easier to match across positions.',mean:'Average the word embeddings in each sentence, skipping the learned summary writer.',peaks:'Match the words selected by the writer exactly. The displayed words may differ from the original facts.',literal:'Diagnostic control. Match the original facts exactly, with no compression.',refuse:'Decline every question without inspecting the records or giving a specific reason.'};
+const add=(p,tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;p.append(e);return e};
+for(const [k,v] of Object.entries(labels))el('method').add(new Option(v,k));
+let variant=0;
+kinds.forEach((label,j)=>{add(el('variants'),'button',label).onclick=()=>{variant=j;render()}});
+function step(r,key,side,source,stopped){
+ const first=side===0, raw=r.raw[key], scores=raw?.[first?'a':'b'], t=D.thresholds[key]?.[side];
+ const pairs=key==='peaks'?(first?r.u:r.v):(first?r.x:r.y);
+ const box=add(el('steps'),'article');
+ add(box,'h3',first?'1 · Find the box':'2 · Find the owner');
+ const skip=stopped||key==='refuse';
+ add(box,'p',skip?'Skipped · reference only':(first?'Object · ':'Box · ')+source+(scores?' · threshold '+t.toFixed(2):' · exact match'),'muted');
+ const hits=[],best=scores?scores.indexOf(Math.max(...scores)):-1;
+ const max=scores?Math.max(t,...scores)*1.04:1;
+ pairs.forEach(([color,word],i)=>{
+  const pass=scores?scores[i]>=t:source===(first?word:color);
+  if(pass)hits.push(i);
+  const row=add(box,'div','','fact'+(scores?'':' exact')+(pass&&!skip?' pass':''));
+  add(row,'span',first?word+' → '+color:color+' → '+word);
+  if(scores){
+   const track=add(row,'div','','track');
+   track.style.setProperty('--t',(100*t/max)+'%');
+   add(track,'i').style.width=(100*Math.max(0,scores[i])/max)+'%';
+   add(row,'b',scores[i].toFixed(4)).title=scores[i].toString();
+  }else add(row,'b',skip?'—':pass?'Match':'');
+ });
+ const forced=el('method').value.endsWith('_forced');
+ const win=forced?best:hits.length===1?hits[0]:-1;
+ const value=win<0?null:first?pairs[win][0]:raw?raw.names[win]:pairs[win][1];
+ add(box,'div',skip?'No decision here':hits.length+' match'+(hits.length===1?'':'es')+(win<0?' · stop':(forced?' · strongest → ':' → ')+value),'decision');
+ return value;
+}
+function render(){
+ const stream=el('words').value,method=el('method').value,key=method.replace('_forced','');
+ const panel=Math.min(256,Math.max(1,Math.trunc(+el('panel').value)||1));
+ el('panel').value=panel;
+ const r=D[stream][6*(panel-1)+variant],a=r.answers[method],win=a===r.gold;
+ [...el('variants').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===variant));
+ el('question').textContent='Who has the '+r.query+'?';
+ el('about').textContent=info[key]+(method.endsWith('_forced')?' Forced answers ignore both thresholds and take the highest scores.':'');
+ el('steps').replaceChildren();
+ const box=step(r,key,0,r.query,false);
+ step(r,key,1,box,!box);
+ el('answers').replaceChildren();
+ function card(title,value,cls=''){const p=add(el('answers'),'article','',cls);add(p,'div',title,'tag');add(p,'strong',describe(value))}
+ card('Expected',r.gold);
+ card(win?'Exact hit':'Incorrect decision',a,win?'hit':'miss');
+ const alt=r.raw[key]?(method===key?key+'_forced':key):'original';
+ card(labels[alt],r.answers[alt],r.answers[alt]===r.gold?'hit':'miss');
+ el('reason').textContent=win?(variant===1?'The conflict affects another object. The requested path stays unique.':variant<2?'The method found the right owner.':'The method stopped at the correct step and identified the problem.'):
+ messages[a]?(variant<2?'The method refused a question with a unique answer.':'It refused but did not identify the exact missing or ambiguous link.'):
+ variant<2?'The method named the wrong owner.':'This is a false guess. The facts do not establish a unique owner.';
+ el('legend').textContent=r.raw[key]?'Orange lines mark the cutoffs. Each score at or above its cutoff counts as a match. The second set of scores uses the strongest first match, even when shown only for inspection after a stop.':'The two lists show the evidence available at each step. No numerical thresholds apply.';
+ el('heading').textContent='Across all panels · '+el('words').selectedOptions[0].text;
+ el('scores').replaceChildren();
+ for(const [id,label] of Object.entries(labels)){
+  const s=D.results[stream].scores[id],tr=add(el('scores'),'tr','',id===method?'active':'');
+  const b=add(add(tr,'td'),'button',label);b.setAttribute('aria-pressed',id===method);
+  b.onclick=()=>{el('method').value=id;render();el('walk').scrollIntoView()};
+  for(const n of [s.complete,...s.correct,s.emitted.slice(2).reduce((x,y)=>x+y,0)])add(tr,'td',n);
+ }
+}
+function jump(label,stream,method,match){
+ const i=D[stream].findIndex((r,j)=>match(r,r.answers[method],j%6));
+ if(i<0)return;
+ add(el('examples'),'button',label).onclick=()=>{
+  el('words').value=stream;el('method').value=method;el('panel').value=1+Math.floor(i/6);variant=i%6;render();el('walk').scrollIntoView();
+ };
+}
+jump('False guess','new','original',(r,a,j)=>j>=2&&!messages[a]);
+jump('Unnecessary refusal','known','original',(r,a,j)=>j===0&&messages[a]);
+jump('Wrong reason','new','original',(r,a,j)=>j>=2&&messages[a]&&a!==r.gold);
+jump('Mean catches a conflict','new','mean',(r,a,j)=>j>=2&&a===r.gold&&!messages[r.answers.original]);
+for(const id of ['words','method','panel'])el(id).onchange=render;
+for(const [key,d] of [['prev',-1],['next',1]])el(key).onclick=()=>{el('panel').value=(+el('panel').value-1+d+256)%256+1;render()};
+render();
+</script>
+</html>
