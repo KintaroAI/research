@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F500] will replace only blank lines with ordinary line breaks, replay the F495 questions and require the same nearby and short controls.
+[F500] replaced two blank lines by single line breaks. Dense shifted toward the matching name on all 64 short pairs and solved five. LLTT solved one. No reader reached 16 and no distant answers were scored.
 
 [F499] will swap eight-way search into F496 DenseLong. Factor absolute rotation and the multiplicity of unopened groups, keeping a separately adapted reference.
 

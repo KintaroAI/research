@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00495 · The readers solved 46 to 58 of 64 pairs with the name seven positions from the question. Every reader scored zero after a short book, so the test stopped before scoring distant names. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00500 · Replacing two blank lines made Dense shift toward the matching name on all 64 short pairs. It solved only five. LLTT solved one. No reader met the 16-win floor and no distant answers were scored. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -780,6 +780,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F494](00494-recsa-delegate/README.md) Check a second reader on different stories and ordinary text. Separate strict preference, first place and loss on names.
 
 [F495](00495-recsa-storytime/README.md) Move the name on the same long story and qualify a shorter complete story. Check whether separators in a prompt mark document boundaries in training.
+
+[F500](00500-recsa-linebreak/README.md) Retokenize and verify the exact edit. Distinguish a directional log-odds shift from changing both answers.
 
 ## Build & Test Commands
 

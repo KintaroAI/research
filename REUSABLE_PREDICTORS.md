@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F501](llm-fundamentals/00501-subword-edgepractice/README.md) · One in eight Right forecasts enables a shared parent to use that three-leaf grouping under the original gates.
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F495](llm-fundamentals/00495-recsa-storytime/README.md) · Five readers solved 46–58 of 64 nearby pairs. Even Dense solved zero with a short story in between. The test stopped before evaluating distant attention.
+[F500](llm-fundamentals/00500-recsa-linebreak/README.md) · Removing two newline IDs raised Dense from zero to five short wins of 64. LLTT got one. The control still failed before any distant test.
 
-Change only the two blank-line separators to single newlines. Keep all names, stories, readers and control thresholds fixed.
+Retire the classroom frame for measuring long-distance access. Require a positive reference on a different probe before making that comparison.
 
 Open work in `/tmp/recsa-1230`
 
 [F480](llm-fundamentals/00480-recsa-layerwise/README.md) · [F485](llm-fundamentals/00485-recsa-onehead/README.md) · [F492](llm-fundamentals/00492-recsa-tail/README.md)
 [F497](llm-fundamentals/00497-subword-edgefill/README.md) · [F498](llm-fundamentals/00498-subword-fidelity/README.md) · [F499](llm-fundamentals/00499-recsa-swap/README.md)
-[F500](llm-fundamentals/00500-recsa-linebreak/README.md)
+[F501](llm-fundamentals/00501-subword-edgepractice/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
