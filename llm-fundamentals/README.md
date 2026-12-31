@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 564 experiments listed. [F00557](00557-recsa-liverank/README.md). Found with Shared kept .024440 and .022812 bits per subword over Recent with no extra half keys. It took 11.21% and 11.50% longer than exact cosine on F478 and F542.
+**State (2026-12-31)** · 564 experiments listed. [F00563](00563-recsa-lookback/README.md). Comparing recent local prices before retrieval cut 71.47% of intact calls and retained 97.53% of F558 interrupted gains. Removed and Interrupted always called together.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -737,7 +737,7 @@ pip install torch numpy
 | [00560-recsa-vote](./00560-recsa-vote/) | Nearby votes found fewer sources than the first ranked hit | F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote. |
 | [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
 | [00562-recsa-livepost](./00562-recsa-livepost/) | Planned | Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead? |
-| [00563-recsa-lookback](./00563-recsa-lookback/) | Planned | Can local evidence save half of the intact reads and still retain 85 percent of the interrupted gain? |
+| [00563-recsa-lookback](./00563-recsa-lookback/) | Recent local prices reduced intact lookups | History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

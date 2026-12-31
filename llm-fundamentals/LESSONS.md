@@ -908,3 +908,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F560](00560-recsa-vote/README.md) Preserve the strongest ranked hit as a control when using nearby votes. Check total reads touching a source and the number of different stories reached.
 
 [F557](00557-recsa-liverank/README.md) Gather the 16 finalists before computing their features. Compare live Found ranking over these tiny batches with cosine, including all transfers and forecasts.
+
+[F563](00563-recsa-lookback/README.md) Use observed words to decide whether a longer local context is already useful. Charge for scoring that evidence even if no memory is consulted.

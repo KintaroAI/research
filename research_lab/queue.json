@@ -1,19 +1,5 @@
 [
   {
-    "id": "recsa-lookback",
-    "track": "integration",
-    "title": "Can local evidence save half of the intact reads and still retain 85 percent of the interrupted gain?",
-    "hypothesis": "Avoid lookups on intact text from past local forecast costs.",
-    "test": "Test for a recent advantage of longer over shorter local text before issuing any distant lookup at F558 block boundaries.",
-    "prerequisite": "Check visible evidence, earlier prices, selection timing, matched counts and pilot advantage.",
-    "stop": "Retain 85 percent of gains with at most half of intact calls and a matched rotation control.",
-    "cost": "Four opportunities for 2048 held story triplets including a replay of F558 prices and CPU audit.",
-    "evidence": [
-      "F558",
-      "F560"
-    ]
-  },
-  {
     "id": "recsa-livepost",
     "track": "integration",
     "title": "Can we remove the all-count update while keeping exact rankings, improving insert and mixed time and limiting query overhead?",

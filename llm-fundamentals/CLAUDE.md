@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00557 · Found with Shared kept .024440 and .022812 bits per subword over Recent with no extra half keys. It took 11.21% and 11.50% longer than exact cosine on F478 and F542. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00563 · Comparing recent local prices before retrieval cut 71.47% of intact calls and retained 97.53% of F558 interrupted gains. Removed and Interrupted always called together. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

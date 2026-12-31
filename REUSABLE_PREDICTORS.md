@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F557](llm-fundamentals/00557-recsa-liverank/README.md) · Computing the 16 pairs of half keys on demand saved 24 MiB per bank. Recomputed Found Shared took 4.25% and 4.36% longer than Cached, preserving all 12,288 decisions.
+[F563](llm-fundamentals/00563-recsa-lookback/README.md) · History saved .06939 over adaptive local, skipping 71.47% of intact and 25.51% of overall calls. Missing sources induced the same calls as present.
 
-Check frequent RareKeys updates at the same candidate and query budget. Time index inserts separately from computing keys or reading passages.
+Move the scoring window away from known resumptions. Test whether the reader notices when local text stops being sufficient.
 
 Open work in `/tmp/recsa-1230`
 
 [F559](llm-fundamentals/00559-recsa-span/README.md) · [F561](llm-fundamentals/00561-recsa-doublebank/README.md) · [F562](llm-fundamentals/00562-recsa-livepost/README.md)
-[F563](llm-fundamentals/00563-recsa-lookback/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

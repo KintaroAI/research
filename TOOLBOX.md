@@ -2786,7 +2786,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F563] will avoid lookups on intact text from past local forecast costs.
+[F563] used the earlier 96 and 512 context forecast prices to skip 71.47% of intact and 25.51% of total calls, preserving 97.53% of interrupted gains.
 
 [F562] will measure single-record insertions and whole ranking times after deferring inverse frequency work to observed query clues.
 
