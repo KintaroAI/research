@@ -1870,9 +1870,11 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F517] will test the previous F452 permission rule at a fixed 128-position read on all 384 other stories.
+
 [F516] will test a learned locator at a fixed age on the other 384 open stories. Compare to exhaustive search and unchanged positions.
 
-[F515] will repeat F512 on the same open Gap and Lead stories with virtual age 128 and the same fixed addresses.
+[F515] moved the same learned-address keys from age 256 to 128. Group solved 19 of 128 interrupted pairs against eight at 256 and zero with actual positions. It kept 76 of 83 intact Age4 wins. Shuffle tied at 19. Scan solved 27.
 
 [F514] confirmed a fixed virtual age of 128 on 384 other 16K interruptions. Supplied addresses solved 297 pairs versus 153 at age 256 and zero with displaced groups. The same 231/238 original-distance wins survived.
 
@@ -4930,7 +4932,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1160 numbered reports**. The 615 recent records include replications,
+As of 2026-12-30 the toolbox links all **1161 numbered reports**. The 616 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4938,7 +4940,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 517 | [F22]–[F516] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 518 | [F22]–[F517] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5621,6 +5623,7 @@ Run `./research check` after editing.
 [F514]: llm-fundamentals/00514-recsa-confirmage/README.md
 [F515]: llm-fundamentals/00515-recsa-closer/README.md
 [F516]: llm-fundamentals/00516-recsa-transferage/README.md
+[F517]: llm-fundamentals/00517-recsa-permission/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

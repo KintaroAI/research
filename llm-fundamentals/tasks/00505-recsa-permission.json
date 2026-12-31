@@ -1,0 +1,53 @@
+{
+  "id": "recsa-permission",
+  "plan": "llm-fundamentals/tasks/00505-recsa-permission.md",
+  "plan_sha256": "babdca4c030032fe66e8a1d540b37ab42d70719bb7be87b782b9ce036e05fed2",
+  "setup": "Replay the frozen 16K name predictions using the relative evidence of the locator.",
+  "claim": "Can local versus distant evidence protect intact answers while preserving interrupted wins?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check raw and verified scores."
+    },
+    {
+      "metric": "errors",
+      "group": "routes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reproduce both placements and the earlier locator weights."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Match both reference counts."
+    },
+    {
+      "metric": "errors",
+      "group": "rule",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check ties, extremes, independence and probability arithmetic."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check identity, point and interval boundaries."
+    }
+  ]
+}

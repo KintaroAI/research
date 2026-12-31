@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 517 experiments listed. [F00514](00514-recsa-confirmage/README.md). Age 128 solved 297 of the other 384 interrupted pairs, retaining 231/238 original-distance wins and all 153 age-256 wins. The displaced control solved none. Both full-vocabulary choices were right in 120 pairs.
+**State (2026-12-30)** · 518 experiments listed. [F00515](00515-recsa-closer/README.md). At 16K, placing Group’s eight retrieved keys at age 128 solved 19 interrupted pairs. Age 256 solved eight. Group kept 76/83 intact wins. Shuffle tied the content tree and Scan solved 27.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -689,8 +689,9 @@ pip install torch numpy
 | [00512-recsa-relocate](./00512-recsa-relocate/) | Eight gains fell short | F512 at 16K recovered eight interrupted pairs [3, 14] over both controls with learned addresses at age 256. The target was ten. Group retained 81 of 83 intact wins but showed no advantage over shuffling. |
 | [00513-recsa-exchange](./00513-recsa-exchange/) | Planned | Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget? |
 | [00514-recsa-confirmage](./00514-recsa-confirmage/) | Confirmed with supplied addresses | With a supplied address age 128 solved 297/384 versus 153 at age 256 and zero with displaced groups. It kept 231/238 original-distance wins. |
-| [00515-recsa-closer](./00515-recsa-closer/) | Planned | Will reducing apparent age from 256 to 128 improve learned-address recall safely? |
+| [00515-recsa-closer](./00515-recsa-closer/) | Age shift passed, grouping missed | F515 placed the same learned-address keys at age 128 and kept all eight Gap wins from 256, adding 11 [5, 17]. It retained 76 of 83 intact Age4 wins. Group tied Shuffle at 19 interrupted wins and Scan got 27. |
 | [00516-recsa-transferage](./00516-recsa-transferage/) | Planned | Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories? |
+| [00517-recsa-permission](./00517-recsa-permission/) | Planned | Can local versus distant evidence protect intact answers while preserving interrupted wins? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

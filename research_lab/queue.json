@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-permission",
+    "track": "integration",
+    "title": "Can local versus distant evidence protect intact answers while preserving interrupted wins?",
+    "hypothesis": "Test the previous F452 permission rule at a fixed 128-position read on all 384 other stories.",
+    "test": "Replay the frozen 16K name predictions using the relative evidence of the locator.",
+    "prerequisite": "Match the archived proposals, cosine weights and unmodified paired decisions.",
+    "stop": "Retain 95% of the same intact answers and 90% of interrupted wins, plus ten combined wins with positive lower bound.",
+    "cost": "No fitting. CPU replay and independent recount.",
+    "evidence": [
+      "F452",
+      "F516"
+    ]
+  },
+  {
     "id": "recsa-transferage",
     "track": "integration",
     "title": "Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories?",
@@ -10,22 +24,6 @@
     "cost": "Frozen GPU1 reader and CPU recount.",
     "evidence": [
       "F452",
-      "F511",
-      "F512"
-    ]
-  },
-  {
-    "id": "recsa-closer",
-    "track": "integration",
-    "title": "Will reducing apparent age from 256 to 128 improve learned-address recall safely?",
-    "hypothesis": "Repeat F512 on the same open Gap and Lead stories with virtual age 128 and the same fixed addresses.",
-    "test": "Change only the rotary positions of F512's learned addresses to question minus 128.",
-    "prerequisite": "Verify F512 forecasts for unchanged, original-position and Group at 256. Test the closer positions and causal isolation.",
-    "stop": "Require ten net interrupted wins over original and unshifted, positive lower bounds and 90% identical intact wins. Separately compare to 256.",
-    "cost": "Frozen GPU1 reader and CPU recount. No tuning or training.",
-    "evidence": [
-      "F441",
-      "F444",
       "F511",
       "F512"
     ]

@@ -229,3 +229,5 @@ includes stable IDs with trainable embeddings.
 * [F512](llm-fundamentals/00512-recsa-relocate/README.md) · F512 at 16K recovered eight interrupted pairs [3, 14] over both controls with learned addresses at age 256. The target was ten. Group retained 81 of 83 intact wins but showed no advantage over shuffling.
 
 * [F514](llm-fundamentals/00514-recsa-confirmage/README.md) · With a supplied address age 128 solved 297/384 versus 153 at age 256 and zero with displaced groups. It kept 231/238 original-distance wins.
+
+* [F515](llm-fundamentals/00515-recsa-closer/README.md) · F515 placed the same learned-address keys at age 128 and kept all eight Gap wins from 256, adding 11 [5, 17]. It retained 76 of 83 intact Age4 wins. Group tied Shuffle at 19 interrupted wins and Scan got 27.
