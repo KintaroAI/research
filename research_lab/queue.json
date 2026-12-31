@@ -13,20 +13,6 @@
     ]
   },
   {
-    "id": "recsa-permission",
-    "track": "integration",
-    "title": "Can local versus distant evidence protect intact answers while preserving interrupted wins?",
-    "hypothesis": "Test the previous F452 permission rule at a fixed 128-position read on all 384 other stories.",
-    "test": "Replay the frozen 16K name predictions using the relative evidence of the locator.",
-    "prerequisite": "Match the archived proposals, cosine weights and unmodified paired decisions.",
-    "stop": "Retain 95% of the same intact answers and 90% of interrupted wins, plus ten combined wins with positive lower bound.",
-    "cost": "No fitting. CPU replay and independent recount.",
-    "evidence": [
-      "F452",
-      "F516"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

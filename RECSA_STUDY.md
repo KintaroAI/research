@@ -235,3 +235,5 @@ includes stable IDs with trainable embeddings.
 * [F513](llm-fundamentals/00513-recsa-exchange/README.md) · Exchange solved 70 to Search16’s 278 and Recent16’s 96. Keeping the reader’s own opening schedule saved .14120 bits [.13563, .14702] over the swap.
 
 * [F516](llm-fundamentals/00516-recsa-transferage/README.md) · At 16K the tree found 112/384 addresses and used 88 successfully. It kept 274/295 intact wins. At true positions the same groups solved zero. Scan solved 103.
+
+* [F517](llm-fundamentals/00517-recsa-permission/README.md) · Choose and Blend kept 285/295 intact wins and 83/88 or 87/88 recovered interruptions. Both missed ten extra wins. A rotation matched the mixed total.

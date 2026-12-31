@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F518] will reassign F517 hard permissions inside each original stratum with paired intact and interrupted decisions.
 
-[F517] will test the previous F452 permission rule at a fixed 128-position read on all 384 other stories.
+[F517] kept 285/295 intact and 87/88 interrupted wins when mixing the short-distance proposal with Age4. The nine extra combined answers missed ten.
 
 [F516] confirmed fixed-age retrieval on 384 other stories. The tree found 112 groups and solved 88 interrupted pairs. It retained 274/295 intact wins.
 

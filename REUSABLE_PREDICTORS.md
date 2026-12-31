@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F516](llm-fundamentals/00516-recsa-transferage/README.md) · At 16K the tree found 112/384 addresses and used 88 successfully. It kept 274/295 intact wins. At true positions the same groups solved zero. Scan solved 103.
+[F517](llm-fundamentals/00517-recsa-permission/README.md) · Choose and Blend kept 285/295 intact wins and 83/88 or 87/88 recovered interruptions. Both missed ten extra wins. A rotation matched the mixed total.
 
-F517 tests whether the locator should decide when to use a distant match. The 384 other stories have no missing-source condition.
+F518 controls the story-type imbalance in the rotated hard choices. Bring ordinary text and missing sources into the next comparison.
 
 Open work in `/tmp/recsa-1230`
 
-[F517](llm-fundamentals/00517-recsa-permission/README.md) · [F518](llm-fundamentals/00518-recsa-stratify/README.md)
+[F518](llm-fundamentals/00518-recsa-stratify/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
