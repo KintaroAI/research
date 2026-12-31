@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00555 · Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00552 · Fixed 1,024 regular positions without word detection or masking saved .01660 bits per subword after interruptions. The extra saving over the source-removed comparison was .01090, retaining 100.3% of Word at 98.63% of its comparisons or less. Intact cost .00055 extra. Fixed found the earlier passage more often but hit just 488 of 3,702 measured repeats against 1,096 for Word. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

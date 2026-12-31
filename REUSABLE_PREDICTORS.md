@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F561](llm-fundamentals/00561-recsa-doublebank/README.md) · Does mixed search retain its advantage after a second set of 49,152 records arrives?
-
-[F560](llm-fundamentals/00560-recsa-vote/README.md) · Can agreement with earlier hits help the reader choose a more useful passage?
-
-[F559](llm-fundamentals/00559-recsa-span/README.md) · Does more chronological detail at identical addresses improve continuous prediction without excess control loss?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F555](llm-fundamentals/00555-recsa-blendlist/README.md) · Mix gained .002797 [.001529, .004031] balanced bits over the full tree and .001878 [.000597, .003293] over full lexical search. It uses both indexes, 671 vector scores and 43.96 lexical scans on average before 16 nominee comparisons.
+[F552](llm-fundamentals/00552-recsa-grid/README.md) · With 1,024 regular anchors, retrieval needed no candidate dictionary at inference. It saved .01660 bits per subword after interruptions and cost .00055 on intact stories.
 
-Test Mix at 98,304 passages. Compare arrival cohorts with original, reversed and uniformly sampled posting admission.
+Compare wider chronological openings at the same regular addresses. Check intact costs and isolate any gain attributable to the earlier passage.
 
 Open work in `/tmp/recsa-1230`
 
-[F552](llm-fundamentals/00552-recsa-grid/README.md) · [F557](llm-fundamentals/00557-recsa-liverank/README.md)
+[F557](llm-fundamentals/00557-recsa-liverank/README.md) · [F559](llm-fundamentals/00559-recsa-span/README.md) · [F560](llm-fundamentals/00560-recsa-vote/README.md)
+[F561](llm-fundamentals/00561-recsa-doublebank/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 562 experiments listed. [F00555](00555-recsa-blendlist/README.md). Mix put 1,319 of 3,072 sources in two slots versus 1,160 full tree and 1,155 full lexical. The two narrower lists had 644 and 578 unique sources and only 418 in common.
+**State (2026-12-31)** · 562 experiments listed. [F00552](00552-recsa-grid/README.md). Fixed 1,024 regular positions without word detection or masking saved .01660 bits per subword after interruptions. The extra saving over the source-removed comparison was .01090, retaining 100.3% of Word at 98.63% of its comparisons or less. Intact cost .00055 extra. Fixed found the earlier passage more often but hit just 488 of 3,702 measured repeats against 1,096 for Word.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -726,7 +726,7 @@ pip install torch numpy
 | [00549-recsa-repeatread](./00549-recsa-repeatread/) | Shared replicated. Pointer and the joint test missed | On 3,072 separate stories Shared beat Three by .000532 bits with RareKeys and .000623 with Even. Pointer kept only 58.61% and 39.85% of Three savings. |
 | [00550-recsa-fastpost](./00550-recsa-fastpost/) | Exact native lookup reduced end-to-end time | The same 1,755,562 scored candidates and all reader inputs were preserved. Shared took 135.3 and 133.3 ms per 128 questions, still over nine times the prompt alone. |
 | [00551-recsa-finalists](./00551-recsa-finalists/) | Better finalist pairs improved both readers | Found improved Shared by .003801 [.002766, .004900] balanced bits on the tree and .001311 [.000554, .002298] with Rare. Pointer improved on both. |
-| [00552-recsa-grid](./00552-recsa-grid/) | Planned | Can a fixed bank of 1,024 positions at inference preserve both continuous savings and source advantage without a candidate dictionary? |
+| [00552-recsa-grid](./00552-recsa-grid/) | Regular anchors passed without a dictionary at inference | With 1,024 regular anchors, retrieval needed no candidate dictionary at inference. It saved .01660 bits per subword after interruptions and cost .00055 on intact stories. |
 | [00553-recsa-streamrank](./00553-recsa-streamrank/) | Frozen ranking improved Shared on separate stories | Found improved Shared by .003181 [.002126, .004249] balanced bits over exact cosine on Even and .001262 [.000318, .002298] on RareKeys. Pointer passed on Even and was inconclusive on RareKeys. |
 | [00554-recsa-reconnect](./00554-recsa-reconnect/) | Reread helped after interruption but failed intact safety | Rereading one neighborhood every 32 subwords with a long-context fallback saved .09405 on interrupted text. Local96 alone saved .13806 versus Local512. Intact safety failed. |
 | [00555-recsa-blendlist](./00555-recsa-blendlist/) | Mixing smaller searches improved Shared | Mix gained .002797 [.001529, .004031] balanced bits over the full tree and .001878 [.000597, .003293] over full lexical search. It uses both indexes, 671 vector scores and 43.96 lexical scans on average before 16 nominee comparisons. |

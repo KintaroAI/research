@@ -902,3 +902,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F558](00558-recsa-protected/README.md) Try one neighborhood with low prior mass behind a mixture of long and short local histories. Reset trust in the individual passage while carrying the policy odds.
 
 [F555](00555-recsa-blendlist/README.md) Alternate distinct candidates from separately capped tree and lexical searches. Audit overlap, both single searches and a rotated second list. Charge lexical record scans before reranking.
+
+[F552](00552-recsa-grid/README.md) Separate regular position choice, removing masks, and a fixed count across banks. Count both passage overlap and the exact earlier words still reachable.

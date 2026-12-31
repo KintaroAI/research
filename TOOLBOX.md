@@ -1878,7 +1878,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F553] confirmed Found on different stories. It put 178 more sources in the Even pair than exact cosine and 69 more on RareKeys. Shared saved another .003181 and .001262 balanced bits per subword respectively. Even added 24 harmed missing continuations.
 
-[F552] will test matched regular positions, removal of masks and a fixed 1,024-anchor bank on F543 continuous histories.
+[F552] retained 100.3% of the benefit associated with the source using 1,024 regular anchors without word detection or masking at inference. Protected retrieval saved .01660 bits per ID after interruptions and cost .00055 intact. Measured word hits fell from 1,096 to 488 of 3,702.
 
 [F548] found that requiring real inclusion during training recovered 1,023 Rare first hits versus two for size-matched forced insertion. The same 16 candidates ranked by exact cosine gave 927. On Fold Found gave 1,138 versus 907 by cosine.
 
