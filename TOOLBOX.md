@@ -1872,7 +1872,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F510] will replace one 512-token mean with the exact group of eight, matching a wrong address and testing real and nearer virtual positions.
 
-[F509] will swap the entire older summary bank with a paired donor while keeping the local band, summary positions and total prior weight fixed at two widths.
+[F509] found equivalent mean loss within ±.002 against an independent history at width four on 43,008 other targets and 14,336 original ones.
 
 [F508] will freeze Search16 and compare to a time-only opening rule at the same budget on 384 other identities, plus a narrow baseline.
 

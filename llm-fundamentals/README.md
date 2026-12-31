@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 511 experiments listed. [F00506](00506-recsa-aging/README.md). At 16K a fixed weight per scale saved .09602 and .11033 bits at the two widths. Age4 preserved 77/78 dense answers. Local4 won 84 pairs to its 83. Neither solved any interrupted pair.
+**State (2026-12-30)** · 511 experiments listed. [F00509](00509-recsa-donor/README.md). With four previous exact blocks, Age saved .002122 bits over Local and −.000249 against unrelated summaries on 43,008 other targets. The latter interval fell inside ±.002. One block gave .001692.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -683,7 +683,7 @@ pip install torch numpy
 | [00506-recsa-aging](./00506-recsa-aging/) | Give each occupied scale the weight of one block | Giving every occupied scale a fixed weight helped at both exact widths. Age4 preserved 77/78 original answers. Local4 alone solved one more story and both missed all interrupted pairs. |
 | [00507-subword-edgecount](./00507-subword-edgecount/) | Planned | A count-aware parent trained on Right passes the original Right utility test on all four open panels. |
 | [00508-recsa-width](./00508-recsa-width/) | Planned | Does the positive wider-opening result generalize at 4K, and does selection by score help at the same budget? |
-| [00509-recsa-donor](./00509-recsa-donor/) | Planned | Does the gain from logarithmically many old summaries require information from the actual past? |
+| [00509-recsa-donor](./00509-recsa-donor/) | Independent donor text matched the wide reader | Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor. |
 | [00510-recsa-reopen](./00510-recsa-reopen/) | Planned | Can a supplied correct address and shorter apparent distance restore 16K interrupted name preferences? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

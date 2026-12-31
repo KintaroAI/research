@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00506 · At 16K a fixed weight per scale saved .09602 and .11033 bits at the two widths. Age4 preserved 77/78 dense answers. Local4 won 84 pairs to its 83. Neither solved any interrupted pair. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00509 · With four previous exact blocks, Age saved .002122 bits over Local and −.000249 against unrelated summaries on 43,008 other targets. The latter interval fell inside ±.002. One block gave .001692. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -806,6 +806,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F504](00504-recsa-nearest/README.md) Compare a reservation with the same number of openings chosen by score. Record valid and padded work as well as the intersection of retained answers.
 
 [F506](00506-recsa-aging/README.md) Hold virtual positions and stored averages fixed. Compare counting original tokens with giving each occupied scale one block of total weight.
+
+[F509](00509-recsa-donor/README.md) Exchange only old summary banks across two histories. Keep age, counts and the local stream. Resample both directions of each donor pair together.
 
 ## Build & Test Commands
 

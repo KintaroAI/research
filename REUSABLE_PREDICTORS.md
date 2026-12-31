@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F506](llm-fundamentals/00506-recsa-aging/README.md) · Giving every occupied scale a fixed weight helped at both exact widths. Age4 preserved 77/78 original answers. Local4 alone solved one more story and both missed all interrupted pairs.
+[F509](llm-fundamentals/00509-recsa-donor/README.md) · Swapping older summaries at four blocks changed 340 first choices. The .002122 gain over Local was fully matched by an unrelated history. One block gave a small .001692 advantage over Donor.
 
-F509 compares unrelated histories. F510 checks whether old words can help at a supplied address. F508 tests wider search at 4K.
+F510 separates supplied addresses and position on remote questions. F508 checks wider content search at 4K.
 
 Open work in `/tmp/recsa-1230`
 
-[F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F508](llm-fundamentals/00508-recsa-width/README.md) · [F509](llm-fundamentals/00509-recsa-donor/README.md)
-[F510](llm-fundamentals/00510-recsa-reopen/README.md)
+[F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F508](llm-fundamentals/00508-recsa-width/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
