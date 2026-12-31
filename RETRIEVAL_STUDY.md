@@ -159,3 +159,5 @@ those 32 tokens alone whether the answer is already nearby.
 * [F541](llm-fundamentals/00541-recsa-floor/README.md) · A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices.
 
 * [F539](llm-fundamentals/00539-recsa-visible/README.md) · Visible words distinguished matching questions. The extra signal cost 3,072 candidate sequences for 384 cases. It improved strict wins by only two [−8, 13] over Key.
+
+* [F540](llm-fundamentals/00540-recsa-canopy/README.md) · Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed.

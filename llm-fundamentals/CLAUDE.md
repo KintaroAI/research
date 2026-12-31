@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00539 · F258 visible-word likelihood on F533 finalists beat exchanged questions by 13 wins yet lost nine to cosine. With the stored scalar it won 106 vs 104 from Key and 88 under exchange. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00540 · On 49,152 records recursive summaries ranked 737/3,072 first versus 745 for means at 1,342 comparisons. Full scan found 816. Improve scoring before growing the tree. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

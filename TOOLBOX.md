@@ -11,7 +11,7 @@ training budget and evaluation. Many later comparisons used one seed.
 Use `./research experiment F94` to locate a report or `./research code "self-generated retention"` for code.
 [Open questions](OPEN_QUESTIONS.md) and [decisions](DECISIONS.md) explain what still needs testing and why.
 
-**30 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
+**31 December 2026** · [Test memory without old examples](#self-generated-retention-tests) · [Choose when to branch](#copying-a-learner-under-conflict) · [Recover from a shortcut](#slow-votes-and-fast-warnings) · [Check visual drift](#visual-drift-with-a-frozen-predictor)
 
 On the research machine, open `~/data/00-START-HERE.html` for the interactive collection.
 [Explore the summary tree](/home/user/data/research/2026-12-30-subword/index.html) or [read the findings](SUBWORD_STUDY.md).
@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F541] kept .519 of .810 bits per transfer target under a .05-bit worst-case floor. The strongest safe scalar blend kept .244. First choices rose from 40 to 43 versus 65 unprotected. Small losses became more frequent.
 
-[F540] will compare correcting internal means with propagating corrections up the tree, measuring equal cost and narrower search on 49,152 records.
+[F540] found 737 first hits with recursion versus 745 with averaging on 49,152 records. Halving the wide budget lost 41 first hits [−61, −21].
 
 [F539] found that adding visible-word likelihood to cosine won 89 vs 76 under exchange but 98 without the extra score. Adding likelihood to Key achieved 106 vs 88 exchanged and 104 without. A query signal can still disrupt a stronger ranking.
 
@@ -4986,11 +4986,11 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1188 numbered reports**. The 643 recent records include replications,
+As of 2026-12-31 the toolbox links all **1188 numbered reports**. The 643 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
-| Series | Reports | December 27–30 additions | Numbering |
+| Series | Reports | December 27–31 additions | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |

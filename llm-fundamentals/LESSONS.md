@@ -868,3 +868,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F541](00541-recsa-floor/README.md) From baseline A and retrieval R choose max(tA, cR) per ID and solve for one normalizing c. With t = 2^(−b), extra log loss on any ID at this history is at most b.
 
 [F539](00539-recsa-visible/README.md) Score already visible words causally after each candidate. Check masked spellings, exchange only the new question input and compare to the untouched ranking separately.
+
+[F540](00540-recsa-canopy/README.md) Fit matching local and recursive summary functions, then compare reach, ranking, full-scan agreement and narrower search.

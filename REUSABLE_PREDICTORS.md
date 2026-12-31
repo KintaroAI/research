@@ -12,18 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F544](llm-fundamentals/00544-recsa-pointer/README.md) · Can a small copy head retain 60% of Utility savings with one pass of the original reader?
+**31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
+[F540](llm-fundamentals/00540-recsa-canopy/README.md) · Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed.
 
-[F543](llm-fundamentals/00543-recsa-continuous/README.md) · Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons?
-
-**30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F539](llm-fundamentals/00539-recsa-visible/README.md) · Visible words distinguished matching questions. The extra signal cost 3,072 candidate sequences for 384 cases. It improved strict wins by only two [−8, 13] over Key.
-
-Use a calibration set of real competing finalists to limit disruptive changes. Test against unchanged ranking and exchanged questions, then confirm on separate stories.
+Try a stronger individual passage scorer. Independently test how much one additional copy head can gain at the original retrieved addresses.
 
 Open work in `/tmp/recsa-1230`
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F540](llm-fundamentals/00540-recsa-canopy/README.md) · [F542](llm-fundamentals/00542-recsa-calibration/README.md)
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F542](llm-fundamentals/00542-recsa-calibration/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md)
+[F544](llm-fundamentals/00544-recsa-pointer/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

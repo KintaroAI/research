@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 545 experiments listed. [F00539](00539-recsa-visible/README.md). F258 visible-word likelihood on F533 finalists beat exchanged questions by 13 wins yet lost nine to cosine. With the stored scalar it won 106 vs 104 from Key and 88 under exchange.
+**State (2026-12-31)** · 545 experiments listed. [F00540](00540-recsa-canopy/README.md). On 49,152 records recursive summaries ranked 737/3,072 first versus 745 for means at 1,342 comparisons. Full scan found 816. Improve scoring before growing the tree.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -714,7 +714,7 @@ pip install torch numpy
 | [00537-recsa-selective](./00537-recsa-selective/) | Primary quality, protection and time passed. Transfer spent nearly all calls | Checking candidates kept 90.01% of the benefit for 26.58% less time. Missing harms fell from 1,451 to 561. The same gate admitted 96.8% on RareKeys. |
 | [00538-recsa-chain](./00538-recsa-chain/) | Combined key passed, chained searches failed | Keeping consecutive passages together found 778/3,072 older sources. Following a retrieved event found 455 versus 616 directly. Supplying the right event gave 799. |
 | [00539-recsa-visible](./00539-recsa-visible/) | Visible evidence detected context but missed the reader target | Visible words distinguished matching questions. The extra signal cost 3,072 candidate sequences for 384 cases. It improved strict wins by only two [−8, 13] over Key. |
-| [00540-recsa-canopy](./00540-recsa-canopy/) | Planned | Can corrected parent vectors improve first hits on 49,152-record trees at a fixed search width? |
+| [00540-recsa-canopy](./00540-recsa-canopy/) | Learned parents missed both targets | Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed. |
 | [00541-recsa-floor](./00541-recsa-floor/) | Individual loss bounded, few extra first choices | A .05-bit per-ID floor preserved 64% of F534 savings but only three of the 25 additional correct first choices. |
 | [00542-recsa-calibration](./00542-recsa-calibration/) | Planned | Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains? |
 | [00543-recsa-continuous](./00543-recsa-continuous/) | Planned | Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons? |
