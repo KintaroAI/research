@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F598](llm-fundamentals/00598-memory-recall/README.md)
-The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. Four IDs stored only the payload. Current cues were continuous and fixed templates supplied structure.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F599](llm-fundamentals/00599-memory-repair/README.md)
+A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108. Two inverted decisions can cancel. The grammar, timing and query sequence are fixed.
 
-**Next** Test whether a predicted name can fetch a changed schedule and improve the next answer.
-F599 uses F598 streams and a six-parameter helper. Keep the closed exam sealed.
+**Next** Check whether the same six coefficients still work on three, four and eight choices, and measure the first choice directly.
+See the [transfer test](llm-fundamentals/tasks/00588-memory-width.md). Use the archived F599 labels and the F596 writer. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

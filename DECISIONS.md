@@ -2338,3 +2338,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Score the address and the answer together after reversing each mapping.
 
 **31 December 2026.** [F598](llm-fundamentals/00598-memory-recall/README.md) Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams. Four IDs stored only the payload. Current cues were continuous and fixed templates supplied structure.
+
+## Test the generated address on both versions of the same schedule
+
+**31 December 2026.** [F599](llm-fundamentals/00599-memory-repair/README.md) Changing the address after reading the first record beat the most recent relevant record, even with all misses charged. Check each internal choice. Two inverted decisions can cancel. The grammar, timing and query sequence are fixed.

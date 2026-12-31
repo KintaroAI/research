@@ -1,17 +1,17 @@
 [
   {
-    "id": "memory-repair",
-    "track": "integration",
-    "title": "Can a second look repair a wrong memory?",
-    "hypothesis": "A clue in the first read might select a different and more useful second record.",
-    "test": "Compare targeted and unrelated second reads and an equal-budget first read.",
-    "prerequisite": "Retain an untouched hidden source, a correct address control and a balanced collision case.",
-    "stop": "Drop advice to read twice if more evidence or recency already explains the gain.",
-    "cost": "One bounded read comparison",
+    "id": "memory-width",
+    "track": "main",
+    "title": "Check whether two wrong matches cancel",
+    "hypothesis": "Two inverse matches can answer a binary question perfectly while hiding the wrong reasoning path.",
+    "test": "Change the number of choices and compare identical distillation from zero, positive and negative starts.",
+    "prerequisite": "Recover every reference join in pilot, reject positional matches and check continuous readout.",
+    "stop": "Do not treat a gain in binary answers as a reusable memory operation if intermediate choices or wider transfers fail.",
+    "cost": "One bounded comparison with archived teacher outputs",
     "evidence": [
-      "F571",
-      "F589",
-      "F594"
+      "F596",
+      "F598",
+      "F599"
     ]
   },
   {

@@ -986,3 +986,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F597](00597-memory-index/README.md) A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%.
 
 [F598](00598-memory-recall/README.md) Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams.
+
+[F599](00599-memory-repair/README.md) Changing the address after reading the first record beat the most recent relevant record, even with all misses charged. Check each internal choice.

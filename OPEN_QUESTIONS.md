@@ -1346,3 +1346,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can compact stored roles survive interleaved writes?
 
 **31 December 2026.** [F598](llm-fundamentals/00598-memory-recall/README.md) Test whether a predicted name can fetch a changed schedule and improve the next answer.
+
+## Did the helper actually follow the intended record?
+
+**31 December 2026.** [F599](llm-fundamentals/00599-memory-repair/README.md) Check whether the same six coefficients still work on three, four and eight choices, and measure the first choice directly.
