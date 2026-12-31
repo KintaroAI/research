@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-interaction",
+    "track": "integration",
+    "title": "Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets?",
+    "hypothesis": "Train candidate comparisons combining exact terms with frozen key scores, then transfer across two original proposal sets.",
+    "test": "Reuse F540 fit windows and held-out trees. Train a scorer combining key and literal evidence on mined slates. Transfer to RareKeys.",
+    "prerequisite": "Bind archives, verify terms and vector order, exclude overlap, qualify original controls and all thresholds.",
+    "stop": "Stop for instability. Require 90 additional first and two-slot hits plus separation from three controls.",
+    "cost": "Three 3072-update fits on mined competitors, replay and CPU checks.",
+    "evidence": [
+      "F478",
+      "F538",
+      "F540"
+    ]
+  },
+  {
     "id": "recsa-pointer",
     "track": "integration",
     "title": "Can a small copy head retain 60% of Utility savings with one pass of the original reader?",

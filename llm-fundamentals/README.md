@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 545 experiments listed. [F00540](00540-recsa-canopy/README.md). On 49,152 records recursive summaries ranked 737/3,072 first versus 745 for means at 1,342 comparisons. Full scan found 816. Improve scoring before growing the tree.
+**State (2026-12-31)** · 546 experiments listed. [F00540](00540-recsa-canopy/README.md). On 49,152 records recursive summaries ranked 737/3,072 first versus 745 for means at 1,342 comparisons. Full scan found 816. Improve scoring before growing the tree.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -719,6 +719,7 @@ pip install torch numpy
 | [00542-recsa-calibration](./00542-recsa-calibration/) | Planned | Does a median over earlier scores recover the pricing budget on RareKeys without losing the predictive gains? |
 | [00543-recsa-continuous](./00543-recsa-continuous/) | Planned | Can protected content-tree reads improve all-token prediction while controlling removed-source harm and cutting locator comparisons? |
 | [00544-recsa-pointer](./00544-recsa-pointer/) | Planned | Can a small copy head retain 60% of Utility savings with one pass of the original reader? |
+| [00545-recsa-interaction](./00545-recsa-interaction/) | Planned | Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

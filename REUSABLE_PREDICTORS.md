@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F545](llm-fundamentals/00545-recsa-interaction/README.md) · Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F540](llm-fundamentals/00540-recsa-canopy/README.md) · Mean found 745 first, Local 734 and Recursive 737 on 3,072 queries at 1,342 comparisons. Full scan found 816. The half-cost test also failed.
 

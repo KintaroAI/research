@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F545] will train candidate comparisons combining exact terms with frozen key scores, then transfer across two original proposal sets.
+
 [F543] will test the protected content tree and a full scan at every position of continuous passages, with and without an earlier source.
 
 [F541] kept .519 of .810 bits per transfer target under a .05-bit worst-case floor. The strongest safe scalar blend kept .244. First choices rose from 40 to 43 versus 65 unprotected. Small losses became more frequent.
@@ -4986,7 +4988,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1188 numbered reports**. The 643 recent records include replications,
+As of 2026-12-31 the toolbox links all **1189 numbered reports**. The 644 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4994,7 +4996,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 545 | [F22]–[F544] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 546 | [F22]–[F545] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5705,6 +5707,7 @@ Run `./research check` after editing.
 [F542]: llm-fundamentals/00542-recsa-calibration/README.md
 [F543]: llm-fundamentals/00543-recsa-continuous/README.md
 [F544]: llm-fundamentals/00544-recsa-pointer/README.md
+[F545]: llm-fundamentals/00545-recsa-interaction/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

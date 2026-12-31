@@ -1,0 +1,61 @@
+{
+  "id": "recsa-interaction",
+  "plan": "llm-fundamentals/tasks/00533-recsa-interaction.md",
+  "plan_sha256": "4cf2181c714b714ea36f5677e94b70161aebe12959552ebd3ac8f7d1835f8f12",
+  "setup": "Reuse F540 fit windows and held-out trees. Train a scorer combining key and literal evidence on mined slates. Transfer to RareKeys.",
+  "claim": "Can comparing the words in the top 16 passages directly recover 90 more first hits and 90 more correct finalist sets?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify F257, F370, F441, F478, F538 and F540."
+    },
+    {
+      "metric": "errors",
+      "group": "separation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 55296,
+      "reason": "Preserve training, validation and test separation and original key vectors."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Reproduce Fold and RareKeys slots for every question."
+    },
+    {
+      "metric": "errors",
+      "group": "features",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Compare exact term and vector features with separate calculation."
+    },
+    {
+      "metric": "errors",
+      "group": "training",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Preserve slot symmetry, actual gradients and controlled ranking."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify decisions and transfer budget before use."
+    }
+  ]
+}
