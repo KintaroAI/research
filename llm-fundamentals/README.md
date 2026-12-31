@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 580 experiments listed. [F00566](00566-recsa-spread/README.md). At 98,304 records, Fair16 spread the same mean 65.41 visits over twice as many clues. It reached 1,517 sources versus 1,870 for Sample and gave up .001397 balanced bits. Both cohorts declined.
+**State (2026-12-31)** · 580 experiments listed. [F00571](00571-recsa-pairclue/README.md). Half found 130 additional sources in the final two against Sample, saving .001231 balanced bits over it. The pair directory adds 22.28 MB per bank and about 996 column comparisons per query.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -745,7 +745,7 @@ pip install torch numpy
 | [00568-recsa-headcache](./00568-recsa-headcache/) | Shared coverage failed. Value selection helped but exceeded intact cost. | Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target. |
 | [00569-recsa-echo](./00569-recsa-echo/) | Causal continuation votes helped both streams and preferred different horizons | Longer continuation memory lost .00165 on uninterrupted stories but gained .60966 on the plays. Compare to simpler frequency and single-token controls before interpreting. |
 | [00570-recsa-backoff](./00570-recsa-backoff/) | Speaker lines explain most extra phrase gains in the plays | In the plays 83.6% of additional phrase savings came from speaker lines. The votes lost .08973 bits per whole-word ID elsewhere. |
-| [00571-recsa-pairclue](./00571-recsa-pairclue/) | Planned | Can paired subword clues improve reading at equal posting visits? |
+| [00571-recsa-pairclue](./00571-recsa-pairclue/) | Unordered pairs improved interrupted predictions at equal posting visits | At 98,304 records Half gained 130 [91, 167] correct pairs and .001231 [.000655, .001839] balanced bits over Sample. It used 65.41 posting visits, plus 120 pair requests and 996 column comparisons. |
 | [00572-recsa-vspans](./00572-recsa-vspans/) | Literal copying and reopening a passage each helped | The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote. |
 | [00573-recsa-selectread](./00573-recsa-selectread/) | The ranking lead failed to target second reads | Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets. |
 | [00574-recsa-warrant](./00574-recsa-warrant/) | A protected reader kept the interruption benefit | Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups. |

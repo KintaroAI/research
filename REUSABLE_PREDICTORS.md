@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F579](llm-fundamentals/00579-recsa-permute/README.md) · Can guarded retrieval recognize a return before it has seen the next 128 words?
-
-[F578](llm-fundamentals/00578-recsa-pairstop/README.md) · Can compact pair search preserve every Half decision with fewer probes and fewer bytes?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F566](llm-fundamentals/00566-recsa-spread/README.md) · With the same visits, doubling the clues lost 142 reader pairs and .001397 [.000880, .001906] balanced bits. AllFair16 saved .022116 at 108.12 visits versus .021302 at 65.41 for Sample.
+[F571](llm-fundamentals/00571-recsa-pairclue/README.md) · At 98,304 records Half gained 130 [91, 167] correct pairs and .001231 [.000655, .001839] balanced bits over Sample. It used 65.41 posting visits, plus 120 pair requests and 996 column comparisons.
 
-Use Sample and Mix as fixed-budget controls. Check [F571](llm-fundamentals/00571-recsa-pairclue/README.md) for the effect of unordered pair combinations at the same visits.
+Check whether an early stop over pair requests and a smaller directory can reproduce all of Half’s gains with fewer probes and fewer bytes.
 
 Open work in `/tmp/recsa-1230`
 
-[F571](llm-fundamentals/00571-recsa-pairclue/README.md) · [F575](llm-fundamentals/00575-recsa-defer/README.md) · [F576](llm-fundamentals/00576-recsa-secondvalue/README.md)
-[F577](llm-fundamentals/00577-recsa-damped/README.md)
+[F575](llm-fundamentals/00575-recsa-defer/README.md) · [F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · [F577](llm-fundamentals/00577-recsa-damped/README.md)
+[F578](llm-fundamentals/00578-recsa-pairstop/README.md) · [F579](llm-fundamentals/00579-recsa-permute/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

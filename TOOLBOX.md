@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F577] will confirm the compact Value rule at a two-thirds output weight on F558 histories against a shifted selector and Full.
 
-[F571] will try unordered subword pairs at the same posting visits as F561. Measure exact probes and storage plus both arrival cohorts.
+[F571] added 130 correct reader pairs over Sample with .001231 more balanced bits. Letting unordered pairs consume the whole budget lost 172 reader hits against the split. Each pair index added 22.28 MB.
 
 [F568] kept the largest value vector and its key per quartet using 26.89% of the old exact reopening cache. This saved .03111 bits per interrupted ID vs .02355 with all 32 and .01624 with shifted offsets. Intact cost .00115 missed the .001 limit. Spreading quarter coverage over heads and layers saved .01737.
 

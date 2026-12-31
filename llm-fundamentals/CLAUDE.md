@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00566 · At 98,304 records, Fair16 spread the same mean 65.41 visits over twice as many clues. It reached 1,517 sources versus 1,870 for Sample and gave up .001397 balanced bits. Both cohorts declined. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00571 · Half found 130 additional sources in the final two against Sample, saving .001231 balanced bits over it. The pair directory adds 22.28 MB per bank and about 996 column comparisons per query. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

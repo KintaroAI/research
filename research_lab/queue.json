@@ -77,22 +77,6 @@
     ]
   },
   {
-    "id": "recsa-pairclue",
-    "track": "integration",
-    "title": "Can paired subword clues improve reading at equal posting visits?",
-    "hypothesis": "Try unordered subword pairs at the same posting visits as F561. Measure exact probes and storage plus both arrival cohorts.",
-    "test": "Combine unordered pair postings with capped lexical posting lists on the F561 double bank.",
-    "prerequisite": "Require F561 verified. Check the F471 tags, prior forecasts, actual requests and damaged controls.",
-    "stop": "Half requires +120 in 16 and +60 in two, +.0015 present and +.00075 balanced savings over Mix and Sample at equal visits with safeguards.",
-    "cost": "Frozen reader and paired replay on two large banks, CPU audit.",
-    "evidence": [
-      "F471",
-      "F481",
-      "F548",
-      "F561"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
