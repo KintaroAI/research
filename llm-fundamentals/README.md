@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 490 experiments listed. [F00461](00461-recsa-address/README.md). Training one head to favor the matching location gave 168 of 256 openings and 34 of 128 interrupted pairs at 4K. A displaced label gave 47 and 13. Intact recall fell to 44 versus 69 at the start.
+**State (2026-12-30)** · 491 experiments listed. [F00461](00461-recsa-address/README.md). Training one head to favor the matching location gave 168 of 256 openings and 34 of 128 interrupted pairs at 4K. A displaced label gave 47 and 13. Intact recall fell to 44 versus 69 at the start.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -664,6 +664,7 @@ pip install torch numpy
 | [00487-subword-edgelevel](./00487-subword-edgelevel/) | Planned | A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels. |
 | [00488-subword-pairread](./00488-subword-pairread/) | Prediction preserved, permission failed | The pair index preserved Full forecast utility at 65,536 and 524,288. At the latter size, stricter permissions retained 76.02% of original gain but cut missing-source harm from 1,192 to 7. |
 | [00489-recsa-relay](./00489-recsa-relay/) | Planned | Can a supervised routing head provide a useful address to another frozen reader without harming intact recall? |
+| [00490-subword-lateaccess](./00490-subword-lateaccess/) | Planned | Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

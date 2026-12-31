@@ -2303,6 +2303,8 @@ corpus and tokenizer were shared with the earlier experiment.
 
 ### Reading messages after the writer changes
 
+[F490] will test a single later permission on F476, F488 and F486. Count all declined shadow forecasts and preserve past prices.
+
 [F488] read exact stored passages from F481. Pair kept Full forecast savings at both large sizes. At 524,288 it saved .02691 bits per subword versus .01834 after single-tag search. Selective cut missing-source harm from 1,192 to 7 of 1,536 but kept 76% of Soft gain.
 
 [F486] will test both frozen reading rules after 0, 32 and 96 hidden subwords, with a forced candidate and a supplied-address intervention.
@@ -4876,7 +4878,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1133 numbered reports**. The 588 recent records include replications,
+As of 2026-12-30 the toolbox links all **1134 numbered reports**. The 589 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4884,7 +4886,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 490 | [F22]–[F489] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 491 | [F22]–[F490] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5540,6 +5542,7 @@ Run `./research check` after editing.
 [F487]: llm-fundamentals/00487-subword-edgelevel/README.md
 [F488]: llm-fundamentals/00488-subword-pairread/README.md
 [F489]: llm-fundamentals/00489-recsa-relay/README.md
+[F490]: llm-fundamentals/00490-subword-lateaccess/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

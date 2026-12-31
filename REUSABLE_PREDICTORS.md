@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F490](llm-fundamentals/00490-subword-lateaccess/README.md) · Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F461](llm-fundamentals/00461-recsa-address/README.md) · 4K interrupted wins rose from seven to 34 versus 13 for displaced labels. Training the whole reader lost 25 intact wins and added .08493 bits on ordinary 4K targets against the start.
 

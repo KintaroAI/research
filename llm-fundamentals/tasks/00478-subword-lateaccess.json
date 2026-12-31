@@ -1,0 +1,77 @@
+{
+  "id": "subword-lateaccess",
+  "plan": "llm-fundamentals/tasks/00478-subword-lateaccess.md",
+  "plan_sha256": "b228acb797d26eec12e148c953eee4a37f401a78580593ec925c8b58e33e63b0",
+  "setup": "Replay declined retrieval in shadow on eight targets. Freeze earlier predictions and compare later access with silence and equal-cost rotation.",
+  "claim": "Can eight observed outcomes recover 90% of Soft prediction gains without giving missing passages broad permission?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Pin verified F483, F486 and F488 archives and all consumed raw and setup files."
+    },
+    {
+      "metric": "errors",
+      "group": "conditions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10,
+      "reason": "Verify all origin banks, correct and missing slots in every comparison."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "baseline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 20,
+      "reason": "Reconstruct candidate margins, Soft and Selective savings on each panel and condition."
+    },
+    {
+      "metric": "errors",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check a useful and a misleading passage, complete refusal, and the strict decision boundary."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Confirm later corruption cannot change earlier forecasts or opening decisions."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "work",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Include all prefix costs and match late grants and positions to Rotate."
+    },
+    {
+      "metric": "errors",
+      "group": "bound",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check sequence protection and immediate versus delayed starts."
+    },
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check paired bootstrap, summaries and outcome classifications on synthetic data."
+    }
+  ]
+}
