@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00536 · In sets of eight valid sources the locator already scored 85–91% in validation. On the real shortlists Cluster gave 97 reader wins against 98 raw and 99 when it saw a different question. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00538 · On 49,152-record archives a key summed over consecutive halves found 778/3,072 sources versus 616 on the first half alone and 455 after following the best second half. Supplying the correct second half gave 799. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

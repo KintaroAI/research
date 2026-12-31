@@ -12,21 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F541](llm-fundamentals/00541-recsa-floor/README.md) · Can a floor of 2^(−.05) times each baseline probability keep half the useful retrieval gain and beat guaranteed scalar blends?
-
-[F540](llm-fundamentals/00540-recsa-canopy/README.md) · Can corrected parent vectors improve first hits on 49,152-record trees at a fixed search width?
-
-[F539](llm-fundamentals/00539-recsa-visible/README.md) · Can likelihood select a better address than cosine and a matched wrong question, including real reader gains?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F536](llm-fundamentals/00536-recsa-reciprocal/README.md) · Training on groups where each passage answered one question gave 97 wins against 98 raw and 99 on exchanged questions.
+[F538](llm-fundamentals/00538-recsa-chain/README.md) · Keeping consecutive passages together found 778/3,072 older sources. Following a retrieved event found 455 versus 616 directly. Supplying the right event gave 799.
 
-Compare how well competing passages predict already visible text. Require improvement after actual retrieval and include a wrong-question comparison.
+Try the learned parent model above combined chronological keys. Test width 64 versus the existing wider Fold beam and keep exhaustive leaf scores fixed.
 
 Open work in `/tmp/recsa-1230`
 
 [F534](llm-fundamentals/00534-recsa-words/README.md) · [F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F537](llm-fundamentals/00537-recsa-selective/README.md)
-[F538](llm-fundamentals/00538-recsa-chain/README.md)
+[F539](llm-fundamentals/00539-recsa-visible/README.md) · [F540](llm-fundamentals/00540-recsa-canopy/README.md) · [F541](llm-fundamentals/00541-recsa-floor/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

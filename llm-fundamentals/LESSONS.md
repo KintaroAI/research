@@ -858,3 +858,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F531](00531-recsa-stream/README.md) Time retrieval, pricing and the actual selected forecasts together. Require matching original costs before calling shared prefix evaluation exact. Track approximate timing and changed choices separately.
 
 [F536](00536-recsa-reciprocal/README.md) Make the same eight passages serve eight questions with different answers. Compare random and similar groups and displace only the additional question input.
+
+[F538](00538-recsa-chain/README.md) Compare preserving chronological links with using the best event to guide another search, then intervene on its identity.

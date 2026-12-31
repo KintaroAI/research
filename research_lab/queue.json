@@ -46,22 +46,6 @@
     ]
   },
   {
-    "id": "recsa-chain",
-    "track": "integration",
-    "title": "Does finding a related passage improve retrieval of an earlier event at equal vector cost?",
-    "hypothesis": "Test whether finding an event improves a subsequent search in a separate earlier archive, comparing with keeping the chronological link.",
-    "test": "F478 records split into two archives of 49,152 with independently shuffled addresses. Compare matching by content twice with preserved chronological links.",
-    "prerequisite": "Check F478 half-passages and queries, planted links and damage, exhaustive and self probes, identical budgets.",
-    "stop": "Require 60 additional first hits over wide and independent search and a damaged first match with positive paired bounds.",
-    "cost": "Two 49K archives, 3072 stories, restricted searches and CPU audit.",
-    "evidence": [
-      "F426",
-      "F439",
-      "F478",
-      "F532"
-    ]
-  },
-  {
     "id": "recsa-selective",
     "track": "integration",
     "title": "Can cheap evidence halve missing-source harms and reduce wall time while preserving the predictive value of retrieval?",

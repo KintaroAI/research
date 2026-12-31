@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F539] will test whether F258 likelihood on the visible, masked question improves F533 actual reader wins beyond cosine, exchanged questions and a Key baseline.
 
-[F538] will test whether finding an event improves a subsequent search in a separate earlier archive, comparing with keeping the chronological link.
+[F538] found 778 earlier records with summed directions versus 616 in direct search and 455 by following the best later event, all at 2,684 comparisons. Supplying the later event gave 799.
 
 [F536] gave 97 reader wins on the F533 panel with clustered one-to-one training versus 98 raw and 99 with an exchanged question. F522 Joint reached 107 but kept 106 with the wrong question.
 
