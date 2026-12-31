@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F468](llm-fundamentals/00468-recsa-rolling/README.md) · Can the graphs reproduce compact eager sampling and state exactly at every position and length?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F464](llm-fundamentals/00464-recsa-compact/README.md) · Storing live tree keys in BF16 preserved at least 99% of first choices at four lengths while reducing cache size by a third. At 65K only 814 of 2,048 queries kept all head paths.
 

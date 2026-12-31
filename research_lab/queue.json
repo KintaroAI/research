@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-rolling",
+    "track": "integration",
+    "title": "Can the graphs reproduce compact eager sampling and state exactly at every position and length?",
+    "hypothesis": "Generate 256 to 2,048 subwords using one reusable graph per number of parent writes.",
+    "test": "Advance a compact tree cache and sample words in one CUDA graph per number of new ancestors.",
+    "prerequisite": "Test exact words, logits, caches, changed noise and unused cells.",
+    "stop": "Match compact eager on every sample with at most one graph per level. Compare with higher precision separately.",
+    "cost": "Shared GPU 0. No training.",
+    "evidence": [
+      "F456",
+      "F458",
+      "F464"
+    ]
+  },
+  {
     "id": "subword-depthbudget",
     "track": "integration",
     "title": "Does a broader early or late search improve deployment over the flat beam, including a direction check on the second panel?",

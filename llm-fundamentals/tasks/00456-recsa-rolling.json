@@ -1,0 +1,61 @@
+{
+  "id": "recsa-rolling",
+  "plan": "llm-fundamentals/tasks/00456-recsa-rolling.md",
+  "plan_sha256": "800683c048a5d95bfab82d697427a8ceca95b5bfecb7fff91653a9c0ffde7eb1",
+  "setup": "Advance a compact tree cache and sample words in one CUDA graph per number of new ancestors.",
+  "claim": "Can the graphs reproduce compact eager sampling and state exactly at every position and length?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check F456 and F464 references, code and raw files."
+    },
+    {
+      "metric": "errors",
+      "group": "windows",
+      "op": "==",
+      "limit": 0,
+      "min_count": 33,
+      "reason": "Validate offsets and draws."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Poison unused cells and mutate a draw."
+    },
+    {
+      "metric": "errors",
+      "group": "carries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test the different rollover depths."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "sampling",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Recompute choices on CPU and count identical prefixes."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Check capacity and graph counts."
+    }
+  ]
+}
