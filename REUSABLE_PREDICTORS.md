@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F518](llm-fundamentals/00518-recsa-stratify/README.md) · Does the original hard assignment beat a within-stratum control by five wins at one-sided p below .05?
-
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F513](llm-fundamentals/00513-recsa-exchange/README.md) · Exchange solved 70 to Search16’s 278 and Recent16’s 96. Keeping the reader’s own opening schedule saved .14120 bits [.13563, .14702] over the swap.
+[F516](llm-fundamentals/00516-recsa-transferage/README.md) · At 16K the tree found 112/384 addresses and used 88 successfully. It kept 274/295 intact wins. At true positions the same groups solved zero. Scan solved 103.
 
-Try preserving recent groups during the schedule swap. Isolate address alignment at the answer from earlier state changes.
+F517 tests whether the locator should decide when to use a distant match. The 384 other stories have no missing-source condition.
 
 Open work in `/tmp/recsa-1230`
 
-[F516](llm-fundamentals/00516-recsa-transferage/README.md) · [F517](llm-fundamentals/00517-recsa-permission/README.md)
+[F517](llm-fundamentals/00517-recsa-permission/README.md) · [F518](llm-fundamentals/00518-recsa-stratify/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

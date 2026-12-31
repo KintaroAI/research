@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00513 · Search16 solved 278/384 open stories with its own schedule and 70 with another story’s schedule. It saved .14120 bits per subword on 64 windows. This exchanges addresses throughout the trajectory. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00516 · At 16K a learned tree found the right earlier group on 112/384 stories. Giving those keys a fixed apparent age of 128 solved 88 against zero at real positions. It kept 274/295 intact wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -824,6 +824,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F515](00515-recsa-closer/README.md) Test apparent age on the exact same addresses, then count the original intact wins lost. Compare the selected groups with a full locator scan and a shuffled tree.
 
 [F513](00513-recsa-exchange/README.md) Exchange only addresses across independent inputs. Keep the reader’s own query, keys, values and softmax. Resample whole donor pairs.
+
+[F516](00516-recsa-transferage/README.md) Change only the rotary positions of the selected group. Report how many clues the search reached, wins among those and losses on intact stories.
 
 ## Build & Test Commands
 

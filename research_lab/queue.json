@@ -27,21 +27,6 @@
     ]
   },
   {
-    "id": "recsa-transferage",
-    "track": "integration",
-    "title": "Will a learned tree improve interrupted answers while preserving intact decisions on the other open stories?",
-    "hypothesis": "Test a learned locator at a fixed age on the other 384 open stories. Compare to exhaustive search and unchanged positions.",
-    "test": "Combine F452 addresses with the fixed q−128 read on 384 other identities.",
-    "prerequisite": "Match F511 controls, F452 proposals, suffix isolation and at least 192 intact baseline wins.",
-    "stop": "Require 30 extra interrupted wins with positive lower bounds and 90% intact identity retention.",
-    "cost": "Frozen GPU1 reader and CPU recount.",
-    "evidence": [
-      "F452",
-      "F511",
-      "F512"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",

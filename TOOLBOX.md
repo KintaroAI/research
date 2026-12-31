@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F517] will test the previous F452 permission rule at a fixed 128-position read on all 384 other stories.
 
-[F516] will test a learned locator at a fixed age on the other 384 open stories. Compare to exhaustive search and unchanged positions.
+[F516] confirmed fixed-age retrieval on 384 other stories. The tree found 112 groups and solved 88 interrupted pairs. It retained 274/295 intact wins.
 
 [F515] moved the same learned-address keys from age 256 to 128. Group solved 19 of 128 interrupted pairs against eight at 256 and zero with actual positions. It kept 76 of 83 intact Age4 wins. Shuffle tied at 19. Scan solved 27.
 
