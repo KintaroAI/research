@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 489 experiments listed. [F00482](00482-subword-keymetric/README.md). An original query encoder found 93 of 1,536 sources in an all-original bank. Latest queries with those old keys found 117 and rebuilt keys found 447. Neither joint centering nor whitening fixed old retrieval and mixed-date balance.
+**State (2026-12-30)** · 489 experiments listed. [F00484](00484-subword-edgepack/README.md). Four bits per coordinate reduced storage of both children from 112 to 28 bytes. The largest upper cost penalty was .00274 bits per subword against FP16 and .00530 against Direct. Three bits remained inconclusive.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -658,7 +658,7 @@ pip install torch numpy
 | [00481-subword-pairpost](./00481-subword-pairpost/) | All 221 source hits retained | Indexing pairs of eight tags retained every Full hit at 524,288 records but lost 417 at 1,024 where single matches still mattered. |
 | [00482-subword-keymetric](./00482-subword-keymetric/) | Original weakness confirmed, two repairs failed | The first writer found only 93 of 1,536 original records using its own queries. Current queries with old keys found 117 and rebuilding found 447. Both metric changes failed. |
 | [00483-subword-silence](./00483-subword-silence/) | Transfer narrowly missed, assignment passed | The new cutoff gave high weight to 31 wrong passages versus 201. Skipping the rest hurt 25 missing queries versus 2,654 but kept only 89.39% of the gain. |
-| [00484-subword-edgepack](./00484-subword-edgepack/) | Planned | Four bits per child coordinate preserve history benefits while keeping the paired upper penalty below .005 bits against full Soft28 and .01 against Direct. |
+| [00484-subword-edgepack](./00484-subword-edgepack/) | Four-bit child messages passed | Two 14-byte messages preserved useful prediction on three panels. At the same storage, rounding Soft28 beat the trained 112-sign model by .00846 / .00679 / .00881 bits. |
 | [00485-recsa-onehead](./00485-recsa-onehead/) | Planned | Can one head reach 32 interrupted pairs while preserving intact recall and ordinary text quality? |
 | [00486-subword-delayread](./00486-subword-delayread/) | Planned | Does the reader still choose and use a memory after words are missing between the source and observation? |
 | [00487-subword-edgelevel](./00487-subword-edgelevel/) | Planned | A practiced shared parent extracts earlier evidence from four Q4 leaves at fixed delivery cost on three open panels. |

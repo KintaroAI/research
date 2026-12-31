@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00482 · An original query encoder found 93 of 1,536 sources in an all-original bank. Latest queries with those old keys found 117 and rebuilt keys found 447. Neither joint centering nor whitening fixed old retrieval and mixed-date balance. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00484 · Four bits per coordinate reduced storage of both children from 112 to 28 bytes. The largest upper cost penalty was .00274 bits per subword against FP16 and .00530 against Direct. Three bits remained inconclusive. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -752,6 +752,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F481](00481-subword-pairpost/README.md) Test how many true hits share only one tag before replacing singles with pair lists. Count dictionary reads, address space and net promotions separately.
 
 [F482](00482-subword-keymetric/README.md) Compare original, current and aligned queries, full refresh and a perfect reader on the same original passages. Separate weak ranking from incompatible scores across dates.
+
+[F484](00484-subword-edgepack/README.md) Freeze the trained tree. Round each 28-value child to four bits per coordinate and preserve exact bytes. Compare both full and similarly rounded controls.
 
 ## Build & Test Commands
 

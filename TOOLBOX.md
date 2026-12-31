@@ -2686,7 +2686,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F487] will reuse a Q4 parent across two levels. Compare with direct four-leaf access and matched practice. Measure earlier evidence and shallow retention.
 
-[F484] will quantize two frozen Soft28 messages at six widths, charge all bytes and test a new open panel.
+[F484] shrank the pair of child messages to 28 bytes at four bits per coordinate. The worst upper penalty against unrounded prediction was .00274 bits across three panels. At equal storage Q4 beat Bit112 by .00846 / .00679 / .00881 bits. Three bits remained inconclusive.
 
 [F477] found two FP16 children of 28 values each within .00524 bits of Direct at the worse upper bound, using 112 intermediate bytes and the same 28-byte delivered packet. At the same width, discarding magnitudes after training cost .02014 / .01955 bits. Widening FP16 showed little further benefit.
 
