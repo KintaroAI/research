@@ -876,3 +876,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F544](00544-recsa-pointer/README.md) Mix Recent with attention over two old records. Compare uniform copy and wrong pairs, charge the projections, and split results by whether the word is available.
 
 [F545](00545-recsa-interaction/README.md) Check how often inserted true examples have the lowest similarity before fitting. Compare against cosine with identical candidates and literal proposals.
+
+[F546](00546-recsa-sharedprice/README.md) Reuse forecast states to check visible likelihoods. Audit future invariance, count vocabulary projections, preserve separate timing of lookup and downstream scoring, and compare with a copy head.

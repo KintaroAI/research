@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00545 · An inserted source among strong negatives trained a weak comparator. Rare first hits collapsed to 2/3,072. On the same 16 tree candidates cosine raised first hits 745 to 907 and word features alone to 943. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00546 · Using full forecast states for visible likelihoods retained 102.27% of the original gain. Reader time fell 50.91% but total time fell only 5.53%. Live RareKeys search took about 95% of the shared path. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

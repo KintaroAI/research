@@ -1279,3 +1279,8 @@ showed that declining calls from unpriced evidence can lose useful reads. Check 
 
 **31 December 2026.** [F544](llm-fundamentals/00544-recsa-pointer/README.md)
 showed a trained pointer can help even if the original source is missing. Copying inevitably hurts absent targets. Compare learning when to abstain to changing the stored values or proposal pairs.
+
+## Can a faster lookup preserve the exact useful candidates?
+
+**31 December 2026.** [F546](llm-fundamentals/00546-recsa-sharedprice/README.md)
+spent about 1,231 of 1,297 ms in RareKeys lookup on 128 questions. Compare an optimized posting index against the exact candidate lists, visible costs and end-to-end timing. Include index build and storage.

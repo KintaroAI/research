@@ -2232,3 +2232,8 @@ found little benefit from prompt-only triage. Checking retrieved candidates firs
 
 **31 December 2026.** [F542](llm-fundamentals/00542-recsa-calibration/README.md)
 found that changing search alone raised fixed calls by 42.87 percentage points. A past-only threshold restored the budget. The score transferred poorly even after calibration. Always include the raw key similarity at a comparable number of calls.
+
+## Read visible costs from forecast states and time the complete lookup
+
+**31 December 2026.** [F546](llm-fundamentals/00546-recsa-sharedprice/README.md)
+cut reader time 50.91% and improved balanced savings by .000486 bits. The live Python search limited the total saving to 5.53%. Keep a separate cheaper copy head as a comparison.
