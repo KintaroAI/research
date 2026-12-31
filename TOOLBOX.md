@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F464] will halve tree key precision in the cache and measure changes to branches as well as language predictions.
+
 [F462] will cap the worst-case loss from any name-memory suggestion and check true probability as well as paired preference.
 
 [F461] will give one attention head an auxiliary loss on the ancestor path during training and remove the hint at inference.
@@ -4824,7 +4826,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1107 numbered reports**. The 562 recent records include replications,
+As of 2026-12-30 the toolbox links all **1108 numbered reports**. The 563 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4832,7 +4834,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 464 | [F22]–[F463] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 465 | [F22]–[F464] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5462,6 +5464,7 @@ Run `./research check` after editing.
 [F461]: llm-fundamentals/00461-recsa-address/README.md
 [F462]: llm-fundamentals/00462-recsa-limit/README.md
 [F463]: llm-fundamentals/00463-subword-envelope/README.md
+[F464]: llm-fundamentals/00464-recsa-compact/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

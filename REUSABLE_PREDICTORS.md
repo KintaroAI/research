@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F464](llm-fundamentals/00464-recsa-compact/README.md) · Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F458](llm-fundamentals/00458-recsa-latency/README.md) · At 262,144 a fixed CUDA graph added known tokens in .349 ms for the tree versus 1.719 dense. Python dispatch gave 1.19 times throughput. Tree KV cost 1.71 times dense.
 

@@ -1,5 +1,19 @@
 [
   {
+    "id": "recsa-compact",
+    "track": "integration",
+    "title": "Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes?",
+    "hypothesis": "Halve tree key precision in the cache and measure changes to branches as well as language predictions.",
+    "test": "Round live keys to BF16 without a shadow copy and accumulate new summaries from the stored children.",
+    "prerequisite": "Verify exact parent writes, FP32 replay, ties and causal use.",
+    "stop": "Match all stream fidelity guards within 115% of dense KV storage. Check branch identity separately.",
+    "cost": "Shared GPU 0. No training.",
+    "evidence": [
+      "F456",
+      "F458"
+    ]
+  },
+  {
     "id": "subword-envelope",
     "track": "integration",
     "title": "A fixed 28-byte packet can improve over 16 raw IDs at the same 16 reader positions.",

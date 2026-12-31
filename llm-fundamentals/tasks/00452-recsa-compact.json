@@ -1,0 +1,61 @@
+{
+  "id": "recsa-compact",
+  "plan": "llm-fundamentals/tasks/00452-recsa-compact.md",
+  "plan_sha256": "f7e6e6ebc64504d97497c6f6c0b30d69dfab029feb25295b27ab265ae7a72e06",
+  "setup": "Round live keys to BF16 without a shadow copy and accumulate new summaries from the stored children.",
+  "claim": "Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm F456 and its four lengths."
+    },
+    {
+      "metric": "errors",
+      "group": "stream",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Reproduce scores in both trace modes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "carries",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Independent recursive cache reference and partial group boundary."
+    },
+    {
+      "metric": "errors",
+      "group": "future",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check altered later cells and equal keys."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "volume",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm bytes and routing counters."
+    },
+    {
+      "metric": "errors",
+      "group": "thresholds",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check fidelity, memory and path verdicts."
+    }
+  ]
+}
