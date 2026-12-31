@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F495](llm-fundamentals/00495-recsa-storytime/README.md) · Will a child’s name survive a complete story when no local layer chain can reach it?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F489](llm-fundamentals/00489-recsa-relay/README.md) · At 4K the trained head sent the right group on both edits for 34 pairs. A second reader solved 25 interrupted pairs versus one alone, keeping 84 intact. At 16K it solved eight interrupted.
 

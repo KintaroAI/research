@@ -1,0 +1,61 @@
+{
+  "id": "recsa-storytime",
+  "plan": "llm-fundamentals/tasks/00483-recsa-storytime.md",
+  "plan_sha256": "e18d0f3b6d453f33971da45dffb9b438846af290314a5ee62b54fdec5140e614",
+  "setup": "Test five frozen F435 and F480 readers beyond four local blocks. Move the same name to the end and use shorter stories to check that the question is answerable.",
+  "claim": "Will a child’s name survive a complete story when no local layer chain can reach it?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Verify five terminal readers, source identity, F415 pools and original scores."
+    },
+    {
+      "metric": "errors",
+      "group": "panel",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Verify complete distinct report bodies, old panel exclusion, lengths, pairing, all encodings, signs and exact copy control."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reach",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Confirm distant local blockade numerically and structurally. Confirm reachable control cues."
+    },
+    {
+      "metric": "errors",
+      "group": "anchors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Require all readers to use supplied names and a global reader to follow a shorter story."
+    },
+    {
+      "metric": "errors",
+      "group": "blind",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Require zero answers to paired edits after erasure and verify answer placeholder isolation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "outcomes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify strict decisions, tied answers, paired differences and reach thresholds."
+    }
+  ]
+}

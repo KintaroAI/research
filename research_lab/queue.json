@@ -1,5 +1,21 @@
 [
   {
+    "id": "recsa-storytime",
+    "track": "integration",
+    "title": "Will a child’s name survive a complete story when no local layer chain can reach it?",
+    "hypothesis": "Put one name beyond local reach before a child reads an intact story, then move it near the question and compare five readers.",
+    "test": "Test five frozen F435 and F480 readers beyond four local blocks. Move the same name to the end and use shorter stories to check that the question is answerable.",
+    "prerequisite": "Verify complete story and name isolation, matched controls, erased scores, local blockade, prior checkpoints and anchors.",
+    "stop": "Qualify nearby and short story controls then require ten strict distant wins above Local across at least three name pairs.",
+    "cost": "GPU0 frozen readers with CPU verification and an open report panel.",
+    "evidence": [
+      "F258",
+      "F431",
+      "F435",
+      "F480"
+    ]
+  },
+  {
     "id": "recsa-delegate",
     "track": "integration",
     "title": "Does sending an address generalize at 4K while protecting intact stories and ordinary forecasts?",
