@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F459](llm-fundamentals/00459-recsa-ordinary/README.md) · Can restricting retrieval to changing the conditional distribution of name-like IDs preserve interrupted recall and ordinary language quality?
+
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
 [F456](llm-fundamentals/00456-recsa-append/README.md) · Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K.
 

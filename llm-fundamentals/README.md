@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 459 experiments listed. [F00456](00456-recsa-append/README.md). At 65,536 the cache produced 2,038 of 2,048 full evaluation top choices. Both incremental readers met the four fidelity gates at every length.
+**State (2026-12-30)** · 460 experiments listed. [F00456](00456-recsa-append/README.md). At 65,536 the cache produced 2,038 of 2,048 full evaluation top choices. Both incremental readers met the four fidelity gates at every length.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -633,6 +633,7 @@ pip install torch numpy
 | [00456-recsa-append](./00456-recsa-append/) | Passed incremental fidelity | Append one token at a time. At 65K a tree preserves 99.51% of full tree choices with immutable completed nodes. KV uses 439 MiB versus 256 dense. Rare loss shifts reach 3.06 bits at 4K. |
 | [00457-subword-reindex](./00457-subword-reindex/) | Planned | Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails? |
 | [00458-recsa-latency](./00458-recsa-latency/) | Planned | Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized? |
+| [00459-recsa-ordinary](./00459-recsa-ordinary/) | Planned | Can restricting retrieval to changing the conditional distribution of name-like IDs preserve interrupted recall and ordinary language quality? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

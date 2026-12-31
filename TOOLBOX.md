@@ -1870,6 +1870,8 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
+[F459] will restrict retrieval to the conditional name distribution, testing every position and edited pairs together.
+
 [F458] will time the incremental tree against FlashAttention on the same GPU in eager and CUDA graph modes.
 
 [F456] closed each chronological group once, preserving 2,038/2,048 full tree choices at 65K. K and V used 439 MiB against 256 dense. Check the loss tail as well as the mean.
@@ -4814,7 +4816,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1102 numbered reports**. The 557 recent records include replications,
+As of 2026-12-30 the toolbox links all **1103 numbered reports**. The 558 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4822,7 +4824,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 459 | [F22]–[F458] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 460 | [F22]–[F459] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5447,6 +5449,7 @@ Run `./research check` after editing.
 [F456]: llm-fundamentals/00456-recsa-append/README.md
 [F457]: llm-fundamentals/00457-subword-reindex/README.md
 [F458]: llm-fundamentals/00458-recsa-latency/README.md
+[F459]: llm-fundamentals/00459-recsa-ordinary/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

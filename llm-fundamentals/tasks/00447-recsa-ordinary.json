@@ -1,0 +1,61 @@
+{
+  "id": "recsa-ordinary",
+  "plan": "llm-fundamentals/tasks/00447-recsa-ordinary.md",
+  "plan_sha256": "14c9d71105097d68cf5f2b714dc5e8bca6bf94f89a62a98b91217d4ce089d0f6",
+  "setup": "Run exhaustive near and remote search on every one of 15,360 report positions and both edits of 384 paired examples.",
+  "claim": "Can restricting retrieval to changing the conditional distribution of name-like IDs preserve interrupted recall and ordinary language quality?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Match models, scores, text and locator."
+    },
+    {
+      "metric": "errors",
+      "group": "answers",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Reproduce F452 decisions and their paired forecasts."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "rolling",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Check rolling candidates against independent extraction on at least six queries."
+    },
+    {
+      "metric": "errors",
+      "group": "isolation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Verify altered later text and blocked inputs."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "mass",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Preserve total probability in N and outside."
+    },
+    {
+      "metric": "errors",
+      "group": "threshold",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check all outcome categories and boundary cases."
+    }
+  ]
+}
