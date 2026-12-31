@@ -1,5 +1,20 @@
 [
   {
+    "id": "subword-edgecount",
+    "track": "integration",
+    "title": "A count-aware parent trained on Right passes the original Right utility test on all four open panels.",
+    "hypothesis": "Supply both child sizes at each merge on the original F501 budget. Keep familiar and unseen shapes separate and intervene on the supplied counts.",
+    "test": "Add two zero-initialized columns for the number of passages per child. Repeat F501 with one trained and one withheld triple grouping.",
+    "prerequisite": "Replay F501 reference scores and require exact starting messages before enabling count learning.",
+    "stop": "After Right practice save .005 overall and .10 on B-only targets against the original three references on every panel.",
+    "cost": "Six matched 4096-step fits with 1024 extra weights, count interventions, fresh replay and CPU audit.",
+    "evidence": [
+      "F501",
+      "F497",
+      "F491"
+    ]
+  },
+  {
     "id": "recsa-aging",
     "track": "integration",
     "title": "Does charging a fixed mass per old scale help protect the nearest words and original name decisions?",

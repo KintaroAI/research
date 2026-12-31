@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F507](llm-fundamentals/00507-subword-edgecount/README.md) · A count-aware parent trained on Right passes the original Right utility test on all four open panels.
+
 [F506](llm-fundamentals/00506-recsa-aging/README.md) · Does charging a fixed mass per old scale help protect the nearest words and original name decisions?
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**

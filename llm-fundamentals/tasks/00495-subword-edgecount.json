@@ -1,0 +1,101 @@
+{
+  "id": "subword-edgecount",
+  "plan": "llm-fundamentals/tasks/00495-subword-edgecount.md",
+  "plan_sha256": "f9d401863c713e2eaa55e9e7848c56a2a208cbb0405d5a52d1e93f3569dae0d7",
+  "setup": "Add two zero-initialized columns for the number of passages per child. Repeat F501 with one trained and one withheld triple grouping.",
+  "claim": "A count-aware parent trained on Right passes the original Right utility test on all four open panels.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Use original F501 triple panels."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Use separate pilots on practiced groupings."
+    },
+    {
+      "metric": "errors",
+      "group": "offsets",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1048576,
+      "reason": "Preserve the entire F501 practice stream."
+    },
+    {
+      "metric": "errors",
+      "group": "earlier",
+      "op": "==",
+      "limit": 0,
+      "min_count": 400,
+      "reason": "Require at least 100 earlier-only targets per panel."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32768,
+      "reason": "Replay F497 and check archived F501 outcomes and forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "evidence",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require positive raw evidence for B."
+    },
+    {
+      "metric": "errors",
+      "group": "updates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Verify isolated updates and zero-projection parity on each arm."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "masks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Preserve assignments, counts and held-out shape."
+    },
+    {
+      "metric": "errors",
+      "group": "bytes",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24576,
+      "reason": "Reparse intermediate records and final packets."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Check causal scoring."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Distinguish a miss, inconclusive and success."
+    }
+  ]
+}

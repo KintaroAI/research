@@ -2708,6 +2708,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F507] will supply both child sizes at each merge on the original F501 budget. Keep familiar and unseen shapes separate and intervene on the supplied counts.
+
 [F501] will practice one three-leaf grouping in one eighth of cases. Check the held-out grouping separately and test two- and four-leaf retention on the original budget.
 
 [F497] filled three passages into four slots by referencing one message twice. Repeating the oldest saved .192 to .229 bits on its exclusive repeats and cost .096 to .124 on the latest against dedicated Short. The overall gain missed .005 on all four panels.
@@ -4910,7 +4912,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1150 numbered reports**. The 605 recent records include replications,
+As of 2026-12-30 the toolbox links all **1151 numbered reports**. The 606 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4918,7 +4920,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 507 | [F22]–[F506] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 508 | [F22]–[F507] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5591,6 +5593,7 @@ Run `./research check` after editing.
 [F504]: llm-fundamentals/00504-recsa-nearest/README.md
 [F505]: llm-fundamentals/00505-recsa-frontier/README.md
 [F506]: llm-fundamentals/00506-recsa-aging/README.md
+[F507]: llm-fundamentals/00507-subword-edgecount/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
