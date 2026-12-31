@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 466 experiments listed. [F00463](00463-subword-envelope/README.md). At 28 bytes and 16 positions, another Transformer benefited from 28 learned signs about 48 older IDs. The same byte budget could send more literal positions with Huffman and improve further.
+**State (2026-12-30)** · 467 experiments listed. [F00463](00463-subword-envelope/README.md). At 28 bytes and 16 positions, another Transformer benefited from 28 learned signs about 48 older IDs. The same byte budget could send more literal positions with Huffman and improve further.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -640,6 +640,7 @@ pip install torch numpy
 | [00463-subword-envelope](./00463-subword-envelope/) | 28-byte packet passed | JointBit and 14 literals saved .06114 and .08023 bits per subword over 16 literals at equal bytes and reader positions. Huffman saved .16072 and .16785 more with about 25 positions at those bytes. |
 | [00464-recsa-compact](./00464-recsa-compact/) | Planned | Does a chronological tree keep its predictive accuracy with cache use below 115% of dense bytes? |
 | [00465-recsa-permit](./00465-recsa-permit/) | Planned | Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard? |
+| [00466-subword-keypairs](./00466-subword-keypairs/) | Planned | A 28-bit message can beat a 16-ID suffix on new stories and add information beyond the two Rare IDs. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

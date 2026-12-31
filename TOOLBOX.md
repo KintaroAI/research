@@ -2648,6 +2648,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F466] will freeze F463 and exchange old messages between new stories with exactly the same two Rare IDs.
+
 [F463] learned 28 signs for 48 older subwords and appended 14 recent literals. At 28 bytes and 16 positions a second model saved .06114 and .08023 bits over 16 literals, and .03780 and .03547 over learning on native means. Huffman at 28 bytes saved .16072 and .16785 more with about 25 positions. Count extra weights too.
 
 [F453] found Joint Blend saved .2841 and .3690 bits when reading four over matched additional training on one. Reading a single cost .0770 and .0711 extra. All twelve longer schedules passed with three older messages then 16 recent literals. MeanB Four saved .0886 and .0790 over 22 literal IDs.
@@ -4828,7 +4830,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-30 the toolbox links all **1109 numbered reports**. The 564 recent records include replications,
+As of 2026-12-30 the toolbox links all **1110 numbered reports**. The 565 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -4836,7 +4838,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 466 | [F22]–[F465] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 467 | [F22]–[F466] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5468,6 +5470,7 @@ Run `./research check` after editing.
 [F463]: llm-fundamentals/00463-subword-envelope/README.md
 [F464]: llm-fundamentals/00464-recsa-compact/README.md
 [F465]: llm-fundamentals/00465-recsa-permit/README.md
+[F466]: llm-fundamentals/00466-subword-keypairs/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

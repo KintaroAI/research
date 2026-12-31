@@ -1,5 +1,22 @@
 [
   {
+    "id": "subword-keypairs",
+    "track": "integration",
+    "title": "A 28-bit message can beat a 16-ID suffix on new stories and add information beyond the two Rare IDs.",
+    "hypothesis": "Freeze F463 and exchange old messages between new stories with exactly the same two Rare IDs.",
+    "test": "Repeat the immutable F463 comparison on 8192 fresh passages. Exchange messages within 2048 other story pairs that have identical rare keywords.",
+    "prerequisite": "Verify exact F463 replay and raw history signal with invariant keyword pairs.",
+    "stop": "Retain the F463 primary result and add beyond-keyword information on unseen targets.",
+    "cost": "Open story panel construction, frozen scoring, hard packets and CPU audit.",
+    "evidence": [
+      "F463",
+      "F453",
+      "F449",
+      "F348",
+      "F282"
+    ]
+  },
+  {
     "id": "recsa-permit",
     "track": "integration",
     "title": "Can a learned permission rule recover first-choice names and paired answers while staying within the ordinary cost guard?",

@@ -1,0 +1,101 @@
+{
+  "id": "subword-keypairs",
+  "plan": "llm-fundamentals/tasks/00454-subword-keypairs.md",
+  "plan_sha256": "8c014e7f52018bc11f1428807f4394d665392ba5f32f0d6078fabcd7b20194db",
+  "setup": "Repeat the immutable F463 comparison on 8192 fresh passages. Exchange messages within 2048 other story pairs that have identical rare keywords.",
+  "claim": "A 28-bit message can beat a 16-ID suffix on new stories and add information beyond the two Rare IDs.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Verify exclusions of prior canonical documents, repeated windows and complete training hits."
+    },
+    {
+      "metric": "errors",
+      "group": "ordinary",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8192,
+      "reason": "Admit the ordinary panel independently of forecasts."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Require distinct exact keyword tuples and disjoint donors."
+    },
+    {
+      "metric": "errors",
+      "group": "early",
+      "op": "==",
+      "limit": 0,
+      "min_count": 650,
+      "reason": "Count eligible early repeats after donor exclusions."
+    },
+    {
+      "metric": "errors",
+      "group": "new",
+      "op": "==",
+      "limit": 0,
+      "min_count": 20000,
+      "reason": "Count unseen targets separately in both panels."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "replay",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Reproduce original F348 packet bytes and forecast statistics."
+    },
+    {
+      "metric": "errors",
+      "group": "raw",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Test real language-model sensitivity to older information on each panel."
+    },
+    {
+      "metric": "errors",
+      "group": "invariant",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4096,
+      "reason": "Require matched keyword swaps to preserve both Rare packets exactly."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "accounting",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Check all fixed-width bytes, including padding and Huffman counts."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Score the first target without exposure to it."
+    },
+    {
+      "metric": "errors",
+      "group": "decisions",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Test threshold boundaries and donor-pair resampling."
+    }
+  ]
+}
