@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When two wrong choices work · F600</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#152c35;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:34px 24px 72px}header{border-top:5px solid #174046;padding:18px 0 8px}
+small,.tag,label{font:600 12px/1.55 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#45636a}
+h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(32px,5vw,56px)/1.2 Georgia,serif;letter-spacing:-.03em;margin-top:14px}
+h2{font-size:20px}h3{font-size:16px}p{max-width:820px}header p{font-size:17px}a{color:#00594f}
+section{background:#fffefa;border:1px solid #bbcac5;border-radius:14px;padding:20px;margin-top:18px}
+nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+select,button{border:1px solid #91a8a4;padding:9px 12px;font:600 14px/1.45 system-ui,sans-serif;background:white;color:inherit;border-radius:7px;cursor:pointer;max-width:100%}
+button[aria-pressed=true],button:hover{background:#134f4c;color:white}button:focus-visible,select:focus-visible{outline:3px solid #dfa342;outline-offset:2px}
+.muted,summary{font-size:14px;color:#405e65}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid #d9e4df}th:first-child,td:first-child{text-align:left}
+#compare tr.sel{background:#edf3ea}.scroll{overflow:auto}#compare td i{display:block;height:5px;margin:4px 0 2px;border-radius:3px;background:linear-gradient(to right,#177369 0 var(--v),#dfe9e6 var(--v) 100%)}
+#question{font:normal 27px/1.3 Georgia,serif;margin:16px 0}
+#controls{margin-top:16px}.tag{display:block;margin-bottom:5px}
+#example{padding:18px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.facts{padding:14px 16px;border-radius:8px;background:#eef3ec;line-height:1.75}
+.facts b{color:#0b5a4e}#notes{margin:10px 0 0}
+#attention{table-layout:fixed;border-collapse:separate;border-spacing:4px;font-size:14px}
+#attention td,#attention th{border:0;border-radius:5px;padding:10px 5px;text-align:center;line-height:1.3;word-break:normal}
+#attention th:first-child{text-align:left;width:132px}
+#attention .sum{background:#e7f0ed;font-weight:650}
+#attention .right{outline:2px solid #22765e;outline-offset:-2px}
+#attention .bad{outline:2px solid #a2452b;outline-offset:-2px}
+#outcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.card{padding:14px;border-radius:8px;background:#e6f1e8}.card.miss{background:#ffe5db}
+.card strong{font:24px Georgia,serif;display:block}.legend{border-left:3px solid #ab8554;padding-left:12px;margin-top:12px}
+@media(max-width:640px){main{padding:16px 10px 44px}section{padding:13px}.line{gap:6px}#example{grid-template-columns:1fr;gap:8px}#outcomes{grid-template-columns:1fr 1fr}
+.facts{padding:10px 12px}#attention td,#attention th{font-size:13px;padding:8px 5px}#attention th:first-child{width:104px}select,button{padding:7px 9px}th,td{font-size:13px}}
+</style>
+<main>
+<header><nav><small>Research / F600</small><a href="index.html">Reader tests</a> · <a href="repair.html">Updated schedules</a></nav>
+<h1>When two wrong choices work</h1>
+<p>With two boxes, the helper can avoid the requested object, then avoid the owner of the other box. That gives the right answer. Add a third box and see how the same six numbers behave.</p>
+</header>
+<section>
+<div class="line"><label for="words">Vocabulary</label><select id="words"><option value="known">Familiar</option><option value="new">Replacement words</option></select><label for="metric">Measure</label><select id="metric"><option value="answers">Correct owner</option><option value="groups">All changes correct</option><option value="first">First box correct</option><option value="second">Owner from true box</option></select></div>
+<p class="muted" id="denominator" style="margin:13px 0 6px"></p>
+<div class="scroll"><table id="compare"></table></div>
+<p class="muted" style="margin:10px 0">Greedy follows the strongest match at each step using continuous summaries and no fitted routing coefficients. All fitted helpers trained on the same two-box questions. The shuffled control permutes the teacher’s answers. A panel is complete only if every query survives changing either assignment or both.</p>
+</section>
+<section>
+<h2>Inspect a recorded calculation</h2>
+<div class="line"><small>Boxes</small><span id="width" class="line"></span>
+<label for="panel">Panel</label><select id="panel"></select><label for="object">Object</label><select id="object"></select></div>
+<div class="line" id="controls"><button id="cycleA" aria-pressed="false">Move objects</button><button id="cycleB" aria-pressed="false">Move owners</button><button id="gap">Find a disagreement</button></div>
+<div id="example"></div>
+<div id="question"></div>
+<div class="line"><label for="method">Inspect</label><select id="method"></select><label for="transform">Cell values</label><select id="transform"><option value="weighted">Contribution to final answer</option><option value="conditional">Given this first box</option></select></div>
+<div id="outcomes"></div>
+<p id="explain"></p>
+<div class="scroll"><table id="attention"></table></div>
+<p class="muted legend" id="cellHelp"></p>
+<p id="notes"></p>
+<details><summary>How to read these probabilities</summary>
+<p>The first attention step picks a distribution over the object statements. The second compares each one to all owner statements. Multiplying those probabilities gives each path’s contribution. The column sums give the final owner distribution. The greedy follow-up uses the original positive starting weights and picks one path. The matrices here show the full two-step calculation. Rounding may hide tiny differences. The stored answer uses the original precision.</p>
+<p>The teacher is frozen Qwen2.5-3B-Instruct. A writer selects two word roles per sentence. In the continuous test, the helper uses the vectors throughout. Only its final choice is read as a name from 32 embeddings. The damaged test moves the color vectors one position while leaving names alone. The displayed statements above are the original facts. Labels on the matrix use the highest-weight words to help inspect the inputs.</p>
+<p>Eight prespecified panels per size have complete recorded matrices. The comparison above uses all 128 panels per size. Every owner list is deliberately in a different order from the objects. Retrieval is assumed successful in this test.</p></details>
+</section>
+</main>
+<script>
+"use strict";
+const data=__EXPERIMENT__, el=id=>document.getElementById(id);
+const names={greedy:"Greedy · continuous",teacher:"Qwen · one read",fixed:"Exact word rule",position:"Same position",zero:"Start at zero",positive:"Start at +0.1",negative:"Start at −0.1",soft_positive:"Continuous · +0.1",soft_zero:"Continuous · zero",initial_positive:"Before training · +0.1",reverse:"Negate zero fit",shifted:"Rotate color vectors",shuffled:"Shuffled labels · mean"};
+const options=["zero","positive","soft_positive","reverse","initial_positive","shifted"];
+let k=2,a=0,b=0,q=0;
+const fmt=n=>(n*100).toFixed(1)+"%";
+const percent=n=>n>0 && n<.0005?"<0.05%":fmt(n);
+const widthList=[2,3,4,8];
+function choices(id,labels){
+  el(id).replaceChildren(...labels.map(([i,label])=>new Option(label,i)));
+}
+choices("method",options.map(m=>[m,names[m]]));
+choices("panel",Array.from({length:8},(_,i)=>[i,i+1]));
+for(const n of widthList){
+  const node=document.createElement("button");
+  node.textContent=n; node.onclick=()=>{k=n; q=0; draw()};
+  el("width").append(node)
+}
+function compare(tag,arm){
+ const metric=el("metric").value, groups=metric==="groups";
+ el("denominator").textContent=groups?"Complete panels out of 128. One error fails a panel.":"Each column includes 128 panels × 4 changes × every object.";
+ const body=Object.entries(names).map(([key,title])=>{
+   const cells=widthList.map(n=>{
+     const s=data.summary[tag][n].scores,den=groups?128:s.zero.n;
+     const value=key==="shuffled"?[599,600,601].reduce((acc,x)=>acc+s["shuffle"+x][metric]/3,0):s[key][metric];
+     if(value===undefined)return "<td>—</td>";
+     const pct=fmt(value/den);
+     return '<td title="'+(key==="shuffled"?value.toFixed(1):value)+' of '+den+'">'+pct+'<i style="--v:'+pct+'"></i></td>';
+   }).join("");
+   return '<tr class="'+(arm===key?"sel":"")+'" data-arm="'+key+'"><td>'+title+"</td>"+cells+"</tr>"
+ }).join("");
+ el("compare").innerHTML='<thead><tr><th>Method</th>'+widthList.map(n=>'<th>'+n+' boxes</th>').join("")+'</tr></thead><tbody>'+body+"</tbody>"
+}
+const card=(key,value,good)=>'<div class="card '+(good?"":"miss")+'"><small class="tag">'+key+'</small><strong>'+value+'</strong></div>';
+function draw(){
+ let arm=el("method").value, tag=el("words").value, index=Number(el("panel").value);
+ const lookup=data.traces[tag][k],row=lookup[((index*2+a)*2+b)*k+q];
+ compare(tag,arm);
+ choices("object",Array.from({length:k},(_,t)=>[t,lookup[index*4*k+t].query]));
+ el("object").value=q;
+ [...el("width").children].forEach((node,i)=>node.setAttribute("aria-pressed",widthList[i]===k));
+ el("cycleA").setAttribute("aria-pressed",!!a); el("cycleB").setAttribute("aria-pressed",!!b);
+ let [p,m,z,words,answer]=row[arm], [i,j]=row.ref, first=p.indexOf(Math.max(...p)), final=z.indexOf(Math.max(...z));
+ const highlight=(parts,which,who)=>parts.map(([color,n],t)=>{
+   const text=who?n+" has the "+color+" box.":"The "+n+" is in the "+color+" box.";
+   return (t===which?"<b>"+text+"</b>":text)
+ }).join("<br>");
+ el("example").innerHTML='<div class="facts"><small class="tag">A · Objects</small>'+highlight(row.one,i,false)+'</div><div class="facts"><small class="tag">B · Owners</small>'+highlight(row.two,j,true)+'</div>';
+ el("question").textContent="Who has the "+row.query+"?";
+ el("outcomes").innerHTML=card("First box",row.one[first][0],first===i)+card("Helper",answer||"Tie",answer===row.target)+card("Qwen",row.qwen||"No name",row.qwen===row.target)+card("Correct owner",row.target,true);
+ const conditional=el("transform").value==="conditional", chosen=answer===row.target;
+ const review=first===i?(chosen?"The first box and the final owner are both right.":"The highest first weight is on the right object, but the final answer misses."):(chosen?"The highest first weight goes to a different object, yet combining the paths recovers the owner.":"The highest first weight goes to a different object. The final answer is also wrong.");
+ el("explain").textContent=review+" The intended object received "+fmt(p[i])+" of the first step.";
+ const cell=(value,type)=>'<td class="'+type+'" style="background-color:rgba(19,124,117,'+(.04+.51*value)+')" title="'+(100*value).toPrecision(6)+'%">'+percent(value)+'</td>';
+ const shade=t=>t===i?"right":(t===first?"bad":"");
+ const headings=words.map((owner,t)=>{
+   const color=row.y[(t+k-(arm==="shifted"?1:0))%k][0];
+   return "<th>"+owner+"<br><small>"+color+"</small></th>"
+ }).join("");
+ const matrix=p.map((v,t)=>{
+   const pair=row.x[t], cells=m[t].map(u=>cell(conditional?u:v*u,"")).join("");
+   return '<tr><th>'+pair[1]+'<br><small>'+pair[0]+'</small></th>'+cell(v,shade(t))+cells+"</tr>"
+ }).join("");
+ const total=z.map((v,t)=>cell(v,t===j?"right":t===final?"bad":"")).join("");
+ el("attention").style.minWidth=(130+84*(k+1))+"px";
+ el("attention").innerHTML="<thead><tr><th>Selected words</th><th>First step</th>"+headings+"</tr></thead><tbody>"+matrix+'</tbody><tfoot><tr><th colspan="2">Final probabilities</th>'+total+"</tr></tfoot>";
+ el("cellHelp").textContent=(conditional?"Each row shows where the second step would go if that object were selected. The bottom row weights those paths by the first step.":"Each column adds up to the probability below it. Darker squares contribute more.")+" Green outlines mark the intended choices. Rust outlines show a different highest weight.";
+ const misc=arm==="shifted"?"The color vectors in B were deliberately rotated. ":arm==="soft_positive"?"The helper used both sets of vectors directly. ":"";
+ el("notes").textContent=misc+"The exact word rule returned "+(row.fixed||"no answer")+".";
+}
+for(const id of ["metric","panel","method","transform","words"])el(id).onchange=draw;
+el("object").onchange=()=>{q=+el("object").value;draw()};
+el("cycleA").onclick=()=>{a^=1;draw()};el("cycleB").onclick=()=>{b^=1;draw()};
+el("gap").onclick=()=>{
+ const tag=el("words").value; let modes=[k,...widthList.filter(n=>n!==k)];
+ for(const n of modes){
+   const list=data.traces[tag][n],start=(+el("panel").value*4+2*a+b)*n+q;
+   for(let step=1;step<=list.length;step++){
+      const idx=(start+step)%list.length,t=list[idx];
+      if(t.zero[4]===t.target||t.positive[4]!==t.target)continue;
+      k=n; q=idx%n; b=Math.floor(idx/n)%2; a=Math.floor(idx/(n*2))%2;
+      el("panel").value=Math.floor(idx/(4*n)); el("method").value="zero"; draw();return;
+   }
+ }
+};
+draw();
+</script></html>

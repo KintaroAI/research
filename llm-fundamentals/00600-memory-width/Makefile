@@ -20,3 +20,12 @@ audit:
 .PHONY: greedy-pilot greedy-run greedy-verify
 greedy-pilot greedy-run greedy-verify:
 	timeout 480 $(PYTHON) -Bu ../dev/memory_width_greedy.py $(patsubst greedy-%,%,$@) "$(MODEL)" "$(OUT)" "$(DATA)"
+PAGE ?= $(HOME)/data/research/2026-12-31-frozen
+.PHONY: page
+page:
+	python3 -B ../dev/memory_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_city_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_index_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_recall_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_repair_browser.py "$(DATA)" "$(PAGE)"
+	python3 -B ../dev/memory_width_browser.py "$(DATA)" "$(PAGE)"
