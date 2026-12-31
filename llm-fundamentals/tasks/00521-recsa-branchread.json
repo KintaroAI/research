@@ -1,0 +1,77 @@
+{
+  "id": "recsa-branchread",
+  "plan": "llm-fundamentals/tasks/00521-recsa-branchread.md",
+  "plan_sha256": "2fd9bdc97aaa794cc445ddf5287d69b8c58a280a0b5df989026fe02e5990fad5",
+  "setup": "Replay the F529 recursive merger on F528 matched stories and run its choices through the frozen reader.",
+  "claim": "Can the frozen learned parent improve the raw shortlist, first choice and actual reading over the arithmetic mean?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Bind locator, reader, learned parent and original panels."
+    },
+    {
+      "metric": "errors",
+      "group": "visibility",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Check identical masked search inputs and hidden suffix edits."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "parent",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce F529 Mean and Residual rankings and work."
+    },
+    {
+      "metric": "errors",
+      "group": "search",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Reproduce F528 Mean Raw and Key choices and search costs."
+    },
+    {
+      "metric": "errors",
+      "group": "reader",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Match F528 predictions and first choices on original Raw and Key lists."
+    },
+    {
+      "metric": "errors",
+      "group": "pilot",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Match known and damaged supplied-address forecasts."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "consistency",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check leaf identity, comparison prices, damage and scalar order."
+    },
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify paired gain, uncertainty, Later safety and work limits."
+    }
+  ]
+}
