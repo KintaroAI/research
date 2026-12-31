@@ -109,3 +109,5 @@ includes stable IDs with trainable embeddings.
 * [F455](llm-fundamentals/00455-subword-runfair/README.md) · Fair doubled slots for recent records but won only three more. Pages kept 92.24% of Static savings within O(N log N) total work. A half-finished page left the newest records unvisited in 27% of trials.
 
 * [F459](llm-fundamentals/00459-recsa-ordinary/README.md) · On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token.
+
+* [F453](llm-fundamentals/00453-subword-rehearse/README.md) · Joint Blend saved .2841 and .3690 bits when reading four messages over matched one-message training but cost .0770 and .0711 more when reading one. Three older MeanB messages plus 16 literals saved .0886 and .0790 over 22 literals.

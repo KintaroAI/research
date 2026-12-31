@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00459 · Typed retained 169/179 interrupted wins by count at 4K but cost .02364 bits on ordinary text. Relative cost .18380. Selective reduced lookup to 6.85% of queries and fell to 129 wins. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00453 · Practicing one and four messages improved reading four, but cost more than the tolerance on one. Every longer schedule passed with the last 16 literal IDs kept. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -700,6 +700,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F455](00455-subword-runfair/README.md) Separate the effect of recent slot allocation from content grouping. Compare completed and incomplete pages and keep a missing-source guard at matched scores.
 
 [F459](00459-recsa-ordinary/README.md) Run retrieval outside known questions. Score name-like and other targets separately and preserve all probability outside the eligible set.
+
+[F453](00453-subword-rehearse/README.md) Practice different numbers of messages with the same operations and targets. Test the original task as well as extension, including literal suffixes.
 
 ## Build & Test Commands
 

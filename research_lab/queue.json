@@ -107,22 +107,6 @@
     ]
   },
   {
-    "id": "subword-rehearse",
-    "track": "integration",
-    "title": "A listener can learn to use four messages and keep its single-message competence.",
-    "hypothesis": "Vary how many messages contribute gradients under the same compute while testing short and longer reading.",
-    "test": "Practice one, two, four or alternating one and four messages on the F449 listener. Match all targets and gradient operations, changing only the loss mask.",
-    "prerequisite": "Replay all selected F449 layouts and verify unused messages have zero gradient.",
-    "stop": "Improve on the single and raw controls for four messages while retaining single-message use.",
-    "cost": "Sixteen 4096-step forecast adapter fits, matched GPU operations and CPU audit.",
-    "evidence": [
-      "F449",
-      "F440",
-      "F428",
-      "F418"
-    ]
-  },
-  {
     "id": "recsa-resume",
     "track": "integration",
     "title": "Can next-token training on interrupted text recover distant names while preserving ordinary text?",

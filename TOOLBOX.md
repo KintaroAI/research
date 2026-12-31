@@ -2646,7 +2646,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F463] will test 28 hard signs and 14 literal IDs against a matched literal suffix, keywords and Huffman, scoring from serialized bytes.
 
-[F453] will vary how many messages contribute gradients under the same compute while testing short and longer reading.
+[F453] found Joint Blend saved .2841 and .3690 bits when reading four over matched additional training on one. Reading a single cost .0770 and .0711 extra. All twelve longer schedules passed with three older messages then 16 recent literals. MeanB Four saved .0886 and .0790 over 22 literal IDs.
 
 [F449] found a failure when concatenating four F440 messages. Joint cost .2126 and .3254 extra bits over one despite saving .8500 and 1.0610 on rare early repeats over two. Keeping the last 16 IDs literal and appending them to three older MeanB messages saved .03949 and .02646 bits over 22 recent raw IDs.
 

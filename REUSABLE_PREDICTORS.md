@@ -13,16 +13,15 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F459](llm-fundamentals/00459-recsa-ordinary/README.md) · On 15,360 ordinary positions, Relative cost .1838 bits. Protecting every ID outside 404 name-like types cut cost to .02364 but left .61756 extra bits per actual name-like token.
+[F453](llm-fundamentals/00453-subword-rehearse/README.md) · Joint Blend saved .2841 and .3690 bits when reading four messages over matched one-message training but cost .0770 and .0711 more when reading one. Three older MeanB messages plus 16 literals saved .0886 and .0790 over 22 literals.
 
-F462 tests a guaranteed per-ID loss limit and actual name probability. F461 will test a training-only address signal inside the chronological reader.
+Continue F463 with a 28-bit summary, 14 exact IDs and forecasts from serialized bytes.
 
 Open work in `/tmp/recsa-1230`
 
-[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F453](llm-fundamentals/00453-subword-rehearse/README.md)
-[F454](llm-fundamentals/00454-recsa-varied/README.md) · [F457](llm-fundamentals/00457-subword-reindex/README.md) · [F458](llm-fundamentals/00458-recsa-latency/README.md)
-[F460](llm-fundamentals/00460-subword-pageclose/README.md) · [F461](llm-fundamentals/00461-recsa-address/README.md) · [F462](llm-fundamentals/00462-recsa-limit/README.md)
-[F463](llm-fundamentals/00463-subword-envelope/README.md)
+[F442](llm-fundamentals/00442-subword-lifespan/README.md) · [F446](llm-fundamentals/00446-recsa-resume/README.md) · [F454](llm-fundamentals/00454-recsa-varied/README.md)
+[F457](llm-fundamentals/00457-subword-reindex/README.md) · [F458](llm-fundamentals/00458-recsa-latency/README.md) · [F460](llm-fundamentals/00460-subword-pageclose/README.md)
+[F461](llm-fundamentals/00461-recsa-address/README.md) · [F462](llm-fundamentals/00462-recsa-limit/README.md) · [F463](llm-fundamentals/00463-subword-envelope/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
