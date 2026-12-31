@@ -2792,6 +2792,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F572] will test whether reopening a passage improves on literal continuation votes on interrupted stories.
+
 [F570] found speaker lines accounted for 83.6% of phrase savings after frequency controls. Whole words outside those lines lost .08973 bits on the plays.
 
 [F569] found rolling continuation votes saved .00358 with 512 vs .00193 with 16,384 on TinyStories. On the plays, 16,384 saved 1.91156 relative to a weak TinyStories reader.
@@ -5040,7 +5042,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1215 numbered reports**. The 670 recent records include replications,
+As of 2026-12-31 the toolbox links all **1216 numbered reports**. The 671 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5048,7 +5050,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 572 | [F22]–[F571] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 573 | [F22]–[F572] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5786,6 +5788,7 @@ Run `./research check` after editing.
 [F569]: llm-fundamentals/00569-recsa-echo/README.md
 [F570]: llm-fundamentals/00570-recsa-backoff/README.md
 [F571]: llm-fundamentals/00571-recsa-pairclue/README.md
+[F572]: llm-fundamentals/00572-recsa-vspans/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md

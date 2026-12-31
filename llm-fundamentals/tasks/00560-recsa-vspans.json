@@ -1,0 +1,45 @@
+{
+  "id": "recsa-vspans",
+  "plan": "llm-fundamentals/tasks/00560-recsa-vspans.md",
+  "plan_sha256": "e4b3d9c7c966f4a8c486872af2647c9c478d7e11bb4d75805c85aea471501a77",
+  "setup": "Replay the F564 reader and local forecasts with identical F569 copy opportunities and an independent posterior per stream.",
+  "claim": "Does reading a passage help beyond literal phrase recall?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "source",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Confirm hashes, triplets and targets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Check order, cap, hidden suffix and frozen priors."
+    },
+    {
+      "metric": "errors",
+      "group": "positive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check planted copies and misses."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "decision",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify bounds, resampling, no-vote cases and decision."
+    }
+  ]
+}

@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-vspans",
+    "track": "integration",
+    "title": "Does reading a passage help beyond literal phrase recall?",
+    "hypothesis": "Test whether reopening a passage improves on literal continuation votes on interrupted stories.",
+    "test": "Replay the F564 reader and local forecasts with identical F569 copy opportunities and an independent posterior per stream.",
+    "prerequisite": "Check source bindings, offsets, copy timing, bounds and audit.",
+    "stop": "Require at least .02 extra bits over copying and a .02 difference against source removal.",
+    "cost": "Three sets of 2048 histories with independent replays on CPU.",
+    "evidence": [
+      "F564",
+      "F569",
+      "F570"
+    ]
+  },
+  {
     "id": "recsa-pairclue",
     "track": "integration",
     "title": "Can paired subword clues improve reading at equal posting visits?",
