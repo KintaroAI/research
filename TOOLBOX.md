@@ -2800,7 +2800,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F576] will train a second-reading gate on disjoint F478 and test on F573 Mix using first-passage evidence at equal real cost.
 
-[F575] will use local evidence to reduce the actual number of distant passages needed by a protected reader.
+[F575] cut 15,525 calls to 123 on ordinary stories at 85.1% of source-specific interrupted savings. Testing for any positive evidence kept 93.7% at 1,617 calls.
 
 [F574] retained .04514 of .04550 source-specific bits with a 5% prior on the full reader. Unedited stories cost .000036 over recent voting.
 

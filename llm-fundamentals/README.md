@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 580 experiments listed. [F00571](00571-recsa-pairclue/README.md). Half found 130 additional sources in the final two against Sample, saving .001231 balanced bits over it. The pair directory adds 22.28 MB per bank and about 996 column comparisons per query.
+**State (2026-12-31)** · 580 experiments listed. [F00575](00575-recsa-defer/README.md). The extra four-bit condition reduced 15,525 calls to 123 on unedited stories while retaining 85.1% of source-specific interrupted benefit. Calls on the plays fell 74.29%, short of 75%.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -749,7 +749,7 @@ pip install torch numpy
 | [00572-recsa-vspans](./00572-recsa-vspans/) | Literal copying and reopening a passage each helped | The passage reader saved .04646 beyond copying and copying added .01305 to the reader. 79% of the original reader gain occurred without a correct literal vote. |
 | [00573-recsa-selectread](./00573-recsa-selectread/) | The ranking lead failed to target second reads | Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets. |
 | [00574-recsa-warrant](./00574-recsa-warrant/) | A protected reader kept the interruption benefit | Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups. |
-| [00575-recsa-defer](./00575-recsa-defer/) | Planned | Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value? |
+| [00575-recsa-defer](./00575-recsa-defer/) | Local evidence eliminated most passage calls on ordinary stories | Four retained .03840 of .04514 source-specific bits while making 123 versus 15,525 calls on ordinary TinyStories. The plays missed the extra cost test. |
 | [00576-recsa-secondvalue](./00576-recsa-secondvalue/) | Planned | Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost? |
 | [00577-recsa-damped](./00577-recsa-damped/) | Planned | Can a smaller contribution preserve useful value-selected reads without excess intact cost? |
 | [00578-recsa-pairstop](./00578-recsa-pairstop/) | Planned | Can compact pair search preserve every Half decision with fewer probes and fewer bytes? |

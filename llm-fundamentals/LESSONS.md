@@ -938,3 +938,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F566](00566-recsa-spread/README.md) Count three stages separately. A clue can match the source, its capped list can omit that source, and later scoring can discard it. Match actual posting visits before comparing coverage.
 
 [F571](00571-recsa-pairclue/README.md) Spend part of a fixed visit budget on pairs of rare words and preserve visits for other lexical clues. Include dictionary traffic and storage in the cost.
+
+[F575](00575-recsa-defer/README.md) Require cumulative local evidence against 512 recent IDs before a costly read. Update only on issued forecasts and keep unedited call and value controls.

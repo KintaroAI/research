@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00571 · Half found 130 additional sources in the final two against Sample, saving .001231 balanced bits over it. The pair directory adds 22.28 MB per bank and about 996 column comparisons per query. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00575 · The extra four-bit condition reduced 15,525 calls to 123 on unedited stories while retaining 85.1% of source-specific interrupted benefit. Calls on the plays fell 74.29%, short of 75%. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

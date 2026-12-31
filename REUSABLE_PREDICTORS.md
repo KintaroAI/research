@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F571](llm-fundamentals/00571-recsa-pairclue/README.md) · At 98,304 records Half gained 130 [91, 167] correct pairs and .001231 [.000655, .001839] balanced bits over Sample. It used 65.41 posting visits, plus 120 pair requests and 996 column comparisons.
+[F575](llm-fundamentals/00575-recsa-defer/README.md) · Four retained .03840 of .04514 source-specific bits while making 123 versus 15,525 calls on ordinary TinyStories. The plays missed the extra cost test.
 
-Check whether an early stop over pair requests and a smaller directory can reproduce all of Half’s gains with fewer probes and fewer bytes.
+Check F579 to measure the time needed to identify the return and locate the original passage.
 
 Open work in `/tmp/recsa-1230`
 
-[F575](llm-fundamentals/00575-recsa-defer/README.md) · [F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · [F577](llm-fundamentals/00577-recsa-damped/README.md)
-[F578](llm-fundamentals/00578-recsa-pairstop/README.md) · [F579](llm-fundamentals/00579-recsa-permute/README.md)
+[F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · [F577](llm-fundamentals/00577-recsa-damped/README.md) · [F578](llm-fundamentals/00578-recsa-pairstop/README.md)
+[F579](llm-fundamentals/00579-recsa-permute/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

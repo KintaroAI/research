@@ -62,21 +62,6 @@
     ]
   },
   {
-    "id": "recsa-defer",
-    "track": "integration",
-    "title": "Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value?",
-    "hypothesis": "Use local evidence to reduce the actual number of distant passages needed by a protected reader.",
-    "test": "Gate F574 passage retrieval using causal evidence of a failing long prompt. Compare identical anchors, priors and every-128 pacing.",
-    "prerequisite": "Reproduce F574 anchors and scores, confirm skipped passages are unused, qualify causal release and check bounds.",
-    "stop": "Keep 80 percent source-specific value and cut at least 75 percent of original text calls on TinyStories.",
-    "cost": "Five cohorts of cached prices on CPU.",
-    "evidence": [
-      "F564",
-      "F567",
-      "F574"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
