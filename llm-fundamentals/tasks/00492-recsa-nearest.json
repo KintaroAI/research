@@ -1,0 +1,53 @@
+{
+  "id": "recsa-nearest",
+  "plan": "llm-fundamentals/tasks/00492-recsa-nearest.md",
+  "plan_sha256": "c0c5219e9680c92440f1ba388ee2ac3bd336e145dec9c1585ec403bcd9c1247b",
+  "setup": "Replace selected search slots by recent openings in F499 AbsoluteCount. Keep both small and large comparison budgets fixed internally.",
+  "claim": "Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Bind F435, F496 and F499 source, prediction and checkpoint digests."
+    },
+    {
+      "metric": "errors",
+      "group": "control",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Reproduce all AbsoluteCount predictions before measuring substitutions."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "ranking",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Compare the six priority rules to independent literal rankings."
+    },
+    {
+      "metric": "errors",
+      "group": "causal",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Confirm future isolation, coverage and equal costs within budgets."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "gates",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check pair intersection and numerical boundaries."
+    }
+  ]
+}

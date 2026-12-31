@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-nearest",
+    "track": "integration",
+    "title": "Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions?",
+    "hypothesis": "Keep F499 absolute positions and multiplicity fixed. Compare four of eight recent slots with equal-work Search and Early controls. Test 16 slots separately.",
+    "test": "Replace selected search slots by recent openings in F499 AbsoluteCount. Keep both small and large comparison budgets fixed internally.",
+    "prerequisite": "Recreate the F499 scores, direct ranking decisions, group coverage, cost and future isolation.",
+    "stop": "Save .01 over both controls and retain the same 90% of dense name pairs. Bound cost separately.",
+    "cost": "Five additional frozen 4K deployments, exact control, replay and CPU audit.",
+    "evidence": [
+      "F427",
+      "F496",
+      "F499"
+    ]
+  },
+  {
     "id": "recsa-position",
     "track": "integration",
     "title": "Can preserving fast rotations and slowing low frequencies recover dense predictions on long input?",
