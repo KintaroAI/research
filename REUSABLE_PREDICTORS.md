@@ -12,20 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F525](llm-fundamentals/00525-recsa-call/README.md) · Can a learned trigger keep 90% of recall and full-vocabulary wins within a 15% call limit?
-
-[F524](llm-fundamentals/00524-recsa-utility/README.md) · Can learning the predictive value of two retrieved passages improve ordinary prediction over Soft and over training to identify the source?
-
-[F523](llm-fundamentals/00523-recsa-minedread/README.md) · Does mining hard competitors improve the matched Scan reader and preserve previously correct intact pairs?
-
 **30 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F520](llm-fundamentals/00520-recsa-mining/README.md) · Mining a competing mention raised scan hits from 132 to 157 versus 137 after matched random training. Group rose from 112 to 126 with uncertainty.
+[F521](llm-fundamentals/00521-recsa-trigger/README.md) · A .10 probability trigger called on 6.51% of ordinary prefixes, kept 51/88 distant pairs and 13/31 both-first. Equal on all kept 87/88 but just 16/31 both-first.
 
-Try reranking the eight proposals using both masked contexts together. Count all missing sources, then test how the frozen reader uses the result.
+Test a broader hard trigger calibrated outside the report set. Preserve the intact and full-vocabulary wins, and examine misleading sources.
 
 Open work in `/tmp/recsa-1230`
 
-[F519](llm-fundamentals/00519-recsa-diversity/README.md) · [F521](llm-fundamentals/00521-recsa-trigger/README.md) · [F522](llm-fundamentals/00522-recsa-rerank/README.md)
+[F519](llm-fundamentals/00519-recsa-diversity/README.md) · [F522](llm-fundamentals/00522-recsa-rerank/README.md) · [F523](llm-fundamentals/00523-recsa-minedread/README.md)
+[F524](llm-fundamentals/00524-recsa-utility/README.md) · [F525](llm-fundamentals/00525-recsa-call/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

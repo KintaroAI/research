@@ -828,3 +828,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F518](00518-recsa-stratify/README.md) Move each story’s intact and interrupted decisions together within source and distance strata. Check the exact expectation as well as permutations.
 
 [F520](00520-recsa-mining/README.md) Compare matched mined and random negatives on long interrupted contexts even when short in-batch validation favors random sampling.
+
+[F521](00521-recsa-trigger/README.md) Check full-vocabulary first choices for both edits even when two-name preferences survive mixing. Separate wrong switches from missed calls.

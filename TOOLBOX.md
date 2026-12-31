@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F522] will test a trained joint-context correction on eight fixed proposals, with displaced questions and all missing groups retained.
 
-[F521] will trigger the F516 read from predicted name probability on ordinary text and both paired placements.
+[F521] kept 51/88 interrupted preferences with a .10 trigger and 13/31 both-first wins. Trigger added .000183 bits in 15,360 ordinary forecasts. Unconditional averaging kept 87/88 preferences but only 16/31 first choices.
 
 [F520] found 157/384 groups with one mined negative per query, versus 132 originally and 137 with matched random training. Group reached 126 versus 112, with an uncertain difference. Of its 126 hits, 98 overlapped successful supplied-address reads.
 

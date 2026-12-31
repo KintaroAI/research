@@ -2202,3 +2202,8 @@ remote pairs at the true positions and 88 at a fixed apparent distance of
 while improving search. Revisit it when changing the reader, context,
 position encoding or placement of the question. Charge each lookup
 and check first choices across the full vocabulary.
+
+## Check both names against every alternative
+
+**30 December 2026.** [F521](llm-fundamentals/00521-recsa-trigger/README.md)
+preserved 87 of 88 interrupted preferences with equal mixing but only 16 of 31 both-first successes. Require both criteria when deciding whether to keep a retrieval rule.
