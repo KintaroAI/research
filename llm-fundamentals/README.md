@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 570 experiments listed. [F00564](00564-recsa-phase/README.md). Across 512-token streams, History saved .04802 on identical interrupted endings, .04701 specific to the retained source. It skipped 67.27% of intact ending coverage.
+**State (2026-12-31)** · 570 experiments listed. [F00559](00559-recsa-span/README.md). At identical F552 addresses, reopening 32 positions raised protected interruption savings from .01660 to .02355 bits per subword. Its additional advantage after subtracting the Removed gain was .00515. Averaging the same 32 into eight slots gave .00664 savings. Sampling one of four gave .01761 with uncertain source advantage over Eight.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -733,7 +733,7 @@ pip install torch numpy
 | [00556-recsa-nested](./00556-recsa-nested/) | Resetting trust in a changing passage helped a protected reader | Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact. |
 | [00557-recsa-liverank](./00557-recsa-liverank/) | Recomputing half keys preserved ranking within budget | Computing the 16 pairs of half keys on demand saved 24 MiB per bank. Recomputed Found Shared took 4.25% and 4.36% longer than Cached, preserving all 12,288 decisions. |
 | [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |
-| [00559-recsa-span](./00559-recsa-span/) | Planned | Does more chronological detail at identical addresses improve continuous prediction without excess control loss? |
+| [00559-recsa-span](./00559-recsa-span/) | Wider exact reading passed, averaging lost, striding inconclusive | At fixed retrieved addresses, 32 exact keys saved .02355 bits per interrupted subword, eight means .00664 and eight evenly sampled keys .01761. |
 | [00560-recsa-vote](./00560-recsa-vote/) | Nearby votes found fewer sources than the first ranked hit | F560 lost .00322 versus taking the first hit. A trail of earlier lookups helped only against a weaker current-list vote. |
 | [00561-recsa-doublebank](./00561-recsa-doublebank/) | Planned | Does mixed search retain its advantage after a second set of 49,152 records arrives? |
 | [00562-recsa-livepost](./00562-recsa-livepost/) | Fast individual inserts and exact growing lookup | Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms. |

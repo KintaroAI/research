@@ -1876,7 +1876,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F561] will append F542 to F478 at fixed model work and test Mix, both singles and three posting orders on 98,304 records.
 
-[F559] will compare eight original keys against the enclosing 32, averaged, sampled or exact at unchanged F552 regular addresses.
+[F559] saved .02355 bits per ID with 32 exact keys after interruptions against .01660 with the original eight. The added gain after subtracting Removed was .00515. Averaging the 32 keys and values into eight slots gave .00664 savings, well below sampling one of each four positions at .01761.
 
 [F555] put 1,319 sources in two slots by alternating distinct proposals from two narrower searches. Full tree and lexical search alone reached 1,160 and 1,155. Shared gained .002797 and .001878 balanced bits per subword over those controls.
 

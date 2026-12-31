@@ -311,3 +311,5 @@ both local baselines on separate evaluation stories.
 * [F562](llm-fundamentals/00562-recsa-livepost/README.md) · Near 49,152 records insert time fell to 1.81% and 1.79% of native eager. Lookup took 100.42% and 100.44%. One chronological insert took 91 ms.
 
 * [F564](llm-fundamentals/00564-recsa-phase/README.md) · History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories.
+
+* [F559](llm-fundamentals/00559-recsa-span/README.md) · At fixed retrieved addresses, 32 exact keys saved .02355 bits per interrupted subword, eight means .00664 and eight evenly sampled keys .01761.

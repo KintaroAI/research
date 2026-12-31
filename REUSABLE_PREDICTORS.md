@@ -12,19 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F569](llm-fundamentals/00569-recsa-echo/README.md) · Does a previous continuation improve the same next-token forecasts at a bounded per-token and cumulative cost?
-
-[F568](llm-fundamentals/00568-recsa-spread/README.md) · Can eight exact old key and value pairs per head retain the benefit of reopening 32 positions?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F564](llm-fundamentals/00564-recsa-phase/README.md) · History retained 69.2% savings with unknown return phase. Median first post-return contact came after 47 tokens among 1,915 of 2,048 reached stories.
+[F559](llm-fundamentals/00559-recsa-span/README.md) · At fixed retrieved addresses, 32 exact keys saved .02355 bits per interrupted subword, eight means .00664 and eight evenly sampled keys .01761.
 
-Test retrieval on uninterrupted streams against nearby and displaced reads, then examine how to detect a true return sooner.
+Test whether preserving key distinctions or preserving key-value pairing explains the large gap between 32 exact keys and eight averages.
 
 Open work in `/tmp/recsa-1230`
 
-[F559](llm-fundamentals/00559-recsa-span/README.md) · [F561](llm-fundamentals/00561-recsa-doublebank/README.md) · [F565](llm-fundamentals/00565-recsa-mixcost/README.md)
-[F566](llm-fundamentals/00566-recsa-spread/README.md) · [F567](llm-fundamentals/00567-recsa-tape/README.md)
+[F561](llm-fundamentals/00561-recsa-doublebank/README.md) · [F565](llm-fundamentals/00565-recsa-mixcost/README.md) · [F566](llm-fundamentals/00566-recsa-spread/README.md)
+[F567](llm-fundamentals/00567-recsa-tape/README.md) · [F568](llm-fundamentals/00568-recsa-spread/README.md) · [F569](llm-fundamentals/00569-recsa-echo/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

@@ -914,3 +914,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F562](00562-recsa-livepost/README.md) Compute fresh inverse frequencies on the current query instead of refreshing the table at every insert. Verify full rankings on changing prefixes. Reserve scratch for each reader or serialize access.
 
 [F564](00564-recsa-phase/README.md) Randomize the offset of real resumptions against the fixed clock. Evaluate the same ending and report how long it takes to open a useful neighborhood again.
+
+[F559](00559-recsa-span/README.md) Hold the address, temporal shift and overall prior fixed. Compare exact, pooled and sampled readings of the same span and subtract improvement after source removal.

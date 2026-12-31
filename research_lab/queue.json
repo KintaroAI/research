@@ -79,22 +79,6 @@
     ]
   },
   {
-    "id": "recsa-span",
-    "track": "integration",
-    "title": "Does more chronological detail at identical addresses improve continuous prediction without excess control loss?",
-    "hypothesis": "Compare eight original keys against the enclosing 32, averaged, sampled or exact at unchanged F552 regular addresses.",
-    "test": "At each of the 128 F552 Fixed addresses compare the original eight with the surrounding 32 exact, averaged or evenly subsampled.",
-    "prerequisite": "Reproduce the original reader controls, timing, literal calls and prior mass.",
-    "stop": "Stop for missing archives, inadequate support, suffix visibility, slot errors or unstable projection.",
-    "cost": "GPU0, frozen F543 histories with three new views at fixed addresses and CPU audit.",
-    "evidence": [
-      "F516",
-      "F541",
-      "F543",
-      "F552"
-    ]
-  },
-  {
     "id": "compact-clock",
     "track": "integration",
     "title": "Can compact Dense beat Cycle in the same training time?",
