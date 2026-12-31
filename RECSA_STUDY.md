@@ -227,3 +227,5 @@ includes stable IDs with trainable embeddings.
 * [F511](llm-fundamentals/00511-recsa-fixedage/README.md) · Fixed age 256 solved 39/128 and 153/384 but kept only 38/70 and 145/238 original-distance wins. Age 128 was stronger on the first panel.
 
 * [F512](llm-fundamentals/00512-recsa-relocate/README.md) · F512 at 16K recovered eight interrupted pairs [3, 14] over both controls with learned addresses at age 256. The target was ten. Group retained 81 of 83 intact wins but showed no advantage over shuffling.
+
+* [F514](llm-fundamentals/00514-recsa-confirmage/README.md) · With a supplied address age 128 solved 297/384 versus 153 at age 256 and zero with displaced groups. It kept 231/238 original-distance wins.

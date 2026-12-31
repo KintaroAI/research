@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F512](llm-fundamentals/00512-recsa-relocate/README.md) · F512 at 16K recovered eight interrupted pairs [3, 14] over both controls with learned addresses at age 256. The target was ten. Group retained 81 of 83 intact wins but showed no advantage over shuffling.
+[F514](llm-fundamentals/00514-recsa-confirmage/README.md) · With a supplied address age 128 solved 297/384 versus 153 at age 256 and zero with displaced groups. It kept 231/238 original-distance wins.
 
-F515 keeps every proposal fixed and compares apparent age 128 to 256. Check the same intact answers and compare directly with shuffled routing.
+Check how much of the supplied-address gain survives under learned selection and how often wrong groups damage intact stories.
 
 Open work in `/tmp/recsa-1230`
 
-[F513](llm-fundamentals/00513-recsa-exchange/README.md) · [F514](llm-fundamentals/00514-recsa-confirmage/README.md) · [F515](llm-fundamentals/00515-recsa-closer/README.md)
-[F516](llm-fundamentals/00516-recsa-transferage/README.md)
+[F513](llm-fundamentals/00513-recsa-exchange/README.md) · [F515](llm-fundamentals/00515-recsa-closer/README.md) · [F516](llm-fundamentals/00516-recsa-transferage/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

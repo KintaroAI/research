@@ -31,20 +31,6 @@
     ]
   },
   {
-    "id": "recsa-confirmage",
-    "track": "integration",
-    "title": "Does the selected age preserve 80% of the same prior wins and gain on age 256 on the other 384 pairs?",
-    "hypothesis": "Compare age 128 with the original distance and age 256 for supplied groups on the other 384 open stories.",
-    "test": "F511 frozen second panel with the selected group beginning at question minus 128, displaced control, inherited exact-distance and age-256 anchors.",
-    "prerequisite": "Require the 384 other stories and exact F511 TrueNear and True256 references before comparison.",
-    "stop": "Stop on a changed reference, source or causal failure. No other ages, training or closed exam.",
-    "cost": "Frozen GPU0 reader and CPU recount.",
-    "evidence": [
-      "F510",
-      "F511"
-    ]
-  },
-  {
     "id": "recsa-exchange",
     "track": "integration",
     "title": "Does matching the whole opening schedule to the reader help answers or ordinary target cost at equal budget?",

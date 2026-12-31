@@ -1874,7 +1874,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F515] will repeat F512 on the same open Gap and Lead stories with virtual age 128 and the same fixed addresses.
 
-[F514] will compare age 128 with the original distance and age 256 for supplied groups on the other 384 open stories.
+[F514] confirmed a fixed virtual age of 128 on 384 other 16K interruptions. Supplied addresses solved 297 pairs versus 153 at age 256 and zero with displaced groups. The same 231/238 original-distance wins survived.
 
 [F513] will exchange intact F508 Search16 schedules at matching positions across independent inputs.
 
