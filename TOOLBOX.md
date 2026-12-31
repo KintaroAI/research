@@ -1870,7 +1870,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 ### Searching a tree of past tokens
 
-[F583] will time F578 in the complete F571 prediction path. Include live proposals, selection and Shared readings with F561 controls.
+[F583] found 130 more sources than Sample on the F571 panel with 1.17% extra total time, at 8.84 times Recent. Packing cut 7.88 MB per bank but missed the 2% total speed target.
 
 [F578] kept every F571 visit and both choices on 12,288 trials. Early stopping with packed 24-bit addresses cut pair storage by 35.36% and comparisons by 76.64%. Native lookup time fell 10.8%.
 

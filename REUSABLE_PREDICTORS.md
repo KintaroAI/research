@@ -12,16 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F584](llm-fundamentals/00584-recsa-transfergate/README.md) · Does the learned trigger transfer at 80 percent retention with a quarter of intact calls?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F577](llm-fundamentals/00577-recsa-damped/README.md) · Two-thirds protected Value saved .02546 bits per interrupted subword and cost .00016 intact. It retained 109.1% of the source advantage of protected Full at 26.89% of the exact reopening cache.
+[F583](llm-fundamentals/00583-recsa-paircost/README.md) · Half reproduced every F571 selection at 1.012 times Sample, 0.690 times Wide and 8.84 times Recent. A 10.8% pair lookup saving became 0.48% end to end.
 
-Check for additional evidence beyond strong protected short prompts on the same F558 histories, controlling for Age4 alone.
+Keep the compact pair representation for its storage savings. Test whether selective reading cuts total time while preserving gains against Recent and controlling harm when a source is missing.
 
 Open work in `/tmp/recsa-1230`
 
-[F583](llm-fundamentals/00583-recsa-paircost/README.md)
+[F584](llm-fundamentals/00584-recsa-transfergate/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

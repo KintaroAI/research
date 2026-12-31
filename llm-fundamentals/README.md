@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 585 experiments listed. [F00577](00577-recsa-damped/README.md). A two-thirds contribution from protected Value saved .02546 bits per interrupted subword against Age4 and cost .00016 intact. It retained 109.1% of the source advantage of protected Full with 26.89% of the old exact cache. The matched gain over displacing the selected offsets was .01287 and .00964 after subtracting the difference on Removed.
+**State (2026-12-31)** · 585 experiments listed. [F00583](00583-recsa-paircost/README.md). Half took 131.63 ms for 128 trials, 1.17% longer than Sample and 30.99% less than Wide. It preserved the F571 gain. Packing saved 7.88 MB per bank but missed the 2% total speed target.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -757,7 +757,7 @@ pip install torch numpy
 | [00580-recsa-firstprior](./00580-recsa-firstprior/) | Positive single-passage calibration cannot change which continuations lose | Positive one-passage weights changed the size of losses, never which continuations lost. Visible went from 93.32% to 93.23% and Address from 93.38% to 93.67%. |
 | [00581-recsa-alarm](./00581-recsa-alarm/) | Earlier suffix evidence helped but missed joint retention and cost | The two-bit suffix detector kept 66.3% at 1,458 calls. A half-bit threshold reached 85.3% with 5,940 intact calls, twice the budget. |
 | [00582-recsa-changeprice](./00582-recsa-changeprice/) | Local surprise recovered early passage value but the 80% bound remains open | Detect retained 82.98% at 2,339 of 11,704 intact calls. Peak retained 82.15% at 2,384. Their difference included zero and both missed the lower bound for 80% retention. |
-| [00583-recsa-paircost](./00583-recsa-paircost/) | Planned | Does the compact pair route retain its gains at affordable full prediction time? |
+| [00583-recsa-paircost](./00583-recsa-paircost/) | Pair lookup through the final forecast | Half reproduced every F571 selection at 1.012 times Sample, 0.690 times Wide and 8.84 times Recent. A 10.8% pair lookup saving became 0.48% end to end. |
 | [00584-recsa-transfergate](./00584-recsa-transfergate/) | Planned | Does the learned trigger transfer at 80 percent retention with a quarter of intact calls? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization

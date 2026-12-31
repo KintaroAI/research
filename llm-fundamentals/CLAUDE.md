@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00577 · A two-thirds contribution from protected Value saved .02546 bits per interrupted subword against Age4 and cost .00016 intact. It retained 109.1% of the source advantage of protected Full with 26.89% of the old exact cache. The matched gain over displacing the selected offsets was .01287 and .00964 after subtracting the difference on Removed. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00583 · Half took 131.63 ms for 128 trials, 1.17% longer than Sample and 30.99% less than Wide. It preserved the F571 gain. Packing saved 7.88 MB per bank but missed the 2% total speed target. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
