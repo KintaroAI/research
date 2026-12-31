@@ -12,21 +12,15 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-[F548](llm-fundamentals/00548-recsa-admitted/README.md) · Does removing artificial target insertion rescue the combined scorer, and does it beat cosine on unchanged finalists?
-
-[F547](llm-fundamentals/00547-recsa-unitkey/README.md) · Does normalizing the final record key at write time improve both address and prediction at the same work?
-
-[F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · Can sharing the forward pass preserve forecast quality, protect missing trials and improve both reader and end-to-end time?
-
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F542](llm-fundamentals/00542-recsa-calibration/README.md) · Changing search moved fixed admissions from 54.05% to 96.92%. A past-only median cut RareKeys admissions to 52.64% and halved harms, retaining 67.64% of savings. Cosine kept 79.00%.
+[F544](llm-fundamentals/00544-recsa-pointer/README.md) · One pass plus a pointer saved .02312 present and .00633 missing. Counting words saved .00312 and .00086. Most individual continuations still lost probability.
 
-Compare sharing one pass for visible scoring and prediction against the exact reader. Include raw cosine, harm counts and real timing with vocabulary projections charged.
+Measure shared scoring against Pointer. Check whether better finalist selection improves the realized forecast.
 
 Open work in `/tmp/recsa-1230`
 
-[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F544](llm-fundamentals/00544-recsa-pointer/README.md)
-[F545](llm-fundamentals/00545-recsa-interaction/README.md)
+[F535](llm-fundamentals/00535-recsa-naturalguard/README.md) · [F543](llm-fundamentals/00543-recsa-continuous/README.md) · [F545](llm-fundamentals/00545-recsa-interaction/README.md)
+[F546](llm-fundamentals/00546-recsa-sharedprice/README.md) · [F547](llm-fundamentals/00547-recsa-unitkey/README.md) · [F548](llm-fundamentals/00548-recsa-admitted/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

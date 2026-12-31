@@ -1274,3 +1274,8 @@ admitted 48.8% of growing-bank trials and 96.8% with RareKeys. Hold questions fi
 
 **31 December 2026.** [F542](llm-fundamentals/00542-recsa-calibration/README.md)
 showed that declining calls from unpriced evidence can lose useful reads. Check whether scoring the visible prompt in the same pass as a candidate forecast can reduce cost while retaining useful ranking and protecting missing sources.
+
+## When should a reader copy from an old passage?
+
+**31 December 2026.** [F544](llm-fundamentals/00544-recsa-pointer/README.md)
+showed a trained pointer can help even if the original source is missing. Copying inevitably hurts absent targets. Compare learning when to abstain to changing the stored values or proposal pairs.

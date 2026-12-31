@@ -2778,7 +2778,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F546] will compare shared prompt scores and forecast states with exact Three, separate cheap pricing, cosine and the trained Pointer.
 
-[F544] will compare a small pointer and uniform copying against expensive multi-view forecasts. Score source-present and source-missing stories.
+[F544] kept 68.83% of three-view savings with one language model pass and 65,923 extra parameters. The attention head added .01273 [.01072, .01483] balanced bits over uniform copy.
 
 [F542] held 3,072 new stories fixed. Changing from a tree to RareKeys raised fixed calls from 54.05% to 96.92%. A median of earlier scores restored the budget and halved harms but kept 67.64% of average savings. Cosine kept 79.00% on fewer calls.
 

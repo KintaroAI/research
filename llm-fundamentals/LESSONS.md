@@ -872,3 +872,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F540](00540-recsa-canopy/README.md) Fit matching local and recursive summary functions, then compare reach, ranking, full-scan agreement and narrower search.
 
 [F542](00542-recsa-calibration/README.md) Measure shifts in score thresholds and which queries earn calls separately. Compare search on matched questions and preserve complete histories in uncertainty estimates.
+
+[F544](00544-recsa-pointer/README.md) Mix Recent with attention over two old records. Compare uniform copy and wrong pairs, charge the projections, and split results by whether the word is available.

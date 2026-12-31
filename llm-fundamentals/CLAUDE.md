@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00542 · On the same stories the fixed permission rate rose from 54.05% with a tree to 96.92% with RareKeys. A rolling median restored the budget but kept 67.64% of balanced savings versus 79.00% with cosine. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00544 · A 65,923-parameter copy head kept 68.83% of Utility gains on RareKeys in one original reader pass. Balanced benefit .01473 bits vs .00199 with uniform copy. Missing harm still affected 2,160/3,072. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
