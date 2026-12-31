@@ -898,3 +898,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F556](00556-recsa-nested/README.md) Protect a capable short-context baseline separately. Reset local evidence when the chosen address changes while carrying trust in the policy.
 
 [F550](00550-recsa-fastpost/README.md) Keep the search rule fixed, verify even the losing candidates and time through the final forecast. Check the cost of refreshing frequency weights on updates.
+
+[F558](00558-recsa-protected/README.md) Try one neighborhood with low prior mass behind a mixture of long and short local histories. Reset trust in the individual passage while carrying the policy odds.

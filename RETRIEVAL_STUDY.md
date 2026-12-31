@@ -295,3 +295,5 @@ both local baselines on separate evaluation stories.
 * [F556](llm-fundamentals/00556-recsa-nested/README.md) · Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact.
 
 * [F550](llm-fundamentals/00550-recsa-fastpost/README.md) · The same 1,755,562 scored candidates and all reader inputs were preserved. Shared took 135.3 and 133.3 ms per 128 questions, still over nine times the prompt alone.
+
+* [F558](llm-fundamentals/00558-recsa-protected/README.md) · On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440.

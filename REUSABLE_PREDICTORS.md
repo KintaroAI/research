@@ -13,14 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F550](llm-fundamentals/00550-recsa-fastpost/README.md) · The same 1,755,562 scored candidates and all reader inputs were preserved. Shared took 135.3 and 133.3 ms per 128 questions, still over nine times the prompt alone.
+[F558](llm-fundamentals/00558-recsa-protected/README.md) · On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440.
 
-Combine the exact compiled search with the frozen Found ranking and Shared. Time against cosine with identical shortlists, paying for every feature and transfer.
+Test whether the eight nominees and earlier queries can select a better neighborhood at the same read count.
 
 Open work in `/tmp/recsa-1230`
 
 [F552](llm-fundamentals/00552-recsa-grid/README.md) · [F555](llm-fundamentals/00555-recsa-blendlist/README.md) · [F557](llm-fundamentals/00557-recsa-liverank/README.md)
-[F558](llm-fundamentals/00558-recsa-protected/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

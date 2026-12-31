@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 559 experiments listed. [F00550](00550-recsa-fastpost/README.md). Across 12,288 exact lookups, compiled RareKeys cut total Shared time by 89.55% on F478 and 89.43% on F542. Posting storage fell from 62.8 to 24.8 MiB per bank.
+**State (2026-12-31)** · 559 experiments listed. [F00558](00558-recsa-protected/README.md). On 2,048 new triplets a regular index and a protected reread every 32 subwords saved .07115 over adaptive local after interruption, .00186 after removal and lost .00440 against Local512 intact.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -732,7 +732,7 @@ pip install torch numpy
 | [00555-recsa-blendlist](./00555-recsa-blendlist/) | Planned | Does a mixed set of sixteen lead to more source hits and better Shared forecasts? |
 | [00556-recsa-nested](./00556-recsa-nested/) | Resetting trust in a changing passage helped a protected reader | Resetting trust on each new passage saved .04933. Retrieval beat a strong short-context control by .03893 but cost .00595 against Local512 intact. |
 | [00557-recsa-liverank](./00557-recsa-liverank/) | Planned | Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels? |
-| [00558-recsa-protected](./00558-recsa-protected/) | Planned | Can retrieval outperform a strong local alternative with a hard cap on average damage over the scored block? |
+| [00558-recsa-protected](./00558-recsa-protected/) | Cautious retrieval adds to adaptive local prediction on different stories | On different stories the fixed grid and conservative mixture saved .07115 over adaptive local, .06929 specific to having the earlier passage. Intact cost versus 512 was .00440. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

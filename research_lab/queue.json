@@ -1,20 +1,5 @@
 [
   {
-    "id": "recsa-protected",
-    "track": "integration",
-    "title": "Can retrieval outperform a strong local alternative with a hard cap on average damage over the scored block?",
-    "hypothesis": "Open a regular grid every 32 subwords behind a local-context alternative.",
-    "test": "Freeze F534 and F435. Use F552 Fixed and a protected F556 variant. Repeat the filler schedule with fresh evaluation stories.",
-    "prerequisite": "Rebuild new stories and compare literal tree searches, pilot reader capability, chronology and Bayesian bounds.",
-    "stop": "Require .020 improvement and source separation, at most .005 added intact or removed cost even versus Local512.",
-    "cost": "Three placements, 2048 new interrupted story triplets and four searches per sequence.",
-    "evidence": [
-      "F543",
-      "F552",
-      "F556"
-    ]
-  },
-  {
     "id": "recsa-liverank",
     "track": "integration",
     "title": "Can on-demand encoding preserve Found forecasts with no stored half keys and no more than 25% extra total Shared time over cosine on both panels?",

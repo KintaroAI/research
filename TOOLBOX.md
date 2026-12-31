@@ -2782,7 +2782,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F558] will open a regular grid every 32 subwords behind a local-context alternative.
+[F558] found that a conservative regular-grid read beat adaptive local by .07115 on fresh interrupted stories, .00186 on Removed. Against Local512 it paid .00440 intact.
 
 [F557] will compare the frozen Found reranker with exact cosine through full forecasts on the F550 index. Compare caching half keys and computing them for the 16 finalists.
 
