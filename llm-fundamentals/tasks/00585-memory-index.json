@@ -1,0 +1,61 @@
+{
+  "id": "memory-index",
+  "plan": "llm-fundamentals/tasks/00585-memory-index.md",
+  "plan_sha256": "ff7f78f3d564538e383897fd7ff10be576167e0d2f9372620c28f756f232e8d2",
+  "setup": "F596 paired596. Seeded balanced version history, 512 paired writes per pilot. CPU AVL and independent timestamp check.",
+  "claim": "Does a 96-bit binding key find the correct version with logarithmic operations?",
+  "input": [
+    {
+      "group": "render",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 128,
+      "reason": "Confirm all equivalents express the original relationships."
+    },
+    {
+      "group": "batch",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 128,
+      "reason": "Check that encoding in other batches gives the same keys."
+    }
+  ],
+  "control": [
+    {
+      "group": "literal",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 512,
+      "reason": "Check historical answers including missing keys."
+    },
+    {
+      "group": "bag",
+      "metric": "accuracy",
+      "op": "<=",
+      "limit": 0.65,
+      "min_count": 256,
+      "reason": "The nearest record with the same words is an inadequate solution."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "tree",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 1024,
+      "reason": "Verify sorted history and structure independently."
+    },
+    {
+      "group": "revisions",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 1,
+      "reason": "Verify the older matching write is selected when the newest one is after cutoff."
+    }
+  ]
+}
