@@ -1,5 +1,20 @@
 [
   {
+    "id": "recsa-layerwise",
+    "track": "integration",
+    "title": "Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall?",
+    "hypothesis": "Replace two layers with local blocks and compare both orders to the all-local and all-tree readers.",
+    "test": "Replace just two tree layers with exact local blocks on the F435 Long training stream and test the all-local control.",
+    "prerequisite": "Replay F435 controls, exact local attention, gradients, prefix isolation and reach.",
+    "stop": "Save .03 bits per ID and preserve 90% of intact wins. Measure what the global layers add over Local.",
+    "cost": "Three 16,384-update continuations on open data.",
+    "evidence": [
+      "F427",
+      "F433",
+      "F435"
+    ]
+  },
+  {
     "id": "subword-budgetpost",
     "track": "integration",
     "title": "Can a logarithmic budget retain 90% of exhaustive hits at 65536 with eight immutable tags per record?",

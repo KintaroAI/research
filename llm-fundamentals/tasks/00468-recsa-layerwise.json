@@ -1,0 +1,61 @@
+{
+  "id": "recsa-layerwise",
+  "plan": "llm-fundamentals/tasks/00468-recsa-layerwise.md",
+  "plan_sha256": "c599095a757775f291b0b4a68692687311232e0a13cda5bf9e677279b357b3c2",
+  "setup": "Replace just two tree layers with exact local blocks on the F435 Long training stream and test the all-local control.",
+  "claim": "Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify setup, weights, sources and terminal F435 controls."
+    },
+    {
+      "metric": "errors",
+      "group": "matched",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16384,
+      "reason": "Replay identical token blocks and learning rates."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "reference",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check local gradients, exact mask, tree validation and answer scores."
+    },
+    {
+      "metric": "errors",
+      "group": "steps",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3,
+      "reason": "Check causal independence and one real update before starting."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "reach",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Confirm the causal support of a four-layer local reader."
+    },
+    {
+      "metric": "errors",
+      "group": "guards",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Test paired counts, bootstrap signs and verdicts."
+    }
+  ]
+}

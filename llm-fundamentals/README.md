@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 480 experiments listed. [F00454](00454-recsa-varied/README.md). At 4K the two dense mixtures solved zero and one of 128 interrupted pairs. Both trees solved zero. Intact scores partially recovered.
+**State (2026-12-30)** · 481 experiments listed. [F00454](00454-recsa-varied/README.md). At 4K the two dense mixtures solved zero and one of 128 interrupted pairs. Both trees solved zero. Intact scores partially recovered.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -654,6 +654,7 @@ pip install torch numpy
 | [00477-subword-edgewidth](./00477-subword-edgewidth/) | Planned | Two 112-bit children retain enough useful information to approach direct compression at the same 28-byte and 16-position delivery limit. |
 | [00478-subword-lexbank](./00478-subword-lexbank/) | Planned | Can the direct vote generalize, and does the learned tree add predictive value over a standalone lexical or hybrid inverted search? |
 | [00479-subword-budgetpost](./00479-subword-budgetpost/) | Planned | Can a logarithmic budget retain 90% of exhaustive hits at 65536 with eight immutable tags per record? |
+| [00480-recsa-layerwise](./00480-recsa-layerwise/) | Planned | Can exact local attention and two tree layers recover .03 bits per subword without losing 10% of intact name recall? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
