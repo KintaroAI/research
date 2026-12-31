@@ -1,0 +1,109 @@
+{
+  "id": "memory-reuse",
+  "plan": "llm-fundamentals/tasks/00583-memory-reuse.md",
+  "plan_sha256": "a3b9aa2b39ecc26443818960dc46ee1b880177330703f25982d6d2ac0ada9179",
+  "setup": "Frozen F594 lexical writes, whole-vocabulary owner mixture, later city event and counterbalanced switches.",
+  "claim": "Does a continuous conclusion survive new evidence and questions?",
+  "input": [
+    {
+      "group": "pairing",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 32,
+      "reason": "Keep pairs held out and change the right answer on each edit."
+    },
+    {
+      "group": "identity",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 512,
+      "reason": "Verify oracle slots use the literal embeddings and the actual question path."
+    },
+    {
+      "group": "isolation",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 128,
+      "reason": "Check the two-stage writer output has no access to the late record or question."
+    }
+  ],
+  "control": [
+    {
+      "group": "A",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.85,
+      "min_count": 128,
+      "reason": "Verify object to color on the actual memory."
+    },
+    {
+      "group": "B",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.85,
+      "min_count": 128,
+      "reason": "Verify box to owner on the actual memory."
+    },
+    {
+      "group": "C",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.85,
+      "min_count": 128,
+      "reason": "Verify person to city in the live input."
+    },
+    {
+      "group": "AB",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.8,
+      "min_count": 256,
+      "reason": "Check the real owner sweep before composing."
+    },
+    {
+      "group": "T",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.9,
+      "min_count": 256,
+      "reason": "Read back oracle owner slots with the same scaffold."
+    },
+    {
+      "group": "TC",
+      "metric": "accuracy",
+      "op": ">=",
+      "limit": 0.8,
+      "min_count": 2048,
+      "reason": "Check oracle location answers in the final interface."
+    },
+    {
+      "group": "TC",
+      "metric": "complete",
+      "op": ">=",
+      "limit": 0.4,
+      "min_count": 128,
+      "reason": "Check complete counterfactual groups in the oracle."
+    }
+  ],
+  "measurement": [
+    {
+      "group": "held",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 384,
+      "reason": "Every held assignment must prevent solving a whole group."
+    },
+    {
+      "group": "fixtures",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0.0,
+      "min_count": 6,
+      "reason": "Test a perfect reader, ties and fixed responses including one absent assignment."
+    }
+  ]
+}
