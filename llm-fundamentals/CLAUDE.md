@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00485 · Updating only 32,768 query and key weights learned to open 165 interrupted 4K mentions versus 41 under displaced supervision. Intact wins dropped to 31 of 69 by count. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-30) · F00504 · Opening 16 groups covered 73/78 original dense wins and cost .01115 added bits. Reserving four recent slots at width eight hurt. Neither reservation helped. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
@@ -802,6 +802,8 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F501](00501-subword-edgepractice/README.md) Hold the four-leaf rows fixed. Replace half the shallow practice with one chronological three-leaf grouping and test the opposite grouping separately.
 
 [F485](00485-recsa-onehead/README.md) Isolate one head by masking all gradient rows outside its query and key maps. Audit both optimizer moments and test the choices after training.
+
+[F504](00504-recsa-nearest/README.md) Compare a reservation with the same number of openings chosen by score. Record valid and padded work as well as the intersection of retained answers.
 
 ## Build & Test Commands
 

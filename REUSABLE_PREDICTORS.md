@@ -13,14 +13,14 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **30 December · [Recursive attention](RECSA_STUDY.md) until 22:02 Chicago.**
-[F485](llm-fundamentals/00485-recsa-onehead/README.md) · Changing 0.4844% of the Transformer taught a head to find 165 of 256 earlier mentions. Interrupted wins rose to 27 versus 12 displaced. Intact wins fell from 69 to 31.
+[F504](llm-fundamentals/00504-recsa-nearest/README.md) · Search16 kept 73 of 78 dense wins and passed the .02-bit and .005-error guards at 4K. Padded scores grew from 192 to 320. Forced recent reservations missed at both widths.
 
-Keep retrieval and protected reading separate in evaluation. F509 tests genuine older information and F510 tests a supplied address.
+F508 checks whether the new width generalizes. F509 and F510 test whether the old history actually influences useful answers.
 
 Open work in `/tmp/recsa-1230`
 
-[F504](llm-fundamentals/00504-recsa-nearest/README.md) · [F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md)
-[F508](llm-fundamentals/00508-recsa-width/README.md) · [F509](llm-fundamentals/00509-recsa-donor/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md)
+[F506](llm-fundamentals/00506-recsa-aging/README.md) · [F507](llm-fundamentals/00507-subword-edgecount/README.md) · [F508](llm-fundamentals/00508-recsa-width/README.md)
+[F509](llm-fundamentals/00509-recsa-donor/README.md) · [F510](llm-fundamentals/00510-recsa-reopen/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 

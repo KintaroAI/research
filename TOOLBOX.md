@@ -1880,7 +1880,7 @@ pilot to 50% on the first main start. This stopped that comparison.
 
 [F505] kept at most 16 groups per scale plus the two exact local blocks. Limiting the old weight to 3840 words cut loss by 1.90297 bits at 16K.
 
-[F504] will keep F499 absolute positions and multiplicity fixed. Compare four of eight recent slots with equal-work Search and Early controls. Test 16 slots separately.
+[F504] passed dense replacement at width 16 with 73/78 original wins and .01115 extra bits, compared with 65/78 and .04433 for width eight.
 
 [F503] changed only rotational frequencies. Three controls all fell short of 90% recovery and missed all interrupted pairs. Graded was best for word loss at 4.97909 against 2.14265 reset.
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-30)** · 511 experiments listed. [F00485](00485-recsa-onehead/README.md). Updating only 32,768 query and key weights learned to open 165 interrupted 4K mentions versus 41 under displaced supervision. Intact wins dropped to 31 of 69 by count.
+**State (2026-12-30)** · 511 experiments listed. [F00504](00504-recsa-nearest/README.md). Opening 16 groups covered 73/78 original dense wins and cost .01115 added bits. Reserving four recent slots at width eight hurt. Neither reservation helped.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -678,7 +678,7 @@ pip install torch numpy
 | [00501-subword-edgepractice](./00501-subword-edgepractice/) | Negative on practiced and unseen shapes. Older skills retained | One eighth three-leaf practice retained the original tasks. Both the trained and unseen groupings missed. Right favored average cost and Left favored older repeats, under either schedule. |
 | [00502-subword-namecheck](./00502-subword-namecheck/) | Imitation missed exact retention | F502 head fidelity ranked seven of ten pairs [7, 7] by retained name decisions. Recent preserved all 78 Full wins. Local lost 13 and added 11, masking a failure on all 24 cues just outside its direct window. The interrupted panel lacked a usable dense baseline. |
 | [00503-recsa-position](./00503-recsa-position/) | Three rotary adjustments missed | The 16K dense deficit remained after three rotary adjustments. Graded recovered 7.30% of the ordinary excess. Bands solved eight intact pairs against 17 unscaled and 78 at 4K. |
-| [00504-recsa-nearest](./00504-recsa-nearest/) | Planned | Can a recency reservation close the frozen forecast gap without sacrificing the same dense name decisions? |
+| [00504-recsa-nearest](./00504-recsa-nearest/) | Wider replacement passed, forced priority missed | Search16 kept 73 of 78 dense wins and passed the .02-bit and .005-error guards at 4K. Padded scores grew from 192 to 320. Forced recent reservations missed at both widths. |
 | [00505-recsa-frontier](./00505-recsa-frontier/) | Bounding old weights helped but Local still led | At 16K a chronological frontier with 16 keys per active scale cost 4.25257 bits. Capping old mass and age cut this to 2.22352. Local alone cost 2.14304 and answered nine more pairs. |
 | [00506-recsa-aging](./00506-recsa-aging/) | Planned | Does charging a fixed mass per old scale help protect the nearest words and original name decisions? |
 | [00507-subword-edgecount](./00507-subword-edgecount/) | Planned | A count-aware parent trained on Right passes the original Right utility test on all four open panels. |

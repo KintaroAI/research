@@ -211,3 +211,5 @@ includes stable IDs with trainable embeddings.
 * [F501](llm-fundamentals/00501-subword-edgepractice/README.md) · One eighth three-leaf practice retained the original tasks. Both the trained and unseen groupings missed. Right favored average cost and Left favored older repeats, under either schedule.
 
 * [F485](llm-fundamentals/00485-recsa-onehead/README.md) · Changing 0.4844% of the Transformer taught a head to find 165 of 256 earlier mentions. Interrupted wins rose to 27 versus 12 displaced. Intact wins fell from 69 to 31.
+
+* [F504](llm-fundamentals/00504-recsa-nearest/README.md) · Search16 kept 73 of 78 dense wins and passed the .02-bit and .005-error guards at 4K. Padded scores grew from 192 to 320. Forced recent reservations missed at both widths.
