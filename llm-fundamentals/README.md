@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 576 experiments listed. [F00568](00568-recsa-headcache/README.md). Storing the largest value vector with its exact key per quartet saved .03111 bits per subword on interrupted histories. Full saved .02355. Swapping selection offsets between adjacent quartets cut the saving to .01624. Value required 26.89% of the old exact reopening cache, including offsets, but missed the intact cost limit at .00115. Distributing positions across heads retained only 73.74% of Full.
+**State (2026-12-31)** · 577 experiments listed. [F00568](00568-recsa-headcache/README.md). Storing the largest value vector with its exact key per quartet saved .03111 bits per subword on interrupted histories. Full saved .02355. Swapping selection offsets between adjacent quartets cut the saving to .01624. Value required 26.89% of the old exact reopening cache, including offsets, but missed the intact cost limit at .00115. Distributing positions across heads retained only 73.74% of Full.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -750,6 +750,7 @@ pip install torch numpy
 | [00573-recsa-selectread](./00573-recsa-selectread/) | The ranking lead failed to target second reads | Giving half a batch a second read kept 90.14% of Mix savings versus 89.89% expected at random. Gap kept 88.43%. Both missed the 95% and harm targets. |
 | [00574-recsa-warrant](./00574-recsa-warrant/) | A protected reader kept the interruption benefit | Starting with 95% recent memory kept 99.2% of passage-specific interrupted savings. It cost .000036 on ordinary stories and paid for all lookups. |
 | [00575-recsa-defer](./00575-recsa-defer/) | Planned | Can observed local predictions avoid three quarters of lookups without losing more than a fifth of passage value? |
+| [00576-recsa-secondvalue](./00576-recsa-secondvalue/) | Planned | Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

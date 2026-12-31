@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F576](llm-fundamentals/00576-recsa-secondvalue/README.md) · Can a learned second-reading rule retain 95 percent and clearly beat random assignment at the same actual cost?
+
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
 [F568](llm-fundamentals/00568-recsa-headcache/README.md) · Selecting by value norm saved .03111 bits per interrupted subword vs .02355 for all 32 and .01624 for shifted offsets. The .00115 intact cost exceeded the .001 target.
 
