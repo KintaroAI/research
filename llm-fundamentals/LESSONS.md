@@ -948,3 +948,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F578](00578-recsa-pairstop/README.md) Probe query pairs by decreasing rarity weight through the last tied weight. Stop once their total length covers the visit quota. Count row offsets and duplicate tag comparisons.
 
 [F579](00579-recsa-permute/README.md) Transpose two earlier blocks at arbitrary subword boundaries. Evaluate from the first token, count contacts and report costs by time since the return.
+
+[F581](00581-recsa-alarm/README.md) Check for a suffix of the preceding block where a short local context explains observed IDs better. Verify causality, the first block and false alarms separately.

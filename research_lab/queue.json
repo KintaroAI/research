@@ -1,20 +1,5 @@
 [
   {
-    "id": "recsa-alarm",
-    "track": "integration",
-    "title": "Can a suffix change alarm keep eighty percent of passage-specific benefit from the first token at one quarter of the unedited lookups?",
-    "hypothesis": "Check whether a favorable recent suffix or an unexpected earlier match can justify the first passage lookup before long-run evidence accumulates.",
-    "test": "Allow the reader an early call if shorter prompts predicted a suffix better, or if a distant completion predicted a surprising observed ID.",
-    "prerequisite": "Check F579 chronology, vote eligibility, perturbation and exact base policies.",
-    "stop": "Keep 80 percent of the original source-specific gain, cut 75 percent of unedited calls and pass harm controls.",
-    "cost": "F579 archived forecast replay on CPU over 1,536 triplets.",
-    "evidence": [
-      "F574",
-      "F575",
-      "F579"
-    ]
-  },
-  {
     "id": "recsa-damped",
     "track": "integration",
     "title": "Can a smaller contribution preserve useful value-selected reads without excess intact cost?",

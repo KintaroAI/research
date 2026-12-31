@@ -2796,7 +2796,7 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
-[F581] will check whether a favorable recent suffix or an unexpected earlier match can justify the first passage lookup before long-run evidence accumulates.
+[F581] found a suffix exception saved .00202 over cumulative evidence alone. A two-bit threshold kept 66.3% of Original at 1,458 intact calls.
 
 [F580] found that positive one-passage weights under likelihood updates cannot change which complete continuations lose to Recent. Recalibration kept Visible at 93.23% of Both and raised its total losses on harmed missing trials from 570.6 to 680.2 bits.
 

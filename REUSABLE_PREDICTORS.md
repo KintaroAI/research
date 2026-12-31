@@ -13,13 +13,13 @@ do this without task names, announced switches or a human specifying how to divi
 ## Where to resume
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**
-[F579](llm-fundamentals/00579-recsa-permute/README.md) · Four saved .01051 beyond removal versus .02413 Original, retaining 43.6% at immediate returns. It used 71 intact calls versus 11,704. Most lost gain came in the first 32 positions.
+[F581](llm-fundamentals/00581-recsa-alarm/README.md) · The two-bit suffix detector kept 66.3% at 1,458 calls. A half-bit threshold reached 85.3% with 5,940 intact calls, twice the budget.
 
-Use a suffix change signal to grant an earlier call and measure the extra cost on intact text.
+Check a detector learned on separate pilots against the same F579 interruption and ordinary-call controls.
 
 Open work in `/tmp/recsa-1230`
 
-[F577](llm-fundamentals/00577-recsa-damped/README.md) · [F581](llm-fundamentals/00581-recsa-alarm/README.md)
+[F577](llm-fundamentals/00577-recsa-damped/README.md)
 
 Keep the closed exam sealed. Count positions and bits separately.
 
