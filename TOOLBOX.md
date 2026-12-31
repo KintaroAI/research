@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Combining two memories in a frozen reader
 
+[F598] The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams. Four IDs stored only the payload. Current cues were continuous and fixed templates supplied structure.
+
 [F597] At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%. Fixed-width grammar, at most 5,880 written meanings per vocabulary. Logarithmic lookup only. No dense attention speed claim.
 
 [F596] Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. A counting rule also solved 87/128 original scenes. The mean pairing gain missed 10 points in both primary tests. Two changing words per sentence and pretrained embeddings are strong priors. The product key cannot distinguish a common role reversal.
@@ -5094,7 +5096,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1241 numbered reports**. The 696 recent records include replications,
+As of 2026-12-31 the toolbox links all **1242 numbered reports**. The 697 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5102,7 +5104,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 598 | [F22]–[F597] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 599 | [F22]–[F598] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6355,3 +6357,4 @@ Run `./research check` after editing.
 [F595]: llm-fundamentals/00595-memory-reuse/README.md
 [F596]: llm-fundamentals/00596-memory-covariance/README.md
 [F597]: llm-fundamentals/00597-memory-index/README.md
+[F598]: llm-fundamentals/00598-memory-recall/README.md

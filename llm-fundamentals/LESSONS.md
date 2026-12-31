@@ -984,3 +984,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F596](00596-memory-covariance/README.md) A counting rule also solved 87/128 original scenes. The mean pairing gain missed 10 points in both primary tests.
 
 [F597](00597-memory-index/README.md) A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%.
+
+[F598](00598-memory-recall/README.md) Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams.

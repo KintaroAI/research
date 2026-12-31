@@ -1342,3 +1342,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Will indexed recall preserve the reader after an interruption?
 
 **31 December 2026.** [F597](llm-fundamentals/00597-memory-index/README.md) Issue the latest association as a real memory after intervening events and measure frozen reader answers, including misses.
+
+## Can compact stored roles survive interleaved writes?
+
+**31 December 2026.** [F598](llm-fundamentals/00598-memory-recall/README.md) Test whether a predicted name can fetch a changed schedule and improve the next answer.

@@ -66,3 +66,7 @@ Paired events recovered every familiar role in three starts. Shuffled events als
 ### [F597](llm-fundamentals/00597-memory-index/README.md) · Index an association and keep the old versions
 
 At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. Fixed-width grammar, at most 5,880 written meanings per vocabulary. Logarithmic lookup only. No dense attention speed claim. A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%.
+
+### [F598](llm-fundamentals/00598-memory-recall/README.md) · Return to an activity after other writes
+
+The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. Four IDs stored only the payload. Current cues were continuous and fixed templates supplied structure. Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams.

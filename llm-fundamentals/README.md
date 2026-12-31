@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 598 experiments listed. [F00597](00597-memory-index/README.md). At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words.
+**State (2026-12-31)** · 599 experiments listed. [F00598](00598-memory-recall/README.md). The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -772,7 +772,7 @@ pip install torch numpy
 | [00595-memory-reuse](./00595-memory-reuse/) | Reuse a saved conclusion after new evidence | A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. |
 | [00596-memory-covariance](./00596-memory-covariance/) | Discover a shared key from neighboring records | Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. |
 | [00597-memory-index](./00597-memory-index/) | Index an association and keep the old versions | At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. |
-| [00598-memory-recall](./00598-memory-recall/) | Recover interrupted activity with a changing record | Planned. Retrieve the latest relevant ownership record after distractors, crossing evidence and word order in a single reader. |
+| [00598-memory-recall](./00598-memory-recall/) | Return to an activity after other writes | The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

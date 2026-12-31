@@ -12,11 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F597](llm-fundamentals/00597-memory-index/README.md)
-At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. Fixed-width grammar, at most 5,880 written meanings per vocabulary. Logarithmic lookup only. No dense attention speed claim.
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F598](llm-fundamentals/00598-memory-recall/README.md)
+The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. Four IDs stored only the payload. Current cues were continuous and fixed templates supplied structure.
 
-**Next** Issue the latest association as a real memory after intervening events and measure frozen reader answers, including misses.
-Use the F598 plan, two chronological streams and fixed F596 first start. Keep the closed exam sealed.
+**Next** Test whether a predicted name can fetch a changed schedule and improve the next answer.
+F599 uses F598 streams and a six-parameter helper. Keep the closed exam sealed.
 
 ## Previous retrieval study
 

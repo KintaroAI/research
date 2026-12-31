@@ -1,20 +1,5 @@
 [
   {
-    "id": "memory-recall",
-    "track": "integration",
-    "title": "Check actual answer quality after interleaving",
-    "hypothesis": "Looking up a summary from a natural cue can preserve reasoning after related interruptions.",
-    "test": "Combine the retrieved memory with new evidence. Compare supplied true memory, no cue, latest memory and limited search.",
-    "prerequisite": "Ensure that the cue does not reveal the requested answer and the question follows the memory.",
-    "stop": "Require reliable intervention pairs on a functioning reader and count the whole read.",
-    "cost": "One end-to-end frozen reader test",
-    "evidence": [
-      "F590",
-      "F594",
-      "F589"
-    ]
-  },
-  {
     "id": "memory-repair",
     "track": "integration",
     "title": "Can a second look repair a wrong memory?",

@@ -2334,3 +2334,7 @@ held 768 sources and targets fixed. Changing nearby text to a different story in
 ## Measure address stability across batches and check historical versions
 
 **31 December 2026.** [F597](llm-fundamentals/00597-memory-index/README.md) A rule using the two changing words in each clause found every requested version. The consistent 96-bit projections found 86.84% and 51.51%. Fixed-width grammar, at most 5,880 written meanings per vocabulary. Logarithmic lookup only. No dense attention speed claim.
+
+## Score the address and the answer together after reversing each mapping.
+
+**31 December 2026.** [F598](llm-fundamentals/00598-memory-recall/README.md) Charge missed retrievals even if the answer is right. Literal clause keys found all records in both streams. Four IDs stored only the payload. Current cues were continuous and fixed templates supplied structure.
