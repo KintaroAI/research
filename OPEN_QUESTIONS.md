@@ -1310,3 +1310,7 @@ keep the introduction accessible in both conditions. Test its value
 at a supplied address before learning any links. Compare with one
 wider read, a length-matched unrelated second read, and the same
 local and copy predictors. Charge both calls and score intact text.
+
+## Can continuous summaries support the same answer changes?
+
+**31 December 2026.** [F590](llm-fundamentals/00590-memory-reader/README.md) Train a question-blind adapter on independent F314 records. Use inverse wording and check opposite clause order separately.

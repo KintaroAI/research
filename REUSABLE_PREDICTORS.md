@@ -12,6 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F590](llm-fundamentals/00590-memory-reader/README.md)
+Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. Both records are supplied and names are scored as a pair.
+
+**Next** Train a question-blind adapter on independent F314 records. Use inverse wording and check opposite clause order separately.
+F591 writer pilot recovered all 248 distinct records with fixed natural fill. Register training before fitting. The frozen-1231 ledger is under ~/data/research/lab. Keep the closed exam sealed.
+
+## Previous retrieval study
+
 **31 December 2026 · [Memory retrieval study](RETRIEVAL_STUDY.md) complete, F519–F589.**
 [Browse all 71 reports and replay a lookup](/home/user/data/research/2026-12-31-retrieval/index.html).
 [F589](llm-fundamentals/00589-recsa-topicjoin/README.md) held 768 sources
@@ -24,11 +32,11 @@ quarter budget with rare returns and missed the retention goal with
 frequent ones. [F585](llm-fundamentals/00585-recsa-changeclock/README.md)
 measured a 10% saving on intact batches with the index ready.
 
-**Next** compare a second read of a linked introduction with an
+**Deferred during reader tests** · compare a second read of a linked introduction with an
 equally long unrelated read and one wider read. Start with supplied
 addresses before adding selection. Keep the strong local and copying
 controls, score absolute cost and source-specific gain, and charge all
-requests. This remains untested. No runs are pending. Keep the closed
+requests. This remains untested. Keep the closed
 exam sealed.
 
 ## Previous recursive attention study

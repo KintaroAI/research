@@ -16,3 +16,4 @@ preflight run verify:
 	timeout 1200 $(PYTHON) -Bu ../dev/memory_reader.py $@ "$(MODEL)" "$(OUT)"
 audit:
 	python3 -B ../dev/memory_audit.py "$(OUT)"
+	cd ../dev && python3 -B -c 'import json,memory_audit as a; rows=[json.loads(r) for r in open("$(abspath $(OUT))/rows.jsonl")]; print({(w,k):a.by_order([r for r in rows if r["wording"]==w],k) for w in a.WORDINGS for k in a.ARMS})'

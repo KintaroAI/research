@@ -2302,3 +2302,7 @@ left the story introduction immediately before the target on every trial. Detect
 
 **31 December 2026.** [F589](llm-fundamentals/00589-recsa-topicjoin/README.md)
 held 768 sources and targets fixed. Changing nearby text to a different story increased the benefit from .006568 to .043154 bits per token. Prediction still cost .4178 more. Report both costs and preserve same-story and cross-story controls.
+
+## Check order before crediting integration
+
+**31 December 2026.** [F590](llm-fundamentals/00590-memory-reader/README.md) Reverse either assignment, ask about both objects and split by clause order. Direct English got only 1/62 complete scenes in opposite order. Both records are supplied and names are scored as a pair.

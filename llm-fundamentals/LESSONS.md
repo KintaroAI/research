@@ -968,3 +968,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F588](00588-recsa-wholejoin/README.md) Check what survived in local history. Moving an interior passage away can leave the introduction right before the target, changing the reader’s task.
 
 [F589](00589-recsa-topicjoin/README.md) Preserve both a missing passage within a familiar story and a real return after another story. Compare absolute prediction cost alongside the benefit attributable to retrieval.
+
+[F590](00590-memory-reader/README.md) Reverse either assignment, ask about both objects and split by clause order. Direct English got only 1/62 complete scenes in opposite order.

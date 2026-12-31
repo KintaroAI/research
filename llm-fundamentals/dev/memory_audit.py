@@ -117,3 +117,21 @@ def audit(out, arms=ARMS, wordings=WORDINGS, n=128):
 if __name__ == "__main__":
     audit(Path(sys.argv[1]))
     print("PASS: English facts, 2,048 factorial rows, four arms, erasures and all answer counts.")
+
+
+def by_order(records, arm):
+    """Exploratory split. Can the reader match colors across opposite clause order?"""
+    counts = {}
+    for same in [True, False]:
+        selected = [r for r in records if (r['order_a'] == r['order_b']) == same]
+        successes, scenes = 0, 0
+        for i in range(0, len(selected), 8):
+            block = selected[i:i+8]
+            total = 0
+            for r, gold in zip(block, verify_scene(block)):
+                score = r['arms'][arm]['logits']
+                total += score[gold] > score[1-gold]
+            successes += total
+            scenes += total == 8
+        counts['same' if same else 'opposite'] = [successes, len(selected), scenes, len(selected)//8]
+    return counts

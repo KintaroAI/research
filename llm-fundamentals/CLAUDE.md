@@ -1,11 +1,11 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and small PyTorch language tests. Latest review (2026-12-31) · F00589 · After another story Detect saved .043154 net versus .006568 with the introduction. The shifted forecast still cost .4178 more. Peak and Four passed, Detect missed the spending lower bound. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and PyTorch language tests. Latest review (2026-12-31) · F00590 · Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
 See the [experiment notes](LESSONS.md) for implementation details and pitfalls
-by experiment, and [current retrieval work](../RETRIEVAL_STUDY.md) for the open questions.
+by experiment, and [current frozen reader work](../FROZEN_MEMORY.md) for the open questions.
 
 ## Build & Test Commands
 

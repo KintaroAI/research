@@ -3631,5 +3631,33 @@
       "llm-fundamentals/dev/recsa_topicjoin_score.py",
       "llm-fundamentals/dev/recsa_topicjoin.py"
     ]
+  },
+  "combining-two-memories-in-a-frozen-reader": {
+    "aliases": [
+      "reasoning over summaries",
+      "Qwen",
+      "frozen LLM",
+      "counterfactual boxes",
+      "summary adapter"
+    ],
+    "inputs": "Two independently written records and one later question in one context. Hold out both actor and object pairs.",
+    "outputs": "Paired first-token preferences, full-vocabulary first-token hits and complete eight-answer scenes split by order.",
+    "evidence": "F590 Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128.",
+    "limits": "Binary assignments with supplied records can be solved by matching positions when orders agree. Keep the opposite order separate.",
+    "next": "Train a question-blind adapter on independent F314 records. Use inverse wording and check opposite clause order separately.",
+    "related": {
+      "reading-compressed-history-for-prediction": "Test early changes through the interface.",
+      "testing-who-did-what-to-whom": "Reverse the binding between actors and objects."
+    },
+    "negative": {
+      "F590": "Both records are supplied and names are scored as a pair."
+    },
+    "code": [
+      "llm-fundamentals/dev/memory_fetch.py",
+      "llm-fundamentals/dev/memory_boxes.py",
+      "llm-fundamentals/dev/memory_metrics.py",
+      "llm-fundamentals/dev/memory_reader.py",
+      "llm-fundamentals/dev/memory_audit.py"
+    ]
   }
 }

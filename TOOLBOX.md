@@ -25,7 +25,7 @@ The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and 
 
 ## Find a tool
 
-158 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+159 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -2800,6 +2800,10 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F339] scaled grouped search to 98,304 ordinary TinyStories passages. At 430 vector scores per query it recovered 72.34% of the flat top ten, versus 10.68% in source order. Width 64 recovered 89.74% with 1,470 scores. Stored parents cost 67.1 MB versus 4.72 MB of addresses. Matching a reference neighborhood does not imply useful prediction.
 
+### Combining two memories in a frozen reader
+
+[F590] Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. Reverse either assignment, ask about both objects and split by clause order. Direct English got only 1/62 complete scenes in opposite order. Both records are supplied and names are scored as a pair.
+
 ### Reading compressed history for prediction
 
 [F589] held 768 sources and continuations fixed. Ending recent text in another story raised Detect’s source benefit from .006568 to .043154 bits per token while prediction still cost .4178 more. Peak and Four passed. Detect missed the spending lower bound.
@@ -5076,7 +5080,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1233 numbered reports**. The 688 recent records include replications,
+As of 2026-12-31 the toolbox links all **1234 numbered reports**. The 689 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5084,7 +5088,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 590 | [F22]–[F589] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 591 | [F22]–[F590] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6329,3 +6333,4 @@ Run `./research check` after editing.
 [V487]: visual-motor-agent/00487-cursor-patches/README.md
 [V488]: visual-motor-agent/00488-cursor-flash/README.md
 [V489]: visual-motor-agent/00489-cursor-index/README.md
+[F590]: llm-fundamentals/00590-memory-reader/README.md
