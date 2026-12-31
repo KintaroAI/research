@@ -1,0 +1,45 @@
+{
+  "id": "recsa-alarm",
+  "plan": "llm-fundamentals/tasks/00569-recsa-alarm.md",
+  "plan_sha256": "2a1ab08348ff12c1243a40a74a73a6c3189b9fc1f9f232327aff145a3fc837b9",
+  "setup": "Allow the reader an early call if shorter prompts predicted a suffix better, or if a distant completion predicted a surprising observed ID.",
+  "claim": "Can a suffix change alarm keep eighty percent of passage-specific benefit from the first token at one quarter of the unedited lookups?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "archives",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Verify F579 scores and source and backward bindings."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "timing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 16,
+      "reason": "Check no future or unseen passage scores control eligibility."
+    },
+    {
+      "metric": "errors",
+      "group": "positive",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Check planted changes, rare continuations, bootstrap and threshold fixtures."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "checks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check unmodified, never and four-bit schedules exactly."
+    }
+  ]
+}

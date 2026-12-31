@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F581](llm-fundamentals/00581-recsa-alarm/README.md) · Can a suffix change alarm keep eighty percent of passage-specific benefit from the first token at one quarter of the unedited lookups?
+
 [F580](llm-fundamentals/00580-recsa-firstprior/README.md) · Can recalibrating one passage increase Visible savings and reach the original 95 percent target at the same quota?
 
 **31 December · [Memory retrieval](RETRIEVAL_STUDY.md) until 02:48 Chicago on 31 December.**

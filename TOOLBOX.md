@@ -2796,6 +2796,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Reading compressed history for prediction
 
+[F581] will check whether a favorable recent suffix or an unexpected earlier match can justify the first passage lookup before long-run evidence accumulates.
+
 [F580] will fit on F478 First alone and apply frozen scalar corrections on F542 Mix. Keep every F576 gate assignment fixed.
 
 [F579] will transpose a passage and an intervening 4096-token block in unused F567 positions. Score the first 128 returning IDs across the full clock.
@@ -5058,7 +5060,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1224 numbered reports**. The 679 recent records include replications,
+As of 2026-12-31 the toolbox links all **1225 numbered reports**. The 680 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5066,7 +5068,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 581 | [F22]–[F580] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 582 | [F22]–[F581] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -5813,6 +5815,7 @@ Run `./research check` after editing.
 [F578]: llm-fundamentals/00578-recsa-pairstop/README.md
 [F579]: llm-fundamentals/00579-recsa-permute/README.md
 [F580]: llm-fundamentals/00580-recsa-firstprior/README.md
+[F581]: llm-fundamentals/00581-recsa-alarm/README.md
 
 [V1]: visual-motor-agent/00001-pixel-agent-and-babbling/README.md
 [V2]: visual-motor-agent/00002-acting-without-reward/README.md
