@@ -8,9 +8,9 @@ export OPENBLAS_NUM_THREADS := 1
 INPUTS = "$(OUT)" "$(F452)" "$(F516)"
 .PHONY: test preflight run verify audit
 test:
-	$(PYTHON) -B ../dev/test_recsa_permission.py
+	$(PYTHON) -B ../dev/test_recsa_allowread.py
 preflight run verify:
-	$(PYTHON) -Bu ../dev/recsa_permission.py $@ $(INPUTS)
+	$(PYTHON) -Bu ../dev/recsa_allowread.py $@ $(INPUTS)
 	$(if $(filter verify,$@),$(MAKE) --no-print-directory audit)
 audit:
 	$(PYTHON) -B ../dev/audit517.py $(INPUTS)
