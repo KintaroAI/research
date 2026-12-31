@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+[F458](llm-fundamentals/00458-recsa-latency/README.md) · Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized?
+
 [F457](llm-fundamentals/00457-subword-reindex/README.md) · Can a frozen index preserve useful access across six writing dates even if scoring with saved learned keys fails?
 
 [F456](llm-fundamentals/00456-recsa-append/README.md) · Can a chronological attention tree finalize summaries once and continue processing tokens without changing predictive quality?

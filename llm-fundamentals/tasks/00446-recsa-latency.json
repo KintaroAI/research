@@ -1,0 +1,61 @@
+{
+  "id": "recsa-latency",
+  "plan": "llm-fundamentals/tasks/00446-recsa-latency.md",
+  "plan_sha256": "fe60a2eab76917fe8dc677ba34ca52b5ccd794b13565aefc7662a730262542d3",
+  "setup": "Compare F456 cache-based one-token steps on the same RTX 3090 at six lengths, using eager and CUDA graph versions.",
+  "claim": "Can a cached chronological tree beat optimized dense attention at both long lengths with dispatch overhead minimized?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "fidelity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Verify F456 in both readers."
+    },
+    {
+      "metric": "errors",
+      "group": "text",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Read exact report prefixes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "cache",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Preserve old cache and reproduce new entries."
+    },
+    {
+      "metric": "errors",
+      "group": "graph",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2,
+      "reason": "Check replay after perturbations and input mutation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "sample",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Confirm alternating orders, median and ratios."
+    },
+    {
+      "metric": "errors",
+      "group": "threshold",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Check success, failure, uncertainty and equality at the limit."
+    }
+  ]
+}
