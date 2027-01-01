@@ -17,9 +17,10 @@ PY=../dev/venv/bin/python -B
 EVAL=$(PY) ../../memory-eval
 ARMS=$(foreach name,octets route_b route_c route_d0 route_d,--system ../dev/e5_memory/$(name).py)
 .NOTPARALLEL:
-.PHONY: all setup data check train score verify analyze page
-all: setup data check train score verify analyze page
+.PHONY: all setup data check train transfer score verify analyze page
+all: setup data check train transfer score verify analyze page
 setup:
+	$(PY) -m unittest e5_memory.test_routing
 	$(EVAL) check --sources "$(SOURCES)"
 data:
 	$(PY) -m e5_memory.route_data "$(SQUAD)" "$(MODEL)" "$(SHORT)" "$(WORK)" --sources "$(SOURCES)"
@@ -41,3 +42,6 @@ analyze:
 	$(PY) analysis.py "$(OUT)" "$(SOURCES)"
 page:
 	$(PY) page.py "$(OUT)"
+transfer:
+	$(PY) -m e5_memory.route_transfer "$(WORK)" "$(OUT)"
+	$(PY) -m e5_memory.verify_transfer "$(WORK)" "$(OUT)"
