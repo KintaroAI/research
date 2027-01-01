@@ -35,3 +35,4 @@ verify:
 	$(PY) -m e5_memory.short_check "$(SOURCES)" "$(LONGCACHE)" "$(OUT)" --replay
 analyze:
 	$(PY) analysis.py "$(OUT)" "$(LONGFLAT)" "$(LONGPAIRS)" "$(SOURCES)"
+	$(PY) exposure.py "$(LONGCACHE)" "$(SOURCES)" "$(OUT)" "$(LONGFLAT)" "$(LONGPAIRS)"
