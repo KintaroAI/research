@@ -1366,3 +1366,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a frozen reader choose which memory to open next?
 
 **31 December 2026.** [F603](llm-fundamentals/00603-memory-transfer-history/README.md) Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.
+
+## Can a clearer summary restore the missing ownership roles?
+
+**31 December 2026.** [F604](llm-fundamentals/00604-memory-reader-choices/README.md) Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.

@@ -3743,15 +3743,16 @@
     ],
     "inputs": "One chronological stream of short observations. Include later revisions, missing evidence and matched changes to the past.",
     "outputs": "Answers, abstentions, exact versions and per-hop costs. Count an answer with wrong evidence separately.",
-    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048.",
+    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. F604 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044.",
     "limits": "An explicit activity key and query program can supply most of the reasoning. Charge the whole path and compare against a grammar rule.",
-    "next": "Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.",
+    "next": "Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.",
     "related": {
       "combining-two-memories-in-a-frozen-reader": "Preserve both sides of a handover.",
       "searching-a-tree-of-past-tokens": "Check what remains bounded as the archive grows."
     },
     "negative": {
-      "F603": "The activity, event schema and question program were supplied."
+      "F603": "The activity, event schema and question program were supplied.",
+      "F604": "The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions."
     },
     "code": [
       "llm-fundamentals/dev/continuous.py:Journal",
@@ -3764,7 +3765,14 @@
       "llm-fundamentals/dev/handovers.py",
       "llm-fundamentals/dev/handover_checks.py",
       "llm-fundamentals/dev/handovers_audit.py",
-      "llm-fundamentals/dev/handovers_page.py"
+      "llm-fundamentals/dev/handovers_page.py",
+      "llm-fundamentals/dev/memory_policy.py:Browsing",
+      "llm-fundamentals/dev/memory_choice_cases.py",
+      "llm-fundamentals/dev/memory_choice_scores.py",
+      "llm-fundamentals/dev/memory_choices.py",
+      "llm-fundamentals/dev/memory_choices_audit.py",
+      "llm-fundamentals/dev/memory_choice_page.py",
+      "llm-fundamentals/dev/memory_ask.py"
     ]
   }
 }

@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2026-12-31 | 604 listed. F00603. Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2026-12-31 | 605 listed. F00604. Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. |
 
 ### Current focus (2026-12-31)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Continuous memory](CONTINUOUS_MEMORY.md) · [F603](llm-fundamentals/00603-memory-transfer-history/README.md) Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.
+- **Text memory** · [Continuous memory](CONTINUOUS_MEMORY.md) · [F604](llm-fundamentals/00604-memory-reader-choices/README.md) Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

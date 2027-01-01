@@ -996,3 +996,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F602](00602-memory-transfer-roles/README.md) Use paired role reversals with identical word bags. A frozen writer can record ordered roles for later questions. A template rule solved all 128.
 
 [F603](00603-memory-transfer-history/README.md) Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied.
+
+[F604](00604-memory-reader-choices/README.md) Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.

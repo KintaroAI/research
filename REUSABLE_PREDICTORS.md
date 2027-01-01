@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F603](llm-fundamentals/00603-memory-transfer-history/README.md)
-Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. The activity, event schema and question program were supplied.
+**31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F604](llm-fundamentals/00604-memory-reader-choices/README.md)
+Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.
 
-**In progress** [F604 plan](llm-fundamentals/tasks/00592-memory-reader-choices.md) · Can a frozen reader request its own evidence within three lookups? Check `./lab status requests-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00604/002_choices`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
+**Next** Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions. Keep [the first journal](llm-fundamentals/00603-memory-transfer-history/README.md) frozen. F604 is complete. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

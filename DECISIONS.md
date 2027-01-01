@@ -2366,3 +2366,7 @@ retrieval failures from limits of the reader.
 ## Preserve the journal and remove the fixed question plan next
 
 **31 December 2026.** [F603](llm-fundamentals/00603-memory-transfer-history/README.md) Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied. Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.
+
+## Check interpretation before changing the retrieval policy again
+
+**31 December 2026.** [F604](llm-fundamentals/00604-memory-reader-choices/README.md) Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions. Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.

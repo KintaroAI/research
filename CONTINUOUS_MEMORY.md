@@ -100,3 +100,7 @@ The model can finish too early. Inspect the retrieved sources before
 trusting its answer. The answer prompt sees only short summaries.
 The original text in the JSON is included afterwards for inspection.
 These prompts and the demos use one-token names and cities.
+
+## [F604](llm-fundamentals/00604-memory-reader-choices/README.md) · Which record should I open?
+
+Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.

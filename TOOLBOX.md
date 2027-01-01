@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F604] Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.
+
 [F603] Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied.
 
 Write each observed version once. Let one recall name the next key. Preserve evidence timestamps, earlier states and reasons for requesting clarification. A later version can update a location while two incompatible reports about the same handover conflict. Count every lookup and verify every stamp with a plain history scan. [Try the journal](CONTINUOUS_MEMORY.md).
@@ -5110,7 +5112,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1247 numbered reports**. The 702 recent records include replications,
+As of 2026-12-31 the toolbox links all **1248 numbered reports**. The 703 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5118,7 +5120,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 604 | [F22]–[F603] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 605 | [F22]–[F604] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6378,3 +6380,5 @@ Run `./research check` after editing.
 [F602]: llm-fundamentals/00602-memory-transfer-roles/README.md
 
 [F603]: llm-fundamentals/00603-memory-transfer-history/README.md
+
+[F604]: llm-fundamentals/00604-memory-reader-choices/README.md

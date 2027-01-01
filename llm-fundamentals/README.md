@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 604 experiments listed. [F00603](00603-memory-transfer-history/README.md). Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048.
+**State (2026-12-31)** · 605 experiments listed. [F00604](00604-memory-reader-choices/README.md). Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -778,7 +778,7 @@ pip install torch numpy
 | [00601-memory-insufficient](./00601-memory-insufficient/) | Know when a summary lacks evidence | Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. |
 | [00602-memory-transfer-roles](./00602-memory-transfer-roles/) | Preserve who gave what to whom | Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. |
 | [00603-memory-transfer-history](./00603-memory-transfer-history/) | Return after two handovers | Frozen Qwen, seed 603, 64 paired histories per verb family. Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. |
-| [00604-memory-reader-choices](./00604-memory-reader-choices/) | Which record should I open? | Planned · Can a frozen reader request its own evidence within three lookups? |
+| [00604-memory-reader-choices](./00604-memory-reader-choices/) | Which record should I open? | Frozen Qwen, menu seed 604, 64 matched situations. Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

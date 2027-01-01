@@ -202,6 +202,13 @@ def audit(src, out, pairs):
                    for v in row["choices"]+[row[k] for k in ("selected", "supplied", "off")])
         args = (i, row, histories[day], journal[16*day:16*day+16], count)
         m = trial(*args)
+        if row["kind"] in ("missing","conflict"):
+            other = rows[i-1]
+            assert row["question"] == other["question"]
+            for field in ("options","action"):
+                assert row["choices"][0][field] == other["choices"][0][field]
+            for field in ("key","status","value","stamps"):
+                assert row["trace"][0][field] == other["trace"][0][field]
         if i < 6:
             corrupt(args)
         kind = row["kind"]

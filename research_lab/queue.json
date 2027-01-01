@@ -1,18 +1,17 @@
 [
   {
-    "id": "memory-reader-choices",
+    "id": "memory-role-display",
     "track": "integration",
-    "title": "Can a frozen reader choose which memory to open next?",
-    "hypothesis": "A frozen reader may compose the same indexed evidence with a few bounded requests.",
-    "test": "Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.",
-    "prerequisite": "Recover every required record with reference requests. Change source, roles and time separately. Validate malformed requests, refusal and ties.",
-    "stop": "Stop on leakage or a failed oracle path. Do not attribute reader errors to missing records.",
-    "cost": "One pilot and a matched frozen evaluation on the RTX 3090.",
+    "title": "Can a clearer summary restore the missing ownership roles?",
+    "hypothesis": "Labeled state changes may preserve time better than a sentence describing a handover.",
+    "test": "Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.",
+    "prerequisite": "Recover all reference roles through the exact text interface. Damage order and direction independently and compare with the original reader.",
+    "stop": "Do not build a controller around a representation that fails the supplied-evidence test.",
+    "cost": "A disjoint pilot and one frozen reader comparison.",
     "evidence": [
-      "F599",
-      "F601",
       "F602",
-      "F603"
+      "F603",
+      "F604"
     ]
   },
   {
