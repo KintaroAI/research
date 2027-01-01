@@ -30,8 +30,13 @@ def run(sources, ref, direct, out):
             test.observe(str(i))
         test.flush()
         require(test.ask("76",4)["ranking"][0]==77,"planted hit")
-        test.messages[:] = np.roll(test.messages,1,axis=0)
+        # A cyclic shift can leave the target in the best sixteen groups.
+        # Move its score below the cutoff and check the surviving lower path.
+        last = int(np.argmin(test.messages[:,76]))
+        test.messages[[19,last]] = test.messages[[last,19]]
         require(77 not in test.ask("76",4)["ranking"],"damaged top still sees target")
+        test.limit = 20
+        require(test.ask("76",4)["ranking"][0]==77,"failed full opening")
     counts = {}
     for panel,digest in DIGESTS.items():
         saved = {(r["dataset"],r["scale"],r["case"],r["system"],r["index"]):r
