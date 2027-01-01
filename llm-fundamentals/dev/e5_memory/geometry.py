@@ -226,6 +226,118 @@ def preflight(short, work, sources, out, spec):
     print(len(checks),"F620 controls passed")
 
 
+def analyze(panel, key, state, q, pool):
+    """Compare the same paths at every depth. Score every complete node."""
+    n = len(state["raw",0])
+    samples = paths(key,n)
+    count = len(samples[0])
+    precalc = {}
+    for (arm,depth),v in state.items():
+        width = 2**depth
+        full = v[:8*count//width].astype(np.float64)
+        slots = 2 if arm.startswith("D") else 1
+        s = scores(q,full,slots)
+        pair = float((full[::2]*full[1::2]).sum(1).mean()) if slots==2 else None
+        values = []
+        for draw,leaf in enumerate(samples):
+            stamp = f"{panel}_{arm}_{depth}_{draw}"
+            if depth==3 and draw:
+                # Both samples reduce to precisely the same ancestors at depth three.
+                require(np.array_equal(leaf//width,samples[0]//width),"top identities")
+                pool[stamp] = pool[stamp[:-1]+"0"]
+                values.append(values[0])
+                continue
+            x = full[leaf//width]
+            z = centered(x)
+            values.append(spectrum(z@z.T,count))
+            pool[stamp] += z.T@z
+            if draw==0:
+                precalc[arm,depth] = x,z,s
+        x,z,s = precalc[arm,depth]
+        ref,center,base = precalc[REFERENCE[arm],depth]
+        yield dict(panel=panel,key=key,n=n,paths=count,queries=len(q),arm=arm,depth=depth,
+                   **values[0], second=values[1],slot=pair,cosine=aligned(x,ref),
+                   aligned=aligned(z,center),shuffled=aligned(z,np.roll(center,count//2,axis=0)),
+                   **shift(s,base))
+
+
+def aggregate(panel, records, pool):
+    rows = []
+    for a,j in LABELS:
+        group = [r for r in records if (r["arm"],r["depth"])==(a,j)]
+        ref = [r for r in records if (r["arm"],r["depth"])==(REFERENCE[a],j)]
+        total = sum(r["paths"] for r in group)
+        queries = sum(r["queries"] for r in group)
+        def avg(name,weight):
+            return float(np.average([r[name] for r in group],weights=[r[weight] for r in group]))
+        first, second = [spectrum(pool[f"{panel}_{a}_{j}_{draw}"],total) for draw in (0,1)]
+        delta = sum(r["delta_ss"] for r in group)
+        common = sum(r["shift_ss"] for r in group)
+        ratio = np.array([g["rank"]/b["rank"] for g,b in zip(group,ref)])
+        rows.append(dict(arm=a,depth=j,**first,second=second,
+                         local_rank=float(np.median([r["rank"] for r in group])),
+                         lower_rank=int((ratio<1).sum()),
+                         relative_rank=np.quantile(ratio,[.1,.5,.9]).tolist(),
+                         min_energy=min(r["energy"] for r in group),
+                         median_offset=float(np.median([r["offset"] for r in group])),
+                         **{k:avg(k,"paths") for k in ("cosine","aligned","shuffled")},
+                         slot=avg("slot","paths") if a.startswith("D") else None,
+                         **{k:avg(k,"queries") for k in ("offset","corr","winner","sd","score")},
+                         common=common/delta if delta else None,shift_ss=common,delta_ss=delta))
+    require((queries,len(group),total)==((500,500,62492) if panel==LONG else (8439,3,384)),
+            (panel,"panel coverage"))
+    return dict(queries=queries,histories=len(group),paths=total,rows=rows)
+
+
+def qualified(out,spec):
+    repo = Path(__file__).resolve().parents[3]
+    sys.path.insert(0,str(repo))
+    from research_lab.preflight import Requirement, assess
+    req, actual = load(spec),load(out/"qualification.json")
+    require(actual["spec_sha256"]==digest(spec) and req["plan_sha256"]==digest(repo/req["plan"])
+            and actual["reference"]==PIN, "changed plan, controls or weights")
+    tests = [Requirement(**v) for k in ("input","measurement","control") for v in req[k]]
+    obs = {(r["metric"],r["group"]):(r["value"],r["count"]) for r in actual["observations"]}
+    require(len(tests)==len(obs)==len(actual["observations"]) and
+            assess(req["claim"],tests,obs)["passed"],"failed gates")
+
+
+def measure(short, work, sources, out, spec):
+    qualified(out,spec)
+    bank, sizes, tails, test, models = inputs(short,work)
+    pool = defaultdict(lambda:np.zeros((768,768),dtype=np.float64))
+    panels, margins, hits = {},{},{}
+    with (out/"records.jsonl").open("x") as stream:
+        def record(panel,key,state,q):
+            for r in analyze(panel,key,state,q,pool):
+                records.append(r)
+                print(json.dumps(r,allow_nan=False,separators=(",",":")),file=stream)
+        records = []
+        with np.load(RUN/"transfer.npz") as saved:
+            for k,x,q,order,rows,gold in archives(test):
+                state = encode(x,models)
+                hits[k] = masks(state,q,order,gold,rows,saved)
+                record(TEST,k,state,q)
+                print(TEST,k,len(q),"queries, matched all masks",flush=True)
+        panels[TEST] = aggregate(TEST,records,pool)
+        save(out/"articles.json",dict(panel=panels[TEST],hits=hits))
+        records = []
+        for i,(k,x,q,order) in enumerate(histories(sources,bank,sizes),1):
+            state = encode(x,models)
+            if k in tails:
+                margins[k] = boundary(state,q,order,tails[k])
+            record(LONG,k,state,q)
+            if i%50==0:
+                stream.flush()
+                print(LONG,i,"histories,",len(margins),"singleton checks",flush=True)
+        require(margins.keys()==tails.keys(),"singleton coverage")
+        panels[LONG] = aggregate(LONG,records,pool)
+    np.savez(out/"scatter.npz",**pool)
+    save(out/"summary.json",dict(panels=panels,hits=hits,margins=margins,
+                               artifacts={f:digest(out/f) for f in ("scatter.npz","records.jsonl")}))
+    print("Matched all held-out questions and all singleton scores.")
+
+
 def main():
     if len(sys.argv)!=7 or sys.argv[1] not in ("check","measure"):
         sys.exit("usage: geometry check|measure SHORT WORK SOURCES OUT SPEC")
