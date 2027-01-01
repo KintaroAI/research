@@ -1409,8 +1409,8 @@ local and copy predictors. Charge both calls and score intact text.
 
 ## How much quality does one more level cost?
 
-**1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step. Can a learned summary later preserve more of the same successes at fixed work than normalized pooling?
+**1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) kept 354/392 original flat wins with chronological pairs and 365 with similarity pairs. The later direct comparison used shorter windows to fit one E5 input. A learned replacement for pair pooling at fixed cost remains open.
 
-## Can a full-passage vector preserve the short pair gains?
+## Does reading all four windows together justify its cost?
 
-**1 January 2027** · [F615](llm-fundamentals/00615-e5-short/README.md) Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. Keep the short windows and both pair orders. Encode the original ABCD text in a single E5 pass. Open 16 groups then eight pairs and compare with F615. Count addresses lost when choosing the top groups separately from the final ranking. The matched flat reference is now 407/470.
+**1 January 2027** · [F615](llm-fundamentals/00615-e5-short/README.md) shortened windows from 480 to 120. This raised the matched scan from 392 to 407 complete returns and the pair methods from 365 to 382 and 374 to 392. [F616](llm-fundamentals/00616-e5-direct/README.md) Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses. Check whether encoding the original text buys enough additional retained sessions to pay for the extra encoder pass. Both arms would still scan every top vector.

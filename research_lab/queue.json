@@ -2,16 +2,16 @@
   {
     "id": "memory-pairs",
     "track": "integration",
-    "title": "How much does a direct encoding of ABCD preserve?",
-    "hypothesis": "An E5 summary of the four original short windows could reduce comparisons and preserve 90% of F615 pair successes.",
-    "test": "Keep the short windows and both pair orders. Encode the original ABCD text in a single E5 pass. Open 16 groups then eight pairs and compare with F615. Measure retention of 382 time and 392 similarity successes and compare work with half the 503,731 short scan comparisons.",
-    "prerequisite": "Check F615 token boundaries, pair rankings, cache and query parity. Rebuild ABCD text without duplicating overlap or inserting unobserved context. Full opening must reproduce F615 exactly.",
-    "stop": "Stop if the pairing changes, an exhaustive check fails or marked addresses leak. Do not train a combiner in this comparison.",
-    "cost": "Frozen E5 encoding on one GPU and CPU evaluation. No training.",
+    "title": "Does direct ABCD encoding beat pooled children at equal search cost?",
+    "hypothesis": "Reading the four pieces together may preserve more useful clues than combining their two pair vectors. If retention is comparable, pooling avoids a separate encoder pass.",
+    "test": "Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses. Compare retained F615 complete returns and first source losses at each stage. Record actual reads, writes, storage and latency. Measure any gain over the 480-token scan separately.",
+    "prerequisite": "Run ./memory-eval check. Verify both frozen caches, reproduce the F616 rankings and group counts and require full opening to match F615. Preserve tail membership and inspect cases with several sessions.",
+    "stop": "Stop if pair membership, sources or cutoffs differ. Do not credit the parent representation for a gain from changed search width.",
+    "cost": "One proposed CPU comparison on the archived vectors. No training.",
     "evidence": [
+      "F616",
       "F615",
       "F614",
-      "F613",
       "F612"
     ]
   },
@@ -41,6 +41,7 @@
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F616",
       "F615",
       "F614",
       "F613",

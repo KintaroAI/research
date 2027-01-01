@@ -275,3 +275,33 @@ Use the [short-window comparison](/home/user/data/research/llm-fundamentals/exp_
 to separate the effect of splitting from the effect of selecting pairs.
 The two widths use identical plugin names. Record the cache hashes
 with the input digest to distinguish them.
+
+### Run three levels with direct ABCD summaries
+
+[F616](llm-fundamentals/00616-e5-direct/README.md) reuses the short
+windows and the exact F615 pairs. The third level encodes each group
+of up to four original windows together in one frozen E5 call. The
+two caches are linked by their file hashes. From the root, run a small
+comparison with verified local copies or these archive paths.
+
+```bash
+base="$HOME/data/research/llm-fundamentals"
+export E5_CACHE="$base/exp_00615/vectors"
+export ABCD_CACHE="$base/exp_00616/vectors"
+export OPENBLAS_NUM_THREADS=1
+tools=llm-fundamentals/dev/e5_memory
+llm-fundamentals/dev/venv/bin/python -B ./memory-eval run bridges --sizes 16,256,4096 \
+  --system "$tools/pair_time.py" --system "$tools/quad_time.py" \
+  --system "$tools/pair_group.py" --system "$tools/quad_group.py"
+```
+
+At 64 or fewer visible windows both orders must exactly reproduce
+their own two-level rankings. At 4,096 windows expect 1,024 top
+comparisons plus 32 pair and 16 window comparisons. Count every
+occurrence even when its vector is memoized. The top scan still
+costs linear work. For fresh data, build both caches first.
+The [Makefile](llm-fundamentals/00616-e5-direct/Makefile) includes a
+replay that saves distinct source addresses in `visited.jsonl` after
+each selection. In the [comparison](/home/user/data/research/llm-fundamentals/exp_00616/001_direct/index.html)
+look at retained wins, first missing source, work and construction time.
+The same address can survive via a different window.

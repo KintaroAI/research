@@ -2414,3 +2414,7 @@ retrieval failures from limits of the reader.
 ## Fit four windows within E5 before testing direct passage summaries
 
 **1 January 2027** · [F615](llm-fundamentals/00615-e5-short/README.md) Reduce each window to 120 WordPieces and overlap to eight. Keep exact source IDs. Four adjacent windows now cover 456 tokens. Remeasure both the scan and the pair baseline first because the window change affects access and cost. Use the same frozen E5 throughout.
+
+## Separate the top-level representation from the search budget
+
+**1 January 2027** · [F616](llm-fundamentals/00616-e5-direct/README.md) Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. Use the verified F615 pairs and F616 group membership for a matched pooling control before attributing these results to direct encoding. Include the original scan when judging practical value.

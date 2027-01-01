@@ -17,6 +17,12 @@ If asked only to explain existing results, use the reference directly.
   Use [F614](../../../llm-fundamentals/00614-e5-pairs/README.md) for one summary
   per disjoint pair. Freeze pair membership before adding an upper level.
   Check how many groups have only one child.
+  For short windows use [F615](../../../llm-fundamentals/00615-e5-short/README.md).
+  For direct four-window encodings follow [F616 setup](../../../MEMORY_EVAL.md#run-three-levels-with-direct-abcd-summaries).
+  Record both cache hashes. Compare to the matched short pairs, confirm
+  full opening preserves rankings and count the first stage where each
+  required address disappears. Distinguish a surviving source from a
+  surviving window.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

@@ -3780,13 +3780,17 @@
       "window length",
       "short E5",
       "passage size",
-      "chunk size"
+      "chunk size",
+      "ABCD",
+      "three-level retrieval",
+      "four-window summary",
+      "direct passage encoding"
     ],
     "inputs": "One ordered stream of passages and revised facts. Ask at a visible cutoff with a returning fragment. Vary a known label, source name and fact schedule separately.",
     "outputs": "Shortlists, scores, exact source and version numbers, a message for a reader or a clarification. Keep a single cutoff across lookups while new observations arrive. Separate a wrong address from an unsupported answer and charge writing, ranking and reading. Use ./memory-eval check and compare any evidence, complete support and exact answers separately.",
-    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. F604 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. F605 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. F606 Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. F607 On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. F608 The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. F609 Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. F610 With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. F611 The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. Recency kept all on 47 and random on 46. F612 Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. F613 The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. F614 One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. F615 Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs.",
-    "limits": "Supplying an activity label or an exact key can do most of the work. Bounded search can miss an old source entirely. Save the actual notes. A change of batch can change the text even with the same weights. A prepared message or correct citation does not verify a draft.",
-    "next": "Keep the short windows and both pair orders. Encode the original ABCD text in a single E5 pass. Open 16 groups then eight pairs and compare with F615.",
+    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. F604 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. F605 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. F606 Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. F607 On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. F608 The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. F609 Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. F610 With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. F611 The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. Recency kept all on 47 and random on 46. F612 Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. F613 The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. F614 One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. F615 Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. F616 Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons.",
+    "limits": "Supplying an activity label or an exact key can do most of the work. Bounded search can miss an old source entirely. Save the actual notes. A change of batch can change the text even with the same weights. A prepared message or correct citation does not verify a draft. A full scan of four-window summaries still scales linearly. F616 requires the F615 short-window cache plus matching direct vectors.",
+    "next": "Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses.",
     "related": {
       "combining-two-memories-in-a-frozen-reader": "Preserve both sides of a handover.",
       "searching-a-tree-of-past-tokens": "Check what remains bounded as the archive grows. Compare spaced occurrence numbers and word pairs before opening the best note."
@@ -3804,9 +3808,16 @@
       "F612": "Supported exact copies fell from 24 to 20 of 24. Only 5/405 four-hop sets were complete. Access and scoring both changed.",
       "F613": "Time kept 332. Both trees missed 90% retention and were slower on LongMemEval. Rebuilding each snapshot is expensive.",
       "F614": "Both used 56.1% of flat comparisons. The original bottom groups were 94.9% singletons. At four required sources, time kept 2 and similarity 4 of 7 flat wins.",
-      "F615": "The paired methods used 3.47 times the original comparisons. Similarity fell from 633 to 623 on MuSiQue. More short windows can compete for the same return slots."
+      "F615": "The paired methods used 3.47 times the original comparisons. Similarity fell from 633 to 623 on MuSiQue. More short windows can compete for the same return slots.",
+      "F616": "The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. On 14/15 lost similarity wins, at least one required session lost its best previously selected window at the top while another window from the same session survived."
     },
     "code": [
+      "llm-fundamentals/00616-e5-direct/windows.py:trace",
+      "llm-fundamentals/dev/e5_memory/quads.py:pack",
+      "llm-fundamentals/dev/e5_memory/quads.py:Quads",
+      "llm-fundamentals/dev/e5_memory/quad_encode.py:collect",
+      "llm-fundamentals/dev/e5_memory/quad_check.py:fourth_only",
+      "llm-fundamentals/dev/e5_memory/verify_quads.py:rank",
       "llm-fundamentals/dev/e5_memory/short_encode.py:split",
       "llm-fundamentals/dev/e5_memory/short_encode.py:run",
       "llm-fundamentals/dev/e5_memory/short_check.py:check_inputs",

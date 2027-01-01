@@ -666,8 +666,12 @@ The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparison
 
 ## [F614](llm-fundamentals/00614-e5-pairs/README.md) · Measure the cost of each summary level
 
-One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. The top eight similarity pairs contained at least one window of every required source on 380 of those 392. The ranker retained 365. Separate source access from final selection. [Inspect coverage](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html). Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step.
+One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. The top eight similarity pairs contained at least one window of every required source on 380 of those 392. The ranker retained 365. Separate source access from final selection. [Inspect coverage](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html). Four 480-token windows exceed the encoder limit. The next comparison remeasured pairs after shortening the windows.
 
 ## [F615](llm-fundamentals/00615-e5-short/README.md) · Shrink the windows first
 
-Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. The scan also improved, from 392 to 407. [Explore the matched results](/home/user/data/research/llm-fundamentals/exp_00615/001_short/index.html). Keep the short windows and both pair orders. Encode the original ABCD text in a single E5 pass. Open 16 groups then eight pairs and compare with F615.
+Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. The scan also improved, from 392 to 407. [Explore the matched results](/home/user/data/research/llm-fundamentals/exp_00615/001_short/index.html).
+
+## [F616](llm-fundamentals/00616-e5-direct/README.md) · Read the original text for the next summary
+
+Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. Time went from 382 to 381 complete returns and similarity from 392 to 390. Each gained 13 new successes. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. [Inspect losses by stage](/home/user/data/research/llm-fundamentals/exp_00616/001_direct/index.html). Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses.

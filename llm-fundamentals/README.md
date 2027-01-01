@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 616 experiments listed. [F00615](00615-e5-short/README.md) · [Run the suite](../MEMORY_EVAL.md). Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs.
+**State (2027-01-01)** · 617 experiments listed. [F00616](00616-e5-direct/README.md) · [Run the suite](../MEMORY_EVAL.md). Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -790,7 +790,7 @@ pip install torch numpy
 | [00613-e5-tree](./00613-e5-tree/) | Verified | The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Time kept 332. Both trees missed 90% retention and were slower on LongMemEval. Rebuilding each snapshot is expensive. |
 | [00614-e5-pairs](./00614-e5-pairs/) | Verified | One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Both used 56.1% of flat comparisons. The original bottom groups were 94.9% singletons. At four required sources, time kept 2 and similarity 4 of 7 flat wins. |
 | [00615-e5-short](./00615-e5-short/) | Verified | Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. The paired methods used 3.47 times the original comparisons. Similarity fell from 633 to 623 on MuSiQue. More short windows can compete for the same return slots. |
-| [00616-e5-direct](./00616-e5-direct/) | Running | Directly encode the ABCD text above fixed F615 pair summaries. |
+| [00616-e5-direct](./00616-e5-direct/) | Verified | Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
