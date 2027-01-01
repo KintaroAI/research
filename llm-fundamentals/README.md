@@ -779,6 +779,7 @@ pip install torch numpy
 | [00602-memory-transfer-roles](./00602-memory-transfer-roles/) | Preserve who gave what to whom | Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. |
 | [00603-memory-transfer-history](./00603-memory-transfer-history/) | Return after two handovers | Frozen Qwen, seed 603, 64 paired histories per verb family. Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. |
 | [00604-memory-reader-choices](./00604-memory-reader-choices/) | Which record should I open? | Frozen Qwen, menu seed 604, 64 matched situations. Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. |
+| [00605-memory-role-display](./00605-memory-role-display/) | Does labeling the two sides of a handover help? | Planned · Can explicit time labels restore the missing roles when the right records are supplied? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

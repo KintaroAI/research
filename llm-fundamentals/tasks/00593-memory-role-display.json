@@ -1,0 +1,101 @@
+{
+  "id": "memory-role-display",
+  "plan": "llm-fundamentals/tasks/00593-memory-role-display.md",
+  "plan_sha256": "26eb4eb44b4732dfbb63f7a2c6e63d546d175288d8887fd6fec8e9335716ee2c",
+  "setup": "F604 evidence and untouched answer instruction. Same Qwen, disjoint open pilot then 64 matched situations.",
+  "claim": "Can explicit time labels restore the missing roles when the right records are supplied?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prompts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 1536,
+      "reason": "Require exact prompts check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "initial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact initial check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "middle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact middle check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "current",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact current check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "city",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact city check on pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "flip",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Require exact flip check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "missing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact missing check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "conflict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact conflict check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "original",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require exact original check on pilot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require exact damaged check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "fields",
+      "op": "==",
+      "limit": 0,
+      "min_count": 640,
+      "reason": "Require exact fields check on pilot."
+    }
+  ]
+}
