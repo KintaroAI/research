@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+For a multi-step recall, fix one cutoff before searching. Change a relevant fact while the request is outstanding. The first lookup should use the old version and a second request should see the new one. [Release checks](llm-fundamentals/dev/continuous_checks/README.md) verified this for all 16 previously accepted names in the [F610] notebook. This checks version selection. A wrong story can still produce a consistent answer.
+
 Use `./memory --demo --console` and inspect `timeline`. Save a snapshot before changing the writer. For the same weights and device, keeping the same groups of 32 reproduced both note views on 16,640 passages after a restart. Different groupings changed 5,595 entries. See [F610] and the [guide](CONTINUOUS_MEMORY.md).
 
 [F610] With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. Reopening four originals kept 339/345 of the full-list wins at 60.69% of ranking inputs. With the same per-question ceiling, reading in lexical order solved 327. The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries.
