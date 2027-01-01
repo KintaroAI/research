@@ -63,6 +63,19 @@ class NoLiMaTests(unittest.TestCase):
         bins = {(case.queries[0].support[0] - 1) * 16 // len(case.records) for case in cases}
         self.assertEqual(len(bins), 1)
 
+    def test_fixed_isolated_targets(self):
+        original = self.cases(self.row)
+        cases = list(load(self.root, fixed=True))
+        self.assertEqual(len(cases), len(original))
+        for case, old in zip(cases, original):
+            self.assertEqual(case.queries[0].text, old.queries[0].text)
+            self.assertEqual(case.queries[0].answers, old.queries[0].answers)
+            i, = case.queries[0].support
+            self.assertEqual(case.records[i-1], "Mira played the cello.")
+        for a, b in zip(cases[::2], cases[1::2]):
+            self.assertEqual(a.records, b.records[:16])
+            self.assertEqual(a.queries[0].support, b.queries[0].support)
+
     def test_arguments_used_only_by_the_questions(self):
         row = dict(self.row, needle="{CHAR} led the string section.",
                    questions={"onehop": "Who used {1}?"},

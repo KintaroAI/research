@@ -56,3 +56,18 @@ also counted overlap on public data. Record whether every required source has
 an indexable word in the question, using the notebook's actual chunk and term
 limits. This is an explanatory diagnostic, computed only after prediction.
 No changes to the retrieval system or primary score.
+
+## Post-audit control for NoLiMa
+
+Do not interpret the difference between sizes in the first panel. Inspection
+found that unrelated host words could retrieve the required line. Preserve
+that result. Before recommending a length test add `nolima-fixed`. Keep each
+inserted sentence in a single record with no other text. Freeze the entire
+16-record prefix in the corresponding 256-record case and preserve all
+questions and answer names. Verify those equalities, then rerun just this
+panel with identical methods, seed and depth. A missing lexical link should
+prevent the notebook finding these isolated records at either size. Any
+lexical recovery of a record without indexed overlap fails the check.
+This control was added after seeing the data. A length claim would still
+need a reader and retriever that succeed at short range and a control for
+a unique-looking inserted record.

@@ -92,7 +92,7 @@ research machine the verified copies are already in the directory below.
 ```bash
 src="$HOME/data/research/memory-eval/sources"
 ./memory-eval check --sources "$src"
-./memory-eval run nolima --data "$src/nolima" --limit 2
+./memory-eval run nolima-fixed --data "$src/nolima" --limit 2
 ./memory-eval run public --data "$src" --system notebook --system recent
 ```
 
@@ -101,6 +101,11 @@ and gold, dropped-source and refusal controls. The final command checks the
 hashes and runs all four public adaptations. It takes several minutes. Use a
 named adapter for a small rehearsal. `--limit` requests exactly the first N
 histories across the selected input. These need not cover every subgroup.
+For NoLiMa length checks use `nolima-fixed`. It isolates the evidence in its
+own record and preserves the exact short prefix. The `public` command retains
+the original `nolima` host-line test for reproducibility. In F611 unrelated host
+words explained all ten short hits. Do not interpret that drop as forgetting.
+
 Individual loaders accept other files in the same format. Identify such runs
 by their actual input digest. Do not substitute another release in a reference run.
 

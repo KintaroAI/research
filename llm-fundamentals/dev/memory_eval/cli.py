@@ -21,7 +21,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PUBLIC = {
     "public": "pinned directory of all four datasets (see MEMORY_EVAL.md)",
-    "nolima": "main needle directory, two sizes",
+    "nolima-fixed": "NoLiMa directory, stand-alone target and identical prefix",
+    "nolima": "main needle directory, host-line diagnostic only",
     "longmemeval": "cleaned S session array",
     "musique": "MuSiQue-Ans v1.0 dev JSONL",
     "locomoplus": "locomo_plus.json with sibling locomo10.json",
@@ -54,10 +55,12 @@ def cases(args):
                 raise ValueError("public runs all four datasets, use a named dataset for --limit")
             yield from public.cases(args.data.expanduser())
             return
-        loader = importlib.import_module("." + ("schema" if dataset == "jsonl" else dataset), __package__)
+        module = {"jsonl": "schema", "nolima-fixed": "nolima"}.get(dataset, dataset)
+        loader = importlib.import_module("." + module, __package__)
         source = dataset + ("-import" if dataset == "mqar" else "")
-        for case in loader.load(args.data.expanduser()):
-            scale = len(case.records) if dataset in {"nolima", "jsonl", "mqar"} else "mixed"
+        options = {"fixed": True} if dataset == "nolima-fixed" else {}
+        for case in loader.load(args.data.expanduser(), **options):
+            scale = len(case.records) if module in {"nolima", "schema", "mqar"} else "mixed"
             yield source, scale, case
     else:
         sizes = numbers(args.sizes or "16,256", 16)

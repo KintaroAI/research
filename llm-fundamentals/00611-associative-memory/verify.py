@@ -77,6 +77,8 @@ def audit_query(row, rng, copy):
             require(set(absent).isdisjoint(ranked), f"{where} lexical retrieval without a shared term")
     else:
         require(absent is None, f"{where} unscored overlap")
+    if row["dataset"] == "nolima-fixed":
+        require(absent == need and need[0] <= 16, f"{where} isolated sentence")
     if label.endswith("-hop"):
         require(len(need) == int(label[0]), f"{where} hop count")
     if row["dataset"] == "locomoplus":
@@ -200,6 +202,8 @@ def verify(root):
     copied = audit(root / "copy", {("mqar", n): LOCAL["mqar"] for n in SIZES}, {"notebook", "empty"}, True)
     require(original == copied, "copy reader changed MQAR cutoffs, support or notebook rankings")
     audit(root / "public", PUBLIC, SYSTEMS)
+    fixed = {("nolima-fixed", n): PUBLIC["nolima", n] for n in (16, 256)}
+    audit(root / "fixed", fixed, SYSTEMS)
 
 
 if __name__ == "__main__":

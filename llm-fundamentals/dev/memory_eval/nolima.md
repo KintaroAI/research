@@ -43,3 +43,22 @@ This is a retrieval diagnostic. The [official evaluation](https://github.com/ado
 uses token budgets, a placement sweep, model prompts and its own scoring.
 Report suite results separately. The repeated background and small set of names
 allow shortcuts. Check short-context answers before interpreting long-context failures.
+
+## Hold the actual record fixed
+
+**Use this control for comparisons across archive lengths.** In F611 all ten
+original short hits shared an unrelated host word with the query. The longer
+sample changed the host. That drop cannot demonstrate forgetting.
+
+```bash
+./memory-eval run nolima-fixed --data "$HOME/data/research/memory-eval/sources/nolima" \
+  --system notebook --system recent --system random
+```
+
+The extra control replaces one of the first 16 lines with the inserted
+sentence alone. The 256-record case starts with the identical 16 records.
+The same names, sentence and questions recur in both. Positions are early
+by construction. Sentence style and length can identify an outlier.
+Check short-range success and guard against always returning early or
+unusual lines. The pinned `public` workload keeps the original host-line
+protocol for reproducibility. Never pool the two panels.

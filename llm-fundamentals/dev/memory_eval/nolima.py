@@ -25,7 +25,7 @@ def _render(template: str, args: list[str]) -> str:
     return template.strip()
 
 
-def load(path: Path) -> Iterator[Case]:
+def load(path: Path, *, fixed=False) -> Iterator[Case]:
     """Yield a fresh history per question and size. See nolima.md for the protocol."""
     rows = json.loads((path / "needlesets/needle_set.json").read_text(encoding="utf-8"))
     if not isinstance(rows, list) or not rows:
@@ -66,7 +66,13 @@ def load(path: Path) -> Iterator[Case]:
                     raise ValueError(f"Answer in NoLiMa question at {template_id}/{test_id}")
                 for size in SIZES:
                     records = lines[:size]
-                    index = int(depth * size)
-                    records[index] += " " + sentence
+                    if fixed:
+                        # The small archive must be an exact prefix of the long one.
+                        index = int(depth * SIZES[0])
+                        records[index] = sentence
+                    else:
+                        index = int(depth * size)
+                        records[index] += " " + sentence
                     query = Query(prompt, size, (index + 1,), (name,), hop)
-                    yield Case(f"nolima-{template_id}-{test_id}-{hop}-{size}", tuple(records), (query,))
+                    panel = "nolima-fixed" if fixed else "nolima"
+                    yield Case(f"{panel}-{template_id}-{test_id}-{hop}-{size}", tuple(records), (query,))
