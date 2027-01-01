@@ -381,6 +381,25 @@ STREAM
   This option cannot be combined with an explicit writer or a note
   readout. After catch-up the same request may rank differently.
 
+### Reproduce a writing schedule
+
+If you expect to regenerate summaries from the original stream,
+use `summarize --whole-batches` consistently on a fresh notebook.
+This fixes the grouping to passages 1–32, then 33–64 and so on.
+Fact updates do not take up any of the 32 places. For example, with
+55 pending passages `summarize --whole-batches --limit 45` writes 32
+and leaves 23 waiting. A limit below 32 writes nothing. The response
+names the batch size and the outstanding work.
+
+Keep using the same option on later calls. Ordinary `summarize` can
+finish a partial group, which changes the batching and may prevent
+a subsequent grouped append. The command refuses to extend a partial
+group in this mode. It cannot detect previous changes to groups that
+already ended at a multiple of 32. No note is replaced. While waiting
+for a full group, use `--pending source` or ordinary text search.
+Choose snapshots for exact preservation, including after a change
+to the software or device.
+
 ## Try a transfer on the CPU
 
 This separate handover example requires the repository checkout.

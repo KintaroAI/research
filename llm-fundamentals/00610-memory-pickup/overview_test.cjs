@@ -10,6 +10,21 @@ const site=path.resolve(process.argv[2])
   p.on('pageerror',e=>issues.push(e.message))
   const start=pathToFileURL(path.join(site,'index.html')).href
   await p.goto(start)
+  const rows=await p.evaluate(()=>JSON.parse(document.getElementById('data').textContent).replay)
+  assert.equal(rows.cases.length,8)
+  for(const [i,item] of rows.cases.entries()){
+    await p.locator('#cases button').nth(i).click()
+    assert.ok((await p.locator('#expected').textContent()).includes('#'+item.truth))
+    assert.equal(await p.locator('#exampleLink').getAttribute('href'),'pickup.html#'+item.i+'/hint/early/'+item.base+'/0/hint')
+    for(const [j,key] of [...new Set([item.truth,...item.choices.map(c=>c.id)])].entries()){
+      await p.locator('#whichNote button').nth(j).click()
+      for(const [k,card] of (await p.locator('#examples article').all()).entries()){
+        assert.equal(await card.locator('p').last().textContent(),rows.notes[key][k])
+        assert.ok((await card.locator('strong').textContent()).includes('#'+item.choices[k].id))
+      }
+    }
+  }
+  await p.locator('#cases button').first().click()
   for(const w of [1366,1090,820,768,550,390,320]){
     await p.setViewportSize({width:w,height:900})
     await p.click('#global')

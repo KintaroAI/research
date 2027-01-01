@@ -303,3 +303,34 @@ class ClockTests(unittest.TestCase):
                     self.assertEqual(sql,"SELECT stamp FROM events ORDER BY stamp DESC LIMIT 1")
                     codes = [r[1] for r in db.db.execute("EXPLAIN "+sql)]
                     self.assertIn("Last",codes)
+
+    def test_whole_batches_are_independent_of_clock_and_budget(self):
+        with Library(self.path) as db:
+            book = Notebook(db)
+            with db.batch():
+                for i in range(1,32):
+                    db.append("Passage "+str(i))
+            book.record("Lily","city","Dallas")
+            with db.batch():
+                for i in range(32,97):
+                    db.append("Passage "+str(i))
+            calls = []
+            def generate(texts,ignored):
+                calls.append(texts)
+                return writer(texts,ignored)
+            def schedule(at,cap=None):
+                r = book.summarize("fixed",generate,at=at,limit=cap,whole_batches=True)
+                return (r["added_notes"],r["through"],r["remaining"])
+            self.assertEqual(schedule(31),(0,0,31))
+            self.assertEqual(schedule(32),(32,32,0))
+            self.assertEqual(schedule(33),(0,32,0))
+            self.assertEqual(schedule(97,31),(0,32,64))
+            self.assertEqual(schedule(98,55),(32,65,33))
+            self.assertEqual(schedule(25),(0,25,0))
+            self.assertEqual(schedule(98),(32,97,1))
+            self.assertEqual(book.status()["writers"][0]["remaining"],1)
+            self.assertEqual(calls,[[db.read(i+j)["body"] for j in range(32)] for i in (1,33,65)])
+            book.summarize("unmatched",writer,limit=3)
+            with self.assertRaisesRegex(ValueError,"partial batch"):
+                book.summarize("unmatched",generate,whole_batches=True)
+            self.assertEqual(len(calls),3)

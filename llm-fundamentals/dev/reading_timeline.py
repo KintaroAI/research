@@ -195,9 +195,10 @@ class Notebook:
         return dict(at=limit,passage_count=n,fact_count=limit-n,writers=writers,
                     paired=None if pair_head is None else min(pair_head,n))
 
-    def summarize(self, writer, generate, *, at=None, batch=32, limit=None):
+    def summarize(self, writer, generate, *, at=None, batch=32, limit=None, whole_batches=False):
         at = self.cutoff(at)
-        out = summarize(self.store,writer,generate,at=self._passages(at),batch=batch,limit=limit)
+        out = summarize(self.store,writer,generate,at=self._passages(at),batch=batch,limit=limit,
+                        whole_batches=whole_batches)
         if "through" in out:
             out["through"] = self._time(out["through"])
         return dict(out,at=at)

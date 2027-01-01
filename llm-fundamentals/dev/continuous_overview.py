@@ -103,6 +103,51 @@ def writezip(output, files, folder):
             z.writestr(info,(folder/rel).read_bytes())
 
 
+def replay_examples(root):
+    """Pair the two live notebooks at their shared cutoff, including misses."""
+    def read(name):
+        with (root/(name+".jsonl")).open() as f:
+            for line in f:
+                yield json.loads(line)
+    checks = json.loads((root/"restore/checked.json").read_text())
+    ids = [r["i"] for r in checks["changes"]]
+    assert len(ids)==checks["counts"]["changed_decision"]==8
+    qs = {q["i"]:q for q in read("queries") if q["i"] in ids}
+    sides = [{r["i"]:r["output"] for r in read(file)
+              if r["stage"]=="early" and r["i"] in ids} for file in ("live/live","restore/saved/live")]
+    sources = {sides[k][i]["passages"][0]["stamp"] for k in (0,1) for i in ids}
+    sources.update(q["stamp"]+16 for q in qs.values())
+    index = {i+16:item["masked"] for i,item in enumerate(read("index"),1) if i+16 in sources}
+    keep = set(index.values())
+    notes = {i:r["text"] for i,r in enumerate(read("notes")) if i in keep}
+    changed = {r["passage"]+16:r for r in read("writer/changed") if r["passage"]+16 in sources}
+    pairs = {}
+    for stamp in sources:
+        original = notes[index[stamp]]
+        edited = original
+        if stamp in changed:
+            assert changed[stamp]["reference"][1]==original
+            edited = changed[stamp]["live"][1]
+        pairs[stamp] = [original,edited]
+
+    def decision(y):
+        assert y["at"]==16400
+        stamp = y["passages"][0]["stamp"]
+        ranking = {z["stamp"]:pos for pos,z in enumerate(y["ranking"],1)}
+        assert ranking[stamp]<=4
+        return dict(id=stamp,answer=y["answer"],fact=y["follow"]["fact"],rank=ranking)
+    cases = []
+    for row in checks["changes"]:
+        i = row["i"]
+        q = qs[i]
+        choices = [decision(side[i]) for side in sides]
+        assert choices[0]["id"]==row["exported"] and choices[1]["id"]==row["incremental"]
+        assert q["stamp"]+16==row["truth"]
+        cases.append(dict(i=i,cue=q["cue"],base=q["base"],truth=row["truth"],choices=choices,
+                          name=q["pair"][q["base"]],count=row["changed_inputs"]))
+    return dict(cases=cases,notes=pairs,counts=checks["counts"])
+
+
 def overview(out, dest):
     dest.mkdir(parents=True,exist_ok=True)
     pages = [k+".html" for k in VIEW.values()]
@@ -113,7 +158,7 @@ def overview(out, dest):
     audit = json.loads((out/"run/diagnostics-v2.json").read_text())
     assert scores["groups"]["final/hint"]["n"]==384
     data = dict(ranks=scores["ranking"],groups=scores["groups"],direct=scores["direct"],
-                writing=audit["writing"],base=audit["base"])
+                writing=audit["writing"],base=audit["base"],replay=replay_examples(out/"run"))
     template = Path(__file__).with_suffix(".html").read_text()
     page = template.replace("%%DATA%%",json.dumps(data,separators=(",",":")).replace("<",r"\u003c"))
     (dest/"index.html").write_text(page)

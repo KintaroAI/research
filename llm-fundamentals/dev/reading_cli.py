@@ -46,6 +46,7 @@ def actions(p,*,nested=False):
     query.add_argument("cue")
     recent=child.add_parser("recent",help="show the latest passages")
     write=child.add_parser("summarize",help="save missing short notes with the frozen model")
+    write.add_argument("--whole-batches",action="store_true",help="defer incomplete groups of 32 passages")
     write.add_argument("--limit",type=int,metavar="N",help="process at most N pending passages, oldest first")
     recall=child.add_parser("resume",help="select one passage for a returning fragment")
     recall.add_argument("cue",help="observed next fragment, not the answer")
@@ -115,7 +116,8 @@ def run(store,args,assistant=None):
         if args.action=="summarize":
             if args.limit is not None and args.limit < 1:
                 raise ValueError("--limit must be at least one passage")
-            return db.summarize(assistant.writer,assistant.generate,at=args.at,limit=args.limit)
+            return db.summarize(assistant.writer,assistant.generate,at=args.at,limit=args.limit,
+                                whole_batches=args.whole_batches)
         options=dict(at=args.at,label=args.label,k=args.k,mode=args.mode,writer=args.writer,
                      rank=args.rank,read=args.read,score=assistant.score,names=args.names,
                      choose=assistant.choose,follow=args.follow,reopen=args.reopen,min_gap=args.min_gap,
@@ -183,6 +185,8 @@ def render(result):
         print("New notes",result["added_notes"],"· through",result.get("through",result["at"]))
         if "remaining" in result:
             print("Pending in this cutoff",result["remaining"])
+        if result.get("batch_size") and result["remaining"] and not result["added_notes"]:
+            print("Waiting for a complete group of",result["batch_size"],"and a sufficient limit.")
         print("Writer",result["writer"])
     else:
         print("Through observation",result["at"])

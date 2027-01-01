@@ -86,7 +86,7 @@ def writer_heads(db: Library,at):
             yield after,row[0]
 
 
-def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limit=None):
+def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limit=None,whole_batches=False):
     """Generate on observations alone, outside write transactions.
 
     Each transaction appends a complete batch. A concurrent writer using
@@ -103,6 +103,12 @@ def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limi
     row=db.db.execute("SELECT stamp FROM notes WHERE writer=? ORDER BY stamp DESC LIMIT 1",(writer,)).fetchone()
     start=min(row[0] if row else 0,at)
     stop=at if limit is None else min(at,start+limit)
+    if whole_batches:
+        # Keep the same prompt grouping regardless of the visible clock
+        # and budget. Never fill an older group using future observations.
+        if start<at and start%batch:
+            raise ValueError("existing notes end in a partial batch, use ordinary summarize")
+        stop -= (stop-start)%batch
     for offset in range(start+1,stop+1,batch):
         ids=range(offset,min(offset+batch,stop+1))
         records=[db.read(i,at) for i in ids]
@@ -114,7 +120,9 @@ def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limi
                 db.db.execute("INSERT INTO notes VALUES(?,?,?,?,?)",
                     (writer,item["stamp"],digest_text(item["body"]),note,masked))
     result=dict(writer=writer,at=at,added_notes=stop-start)
-    if limit is not None:
+    if whole_batches:
+        result["batch_size"]=batch
+    if limit is not None or whole_batches:
         result.update(through=stop,remaining=at-stop)
     return result
 

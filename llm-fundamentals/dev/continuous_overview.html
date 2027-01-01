@@ -30,7 +30,7 @@ section{margin-top:34px}.card,.cost{border:1px solid var(--line);border-radius:1
 .cost{margin-top:18px}.gap{margin-top:15px}
 input[type=range]{width:100%;accent-color:var(--green)}.period button{border:1px solid #729287;color:var(--ink);background:var(--paper);border-radius:6px;padding:6px 9px;font-size:.9rem;cursor:pointer}
 code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{padding:14px;overflow-wrap:anywhere;white-space:pre-wrap}
-#results{font-size:1.15rem;font-weight:650;margin-top:12px}#scope{font-size:.92rem}#units{font-size:1.25rem;font-weight:700}
+#cases button{font-size:.9rem;padding:6px 10px}#examples h3{margin-bottom:12px}#examples strong{font-size:1.12rem}#regenerate summary{cursor:pointer;color:var(--green)}#results{font-size:1.15rem;font-weight:650;margin-top:12px}#scope{font-size:.92rem}#units{font-size:1.25rem;font-weight:700}
 @media(max-width:810px){.hero,.two{grid-template-columns:1fr}.two{gap:14px}main{padding:16px}.card,.cost,.dark,.light{padding:18px}.group button{padding:8px 10px}.case{gap:9px}header{margin:20px 0}}
 @media(max-width:490px){body{font-size:15px}main{padding:11px}.cost,.card,.dark,.light{padding:14px}.group{font-size:.86rem}.case{display:block}.case .id{display:block;margin-bottom:4px}}
 </style></head>
@@ -71,6 +71,17 @@ code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{p
 <p class="note line">This is a projection. One unit per input or generated token, including end markers. Rust shows writing, green shows ranking with notes and blue shows ranking originals. No new passages, same request mix, no answer calls or index costs. Token counts cannot predict elapsed time on their own.</p>
 </article>
 </section>
+<section id="regenerate">
+<h2>What changes if we regenerate the notes?</h2>
+<p>We kept the same 16,384 passages and calendar, then generated notes in smaller groups. The reader changed its source eight times. Four correct lookups were lost and one gained. Restoring the saved notes reproduced every decision.</p>
+<div id="cases" class="group gap" aria-label="Changed story"></div>
+<p class="note" id="expected"></p>
+<details class="gap"><summary>Read the returning fragment</summary><p id="excerpt"></p></details>
+<div class="group gap" id="whichNote" aria-label="Which note to inspect"></div>
+<div class="two gap" id="examples"></div>
+<p class="note" id="interpret"></p>
+<p class="note">Alex masks eligible names during ranking. Other candidates and numerical scores can change too. A single wording change is not necessarily the cause. <a id="exampleLink">Open the saved story</a></p>
+</section>
 <section id="studies"><h2>Eight studies, two tasks</h2>
 <div class="two">
 <article class="card"><h3>Follow a chain of evidence</h3>
@@ -102,6 +113,38 @@ function bar(parent,label,value,w,max,first=0,alt=false){
  if(first){const extra=element("b");extra.style.width=(100*first/max)+"%";t.append(extra)}
  parent.append(t);
 }
+function compare(i,view=0){
+ const all=data.replay.cases,x=all[i], names=["Original export","Incremental writer"];
+ function buttons(parent,values,active,select){
+  $(parent).replaceChildren();
+  values.forEach(([key,text])=>{
+   const button=element("button",text);
+   button.setAttribute("aria-pressed",String(active===key));
+   button.onclick=()=>{select(key);$(parent).querySelector('[aria-pressed="true"]').focus({preventScroll:true})};
+   $(parent).append(button)
+  });
+ }
+ buttons("cases",all.map((v,j)=>[j,"Story "+v.i]),i,j=>compare(j));
+ $("expected").textContent="Expected #"+x.truth+" · "+x.name+". The two runs had "+x.count+" different notes on the same 16 passages.";
+ $("excerpt").textContent=x.cue;
+ $("exampleLink").href="pickup.html#"+x.i+"/hint/early/"+x.base+"/0/hint";
+ const choices=[[x.truth,"True passage"],[x.choices[0].id,"Export’s choice"],[x.choices[1].id,"New choice"]];
+ const options=choices.filter(([id],j)=>choices.findIndex(t=>t[0]===id)===j);
+ const pick=view||x.truth;
+ buttons("whichNote",options.map(([id,t])=>[id,t+" · #"+id]),pick,k=>compare(i,k));
+ const pair=data.replay.notes[pick];
+ $("examples").replaceChildren();
+ x.choices.forEach((c,j)=>{
+  const card=element("article",null,"card");
+  const result=c.fact?c.answer+" → "+c.fact.value+" (#"+c.fact.stamp+")":"No visit accepted";
+  const right=c.id===x.truth&&c.answer===x.name;
+  card.append(element("h3",names[j]),element("strong","Chose #"+c.id+" · "+(right?"correct":"miss")),
+   element("p",result),element("p","Note #"+pick+(c.rank[pick]?" · rank "+c.rank[pick]+" of 16":" · outside shortlist"),"note line"),element("p",pair[j]));
+  $("examples").append(card)
+ });
+ $("interpret").textContent=pair[0]===pair[1]?"This particular note stayed identical. Inspect the other sources.":"Both notes describe the same passage. Only the top four were reopened.";
+}
+compare(0);
 function detail(key){
  const a=data.groups["final/"+key], actual=data.base[key],p=$("progress");
  for(const k of ["hint","global"])$(k).setAttribute("aria-pressed",String(k===key));
