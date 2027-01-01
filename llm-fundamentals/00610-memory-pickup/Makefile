@@ -54,3 +54,7 @@ overview-browser: overview
 .PHONY: writer-pilot writer-run
 writer-pilot writer-run:
 	$(PYTHON) -Bu ../dev/pickup_writer.py $(patsubst writer-%,%,$@) "$(OUT)" "$(MODEL)"
+
+.PHONY: live-diff
+live-diff:
+	$(PYTHON) -B ../dev/pickup_live_diff.py "$(OUT)/$(SPLIT)" "$(MODEL)" >"$(OUT)/$(SPLIT)/live/diff.json"
