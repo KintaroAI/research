@@ -102,8 +102,11 @@ in the prompt.
   a **known** collection. Unlike the 32-passage label filter it keeps
   zero-overlap candidates, using recency to break ties. This lets the
   model check a continuation even when none of its words match.
-  A purely lexical question with no shared terms asks for another
-  clue. Older passages outside the cap may still be available at
+  A purely lexical question with no shared terms or an exact tie
+  for first place asks for another clue, even with `-k 1`. For
+  example, if two entries match “compass” equally, try “compass
+  in the boathouse”. Browsing without a question still prefers the
+  more recent entry. Older passages outside the cap may be available at
   an earlier cutoff. Unknown labels do not trigger a global fallback.
 * `--rank note --reopen 4` scores notes against the returning words,
   rescores the best four using the stored originals, and reads one

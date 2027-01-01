@@ -161,7 +161,15 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
     if names is not None and (choose is None or not isinstance(names,(list,tuple)) or len(names)!=2
             or not all(isinstance(n,str) and n.isalpha() for n in names) or names[0]==names[1]):
         raise ValueError("name selection needs a reader and two distinct names")
-    trace=retrieve(db,cue,at=at,label=label,k=k,mode=mode)
+    # A recency tiebreak is useful for browsing. It cannot resolve a
+    # question. Even a one-item lexical request must compare the runner-up.
+    check_tie = require_clear and rank=="lexical"
+    width = 2 if check_tie and type(k) is int and k==1 else k
+    trace=retrieve(db,cue,at=at,label=label,k=width,mode=mode)
+    hits=trace["hits"]
+    tied=check_tie and len(hits)>1 and hits[0]["score"]==hits[1]["score"]
+    if width!=k:
+        trace["hits"]=hits[:k]
     at=trace["at"]
     result=dict(at=at,trace=trace,rank=rank,view=read,writer=None,
                 status="no-match",answer=None,passages=[])
@@ -217,6 +225,9 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
     else:
         if require_clear and not trace["hits"][0]["matched"]:
             result.update(status="uncertain-source",reason="no-overlap")
+            return result
+        if tied:
+            result.update(status="uncertain-source",reason="tie")
             return result
         selected=shortlist[0]
     original=db.read(selected,at)

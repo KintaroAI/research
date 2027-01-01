@@ -67,6 +67,23 @@ class ContextTests(unittest.TestCase):
         gated("journal",include=[("Iris","large")])
         self.assertEqual(self.b.clock,7)
 
+    def test_lexical_tie_only_uses_recency_when_browsing(self):
+        self.b.append("Iris found a brass compass in the boathouse.","items")
+        self.b.append("Ask for a replacement compass.","items")
+        self.b.index()
+        for options in ({},dict(mode="newest"),dict(label="items"),dict(mode="book",label="items"),
+                        dict(mode="spaced")):
+            self.assertEqual(self.b.resume("compass",**options)["passages"][0]["stamp"],8)
+            for k in [1,16]:
+                r=context(self.b,"compass","Where was it found?",draft=wrong_call,k=k,**options)
+                self.assertEqual(r["reason"],"tie")
+                self.assertEqual(r["context"]["status"],"clarify")
+                self.assertLessEqual(len(r["trace"]["hits"]),k)
+                self.assertFalse(r["passages"])
+            for cue,cutoff in [("compass",7),("boathouse compass",8)]:
+                r=context(self.b,cue,"Where was it found?",at=cutoff,**options)
+                self.assertEqual(r["context"]["sources"],[7])
+
     def test_read_from_summary_then_use_current_fact(self):
         self.b.summarize("mock",lambda texts,names:[("Iris reads.","Alex reads.") for t in texts])
         def score(texts,cue,*unused):
