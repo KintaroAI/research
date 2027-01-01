@@ -47,3 +47,54 @@ It does not introduce a new ranking policy or change the research
 targets. It cannot independently confirm any confidence threshold.
 The optional minimum gap and draft features stay off. They have
 separate software tests and a small local example.
+
+## Check the writer during actual use
+
+The export above imports precomputed notes. To check the remaining
+software path, rebuild a fresh local database using only public
+commands, in original order. Keep exactly the same observations,
+model, spelling and calendar. This is an integration check on the
+stored archive. It does not enter any study score.
+
+1. Use the pilot first. Append each observation individually through
+   a long-lived process. Interleave batches of at most 32 summaries
+   with new writes. Probe the first pending passage in each block
+   by an exact excerpt. Compare the opt-in pending fallback against
+   the identical original-only command on that list. Without opt-in,
+   missing notes must fail explicitly. Do not test accuracy on these
+   maintenance probes.
+2. Restart the process with a partial backlog, after the initial
+   window and after the updates. Verify the committed prefix after
+   restart. Revisit the same first-window request, actually follow
+   the earlier and updated visits, and repeat status, note and original
+   reads. Refuse an out-of-range observation and check that no read
+   advanced the clock. Count all writes and all versions exactly.
+3. Compare every stored source fingerprint with the original. Check
+   every indexed word, pair, timestamp and fact against the exported
+   archive in both directions. Compare natural and masked note strings
+   separately. Small decoding differences due to batch shape are
+   possible. Report them and preserve the live notes. Require exact
+   repeatability of an existing note under a no-op catch-up.
+4. If the pilot passes, replay the first 16,384 main passages, the
+   revised facts and at least one more block of 256. Reserve 25%
+   over the observed throughput, plus 10 minutes for checks. If
+   the estimate is too long, stop with the pilot. At the first main
+   window reprice the remaining blocks with the slower of the pilot
+   and measured rate. Finish the full 65,536 only if it fits before
+   13:25 UTC, ahead of the ledger deadline. Log any stop or failure.
+   The current user-facing software can retain a divergent note
+   without changing the authoritative measured archive.
+
+No new intervention arms, training, prompt selection or changes to
+the benchmark. Test the one model on GPU 0, serially. The caller
+schedules maintenance explicitly, so each command can block.
+
+Each block is 256 passages. Start with word indexing, enable the
+optional pair directory at the last 256 to exercise both deferred
+indexing and live updates while limiting SQLite page writes. Measure
+time in a local temporary directory, with the model loaded once per
+process. On the same machine drive the already compiled implementation
+without server, network or other GPU work. Compare the same first
+request across restarts at its original cutoff. No requirement that
+the model's selection agree with the correct answer. Verify the
+version of any selected key independently.

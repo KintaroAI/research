@@ -86,7 +86,11 @@ def reports(folder):
                     # Results folders are local to the machine. Do not promise a portable copy.
                     link = "index.html#files"
                 child.attrSet("href",link)
-        render(folder/html,src.parent.name,md.renderer.render(tokens,md.options,{}))
+        title = next((tokens[i+1].content for i,t in enumerate(tokens)
+                      if t.type=="heading_open" and t.tag=="h1"),src.stem)
+        if src.parent.name=="tasks":
+            title = "Plan · "+title
+        render(folder/html,title,md.renderer.render(tokens,md.options,{}))
     return list(paths.values())
 
 

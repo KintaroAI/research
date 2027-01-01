@@ -81,8 +81,15 @@ async function check(browser) {
           const row=d.rows.find(r=>r.version===v&&Number(r.flip)===flip)
           const text=row.visit?row.visit.name+' → '+row.visit.city:'No supported name'
           assert.equal(await p.locator('#outcome .answer').textContent(),text)
+          const baseline=arm==='wide'||v!==s.base||!!flip
+          assert.equal(await p.locator('#restoreSaved').evaluate(e=>e.hidden),!baseline)
+          assert.equal((await p.locator('#replayHeading').textContent()).includes('baseline'),baseline)
           for(const [idx,key] of ['hint','oracle'].entries()){
             await p.locator('#provided button').nth(idx).click()
+            const pick=key==='oracle'?s.source:s.stages.final.hint.p
+            const [passage,memo]=data.saved[pick][Number(pick===s.source&&v!==s.base)]
+            assert.equal(await p.locator('#directMemo').textContent(),memo)
+            assert.equal(await p.locator('#directPassage').textContent(),passage)
             const rows=await p.locator('#directRows tr').evaluateAll(rs=>rs.map(r=>[...r.cells].map(c=>c.textContent)))
             for(const [j,view] of ['source','note','augmented','cast'].entries()){
               const a=s.direct[key][view][v].answers
@@ -108,6 +115,33 @@ async function check(browser) {
   assert.equal(await p.locator('#story').inputValue(),String(data.stories[1].i))
   assert.equal(await p.locator('#names button[aria-pressed="true"]').textContent().then(x=>x.split(' ')[0]),data.stories[1].pair[1])
   assert.equal(await p.locator('#cities button[aria-pressed="true"]').textContent(),'Swap cities')
+  // In the same tab, switch to a case where the displayed winner dropped the true source.
+  const miss=data.stories.find(s=>s.stages.final.hint.p!==s.source&&s.direct.oracle.note.some(v=>!v.name))
+  if(data.n===65536)assert.ok(miss)
+  if(miss){
+    const v=miss.direct.oracle.note.findIndex(x=>!x.name)
+    await p.evaluate(h=>location.hash=h,'#'+miss.i+'/hint/final/'+v+'/0/oracle')
+    await p.waitForFunction(i=>document.querySelector('#story').value===String(i),miss.i)
+    assert.equal(await p.locator('#chosen').textContent(),'Chosen passage #'+miss.stages.final.hint.p)
+    assert.equal(await p.locator('#directMemo').textContent(),data.saved[miss.source][Number(v!==miss.base)][1])
+    assert.equal(await p.locator('#memo').textContent(),data.saved[miss.stages.final.hint.p][0][1])
+  }
+  const change=data.stories.find(s=>s.stages.final.wide.p!==s.stages.final.global.p)||data.stories[0]
+  await p.evaluate(h=>location.hash=h,'#'+change.i+'/wide/final/'+(1-change.base)+'/1/oracle')
+  await p.waitForFunction(()=>document.querySelector('#scope button[aria-pressed=true]').textContent==='Up to 64')
+  await p.locator('#replayHeading').click()
+  const request=await p.locator('#request').textContent()
+  assert.ok(JSON.parse(request).includes('pairs'))
+  assert.ok((await p.locator('#instructions').textContent()).includes('#'+change.stages.final.global.p))
+  await p.locator('#restoreSaved').click()
+  assert.equal(await p.locator('#chosen').textContent(),'Chosen passage #'+change.stages.final.global.p)
+  assert.equal(await p.locator('#request').textContent(),request)
+  assert.equal(await p.locator('#restoreSaved').isVisible(),false)
+  assert.equal(await p.locator('#cities button[aria-pressed="true"]').textContent(),'Latest visits')
+  assert.equal(await p.locator('#names button[aria-pressed="true"]').textContent(),change.pair[change.base]+' · saved')
+  await p.evaluate(h=>location.hash=h,'#'+change.i)
+  await p.waitForFunction(()=>document.querySelector('#scope button[aria-pressed=true]').textContent==='Known book')
+  assert.equal(await p.locator('#provided button[aria-pressed="true"]').textContent(),'Book winner')
   assert.deepEqual(errors,[])
 }
 ;(async()=>{

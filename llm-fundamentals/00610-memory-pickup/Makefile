@@ -50,3 +50,7 @@ overview:
 .PHONY: overview-browser
 overview-browser: overview
 	node overview_test.cjs "$(PAGES)"
+
+.PHONY: writer-pilot writer-run
+writer-pilot writer-run:
+	$(PYTHON) -Bu ../dev/pickup_writer.py $(patsubst writer-%,%,$@) "$(OUT)" "$(MODEL)"

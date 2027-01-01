@@ -78,6 +78,8 @@ section,.box,details{padding:13px}.bar{gap:7px}.bar #jump{flex-basis:100%}.bar #
 <div class="spread"><h2>Ask for the city directly</h2><div class="row" id="provided"></div></div>
 <p class="dim gap" id="directGuide"></p>
 <div id="visit" class="note"></div>
+<div class="gap"><h3 id="directMemoLabel"></h3><p id="directMemo"></p></div>
+<details><summary id="directPassageLabel"></summary><div class="source" id="directPassage"></div></details>
 <table class="gap"><thead><tr><th>Earlier information</th><th id="orderA">Order 1</th><th id="orderB">Order 2</th><th>All 8</th></tr></thead><tbody id="directRows"></tbody></table>
 <p class="dim">The reader sees a single view and both current visit lines together. The columns reverse the visit lines. All 8 requires evidence and a correct first token for both name versions, both line orders and both assignments. A dash means tied logits. “Names” lists recognized people from the original.</p>
 </section>
@@ -90,8 +92,10 @@ section,.box,details{padding:13px}.bar{gap:7px}.bar #jump{flex-basis:100%}.bar #
 </div>
 </section>
 <details>
-<summary>Replay this selection in the local notebook</summary>
-<p id="instructions"></p><pre id="request"></pre>
+<summary id="replayHeading">Replay this search in the local notebook</summary>
+<p id="instructions"></p>
+<button class="gap" id="restoreSaved" hidden>Show the saved search</button>
+<pre id="request"></pre>
 <p class="dim">Run <code>./memory notebook.db stream</code> on a local copy, then paste the JSON line. Model scoring needs the frozen reader on GPU 0. Batch size and re-encoding generated text can affect live predictions. This page shows the recorded measurements.</p>
 </details>
 <p class="dim gap">F610 · Open TinyStories development passages and scripted city updates. One frozen Qwen2.5-3B-Instruct reader. This page works offline. Changing a control selects an existing observation.</p>
@@ -167,8 +171,11 @@ function direct(){
  const pick=provided==="hint"?story.stages.final.hint.p:story.source;
  const [a,b]=[city(0),city(1)];
  show("directGuide","This comparison always uses "+(provided==="hint"?"the known-book winner":"the supplied original")+" (#"+pick+"). The wider and global search paths were tested with a separate name lookup.");
- const body=addressed(pick)[0], cast=calendar.slice(0,16).map(x=>x.name).sort().filter(n=>new RegExp("\\b"+n+"\\b").test(body));
+ const [body,memo]=addressed(pick), cast=calendar.slice(0,16).map(x=>x.name).sort().filter(n=>new RegExp("\\b"+n+"\\b").test(body));
  show("visit",a.name+" is visiting "+a.city+". "+b.name+" is visiting "+b.city+". Expected "+city(who).city+". The passage mentions "+(cast.join(", ")||"no known names")+".");
+ show("directMemoLabel","Note used for this comparison · #"+pick);
+ show("directPassageLabel","Check the full passage used here · #"+pick);
+ marked("directMemo",memo,story.pair[who]);marked("directPassage",body,story.pair[who]);
  show("orderA",a.name+" first");show("orderB",b.name+" first");$("directRows").replaceChildren();
  for(const [k,label] of [["source","Full passage"],["note","Note"],["augmented","Note + names"],["cast","Names alone"]]){
   const both=story.direct[provided][k],v=both[who],x=flip?2:0,pass=both.every(z=>z.strict);
@@ -206,10 +213,25 @@ function paint(){
  if(scope==="hint")request.push("--mode","book","--label",story.label);else request.push("--mode","pairs");
  if(q.rows)request.push("--names",...story.pair,"--follow","city");
  show("request",JSON.stringify(request));
- show("instructions","The notebook contains the saved spelling and unchanged visits. "+
- (scope==="wide"?"This command uses 16 candidates. The 64-candidate comparison is available in the study.":"This command reuses the same return and cutoff."));
+ const alternate=scope==="wide"||who!==story.base||flip;
+ const baseline=scope==="wide"?part.global:q;
+ show("replayHeading",alternate?"Replay the saved baseline in the local notebook":"Replay this search in the local notebook");
+ $("restoreSaved").hidden=!alternate;
+ show("instructions","The command uses the saved name "+story.pair[story.base]+" and the original visit schedule. "+
+ (scope==="wide"?"It searches all books with up to 16 candidates. The 64-candidate version is available only in the study. ":"")+
+ (baseline.p?"This search selected #"+baseline.p+" in the study. ":"This search found no passage in the study. ")+
+ (stage==="final"?"It runs the name lookup. The direct city question is a separate test.":""));
 }
-function choose(i){story=stories.find(s=>s.i===i)||stories[0];who=story.base;flip=false;$("story").value=story.i;paint()}
+function choose(i,version,swap=false){
+ story=stories.find(s=>s.i===i)||stories[0];
+ who=["0","1"].includes(version)?Number(version):story.base;
+ flip=swap&&stage==="final";$("story").value=story.i;paint();
+}
+$("restoreSaved").onclick=()=>{
+ if(scope==="wide")scope="global";
+ choose(story.i);
+ $("chosen").scrollIntoView({block:"center"});
+};
 aggregate();
 for(const s of stories)$("story").add(new Option("Story "+s.i+" · "+s.pair.join(" / "),s.i));
 $("story").onchange=()=>choose(+$("story").value);
@@ -227,14 +249,17 @@ examples.forEach(([label,test],i)=>{const n=stories.filter(test).length;if(n)$("
 $("jump").onchange=()=>{if(!$("jump").value)return;const index=+$("jump").value,f=examples[index][1],j=stories.indexOf(story);
  const match=[...stories.slice(j+1),...stories.slice(0,j+1)].find(f);scope="hint";stage="final";provided=index===4?"oracle":"hint";choose(match.i);
  if(index===4){who=story.direct.oracle.note.findIndex(v=>!v.name);paint()}$("jump").value=""};
-const [id,method,phase,v,swap,supply]=location.hash.slice(1).split("/");
-const requested=id&&stories.find(s=>s.i===Number(id));
-if(requested){
- if(stages.includes(phase))stage=phase;
- if(["global","hint"].includes(method)||method==="wide"&&stage==="final")scope=method;
- if(supply==="oracle")provided=supply;
- choose(requested.i);if(["0","1"].includes(v))who=Number(v);flip=swap==="1"&&stage==="final";paint();
-}else choose((stories.find(s=>examples[0][1](s)&&examples[2][1](s))||stories.find(examples[0][1])||stories[0]).i);
+const first=stories.find(s=>examples[0][1](s)&&examples[2][1](s))||stories.find(examples[0][1])||stories[0];
+function loadAddress(){
+ const [id,method,phase,v,swap,supply]=location.hash.slice(1).split("/");
+ const requested=id&&stories.find(s=>s.i===Number(id));
+ stage=requested&&stages.includes(phase)?phase:"final";
+ scope=requested&&(method==="global"||method==="wide"&&stage==="final")?method:"hint";
+ provided=requested&&supply==="oracle"?"oracle":"hint";
+ if(requested)choose(requested.i,v,swap==="1");else choose(first.i);
+}
+window.addEventListener("hashchange",loadAddress);
+loadAddress();
 </script>
 </body>
 </html>
