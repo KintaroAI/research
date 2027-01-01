@@ -1,0 +1,197 @@
+{
+  "id": "memory-routing",
+  "plan": "llm-fundamentals/tasks/00607-e5-routing.md",
+  "plan_sha256": "d405458307e424cd3e1fc05de169c907478fd9ec10cb8fb880d507a064023926",
+  "setup": "Frozen intfloat/e5-base-v2 f52bf8ec8c7124536f0efb74aca902b2995e5bcd, F615 overlap 8, F444 Group 610, SQuAD 1.1 train only SHA-256 3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955 split by article seed 619. F611 ranking at four with exact F618 reference, every query at original visible cutoff.",
+  "claim": "Can a shared learned parent trained at two merges improve search at a third within the original scan cost?",
+  "input": [
+    {
+      "metric": "top-one fraction",
+      "group": "train",
+      "op": ">=",
+      "limit": 0.05,
+      "min_count": 256,
+      "reason": "The supplied question must be able to find its answer window."
+    },
+    {
+      "metric": "top-one fraction",
+      "group": "dev",
+      "op": ">=",
+      "limit": 0.05,
+      "min_count": 256,
+      "reason": "The supplied question must be able to find its answer window."
+    },
+    {
+      "metric": "top-one fraction",
+      "group": "test",
+      "op": ">=",
+      "limit": 0.05,
+      "min_count": 256,
+      "reason": "The supplied question must be able to find its answer window."
+    }
+  ],
+  "control": [
+    {
+      "metric": "gain over rotated",
+      "group": "train",
+      "op": ">",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Break the question to window correspondence."
+    },
+    {
+      "metric": "gain over rotated",
+      "group": "dev",
+      "op": ">",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Break the question to window correspondence."
+    },
+    {
+      "metric": "gain over rotated",
+      "group": "test",
+      "op": ">",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Break the question to window correspondence."
+    },
+    {
+      "metric": "planted, damaged and restored",
+      "group": "A",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Routing must reject a damaged top vector and full opening must recover it."
+    },
+    {
+      "metric": "planted, damaged and restored",
+      "group": "B",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Routing must reject a damaged top vector and full opening must recover it."
+    },
+    {
+      "metric": "planted, damaged and restored",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Routing must reject a damaged top vector and full opening must recover it."
+    },
+    {
+      "metric": "planted, damaged and restored",
+      "group": "D0",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Routing must reject a damaged top vector and full opening must recover it."
+    },
+    {
+      "metric": "planted, damaged and restored",
+      "group": "D",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Routing must reject a damaged top vector and full opening must recover it."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "F618 parity",
+      "group": "local",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 63,
+      "reason": "Match every reference address, candidate count and comparison cost."
+    },
+    {
+      "metric": "F618 parity",
+      "group": "copy",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Match every reference address, candidate count and comparison cost."
+    },
+    {
+      "metric": "F618 parity",
+      "group": "fixed",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 116,
+      "reason": "Match every reference address, candidate count and comparison cost."
+    },
+    {
+      "metric": "F618 parity",
+      "group": "public",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3434,
+      "reason": "Match every reference address, candidate count and comparison cost."
+    },
+    {
+      "metric": "correct boundary and tie costs",
+      "group": "A",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Count all scored slots, including partial groups under ties."
+    },
+    {
+      "metric": "correct boundary and tie costs",
+      "group": "B",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Count all scored slots, including partial groups under ties."
+    },
+    {
+      "metric": "correct boundary and tie costs",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Count all scored slots, including partial groups under ties."
+    },
+    {
+      "metric": "correct boundary and tie costs",
+      "group": "D0",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Count all scored slots, including partial groups under ties."
+    },
+    {
+      "metric": "correct boundary and tie costs",
+      "group": "D",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Count all scored slots, including partial groups under ties."
+    },
+    {
+      "metric": "finite nonzero merge gradients",
+      "group": "B",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Check both merges receive a signal on real training data while E5 stays frozen."
+    },
+    {
+      "metric": "finite nonzero merge gradients",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Check both merges receive a signal on real training data while E5 stays frozen."
+    },
+    {
+      "metric": "finite nonzero merge gradients",
+      "group": "D",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Check both merges receive a signal on real training data while E5 stays frozen."
+    }
+  ]
+}
