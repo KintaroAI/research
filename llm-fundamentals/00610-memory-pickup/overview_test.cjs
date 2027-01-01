@@ -10,6 +10,28 @@ const site=path.resolve(process.argv[2])
   p.on('pageerror',e=>issues.push(e.message))
   const start=pathToFileURL(path.join(site,'index.html')).href
   await p.goto(start)
+  assert.equal(await p.locator('#activeCity').textContent(),'Lily · Boston')
+  assert.equal(await p.locator('#moments button').count(),7)
+  for(const at of [6,7,1,2,3,4,5]){
+    await p.locator('#moments button').nth(at-1).click()
+    assert.equal(await p.locator('#moments button.later').count(),7-at)
+    const text=await p.locator('#packet').textContent()
+    if(at===1){
+      assert.equal(text,'')
+      assert.equal(await p.locator('#handoff').isVisible(),false)
+      assert.match(await p.locator('#used').textContent(),/city for Lily/)
+    }else{
+      const payload=JSON.parse(text.split('\n')[1]).observations
+      assert.equal(payload.as_of,at)
+      assert.equal(payload.passage.stamp,1)
+      assert.equal(payload.facts.length,1)
+      assert.equal(payload.facts[0].stamp,at<6?2:at)
+      assert.equal(payload.facts[0].value,at<6?'Boston':at===6?'Chicago':'Oslo')
+      assert(!text.includes('Paris'))
+      assert.equal(await p.locator('#moments button.used').count(),2)
+    }
+  }
+  await p.locator('#handoff summary').click()
   const rows=await p.evaluate(()=>JSON.parse(document.getElementById('data').textContent).replay)
   assert.equal(rows.cases.length,8)
   for(const [i,item] of rows.cases.entries()){
@@ -27,6 +49,9 @@ const site=path.resolve(process.argv[2])
   await p.locator('#cases button').first().click()
   for(const w of [1366,1090,820,768,550,390,320]){
     await p.setViewportSize({width:w,height:900})
+    const response=p.locator('#moments button[aria-pressed=true] small')
+    assert.equal(await response.isVisible(),w<=810)
+    assert.equal(await response.textContent(),'Recall · Lily · Boston')
     await p.click('#global')
     assert.equal(await p.locator('#number').innerText(),'115 of 384 · 29.9%')
     await p.click('#hint')

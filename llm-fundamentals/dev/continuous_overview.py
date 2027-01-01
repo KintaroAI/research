@@ -148,6 +148,36 @@ def replay_examples(root):
     return dict(cases=cases,notes=pairs,counts=checks["counts"])
 
 
+def timeline_example():
+    """Replay a real temporary CPU notebook at every cutoff, including the missing fact."""
+    from reading_context import context
+    from reading_demo import example
+    from reading_index import Library
+    from reading_timeline import Notebook
+
+    with tempfile.TemporaryDirectory() as folder:
+        demo = example(folder)
+        with Library(Path(folder)/"example.db") as db:
+            book = Notebook(db)
+            stamp = book.record("Lily","city","Oslo",if_at=6)
+            assert stamp==7
+            rows = book.timeline()["timeline"]
+            states = []
+            for row in rows:
+                at = row["stamp"]
+                response = context(book,demo["cue"],demo["question"],at=at,label="reading",
+                                   mode="book",include=[("Lily","city")])
+                packet = response["context"]
+                assert response["passages"][0]["stamp"]==1
+                if at==1:
+                    assert packet==demo["missing"]["context"]
+                else:
+                    assert packet["sources"]==[1,2 if at<=5 else at]
+                states.append(packet)
+            assert states[4]==demo["before"]["context"] and states[5]==demo["after"]["context"]
+            return dict(events=rows,states=states,question=demo["question"],cue=demo["cue"])
+
+
 def overview(out, dest):
     from pickup_diagnostics import summarize
 
@@ -163,7 +193,8 @@ def overview(out, dest):
         raise ValueError("F610 diagnostics disagree with the saved results")
     assert scores["groups"]["final/hint"]["n"]==384
     data = dict(ranks=scores["ranking"],groups=scores["groups"],direct=scores["direct"],
-                writing=audit["writing"],base=audit["base"],replay=replay_examples(out/"run"))
+                writing=audit["writing"],base=audit["base"],replay=replay_examples(out/"run"),
+                notebook=timeline_example())
     template = Path(__file__).with_suffix(".html").read_text()
     page = template.replace("%%DATA%%",json.dumps(data,separators=(",",":")).replace("<",r"\u003c"))
     (dest/"index.html").write_text(page)

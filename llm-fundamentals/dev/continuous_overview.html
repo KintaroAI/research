@@ -33,9 +33,19 @@ code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{p
 #cases button{font-size:.9rem;padding:6px 10px}#examples h3{margin-bottom:12px}#examples strong{font-size:1.12rem}#regenerate summary{cursor:pointer;color:var(--green)}#results{font-size:1.15rem;font-weight:650;margin-top:12px}#scope{font-size:.92rem}#units{font-size:1.25rem;font-weight:700}
 @media(max-width:810px){.hero,.two{grid-template-columns:1fr}.two{gap:14px}main{padding:16px}.card,.cost,.dark,.light{padding:18px}.group button{padding:8px 10px}.case{gap:9px}header{margin:20px 0}}
 @media(max-width:490px){body{font-size:15px}main{padding:11px}.cost,.card,.dark,.light{padding:14px}.group{font-size:.86rem}.case{display:block}.case .id{display:block;margin-bottom:4px}}
+#moments{display:grid;gap:5px}
+#moments button{text-align:left;display:grid;grid-template-columns:2.4em 1fr;padding:10px;border:1px solid transparent;border-radius:8px;font:inherit;font-size:.94rem;background:#f3f3ed;color:var(--ink);cursor:pointer}
+#moments button[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+#moments button.used{background:#dbede5;color:#114d44}
+#moments button.later{background:none;color:#606d6a;border:1px dashed #bbc4bf}
+#moments small{display:none}
+@media(max-width:810px){#moments button[aria-pressed=true] small{display:block;grid-column:2;margin-top:5px;font-weight:650;color:#005949}}
+#activeCity{font:500 34px/1.25 Georgia,serif;letter-spacing:-.015em;color:var(--green)}
+#handoff summary{cursor:pointer;color:var(--green);font-weight:600}
+#handoff pre{font-size:.8rem}
 </style></head>
 <body><main>
-<nav><span>Research notebook · 01 Jan 2027</span><div class="group"><a href="#studies">Eight studies</a> &nbsp; <a href="guide.html">Local guide</a></div></nav>
+<nav><span>Research notebook · 01 Jan 2027</span><div class="group"><a href="#timeline">Try the timeline</a> &nbsp; <a href="#studies">Eight studies</a> &nbsp; <a href="guide.html">Local guide</a></div></nav>
 <header><div><h1>Returning after an interruption</h1><p class="gap">One chronological journal, a frozen reader and a practical question. Can a few words bring the right story back, then lead to a fact that has changed?</p></div><a class="btn" href="pickup.html">Explore 384 stories →</a></header>
 <div class="hero">
 <div class="dark"><h3>Story and current visit · F610</h3><div class="big" id="number"></div>
@@ -50,6 +60,19 @@ code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{p
 </div>
 <p class="note">Open development stories. Success requires the right source and current visit across name edits, answer orders and city swaps. Each case counts once. Choosing a book changes both the available information and the search procedure.</p>
 <p class="note">The command got 336 of 384 final returns right on the saved history alone. Three correct notes slipped from fourth to fifth. <a href="pickup.html#339/hint/final/1/0/hint">Compare one request in both runs</a>.</p>
+<section id="timeline"><h2>What could the reader know at that moment?</h2>
+<p>Choose any observation to set the cutoff. Start at #5. Lucy is in Paris, but the fishing story is about Lily. Follow Lily’s visit through two changes, then go back to #1.</p>
+<div class="two gap">
+<article class="card"><h3>One stream · select a cutoff</h3>
+<div id="moments" aria-label="Observations"></div>
+<p class="note">Green entries supply the evidence. Dashed entries lie in the future and stay out of the message.</p></article>
+<article class="card"><h3>Returning fragment</h3>
+<p id="returning"></p><p class="line" id="ask"></p>
+<div aria-live="polite"><p class="cap gap" id="cut"></p><p id="activeCity"></p><p id="used"></p></div>
+<details id="handoff" class="gap"><summary>Inspect the exact message for a model</summary><pre id="packet"></pre></details>
+<p class="note line">This is a recorded CPU example. The caller supplies the reading label and Lily’s name. Search finds the passage, and a lookup finds the latest visible city. No model generates the displayed facts.</p>
+<p><a href="guide.html#come-back-after-an-interruption">Repeat this in the console</a></p></article>
+</div></section>
 <section><h2>Which parts can we rely on?</h2>
 <div class="two">
 <article class="card"><h3>Records survive interruptions</h3>
@@ -81,6 +104,7 @@ code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{p
 <div class="two gap" id="examples"></div>
 <p class="note" id="interpret"></p>
 <p class="note">Alex masks eligible names during ranking. Other candidates and numerical scores can change too. A single wording change is not necessarily the cause. <a id="exampleLink">Open the saved story</a></p>
+<p class="note">Keeping fixed groups of 32 reproduced both note views on all 16,640 tested passages, even after a restart on this machine. <a href="guide.html#reproduce-a-writing-schedule">How to keep batches stable</a></p>
 </section>
 <section id="studies"><h2>Eight studies, two tasks</h2>
 <div class="two">
@@ -96,7 +120,7 @@ code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{p
 <pre>./memory --demo
 ./memory --demo --console
 ./memory --demo --reader</pre>
-<p><a href="guide.html">Read the notebook guide</a> · <a href="live.html">How the command is checked</a></p>
+<p><a href="guide.html">Read the notebook guide</a> · <a href="guide.html#keep-recording-while-the-gpu-works">Record while the GPU works</a> · <a href="live.html">How the command is checked</a></p>
 <p class="minor">On the research machine, the full archive and measurement files live in <code>~/data/research/llm-fundamentals/exp_00610/001_pickup/run/</code>. Copy <code>notebook.db</code> to local disk before opening it. The portable bundle contains the command, reports and interactive examples. Model weights and study databases remain separate. Source links open the repository online.</p>
 </section>
 </main>
@@ -106,6 +130,28 @@ code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{p
 const $=id=>document.getElementById(id),data=JSON.parse($("data").textContent);
 const fmt=n=>n.toLocaleString("en-US"),pct=n=>(100*n).toFixed(1)+"%";
 function element(tag,text,style){const x=document.createElement(tag);if(text!=null)x.textContent=text;if(style)x.className=style;return x}
+function cutoff(at){
+ const state=data.notebook.states[at-1],ready=state.status==="ready",sources=ready?state.sources:[];
+ for(const [j,b] of [...$("moments").children].entries()){
+  b.className=j+1>at?"later":sources.includes(j+1)?"used":"";
+  b.setAttribute("aria-pressed",String(at===j+1));
+ }
+ $("cut").textContent="As of observation #"+at;
+ $("activeCity").textContent=ready?"Lily · "+data.notebook.events[sources[1]-1].value:"Missing city";
+ $("moments").children[at-1].lastElementChild.textContent="Recall · "+$("activeCity").textContent;
+ $("used").textContent=ready?"Passage #"+sources[0]+" and visit #"+sources[1]+" enter the message.":state.request;
+ $("handoff").hidden=!ready;
+ $("packet").textContent=ready?state.message.content:"";
+}
+$("returning").textContent=data.notebook.cue;
+$("ask").textContent=data.notebook.question;
+for(const r of data.notebook.events){
+ const b=element("button"),text=r.kind==="fact"?r.subject+" · "+r.field+" · "+r.value:r.label+" · "+r.body;
+ b.append(element("strong","#"+r.stamp),element("span",text),element("small"));
+ b.onclick=()=>cutoff(r.stamp);
+ $("moments").append(b);
+}
+cutoff(5);
 function bar(parent,label,value,w,max,first=0,alt=false){
  const caption=element("div",null,"between");caption.append(element("span",label),element("b",value));parent.append(caption);
  const t=element("div",null,"track"+(alt?" comp":"")),fill=element("i");
