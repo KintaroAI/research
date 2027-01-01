@@ -1,28 +1,15 @@
 [
   {
-    "id": "memory-geometry",
-    "track": "integration",
-    "title": "Do recursive summaries collapse or drift?",
-    "hypothesis": "Relative ranking can improve while absolute scores on raw passages and summaries drift apart.",
-    "test": "Compare matched centered spectra, slot differences and query offsets with F619 means on open histories and full archives.",
-    "prerequisite": "Pin F619, test constant and rank-one fixtures, check singleton scores and direct retrieval masks.",
-    "stop": "Stop if the original rankings cannot be reproduced or controls fail.",
-    "cost": "One frozen CPU diagnosis. No model updates.",
-    "evidence": [
-      "F619",
-      "F618"
-    ]
-  },
-  {
     "id": "memory-routing",
     "track": "integration",
     "title": "Do learned lower levels improve retrieval with the first selection held fixed?",
     "hypothesis": "The two trained merges may help once a mean selects the first branches and avoids the untrained third correction.",
     "test": "Test F618’s exact first selection with F619’s frozen single-vector Transformer at the two trained merges below it. Verify top selections, charge both builds and compare against both original methods. Compare article-held-out retrieval and complete LongMemEval evidence, best-window survival, gains and losses. Count partial groups separately. Aim for 390/470 below 133,692 comparisons and a gain on both tasks against averaging.",
-    "prerequisite": "Verify the F619 C checkpoint and F615 cache. Reproduce F618 and F619 C exactly. Compute top means independently from the original windows. Check every top choice, ties, incomplete groups, altered cues and full opening.",
+    "prerequisite": "Verify the F619 C checkpoint and F615 cache. Reproduce F618 and F619 C exactly. Compute top means independently from the original windows. Check every top choice, ties, incomplete groups, altered cues and full opening. Track winner agreement on complete nodes and singleton margins separately as in F620.",
     "stop": "Stop for input drift, top choice mismatch, lost control parity or a budget violation. Do not mix with width or calibration changes.",
     "cost": "Proposed frozen comparison on archived vectors. Include construction of both representations and cached lookup time.",
     "evidence": [
+      "F620",
       "F619",
       "F618",
       "F617",
@@ -73,6 +60,7 @@
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F620",
       "F619",
       "F618",
       "F617",

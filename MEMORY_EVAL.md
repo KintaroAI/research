@@ -402,3 +402,22 @@ in 64/64 histories with one remaining window. It reached the top 16 of
 a flat search only once. Check the absolute score scale as well as the
 ordering at each depth. The diagnostic scans in `make boundaries` are
 outside the live budget.
+
+### Diagnose collapse and score drift
+
+[F620](llm-fundamentals/00620-e5-geometry/README.md) reuses the frozen
+F619 checkpoints, test data and the F615 cache. With the suite and
+weights in place, run the [Makefile](llm-fundamentals/00620-e5-geometry/Makefile)
+on CPU from the repository root.
+
+```bash
+make -C llm-fundamentals/00620-e5-geometry all OUT="$(mktemp -d)"
+```
+
+Use the [comparison page](/home/user/data/research/llm-fundamentals/exp_00620/001_geometry/index.html)
+to inspect one method and its matched control at a time. Check
+within-history variation and effective dimensions at equal sample
+counts. Report query offsets separately from winner changes. Exclude
+any partial attention group from the geometry and replay its actual
+scores separately. The 16-window diagnostics exhaustively inspect a
+level. Their costs do not describe live search. No answer model runs.

@@ -698,6 +698,12 @@ On LongMemEval, averaging found all evidence on 388/470, learned weighting on 38
 
 **Proposal** · Test F618’s exact first selection with F619’s frozen single-vector Transformer at the two trained merges below it. Verify top selections, charge both builds and compare against both original methods. Build the top summaries directly along the mean path from the originals. Test variable archive sizes in a separate comparison. The original top scan still grows linearly.
 
+## [F620](llm-fundamentals/00620-e5-geometry/README.md) · What changed in the vectors?
+
+F619’s single-vector Transformer retained higher effective rank than averaging within all 500 LongMemEval histories at merge three. Its top choice agreed with averaging on 42.4% of queries over complete groups. Matching cosine rose from .108 to .913 after centering. A common shift changes competition with raw passages but cannot explain new winners among fully merged groups. Both learned Transformers retained substantial variation and both showed drift. Compare geometry at fixed sample counts and use the actual incomplete groups to check raw versus learned scores. [Inspect both panels](/home/user/data/research/llm-fundamentals/exp_00620/001_geometry/index.html).
+
+**Proposal** · Keep the first selection identical to F618 and use F619’s frozen Transformer at the two trained merges below it. Check both winners and supporting passages. Charge both builds. Test score compatibility on mixed group sizes separately. An offset shared by every complete node in a query leaves their ordering unchanged. Calibrating that offset cannot by itself recover the lost ordering on full archives.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

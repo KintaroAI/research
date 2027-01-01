@@ -35,6 +35,9 @@ If asked only to explain existing results, use the reference directly.
   unseen merge, and the final ranking. Count both slots in the budget.
   Check that unmerged passages and learned summaries have comparable
   scores on histories with partial groups.
+  For [F620 geometry](../../../MEMORY_EVAL.md#diagnose-collapse-and-score-drift),
+  match vector counts across depths and center within each history.
+  Separate spread, effective dimension, common score shifts and ranking changes.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.
