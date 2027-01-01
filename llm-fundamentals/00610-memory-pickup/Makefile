@@ -62,3 +62,7 @@ live-diff:
 .PHONY: restore-pilot restore-run
 restore-pilot restore-run:
 	$(PYTHON) -Bu ../dev/pickup_restore.py $(patsubst restore-%,%,$@) "$(OUT)" "$(MODEL)"
+
+.PHONY: browse
+browse:
+	$(PYTHON) -B ../dev/pickup_browse.py "$(OUT)/$(SPLIT)" >"$(OUT)/$(SPLIT)/browse.json"
