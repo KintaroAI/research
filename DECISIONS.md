@@ -2422,3 +2422,7 @@ retrieval failures from limits of the reader.
 ## Start deeper similarity trees with the normalized mean
 
 **1 January 2027** · [F617](llm-fundamentals/00617-e5-parents/README.md) With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. The mean needs no direct encoding of the parent and kept 384/392 short pair wins. This is a simplicity choice. The small differences do not establish a reliable accuracy advantage. Reconsider if more levels or a retrieval objective change the evidence.
+
+## Keep the three-level similarity mean as a reference
+
+**1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The fourth level missed the target by two. All eight losses against three levels needed several sessions. Median cached lookup took .444 ms against .246 for the original scan. A surviving session alone can hide a lost best passage. Keep both measures. Revisit four levels if a wider first selection meets both targets. Require measured latency improvements for any speed claim.

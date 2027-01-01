@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 618 experiments listed. [F00617](00617-e5-parents/README.md) · [Run the suite](../MEMORY_EVAL.md). With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent.
+**State (2027-01-01)** · 619 experiments listed. [F00618](00618-e5-octets/README.md) · [Run the suite](../MEMORY_EVAL.md). Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -792,7 +792,7 @@ pip install torch numpy
 | [00615-e5-short](./00615-e5-short/) | Verified | Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. The paired methods used 3.47 times the original comparisons. Similarity fell from 633 to 623 on MuSiQue. More short windows can compete for the same return slots. |
 | [00616-e5-direct](./00616-e5-direct/) | Verified | Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. |
 | [00617-e5-parents](./00617-e5-parents/) | Verified | With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. No reliable gain from the Transformer. In time order both child-only methods scored 378 against 381 direct. One merge and one training seed were tested. |
-| [00618-e5-octets](./00618-e5-octets/) | Running | Test a fourth level of normalized means at 32/16/8 against the F617 similarity tree and F612 scan. |
+| [00618-e5-octets](./00618-e5-octets/) | Verified | Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The fourth level missed the target by two. All eight losses against three levels needed several sessions. Median cached lookup took .444 ms against .246 for the original scan. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

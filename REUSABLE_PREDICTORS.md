@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F617](llm-fundamentals/00617-e5-parents/README.md)
-With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. The mean kept 384/392 pair successes without needing another encoder pass. The original flat scan got 392 with fewer comparisons. [Compare the methods](/home/user/data/research/llm-fundamentals/exp_00617/001_parents/index.html).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F618](llm-fundamentals/00618-e5-octets/README.md)
+Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first cut kept every required session but removed a previous best passage in six of eight losses against F617. The original scan was fastest on these histories. [Inspect the comparison](/home/user/data/research/llm-fundamentals/exp_00618/001_octets/index.html).
 
-**Next** · Try a fourth level over eight windows using normalized means in similarity order. Open 32 groups of eight, then 16 groups of four and eight pairs. Proposal only in `./lab queue memory-pairs`. Compare with F617 and the original scan. [Warming the tree with cached reader K and V](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a separate future idea. Keep the closed exam sealed.
+**Next** · Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. Proposal only in `./lab queue memory-pairs`. Track new and recovered multi-session wins. [Warming the tree with cached reader K and V](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) remains separate. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

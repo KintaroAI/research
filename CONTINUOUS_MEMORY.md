@@ -680,7 +680,13 @@ Direct E5 summaries of four windows kept 368/382 chronological and 377/392 simil
 
 ## [F617](llm-fundamentals/00617-e5-parents/README.md) · Combine two summaries without reading the original text
 
-With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. Averaging kept 384/392 complete two-level returns. The Transformer learned to approximate E5 more closely on separate TinyStories inputs. That did not translate into a reliable retrieval gain. [Compare the methods](/home/user/data/research/llm-fundamentals/exp_00617/001_parents/index.html). Try a fourth level over eight windows using normalized means in similarity order. Open 32 groups of eight, then 16 groups of four and eight pairs. This next comparison is a proposal.
+With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. Averaging kept 384/392 complete two-level returns. The Transformer learned to approximate E5 more closely on separate TinyStories inputs. That did not translate into a reliable retrieval gain. [Compare the methods](/home/user/data/research/llm-fundamentals/exp_00617/001_parents/index.html).
+
+## [F618](llm-fundamentals/00618-e5-octets/README.md) · Does another level pay for itself?
+
+Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. Opening 32 groups of eight kept at least one window from every required session on all 470 supported questions. Six of the eight losses against three levels had already lost a previous best window there. The fourth level missed the target by two. All eight losses against three levels needed several sessions. Median cached lookup took .444 ms against .246 for the original scan. [Inspect the comparison](/home/user/data/research/llm-fundamentals/exp_00618/001_octets/index.html).
+
+**Proposal** · Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. Count both gains and losses. On these histories the bound is 131,185 comparisons. Fixed-depth search still scans all top summaries.
 
 ## Warming up the tree during reasoning
 

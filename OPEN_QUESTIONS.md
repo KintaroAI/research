@@ -1411,9 +1411,9 @@ local and copy predictors. Charge both calls and score intact text.
 
 **1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) kept 354/392 original flat wins with chronological pairs and 365 with similarity pairs. The later direct comparison used shorter windows to fit one E5 input. A learned replacement for pair pooling at fixed cost remains open.
 
-## Can one more mean reduce work while keeping the right passages?
+## Can a wider top search preserve the best passages?
 
-**1 January 2027** · [F617](llm-fundamentals/00617-e5-parents/README.md) With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. Try a fourth level over eight windows using normalized means in similarity order. Open 32 groups of eight, then 16 groups of four and eight pairs. Can this recover at least 390 complete histories while scoring fewer than the original scan’s 133,692 vectors? Track both best-window losses and build cost. The fixed-depth top scan would still be linear.
+**1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 ## Can cached keys and values pay for another reasoning step?
 

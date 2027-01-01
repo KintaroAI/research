@@ -39,6 +39,27 @@ def retention(questions, systems):
     return result
 
 
+def survival(path, complete, levels):
+    primary = json.loads(path.read_text())["primary"]
+    check(primary["dataset"] == "longmemeval" and primary["all"] == complete["wins"][4]
+          and [primary[key] for key in LEVELS] == levels, "summary differs from search logs")
+    kept = complete["both"][3][4]
+    lost = complete["wins"][3] - kept
+    counts = primary["survival"]
+    for group, expected in (("retained", kept), ("lost", lost), ("lost_missing_only", lost)):
+        row = counts[group]
+        check(row["n"] == expected, f"mismatched {group} count")
+        sessions = best = expected
+        for stage in ("octets", "quads", "visited"):
+            check(0 <= row["best_"+stage] <= best and row["best_"+stage] <= row[stage] <= sessions,
+                  f"invalid coverage at {group} / {stage}")
+            sessions, best = row[stage], row["best_"+stage]
+    check(counts["retained"]["visited"] == kept and counts["lost"]["octets"] == lost
+          and counts["lost"]["best_octets"] == counts["lost_missing_only"]["best_octets"],
+          "session or missing-window diagnosis changed")
+    return counts
+
+
 def assemble(out, ref):
     paths = [(out, "long_scan", "Flat · 480"), (ref / "scan", "flat", "Flat · 120"),
              (ref / "pairs", "pair_group", "2 levels · 120"), (out, "mean_group", "3 levels · 120"),
@@ -78,7 +99,8 @@ def assemble(out, ref):
                 levels = stages(out / panel, questions, rows[-1]["reads"])
     tasks.sort(key=lambda t: not t["label"].startswith("LongMemEval"))
     check(len(tasks) == 25 and changes and levels, "incomplete panels")
-    return dict(tasks=tasks, changes=changes, levels=levels, names=[label for _, _, label in paths])
+    return dict(tasks=tasks, changes=changes, levels=levels, names=[label for _, _, label in paths],
+                survival=survival(out / "summary.json", changes["all"], levels))
 
 
 PAGE = """<!doctype html>
@@ -101,7 +123,7 @@ article strong{display:block;font-size:1.7rem;color:#a3f5db}
 .scroll{overflow:auto;background:white;border-radius:.7rem;margin:.6rem 0}
 table{width:100%;font-variant-numeric:tabular-nums;border-spacing:0;white-space:nowrap;font-size:.91rem}
 th,td{padding:.65em .75em;text-align:right;border-bottom:1px solid #e1ebe6}
-th:first-child{text-align:left;position:sticky;left:0;background:white}
+tbody th:first-child,thead tr:first-child th:first-child{text-align:left;position:sticky;left:0;background:white}
 thead th,thead th:first-child{background:#dbe9e4}
 tr.ref>*:nth-child(n){background:#ffefd3}
 td.bar{font-weight:680;background:linear-gradient(90deg,#d0f2e7 var(--w),transparent var(--w))}
@@ -146,6 +168,16 @@ cannot establish faster retrieval. Index building also takes time.</p>
 <p class="note">Kept and lost divide baseline successes. Gained counts newly complete retrievals.
 Retention is the fraction of baseline successes kept. A dash means the baseline had no successes.
 All trees use the same similarity order and short windows.</p>
+<h2>Did the strongest passages survive?</h2>
+<p>Start with all LongMemEval questions the three-level search got right. Each cell counts
+questions. <b>Sessions</b> means at least one passage from every required session remains.
+<b>Best</b> requires a top-scoring passage from the earlier search for each of those sessions.
+Ties count.</p>
+<div class="scroll" role="region" aria-label="Session and passage coverage after each selection" tabindex="0">
+<table><thead><tr><th rowspan="2">Groups opened</th><th colspan="2" id="kept"></th><th colspan="2" id="lost"></th></tr>
+<tr><th>Sessions</th><th>Best</th><th>Sessions</th><th>Best</th></tr></thead>
+<tbody id="coverage"></tbody></table></div>
+<p id="diagnosis"></p>
 <h2>Evidence and measured cost by task</h2>
 <label>Benchmark<select id="task"></select></label>
 <p id="info" class="note" aria-live="polite"></p>
@@ -197,6 +229,17 @@ function update(){
 }
 id('base').onchange=id('subset').onchange=update
 update()
+const {retained,lost,lost_missing_only}=data.survival
+id('kept').textContent=retained.n+' kept by four levels'
+id('lost').textContent=lost.n+' lost by four levels'
+id('coverage').innerHTML=rows(['octets','quads','visited'],(stage,i)=>
+ '<tr><th scope="row">'+['32 groups of 8','16 groups of 4','8 pairs'][i]+'</th>'+
+ rows([retained,lost],r=>'<td>'+r[stage]+'</td>'+bar(r['best_'+stage],r.n,r['best_'+stage]))+'</tr>')
+id('diagnosis').textContent='All '+lost.n+' losses still had every required session after the first selection. '+
+ 'In '+(lost.n-lost_missing_only.best_octets)+' of those '+lost.n+', that step had already discarded the strongest '+
+ 'passage for a session missing from the final four results. A weaker passage can keep a session in the search '+
+ 'but rank too low. Losing the best passage did not guarantee failure. '+
+ (retained.n-retained.best_octets)+' successful questions also lost one at this step.'
 data.tasks.forEach((t,i)=>id('task').add(new Option(t.label,i)))
 function show(){
  const t=data.tasks[+id('task').value], missing=t.queries-t.eligible

@@ -2,13 +2,14 @@
   {
     "id": "memory-pairs",
     "track": "integration",
-    "title": "Can four levels of averaging match retrieval below the original scan cost?",
-    "hypothesis": "A further normalized mean could keep useful windows available without a new encoder pass and bring comparisons below the original scan.",
-    "test": "Try a fourth level over eight windows using normalized means in similarity order. Open 32 groups of eight, then 16 groups of four and eight pairs. Compare against F617 similarity mean. Aim for at least 390/470 and fewer than 133,692 scored vectors. Keep paired gains, losses, best-window and session survival, timings and bytes.",
-    "prerequisite": "Check F615 hashes and match the F617 three-level mean on every query. Require full opening of the added level to reproduce F617. Test tails and damage a planted route.",
-    "stop": "Stop on any altered lower grouping, changed input, future visibility or failed scoring control. Report fixed-depth cost as linear.",
-    "cost": "One proposed CPU comparison with archived short vectors. No training.",
+    "title": "Can a wider first selection rescue the best passages at four levels?",
+    "hypothesis": "Opening 44 groups may recover high-scoring windows lost at 32 while staying within the original scan budget.",
+    "test": "Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. Compare against F618 and F617. Count recovery on the six early best-window losses, all new losses and gains, full evidence by support size, lookup and build timings and bytes. The bound is 131,185 on these histories.",
+    "prerequisite": "Check F615 and F612 hashes. Reproduce F618 at 32 on each open request and F617 with full opening. Test partial groups, ties and a damaged route at the new width.",
+    "stop": "Stop for input drift, future access, altered lower levels or failed parity or scoring controls. Report quality and comparison goals separately. Time cached retrieval before claiming a speedup.",
+    "cost": "One proposed CPU comparison on archived vectors. No training.",
     "evidence": [
+      "F618",
       "F617",
       "F616",
       "F615",
@@ -41,6 +42,7 @@
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F618",
       "F617",
       "F616",
       "F615",

@@ -25,6 +25,10 @@ If asked only to explain existing results, use the reference directly.
   surviving window. For [F617 child-only parents](../../../MEMORY_EVAL.md#compare-direct-and-recursive-parents)
   verify the learned checkpoint and compare fit to the direct parent,
   selected groups, surviving best windows and complete retrieval separately.
+  For [F618 four levels](../../../MEMORY_EVAL.md#compare-three-and-four-levels)
+  set `E5_CACHE` for both short-window trees and `E5_LONG` for the
+  original scan. Check full opening against F617 and separate vector
+  comparisons from cached latency and the cost of rebuilding the tree.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

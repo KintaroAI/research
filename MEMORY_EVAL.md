@@ -335,3 +335,31 @@ retrieval. Only the first of these is the training target. Direct timings
 use saved E5 vectors. The mean and Transformer compute parents during
 index construction. Record the checkpoint hash separately from plugin
 hashes. `visited.jsonl` comes from independent replay after scoring.
+
+### Compare three and four levels
+
+[F618](llm-fundamentals/00618-e5-octets/README.md) adds one normalized
+mean over two groups of four. From the root, use the same short cache
+for both trees and a separate long cache for the original flat scan.
+
+```bash
+base="$HOME/data/research/llm-fundamentals"
+export E5_CACHE="$base/exp_00615/vectors" E5_LONG="$base/exp_00612/vectors"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+tools=llm-fundamentals/dev/e5_memory
+llm-fundamentals/dev/venv/bin/python -B ./memory-eval run bridges --sizes 16,256,4096 \
+  --system "$tools/long_scan.py" --system "$tools/mean_group.py" \
+  --system "$tools/octets.py"
+```
+
+No fitted parent or direct ABCD cache is needed. Use the
+[Makefile](llm-fundamentals/00618-e5-octets/Makefile) for qualification,
+all four panels and replay. At 256 **windows** or fewer every group of
+eight opens. Require identical rankings to the three-level tree there.
+For longer histories, record how many old successes and best windows
+survive the top 32 groups of eight, 16 groups of four and eight pairs.
+Replay writes these address sets as `octets`, `quads`, `visited` and
+their `best_` counterparts in `visited.jsonl`. Charge the full top scan
+and all child comparisons. Report timings and snapshot build work
+separately. The [comparison](/home/user/data/research/llm-fundamentals/exp_00618/001_octets/index.html)
+also includes two archived short-window references.

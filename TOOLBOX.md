@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F618] Track the best window for each needed session. Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The new top cut kept every required session on 470/470 yet removed a previous best window on six of the eight losses. Opening all top groups reproduced F617 for all 3,637 requests. The fourth level missed the target by two. All eight losses against three levels needed several sessions. Median cached lookup took .444 ms against .246 for the original scan.
+
 [F617] Measure retrieval after fitting a parent. With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. Averaging kept 384/392 two-level wins and used 150,117 comparisons. No reliable gain from the Transformer. In time order both child-only methods scored 378 against 381 direct. One merge and one training seed were tested.
 
 [F616] Track the best window as well as its source. On 14 of 15 lost similarity wins the top groups dropped a previous best window even though every required session remained represented. Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. With all groups open, every MuSiQue ranking matched its two-level baseline. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear.
@@ -5142,7 +5144,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1261 numbered reports**. The 716 recent records include replications,
+As of 2027-01-01 the toolbox links all **1262 numbered reports**. The 717 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5150,7 +5152,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 618 | [F22]–[F617] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 619 | [F22]–[F618] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6431,3 +6433,4 @@ Run `./research check` after editing.
 [F615]: llm-fundamentals/00615-e5-short/README.md
 [F616]: llm-fundamentals/00616-e5-direct/README.md
 [F617]: llm-fundamentals/00617-e5-parents/README.md
+[F618]: llm-fundamentals/00618-e5-octets/README.md
