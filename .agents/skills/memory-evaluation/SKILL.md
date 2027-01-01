@@ -21,6 +21,7 @@ If asked only to explain existing results, use the reference directly.
   reader cannot answer from the right sources. A correct unsupported guess is possible.
 * Report All@k beside Any@k, eligible counts, over-budget cases, missing evidence,
   answer coverage, returned bytes, reads, storage and latency. Compare the same input
-  digest and depth. Inspect changed rankings at the actual cutoff. Do not pool tasks.
+  digest and depth. Use `./memory-eval compare OUT BASELINE CANDIDATE --json` to find
+  changed cases. Inspect rankings at the actual cutoff. Do not pool tasks.
 * Hand off the exact command, revision, input digest, report path, limits and failed checks.
   Give subagents different output folders. Keep the closed exam sealed.

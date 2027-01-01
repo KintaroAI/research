@@ -12,7 +12,7 @@ import subprocess
 import sys
 import unittest
 
-from . import VERSION, probes, public, systems
+from . import VERSION, compare, probes, public, systems
 from .metrics import summarize
 from .report import markdown, save
 from .run import evaluate
@@ -117,6 +117,8 @@ def run(args):
                     raise ValueError("inconsistent answer coverage, use null to abstain")
             histories.append(history)
             queries.extend(rows)
+        if args.dataset == "public" and len(seen) % 250 == 0:
+            print(f"Processed {len(seen)} histories · {dataset}", file=sys.stderr, flush=True)
     if not seen:
         raise ValueError("no cases selected")
     if args.limit and len(seen) != args.limit:
@@ -144,7 +146,7 @@ def run(args):
     if args.json:
         print(json.dumps(report, allow_nan=False))
     else:
-        print(markdown(report).split("\n\nRecords gives")[0])
+        print(markdown(report, brief=True))
         if args.out:
             print(f"\nSaved {args.out / 'report.md'}")
     return 0
@@ -156,6 +158,13 @@ def main():
     commands.add_parser("list", help="show probes, systems and public inputs")
     check = commands.add_parser("check", help="offline tests, no downloads or GPU")
     check.add_argument("--sources", type=Path, help="also verify the pinned input folder and all public cases")
+    diff = commands.add_parser("compare", help="count gains and losses on matched saved outputs")
+    diff.add_argument("folder", type=Path, help="saved run")
+    diff.add_argument("baseline")
+    diff.add_argument("candidate")
+    diff.add_argument("--other", type=Path, help="use candidate from another matched run")
+    diff.add_argument("--metric", choices=compare.METRICS, default="all")
+    diff.add_argument("--json", action="store_true", help="include IDs for changed cases")
     p = commands.add_parser("run", help="evaluate on a shared chronological stream")
     p.add_argument("dataset", nargs="?", default="local", choices=("local", *probes.FAMILIES, *PUBLIC))
     p.add_argument("--data", type=Path, help="local public input or custom JSONL")
@@ -179,6 +188,13 @@ def main():
                 return 1
             if args.sources:
                 public.check(args.sources.expanduser())
+            return 0
+        if args.action == "compare":
+            data = compare.paired(args.folder, args.baseline, args.candidate, args.other, args.metric)
+            if args.json:
+                print(json.dumps(data))
+            else:
+                compare.show(data)
             return 0
         return run(args)
     except (OSError, ValueError, KeyError, ImportError, AttributeError, TypeError) as exc:

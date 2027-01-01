@@ -14,11 +14,12 @@ a clean checkout. No model, GPU, network, existing notebook or closed exam is ne
 
 The default run covers 12 histories and 42 questions per system at two archive
 sizes. A dash means no eligible score. To see answer accuracy too, run the
-copy example. An empty memory should make the copy reader abstain.
+copy example. An empty memory should make the copy reader refuse every answerable
+question. Check the Refuse answerable column or `scores.refused` in JSON.
 
 ```bash
 example=llm-fundamentals/dev/memory_eval/example.py
-./memory-eval run mqar --reader "$example" --system notebook --system empty
+./memory-eval run mqar --reader "$example" --system notebook --system oracle --system empty
 ```
 
 ## Choose a test
@@ -46,9 +47,18 @@ out="$base/runs/$(date -u +%Y%m%dT%H%M%SZ)-chains-$$"
   --system notebook --system recent --system random \
   --system llm-fundamentals/dev/memory_eval/example.py --out "$out"
 cat "$out/report.md"
+./memory-eval compare "$out" recent notebook
+./memory-eval compare "$out" notebook llm-fundamentals/dev/memory_eval/example.py --metric any --json
 ```
 
-Use a fresh output directory for each command. The runner refuses to overwrite
+The first system after the path is the baseline. The last is the candidate.
+`compare` counts changes on exactly matched questions, by default on complete
+support. With `--json` it lists the changed case IDs and query numbers.
+To compare two saved runs, pass `--other SECOND_DIRECTORY` for the candidate.
+The command rejects different input fingerprints, depths or reader specifications.
+Check the code and environment separately, especially for model and plugin changes.
+
+Use a fresh output directory for each run. The runner refuses to overwrite
 one. Only completed runs have a valid `report.json`. Without `--out` results go
 to stdout. Use `--json` for the full machine-readable summary. Runs are serial.
 SQLite scratch files go to the local temporary directory. For a faster check on

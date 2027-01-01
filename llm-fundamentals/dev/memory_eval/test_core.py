@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from . import example, mqar, musique, probes, public, schema, systems
+from . import compare, example, mqar, musique, probes, public, schema, systems
 from .metrics import score, stats
 from .run import evaluate, no_overlap, query
 from .schema import Case, Query
@@ -153,6 +153,24 @@ class Tests(TestCase):
         row, = run_case(case)
         self.assertEqual(row["ranking"], [2])
         self.assertEqual((row["candidates"],row["zero_overlap"]), (2,[]))
+
+    def test_paired_and_mismatched_reports(self):
+        with TemporaryDirectory() as tmp:
+            a, b = Path(tmp)/"a", Path(tmp)/"b"
+            cmd = [sys.executable, str(ROOT/"memory-eval"), "run", "chains", "--sizes", "16",
+                   "--system", "oracle", "--system", "empty"]
+            for depth, folder in [(3, a), (4, b)]:
+                subprocess.run(cmd+["-k", str(depth), "--out", str(folder)], capture_output=True, check=True)
+            result, = compare.paired(a, "empty", "oracle")["results"]
+            self.assertEqual((result["n"], result["candidate"], len(result["gained"])), (3,2,2))
+            with self.assertRaisesRegex(ValueError, "unmatched k"):
+                compare.paired(a, "empty", "oracle", other=b)
+            with self.assertRaisesRegex(ValueError, "no eligible"):
+                compare.paired(a, "empty", "oracle", metric="em")
+            log = a/"queries.jsonl"
+            log.write_text(log.read_text().splitlines()[0]+"\n")
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                compare.paired(a, "empty", "oracle")
 
     def test_cli_files_and_plugins(self):
         with TemporaryDirectory() as tmp:
