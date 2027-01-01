@@ -40,3 +40,13 @@ live-pilot live-run live-verify:
 	timeout 3000 $(PYTHON) -Bu ../dev/pickup_live.py $(patsubst live-%,%,$@) "$(OUT)" "$(MODEL)"
 diagnostics:
 	$(PYTHON) -B ../dev/pickup_diagnostics.py "$(OUT)/$(SPLIT)"
+
+.PHONY: overview
+PAGES ?= $(HOME)/data/research/2027-01-01-continuous
+overview:
+	$(PYTHON) -B ../dev/pickup_diagnostics.py "$(OUT)/run" >"$(OUT)/run/diagnostics-v2.json"
+	python3 -B ../dev/continuous_overview.py "$(OUT)" "$(PAGES)"
+
+.PHONY: overview-browser
+overview-browser: overview
+	node overview_test.cjs "$(PAGES)"

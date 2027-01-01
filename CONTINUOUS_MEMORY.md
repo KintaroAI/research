@@ -8,6 +8,136 @@ find the next record. Keep earlier versions accessible. The practical
 test is to restart, inspect the evidence available at the time and
 change a relevant event to see exactly which answer changes.
 
+## Try it in one command
+
+From the root, run `./memory --demo`. This CPU example uses a temporary
+notebook. The fishing story is observation 1. A fact puts Lily in
+Boston at 2. Intervening activities include another story about Lucy.
+An update at 6 puts Lily in Chicago. Ask at 1 and the notebook asks for
+the missing city. Ask at 5 after closing and reopening and the earlier
+evidence is still available. The example supplies the key Lily. Use
+`./memory --demo --reader` to let the frozen model choose between Lily
+and Lucy and draft an answer. The reader needs the study environment
+described [below](#optional-frozen-reader). The demo discards its
+temporary notebook. Neither option sends observations to a service.
+
+[Open all eight studies](/home/user/data/research/2027-01-01-continuous/index.html)
+or [try story 10](/home/user/data/research/2027-01-01-continuous/pickup.html#10/hint/final/0/0/hint).
+The offline viewer shows the recorded decisions. It needs no model.
+
+## Give one context to a reasoning model
+
+The fragment and the question play different roles. The first is what
+you have already seen when you return. It selects a passage. Only then
+does the notebook add the question and any requested current facts.
+One local process can keep the reader loaded. No chat messages, guesses,
+drafts or retrieved passages become new observations on their own.
+
+Here is a standalone CPU example for a work project.
+
+```bash
+work=$(mktemp -d)
+day="$work/project.db"
+./memory "$day" init
+./memory "$day" add --label launch 'Iris drafted the scale drawing. Check the beam length before ordering.'
+./memory "$day" fact Iris office Boston
+./memory "$day" add --label travel 'Collect the tickets before boarding.'
+./memory "$day" fact Iris office Chicago
+./memory "$day" resume 'Finalizing the beam length.' --label launch --mode book \
+    --include Iris office --question 'What should I check, and which office should I contact?'
+./memory "$day" --json resume 'Finalizing the beam length.' --label launch --mode book \
+    --include Iris office --question 'Where is the drafter based?' --at 3
+./memory "$day" lookup Iris office
+./memory "$day" open 2
+```
+
+Use `result["context"]["message"]` when `result["context"]["status"]`
+is `ready`. This is a single user message with a small JSON evidence
+block, the fragment and the question. It contains one passage or
+note, its observation number, the cutoff and up to four fact versions
+including any followed field. If status is `clarify`, use the
+`request` field. There is no prepared message. In either case
+inspect the retrieved evidence. The outer search trace does not belong
+in the prompt.
+
+* A fact has an exact, case-sensitive subject and field. Each call to
+  `fact` appends a version, including repeated values. All fact and
+  passage numbers share one clock. `lookup` returns the most recent
+  version at the requested time. `recent` and text search cover only
+  passages. Fact writes do not affect word counts or the note backlog.
+  Existing passage-only notebooks need no migration.
+* `--include SUBJECT FIELD` asks for a known key. Repeat to add
+  other facts. `--names Lily Lucy --follow city` asks the model to
+  resolve the key from a selected passage first. With `--question`
+  the notebook asks for clarification if both names are present,
+  the two orders disagree, a name lacks evidence or a fact is missing.
+  Without a question, the raw two-choice lookup follows the measured
+  protocol and may accept a passage mentioning both. Check the warning.
+  A plausible name in a different passage can still mislead either path.
+* `--mode book --label NAME` looks through the latest 256 passages in
+  a **known** collection. Unlike the 32-passage label filter it keeps
+  zero-overlap candidates, using recency to break ties. This lets the
+  model check a continuation even when none of its words match.
+  A purely lexical question with no shared terms asks for another
+  clue. Older passages outside the cap may still be available at
+  an earlier cutoff. Unknown labels do not trigger a global fallback.
+* `--rank note --reopen 4` scores notes against the returning words,
+  rescores the best four using the stored originals, and reads one
+  passage. Original score ties keep the earlier lexical order.
+  The model score gap is the second-best loss minus the winning loss,
+  in nats per token, on that final list. It measures relative fit
+  among the candidates that were examined. It cannot tell you if the
+  original even reached the list. With `--min-gap X` a smaller gap
+  or a missing second score stops before any name or fact lookup.
+  There is no calibrated default. With `--question`, an exact model
+  tie also prompts for a longer fragment.
+* `--question '…' --draft` optionally invokes the same frozen model.
+  Local drafts allow 4,096 input tokens and 96 generated tokens. The
+  message builder allows 32,768 UTF-8 bytes. An oversized message
+  requests a shorter input. Drafts, including citations they generate,
+  are unverified. Printed evidence numbers come from the database.
+  Only use trusted input. Storing text as JSON cannot prevent a model
+  from following instructions in it.
+
+### Reuse a process
+
+`stream` reads one JSON list of command arguments per line. It emits
+one JSON result or error per line and loads the reader lazily. Inputs
+are handled in order. Every line is a new request with no hidden
+conversation. Pass more of the return explicitly as it arrives.
+A fact or passage can arrive between requests. Reads stay at their
+selected cutoff. The model remains frozen. Use the database created
+above for this CPU example.
+
+```bash
+./memory "$day" stream <<'STREAM'
+["resume","beam","--mode","book","--label","launch"]
+["fact","Iris","office","Denver"]
+["resume","beam length","--label","launch","--include","Iris","office","--question","Where is the drafter based now?"]
+["lookup","Iris","office","--at","4"]
+STREAM
+```
+
+For an existing notebook, copy the SQLite file from the data directory
+to local disk before using it. The small pilot contains 2,048 passages
+plus 32 visits. The full notebook contains 65,536 passages and 32 visits.
+Both contain the original calendar and a single spelling per story. They
+exclude questions, probe answers and alternate histories. Choose a label
+and fragment in the [viewer](/home/user/data/research/2027-01-01-continuous/pickup.html)
+and expand the command at the bottom of the page. Use the **run** file
+with the viewer. The full file is about 902 MiB. Each story has an artificial label.
+To end a stream, send end of input with Ctrl-D on Linux.
+
+```bash
+folder="$HOME/data/research/llm-fundamentals/exp_00610/001_pickup"
+work=$(mktemp -d)
+cp "$folder/run/notebook.db" "$work/notebook.db"
+./memory "$work/notebook.db" open 5516 --note
+./memory "$work/notebook.db" lookup Ben city --at 16400
+./memory "$work/notebook.db" lookup Ben city
+./memory "$work/notebook.db" stream
+```
+
 ## Search a notebook locally
 
 From the repository root, run the following in one shell. The notebook
@@ -37,7 +167,8 @@ For multiline input, pipe text to `./memory "$book" add -`.
 Each observation may contain up to 8,192 characters.
 
 The prototype indexes English words and simple plurals. Names are
-searchable in your notebook. The study suppresses the 16 possible
+searchable by default. Use `init --ignore Lily Lucy` to exclude specific
+names from word search and mask them for model ranking. The study suppresses the 16 possible
 names in its index to rule out a shortcut. An unlabeled query considers
 up to 96 distinct terms. The current default reads the newest 16
 matches for each of 12 rare terms. A frequent word can crowd out an
@@ -65,7 +196,8 @@ passage. It defaults to combined word-pair and age sampling when the
 extra index exists. `--mode spaced` uses sampled single words. The
 pair directory adds a substantial storage cost. `--label` uses a
 separate search over the last 32 records with that label. Only use
-a label you actually know. New observations extend an enabled index
+a label you actually know. Use `--mode book` with `resume` for the
+256-passage option. New observations extend an enabled index
 in the same transaction. Each search can use `--at N`.
 
 ### Optional frozen reader
@@ -107,7 +239,7 @@ cue='The boat rocked gently on the lake as the fishing line began to move.'
   after the model answers. It cannot establish that the passage itself
   was the right one. A wrong memory can contain a plausible name.
 * CPU search and source checks still access text. Saved notes do not
-  replace the original. Personal notes keep names in search. The F609
+  replace the original. Personal notes keep names in search by default. The F609
   study deliberately masks its 16 names for ranking and uses saved
   token IDs. The CLI re-encodes the note text, so use the study scripts
   for exact reproduction. Each command loads the model only when

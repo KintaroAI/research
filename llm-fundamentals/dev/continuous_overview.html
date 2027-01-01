@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Continuous memory · January 2027</title>
+<style>
+:root{--ink:#15333c;--dim:#465f67;--green:#006251;--teal:#e2eee8;--rust:#9d472b;--line:#c8d9d0;--paper:#f6f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:1180px;margin:auto;padding:24px 32px 84px}nav,header,.between,.group{display:flex;gap:14px;align-items:center;flex-wrap:wrap}nav,header,.between{justify-content:space-between}
+nav{padding-bottom:14px;border-bottom:1px solid var(--line)}nav span,h3,.cap{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+a{color:var(--green);font-weight:650;text-underline-offset:3px}header{margin:32px 0 24px}
+h1,h2,p,h3{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+h1{font-size:clamp(38px,5vw,61px)}h2{font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+p{max-width:73ch}p+p{margin-top:10px}a.btn,.group button{padding:9px 15px;border-radius:9px;border:1px solid var(--green);text-decoration:none}
+a.btn,.group button[aria-pressed="true"]{background:var(--green);color:white}
+.group{gap:5px}.group button{font:inherit;color:var(--green);background:white;cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b15d00;outline-offset:3px}
+.hero,.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.hero{grid-template-columns:1.25fr 1fr;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.dark,.light,.cost,.card{padding:25px;background:#fffefa;min-width:0}.dark{background:#133e42;color:white}.dark h3{color:#ace1cc}
+.dark a{color:#ffdf91}.dark p{max-width:54ch}.big{font:500 clamp(53px,6vw,76px)/1.1 Georgia,serif;margin:14px 0 8px}.big span{font:500 20px system-ui,sans-serif;color:#c5eade}
+.track{background:#e9eeea;height:13px;border-radius:4px;position:relative;margin:5px 0 16px}
+.track i,.track b{position:absolute;height:100%;border-radius:4px;background:#157b69}
+.track.comp i{background:#526e8f}.track b{background:var(--rust)}.chart{margin:18px 0 6px}
+.note,.minor{font-size:.91rem;color:var(--dim)}.note{margin-top:8px}.line{border-top:1px solid var(--line);padding-top:12px}
+section{margin-top:34px}.card,.cost{border:1px solid var(--line);border-radius:14px}.card h3,.light h3{margin-bottom:10px}
+.case{display:grid;grid-template-columns:auto minmax(0,1fr);gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}
+.case:last-child{border:0}.case .id{font-size:.88rem;color:var(--dim);letter-spacing:.02em;padding-top:2px}
+.case p{margin-top:4px;color:var(--dim);font-size:.96rem}.case strong{font-size:1.05rem}.case div div{display:flex;gap:12px;font-size:.92rem;margin-top:7px}
+.cost{margin-top:18px}.gap{margin-top:15px}
+input[type=range]{width:100%;accent-color:var(--green)}.period button{border:1px solid #729287;color:var(--ink);background:var(--paper);border-radius:6px;padding:6px 9px;font-size:.9rem;cursor:pointer}
+code,pre{font-size:.87rem;background:#e9efe9;padding:3px;border-radius:4px}pre{padding:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+#results{font-size:1.15rem;font-weight:650;margin-top:12px}#scope{font-size:.92rem}#units{font-size:1.25rem;font-weight:700}
+@media(max-width:810px){.hero,.two{grid-template-columns:1fr}.two{gap:14px}main{padding:16px}.card,.cost,.dark,.light{padding:18px}.group button{padding:8px 10px}.case{gap:9px}header{margin:20px 0}}
+@media(max-width:490px){body{font-size:15px}main{padding:11px}.cost,.card,.dark,.light{padding:14px}.group{font-size:.86rem}.case{display:block}.case .id{display:block;margin-bottom:4px}}
+</style></head>
+<body><main>
+<nav><span>Research notebook · 01 Jan 2027</span><div class="group"><a href="#studies">Eight studies</a> &nbsp; <a href="guide.html">Local guide</a></div></nav>
+<header><div><h1>Returning after an interruption</h1><p class="gap">One chronological journal, a frozen reader and a practical question. Can a few words bring the right story back, then lead to a fact that has changed?</p></div><a class="btn" href="pickup.html">Explore 384 stories →</a></header>
+<div class="hero">
+<div class="dark"><h3>Story and current visit · F610</h3><div class="big" id="number"></div>
+<p id="main"></p>
+<p id="risks"></p>
+<p class="gap"><a href="pickup.html#10/hint/final/0/0/hint">Watch story 10 come back</a> &nbsp; <a href="pickup.html#22/hint/final/1/0/hint">See a regression</a></p>
+</div>
+<div class="light"><h3>Finding the right passage</h3>
+<div class="group" id="scope"><button id="hint" aria-pressed="true">Known book</button><button id="global" aria-pressed="false">No hint</button></div>
+<div id="progress" class="chart" aria-live="polite"></div><p class="note">Returning fragments grow from 8 to about 50 words. The last step asks for the current city using the recovered name.</p>
+</div>
+</div>
+<p class="note">Open development stories. Success requires the right source and current visit across name edits, answer orders and city swaps. Each case counts once. Choosing a book changes both the available information and the search procedure.</p>
+<section><h2>Which parts can we rely on?</h2>
+<div class="two">
+<article class="card"><h3>Records survive interruptions</h3>
+<p>A handover journal gave 2,044 correct answers with the right evidence in 2,048 questions. A fixed program chose the records. When the reader chose for itself, only 193 answers passed.</p>
+<p><a href="choices.html">Inspect a search that ended too soon</a></p></article>
+<article class="card"><h3>Names can lead to the next fact</h3>
+<p>Given the right passage, looking up the recovered name succeeded in all 384 stories. A literal count also succeeded in all 384. Asked for the city directly, the same model passed 240 with a passage and 160 with a note.</p>
+<p><a href="pickup.html#13/hint/final/0/0/oracle">Inspect a name that disappeared</a></p></article>
+</div>
+<article class="cost">
+<h3>When do shorter notes pay for themselves?</h3>
+<p class="gap">On the same 16 candidates, ranking notes and checking four originals retained 339 of 345 wins. It used 61% of the input positions needed to rank every original. Writing the notes first is expensive.</p>
+<div class="two gap"><div>
+<label for="queries">Returns to a fixed archive</label>
+<div id="units"></div><input id="queries" type="range" min="1" max="50000" value="384" step="1">
+<div class="group period"><button value="384">384 observed</button><button value="10000">10,000</button><button value="50000">50,000</button></div>
+<div class="gap"><label><input type="checkbox" id="dual"> Also write readable notes with names</label></div>
+</div><div aria-live="polite"><div id="cost"></div><p id="results"></p></div></div>
+<p class="note line">This is a projection. One unit per input or generated token, including end markers. Rust shows writing, green shows ranking with notes and blue shows ranking originals. No new passages, same request mix, no answer calls or index costs. Token counts cannot predict elapsed time on their own.</p>
+</article>
+</section>
+<section id="studies"><h2>Eight studies, two tasks</h2>
+<div class="two">
+<article class="card"><h3>Follow a chain of evidence</h3>
+<div id="first"></div></article>
+<article class="card"><h3>Rebuild the context of a story</h3><div id="second"></div>
+<div class="gap line"><h3>What remains open</h3>
+<p>Every successful final book lookup shared at least one indexed term with its source. How well would the memory handle a paraphrase or a confident match to the wrong story? The score gap is a promising warning sign. It needs testing on fresh examples.</p></div>
+</article>
+</div></section>
+<section id="files"><h2>Try the notebook</h2>
+<p>The CPU example changes Lily’s city, reopens the earlier view and asks what information was missing. It writes to a temporary directory. The second command adds the local frozen model when installed.</p>
+<pre>./memory --demo
+./memory --demo --reader</pre>
+<p><a href="guide.html">Read the notebook guide</a> · <a href="live.html">How the command is checked</a></p>
+<p class="minor">On the research machine, the full archive and measurement files live in <code>~/data/research/llm-fundamentals/exp_00610/001_pickup/run/</code>. Copy <code>notebook.db</code> to local disk before opening it. The portable bundle contains the command, reports and interactive examples. Model weights and study databases remain separate. Source links open the repository online.</p>
+</section>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($("data").textContent);
+const fmt=n=>n.toLocaleString("en-US"),pct=n=>(100*n).toFixed(1)+"%";
+function element(tag,text,style){const x=document.createElement(tag);if(text!=null)x.textContent=text;if(style)x.className=style;return x}
+function bar(parent,label,value,w,max,first=0,alt=false){
+ const caption=element("div",null,"between");caption.append(element("span",label),element("b",value));parent.append(caption);
+ const t=element("div",null,"track"+(alt?" comp":"")),fill=element("i");
+ fill.style.width=(100*w/max)+"%";t.append(fill);
+ if(first){const extra=element("b");extra.style.width=(100*first/max)+"%";t.append(extra)}
+ parent.append(t);
+}
+function detail(key){
+ const a=data.groups["final/"+key], actual=data.base[key],p=$("progress");
+ for(const k of ["hint","global"])$(k).setAttribute("aria-pressed",String(k===key));
+ $("number").replaceChildren(document.createTextNode(a.strict+" "),element("span","of "+a.n+" · "+pct(a.strict/a.n)));
+ $("main").textContent=key==="hint"?"The reader knows which of 256 collections to search. It ranks passages within the book, uses notes to choose four to reopen, then looks up the character’s latest visit.":"With no book supplied, word and word-pair searches select candidates from all 65,536 passages. The reader uses the same note and rereading procedure.";
+ $("risks").textContent="On the stored spelling alone, "+actual.wrong_source+" of "+actual.accepted+" accepted lookups followed a wrong passage. "+actual.lucky+" still gave the right city by chance.";
+ p.replaceChildren();
+ for(const [s,label] of [["eight","8 words"],["longer","24 words"],["final","Full fragment"]]){
+  const r=data.ranks[s+"/"+key];bar(p,label,r.open4+" / "+r.n,r.open4,r.n);
+ }
+}
+function price(){
+ const n=Number($("queries").value),s=data.ranks["final/hint"],w=data.writing[$("dual").checked?"both_views":"rank_only"];
+ const writing=w.inputs+w.generated,all=s.tokens_source/s.n*n,notes=s.tokens_open4/s.n*n+writing,scale=Math.max(notes,all);
+ $("units").textContent=fmt(n);const h=$("cost");h.replaceChildren();
+ const units=x=>(x/1e6).toFixed(2)+"M";
+ bar(h,"Rank originals",units(all),all,scale,0,true);
+ bar(h,"Write and rank",units(notes),notes,scale,writing);
+ $("results").textContent="Projected break-even at "+fmt(Math.ceil(writing*s.n/(s.tokens_source-s.tokens_open4)))+" returns.";
+}
+for(const [id,name,text,view] of [
+ [603,"Record the handovers","Change the original owner while keeping everything afterwards fixed.","transfers"],
+ [604,"Choose what to open","The reader often stopped as soon as it knew a box’s color.","choices"],
+ [605,"Make the roles visible","Just reversing labeled records moved 1,678 correct answers to 1,862.","display"],
+ [606,"Translate a question","Four demonstrations helped. A keyword rule still solved 544 of 768 questions, against 339 for the model."],
+ [607,"Give concrete examples","On fresh wording, miniature scenarios lifted correct requests from 289 to 421 of 768.","questions"],
+ [608,"Resume a story","Six of 192 stories returned through search. Giving the correct opening recovered all 192.","reading"],
+ [609,"Make notes compete","Ranking and answering with notes recovered 63 stories. Reading the selected original recovered 75.","notes"],
+ [610,"Recover a changing fact","A known activity narrowed the search. The next link had to use the most recent visit.","pickup"]
+]){
+ const c=element("div",null,"case"),body=element("div"),links=element("div"),a=element("a","Report");a.href="F"+id+".html";links.append(a);
+ if(view){const b=element("a","Replay");b.href=view+".html";links.append(b)}
+ body.append(element("strong",name),element("p",text),links);c.append(element("span","F"+id,"id"),body);$(id<608?"first":"second").append(c);
+}
+$("global").onclick=()=>detail("global");$("hint").onclick=()=>detail("hint");detail("hint");
+$("queries").oninput=price;$("dual").onchange=price;
+document.querySelectorAll(".period button").forEach(b=>b.onclick=()=>{$("queries").value=b.value;price()});price();
+</script></body></html>
