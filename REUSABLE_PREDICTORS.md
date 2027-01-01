@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F603](llm-fundamentals/00603-memory-transfer-history/README.md)
 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. The activity, event schema and question program were supplied.
 
-**Next** Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off. Use the [verified handovers](llm-fundamentals/00603-memory-transfer-history/README.md) and GPU 0. F603 is complete. Keep the closed exam sealed.
+**In progress** [F604 plan](llm-fundamentals/tasks/00592-memory-reader-choices.md) · Can a frozen reader request its own evidence within three lookups? Check `./lab status requests-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00604/001_choices`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

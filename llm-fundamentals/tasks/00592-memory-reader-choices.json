@@ -1,0 +1,109 @@
+{
+  "id": "memory-reader-choices",
+  "plan": "llm-fundamentals/tasks/00592-memory-reader-choices.md",
+  "plan_sha256": "b23ba617a3fedbe0b3b7afe780440f263388154f2d76f62cc53e2e20fe06e8c3",
+  "setup": "Use the F603 journal with the same frozen Qwen and an unchanged final prompt across evidence conditions.",
+  "claim": "Can a frozen reader request its own evidence within three lookups?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prompts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require exact prompts check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "middle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact middle check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "initial",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact initial check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "current",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact current check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "city",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact city check on pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "grammar",
+      "op": "==",
+      "limit": 0,
+      "min_count": 384,
+      "reason": "Require exact grammar check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "conflict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact conflict check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "missing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact missing check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "past",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact past check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "paired",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact paired check on pilot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require exact damaged check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "menu",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require exact menu check on pilot."
+    }
+  ]
+}

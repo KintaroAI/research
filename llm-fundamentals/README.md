@@ -778,6 +778,7 @@ pip install torch numpy
 | [00601-memory-insufficient](./00601-memory-insufficient/) | Know when a summary lacks evidence | Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. |
 | [00602-memory-transfer-roles](./00602-memory-transfer-roles/) | Preserve who gave what to whom | Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. |
 | [00603-memory-transfer-history](./00603-memory-transfer-history/) | Return after two handovers | Frozen Qwen, seed 603, 64 paired histories per verb family. Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. |
+| [00604-memory-reader-choices](./00604-memory-reader-choices/) | Which record should I open? | Planned · Can a frozen reader request its own evidence within three lookups? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
