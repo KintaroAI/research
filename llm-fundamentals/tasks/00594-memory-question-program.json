@@ -1,0 +1,109 @@
+{
+  "id": "memory-question-program",
+  "plan": "llm-fundamentals/tasks/00594-memory-question-program.md",
+  "plan_sha256": "8157488635a63c61e675d5f4e1298bdd20d0ee8b6c7ad0acd41cb7800030bc6f",
+  "setup": "Keep the F603 journal, execute predicted choices and test two city requests absent from examples.",
+  "claim": "Can a frozen reader compose a time and a property from a question?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prompts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Require exact prompts check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "identity",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Require exact identity check on pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "initial-name",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact initial-name check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "initial-city",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact initial-city check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "middle-name",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact middle-name check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "middle-city",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact middle-city check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "current-name",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact current-name check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "current-city",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact current-city check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "missing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Require exact missing check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "conflict",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Require exact conflict check on pilot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "negative",
+      "op": "==",
+      "limit": 0,
+      "min_count": 4,
+      "reason": "Require exact negative check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "order",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Require exact order check on pilot."
+    }
+  ]
+}

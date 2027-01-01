@@ -780,6 +780,7 @@ pip install torch numpy
 | [00603-memory-transfer-history](./00603-memory-transfer-history/) | Return after two handovers | Frozen Qwen, seed 603, 64 paired histories per verb family. Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. |
 | [00604-memory-reader-choices](./00604-memory-reader-choices/) | Which record should I open? | Frozen Qwen, menu seed 604, 64 matched situations. Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. |
 | [00605-memory-role-display](./00605-memory-role-display/) | Label the two sides of a handover | Frozen Qwen on all F604 questions, four renderings. With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. |
+| [00606-memory-question-program](./00606-memory-question-program/) | Translate a question into two choices | Planned · Can a frozen reader compose a time and a property from a question? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

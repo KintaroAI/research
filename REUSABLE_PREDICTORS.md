@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F605](llm-fundamentals/00605-memory-role-display/README.md)
 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. Even a broken chain gave the original intermediate name 417 times. The city address was supplied.
 
-**Next** Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases. Keep F603 event versions and the consistency check. F605 is complete. Keep the closed exam sealed.
+**In progress** [F606 plan](llm-fundamentals/tasks/00594-memory-question-program.md) · Can a frozen reader compose a time and a property from a question? Check `./lab status program-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00606/001_program`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 
