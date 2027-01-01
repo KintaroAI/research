@@ -17,3 +17,6 @@ test:
 	cd ../dev && $(PYTHON) -B -m unittest test_reading_index test_reading_cases test_reading_cli test_reading_notes test_reading_book test_pickup
 pilot run verify:
 	timeout 11000 $(PYTHON) -Bu ../dev/memory_pickup.py $@ "$(MODEL)" "$(SRC)" "$(CORPUS)" "$(OUT)"
+.PHONY: audit
+audit:
+	$(PYTHON) -Bu ../dev/pickup_audit.py "$(SRC)" "$(CORPUS)" "$(OUT)" "$(MODEL)" $(AUDIT_FLAGS)
