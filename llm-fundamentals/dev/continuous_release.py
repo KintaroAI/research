@@ -65,6 +65,12 @@ def portable(folder, env):
         assert json.loads(call("saved.db","--json","verify"))==saved["checks"]
         assert json.loads(call("saved.db","--json",*req))==r[4]
         assert "#3 Iris" in call("saved.db","console","--read-only",text="history Iris city\n")
+        x = json.loads(call(db,"--json","timeline","-k","2","--at","2"))
+        assert [r["kind"] for r in x["timeline"]]==["passage","fact"]
+        new = json.dumps(["fact","Iris","city","Oslo","--if-at","3"])+"\n"
+        a,b = map(json.loads,call(db,"stream",text=new+new).splitlines())
+        assert a["result"]["added"]==4 and not b["ok"] and "found #4" in b["error"]
+        assert "#4 Iris" in call(db,"timeline") and "#4 Iris" not in call("saved.db","timeline")
     print("Verified checksums, portable files, CPU demo, console, stream, history and snapshot.",flush=True)
 
 

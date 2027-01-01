@@ -29,6 +29,7 @@ def actions(p,*,nested=False):
     fact=child.add_parser("fact",help="record a new version of a named fact")
     lookup=child.add_parser("lookup",help="read a named fact at the requested observation")
     history=child.add_parser("history",help="show previous versions of one fact, newest first")
+    timeline=child.add_parser("timeline",help="see a page of passages and facts together in observation order")
     activities=child.add_parser("activities",help="browse activity labels in the last 256 passages")
     for ap in (fact,lookup,history):
         ap.add_argument("subject")
@@ -37,6 +38,8 @@ def actions(p,*,nested=False):
     note=child.add_parser("add",help="write an observation, using '-' to read standard input")
     note.add_argument("body")
     note.add_argument("--label",default="")
+    for ap in (note,fact):
+        ap.add_argument("--if-at",type=int,metavar="N",help="write only if the last observation is still N")
     status=child.add_parser("status",help="show passage, fact and note counts at a cutoff")
     child.add_parser("index",help="build or catch up a directory of word pairs")
     read=child.add_parser("open",help="show any original observation by number")
@@ -70,7 +73,8 @@ def actions(p,*,nested=False):
     recall.add_argument("--names",nargs=2,metavar=("FIRST","SECOND"),
                         help="ask the model which name the selected passage mentioned")
     history.add_argument("-k",type=int,default=8,help="number of versions, at most 32")
-    for ap in (read,query,recent,write,recall,lookup,status,activities,history):
+    timeline.add_argument("-k",type=int,default=8,help="number of observations, at most 32")
+    for ap in (read,query,recent,write,recall,lookup,status,activities,history,timeline):
         ap.add_argument("--at",type=int,help="last visible observation number")
     for ap in (query,recent,recall):
         ap.add_argument("--label",help="limit to this exact label (latest 32 passages, 256 with resume --mode book)")
@@ -99,9 +103,11 @@ def run(store,args,assistant=None):
         return db.index()
     if args.action=="add":
         body=sys.stdin.read(8193) if args.body=="-" else args.body
-        return dict(added=db.append(body,args.label))
+        return dict(added=db.append(body,args.label,if_at=args.if_at))
     if args.action=="fact":
-        return dict(added=db.record(args.subject,args.field,args.value))
+        return dict(added=db.record(args.subject,args.field,args.value,if_at=args.if_at))
+    if args.action=="timeline":
+        return db.timeline(at=args.at,k=args.k)
     if args.action=="activities":
         return db.activities(at=args.at)
     if args.action=="history":
@@ -147,9 +153,15 @@ def render(result):
         print("Saved #"+str(result["added"]))
     elif "indexed" in result:
         print("Indexed through",result["indexed"],"· added",result["added_pairs"],"word pairs")
-    elif "history" in result or "activities" in result:
+    elif "history" in result or "activities" in result or "timeline" in result:
         print("Through observation",result["at"])
-        if "history" in result:
+        if "timeline" in result:
+            for row in result["timeline"]:
+                if row["kind"]=="fact":
+                    show_fact(row)
+                else:
+                    print("#"+str(row["stamp"]),json.dumps(row["label"],ensure_ascii=False),"·",row["body"])
+        elif "history" in result:
             for row in result["history"]:
                 show_fact(row)
             if not result["history"]:
@@ -299,7 +311,7 @@ def console(db,assistant,*,readonly=False):
     parser=ConsoleParser(prog="memory")
     actions(parser,nested=True)
     print("Notebook console · "+("read only" if readonly else "writes saved immediately"))
-    print("Try status, activities, recent, or help resume. Type exit to close.")
+    print("Try timeline, status, activities, or help resume. Type exit to close.")
     try:
         while True:
             try:

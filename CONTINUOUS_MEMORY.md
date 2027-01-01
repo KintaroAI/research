@@ -49,6 +49,35 @@ inspect an existing file without recording changes. Use `help`,
 multiword text. No shell commands are evaluated. The model, if used,
 stays loaded for the session. Each request supplies its own fragment.
 
+### Come back after an interruption
+
+`timeline` shows both passages and facts, in the order they happened.
+It returns the last eight by default. Use `-k` for 1–32 observations
+and `--at` to go back. The JSON field `next_at` is the cutoff for
+the preceding page. Summaries, requests and drafts never enter this
+list. Here is an example for a fresh `./memory --demo --console`.
+
+```text
+timeline
+fact Lily city Oslo --if-at 6
+timeline -k 2
+fact Lily city Oslo --if-at 6
+timeline --at 6 -k 2
+exit
+```
+
+The first update becomes #7. Repeating the same command is refused.
+The old page ends with #6, Chicago. If the process stops before
+acknowledging a write, reopen the same local file in a writable
+console. Check the timeline. Retry with the **same** `--if-at`
+number to avoid appending twice. If the number has changed, inspect
+what was actually saved before submitting anything new.
+
+`--if-at N` is optional on `add` and `fact`. It compares the last
+observation number inside the write transaction. Use 0 before the first
+observation. It cannot tell who wrote a new record or detect a switch
+to another file. With no guard, repeated writes are separate events.
+
 ## Give one context to a reasoning model
 
 The fragment and the question play different roles. The first is what
@@ -373,7 +402,7 @@ STREAM
   report to passages already visible at N.
 * `summarize --limit 32` takes up to 32 pending passages, oldest first.
   The limit applies to passages, not tokens or seconds. Each command
-  runs to completion before the next line. Keep one writer. A restart
+  runs to completion before the next line. Keep one summary writer. A restart
   uses completed batches. Reissuing a command after an interruption
   may add another batch if earlier work already committed.
 * With missing notes, `--rank note` normally reports an error. Add
@@ -383,6 +412,43 @@ STREAM
   actual ranker. No passage is dropped to favor an older summary.
   This option cannot be combined with an explicit writer or a note
   readout. After catch-up the same request may rank differently.
+
+### Keep recording while the GPU works
+
+For this arrangement use **one local database, one process adding
+observations and one process writing summaries**. Keep your CPU console
+open. In another terminal point the command at the same file. For
+example, for an existing local notebook called `reading.db`, run this in the first terminal.
+
+```bash
+./memory reading.db console
+```
+
+Append entries with `add` and `fact`. Use `status` to see how many
+passages are waiting. In the second terminal request a bounded amount
+of summary work when the GPU is available.
+
+```bash
+./memory reading.db summarize --whole-batches --limit 256
+```
+
+While it runs, the console can keep adding text, recording facts,
+looking up earlier versions and searching on the CPU. New
+observations appear immediately after their transaction commits.
+The summarizer takes the cutoff once at the start. Later arrivals
+wait for another call. Use a second `console` instead of a separate
+command for each turn if you want to keep the model loaded. Use
+only that second process for anything that needs the GPU. A command
+still blocks its own process. There is no automatic scheduler.
+
+SQLite still serializes commits. The notebook generates outside
+the transaction and tries to acquire the write slot between appends.
+A sustained lock can still time out. If this happens, check `status`
+and the latest records before continuing. Start another backfill
+for remaining work. Repeating an `add` or `fact` deliberately creates
+another observation. Stop both writers before moving the file.
+Use a fresh local database or a local working copy, never the
+shared archive. See the [concurrency check](llm-fundamentals/00610-memory-pickup/LIVE.md).
 
 ### Reproduce a writing schedule
 

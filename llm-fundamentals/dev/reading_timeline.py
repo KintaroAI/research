@@ -94,15 +94,27 @@ class Notebook:
                 row["stamp"] = convert(row["stamp"])
         return result
 
-    def append(self, body, label=""):
-        return self._time(append(self.store,body,label))
+    def _expect(self,expected):
+        """Check the shared clock after reserving the write transaction."""
+        if expected is not None:
+            if type(expected) is not int or expected<0:
+                raise ValueError("expected observation must be a nonnegative integer")
+            at = self.clock
+            if at!=expected:
+                raise ValueError(f"expected observation #{expected}, found #{at}. Check timeline before retrying")
 
-    def record(self, subject, field, value):
+    def append(self, body, label="", *, if_at=None):
+        with self.store.batch():
+            self._expect(if_at)
+            return self._time(append(self.store,body,label))
+
+    def record(self, subject, field, value, *, if_at=None):
         """Append, including when the same value is observed twice."""
         check_text(subject)
         check_text(field)
         check_text(value,MAX_TEXT)
         with self.store.batch():
+            self._expect(if_at)
             for sql in (FACTS,KEY,ORDER):
                 self.sql.execute(sql)
             at = self.clock + 1
@@ -178,6 +190,20 @@ class Notebook:
         limit = self._passages(at)
         ids = self.store.recent(k,limit,label)
         return dict(at=at,passages=[dict(self.store.read(i,limit),stamp=self._time(i)) for i in ids])
+
+    def timeline(self, *, at=None, k=8):
+        """One page of both kinds of observation, in the order they arrived."""
+        _count(k)
+        at = self.cutoff(at)
+        before = max(0,at-k)
+        rows = []
+        for stamp in range(before+1,at+1):
+            item = self.open(stamp,at=at)
+            if "fact" in item:
+                rows.append(dict(kind="fact",**item["fact"]))
+            else:
+                rows.append(dict(kind="passage",**item["passages"][0]))
+        return dict(at=at,timeline=rows,next_at=before or None)
 
     def search(self, cue, *, at=None, label=None, k=4):
         at = self.cutoff(at)

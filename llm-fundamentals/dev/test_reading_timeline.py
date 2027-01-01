@@ -26,6 +26,110 @@ class ClockTests(unittest.TestCase):
         with Library(self.path,create=True,ignored=("Lily","Lucy")) as db:
             self.assertEqual(append(db,"An earlier note about rest."),1)
 
+    def test_combined_pages_and_lost_receipts(self):
+        with Library(self.path) as db, Library(self.path) as peer:
+            b = Notebook(db)
+            other = Notebook(peer)
+            self.assertEqual(b.timeline(at=0),dict(at=0,next_at=None,timeline=[]))
+            b.index()
+            self.assertEqual(b.append("Raised a sail.","boat",if_at=1),2)
+            self.assertEqual(other.record("Ben","city","London",if_at=2),3)
+            b.summarize("v",writer)
+            self.assertEqual(other.append("A map of the dock.",if_at=3),4)
+            self.assertEqual(b.record("Ben","city","Oslo",if_at=4),5)
+            before = b.status()
+            for stale in (0,1,2,3,4,6,-1,True):
+                with self.assertRaises(ValueError):
+                    b.append("extra",if_at=stale)
+                with self.assertRaises(ValueError):
+                    other.record("Ben","city","Oslo",if_at=stale)
+            self.assertEqual(other.status(),before)
+            self.assertEqual(through(db),3)
+            tail = b.timeline(k=2)
+            head = other.timeline(k=3,at=tail["next_at"])
+            self.assertIsNone(head["next_at"])
+            items = head["timeline"]+tail["timeline"]
+            self.assertEqual(items,b.timeline()["timeline"])
+            self.assertEqual([x["stamp"] for x in items],list(range(1,6)))
+            self.assertEqual([x["kind"] for x in items],["passage","passage","fact","passage","fact"])
+            self.assertEqual([items[i]["value"] for i in (2,4)],["London","Oslo"])
+            for k in (0,33):
+                with self.assertRaises(ValueError):
+                    b.timeline(k=k)
+            with self.assertRaises(ValueError):
+                b.timeline(at=6)
+
+    def test_conditional_competing_appends(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        gate = Barrier(2,timeout=10)
+        def send(fact):
+            with Library(self.path) as store:
+                b = Notebook(store)
+                gate.wait()
+                try:
+                    if fact:
+                        return b.record("Tom","city","Oslo",if_at=1)
+                    return b.append("Lost a key.",if_at=1)
+                except ValueError as e:
+                    self.assertIn("found #2",str(e))
+                    return None
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertCountEqual(list(pool.map(send,[False,True])),[2,None])
+        with Library(self.path,readonly=True) as store:
+            self.assertEqual(Notebook(store).clock,2)
+
+    def test_recover_one_committed_and_one_unfinished_transaction(self):
+        import sys
+        from reading_integrity import verify
+        # Exit only this disposable child, without closing its SQLite connection.
+        # The first commit lost its reply. The next write spills dirty pages.
+        child = """
+import os,sys
+from reading_book import append
+from reading_index import Library
+from reading_timeline import Notebook
+db = Library(sys.argv[1])
+b = Notebook(db)
+b.index()
+b.record('Iris','city','Rome',if_at=1)
+db.db.execute('PRAGMA cache_size=4')
+with db.batch():
+    for i in range(12):
+        append(db,'the dock lights bridge fishing boats blankets maps old brass key '*80)
+    os._exit(17)
+"""
+        run = subprocess.run([sys.executable,"-B","-c",child,self.path],
+                             cwd=Path(__file__).resolve().parent,capture_output=True)
+        self.assertEqual(run.returncode,17,run.stderr)
+        with Library(self.path) as db:
+            b = Notebook(db)
+            self.assertEqual(verify(db)["at"],2)
+            with self.assertRaisesRegex(ValueError,"found #2"):
+                b.record("Iris","city","Rome",if_at=1)
+            self.assertEqual(b.lookup("Iris","city")["value"],"Rome")
+            self.assertFalse(b.search("boats")["hits"])
+            self.assertEqual(b.append("Try again.",if_at=2),3)
+            self.assertEqual(verify(db)["paired"],2)
+
+    def test_timeline_stream_after_rejection(self):
+        cli = Path(__file__).resolve().parents[2]/"memory"
+        requests = [["fact","Iris","city","Boston","--if-at","1"],
+                    ["add","ticket","--if-at","1"],["timeline","-k","1"],
+                    ["add","ticket","--if-at","2"],["timeline","--at","1"]]
+        proc = subprocess.run([cli,self.path,"stream"],check=True,text=True,capture_output=True,
+                              input="".join(json.dumps(r)+"\n" for r in requests))
+        result = list(map(json.loads,proc.stdout.splitlines()))
+        self.assertEqual([r["ok"] for r in result],[True,False,True,True,True])
+        self.assertIn("found #2",result[1]["error"])
+        self.assertEqual(result[2]["result"]["timeline"][0]["value"],"Boston")
+        self.assertEqual(result[3]["result"]["added"],3)
+        self.assertEqual(result[4]["result"]["timeline"][0]["stamp"],1)
+        view = subprocess.check_output([cli,self.path,"timeline","-k","2"],text=True)
+        self.assertIn("#2 Iris",view)
+        self.assertIn('#3 "" · ticket',view)
+        self.assertIn("--at 1",view)
+
     def test_history(self):
         with Library(self.path) as db:
             book = Notebook(db)

@@ -30,12 +30,14 @@ def digest_text(text):
 
 def append(db: Library,text: str,label=""):
     """Once the pair directory is enabled, extend it atomically with the journal."""
-    with db.batch():
-        index=through(db)
-        stamp=db.append(text,label)
-        if index is not None:
-            catch_up(db)
-        return stamp
+    if not db.db.in_transaction:
+        with db.batch():
+            return append(db,text,label)
+    index=through(db)
+    stamp=db.append(text,label)
+    if index is not None:
+        catch_up(db)
+    return stamp
 
 
 def enable(db: Library):
