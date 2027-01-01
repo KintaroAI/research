@@ -25,7 +25,7 @@ setup:
 prepare:
 	$(PY) -m e5_memory.quad_encode "$(SOURCES)" "$(MODEL)" "$(SHORT)" "$(REF)" "$(TOP)" "$(OUT)"
 check:
-	$(PY) -m e5_memory.quad_check "$(SOURCES)" "$(REF)" "$(OUT)"
+	$(PY) -m e5_memory.quad_check "$(SOURCES)" "$(REF)" "$(OUT)" "$(MODEL)"
 score:
 	$(EVAL) run local --sizes 16,256,4096 $(ARMS) --out "$(OUT)/local"
 	$(EVAL) run mqar --sizes 16,256,4096 $(ARMS) --reader ../dev/memory_eval/example.py --out "$(OUT)/copy"
