@@ -783,6 +783,7 @@ pip install torch numpy
 | [00606-memory-question-program](./00606-memory-question-program/) | Translate a question into two choices | Two choices and a checked executor on the F603 journal. Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. |
 | [00607-memory-concrete-queries](./00607-memory-concrete-queries/) | Ask about a miniature example first | Translate a small answer into a program. Change the people and reverse record order. On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. |
 | [00608-memory-reading](./00608-memory-reading/) | Returning to an interrupted story | One searchable local archive, changing one earlier character name at a time. The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. |
+| [00609-memory-note-rank](./00609-memory-note-rank/) | Choose a memory by predicting the return | Planned · Can a short note predict the next fragment well enough to identify an earlier memory? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

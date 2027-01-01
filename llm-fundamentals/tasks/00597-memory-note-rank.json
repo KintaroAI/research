@@ -1,0 +1,85 @@
+{
+  "id": "memory-note-rank",
+  "plan": "llm-fundamentals/tasks/00597-memory-note-rank.md",
+  "plan_sha256": "e0290cae78c2081cb48e5d5933cf2c9ae5ffcb6ba0522739c8f45ce2d9ab9ac7",
+  "setup": "Compare age sampling, paired clues and frozen likelihood ranking. Answer with and without reopening the source.",
+  "claim": "Can a short note predict the next fragment well enough to identify an earlier memory?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "events",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require exact events check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "masked",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact masked check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Require exact budget check on pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "index",
+      "op": "==",
+      "limit": 0,
+      "min_count": 96,
+      "reason": "Require exact index check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "provided",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact provided check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "empty",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact empty check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "likelihood",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Require exact likelihood check on pilot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "corrupted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact corrupted check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "generation",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require exact generation check on pilot."
+    }
+  ]
+}
