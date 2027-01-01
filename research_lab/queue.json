@@ -1,5 +1,21 @@
 [
   {
+    "id": "memory-routing",
+    "track": "integration",
+    "title": "Can a shared learned summary preserve a search route at an unseen depth?",
+    "hypothesis": "Retrieval supervision can preserve the best passage when child scores disagree.",
+    "test": "Compare F618 with a weighted mean and residual Transformer, plus two slots against their fixed control. Train two merges, test three. Require at least 390 complete LongMemEval hits below 133,692 comparisons and a gain over the matched control.",
+    "prerequisite": "Freeze E5, isolate SQuAD by article, check swapped cues, exact F618 and missing evidence, tail and slot costs and a damaged route.",
+    "stop": "Stop on leakage, failed control, nonfinite loss or the deadline. Reserve time for independent replay.",
+    "cost": "One comparison of four mechanisms and an untrained control, one seed, within four hours.",
+    "evidence": [
+      "F618",
+      "F617",
+      "F540",
+      "F529"
+    ]
+  },
+  {
     "id": "memory-pairs",
     "track": "integration",
     "title": "Can a wider first selection rescue the best passages at four levels?",
