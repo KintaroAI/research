@@ -1,2 +1,6 @@
 #!/bin/sh
-exec python3 -B "$(dirname "$0")/llm-fundamentals/dev/reading_cli.py" "$@"
+# The optional frozen reader lives in the local experiment environment.
+dev="$(dirname "$0")/llm-fundamentals/dev"
+python="$dev/venv/bin/python"
+if ! test -x "$python"; then python=python3; fi
+exec "$python" -B "$dev/reading_cli.py" "$@"
