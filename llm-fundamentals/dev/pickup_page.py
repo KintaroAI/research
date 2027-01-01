@@ -31,6 +31,13 @@ def example(root):
             saved[clock(p)] = ctx
         if p==q["stamp"]:
             assert len(saved[clock(p)])==2
+    live_file = root/"live/live.jsonl"
+    if (root/"live/checked.json").is_file():
+        assert live_file.read_bytes()==(root/"live-replay/live.jsonl").read_bytes()
+        live = {(r["i"],r["stage"]):r["output"] for r in lines(live_file)}
+        assert len(live)==4*len(queries)
+    else:
+        live = {}
     stories = []
     for q in queries:
         i = q["i"]
@@ -63,6 +70,19 @@ def example(root):
                     assert clock(chosen)==outcome["source"] and block["at"]==outcome["at"]
                     picked.update(rows=outcome["rows"],strict=outcome["strict"])
                 block[arm] = picked
+            if live:
+                y = live[i,stage]
+                assert y["at"]==block["at"]
+                p = y["passages"][0]["stamp"]
+                include(p-(16 if p<=n//4+16 else 32),q)
+                assert saved[p][0][0]==y["passages"][0]["body"]
+                truth = clock(q["stamp"])
+                order = [z["stamp"] for z in y["ranking"]]
+                losses = {h["stamp"]:h["note"] for h in r["book"]["hits"]}
+                block["cli"] = dict(p=p,answer=y["answer"],fact=y.get("follow",{}).get("fact"),
+                    pos=order.index(truth)+1 if truth in order else 0,
+                    batch=[[clock(s),round(losses[s],6)] for s in r["hint"]["notes"][:5]],
+                    live=[[z["stamp"],round(z["nll"],6)] for z in y["ranking"][:5]])
             item["stages"][stage] = block
         for arm in ("hint","oracle"):
             item["direct"][arm] = {}

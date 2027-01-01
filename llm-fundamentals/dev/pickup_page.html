@@ -74,6 +74,16 @@ section,.box,details{padding:13px}.bar{gap:7px}.bar #jump{flex-basis:100%}.bar #
 <div><table><thead><tr><th>Source</th><th>Note loss</th><th>Original loss</th></tr></thead><tbody id="ranking"></tbody></table><p class="dim" id="cost"></p></div>
 </div>
 </details>
+<details id="deployed" hidden>
+<summary id="liveTitle"></summary>
+<p class="dim">This replay uses the known book, saved name and original visit schedule. Both runs score the same 16 notes. Only four get a second read. The command runs one request at a time.</p>
+<div class="grid gap">
+<div class="stack"><h3 id="liveStatus"></h3><p id="liveChoice"></p><p id="liveWords" class="source"></p></div>
+<div class="stack"><h3>First five notes</h3><table><thead><tr><th>Rank</th><th>Study</th><th>Command</th></tr></thead><tbody id="liveTable"></tbody></table>
+<p class="dim">Each cell shows the observation and the average loss in nats per token. Lower wins. The fifth note stays closed.</p>
+<p id="liveGap"></p></div>
+</div>
+</details>
 <section id="direct">
 <div class="spread"><h2>Ask for the city directly</h2><div class="row" id="provided"></div></div>
 <p class="dim gap" id="directGuide"></p>
@@ -164,6 +174,23 @@ function details(a){
  dest.append(el("p","Expected "+gold.name+" in "+gold.city+" at #"+gold.time+". "+(stage==="final"?"Earlier, #"+old.time+" placed "+old.name+" in "+old.city+".":"No later visit was visible."),"thin"));
  dest.append(el("span",a.strict?"Passed every paired check":"At least one paired check failed","tag "+tag(a.strict)));
 }
+function liveComparison(part){
+ const c=part.cli,b=part.hint;
+ $("deployed").hidden=!c||scope!=="hint"||who!==story.base||flip;
+ if($("deployed").hidden)return;
+ const changed=c.p!==b.p;
+ show("liveTitle",changed?"The live command chose a different passage · #"+c.p:"The live command chose the same passage · #"+c.p);
+ show("liveStatus",c.p===story.source?"Found the original":"Missed the original · #"+story.source);
+ const fact=c.fact?" The command followed "+c.answer+" to "+c.fact.value+" at #"+c.fact.stamp+".":b.rows?" No visit was opened.":" No name was requested yet.";
+ show("liveChoice","The measured batch chose #"+b.p+". The command chose #"+c.p+"."+fact);
+ marked("liveWords",saved[c.p][0][0],story.pair[story.base]);
+ $("liveTable").replaceChildren();
+ const cell=([n,x])=>"#"+n+(n===story.source?" · true":"")+"  "+x.toFixed(6);
+ c.batch.forEach((item,i)=>row("liveTable",[i+1,cell(item),cell(c.live[i])],i===3));
+ const gap=a=>(a[4][1]-a[3][1]).toFixed(5);
+ show("liveGap",(c.pos?"The true passage ranked "+b.rank+" in the study and "+c.pos+" in the command. ":"Neither shortlist contained the true passage. ")+
+ "The loss gap from fourth to fifth was "+gap(c.batch)+" and "+gap(c.live)+", respectively.");
+}
 function direct(){
  $("direct").hidden=stage!=="final";
  if(stage!=="final")return;
@@ -201,7 +228,7 @@ function paint(){
  show("chosen",q.p?"Chosen passage #"+q.p:"Empty result");show("hit",hit?"Right source":"Missed #"+story.source);$("hit").className="tag "+tag(hit);
  const [body,memo]=addressed(q.p);marked("text",body,name);marked("memo",memo,name);
  $("truthBlock").hidden=hit;show("truthHeading","Expected passage #"+story.source);marked("truth",addressed(story.source)[0],name);
- details(q);direct();
+ details(q);liveComparison(part);direct();
  show("reason",fmt(q.num)+" passages considered, "+q.slots+" shortlisted. "+
   (!q.seen?"The search never reached the source.":!q.pos?"The source fell outside the shortlist.":
    "The correct source ranked "+q.pos+" by shared words and "+q.rank+" by note likelihood."));
@@ -242,12 +269,14 @@ const examples=[
  ["Helped by the book",s=>!s.stages.final.global.strict&&s.stages.final.hint.strict],
  ["Missed despite the book",s=>!s.stages.final.hint.strict],
  ["A note dropped a name",s=>s.direct.oracle.note.some(v=>!v.name)],
- ["Correct lookup, direct miss",s=>s.stages.final.hint.strict&&!s.direct.hint.source.every(v=>v.strict)]
+ ["Correct lookup, direct miss",s=>s.stages.final.hint.strict&&!s.direct.hint.source.every(v=>v.strict)],
+ ["Live command chose differently",s=>s.stages.final.cli&&s.stages.final.cli.p!==s.stages.final.hint.p]
 ];
 $("jump").add(new Option("Find an example…",""));
 examples.forEach(([label,test],i)=>{const n=stories.filter(test).length;if(n)$("jump").add(new Option(label+" ("+n+")",i))});
 $("jump").onchange=()=>{if(!$("jump").value)return;const index=+$("jump").value,f=examples[index][1],j=stories.indexOf(story);
  const match=[...stories.slice(j+1),...stories.slice(0,j+1)].find(f);scope="hint";stage="final";provided=index===4?"oracle":"hint";choose(match.i);
+ if(index===6)$("deployed").open=true;
  if(index===4){who=story.direct.oracle.note.findIndex(v=>!v.name);paint()}$("jump").value=""};
 const first=stories.find(s=>examples[0][1](s)&&examples[2][1](s))||stories.find(examples[0][1])||stories[0];
 function loadAddress(){
@@ -257,6 +286,7 @@ function loadAddress(){
  scope=requested&&(method==="global"||method==="wide"&&stage==="final")?method:"hint";
  provided=requested&&supply==="oracle"?"oracle":"hint";
  if(requested)choose(requested.i,v,swap==="1");else choose(first.i);
+ if(!$("deployed").hidden&&story.stages[stage].cli.p!==story.stages[stage].hint.p)$("deployed").open=true;
 }
 window.addEventListener("hashchange",loadAddress);
 loadAddress();

@@ -23,6 +23,26 @@ async function check(browser) {
     assert.equal(s.source,time(q.stamp))
     assert.equal(s.base,q.base)
   }
+  let changed=[]
+  if(fs.existsSync(path.join(root,"live/checked.json"))){
+    const requests=read("live/live")
+    assert.equal(requests.length,4*byId.size)
+    for(const {i,stage,output:r} of requests){
+      const s=byId.get(i),part=s.stages[stage],c=part.cli
+      assert.equal(c.p,r.passages[0].stamp)
+      assert.equal(data.saved[c.p][0][0],r.passages[0].body)
+      assert.equal(c.answer,r.answer)
+      assert.deepEqual(c.fact,r.follow?.fact||null)
+      assert.equal(c.pos,r.ranking.findIndex(x=>x.stamp===s.source)+1)
+      c.live.forEach(([id,n],j)=>{
+        assert.equal(id,r.ranking[j].stamp)
+        assert.ok(Math.abs(n-r.ranking[j].nll)<0.00000051)
+      })
+      assert.deepEqual(c.batch.slice(0,4).map(x=>x[0]),part.hint.top.map(x=>x[0]))
+      if(stage==="final"&&c.p!==part.hint.p)changed.push(s)
+    }
+    console.log(requests.length,"saved live decisions checked,",changed.length,"changed final choices")
+  }
   const docs=read('docs'),index=read('index'),notes=read('notes')
   for(const [key,ctx] of Object.entries(data.saved)){
     const j=Number(key)-(Number(key)<=data.n/4+16?16:32)-1
@@ -142,6 +162,20 @@ async function check(browser) {
   await p.evaluate(h=>location.hash=h,'#'+change.i)
   await p.waitForFunction(()=>document.querySelector('#scope button[aria-pressed=true]').textContent==='Known book')
   assert.equal(await p.locator('#provided button[aria-pressed="true"]').textContent(),'Book winner')
+  for(const s of changed){
+    await p.evaluate(id=>location.hash="#"+id,s.i)
+    const c=s.stages.final.cli
+    await p.waitForFunction(t=>document.querySelector('#liveWords').textContent===t,data.saved[c.p][0][0])
+    assert.ok(await p.locator('#liveTable').isVisible())
+    assert.equal(await p.locator('#liveTable tr').count(),5)
+    assert.ok((await p.locator('#liveGap').textContent()).includes('and '+c.pos+' in the command'))
+    for(const width of [320,820,1366]){
+      await p.setViewportSize({width,height:890})
+      assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1))
+    }
+    await p.locator('#names button').nth(1-s.base).click()
+    assert.equal(await p.locator('#deployed').isVisible(),false)
+  }
   assert.deepEqual(errors,[])
 }
 ;(async()=>{
