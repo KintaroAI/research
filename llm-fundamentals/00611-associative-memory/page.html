@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the notebook recover? · F611</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f5;color:#152d35;font:16px/1.5 system-ui;margin:0}
+main{max-width:960px;margin:32px auto;padding:0 18px}h1,h2{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(30px,5vw,48px);margin:12px 0 22px}h2{margin-top:0;font-size:25px}h3{margin-bottom:5px}
+section{padding:clamp(15px,3vw,28px);margin:20px auto;background:white;border:1px solid #d6e1df;border-radius:16px}
+small,.small{font-size:14px;color:#39545d}strong{font-weight:650}
+header{font-size:12px;font-weight:700;letter-spacing:.12em;color:#00776d}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+button{font:inherit;font-size:15px;border:1px solid #a5bdbc;border-radius:7px;color:inherit;background:white;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#114550;border-color:#114550}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tile{border-left:4px solid #a5bdbc;padding:10px 14px;background:#edf4f3}
+.selected{border-color:#047c6d;background:#dbf3eb}
+.track{background:#ebefee;border-radius:6px;overflow:hidden;margin:5px 0 14px;height:13px}
+.bar{height:100%;background:#9ebbd6}.all{height:100%;background:#007e72}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap}
+.count{font-variant-numeric:tabular-nums;font-size:14px}
+#answer{padding:15px 0;font-size:18px}a{color:#006858}
+@media(max-width:590px){.grid{grid-template-columns:1fr}main{margin:15px auto}}
+</style>
+<main>
+<header>KINTAROAI &nbsp; / &nbsp; MEMORY LAB &nbsp; / &nbsp; F611</header>
+<h1>What did the notebook recover?</h1>
+<p>One question enters a running archive. First the search must find the evidence.
+Only then can a reader use it. Try changing the wording while keeping the archive fixed.</p>
+<section>
+<h2>Same trip, two questions</h2>
+<p class="small">Recorded example · 16 observations · frozen Qwen2.5-3B-Instruct · two relevant lines shown</p>
+<nav id="cue" aria-label="Question"></nav>
+<div class="grid">
+<div class="tile" id="s1"><small>#1 · Required source</small><br>Joana toured the Acropolis yesterday.</div>
+<div class="tile" id="s12"><small>#12 · Decoy</small><br>Niko bought a guide to Greece but stayed home.</div>
+</div>
+<nav id="method" aria-label="What the reader gets"></nav>
+<div id="answer" aria-live="polite"></div>
+<small>Highlighted records reached the reader. Each request started from the same 16 observations.
+Supplying the correct source checks what the reader can do if search succeeds.</small>
+</section>
+<section>
+<h2>How much evidence reached the first four?</h2>
+<p>3,434 public histories, using the isolated NoLiMa control. The bars show the share of answerable questions
+with <strong style="color:#007e72">all</strong> required records and the share
+with <strong style="color:#456897">at least one</strong>. Neither measures answer accuracy.</p>
+<nav id="search" aria-label="Retrieval method"></nav>
+<div id="results" aria-live="polite"></div>
+<small>A session, a paragraph and a turn have different reading costs. The 30 missing-answer
+questions have no retrieval target. Four records cannot cover 14 of the 470 remaining LongMemEval
+questions. LoCoMo-Plus counts both cue turns. All 33 recency wins there were adjacent.
+In the original NoLiMa panel, an unrelated word on the same line explained all ten short hits.
+Here each fact has its own record and the short prefix stays fixed.</small>
+</section>
+<section>
+<h2>What the system actually does</h2>
+<p><b>Write.</b> Original passages and explicitly recorded facts share an observation clock. Later updates leave earlier versions available.</p>
+<p><b>Find.</b> A fragment activates an index of words and word pairs. The notebook can also narrow search by a supplied activity. The public checks above use the question alone.</p>
+<p><b>Read.</b> In the earlier story experiment the frozen reader scored 16 notes, reopened four originals and chose one. It could use a name to look up a dated fact. That optional path is separate from the charts.</p>
+<p><b>Resume.</b> The selected passage and facts enter one active context at a fixed cutoff. Answers never become evidence automatically.</p>
+<small>Open diagnostic adaptations · <a href="public/report.md">Original public scores</a> · <a href="fixed/report.md">Isolated control</a> · <a href="local/report.md">Local probes</a> · <a href="copy/report.md">Copy check</a></small>
+</section>
+</main>
+<script id="data" type="application/json">DATA_HERE</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent)
+const state={cue:'indirect',method:'notebook',search:'notebook'}
+const names={notebook:'Notebook',recent:'Most recent',random:'Random'}
+const sets={'nolima-fixed':'NoLiMa fixed prefix',longmemeval:'LongMemEval S',musique:'MuSiQue',locomoplus:'LoCoMo-Plus'}
+function controls(id,choices){
+  const nav=document.getElementById(id)
+  for(const [key,title] of Object.entries(choices)){
+    const button=document.createElement('button')
+    button.textContent=title
+    button.onclick=()=>{
+      state[id]=key
+      for(const el of nav.children) el.setAttribute('aria-pressed',el===button)
+      display()
+    }
+    button.setAttribute('aria-pressed',state[id]===key)
+    nav.append(button)
+  }
+}
+function display(){
+  const q=data.checks.find(x=>x.group===state.cue && x.system===state.method)
+  for(const i of [1,12]) document.getElementById('s'+i).classList.toggle('selected',q.ranking.includes(i))
+  const path=q.ranking.length?'Record #'+q.ranking.join(', #'):'No record'
+  document.getElementById('answer').textContent=path+' → '+(q.answer===null?'reader abstained':q.answer)
+  const box=document.getElementById('results')
+  box.replaceChildren()
+  for(const row of data.rows.filter(x=>x.system===state.search)){
+    const a=row.scores.all,b=row.scores.any
+    const title=sets[row.dataset]+(row.scale==='mixed'?'':' · '+row.scale+' lines')
+    const item=document.createElement('div')
+    const label=document.createElement('div')
+    label.className='line'
+    const head=document.createElement('strong'),value=document.createElement('span')
+    head.textContent=title
+    value.className='count'
+    value.textContent='All '+a.total+'/'+a.n+'  ·  Any '+b.total+'/'+b.n
+    label.append(head,value)
+    const track=document.createElement('div'),bar=document.createElement('div'),all=document.createElement('div')
+    track.className='track';bar.className='bar';all.className='all'
+    bar.style.width=100*b.mean+'%';all.style.width=(b.total?100*a.total/b.total:0)+'%'
+    bar.append(all);track.append(bar);item.append(label,track);box.append(item)
+  }
+}
+controls('cue',{indirect:'Who actually visited Greece?',literal:'Who saw the Acropolis?'})
+controls('method',{notebook:'Notebook search',oracle:'Supply the evidence',empty:'No evidence'})
+controls('search',names)
+display()
+</script>
+</html>

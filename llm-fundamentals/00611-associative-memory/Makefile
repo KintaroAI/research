@@ -8,7 +8,7 @@ EXAMPLE = ../dev/memory_eval/example.py
 
 .PHONY: all check run verify
 all: run
-	$(MAKE) verify
+	$(MAKE) verify replay
 
 check:
 	$(EVAL) check --sources "$(SOURCES)"
@@ -37,3 +37,7 @@ page:
 fixed:
 	python3 -B check_placement.py "$(SOURCES)/nolima"
 	$(EVAL) run nolima-fixed --data "$(SOURCES)/nolima" $(FLAGS) --out "$(OUT)/fixed"
+
+.PHONY: replay
+replay:
+	python3 -B replay.py "$(OUT)" "$(SOURCES)"
