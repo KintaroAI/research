@@ -210,3 +210,28 @@ only the current cue and visible observations by the hash of each prefixed
 string. Never search across the memoization file. Read counts measure scored
 vectors, including repeated occurrences. Query timings exclude the shared
 encoder. See the separate single-question timings in F612.
+
+### Compare two summary trees
+
+[F613](llm-fundamentals/00613-e5-tree/README.md) uses the same cache
+and [F444 partitioner](llm-fundamentals/dev/recsa_partition.py) with
+similarity grouping and chronological grouping. Both summarize the passage
+vectors under each node with a normalized sum. For a quick CPU check after
+setting `E5_CACHE` as above, run the three systems together.
+
+```bash
+tools=llm-fundamentals/dev/e5_memory
+llm-fundamentals/dev/venv/bin/python -B ./memory-eval run bridges --sizes 16,256,4096 \
+  --system "$tools/flat.py" --system "$tools/group.py" --system "$tools/time_tree.py"
+```
+
+At most 16 single-window observations fit without pruning. At 16 the
+tree must agree with the scan, although it scores 30 vectors. At 256
+and 4096 the trees score 94 and 158. These counts include internal
+summaries. Use `reads` for work and `candidates` for windows reaching
+the terminal ranker. Several may have the same record address. F613's
+`visited.jsonl` lists those distinct addresses. The archive is rebuilt
+on each changed snapshot. Retention means the fraction of successful
+flat queries still complete after pruning. Additional successes count
+separately. Use the [comparison page](/home/user/data/research/llm-fundamentals/exp_00613/001_tree/index.html)
+to inspect task-level results and cost.

@@ -2402,3 +2402,7 @@ retrieval failures from limits of the reader.
 ## Keep a full scan as a reference for summary routing
 
 **1 January 2027** · [F612](llm-fundamentals/00612-e5-retrieval/README.md) Freeze the E5-base-v2 vectors and preserve the same window boundaries and original addresses in both systems. Changing encoder and routing together would obscure the cost of pruning. Keep exact copying in the tests because E5 lost four bindings.
+
+## Keep flat E5 as the small-archive reference and examine routing losses first
+
+**1 January 2027** · [F613](llm-fundamentals/00613-e5-tree/README.md) The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Time grouping kept 332. Both were slower than the scan on LongMemEval. At 4,096 records Group searched 7.5 times faster on a fixed index while losing one of two bridge cues. Recheck the quality threshold with ten branches before changing the record representation. The full MuSiQue set reached ranking on 1,481 Group questions but only 632 kept all evidence. Selection remains a separate question there.

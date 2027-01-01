@@ -9,6 +9,11 @@ From the repository root use `./memory-eval list`, then `./memory-eval check`.
 Read the [guide](../../../MEMORY_EVAL.md) and the [F611 reference](../../../llm-fundamentals/00611-associative-memory/README.md).
 If asked only to explain existing results, use the reference directly.
 
+* For [flat E5 and its two summary trees](../../../MEMORY_EVAL.md#use-the-frozen-e5-reference)
+  use the same cached passage windows and matched inputs. Separate retained and
+  new successes. Count internal comparisons, distinct terminal source addresses,
+  encoder time and rebuilding. [F612](../../../llm-fundamentals/00612-e5-retrieval/README.md)
+  and [F613](../../../llm-fundamentals/00613-e5-tree/README.md) include the controls.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

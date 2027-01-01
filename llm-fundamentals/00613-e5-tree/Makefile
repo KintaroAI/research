@@ -13,8 +13,8 @@ EVAL=$(PY) ../../memory-eval
 ARMS=--system ../dev/e5_memory/group.py --system ../dev/e5_memory/time_tree.py
 
 .NOTPARALLEL:
-.PHONY: all check score verify timing page
-all: check score verify timing page
+.PHONY: all check score verify overlap timing page
+all: check score verify overlap timing page
 check:
 	$(PY) -m unittest e5_memory.test_tree
 	$(EVAL) check --sources "$(SOURCES)"
@@ -27,6 +27,8 @@ score:
 verify:
 	$(PY) -m e5_memory.verify_tree "$(OUT)" "$(SOURCES)" "$(CACHE)"
 	$(PY) -m e5_memory.tree_audit "$(OUT)" "$(FLAT)" "$(SOURCES)"
+overlap:
+	$(PY) overlap.py "$(FLAT)" "$(OUT)"
 timing:
 	$(PY) -m e5_memory.tree_timing "$(OUT)"
 page:

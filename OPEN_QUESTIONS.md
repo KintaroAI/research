@@ -1401,4 +1401,8 @@ local and copy predictors. Charge both calls and score intact text.
 
 ## What survives selective access to passage vectors?
 
-**1 January 2027** · [F612](llm-fundamentals/00612-e5-retrieval/README.md) Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. With 392 complete LongMemEval successes, can a hierarchy preserve at least 90% while scoring half as many vectors? Track gains and losses separately and measure wall time.
+**1 January 2027** · [F612](llm-fundamentals/00612-e5-retrieval/README.md) Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. With 392 complete LongMemEval successes, can a hierarchy preserve at least 90% while scoring half as many vectors? Track gains and losses separately and measure wall time. [F613](llm-fundamentals/00613-e5-tree/README.md) ruled out both width-eight trees for this target.
+
+## Can a wider beam recover the missing sessions within budget?
+
+**1 January 2027** · [F613](llm-fundamentals/00613-e5-tree/README.md) Eight branches missed the 90% target. Even perfect selection could keep just 349/392 existing successes. Test ten branches against eight on the same Group tree. Count retained multi-source wins, all comparisons, rebuild cost and latency. On these fixed histories ten branches can cost at most 65,000 comparisons. Can it keep 353 without dropping one-source wins?

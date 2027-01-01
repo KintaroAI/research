@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F612](llm-fundamentals/00612-e5-retrieval/README.md)
-Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. It lost four exact copies. Start with `./memory-eval check`. [F611](llm-fundamentals/00611-associative-memory/README.md) defines the open inputs. The [cache instructions](MEMORY_EVAL.md#use-the-frozen-e5-reference) cover CPU reuse.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F613](llm-fundamentals/00613-e5-tree/README.md)
+The two retrieval baselines are verified. [Compare the results](/home/user/data/research/llm-fundamentals/exp_00613/001_tree/index.html). [F612](llm-fundamentals/00612-e5-retrieval/README.md) improved complete MuSiQue retrieval from 307 to 633/2,417 and lost four exact copies. The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. It missed the 90% target. Use the [F611 suite](llm-fundamentals/00611-associative-memory/README.md) and [cached vectors](MEMORY_EVAL.md#use-the-frozen-e5-reference).
 
-**Next** · Use the same E5 vectors in F444’s similarity and chronological trees. Check LongMemEval retention, comparisons and latency against the scan. This second baseline is authorized. Use the pinned F612 vectors and four matched panels. Defer `./lab queue memory-links` until after the comparison. Keep the closed exam sealed.
+**Next** · Test ten branches against eight on the same Group tree. Count retained multi-source wins, all comparisons, rebuild cost and latency. Proposal only. See `./lab queue memory-width`. Ten fits the half-scan budget on this panel. Keep flat E5 for small archives and revisit `memory-links` for MuSiQue. No experiments are running. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

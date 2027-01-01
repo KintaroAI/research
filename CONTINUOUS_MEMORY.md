@@ -659,3 +659,7 @@ Run the [open suite](MEMORY_EVAL.md) or [compare the evidence delivered to the s
 ## [F612](llm-fundamentals/00612-e5-retrieval/README.md) · Dense passage retrieval
 
 Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. It gained 440 and lost 114. During an exact binding check the word index kept all 24 and E5 kept 20. Keep both as references. Use the [frozen vector recipe](MEMORY_EVAL.md#use-the-frozen-e5-reference) before varying which passages the search can see.
+
+## [F613](llm-fundamentals/00613-e5-tree/README.md) · Follow a cue through the summaries
+
+The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Time grouping kept 332. In Group, 45 of the 47 lost queries returned four records. Triggering extra work only when a result list is short misses those cases. Use the [comparison page](/home/user/data/research/llm-fundamentals/exp_00613/001_tree/index.html) to separate sources lost during pruning from failures at ranking. Test ten branches against eight on the same Group tree. Count retained multi-source wins, all comparisons, rebuild cost and latency.

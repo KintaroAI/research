@@ -1,14 +1,31 @@
 [
   {
+    "id": "memory-width",
+    "track": "integration",
+    "title": "Can ten branches retain 90% of full-scan successes?",
+    "hypothesis": "The eight-branch similarity search lost 43 of 47 previously successful queries before ranking. Widening to ten fits the comparison budget on the same LongMemEval histories.",
+    "test": "Test ten branches against eight on the same Group tree. Count retained multi-source wins, all comparisons, rebuild cost and latency. Require at least 353 of 392 retained wins with at most 66,846 vector comparisons over 500 histories. Report new wins separately.",
+    "prerequisite": "Run ./memory-eval check and the F613 setup. Match F612 vectors, input hashes, window ownership and cutoff policy. Confirm width eight reproduces the original before changing the beam. Full-width results must equal the scan.",
+    "stop": "Stop on parity failure, missing sources or changed digests. A quality win alone does not establish speed. Require a lower median before a timing claim.",
+    "cost": "One open CPU comparison on the F612 cache. No training.",
+    "evidence": [
+      "F613",
+      "F612",
+      "F611",
+      "F444"
+    ]
+  },
+  {
     "id": "memory-links",
     "track": "integration",
     "title": "Can a link from the first selected source recover a complete chain?",
     "hypothesis": "For 1,580 MuSiQue questions the notebook proposed all required paragraphs, but only 307 kept them in the first four. A second selection could recover some losses.",
     "test": "On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost.",
-    "prerequisite": "Run ./memory-eval check. Use fresh competing chains and verify that gold evidence fits. Keep candidate costs, returned bytes and decision times. Test the reader on gold and empty evidence before any answer claims. Include flat E5 as a reference for full candidate access. Preserve exact lookup and check rotated questions.",
+    "prerequisite": "Run ./memory-eval check. Use fresh competing chains and verify that gold evidence fits. Keep candidate costs, returned bytes and decision times. Test the reader on gold and empty evidence before any answer claims. Include flat E5 as a reference for full candidate access. Preserve exact lookup and check rotated questions. Log distinct addresses after pruning. Separate candidates that survive from the quality of the final ranking.",
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F613",
       "F612",
       "F611",
       "F610",

@@ -146,7 +146,7 @@ article strong,article div{color:black}table{break-inside:avoid}}
 <p>Which search method brings back enough evidence? Each gets the same questions and up to four
 records. <b>All</b> counts questions with every required record. <b>Any</b> counts questions with
 at least one. Only the synthetic copy test checks answers.</p>
-<nav><a href="#evidence">Public tasks</a><a href="#indirect">Indirect cues</a>
+<nav><a href="#evidence">Public tasks</a><a href="#routes">Pruning losses</a><a href="#speed">Speed</a><a href="#indirect">Indirect cues</a>
 <a href="#copy">Copy test</a><a href="#local">Local probes</a></nav>
 <h2>How much of the E5 scan survives?</h2>
 <p>LongMemEval S. Can the tree keep 90% of the scan’s complete results while using at most 50% of its
@@ -165,11 +165,65 @@ Short histories can cost more to search through a tree. Swipe wide tables to see
 """
 
 
+def diagnostics(tree, flat, local):
+    summary = read(tree/"summary.json")
+    latency = read(flat/"latency.json")
+    timing = read(tree/"timing.json")
+    out = ['<h2 id="routes">Where did the evidence go?</h2>'
+           '<p>Start with questions where the E5 scan found the whole set. A lost case either '
+           'lost a required source during pruning, or delivered it to the ranker and left it '
+           'out of the final four. These counts describe access to evidence.</p>'
+           '<div class="scroll" role="region" aria-label="Lost evidence" tabindex="0">'
+           '<table><thead><tr><th>Tree</th><th>Task</th><th>Kept from scan</th>'
+           '<th>Lost during pruning</th><th>Lost at ranking</th><th>New wins</th></tr></thead><tbody>']
+    for arm, title in zip(("Group", "Time"), METHODS[2:]):
+        for row in summary[arm]["public"]:
+            if row["dataset"] not in ("longmemeval", "musique", "locomoplus"):
+                continue
+            miss = row["lost_before_rank"]
+            out.append(f'<tr><th scope="row">{title}</th><td>{TASKS[row["dataset"]].split(" · ")[0]}</td>'
+                       f'<td>{fraction(row["retained"], row["baseline"])}</td>'
+                       f'<td>{miss}</td><td>{row["lost"]-miss}</td><td>{row["gained"]}</td></tr>')
+    out.append('</tbody></table></div><h2 id="speed">Does less search mean less waiting?</h2>'
+               '<p>Two fixed bridge questions after the index is ready. Each size uses 200 timed '
+               'calls per method with randomized order. Memory counts the active NumPy arrays '
+               'only. Write time comes from the original benchmark. Repeating each cue improves the timing estimate but adds no new questions.</p>'
+               f'<p>Each E5 method also needs the same encoder. A fresh question took a median '
+               f'<b>{latency["p50_ms"]:.2f} ms</b> on the RTX 3090 in a separate test. '
+               'The CPU timings below exclude that shared cost.</p>'
+               '<div class="scroll" role="region" aria-label="CPU retrieval" tabindex="0">'
+               '<table><thead><tr><th>Method</th><th>Records</th><th>Cues found</th><th>Comparisons</th>'
+               '<th>Median ms</th><th>p95 ms</th><th>Write ms</th><th>Index MiB</th></tr></thead><tbody>')
+    for n, costs in timing.items():
+        for index, (arm, title) in enumerate(zip(("Flat", "Group", "Time"), METHODS[1:]), 1):
+            item = costs[arm]
+            pair = local["bridges", int(n)][index]
+            hits = pair["scores"]["all"]["total"]
+            out.append(f'<tr><th scope="row">{title}</th><td>{int(n):,}</td>'
+                       f'<td>{hits}/2</td><td>{item["replies"][0]["reads"]:,}</td>'
+                       f'<td>{item["p50_us"]/1e3:.3f}</td><td>{item["p95_us"]/1e3:.3f}</td>'
+                       f'<td>{pair["write_ms"]:.2f}</td><td>{item["bytes"]/1048576:.2f}</td></tr>')
+    return "".join(out) + "</tbody></table></div>"
+
+
 def main(ref, flat, tree):
     paths = (ref, flat, tree, tree)
     public, fixed, local, copy = [panel(paths, name) for name in ("public", "fixed", "local", "copy")]
-    out = [HEADER, headline(paths, public["longmemeval", "mixed"]), GUIDE]
+    data = read(tree/"summary.json")
+    primary = next(r for r in data["Group"]["public"] if r["dataset"] == "longmemeval")
+    verdict = {True:"met", False:"missed", None:"could not test"}[primary["met_target"]]
+    out = [HEADER, headline(paths, public["longmemeval", "mixed"]),
+           f'<p><b>The similarity tree {verdict} the combined target.</b> It lost {primary["lost"]} '
+           f'previously complete cases. Pruning removed a required session in {primary["lost_before_rank"]} '
+           'of them. Check the remaining candidates before trying to change their ranking.</p>', GUIDE]
     out.extend(table(public[name, "mixed"], False) for name in ("longmemeval", "musique", "locomoplus"))
+    out.append(diagnostics(tree, flat, local))
+    descriptions = []
+    for row, name in zip(local["bridges", 4096][1:], METHODS[1:]):
+        cues = [g for g, group in row["groups"].items() if group["scores"]["all"]["total"]]
+        descriptions.append(name + " · " + (" and ".join(cues) if cues else "neither"))
+    out.append('<p>Recovered cues at 4,096 records</p><ul>' +
+               ''.join(f'<li>{escape(s)}</li>' for s in descriptions) + '</ul>')
     out.append('<h2 id="indirect">Do the words of the question matter?</h2>'
                '<p>The first 16 records stay fixed as the archive grows. Rotate the questions to other '
                'templates and count how often the original target still surfaces. A distinctive sentence '
@@ -184,7 +238,7 @@ def main(ref, flat, tree):
                '<p>The same scripted reader sees each return. Median query time here includes copying. '
                'This repeats the MQAR probes below with the reader enabled.</p>')
     out.extend(table(rows, True) for rows in copy.values())
-    out.append('<h2 id="local">Local probes</h2><p>One generated history per size. Some questions arrive '
+    out.append('<h2 id="local">Local probes</h2><p>Each size uses fixed generated histories. Some questions arrive '
                'before the archive is full. These small counts diagnose specific errors.</p>')
     for name in dict.fromkeys(k for k, _ in local):
         out.append(f'<details><summary>{escape(TASKS[name])}</summary>')
