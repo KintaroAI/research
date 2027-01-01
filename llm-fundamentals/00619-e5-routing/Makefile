@@ -45,3 +45,4 @@ page:
 transfer:
 	$(PY) -m e5_memory.route_transfer "$(WORK)" "$(OUT)"
 	$(PY) -m e5_memory.verify_transfer "$(WORK)" "$(OUT)"
+	$(PY) depth.py "$(WORK)" "$(OUT)"
