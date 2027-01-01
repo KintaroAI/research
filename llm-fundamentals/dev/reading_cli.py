@@ -9,6 +9,7 @@ import sys
 from reading_assist import Assistant
 from reading_timeline import Notebook
 from reading_index import Library
+from reading_context import context
 
 
 def actions(p,*,nested=False):
@@ -46,6 +47,10 @@ def actions(p,*,nested=False):
                         help="rerank the N strongest notes with the original passages")
     recall.add_argument("--follow",metavar="FIELD",
                         help="look up a fact only for a name supported by both answers and the source")
+    recall.add_argument("--question",help="prepare one message for a reasoning model after selecting evidence")
+    recall.add_argument("--include",action="append",nargs=2,metavar=("SUBJECT","FIELD"),default=[],
+                        help="include this fact when building a question, up to four facts in all")
+    recall.add_argument("--draft",action="store_true",help="also draft a local, unverified response to --question")
     recall.add_argument("--read",choices=["source","note"],default="source")
     recall.add_argument("--names",nargs=2,metavar=("FIRST","SECOND"),
                         help="ask the model which name the selected passage mentioned")
@@ -82,9 +87,15 @@ def run(store,args,assistant=None):
         assistant=assistant or Assistant(args.model)
         if args.action=="summarize":
             return db.summarize(assistant.writer,assistant.generate,at=args.at)
-        return db.resume(args.cue,at=args.at,label=args.label,k=args.k,mode=args.mode,
-                         writer=args.writer,rank=args.rank,read=args.read,score=assistant.score,
-                         names=args.names,choose=assistant.choose,follow=args.follow,reopen=args.reopen)
+        options=dict(at=args.at,label=args.label,k=args.k,mode=args.mode,writer=args.writer,
+                     rank=args.rank,read=args.read,score=assistant.score,names=args.names,
+                     choose=assistant.choose,follow=args.follow,reopen=args.reopen)
+        if args.question is not None:
+            return context(db,args.cue,args.question,include=args.include,
+                           draft=assistant.draft if args.draft else None,**options)
+        if args.draft or args.include:
+            raise ValueError("--draft and --include need --question")
+        return db.resume(args.cue,**options)
     if args.action=="open":
         return db.open(args.stamp,at=args.at,note=args.note,writer=args.writer)
     return db.recent(at=args.at,label=args.label,k=args.k)
@@ -140,6 +151,21 @@ def render(result):
             else:
                 show_fact(result["follow"]["fact"])
 
+        if "context" in result:
+            packet=result["context"]
+            if packet["status"]=="clarify":
+                print("More evidence needed.",packet["request"])
+            else:
+                print("\nPrepared message ·",packet["bytes"],"bytes · observations",
+                      ", ".join("#"+str(i) for i in packet["sources"]))
+                print(packet["message"]["content"])
+                if "draft" in packet:
+                    draft=packet["draft"]
+                    print("\nUnverified local draft")
+                    print(draft["text"])
+                    if not draft["ended"]:
+                        print("Generation reached its limit.")
+
 
 class LineParser(argparse.ArgumentParser):
     def __init__(self,*args,**kw):
@@ -179,7 +205,11 @@ def session(db,model,source,sink):
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__)
+    argv=sys.argv[1:] if argv is None else argv
+    if argv[:1]==["--demo"]:
+        from reading_demo import main as demo
+        return demo(argv[1:])
+    p=argparse.ArgumentParser(description=__doc__,epilog="Try ./memory --demo or ./memory --demo --reader")
     p.add_argument("file",type=Path,help="local SQLite file")
     p.add_argument("--json",action="store_true",help="include retrieval details")
     actions(p)

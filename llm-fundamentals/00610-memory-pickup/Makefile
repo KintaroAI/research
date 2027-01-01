@@ -14,7 +14,7 @@ export HF_HUB_DISABLE_PROGRESS_BARS := 1
 fetch:
 	$(PYTHON) -Bu ../dev/memory_fetch.py "$(MODEL)"
 test:
-	cd ../dev && $(PYTHON) -B -m unittest test_reading_index test_reading_cases test_reading_cli test_reading_notes test_reading_book test_pickup test_reading_timeline
+	cd ../dev && $(PYTHON) -B -m unittest test_reading_index test_reading_cases test_reading_cli test_reading_notes test_reading_book test_pickup test_reading_timeline test_reading_context
 pilot run verify:
 	timeout 11000 $(PYTHON) -Bu ../dev/memory_pickup.py $@ "$(MODEL)" "$(SRC)" "$(CORPUS)" "$(OUT)"
 .PHONY: audit

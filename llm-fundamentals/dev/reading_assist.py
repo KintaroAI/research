@@ -52,3 +52,22 @@ class Assistant:
         orders=(names,names[::-1])
         logs,_=evaluate(self.reader,[prompt([text],cue,pair) for pair in orders])
         return [dict(zip("AB",pair)).get(log["answer"]) for pair,log in zip(orders,logs,strict=True)]
+
+    def draft(self,content):
+        """One optional bounded local generation. Never interpret the reply as a command."""
+        import torch
+        from memory_reader import START,END
+        from reading_notes import config,encode
+        ids=encode(self.reader,START+content+END)
+        if len(ids)>4096:
+            raise ValueError("local draft exceeds 4,096 input tokens, shorten the passage or use a note")
+        cfg=config(self.reader)
+        cfg.max_new_tokens=96
+        with torch.inference_mode():
+            x=torch.tensor([ids],device=self.reader.net.device)
+            out=self.reader.net.generate(input_ids=x,attention_mask=torch.ones_like(x),generation_config=cfg)
+        suffix=out[0,len(ids):].tolist()
+        stops=cfg.eos_token_id if isinstance(cfg.eos_token_id,list) else [cfg.eos_token_id]
+        return dict(text=self.reader.tokenizer.decode(suffix,skip_special_tokens=True),
+                    input=len(ids),output=len(suffix),ended=bool(suffix and suffix[-1] in stops),
+                    revision=self.reader.info["revision"],verified=False)
