@@ -36,4 +36,4 @@ verify:
 analyze:
 	$(PY) analysis.py "$(OUT)" "$(REF)" "$(LONGFLAT)" "$(SOURCES)"
 page:
-	$(PY) ../00615-e5-short/page.py "$(LONGFLAT)" "$(LONGPAIRS)" "$(REF)" "$(OUT)"
+	$(PY) page.py "$(LONGFLAT)" "$(LONGPAIRS)" "$(REF)" "$(OUT)"
