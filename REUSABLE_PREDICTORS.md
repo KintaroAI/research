@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F607](llm-fundamentals/00607-memory-concrete-queries/README.md)
 On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain.
 
-**Next** Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions. Keep one context and a bounded persistent archive. F607 is complete. Keep the closed exam sealed.
+**In progress** [F608 plan](llm-fundamentals/tasks/00596-memory-reading.md) · Can one chronological memory recover a story from its next paragraph? Check `./lab status reading-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00608/001_reading`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

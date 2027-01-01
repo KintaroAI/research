@@ -782,6 +782,7 @@ pip install torch numpy
 | [00605-memory-role-display](./00605-memory-role-display/) | Label the two sides of a handover | Frozen Qwen on all F604 questions, four renderings. With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. |
 | [00606-memory-question-program](./00606-memory-question-program/) | Translate a question into two choices | Two choices and a checked executor on the F603 journal. Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. |
 | [00607-memory-concrete-queries](./00607-memory-concrete-queries/) | Ask about a miniature example first | Translate a small answer into a program. Change the people and reverse record order. On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. |
+| [00608-memory-reading](./00608-memory-reading/) | Returning to an interrupted story | Planned · Can one chronological memory recover a story from its next paragraph? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

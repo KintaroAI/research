@@ -1,0 +1,101 @@
+{
+  "id": "memory-reading",
+  "plan": "llm-fundamentals/tasks/00596-memory-reading.md",
+  "plan_sha256": "c84f0f04c05654c2401701e68d776563db7d451e34ade066bbe86f5422717819",
+  "setup": "Hold every distractor fixed and change just one name. Measure retrieval and use separately.",
+  "claim": "Can one chronological memory recover a story from its next paragraph?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact stories check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "foils",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Require exact foils check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "visible",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Require exact visible check on pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "provided",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact provided check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "near",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require exact near check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "middle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require exact middle check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "far",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require exact far check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "empty",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact empty check on pilot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "reopen",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Require exact reopen check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "index",
+      "op": "==",
+      "limit": 0,
+      "min_count": 72,
+      "reason": "Require exact index check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "corrupted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact corrupted check on pilot."
+    }
+  ]
+}
