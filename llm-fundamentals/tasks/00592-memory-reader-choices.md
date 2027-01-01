@@ -74,3 +74,13 @@ same questions. Resample the 64 matched situation pairs 5,000 times
 at seed 6040, keeping both vocabularies together. Report paired
 differences with uncertainty. Repeat inference and audit from saved
 actions and the journal. One study in 80 minutes on RTX 3090.
+
+### Preflight correction before the comparison
+
+The first setup used row number to seed the menu. Independent review
+identified that paired clean and adverse prompts could then differ in
+option order before the first changed fact. Keep that setup separately
+as 001_choices and rerun admission in 002_choices. Use only the visible
+activity, item and decision number to shuffle options. Require identical
+first menus, first selected action and question text in both members of
+each clean/adverse pair. No change to the answer prompt or thresholds.

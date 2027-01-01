@@ -1,5 +1,6 @@
 """F604. Let a frozen model choose its next read before it gives one answer."""
 from collections import defaultdict
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -66,7 +67,9 @@ def route(reader, states, pilot, seed=604):
         ix, prompts, menus = [], [], []
         for i,s in enumerate(states):
             if s.options() and not any(c["action"] is None for c in logs[i]):
-                menu, prompt = s.menu(seed+2*i+turn)
+                public = (s.query.activity + "\n" + s.query.item).encode()
+                order = int.from_bytes(sha256(public).digest()[:4], "big")
+                menu, prompt = s.menu(seed+2*order+turn)
                 ix.append(i)
                 prompts.append(prompt)
                 menus.append(menu)
@@ -108,6 +111,13 @@ def execute(reader, src, target, pilot):
     save(target/"timing.json", dict(batch=BATCH, seconds=time.monotonic()-started,
          peak=torch.cuda.max_memory_allocated(), **reader.info))
     if pilot:
+        for i,c in enumerate(cases):
+            if c["kind"] in ("missing", "conflict"):
+                original = cases[i-1]
+                assert c["question"] == original["question"] and c["trace"][0]["value"] == original["trace"][0]["value"]
+                for k in ("options","action"):
+                    assert c["choices"][0][k] == original["choices"][0][k]
+                counts["same-first"] += 1
         counts["prompts"] = sum(len(x)+3 for x in logs)
         save(target/"preflight.json", dict(spec_sha256=digest(SPEC), **reader.info,
             observations=[dict(metric="errors",group=k,count=v,value=0) for k,v in counts.items()]))

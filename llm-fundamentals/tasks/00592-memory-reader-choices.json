@@ -1,7 +1,7 @@
 {
   "id": "memory-reader-choices",
   "plan": "llm-fundamentals/tasks/00592-memory-reader-choices.md",
-  "plan_sha256": "b23ba617a3fedbe0b3b7afe780440f263388154f2d76f62cc53e2e20fe06e8c3",
+  "plan_sha256": "9df0e333505d22e23cf1aa9e086ffa3206cc3c491a1132f0fd92b10978e7b1cf",
   "setup": "Use the F603 journal with the same frozen Qwen and an unchanged final prompt across evidence conditions.",
   "claim": "Can a frozen reader request its own evidence within three lookups?",
   "input": [
@@ -44,6 +44,14 @@
       "limit": 0,
       "min_count": 64,
       "reason": "Require exact city check on pilot."
+    },
+    {
+      "group": "same-first",
+      "metric": "errors",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Check same first action and menu in clean and adverse requests."
     }
   ],
   "control": [
