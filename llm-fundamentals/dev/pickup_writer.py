@@ -156,7 +156,7 @@ def remaining():
     return float("inf") if not deadline else float(deadline)-time.time()
 
 
-def run(root,model,folder,db,rate):
+def run(root,model,folder,db,rate,*,prefix=False):
     start = time.monotonic()
     docs = rows(root/"docs.jsonl")
     visits = rows(root/"visits.jsonl")
@@ -252,7 +252,7 @@ def run(root,model,folder,db,rate):
                     estimate = projection(start,added,total,rate)
                     write(folder,"forecast",estimate)
                     print("first window",estimate,flush=True)
-                    if not estimate["allowed"]:
+                    if prefix or not estimate["allowed"]:
                         target = added+BLOCK
             if added==target-BLOCK:
                 index = s("index")
@@ -295,6 +295,9 @@ def run(root,model,folder,db,rate):
 
 
 def main(split,out,model):
+    prefix = split=="prefix"
+    if prefix:
+        split = "run"
     if not __debug__ or split not in ("pilot","run"):
         raise ValueError("use assertions and a valid split")
     out = Path(out)
@@ -313,7 +316,7 @@ def main(split,out,model):
     with tempfile.TemporaryDirectory() as tmp:
         db = Path(tmp)/"incremental.db"
         try:
-            run(root,model,folder,db,rate)
+            run(root,model,folder,db,rate,prefix=prefix)
         finally:
             if db.exists():
                 shutil.copyfile(db,folder/db.name)

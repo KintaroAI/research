@@ -51,8 +51,8 @@ overview:
 overview-browser: overview
 	node overview_test.cjs "$(PAGES)"
 
-.PHONY: writer-pilot writer-run
-writer-pilot writer-run:
+.PHONY: writer-pilot writer-prefix writer-run
+writer-pilot writer-prefix writer-run:
 	$(PYTHON) -Bu ../dev/pickup_writer.py $(patsubst writer-%,%,$@) "$(OUT)" "$(MODEL)"
 
 .PHONY: live-diff
@@ -66,3 +66,7 @@ restore-pilot restore-run:
 .PHONY: browse
 browse:
 	$(PYTHON) -B ../dev/pickup_browse.py "$(OUT)/$(SPLIT)" >"$(OUT)/$(SPLIT)/browse.json"
+
+.PHONY: groups-pilot groups-run
+groups-pilot groups-run:
+	$(PYTHON) -Bu ../dev/pickup_groups.py $(patsubst groups-%,%,$@) "$(OUT)" "$(MODEL)"

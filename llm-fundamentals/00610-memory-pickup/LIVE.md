@@ -130,3 +130,32 @@ an exact saved snapshot. If all these pass, use measured pilot time
 multiplied by 16 plus 15 minutes of transfer and audit allowance to
 decide whether to include the 384 main returns before 13:25 UTC.
 Only one GPU job at a time. Preserve failed checks and logs.
+
+## Keep the writer's groups stable across idle turns
+
+One more reproduction risk is that a user might have only 17 new
+passages when idle time becomes available, then another 55. Running a
+partial group of 17 and starting a fresh group afterward changes the
+neural batches. Preserve existing summaries by default. Also support
+waiting for whole groups of 32 consecutive passages from the start.
+A caller can still ask a question while the last group is incomplete
+by requesting originals. No existing note may be replaced.
+
+Exercise this scheduling option against the **existing** incrementally
+written archive, not against a new model or evaluation. Rebuild just
+the note cache in a temporary copy of those same observations. Give
+the public command deliberately irregular visible cutoffs and work
+limits, including partial groups, facts between groups, an interruption
+and a restart. Require exactly the same groups of 32 as the original
+incremental write. At each step verify the work bound and visible
+cutoff. Require identical source hashes and both saved note strings for
+every passage in the same order, with no changes to observation counts
+or original text. Treat an output difference as a reproduction failure.
+Do not claim identical notes for different devices or runtimes.
+
+First require a complete match on the existing 2,048 pilot passages.
+Reserve 25% over measured pilot time per passage plus ten minutes for
+copies and checks before attempting all 16,640 incrementally written
+main passages. Respect the single GPU and 13:25 UTC operational cutoff.
+This check cannot change any scored study result. It does not examine
+a new selector, retrain weights or consult other examples.
