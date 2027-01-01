@@ -23,3 +23,20 @@ setup:
 	$(EVAL) check --sources "$(SOURCES)"
 data:
 	$(PY) -m e5_memory.route_data "$(SQUAD)" "$(MODEL)" "$(SHORT)" "$(WORK)" --sources "$(SOURCES)"
+SPEC=../tasks/00607-e5-routing.json
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+check:
+	$(PY) -m e5_memory.route_check "$(WORK)" "$(SOURCES)" "$(REF)" "$(OUT)" "$(SPEC)"
+train:
+	$(PY) -m e5_memory.route_learn "$(WORK)" "$(OUT)"
+score:
+	$(EVAL) run local --sizes 16,256,4096 $(ARMS) --out "$(OUT)/local"
+	$(EVAL) run mqar --sizes 16,256,4096 $(ARMS) --reader ../dev/memory_eval/example.py --out "$(OUT)/copy"
+	$(EVAL) run nolima-fixed --data "$(SOURCES)/nolima" $(ARMS) --out "$(OUT)/fixed"
+	$(EVAL) run public --data "$(SOURCES)" $(ARMS) --out "$(OUT)/public"
+verify:
+	$(PY) -m e5_memory.verify_route "$(OUT)" "$(SOURCES)" "$(SHORT)" "$(REF)"
+analyze:
+	$(PY) analysis.py "$(OUT)" "$(SOURCES)"
+page:
+	$(PY) page.py "$(OUT)"
