@@ -675,3 +675,38 @@ Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retriev
 ## [F616](llm-fundamentals/00616-e5-direct/README.md) · Read the original text for the next summary
 
 Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. Time went from 382 to 381 complete returns and similarity from 392 to 390. Each gained 13 new successes. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. [Inspect losses by stage](/home/user/data/research/llm-fundamentals/exp_00616/001_direct/index.html). Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses.
+
+## Warming up the tree during reasoning
+
+**Idea for later · 1 January 2027** · Opening a branch could also prepare
+its attention keys and values for the next reasoning steps. A first
+cue might reopen a chapter, the next one a character, then a detail.
+Keep the opened material available while the same line of reasoning
+continues. Use one working context. Let each new query decide what to
+attend to and which branches need another level of detail.
+
+* Keep the inexpensive search index for every branch. On opening one,
+  compute the **reader's per-layer K and V** for the selected summary
+  tokens or source text, and keep them in a bounded cache. A retrieval
+  embedding or E5 mean alone cannot stand in for the reader's K and V.
+  Recompute Q and attention scores on each step. A warm branch saves
+  repeated processing but still costs attention work when consulted.
+* Start with an immutable prefix in the current reader context. A
+  decoder's later-layer K and V generally depend on earlier text, its
+  order, attention mask and positions. Reuse only a matching prefix and
+  model revision. If a branch moves or the prefix changes, rebuild the
+  affected suffix. For reuse across unrelated prefixes, test a separate
+  memory encoder with cross-attention and stable local positions.
+* Track branch content, summary and encoder versions, reader weights,
+  positions and visible cutoff. Invalidate affected entries after edits
+  or weight changes. A new child invalidates a revised parent. Eviction
+  removes cached computation while retaining the source and index.
+* Test a multi-step return to the same evidence, a switch to a different
+  thread and a correction. First match cold recomputation on identical
+  evidence and check logits within numerical tolerance. Change one earlier
+  fact as a stale-cache control. Compare cold, warm and equal-byte recent
+  caching on repeated prefill tokens, latency including the first lookup,
+  cache bytes, hit rate and grounded answers. Then ask separately whether
+  spending saved compute on deeper retrieval improves reasoning.
+
+This is a proposal. The E5 parent comparison measures retrieval only.
