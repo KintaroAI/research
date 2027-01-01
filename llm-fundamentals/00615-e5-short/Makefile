@@ -17,8 +17,8 @@ EVAL=$(PY) ../../memory-eval
 ARMS_scan=--system ../dev/e5_memory/flat.py
 ARMS_pairs=--system ../dev/e5_memory/pair_time.py --system ../dev/e5_memory/pair_group.py
 .NOTPARALLEL:
-.PHONY: all setup prepare check scan pairs verify analyze
-all: setup prepare check scan pairs verify analyze
+.PHONY: all setup prepare check scan pairs verify analyze page
+all: setup prepare check scan pairs verify analyze page
 setup:
 	$(EVAL) check --sources "$(SOURCES)"
 	$(PY) -m unittest e5_memory.test_short e5_memory.test_pairs e5_memory.test_flat
@@ -36,3 +36,5 @@ verify:
 analyze:
 	$(PY) analysis.py "$(OUT)" "$(LONGFLAT)" "$(LONGPAIRS)" "$(SOURCES)"
 	$(PY) exposure.py "$(LONGCACHE)" "$(SOURCES)" "$(OUT)" "$(LONGFLAT)" "$(LONGPAIRS)"
+page:
+	$(PY) page.py "$(LONGFLAT)" "$(LONGPAIRS)" "$(OUT)"
