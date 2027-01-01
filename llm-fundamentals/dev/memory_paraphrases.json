@@ -1,0 +1,62 @@
+{
+  "initial-name": [
+    "Whose was the {item} at the very start of the story?",
+    "Who had the {item} just before it first changed hands?",
+    "What was the name of the original owner of the {item}?",
+    "Who passed the {item} on in the first round?",
+    "Before any boxes changed hands, who did the {item} belong to?",
+    "Who started out with the box containing the {item}?",
+    "From whom did the first recipient get the {item}?",
+    "Can you name the person who gave up the {item} during the first handover?"
+  ],
+  "initial-city": [
+    "What city is the original owner of the {item} in now?",
+    "Where is the person who started out with the {item} today? Give the city.",
+    "Which city is the person who first handed over the {item} visiting now?",
+    "I'm looking for the person who had the {item} at the start of the story. What city are they in at the moment?",
+    "In which city would I find the first owner of the {item} right now?",
+    "The {item} changed hands twice. What city is the first giver in today?",
+    "Think of whoever held the {item} just before round one. Which city are they in now?",
+    "What's the current city of the person the {item} originally belonged to?"
+  ],
+  "middle-name": [
+    "Who held the {item} between the two handovers?",
+    "Whose was the {item} when the first round ended?",
+    "Who got the {item} in round one and passed it on in round two?",
+    "Just before the second exchange, who had the {item}?",
+    "Can you name the second of the three people to own the {item}?",
+    "Who was the first person to receive the {item} from someone else in this story?",
+    "The {item} changed hands twice. Who gave it away the second time?",
+    "Who did the final owner get the {item} from?"
+  ],
+  "middle-city": [
+    "Which city is the person who held the {item} between rounds in now?",
+    "The first recipient of the {item} later passed it on. What city are they in today?",
+    "What is the current city of the second of the three owners of the {item}?",
+    "Where is the person who handed over the {item} in round two now? Give the city.",
+    "Which city is the person who had the {item} at the end of round one visiting now?",
+    "I want to find the person who got the {item} and then gave it away. What city are they in right now?",
+    "The {item} had an owner just before the second handover. In which city would I find that person now?",
+    "Think of the person the final owner got the {item} from. Which city are they in at the moment?"
+  ],
+  "current-name": [
+    "Who ended up with the {item}?",
+    "Whose is the {item} now?",
+    "Who received the {item} in the second round?",
+    "After both handovers, who did the {item} belong to?",
+    "What is the name of the last person to get the {item}?",
+    "Who has the box with the {item} in it at the end of the story?",
+    "The {item} changed hands twice. Who got it the second time?",
+    "Can you tell me who took possession of the {item} in the final exchange?"
+  ],
+  "current-city": [
+    "What city is the current owner of the {item} in?",
+    "Which city is the person who ended up with the {item} visiting now?",
+    "Where is the last recipient of the {item} today? Give the city.",
+    "I'd like to find whoever has the {item} now. Which city are they in at the moment?",
+    "What's the present city of the person who received the {item} in round two?",
+    "After both exchanges, the {item} has a new owner. What city is that person in now?",
+    "In which city can I find the final owner of the {item} right now?",
+    "Think of the person who got the box containing the {item} at the last handover. Which city are they in today?"
+  ]
+}

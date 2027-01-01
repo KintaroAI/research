@@ -14,7 +14,7 @@ PILOT = {
     "current-name":["Who has the {item} now?", "Who got the {item} in the second round?"],
     "initial-city":["What city is the original owner of the {item} in?", "Where is the first owner of the {item} now?"],
     "middle-city":["Which city is the person who held the {item} between rounds visiting now?", "Where is the second of the three owners of the {item} now?"],
-    "current-city":["What city is the current owner of the {item} in?", "Where is the last person to receive the {item} now?"]
+    "current-city":["Which city does the final owner of the {item} visit today?", "Where is the last person to receive the {item} now?"]
 }
 EXAMPLES = (
     ("Who started out with the parcel?", "First","Name"),
