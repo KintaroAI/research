@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F615] Run the flat scan again after changing window size. Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. Flat rose from 392 to 407. Similarity pairs kept 383/407 short scan successes. They scored 3.47 times as many vectors as the long pairs and fell from 633 to 623 on MuSiQue.
+
 [F614] Use literal pairs to test the first summary layer. One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Each used 56.1% of flat comparisons. Scoring all old bottom groups instead almost repeated the scan because 94.9% of those groups had one window. Check the [coverage curve](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html) before interpreting final retrieval.
 
 [F613] Check retained wins before counting replacements. The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Nine new wins hid the shortfall. Time grouping kept 332. Perfect selection on the surviving Group candidates could retain at most 349 wins. The target was 353. At 4,096 records Group searched faster but lost the literal bridge. [Compare the panels](/home/user/data/research/llm-fundamentals/exp_00613/001_tree/index.html).
@@ -5136,7 +5138,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1258 numbered reports**. The 713 recent records include replications,
+As of 2027-01-01 the toolbox links all **1259 numbered reports**. The 714 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5144,7 +5146,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 615 | [F22]–[F614] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 616 | [F22]–[F615] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6422,3 +6424,4 @@ Run `./research check` after editing.
 [F612]: llm-fundamentals/00612-e5-retrieval/README.md
 [F613]: llm-fundamentals/00613-e5-tree/README.md
 [F614]: llm-fundamentals/00614-e5-pairs/README.md
+[F615]: llm-fundamentals/00615-e5-short/README.md

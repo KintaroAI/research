@@ -1410,3 +1410,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## How much quality does one more level cost?
 
 **1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step. Can a learned summary later preserve more of the same successes at fixed work than normalized pooling?
+
+## Can a full-passage vector preserve the short pair gains?
+
+**1 January 2027** · [F615](llm-fundamentals/00615-e5-short/README.md) Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. Keep the short windows and both pair orders. Encode the original ABCD text in a single E5 pass. Open 16 groups then eight pairs and compare with F615. Count addresses lost when choosing the top groups separately from the final ranking. The matched flat reference is now 407/470.

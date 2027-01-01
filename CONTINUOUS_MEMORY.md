@@ -667,3 +667,7 @@ The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparison
 ## [F614](llm-fundamentals/00614-e5-pairs/README.md) · Measure the cost of each summary level
 
 One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. The top eight similarity pairs contained at least one window of every required source on 380 of those 392. The ranker retained 365. Separate source access from final selection. [Inspect coverage](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html). Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step.
+
+## [F615](llm-fundamentals/00615-e5-short/README.md) · Shrink the windows first
+
+Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. The scan also improved, from 392 to 407. [Explore the matched results](/home/user/data/research/llm-fundamentals/exp_00615/001_short/index.html). Keep the short windows and both pair orders. Encode the original ABCD text in a single E5 pass. Open 16 groups then eight pairs and compare with F615.

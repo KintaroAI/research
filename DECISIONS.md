@@ -2410,3 +2410,7 @@ retrieval failures from limits of the reader.
 ## Use literal pairs as the reference for hierarchical summaries
 
 **1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) The original bottom groups on LongMemEval contained 120,772 singletons and only 6,460 true pairs. Scanning them all cost nearly as much as full retrieval. Keep the windows and pair boundaries from this two-level run fixed when adding a level or training a summary model. The first test used more than half the flat comparisons. No learned summary limit was established.
+
+## Fit four windows within E5 before testing direct passage summaries
+
+**1 January 2027** · [F615](llm-fundamentals/00615-e5-short/README.md) Reduce each window to 120 WordPieces and overlap to eight. Keep exact source IDs. Four adjacent windows now cover 456 tokens. Remeasure both the scan and the pair baseline first because the window change affects access and cost. Use the same frozen E5 throughout.

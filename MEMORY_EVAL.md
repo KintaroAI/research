@@ -256,3 +256,22 @@ before replacing the pooling rule. It measures which required
 addresses are available to the ranker. Only width eight has final
 retrieval scores. Keep the same window pairs when testing another
 level. The old balanced tree has many singleton parents near the leaves.
+
+### Reproduce retrieval with smaller original windows
+
+[F615](llm-fundamentals/00615-e5-short/README.md) uses 120 content
+WordPieces per window with eight shared, preserving the E5 queries.
+Use the same three plugin paths as F614, with a different cache.
+
+```bash
+export E5_CACHE="$HOME/data/research/llm-fundamentals/exp_00615/vectors"
+```
+
+Check `meta.json` for width 120 and overlap eight. Each row of
+`tokens.npy` stores a length followed by original content IDs, except
+that queries have placeholder rows. Only the visible records are
+addressable. For timing, copy the verified directory to local disk.
+Use the [short-window comparison](/home/user/data/research/llm-fundamentals/exp_00615/001_short/index.html)
+to separate the effect of splitting from the effect of selecting pairs.
+The two widths use identical plugin names. Record the cache hashes
+with the input digest to distinguish them.

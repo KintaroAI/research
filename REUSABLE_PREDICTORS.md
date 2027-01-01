@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F614](llm-fundamentals/00614-e5-pairs/README.md)
-One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Both used 56.1% of flat comparisons. [Inspect coverage and costs](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html). [F612](llm-fundamentals/00612-e5-retrieval/README.md) is the flat reference and [F613](llm-fundamentals/00613-e5-tree/README.md) the deep tree. Start with the [F611 suite](llm-fundamentals/00611-associative-memory/README.md) and [pair recipe](MEMORY_EVAL.md#measure-one-summary-level).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F615](llm-fundamentals/00615-e5-short/README.md)
+Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retrieval from 365 to 382/470 with time pairs and from 374 to 392 with similarity pairs. The matched scan rose from 392 to 407. [Compare the results](/home/user/data/research/llm-fundamentals/exp_00615/001_short/index.html). The verified 120-token cache includes raw IDs. See [F614](llm-fundamentals/00614-e5-pairs/README.md) for the long pair reference.
 
-**Next** · Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step. See `./lab queue memory-pairs`. Use this comparison before a learned summary. The earlier width-ten proposal remains separate. No experiment is running. Keep the closed exam sealed.
+**Next** · Keep the short windows and both pair orders. Encode the original ABCD text in a single E5 pass. Open 16 groups then eight pairs and compare with F615. The second stage is authorized. Use the [open suite](MEMORY_EVAL.md) and `./lab queue memory-pairs`. No other encoder or training. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
