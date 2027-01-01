@@ -44,7 +44,6 @@ diagnostics:
 .PHONY: overview
 PAGES ?= $(HOME)/data/research/2027-01-01-continuous
 overview:
-	$(PYTHON) -B ../dev/pickup_diagnostics.py "$(OUT)/run" >"$(OUT)/run/diagnostics-v2.json"
 	python3 -B ../dev/continuous_overview.py "$(OUT)" "$(PAGES)"
 
 .PHONY: overview-browser
@@ -70,3 +69,11 @@ browse:
 .PHONY: groups-pilot groups-run
 groups-pilot groups-run:
 	$(PYTHON) -Bu ../dev/pickup_groups.py $(patsubst groups-%,%,$@) "$(OUT)" "$(MODEL)"
+
+.PHONY: collection
+collection:
+	python3 -Bu ../dev/continuous_release.py "$(DATA)" "$(OUT)" "$(CORPUS)" "$(MODEL)" "$(PAGES)"
+
+.PHONY: overlap-pilot
+overlap-pilot:
+	timeout 800 $(PYTHON) -Bu ../dev/pickup_overlap.py "$(OUT)/pilot" "$(MODEL)"

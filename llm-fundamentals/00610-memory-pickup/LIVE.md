@@ -159,3 +159,28 @@ copies and checks before attempting all 16,640 incrementally written
 main passages. Respect the single GPU and 13:25 UTC operational cutoff.
 This check cannot change any scored study result. It does not examine
 a new selector, retrain weights or consult other examples.
+
+## Can observations still arrive while a group is being written?
+
+Check the existing two processes on one local file. Use only the 2,048
+original pilot passages and 32 facts. One process is the sole appender.
+It also does CPU reads. A second process uses the single GPU only to
+backfill summaries. It has no conversation or activity of its own.
+
+* First append 256 passages and the 16 initial facts. Let the GPU
+  backfill those passages at that cutoff in groups of 32. Once the
+  appender sees the first committed group, append the next block and
+  check historical and present reads. Repeat until all eight blocks
+  have been written. Write revised visits at their original position
+  while the second block is being summarized. Restart neither process.
+* For each of the first seven turns, require a successful observation
+  write and an original read after the first group is visible and before
+  the last is visible. Check that the summary batch ends at its original
+  cutoff. Check both versions of every updated fact. Measure how many
+  of the writes and reads can finish in that interval. No latency target.
+* Finish the last backlog, check the archive and compare every original,
+  time, fact, posting and both note views with the serial pilot. Any lock
+  error, overwritten row, gap, shifted answer or unexpected change to
+  the generated notes fails this check. Preserve failures. This is a
+  software test on one machine. It grants no second GPU process,
+  new benchmark policy, score or training. Keep the same stop time.

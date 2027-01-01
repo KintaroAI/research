@@ -149,13 +149,18 @@ def replay_examples(root):
 
 
 def overview(out, dest):
+    from pickup_diagnostics import summarize
+
     dest.mkdir(parents=True,exist_ok=True)
     pages = [k+".html" for k in VIEW.values()]
     for name in pages:
         if not (dest/name).is_file():
             raise FileNotFoundError("build the associated experiment replay first: "+name)
     scores = json.loads((out/"run/scores.json").read_text())
-    audit = json.loads((out/"run/diagnostics-v2.json").read_text())
+    audit = summarize(out/"run")
+    saved = out/"run/diagnostics-v2.json"
+    if saved.is_file() and json.loads(saved.read_text()) != json.loads(json.dumps(audit)):
+        raise ValueError("F610 diagnostics disagree with the saved results")
     assert scores["groups"]["final/hint"]["n"]==384
     data = dict(ranks=scores["ranking"],groups=scores["groups"],direct=scores["direct"],
                 writing=audit["writing"],base=audit["base"],replay=replay_examples(out/"run"))
