@@ -1,0 +1,117 @@
+{
+  "id": "memory-pickup",
+  "plan": "llm-fundamentals/tasks/00598-memory-pickup.md",
+  "plan_sha256": "d446aa827744493ce95bb5183bddfd6faa4e19b0b2d2dcdba2826ab2f356aaac",
+  "setup": "One archive, two cutoffs, three cue lengths, updated visits.",
+  "claim": "Can a book hint and a growing fragment recover a useful memory for the next decision?",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "stories",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact stories check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "foils",
+      "op": "==",
+      "limit": 0,
+      "min_count": 48,
+      "reason": "Require exact foils check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "timeline",
+      "op": "==",
+      "limit": 0,
+      "min_count": 2048,
+      "reason": "Require exact timeline check on pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "direct",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact direct check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "name",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact name check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "near",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require exact near check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "middle",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require exact middle check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "far",
+      "op": "==",
+      "limit": 0,
+      "min_count": 8,
+      "reason": "Require exact far check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "stale",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact stale check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "wrong",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact wrong check on pilot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "damage",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact damage check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "budget",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact budget check on pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "checks",
+      "op": "==",
+      "limit": 0,
+      "min_count": 24,
+      "reason": "Require exact checks check on pilot."
+    }
+  ]
+}
