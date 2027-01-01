@@ -1,0 +1,62 @@
+{
+  "initial-name": [
+    "Who had the {item} before it ever changed hands?",
+    "What was the name of the person who started out with the {item}?",
+    "Whose was the {item} at the outset?",
+    "Who gave up the {item} without having received it from either of the others?",
+    "Who handed over the {item} in the first exchange?",
+    "If we undo both handovers, who has the {item}?",
+    "Who passed the {item} to the person who later passed it on?",
+    "Which of the three was the original owner of the {item}?"
+  ],
+  "initial-city": [
+    "Where is the person who started out with the {item} right now?",
+    "Which city is the original owner of the {item} in today?",
+    "Where is the person who gave up the {item} in the first exchange now?",
+    "Before either transfer, someone already had the {item}. Which city are they in now?",
+    "Someone gave away the {item} without receiving it from either of the others. Where are they now?",
+    "In which city is the person who handed the {item} to the middle owner now?",
+    "Where is the person who was first to part with the {item} currently located?",
+    "Think back to who owned the {item} at the very beginning. Where is that person today?"
+  ],
+  "middle-name": [
+    "Who took the {item} from one person and passed it to another?",
+    "Whose was the {item} in the interval between handovers?",
+    "Who did the original owner give the {item} to?",
+    "From whom did the present owner get the {item}?",
+    "What is the name of the person who changed roles from recipient to giver of the {item}?",
+    "If we undo just the last transfer, who has the {item}?",
+    "Which person figured in both exchanges of the {item}?",
+    "After the {item} had changed hands exactly once, who owned it?"
+  ],
+  "middle-city": [
+    "Where is the person who both received and handed over the {item} now?",
+    "In which city is the person who owned the {item} between exchanges now?",
+    "Where is the person who gave the {item} to its current owner located today?",
+    "The original owner gave someone the {item}. Which city is that recipient in now?",
+    "Where is the person who took part in both handovers of the {item} today?",
+    "One person passed the {item} on after getting it from someone else. Which city are they in now?",
+    "Where is the person who held the {item} just before the second transfer currently located?",
+    "Think of the owner one step back from whoever has the {item} now. Where is that previous owner today?"
+  ],
+  "current-name": [
+    "Who wound up with the {item}?",
+    "Whose is the {item} now that both exchanges are over?",
+    "Who received the {item} without passing it on to anyone else?",
+    "To whom did the middle owner give the {item}?",
+    "If I wanted to ask the present owner of the {item} a question, whom would I ask?",
+    "What is the name of the person who took possession of the {item} in the second handover?",
+    "Which of the three still has the {item}?",
+    "Now that the {item} has changed hands twice, who does it belong to?"
+  ],
+  "current-city": [
+    "Where is the person who wound up with the {item} right now?",
+    "Which city is the person who still has the {item} in?",
+    "Someone received the {item} and never passed it on. Where are they today?",
+    "The middle owner passed the {item} on to someone else. Where is that person now?",
+    "What city is the present owner of the {item} in?",
+    "Where is the person who got the {item} in the second exchange currently located?",
+    "Now that both handovers are complete, which city is the new owner of the {item} in?",
+    "Think of whoever the {item} belongs to now. Where is that person?"
+  ]
+}
