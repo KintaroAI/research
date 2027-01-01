@@ -27,14 +27,23 @@ def score(reader,examples,pilot=False):
         z=reader.net(**args,logits_to_keep=n,use_cache=False).logits
         assert torch.isfinite(z).all()
         gold=torch.tensor([[-100]*(n-len(examples[i][1]))+examples[i][1] for i in ix],device=z.device)
-        loss=F.cross_entropy(z.float().transpose(1,2),gold,reduction="none",ignore_index=-100)
+        # Flatten positions to keep the 151,936-way vocabulary contiguous for
+        # the reduction. Validate against a separate FP64 calculation below.
+        loss=F.cross_entropy(z.float().reshape(-1,z.shape[-1]),gold.flatten(),
+                             reduction="none",ignore_index=-100).reshape_as(gold)
         if pilot:
             j=0
             count=len(examples[ix[j]][1])
             assert args["input_ids"][j,-count:].tolist()==[separator[-1]]+examples[ix[j]][1][:-1]
-            single=z[j,-count:].float()
+            single=z[j,-count:].double()
             manual=single.logsumexp(-1)-single.gather(1,gold[j,-count:,None]).flatten()
-            torch.testing.assert_close(manual,loss[j,-count:],rtol=1e-5,atol=1e-5)
+            if step==1:
+                old=F.cross_entropy(z.float().transpose(1,2),gold,reduction="none",
+                                    ignore_index=-100)[j,-count:]
+                print("max error vs FP64 on first suffix before",float((old-manual).abs().max()),
+                      "after",float((loss[j,-count:]-manual).abs().max()),flush=True)
+            torch.testing.assert_close(manual,loss[j,-count:].double(),rtol=1e-5,atol=1e-5)
+            del single,manual
         for i,row in zip(ix,loss.tolist(),strict=True):
             size=len(examples[i][1])
             assert not any(row[:-size])
