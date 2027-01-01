@@ -1,0 +1,181 @@
+{
+  "id": "memory-geometry",
+  "plan": "llm-fundamentals/tasks/00608-e5-geometry.md",
+  "plan_sha256": "1aa5859c1b395d40f05478d39a2624ef1b9a4472463e16dc6a4ae79279a21790",
+  "setup": "Frozen F619 exp/00619, seed 619, F615 E5 revision f52bf8ec8c7124536f0efb74aca902b2995e5bcd, Group 610, three merges, held-out SQuAD and 500 LongMemEval S histories. Compare D to D0 and B/C to A.",
+  "claim": "Do the F619 summaries lose all variation or change score scale and effective dimension under recursion?",
+  "input": [
+    {
+      "metric": "pinned",
+      "group": "checkpoints",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Check the exact saved F619 inputs and coverage."
+    },
+    {
+      "metric": "pinned",
+      "group": "short cache",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Check the exact saved F619 inputs and coverage."
+    },
+    {
+      "metric": "pinned",
+      "group": "held-out questions",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "Check the exact saved F619 inputs and coverage."
+    },
+    {
+      "metric": "pinned",
+      "group": "open histories",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 500,
+      "reason": "Check the exact saved F619 inputs and coverage."
+    },
+    {
+      "metric": "pinned",
+      "group": "unmerged",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Check the exact saved F619 inputs and coverage."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "direct masks",
+      "group": "A",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Replay the original three-depth masks at fixed capacity."
+    },
+    {
+      "metric": "unmerged score",
+      "group": "A",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Recover both a high-rank and a low-rank real example and the top margin."
+    },
+    {
+      "metric": "direct masks",
+      "group": "B",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Replay the original three-depth masks at fixed capacity."
+    },
+    {
+      "metric": "unmerged score",
+      "group": "B",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Recover both a high-rank and a low-rank real example and the top margin."
+    },
+    {
+      "metric": "direct masks",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Replay the original three-depth masks at fixed capacity."
+    },
+    {
+      "metric": "unmerged score",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Recover both a high-rank and a low-rank real example and the top margin."
+    },
+    {
+      "metric": "direct masks",
+      "group": "D0",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Replay the original three-depth masks at fixed capacity."
+    },
+    {
+      "metric": "unmerged score",
+      "group": "D0",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Recover both a high-rank and a low-rank real example and the top margin."
+    },
+    {
+      "metric": "direct masks",
+      "group": "D",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Replay the original three-depth masks at fixed capacity."
+    },
+    {
+      "metric": "unmerged score",
+      "group": "D",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Recover both a high-rank and a low-rank real example and the top margin."
+    }
+  ],
+  "control": [
+    {
+      "metric": "identified",
+      "group": "constant",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "The scorer must distinguish missing variance, rank and changes of coordinates or score scale."
+    },
+    {
+      "metric": "identified",
+      "group": "rank one",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "The scorer must distinguish missing variance, rank and changes of coordinates or score scale."
+    },
+    {
+      "metric": "identified",
+      "group": "isotropic",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "The scorer must distinguish missing variance, rank and changes of coordinates or score scale."
+    },
+    {
+      "metric": "identified",
+      "group": "rotation",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "The scorer must distinguish missing variance, rank and changes of coordinates or score scale."
+    },
+    {
+      "metric": "identified",
+      "group": "offset",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "The scorer must distinguish missing variance, rank and changes of coordinates or score scale."
+    },
+    {
+      "metric": "identified",
+      "group": "SVD",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "The scorer must distinguish missing variance, rank and changes of coordinates or score scale."
+    }
+  ]
+}

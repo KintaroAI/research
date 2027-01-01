@@ -1,5 +1,19 @@
 [
   {
+    "id": "memory-geometry",
+    "track": "integration",
+    "title": "Do recursive summaries collapse or drift?",
+    "hypothesis": "Relative ranking can improve while absolute scores on raw passages and summaries drift apart.",
+    "test": "Compare matched centered spectra, slot differences and query offsets with F619 means on open histories and full archives.",
+    "prerequisite": "Pin F619, test constant and rank-one fixtures, check singleton scores and direct retrieval masks.",
+    "stop": "Stop if the original rankings cannot be reproduced or controls fail.",
+    "cost": "One frozen CPU diagnosis. No model updates.",
+    "evidence": [
+      "F619",
+      "F618"
+    ]
+  },
+  {
     "id": "memory-routing",
     "track": "integration",
     "title": "Do learned lower levels improve retrieval with the first selection held fixed?",
