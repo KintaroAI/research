@@ -787,6 +787,7 @@ pip install torch numpy
 | [00610-memory-pickup](./00610-memory-pickup/) | Pick up an activity and follow a changing fact | Rank notes by the returning fragment, reopen four originals and verify both observation numbers. With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. |
 | [00611-associative-memory](./00611-associative-memory/) | Reference verified | The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. The isolated NoLiMa target had zero hits at either length. Retrieval only on public inputs. |
 | [00612-e5-retrieval](./00612-e5-retrieval/) | Verified | Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. Supported exact copies fell from 24 to 20 of 24. Only 5/405 four-hop sets were complete. Access and scoring both changed. |
+| [00613-e5-tree](./00613-e5-tree/) | Running | Use the frozen F612 vectors in F444 similarity and chronological trees. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
