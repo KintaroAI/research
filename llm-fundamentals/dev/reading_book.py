@@ -107,7 +107,7 @@ def retrieve(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto"):
 
 
 def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
-           rank="lexical",read="source",reopen=0,writer=None,score=None,names=None,choose=None):
+           rank="lexical",read="source",reopen=0,min_gap=None,writer=None,score=None,names=None,choose=None):
     """Select one source from a fragment alone. Name choices enter after selection."""
     if rank not in ("lexical","source","note") or read not in ("source","note"):
         raise ValueError("unknown ranker or view")
@@ -115,6 +115,9 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
         raise ValueError("--writer requires --rank note or --read note")
     if type(reopen) is not int or not 0<=reopen<=32 or (reopen and rank!="note"):
         raise ValueError("--reopen requires --rank note and a limit from 0 to 32")
+    if min_gap is not None and (rank=="lexical" or type(min_gap) not in (int,float)
+                                or not isfinite(min_gap) or min_gap<0):
+        raise ValueError("--min-gap needs model ranking and a finite nonnegative threshold")
     if names is not None and (choose is None or not isinstance(names,(list,tuple)) or len(names)!=2
             or not all(isinstance(n,str) and n.isalpha() for n in names) or names[0]==names[1]):
         raise ValueError("name selection needs a reader and two distinct names")
@@ -153,6 +156,12 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
             result["reopened"]=sorted([dict(stamp=p,nll=x) for p,x in zip(subset,losses,strict=True)],
                                       key=lambda r:r["nll"])
             selected=result["reopened"][0]["stamp"]
+        final=result.get("reopened",result["ranking"])
+        gap=final[1]["nll"]-final[0]["nll"] if len(final)>1 else None
+        result["gap"]=gap
+        if min_gap is not None and (gap is None or gap<min_gap):
+            result.update(status="uncertain-source",min_gap=min_gap)
+            return result
     else:
         selected=shortlist[0]
     original=db.read(selected,at)

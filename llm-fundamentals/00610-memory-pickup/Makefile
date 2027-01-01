@@ -34,3 +34,9 @@ page:
 .PHONY: browser
 browser: page
 	node view_test.cjs "$(HTML)" "$(OUT)/$(SPLIT)"
+
+.PHONY: live-pilot live-run live-verify diagnostics
+live-pilot live-run live-verify:
+	timeout 3000 $(PYTHON) -Bu ../dev/pickup_live.py $(patsubst live-%,%,$@) "$(OUT)" "$(MODEL)"
+diagnostics:
+	$(PYTHON) -B ../dev/pickup_diagnostics.py "$(OUT)/$(SPLIT)"

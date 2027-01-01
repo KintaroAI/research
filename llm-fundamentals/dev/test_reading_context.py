@@ -112,3 +112,34 @@ class ContextTests(unittest.TestCase):
         self.assertTrue(result["restored"])
         self.assertEqual(result["writes"],6)
         self.assertEqual(list(self.file.parent.iterdir()),[self.file])
+
+    def test_gap_precedes_name_choice_and_follow(self):
+        args = dict(rank="source",mode="book",label="reading",score=lambda *a:[1.0,1.125],
+                    choose=wrong_call,names=["Iris","Sam"],follow="city",min_gap=.25)
+        with patch.object(self.b,"lookup",side_effect=wrong_call):
+            y = self.b.resume("red journal",**args)
+            self.assertEqual(y["status"],"uncertain-source")
+            self.assertEqual(y["follow"]["status"],"skipped")
+            self.assertEqual(y["gap"],.125)
+            self.assertFalse(y["passages"])
+            out = context(self.b,"red journal","What city?",draft=wrong_call,**args)
+            self.assertEqual(out["context"]["status"],"clarify")
+        result = self.b.resume("red journal",mode="book",label="reading",rank="source",
+                               score=args["score"], min_gap=.125)
+        self.assertEqual(result["status"],"retrieved")
+        one = self.b.resume("red journal",rank="source",score=lambda *a:[1.0],min_gap=0)
+        self.assertIsNone(one["gap"])
+        self.assertEqual(one["status"],"uncertain-source")
+        for value in (-1,float("nan"),float("inf")):
+            with self.assertRaises(ValueError):
+                self.b.resume("journal",rank="source",min_gap=value,score=wrong_call)
+        with self.assertRaises(ValueError):
+            self.b.resume("journal",min_gap=1)
+
+    def test_reopen_gap_uses_original_losses(self):
+        self.b.summarize("w",lambda texts,names:[(t,t) for t in texts])
+        scores = iter([[1.0,2.0],[3.0,3.0625]])
+        result = self.b.resume("gallery",mode="book",label="reading",rank="note",reopen=2,
+                               score=lambda *a:next(scores),min_gap=.1)
+        self.assertEqual(result["gap"],.0625)
+        self.assertEqual(result["status"],"uncertain-source")

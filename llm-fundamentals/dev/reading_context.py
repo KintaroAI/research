@@ -41,6 +41,8 @@ def context(book: Notebook, cue, question, *, include=(), follow=None, draft=Non
     def ask(reason):
         return dict(result,context=dict(status="clarify",request=reason))
 
+    if result["status"]=="uncertain-source":
+        return ask("No passage cleared the comparison. Can you give a longer fragment or a known activity?")
     if not result["passages"]:
         return ask("Which earlier activity or more specific fragment should I look for?")
     passage, = result["passages"]

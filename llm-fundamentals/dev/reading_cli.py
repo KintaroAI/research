@@ -45,6 +45,8 @@ def actions(p,*,nested=False):
                         help="use the model to rank past text by how well it predicts the fragment")
     recall.add_argument("--reopen",type=int,default=0,metavar="N",
                         help="rerank the N strongest notes with the original passages")
+    recall.add_argument("--min-gap",type=float,metavar="LOSS",
+                        help="request more evidence unless the two best final model losses differ by at least LOSS")
     recall.add_argument("--follow",metavar="FIELD",
                         help="look up a fact only for a name supported by both answers and the source")
     recall.add_argument("--question",help="prepare one message for a reasoning model after selecting evidence")
@@ -89,7 +91,7 @@ def run(store,args,assistant=None):
             return db.summarize(assistant.writer,assistant.generate,at=args.at)
         options=dict(at=args.at,label=args.label,k=args.k,mode=args.mode,writer=args.writer,
                      rank=args.rank,read=args.read,score=assistant.score,names=args.names,
-                     choose=assistant.choose,follow=args.follow,reopen=args.reopen)
+                     choose=assistant.choose,follow=args.follow,reopen=args.reopen,min_gap=args.min_gap)
         if args.question is not None:
             return context(db,args.cue,args.question,include=args.include,
                            draft=assistant.draft if args.draft else None,**options)
@@ -129,6 +131,12 @@ def render(result):
                   "on shortlist · ranked by",result["rank"])
             if "reopened" in result:
                 print("Reopened",", ".join("#"+str(x["stamp"]) for x in result["reopened"]))
+            if "gap" in result:
+                gap=result["gap"]
+                if gap is None:
+                    print("No second model score to compare.")
+                else:
+                    print(f"First to second gap · {gap:.4f} nats per token")
             if trace["mode"]=="book" and trace["hits"] and not trace["hits"][0]["matched"]:
                 print("No shared terms. The shortlist is ordered by recency.")
         if "keys" in result:
@@ -139,7 +147,9 @@ def render(result):
         for row in result["passages"]:
             print("\n#"+str(row["stamp"]),row["label"])
             print(row["body"])
-        if not result["passages"]:
+        if result.get("status")=="uncertain-source":
+            print("No passage cleared the requested comparison. Try more words or a known label.")
+        elif not result["passages"]:
             print("No matching passages.")
         if "proposals" in result:
             print("\nName from this passage",result["answer"] or result["status"])
