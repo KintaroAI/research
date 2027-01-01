@@ -651,3 +651,7 @@ preserves pending work. In the smaller 2,048-passage check a foreground
 process recorded new events while the GPU summarized older ones.
 The original lock failure and the successful retry are documented
 in the [deployment checks](llm-fundamentals/00610-memory-pickup/README.md#accepting-observations-while-the-gpu-works).
+
+## [F611](llm-fundamentals/00611-associative-memory/README.md) · Test all the links
+
+Run the [open suite](MEMORY_EVAL.md) or [compare the evidence delivered to the same reader](/home/user/data/research/llm-fundamentals/exp_00611/001_reference/index.html). On MuSiQue the candidate pool contained the complete chain for 1,580 questions. Only 307 kept the complete chain in the first four. On the isolated NoLiMa panel the index had no term connecting the question to its target. Ranking alone cannot fix a missing candidate.

@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F611] Use the [associative memory suite](MEMORY_EVAL.md) to check the whole chain. On MuSiQue, the global notebook proposed every required paragraph for 1,580/2,417 questions. Only 307 kept every link in the first four, against 47 for recent and 46 for random. A correct list does not verify an answer. Host text explained all ten short NoLiMa hits. With an isolated target and a fixed prefix, the notebook missed every target at both sizes. Check short-range associations before interpreting a longer archive.
+
 For a multi-step recall, fix one cutoff before searching. Change a relevant fact while the request is outstanding. The first lookup should use the old version and a second request should see the new one. [Release checks](llm-fundamentals/dev/continuous_checks/README.md) verified this for all 16 previously accepted names in the [F610] notebook. This checks version selection. A wrong story can still produce a consistent answer.
 
 Use `./memory --demo --console` and inspect `timeline`. Save a snapshot before changing the writer. For the same weights and device, keeping the same groups of 32 reproduced both note views on 16,640 passages after a restart. Different groupings changed 5,595 entries. See [F610] and the [guide](CONTINUOUS_MEMORY.md).
@@ -5128,7 +5130,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1254 numbered reports**. The 709 recent records include replications,
+As of 2027-01-01 the toolbox links all **1255 numbered reports**. The 710 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5136,7 +5138,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 611 | [F22]–[F610] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 612 | [F22]–[F611] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6410,3 +6412,4 @@ Run `./research check` after editing.
 [F609]: llm-fundamentals/00609-memory-note-rank/README.md
 
 [F610]: llm-fundamentals/00610-memory-pickup/README.md
+[F611]: llm-fundamentals/00611-associative-memory/README.md

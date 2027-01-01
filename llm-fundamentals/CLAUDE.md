@@ -1,11 +1,14 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and PyTorch language tests. Latest review (2027-01-01) · F00610 · With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and PyTorch language tests. Latest review (2027-01-01) · F00611 · The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 
 See the [experiment notes](LESSONS.md) for implementation details and pitfalls
 by experiment, and [continuous memory](../CONTINUOUS_MEMORY.md) for the open questions.
+
+For associative memory run `./memory-eval check` from the root and read the [suite guide](../MEMORY_EVAL.md).
+Use `nolima-fixed` before testing length. Check the reader with supplied evidence and with none.
 
 ## Build & Test Commands
 

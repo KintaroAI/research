@@ -1394,3 +1394,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## When should a reader ask for another clue or reopen another passage?
 
 **1 January 2027.** [F610](llm-fundamentals/00610-memory-pickup/README.md) On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys.
+
+## Can a second look preserve a full chain of evidence?
+
+**1 January 2027.** [F611](llm-fundamentals/00611-associative-memory/README.md) Ranking discarded 1,273 complete MuSiQue chains. On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost. Can an independent cue also recover an isolated record that shares no words with the question? Check short histories before testing longer ones.

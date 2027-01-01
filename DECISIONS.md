@@ -2394,3 +2394,7 @@ retrieval failures from limits of the reader.
 ## Keep earlier evidence and use notes to select rereads
 
 **1 January 2027.** [F610](llm-fundamentals/00610-memory-pickup/README.md) Reopening four originals kept 339/345 of the full-list wins at 60.69% of ranking inputs. With the same per-question ceiling, reading in lexical order solved 327. The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries. On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys.
+
+## Require the whole evidence path and distinguish incidental matches
+
+**1 January 2027.** [F611](llm-fundamentals/00611-associative-memory/README.md) Measure complete retrieval separately from any hit and from answering. The [suite](MEMORY_EVAL.md) keeps the original NoLiMa host-line panel for reproduction. Use the isolated record with an identical prefix for length checks. The host word “been” produced all ten short hits. Revisit the placement if sentence style or a fixed early position becomes a shortcut.

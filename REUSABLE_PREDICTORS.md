@@ -12,10 +12,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F610](llm-fundamentals/00610-memory-pickup/README.md)
-With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F611](llm-fundamentals/00611-associative-memory/README.md)
+The permanent CPU suite and reference runs are ready. Start with `./memory-eval check` and `./memory-eval run chains --system notebook --system recent`. [Try the reader example](/home/user/data/research/llm-fundamentals/exp_00611/001_reference/index.html). The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. Every required paragraph was already among the candidates for 1,580. Use `nolima-fixed` for indirect cues. Host words explained the original short hits.
 
-**Next** On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys. Try `./memory --demo --console`, then [inspect the stories](/home/user/data/research/2027-01-01-continuous/index.html). The one-GPU F603–F610 series is complete. [Live updates](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff on all 16 name checks. No threshold was calibrated. Keep the closed exam sealed.
+**Next proposal** · On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost. See `./lab queue memory-links`. No method is running. Keep the closed exam sealed.
+
+**Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 
