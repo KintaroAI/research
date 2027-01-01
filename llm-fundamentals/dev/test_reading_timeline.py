@@ -269,3 +269,37 @@ class ClockTests(unittest.TestCase):
         self.assertEqual(rows[5]["activities"][0]["label"],"reading")
         proc = subprocess.run([tool,self.path,"--json","verify"],text=True,capture_output=True,check=True)
         self.assertTrue(json.loads(proc.stdout)["verified"])
+
+    def test_recall_query_plans(self):
+        """Hot paths must avoid scanning the history or sorting an unbounded list."""
+        with Library(self.path) as db:
+            book = Notebook(db)
+            book.record("Iris","city","Vienna")
+            with db.batch():
+                for i in range(270):
+                    db.append("Iris bought a red journal.","reading")
+            book.record("Iris","city","Boston")
+            book.index()
+            book.summarize("test",writer)
+            statements = set()
+            db.db.set_trace_callback(statements.add)
+            book.status()
+            book.history("Iris","city",at=230)
+            book.lookup("Iris","city")
+            book.activities()
+            book.resume("red journal",mode="book",label="reading",rank="note",reopen=4,
+                        score=lambda c,*args:list(range(len(c))))
+            book.resume("red journal",mode="pairs")
+            db.db.set_trace_callback(None)
+            self.assertTrue(statements)
+            for sql in statements:
+                plan = [r[3] for r in db.db.execute("EXPLAIN QUERY PLAN "+sql)]
+                for detail in plan:
+                    self.assertNotIn("TEMP B-TREE",detail)
+                    if "SCAN " not in detail or "sqlite_master" in detail or "CONSTANT ROW" in detail:
+                        continue
+                    # A backward cursor starting at the last record is a SCAN
+                    # in SQLite's explanation, even with a one-record limit.
+                    self.assertEqual(sql,"SELECT stamp FROM events ORDER BY stamp DESC LIMIT 1")
+                    codes = [r[1] for r in db.db.execute("EXPLAIN "+sql)]
+                    self.assertIn("Last",codes)

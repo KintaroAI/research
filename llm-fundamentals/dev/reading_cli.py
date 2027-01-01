@@ -15,12 +15,17 @@ from reading_context import context, citation_status
 def actions(p,*,nested=False):
     child=p.add_subparsers(dest="action",required=True)
     if not nested:
+        terminal=child.add_parser("console",help="run notebook commands interactively, keeping one reader loaded")
+        terminal.add_argument("--read-only",action="store_true",help="prevent new observations and maintenance")
+        terminal.add_argument("--model",default="/tmp/frozen590/Qwen2.5-3B-Instruct",help="pinned model folder")
+        backup=child.add_parser("snapshot",help="save a checked copy to a new local file")
+        backup.add_argument("destination",type=Path,help="unused SQLite filename")
         child.add_parser("verify",help="offline structural checks on the entire notebook")
         stream=child.add_parser("stream",help="read one JSON argument list per line, keeping the same reader loaded")
         stream.add_argument("--model",default="/tmp/frozen590/Qwen2.5-3B-Instruct",help="pinned model folder")
-    init=child.add_parser("init",help="create a new database without replacing any existing one")
-    init.add_argument("--pairs",action="store_true",help="also index pairs of words")
-    init.add_argument("--ignore",nargs="+",metavar="NAME",help="exclude these terms from search and mask names for model ranking")
+        init=child.add_parser("init",help="create a new database without replacing any existing one")
+        init.add_argument("--pairs",action="store_true",help="also index pairs of words")
+        init.add_argument("--ignore",nargs="+",metavar="NAME",help="exclude these terms from search and mask names for model ranking")
     fact=child.add_parser("fact",help="record a new version of a named fact")
     lookup=child.add_parser("lookup",help="read a named fact at the requested observation")
     history=child.add_parser("history",help="show previous versions of one fact, newest first")
@@ -81,6 +86,9 @@ def run(store,args,assistant=None):
         if args.pairs:
             db.index()
         return dict(created=str(args.file),at=db.clock)
+    if args.action=="snapshot":
+        from reading_integrity import snapshot
+        return snapshot(store,args.destination)
     if args.action=="verify":
         from reading_integrity import verify
         return verify(store)
@@ -151,6 +159,9 @@ def render(result):
                       "·",entry["count"],"in this window")
         if result["next_at"] is not None:
             print("See earlier entries with --at",result["next_at"])
+    elif "snapshot" in result:
+        print("Saved",result["snapshot"],"through observation",result["at"],"·",result["bytes"],"bytes")
+        print("SHA256",result["sha256"])
     elif result.get("verified"):
         print("Structure checked through observation",result["at"])
         print(result["passage_count"],"passages ·",result["fact_count"],"fact versions ·",
@@ -270,11 +281,58 @@ def session(db,model,source,sink):
         print(json.dumps(payload,ensure_ascii=False,allow_nan=False),file=sink,flush=True)
 
 
+def console(db,assistant,*,readonly=False):
+    """Read argument lines or pasted viewer requests. No shell, no commands from model output."""
+    import shlex
+    class ConsoleParser(LineParser):
+        def exit(self,status=0,message=None):
+            if status:
+                super().exit(status,message)
+            raise HelpPrinted()
+    class HelpPrinted(Exception):
+        pass
+
+    parser=ConsoleParser(prog="memory")
+    actions(parser,nested=True)
+    print("Notebook console · "+("read only" if readonly else "writes saved immediately"))
+    print("Try status, activities, recent, or help resume. Type exit to close.")
+    try:
+        while True:
+            try:
+                line=input("memory> " if sys.stdin.isatty() else "").strip()
+                if not line:
+                    continue
+                if line in ("exit","quit"):
+                    return
+                tokens=json.loads(line) if line.startswith("[") else shlex.split(line)
+                if not isinstance(tokens,list) or not tokens or not all(isinstance(t,str) for t in tokens):
+                    raise ValueError("enter a command or a JSON list of strings")
+                for t in tokens:
+                    t.encode("utf-8")
+                if tokens[0]=="help":
+                    tokens=tokens[1:]+["--help"]
+                request=parser.parse_args(tokens)
+                if request.action=="init" or (request.action=="add" and request.body=="-"):
+                    raise ValueError("use an existing notebook and supply the passage on this line")
+                if readonly and request.action in ("add","fact","index","summarize"):
+                    raise ValueError("read-only notebook")
+                with redirect_stdout(sys.stderr):
+                    result=run(db,request,assistant=assistant)
+                render(result)
+            except HelpPrinted:
+                continue
+            except ERRORS as exc:
+                print("Could not complete the command.",str(exc),file=sys.stderr)
+    except (EOFError,KeyboardInterrupt):
+        if sys.stdin.isatty():
+            print()
+
+
 def main(argv=None):
     argv=sys.argv[1:] if argv is None else argv
     if argv[:1]==["--demo"]:
         from reading_demo import main as demo
-        return demo(argv[1:])
+        return demo(argv[1:],console)
     p=argparse.ArgumentParser(description=__doc__,epilog="Try ./memory --demo or ./memory --demo --reader")
     p.add_argument("file",type=Path,help="local SQLite file")
     p.add_argument("--json",action="store_true",help="include retrieval details")
@@ -282,10 +340,16 @@ def main(argv=None):
     args=p.parse_args(argv)
     try:
         writable=args.action in ("init","add","fact","index","summarize","stream")
+        if args.action=="console":
+            if args.json:
+                p.error("use stream for JSON output")
+            writable=not args.read_only
         ignored=getattr(args,"ignore",None)
         if ignored and not all(s.isascii() and s.isalpha() and len(s)<=48 for s in ignored):
             raise ValueError("--ignore requires names of up to 48 ASCII letters")
         with Library(args.file,create=args.action=="init",readonly=not writable,ignored=ignored) as db:
+            if args.action=="console":
+                return console(db,Assistant(args.model),readonly=args.read_only)
             if args.action=="stream":
                 return session(db,args.model,sys.stdin,sys.stdout)
             with redirect_stdout(sys.stderr):

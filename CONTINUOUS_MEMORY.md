@@ -25,6 +25,30 @@ temporary notebook. Neither option sends observations to a service.
 or [try story 10](/home/user/data/research/2027-01-01-continuous/pickup.html#10/hint/final/0/0/hint).
 The offline viewer shows the recorded decisions. It needs no model.
 
+### Try your own interruptions
+
+Run `./memory --demo --console` and enter these lines one at a time.
+The notebook starts with the same six observations. The CPU commands
+work without model weights.
+
+```text
+history Lily city
+fact Lily city Paris
+resume "The fishing boat was on the lake." --label reading --include Lily city --question "Where is Lily now?"
+lookup Lily city --at 5
+status
+exit
+```
+
+The new message includes Paris. The earlier lookup still gives Boston.
+This playground vanishes on exit. For a persistent notebook, run
+`./memory FILE init` once, then `./memory FILE console`. Changes
+commit as you enter them. Add `--read-only` to the console command to
+inspect an existing file without recording changes. Use `help`,
+`help resume` or paste a JSON request from the story viewer. Quote
+multiword text. No shell commands are evaluated. The model, if used,
+stays loaded for the session. Each request supplies its own fragment.
+
 ## Give one context to a reasoning model
 
 The fragment and the question play different roles. The first is what
@@ -171,6 +195,29 @@ observation order. It cannot establish whether a generated summary
 is accurate, whether a record was never added, or whether a backup is
 complete. Keep your source observations and backups separately.
 
+### Keep a restart point
+
+The exact generated notes matter. The same model can write different
+text if you regenerate in different batch sizes. A writer version
+identifies a recipe. A snapshot preserves the actual records, both
+note views and any pending backlog. Make one before experimenting
+with a different writer, or before changing a working notebook.
+
+```bash
+./memory "$work/notebook.db" snapshot "$work/reading-saved.db"
+./memory "$work/reading-saved.db" status
+./memory "$work/reading-saved.db" verify
+```
+
+A snapshot is a separate SQLite file. You can read it immediately.
+To keep it unchanged, make another copy before appending new
+observations. Work on a local filesystem that supports hard links,
+allow enough room for the full database and choose a fresh filename.
+The command checks the copy and prints its SHA256. The digest belongs
+to the copy because SQLite can change header bytes during backup.
+Close writers before moving either file. Neither the model weights
+nor a conversation are included.
+
 ## Search a notebook locally
 
 From the repository root, run the following in one shell. The notebook
@@ -232,6 +279,24 @@ separate search over the last 32 records with that label. Only use
 a label you actually know. Use `--mode book` with `resume` for the
 256-passage option. New observations extend an enabled index
 in the same transaction. Each search can use `--at N`.
+
+### How work grows with the archive
+
+For a fixed number of writer versions and bounded text, subject and
+cue lengths, the online notebook uses B-tree seeks. The global pair
+path checks at most 96 term frequencies and 66 pair frequencies, then
+samples up to 192 postings. The book path reads at most 256 passages.
+Either path can miss an old source. The optional pair directory adds
+up to 276 rows per passage from the last 24 distinct indexed terms.
+Typed facts use an indexed predecessor query at the supplied time.
+
+With those caps and a bounded number of requests per observation,
+indexing and querying N observations takes O(N log N) database work
+and O(N) stored records. This says nothing about a speedup on a
+specific machine. Each model call still uses dense attention inside
+a bounded prompt. A full snapshot, initial pair-directory build
+and structural audit are separate maintenance operations. Repeating
+a full scan at every turn would lose the bound.
 
 ### Optional frozen reader
 

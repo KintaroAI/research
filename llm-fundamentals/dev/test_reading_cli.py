@@ -47,3 +47,32 @@ class CommandTests(unittest.TestCase):
     def test_missing(self):
         self.call("search","example",ok=False)
         self.assertFalse((self.cwd/"test notes.db").exists())
+
+    def test_console_roundtrip(self):
+        self.call("init")
+        def run(lines,*flags):
+            return subprocess.run([COMMAND,"test notes.db","console",*flags],cwd=self.cwd,text=True,
+                                  input="\n".join(lines),capture_output=True,check=True)
+        logged = run(['add --label reading "Lily is fishing."','fact Lily city Boston',
+                      'help resume','add -','unknown command','add "bad quote',
+                      '["resume","The fishing boat.","--label","reading"]',
+                      'lookup Lily city','exit','fact Lily city London'])
+        self.assertIn("--reopen",logged.stdout)
+        self.assertIn("Lily is fishing.",logged.stdout)
+        self.assertIn("Boston",logged.stdout)
+        self.assertEqual(logged.stderr.count("Could not complete"),3)
+        original = (self.cwd/"test notes.db").read_bytes()
+        readonly=run(["add hello","fact Lily city Paris","index","summarize","history Lily city"],
+                     "--read-only","--model","absent")
+        self.assertIn("Boston",readonly.stdout)
+        self.assertEqual(readonly.stderr.count("read-only notebook"),4)
+        self.assertEqual((self.cwd/"test notes.db").read_bytes(),original)
+        self.assertEqual(self.call("status")["at"],2)
+
+    def test_demo_console_is_temporary(self):
+        run = subprocess.run([COMMAND,"--demo","--console"],text=True,cwd=self.cwd,
+                             capture_output=True,input='fact Lily city Paris\nhistory Lily city\n',check=True)
+        self.assertIn("discarded on exit",run.stdout)
+        self.assertIn("#7",run.stdout)
+        self.assertIn("Paris",run.stdout)
+        self.assertEqual(list(self.cwd.iterdir()),[])

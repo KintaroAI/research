@@ -53,14 +53,27 @@ def example(folder, assistant=None):
                     writes=book.clock)
 
 
-def main(argv):
+def main(argv,console):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--reader",action="store_true",help="also run the local frozen reader on GPU 0")
     p.add_argument("--model",default="/tmp/frozen590/Qwen2.5-3B-Instruct")
-    p.add_argument("--json",action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--json",action="store_true")
+    mode.add_argument("--console",action="store_true",help="try commands in the disposable demo notebook")
     args = p.parse_args(argv)
     with TemporaryDirectory() as t:
-        data = example(t,Assistant(args.model) if args.reader else None)
+        assistant = Assistant(args.model)
+        data = example(t,assistant if args.reader else None)
+        display(args,data)
+        if args.console:
+            print("This notebook will be discarded on exit.")
+            print("Try history Lily city or lookup Lily city --at 5")
+            print('Try resume "The fishing boat was on the lake." --label reading --include Lily city --question "Where is Lily now?"')
+            with Library(Path(t)/"example.db") as db:
+                console(db,assistant)
+
+
+def display(args,data):
     if args.json:
         print(json.dumps(data,ensure_ascii=False))
         return

@@ -109,3 +109,56 @@ class IntegrityTests(unittest.TestCase):
                       PRIMARY KEY(term, stamp)) WITHOUT ROWID""")
         with self.assertRaisesRegex(ValueError,"source constraint"):
             verify(self.store)
+
+
+class SnapshotTests(unittest.TestCase):
+    def test_restart_from_snapshot(self):
+        from hashlib import sha256
+        from reading_integrity import snapshot
+        with tempfile.TemporaryDirectory() as folder:
+            src = Path(folder)/"source.db"
+            dest = Path(folder)/"save copy.db"
+            with Library(src,create=True,ignored=["Lily"]) as db:
+                book = Notebook(db)
+                book.index()
+                book.append("Lily bought the last copy of the book.","reading")
+                book.record("Lily","city","Berlin")
+                book.summarize("model",write)
+                book.append("The road led through a small town.","reading")
+                book.record("Lily","city","London")
+                before = [book.status(),book.open(1,note=True),book.history("Lily","city")]
+                with db.batch(), self.assertRaisesRegex(ValueError,"transaction"):
+                    snapshot(db,dest)
+            with Library(src,readonly=True) as db:
+                result=snapshot(db,dest)
+                with self.assertRaises(FileExistsError):
+                    snapshot(db,dest)
+            self.assertEqual(result["sha256"],sha256(dest.read_bytes()).hexdigest())
+            self.assertEqual(result["at"],4)
+            self.assertEqual(result["checks"]["notes"],1)
+            self.assertEqual(result["bytes"],dest.stat().st_size)
+            self.assertEqual(dest.stat().st_mode & 0o077,0)
+            with Library(dest) as db:
+                book = Notebook(db)
+                self.assertEqual([book.status(),book.open(1,note=True),book.history("Lily","city")],before)
+                self.assertEqual(book.summarize("model",write)["added_notes"],1)
+                self.assertEqual(book.record("Lily","city","Paris"),5)
+            with Library(src,readonly=True) as db:
+                self.assertEqual(Notebook(db).status(),before[0])
+
+    def test_invalid_copy_never_published(self):
+        from reading_integrity import snapshot
+        with tempfile.TemporaryDirectory() as folder:
+            src,dest = (Path(folder)/f"{s}.db" for s in ("src","dest"))
+            with Library(src,create=True) as db:
+                db.append("The road through town")
+                side=Path(str(dest)+"-wal")
+                side.write_bytes(b"old")
+                with self.assertRaises(FileExistsError):
+                    snapshot(db,dest)
+                self.assertEqual(side.read_bytes(),b"old")
+                db.db.execute("UPDATE events SET width=0")
+                side.unlink()
+                with self.assertRaises(ValueError):
+                    snapshot(db,dest)
+                self.assertEqual(list(Path(folder).iterdir()),[src])

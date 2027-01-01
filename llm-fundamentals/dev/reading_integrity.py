@@ -142,3 +142,42 @@ def verify(store: Library) -> dict:
         return _snapshot(store)
     finally:
         store.db.rollback()
+
+
+def snapshot(store: Library, destination) -> dict:
+    """Save a checked SQLite snapshot under an unused name on a local filesystem.
+
+    Publish with a no-overwrite link after verification. The fingerprint belongs
+    to this copy. A SQLite backup can legitimately change file header fields.
+    """
+    from contextlib import closing
+    from hashlib import sha256
+    import os
+    from pathlib import Path
+    import sqlite3
+    from tempfile import TemporaryDirectory
+
+    if store.db.in_transaction:
+        raise ValueError("finish the current transaction before taking a snapshot")
+    path = Path(destination)
+    def unused():
+        for suffix in ("","-journal","-wal","-shm"):
+            if os.path.lexists(str(path)+suffix):
+                raise FileExistsError("choose a new filename without any existing SQLite files")
+    unused()
+    with TemporaryDirectory(dir=path.parent,prefix=".memory-") as stage:
+        tmp = Path(stage)/"checked.db"
+        tmp.touch(mode=0o600,exist_ok=False)
+        with closing(sqlite3.connect(tmp)) as target:
+            store.db.backup(target)
+        with Library(tmp,readonly=True) as other:
+            checks = verify(other)
+        fingerprint = sha256()
+        with tmp.open("rb") as fh:
+            for buf in iter(lambda:fh.read(1<<20),b""):
+                fingerprint.update(buf)
+        result = dict(snapshot=str(path),sha256=fingerprint.hexdigest(),bytes=tmp.stat().st_size,
+                      at=checks["at"],checks=checks)
+        unused()
+        os.link(tmp,path)
+        return result
