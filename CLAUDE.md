@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 617 listed. F00616. Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 618 listed. F00617. With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. |
 
 ### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F616](llm-fundamentals/00616-e5-direct/README.md) Run `./memory-eval check` before comparing systems. Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses.
+- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F617](llm-fundamentals/00617-e5-parents/README.md) Run `./memory-eval check` before comparing systems. Try a fourth level over eight windows using normalized means in similarity order. Open 32 groups of eight, then 16 groups of four and eight pairs.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

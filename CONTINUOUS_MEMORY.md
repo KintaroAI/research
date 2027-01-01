@@ -111,6 +111,8 @@ to another file. With no guard, repeated writes are separate events.
 
 ## Give one context to a reasoning model
 
+[Future test of cached attention on opened branches](#warming-up-the-tree-during-reasoning)
+
 The fragment and the question play different roles. The first is what
 you have already seen when you return. It selects a passage. Only then
 does the notebook add the question and any requested current facts.
@@ -674,7 +676,11 @@ Shortening E5 windows from 480 to 120 tokens raised complete LongMemEval retriev
 
 ## [F616](llm-fundamentals/00616-e5-direct/README.md) · Read the original text for the next summary
 
-Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. Time went from 382 to 381 complete returns and similarity from 392 to 390. Each gained 13 new successes. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. [Inspect losses by stage](/home/user/data/research/llm-fundamentals/exp_00616/001_direct/index.html). Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses.
+Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. Time went from 382 to 381 complete returns and similarity from 392 to 390. Each gained 13 new successes. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. [Inspect losses by stage](/home/user/data/research/llm-fundamentals/exp_00616/001_direct/index.html).
+
+## [F617](llm-fundamentals/00617-e5-parents/README.md) · Combine two summaries without reading the original text
+
+With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. Averaging kept 384/392 complete two-level returns. The Transformer learned to approximate E5 more closely on separate TinyStories inputs. That did not translate into a reliable retrieval gain. [Compare the methods](/home/user/data/research/llm-fundamentals/exp_00617/001_parents/index.html). Try a fourth level over eight windows using normalized means in similarity order. Open 32 groups of eight, then 16 groups of four and eight pairs. This next comparison is a proposal.
 
 ## Warming up the tree during reasoning
 
@@ -684,6 +690,14 @@ cue might reopen a chapter, the next one a character, then a detail.
 Keep the opened material available while the same line of reasoning
 continues. Use one working context. Let each new query decide what to
 attend to and which branches need another level of detail.
+
+For one attention head, a new reasoning step uses
+`softmax(Q_now @ K_visible.T / sqrt(d_key) + mask) @ V_visible`.
+The new **Q** expresses what the reader needs now. The stored **K**
+vectors help determine which material matches. The stored **V** vectors
+supply the information mixed into the result. Old queries do not enter
+this calculation. For example, "who was with Lily?" and "where did
+they go?" can read different details from the same cached chapter.
 
 * Keep the inexpensive search index for every branch. On opening one,
   compute the **reader's per-layer K and V** for the selected summary

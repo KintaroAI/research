@@ -2418,3 +2418,7 @@ retrieval failures from limits of the reader.
 ## Separate the top-level representation from the search budget
 
 **1 January 2027** · [F616](llm-fundamentals/00616-e5-direct/README.md) Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. Use the verified F615 pairs and F616 group membership for a matched pooling control before attributing these results to direct encoding. Include the original scan when judging practical value.
+
+## Start deeper similarity trees with the normalized mean
+
+**1 January 2027** · [F617](llm-fundamentals/00617-e5-parents/README.md) With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. The mean needs no direct encoding of the parent and kept 384/392 short pair wins. This is a simplicity choice. The small differences do not establish a reliable accuracy advantage. Reconsider if more levels or a retrieval objective change the evidence.

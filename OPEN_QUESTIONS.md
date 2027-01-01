@@ -1411,6 +1411,10 @@ local and copy predictors. Charge both calls and score intact text.
 
 **1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) kept 354/392 original flat wins with chronological pairs and 365 with similarity pairs. The later direct comparison used shorter windows to fit one E5 input. A learned replacement for pair pooling at fixed cost remains open.
 
-## Does reading all four windows together justify its cost?
+## Can one more mean reduce work while keeping the right passages?
 
-**1 January 2027** · [F615](llm-fundamentals/00615-e5-short/README.md) shortened windows from 480 to 120. This raised the matched scan from 392 to 407 complete returns and the pair methods from 365 to 382 and 374 to 392. [F616](llm-fundamentals/00616-e5-direct/README.md) Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. Compare direct ABCD with a normalized sum of the two child summaries on the same F615 pairs. Keep the F616 widths of 16 groups and eight pairs fixed. Track which top-scoring windows survive alongside their source addresses. Check whether encoding the original text buys enough additional retained sessions to pay for the extra encoder pass. Both arms would still scan every top vector.
+**1 January 2027** · [F617](llm-fundamentals/00617-e5-parents/README.md) With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. Try a fourth level over eight windows using normalized means in similarity order. Open 32 groups of eight, then 16 groups of four and eight pairs. Can this recover at least 390 complete histories while scoring fewer than the original scan’s 133,692 vectors? Track both best-window losses and build cost. The fixed-depth top scan would still be linear.
+
+## Can cached keys and values pay for another reasoning step?
+
+**1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.

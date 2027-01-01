@@ -305,3 +305,33 @@ replay that saves distinct source addresses in `visited.jsonl` after
 each selection. In the [comparison](/home/user/data/research/llm-fundamentals/exp_00616/001_direct/index.html)
 look at retained wins, first missing source, work and construction time.
 The same address can survive via a different window.
+
+### Compare direct and recursive parents
+
+[F617](llm-fundamentals/00617-e5-parents/README.md) keeps the same groups,
+lower vectors, questions and 16/8/4 search limits as F616. From the root
+set the short cache for all arms, the direct archive for `quad_*` and
+the selected checkpoint for `learned_*`. Keep `training.json` beside
+`parent.pt` for hash verification.
+
+```bash
+base="$HOME/data/research/llm-fundamentals"
+export E5_CACHE="$base/exp_00615/vectors"
+export ABCD_CACHE="$base/exp_00616/vectors"
+export PARENT_MODEL="$base/exp_00617/001_parents/parent.pt"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+tools=llm-fundamentals/dev/e5_memory
+llm-fundamentals/dev/venv/bin/python -B ./memory-eval run bridges --sizes 16,256,4096 \
+  --system "$tools/quad_group.py" --system "$tools/mean_group.py" \
+  --system "$tools/learned_group.py"
+```
+
+Use the `_time.py` variants for chronological groups. The
+[Makefile](llm-fundamentals/00617-e5-parents/Makefile) runs both orders
+and all panels. The [comparison](/home/user/data/research/llm-fundamentals/exp_00617/001_parents/index.html)
+separates parent similarity, overlap of the chosen groups, retention
+of the best window previously exposed for each session, and complete
+retrieval. Only the first of these is the training target. Direct timings
+use saved E5 vectors. The mean and Transformer compute parents during
+index construction. Record the checkpoint hash separately from plugin
+hashes. `visited.jsonl` comes from independent replay after scoring.

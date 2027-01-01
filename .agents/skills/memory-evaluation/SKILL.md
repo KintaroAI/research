@@ -22,7 +22,9 @@ If asked only to explain existing results, use the reference directly.
   Record both cache hashes. Compare to the matched short pairs, confirm
   full opening preserves rankings and count the first stage where each
   required address disappears. Distinguish a surviving source from a
-  surviving window.
+  surviving window. For [F617 child-only parents](../../../MEMORY_EVAL.md#compare-direct-and-recursive-parents)
+  verify the learned checkpoint and compare fit to the direct parent,
+  selected groups, surviving best windows and complete retrieval separately.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.
