@@ -108,3 +108,9 @@ Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questio
 ## [F605](llm-fundamentals/00605-memory-role-display/README.md) · Label the two sides of a handover
 
 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. Reverse the lines without changing the facts. Only 108/512 intermediate owners were right in both orders. Even a broken chain gave the original intermediate name 417 times. The city address was supplied.
+
+## [F606](llm-fundamentals/00606-memory-question-program/README.md) · Translate a question into two choices
+
+Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. Give the executor the intended request as a control. It answered 24,528 of 24,576 valid cases with the right evidence. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.
+
+Run `make ask` in the [F606 directory](llm-fundamentals/00606-memory-question-program/) to try questions with the activity and item fixed. If two readings disagree, the program asks for clarification. [Read the six example questions](llm-fundamentals/00606-memory-question-program/questions.txt).

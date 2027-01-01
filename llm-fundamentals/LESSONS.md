@@ -1000,3 +1000,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F604](00604-memory-reader-choices/README.md) Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.
 
 [F605](00605-memory-role-display/README.md) Reverse the lines without changing the facts. Only 108/512 intermediate owners were right in both orders. Even a broken chain gave the original intermediate name 417 times. The city address was supplied.
+
+[F606](00606-memory-question-program/README.md) Give the executor the intended request as a control. It answered 24,528 of 24,576 valid cases with the right evidence. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.

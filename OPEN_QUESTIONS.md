@@ -1374,3 +1374,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can the reader compose a time and a requested property?
 
 **31 December 2026.** [F605](llm-fundamentals/00605-memory-role-display/README.md) Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases.
+
+## Can answering a concrete example reveal what to retrieve?
+
+**1 January 2027.** [F606](llm-fundamentals/00606-memory-question-program/README.md) Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.

@@ -8,20 +8,20 @@ Research repository for AGI development (KintaroAI): small hands-on experiments 
 
 There are four topics. Each is a directory with its own `README.md` (overview, current state, progress table), its own `CLAUDE.md` (how to work in it: read it before working there), numbered experiments, `tasks/` and `dev/`.
 
-### Topics and state (2026-12-31)
+### Topics and state (2027-01-01)
 
 | Topic | What it is | State | Latest experiment |
 |---|---|---|---|
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2026-12-31 | 606 listed. F00605. With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 607 listed. F00606. Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. |
 
-### Current focus (2026-12-31)
+### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Continuous memory](CONTINUOUS_MEMORY.md) · [F605](llm-fundamentals/00605-memory-role-display/README.md) Reverse the lines without changing the facts. Only 108/512 intermediate owners were right in both orders. Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases.
+- **Text memory** · [Continuous memory](CONTINUOUS_MEMORY.md) · [F606](llm-fundamentals/00606-memory-question-program/README.md) Give the executor the intended request as a control. It answered 24,528 of 24,576 valid cases with the right evidence. Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

@@ -1,17 +1,17 @@
 [
   {
-    "id": "memory-question-program",
+    "id": "memory-concrete-queries",
     "track": "integration",
-    "title": "Can the reader compose a time and a requested property?",
-    "hypothesis": "Separating the time from the requested property may preserve the meaning of unseen queries.",
-    "test": "Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases.",
-    "prerequisite": "Check all six combinations through the reference program. Reverse the facts without changing the request and test missing links.",
-    "stop": "Do not infer a general language from a small request schema. Count distinct wording failures separately.",
-    "cost": "One pilot and one frozen question reading comparison.",
+    "title": "Can answering a concrete example reveal what to retrieve?",
+    "hypothesis": "Invented owners may let a frozen reader identify a request more reliably than abstract labels.",
+    "test": "Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.",
+    "prerequisite": "Check that names, roles and locations invert to distinct requests. Verify the same six reference paths and damaged controls.",
+    "stop": "Require consistency as all names change. Check wordings outside the earlier set.",
+    "cost": "One pilot and one comparison on two banks of questions.",
     "evidence": [
       "F603",
-      "F604",
-      "F605"
+      "F605",
+      "F606"
     ]
   },
   {

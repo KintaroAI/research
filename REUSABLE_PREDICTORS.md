@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F605](llm-fundamentals/00605-memory-role-display/README.md)
-With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. Even a broken chain gave the original intermediate name 417 times. The city address was supplied.
+**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F606](llm-fundamentals/00606-memory-question-program/README.md)
+Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.
 
-**In progress** [F606 plan](llm-fundamentals/tasks/00594-memory-question-program.md) · Can a frozen reader compose a time and a property from a question? Check `./lab status program-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00606/001_program`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
+**Next** Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording. Keep the older journal fixed. F606 is complete. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

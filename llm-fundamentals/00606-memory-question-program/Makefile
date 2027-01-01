@@ -18,3 +18,9 @@ pilot run verify:
 	timeout 1100 $(PYTHON) -Bu ../dev/memory_program.py $@ "$(MODEL)" "$(SRC)" "$(OUT)"
 audit:
 	python3 -B ../dev/memory_program_audit.py "$(SRC)" "$(OUT)"
+
+.PHONY: details ask
+details:
+	python3 -B ../dev/memory_program_summary.py "$(OUT)"
+ask:
+	$(PYTHON) -B ../dev/memory_program_ask.py "$(SRC)/run/journal.jsonl" --model "$(MODEL)" --desk day-1 --item coin --at 12 < questions.txt

@@ -2374,3 +2374,7 @@ retrieval failures from limits of the reader.
 ## Check both witnesses explicitly before answering about an intermediate owner
 
 **31 December 2026.** [F605](llm-fundamentals/00605-memory-role-display/README.md) Reverse the lines without changing the facts. Only 108/512 intermediate owners were right in both orders. Even a broken chain gave the original intermediate name 417 times. The city address was supplied. Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases.
+
+## Test the meaning of a request separately from the facts it retrieves
+
+**1 January 2027.** [F606](llm-fundamentals/00606-memory-question-program/README.md) Give the executor the intended request as a control. It answered 24,528 of 24,576 valid cases with the right evidence. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples. Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.
