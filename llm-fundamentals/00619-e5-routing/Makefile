@@ -28,6 +28,7 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8
 check:
 	$(PY) -m e5_memory.route_check "$(WORK)" "$(SOURCES)" "$(REF)" "$(OUT)" "$(SPEC)"
 train:
+	$(PY) -m e5_memory.route_gate "$(WORK)" "$(OUT)" "$(SPEC)"
 	$(PY) -m e5_memory.route_learn "$(WORK)" "$(OUT)"
 score:
 	$(EVAL) run local --sizes 16,256,4096 $(ARMS) --out "$(OUT)/local"
