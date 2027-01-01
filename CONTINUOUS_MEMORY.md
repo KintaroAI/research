@@ -114,3 +114,9 @@ With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. R
 Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. Give the executor the intended request as a control. It answered 24,528 of 24,576 valid cases with the right evidence. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.
 
 Run `make ask` in the [F606 directory](llm-fundamentals/00606-memory-question-program/) to try questions with the activity and item fixed. If two readings disagree, the program asks for clarification. [Read the six example questions](llm-fundamentals/00606-memory-question-program/questions.txt).
+
+## [F607](llm-fundamentals/00607-memory-concrete-queries/README.md) · Ask about a miniature example first
+
+On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. Require agreement after changing both identities and record order, then count accepted mistakes. Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain.
+
+[Explore the requests and evidence](/home/user/data/research/2027-01-01-continuous/questions.html). Select a question, change the story or reverse the line order. Inspect where the decoded program goes in the actual journal. This page runs offline.

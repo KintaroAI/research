@@ -1,17 +1,17 @@
 [
   {
-    "id": "memory-concrete-queries",
+    "id": "memory-reading",
     "track": "integration",
-    "title": "Can answering a concrete example reveal what to retrieve?",
-    "hypothesis": "Invented owners may let a frozen reader identify a request more reliably than abstract labels.",
-    "test": "Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.",
-    "prerequisite": "Check that names, roles and locations invert to distinct requests. Verify the same six reference paths and damaged controls.",
-    "stop": "Require consistency as all names change. Check wordings outside the earlier set.",
-    "cost": "One pilot and one comparison on two banks of questions.",
+    "title": "Can we pick up an interrupted story without an explicit address?",
+    "hypothesis": "A short fragment may supply enough shared terms to reopen an earlier passage after many other observations.",
+    "test": "Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions.",
+    "prerequisite": "Pass the actual earlier passage through the frozen reader. Require evidence changes and invariance to future writes.",
+    "stop": "Stop if the supplied-source reader fails or alternative names affect routing. Count cue failures separately.",
+    "cost": "One disjoint pilot then one stream with three archive sizes and a replay.",
     "evidence": [
+      "F413",
       "F603",
-      "F605",
-      "F606"
+      "F607"
     ]
   },
   {

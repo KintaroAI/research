@@ -2378,3 +2378,7 @@ retrieval failures from limits of the reader.
 ## Test the meaning of a request separately from the facts it retrieves
 
 **1 January 2027.** [F606](llm-fundamentals/00606-memory-question-program/README.md) Give the executor the intended request as a control. It answered 24,528 of 24,576 valid cases with the right evidence. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples. Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.
+
+## Keep the fictional examples as a diagnostic for understanding requests
+
+**1 January 2027.** [F607](llm-fundamentals/00607-memory-concrete-queries/README.md) Require agreement after changing both identities and record order, then count accepted mistakes. Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain. Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions.

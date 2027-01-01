@@ -1002,3 +1002,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F605](00605-memory-role-display/README.md) Reverse the lines without changing the facts. Only 108/512 intermediate owners were right in both orders. Even a broken chain gave the original intermediate name 417 times. The city address was supplied.
 
 [F606](00606-memory-question-program/README.md) Give the executor the intended request as a control. It answered 24,528 of 24,576 valid cases with the right evidence. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.
+
+[F607](00607-memory-concrete-queries/README.md) Require agreement after changing both identities and record order, then count accepted mistakes. Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain.

@@ -19,3 +19,9 @@ pilot run verify:
 audit:
 	python3 -B ../dev/memory_concrete_audit.py "$(SRC)" "$(OUT)"
 
+HTML ?= $(HOME)/data/research/2027-01-01-continuous/questions.html
+.PHONY: details page
+details:
+	python3 -B ../dev/memory_concrete_summary.py "$(OUT)" >"$(OUT)/details.json"
+page:
+	python3 -B ../dev/memory_concrete_page.py "$(OUT)" "$(HTML)"

@@ -1378,3 +1378,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can answering a concrete example reveal what to retrieve?
 
 **1 January 2027.** [F606](llm-fundamentals/00606-memory-question-program/README.md) Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.
+
+## Can we pick up an interrupted story without an explicit address?
+
+**1 January 2027.** [F607](llm-fundamentals/00607-memory-concrete-queries/README.md) Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions.

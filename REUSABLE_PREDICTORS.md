@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F606](llm-fundamentals/00606-memory-question-program/README.md)
-Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.
+**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F607](llm-fundamentals/00607-memory-concrete-queries/README.md)
+On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain.
 
-**In progress** [F607 plan](llm-fundamentals/tasks/00595-memory-concrete-queries.md) · Can the reader demonstrate which request it means using a fictional story? Check `./lab status concrete-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00607/001_queries`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
+**Next** Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions. Keep one context and a bounded persistent archive. F607 is complete. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

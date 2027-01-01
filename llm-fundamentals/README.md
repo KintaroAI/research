@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 607 experiments listed. [F00606](00606-memory-question-program/README.md). Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544.
+**State (2027-01-01)** · 608 experiments listed. [F00607](00607-memory-concrete-queries/README.md). On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -781,7 +781,7 @@ pip install torch numpy
 | [00604-memory-reader-choices](./00604-memory-reader-choices/) | Which record should I open? | Frozen Qwen, menu seed 604, 64 matched situations. Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. |
 | [00605-memory-role-display](./00605-memory-role-display/) | Label the two sides of a handover | Frozen Qwen on all F604 questions, four renderings. With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. |
 | [00606-memory-question-program](./00606-memory-question-program/) | Translate a question into two choices | Two choices and a checked executor on the F603 journal. Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. |
-| [00607-memory-concrete-queries](./00607-memory-concrete-queries/) | Ask about a miniature example first | Planned · Can the reader demonstrate which request it means using a fictional story? |
+| [00607-memory-concrete-queries](./00607-memory-concrete-queries/) | Ask about a miniature example first | Translate a small answer into a program. Change the people and reverse record order. On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

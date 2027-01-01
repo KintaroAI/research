@@ -3743,9 +3743,9 @@
     ],
     "inputs": "One chronological stream of short observations. Include later revisions, missing evidence and matched changes to the past.",
     "outputs": "Answers, abstentions, exact versions and per-hop costs. Count an answer with wrong evidence separately.",
-    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. F604 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. F605 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. F606 Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544.",
+    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. F604 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. F605 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. F606 Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. F607 On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368.",
     "limits": "An explicit activity key and query program can supply most of the reasoning. Charge the whole path and compare against a grammar rule.",
-    "next": "Ask the question about a miniature fictional history, then map the answer back to a request. Change the fictional facts and check new wording.",
+    "next": "Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions.",
     "related": {
       "combining-two-memories-in-a-frozen-reader": "Preserve both sides of a handover.",
       "searching-a-tree-of-past-tokens": "Check what remains bounded as the archive grows."
@@ -3754,7 +3754,8 @@
       "F603": "The activity, event schema and question program were supplied.",
       "F604": "The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.",
       "F605": "Even a broken chain gave the original intermediate name 417 times. The city address was supplied.",
-      "F606": "Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples."
+      "F606": "Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.",
+      "F607": "Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain."
     },
     "code": [
       "llm-fundamentals/dev/continuous.py:Journal",
@@ -3785,7 +3786,12 @@
       "llm-fundamentals/dev/memory_program.py",
       "llm-fundamentals/dev/memory_program_scores.py",
       "llm-fundamentals/dev/memory_program_audit.py",
-      "llm-fundamentals/dev/memory_program_ask.py"
+      "llm-fundamentals/dev/memory_program_ask.py",
+      "llm-fundamentals/dev/memory_concrete_text.py:interpret",
+      "llm-fundamentals/dev/memory_concrete.py:ground",
+      "llm-fundamentals/dev/memory_concrete_scores.py",
+      "llm-fundamentals/dev/memory_concrete_audit.py",
+      "llm-fundamentals/dev/memory_concrete_page.py"
     ]
   }
 }
