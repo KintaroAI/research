@@ -16,14 +16,17 @@ SYS=../dev/e5_memory/flat.py
 .PHONY: all prepare score verify
 all: prepare score verify
 prepare:
+	$(PY) -m unittest e5_memory.test_flat
 	$(PY) -m e5_memory.model "$(MODEL)"
 	$(EVAL) check --sources "$(SOURCES)"
 	$(PY) -m e5_memory.encode --sources "$(SOURCES)" --model "$(MODEL)" --cache "$(CACHE)" --out "$(OUT)"
 score:
+	$(PY) -m e5_memory.audit check
 	$(EVAL) run local --sizes 16,256,4096 --system $(SYS) --out "$(OUT)/local"
 	$(EVAL) run mqar --sizes 16,256,4096 --system $(SYS) --reader ../dev/memory_eval/example.py --out "$(OUT)/copy"
 	$(EVAL) run public --data "$(SOURCES)" --system $(SYS) --out "$(OUT)/public"
 	$(EVAL) run nolima-fixed --data "$(SOURCES)/nolima" --system $(SYS) --out "$(OUT)/fixed"
 verify:
+	$(PY) -m e5_memory.latency "$(SOURCES)" "$(MODEL)" "$(CACHE)" "$(OUT)"
 	$(PY) -m e5_memory.verify_flat "$(OUT)" "$(SOURCES)" "$(CACHE)"
 	$(PY) -m e5_memory.audit "$(OUT)" "$(REF)" "$(SOURCES)"

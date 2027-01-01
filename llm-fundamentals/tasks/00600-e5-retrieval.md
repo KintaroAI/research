@@ -37,3 +37,11 @@ duplicate addresses and causal prefixes. Check an unambiguous literal retrieval
 and a record longer than the model window, plus swapped source and blank
 controls. Stop for failed inputs, dropped token spans, wrong identity,
 incompatible digests or score errors. Preserve negative model results.
+
+After the index is built, measure the common query cost separately.
+Use the first eight distinct queries per family or all if fewer, with
+one warmup and five single-question timings. Compare singleton results
+with saved batch vectors by cosine. Include tokenization and transfer to CPU.
+For fixed NoLiMa, rotate by 29 of 58 within size, which changes all
+template families. Preserve the actual dataset scores alongside the cue
+control. Count index work over all occurrences regardless of deduplication.
