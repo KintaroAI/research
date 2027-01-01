@@ -15,8 +15,8 @@ do this without task names, announced switches or a human specifying how to divi
 **31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F602](llm-fundamentals/00602-memory-transfer-roles/README.md)
 Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs.
 
-**Next** Combine the F602 role writer with F599 versioned lookup on an interleaved stream. Hold out transfer verbs and include absent and conflicting evidence as in F601.
-[Inspect the eight offline demonstrations](/home/user/data/research/2026-12-31-frozen/study.html). First compare a literal parser and equal-call English. No runs pending. Keep the closed exam sealed.
+**In progress** [F603 plan](llm-fundamentals/tasks/00591-memory-transfer-history.md) on one RTX 3090. Combine the F602 role writer with F599 versioned lookup. First qualify the pilot and check `./lab status continuous-0101` before the comparison. Logs in `~/data/research/llm-fundamentals/exp_00603/001_history`. Development until 08:00 Chicago on 1 January.
+[Inspect the eight offline demonstrations](/home/user/data/research/2026-12-31-frozen/study.html). First compare a literal parser and equal-call English. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the interleaved memory test first.
 

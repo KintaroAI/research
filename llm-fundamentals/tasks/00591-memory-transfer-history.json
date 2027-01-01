@@ -1,0 +1,173 @@
+{
+  "id": "memory-transfer-history",
+  "plan": "llm-fundamentals/tasks/00591-memory-transfer-history.md",
+  "plan_sha256": "db2ba37092be5bf1f58d425356b7074535feea651b83725d6b2a87768fa757e9",
+  "setup": "Qwen2.5-3B-Instruct aa8e7253, 8 matched pilot pairs per family, two boxes with two transfers each. Exact history and role audit.",
+  "claim": "Test whether ordered roles plus versioned lookup survive interleaved changes and preserve original owners.",
+  "input": [
+    {
+      "metric": "errors",
+      "group": "prompts",
+      "op": "==",
+      "limit": 0,
+      "min_count": 512,
+      "reason": "Require exact prompts check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "identities",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12,
+      "reason": "Require exact identities check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "restart",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require exact restart check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "gave-before",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact gave-before check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "received-before",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact received-before check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "handed-before",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact handed-before check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "took-before",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact took-before check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "gave-after",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact gave-after check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "received-after",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact received-after check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "handed-after",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact handed-after check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "took-after",
+      "op": "==",
+      "limit": 0,
+      "min_count": 32,
+      "reason": "Require exact took-after check on disjoint pilot."
+    }
+  ],
+  "control": [
+    {
+      "metric": "errors",
+      "group": "grammar",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require exact grammar check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "supplied",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require exact supplied check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "stale",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact stale check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "position",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact position check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "missing",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact missing check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "conflicting",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact conflicting check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "duplicate",
+      "op": "==",
+      "limit": 0,
+      "min_count": 64,
+      "reason": "Require exact duplicate check on disjoint pilot."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "errors",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 5,
+      "reason": "Require exact damaged check on disjoint pilot."
+    },
+    {
+      "metric": "errors",
+      "group": "old-cutoff",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Require exact old-cutoff check on disjoint pilot."
+    }
+  ]
+}

@@ -31,7 +31,7 @@ The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the own
 - **Forecasts.** The [comparisons](visual-motor-agent/notes/forecast-worlds.md) cover vm-00161 through vm-00179 and the follow-ups approved 2026-12-16, vm-00180 through vm-00189. All ten follow-ups are complete.
 - **The default agent** of `visual-motor-agent` is `dev/configs/U_agent.json` (vm-00101's TT, since 2026-11-22). Experiments in the food worlds start from it. Where it stands, its reference numbers and known limits: `visual-motor-agent/README.md`, section Current state.
 - **History.** The Progress table in `visual-motor-agent/README.md` covers every experiment. The older `visual-motor-agent/notes/focus-log.md` covers vm-00117 through vm-00152.
-- **Hardware.** The QEMU VM has 128 vCPUs (AMD EPYC 7702P with AVX, AVX2 and FMA), 251 GB RAM and two available GPUs as of 2026-12-27. With `CUDA_DEVICE_ORDER=PCI_BUS_ID`, the RTX 3090 is GPU 0 and the RTX 4090 is GPU 1.
+- **Hardware.** The QEMU VM has 128 vCPUs (AMD EPYC 7702P with AVX, AVX2 and FMA), 251 GB RAM and one available GPU as of 2026-12-31. Use GPU 0, the RTX 3090 with 24 GB.
 - **Where the outputs live** (the owner, 2026-12-04): `~/data/research` is a symlink to `/data/research`, a folder of the owner's Synology NAS mounted over NFS (about 16T free). The link is slow (about 12 MB/s writing and 5 MB/s reading; a file operation costs milliseconds, so listing a folder of a thousand files takes seconds): put scratch work that makes many small files on the local disk (`/tmp`, `/dev/shm`). It is a hard mount: a job that touches the folder while the NAS is down waits until it is back. Files there belong to the NAS's admin account whoever writes them.
 
 ## Repository structure
