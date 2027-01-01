@@ -77,3 +77,7 @@ collection:
 .PHONY: overlap-pilot
 overlap-pilot:
 	timeout 800 $(PYTHON) -Bu ../dev/pickup_overlap.py "$(OUT)/pilot" "$(MODEL)"
+
+.PHONY: portable-live
+portable-live:
+	timeout 1800 $(PYTHON) -Bu ../dev/pickup_portable.py "$(OUT)" "$(MODEL)" "$(PAGES)"
