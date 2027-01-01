@@ -23,7 +23,7 @@ ROOT = DEV.parents[1]
 EXP = {n:next(DEV.parent.glob(f"{n:05d}-*")) for n in range(603,611)}
 VIEW = {603:"transfers",604:"choices",605:"display",607:"questions",608:"reading",
         609:"notes",610:"pickup"}
-MODULES = ("reading_cli reading_demo reading_context reading_timeline reading_book reading_collection "
+MODULES = ("reading_cli reading_demo reading_integrity reading_context reading_timeline reading_book reading_collection "
            "reading_cases reading_index reading_clues reading_assist reading_likelihood reading_notes "
            "reading_gpu memory_reader memory_metrics memory_fetch memory_boxes").split()
 

@@ -15,6 +15,7 @@ from reading_context import context, citation_status
 def actions(p,*,nested=False):
     child=p.add_subparsers(dest="action",required=True)
     if not nested:
+        child.add_parser("verify",help="offline structural checks on the entire notebook")
         stream=child.add_parser("stream",help="read one JSON argument list per line, keeping the same reader loaded")
         stream.add_argument("--model",default="/tmp/frozen590/Qwen2.5-3B-Instruct",help="pinned model folder")
     init=child.add_parser("init",help="create a new database without replacing any existing one")
@@ -22,7 +23,9 @@ def actions(p,*,nested=False):
     init.add_argument("--ignore",nargs="+",metavar="NAME",help="exclude these terms from search and mask names for model ranking")
     fact=child.add_parser("fact",help="record a new version of a named fact")
     lookup=child.add_parser("lookup",help="read a named fact at the requested observation")
-    for ap in (fact,lookup):
+    history=child.add_parser("history",help="show previous versions of one fact, newest first")
+    activities=child.add_parser("activities",help="browse activity labels in the last 256 passages")
+    for ap in (fact,lookup,history):
         ap.add_argument("subject")
         ap.add_argument("field")
     fact.add_argument("value")
@@ -60,7 +63,8 @@ def actions(p,*,nested=False):
     recall.add_argument("--read",choices=["source","note"],default="source")
     recall.add_argument("--names",nargs=2,metavar=("FIRST","SECOND"),
                         help="ask the model which name the selected passage mentioned")
-    for ap in (read,query,recent,write,recall,lookup,status):
+    history.add_argument("-k",type=int,default=8,help="number of versions, at most 32")
+    for ap in (read,query,recent,write,recall,lookup,status,activities,history):
         ap.add_argument("--at",type=int,help="last visible observation number")
     for ap in (query,recent,recall):
         ap.add_argument("--label",help="limit to this exact label (latest 32 passages, 256 with resume --mode book)")
@@ -77,6 +81,9 @@ def run(store,args,assistant=None):
         if args.pairs:
             db.index()
         return dict(created=str(args.file),at=db.clock)
+    if args.action=="verify":
+        from reading_integrity import verify
+        return verify(store)
     if args.action=="status":
         return db.status(at=args.at)
     if args.action=="index":
@@ -86,6 +93,10 @@ def run(store,args,assistant=None):
         return dict(added=db.append(body,args.label))
     if args.action=="fact":
         return dict(added=db.record(args.subject,args.field,args.value))
+    if args.action=="activities":
+        return db.activities(at=args.at)
+    if args.action=="history":
+        return db.history(args.subject,args.field,at=args.at,k=args.k)
     if args.action=="lookup":
         at=db.cutoff(args.at)
         return dict(at=at,fact=db.lookup(args.subject,args.field,at=at))
@@ -126,6 +137,26 @@ def render(result):
         print("Saved #"+str(result["added"]))
     elif "indexed" in result:
         print("Indexed through",result["indexed"],"· added",result["added_pairs"],"word pairs")
+    elif "history" in result or "activities" in result:
+        print("Through observation",result["at"])
+        if "history" in result:
+            for row in result["history"]:
+                show_fact(row)
+            if not result["history"]:
+                print("No matching fact at this time.")
+        else:
+            print("Passages in this window",result["scanned"])
+            for entry in result["activities"]:
+                print("#"+str(entry["last"]),json.dumps(entry["label"],ensure_ascii=False),
+                      "·",entry["count"],"in this window")
+        if result["next_at"] is not None:
+            print("See earlier entries with --at",result["next_at"])
+    elif result.get("verified"):
+        print("Structure checked through observation",result["at"])
+        print(result["passage_count"],"passages ·",result["fact_count"],"fact versions ·",
+              result["notes"],"notes")
+        print(result["postings"],"word postings ·",result["pairs"],"word pairs")
+        print("Content accuracy and completeness require separate checks.")
     elif "passage_count" in result:
         print("Through observation",result["at"],"·",result["passage_count"],"passages ·",
               result["fact_count"],"fact versions")

@@ -7,7 +7,7 @@ Existing passage-only libraries need no migration or additional writes.
 """
 from __future__ import annotations
 
-from reading_index import Library, MAX_TEXT
+from reading_index import Library, MAX_TEXT, _count
 from reading_book import append, enable, resume, saved, summarize, writer_heads
 from reading_clues import through
 
@@ -118,6 +118,34 @@ class Notebook:
         if not self._has_facts():
             return None
         return observation(self.sql.execute(LATEST,(subject,field,at)).fetchone())
+
+    def history(self, subject, field, *, at=None, k=8):
+        """Newest first. An identical observation still counts as a new version."""
+        at = self.cutoff(at)
+        check_text(subject)
+        check_text(field)
+        _count(k)
+        records = []
+        if self._has_facts():
+            rows = self.sql.execute("""SELECT stamp,subject,field,value FROM facts
+                    WHERE subject=? AND field=? AND stamp<=? ORDER BY stamp DESC LIMIT ?""",
+                    (subject,field,at,k+1))
+            records = [observation(r) for r in rows]
+        return dict(at=at,history=records[:k],next_at=records[k-1]["stamp"]-1 if len(records)>k else None)
+
+    def activities(self, *, at=None):
+        """List labels seen in the last 256 visible passages. No global grouping."""
+        at = self.cutoff(at)
+        top = self._passages(at)
+        labels = {}
+        low = max(0,top-256)
+        for p,label in self.sql.execute("""SELECT stamp,label FROM events
+                WHERE stamp>? AND stamp<=? ORDER BY stamp DESC""",(low,top)):
+            if label not in labels:
+                labels[label] = dict(label=label,last=self._time(p),count=0)
+            labels[label]["count"] += 1
+        return dict(at=at,scanned=top-low,activities=list(labels.values()),
+                    next_at=self._time(low) if low else None)
 
     def open(self, stamp, *, at=None, note=False, writer=None):
         at = self.cutoff(at)

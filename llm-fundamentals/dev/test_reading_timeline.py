@@ -224,3 +224,48 @@ class ClockTests(unittest.TestCase):
         self.assertEqual(rows[4]["result"],rows[-1]["result"])
         self.assertEqual(rows[5]["result"]["context"]["status"],"clarify")
         self.assertEqual(rows[5]["result"]["reason"],"no-overlap")
+
+    def test_activity_pages_across_facts(self):
+        with Library(self.path) as db:
+            b = Notebook(db)
+            self.assertEqual(b.activities(at=0),dict(at=0,scanned=0,activities=[],next_at=None))
+            self.assertEqual(b.history("Iris","city")["history"],[])
+            b.record("Iris","city","Boston")
+            b.append("The box arrived.","launch")
+            b.record("Iris","city","Chicago")
+            b.record("Sam","city","London")
+            with db.batch():
+                for i in range(256):
+                    db.append("Work on item "+str(i),"launch" if i%2 else "planning")
+            b.record("Iris","city","Chicago")
+            status = b.activities()
+            self.assertEqual(status,dict(at=262,scanned=256,next_at=3,activities=[
+               dict(last=261,label="launch",count=128),dict(last=260,label="planning",count=128)]))
+            self.assertEqual(b.activities(at=3),dict(at=3,scanned=2,next_at=None,activities=[
+               dict(last=3,label="launch",count=1),dict(last=1,label="",count=1)]))
+            latest = b.history("Iris","city",k=2)
+            self.assertEqual([r["stamp"] for r in latest["history"]],[262,4])
+            self.assertEqual(latest["next_at"],3)
+            old = b.history("Iris","city",at=latest["next_at"])
+            self.assertEqual(old["history"],[b.lookup("Iris","city",at=3)])
+            self.assertIsNone(old["next_at"])
+            self.assertEqual(b.history("Iris","city",at=1)["history"],[])
+            with self.assertRaises(ValueError):
+                b.history("Iris","city",k=33)
+            with self.assertRaises(ValueError):
+                b.activities(at=263)
+
+    def test_history_cli(self):
+        tool = Path(__file__).resolve().parents[2]/"memory"
+        commands = [["fact","Iris","city","Boston"],["add","A red journal.","--label","reading"],
+                    ["fact","Iris","city","Toronto"],["history","Iris","city","-k","1"],
+                    ["activities","--at","2"],["activities"]]
+        p = subprocess.run([tool,self.path,"stream"],input="".join(json.dumps(c)+"\n" for c in commands),
+                           text=True,capture_output=True,check=True)
+        rows = [json.loads(line)["result"] for line in p.stdout.splitlines()]
+        self.assertEqual(rows[3]["history"][0]["value"],"Toronto")
+        self.assertEqual(rows[3]["next_at"],3)
+        self.assertEqual(rows[4]["activities"],[dict(label="",last=1,count=1)])
+        self.assertEqual(rows[5]["activities"][0]["label"],"reading")
+        proc = subprocess.run([tool,self.path,"--json","verify"],text=True,capture_output=True,check=True)
+        self.assertTrue(json.loads(proc.stdout)["verified"])

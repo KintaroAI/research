@@ -142,6 +142,35 @@ cp "$folder/run/notebook.db" "$work/notebook.db"
 ./memory "$work/notebook.db" stream
 ```
 
+### Find an activity or trace a change
+
+If the book name has slipped your mind, browse the labels in the last
+256 **passages** at a time. Each row shows the last matching observation,
+label and number of passages in this window. Empty quotes mean no label
+was supplied. Use the printed `--at` value to walk back a window.
+Only you choose a label to supply to the reader.
+
+```bash
+./memory "$work/notebook.db" activities
+./memory "$work/notebook.db" activities --at 16400
+./memory "$work/notebook.db" history Ben city
+./memory "$work/notebook.db" history Ben city --at 16400
+./memory "$work/notebook.db" status
+./memory "$work/notebook.db" verify
+```
+
+`history` shows every recorded version of an exact subject and field,
+including duplicate observations. It returns up to eight per page, or
+use `-k` to request 1–32. Both commands return `next_at` in JSON for
+the next page. They work in a stream, too. Neither command adds its
+results to the context automatically.
+
+Run `verify` separately on local disk during downtime. It scans the
+whole notebook to check structure, including note references and
+observation order. It cannot establish whether a generated summary
+is accurate, whether a record was never added, or whether a backup is
+complete. Keep your source observations and backups separately.
+
 ## Search a notebook locally
 
 From the repository root, run the following in one shell. The notebook
