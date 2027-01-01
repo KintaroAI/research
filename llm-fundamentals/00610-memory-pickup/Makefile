@@ -26,3 +26,11 @@ SPLIT ?= run
 BOOK ?= $(OUT)/$(SPLIT)/notebook.db
 notebook:
 	$(PYTHON) -Bu ../dev/pickup_notebook.py "$(OUT)/$(SPLIT)" "$(BOOK)"
+
+.PHONY: page
+HTML ?= $(HOME)/data/research/2027-01-01-continuous/pickup.html
+page:
+	$(PYTHON) -Bu ../dev/pickup_page.py "$(OUT)/$(SPLIT)" "$(HTML)"
+.PHONY: browser
+browser: page
+	node view_test.cjs "$(HTML)" "$(OUT)/$(SPLIT)"

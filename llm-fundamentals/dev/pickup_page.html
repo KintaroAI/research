@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Returning to a story · Memory study 610</title>
+<style>
+:root{--text:#172f36;--dim:#49636b;--green:#006251;--yellow:#ffe5a0;--rust:#8c381d;--line:#cddbd7;--wash:#e9f4ee;--white:#fffefa;--blue:#365c89}
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:var(--text);font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+body, button, select{font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:24px 30px 64px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.028em;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);margin:15px 0 9px}h2{font-size:1.72rem;margin:0 0 .55em}
+h3,.flag,th{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}h3{margin:0 0 9px}
+p{max-width:75ch}main>p,.stages p,#why,#directGuide{max-width:none}p+p,table+p{margin-top:.8em}a{color:var(--green)}small,.dim{color:var(--dim);font-size:.91rem}
+nav,.row,.bar,.spread{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread,nav{justify-content:space-between}
+nav{padding-bottom:14px;border-bottom:1px solid var(--line)}nav a{font-weight:650}button,select{font:inherit;padding:8px 13px;border:1px solid #95aca9;background:var(--white);color:var(--text);border-radius:8px;cursor:pointer;max-width:100%;min-width:0}
+button:hover,select:hover{border-color:var(--green);background:var(--wash)}button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #c17908;outline-offset:2px}section,.box,details{border-radius:15px;background:var(--white);padding:20px;border:1px solid var(--line);min-width:0}
+section,details{margin-top:16px}.grid,.score,.steps{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>*{min-width:0}.score{margin-top:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.score .box{padding:16px;background:var(--white)}.score .box:first-child{color:white;background:var(--green);border-color:var(--green)}
+.score .box{display:flex;align-items:center;gap:14px}.score strong{display:block;font:500 2.13rem/1.15 Georgia,serif}.score .box:first-child small{color:#e1f2e6}
+.bar{margin-top:24px}.bar select{flex:1 1 210px}.bar #story{flex:2 1 240px}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 18px;gap:8px}.steps button{display:block;text-align:left}
+.steps b,.steps span{display:block}.steps span{font-size:.82rem;margin-top:4px}
+.steps button:last-child{border-style:dashed}.stages{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.reading{font:1.18rem/1.55 Georgia,serif;white-space:pre-wrap}.answer{font:500 1.75rem/1.25 Georgia,serif}
+.note{background:var(--wash);padding:14px;border-radius:9px;margin-top:14px}
+.source{font-size:1rem;max-height:18em;overflow:auto;white-space:pre-wrap;padding-right:6px}
+.stack>*+*{margin-top:12px}.gap{margin-top:14px}.thin{border-top:1px solid var(--line);padding-top:14px}
+.tag{display:inline-block;padding:4px 10px;font-size:.83rem;border-radius:12px;font-weight:650}.hit{background:#d7efe2;color:#03513f}.miss{background:#ffe5d6;color:var(--rust)}
+.track{height:11px;border-radius:5px;background:#edf1ef;overflow:hidden;margin:.25em 0 .6em}.track i{display:block;height:100%;background:var(--green)}.track.alt i{background:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th{text-align:left}td,th{padding:8px 6px;border-bottom:1px solid var(--line);line-height:1.35}td:not(:first-child),th:not(:first-child){text-align:right}
+th{font-size:.72rem;letter-spacing:.02em}tr.win td{background:var(--wash)}tr:last-child td{border-bottom:none}
+summary{font-weight:650;cursor:pointer}details[open] summary{margin-bottom:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.87rem;background:#f1f2eb;padding:14px;border-radius:9px;user-select:all}
+#truthBlock{background:#fcf6e1;border-color:#dfd2ae}mark{background:var(--yellow);color:#2d2d24;border-radius:2px}
+[hidden]{display:none!important}#direct button,#variants button{font-size:.94rem}.inline{display:inline-flex;gap:6px;flex-wrap:wrap}
+@media(max-width:790px){main{padding:15px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.score strong{font-size:1.75rem}.score .box{display:block}.score .box{padding:12px}.bar select{flex-basis:160px}}
+@media(max-width:550px){main{padding:11px}body{font-size:15px}.score{grid-template-columns:1fr;gap:7px}.score .box{display:flex;align-items:center;gap:14px}.score strong{font-size:1.55rem}.source{max-height:none}.score small{display:block}
+section,.box,details{padding:13px}.bar{gap:7px}.bar #jump{flex-basis:100%}.bar #story{flex-basis:115px}button,select{padding:9px}
+.row{gap:6px}table{font-size:.83rem}td,th{padding:7px 3px}.reading{font-size:1.07rem}.steps{gap:6px}th{font-size:.69rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">Memory experiments</a><span id="status" class="flag">F610 · Single stream</span></nav>
+<h1>Returning to a story</h1>
+<p id="intro"></p>
+<div id="score" class="score"></div>
+<p class="dim gap">Each success needs the correct passage, both name versions, both option orders and the updated visit under both city assignments. Only the first method gets the book label. Each story counts once.</p>
+<div class="bar"><button id="prev" aria-label="Previous story">←</button><select id="story" aria-label="Story"></select><button id="next" aria-label="Next story">→</button><select id="jump" aria-label="Jump to an example"></select></div>
+<section>
+<div class="spread"><h2>Read a little further</h2><div id="scope" class="row"></div></div>
+<div id="steps" class="steps"></div>
+<div class="stages">
+<h3 id="when"></h3><p id="cue" class="reading"></p>
+</div>
+<div id="variants" class="spread gap"><div id="names" class="row"></div><div id="cities" class="row"></div></div>
+<p class="dim gap" id="why"></p>
+</section>
+<div class="grid gap">
+<article class="box stack">
+<div class="spread"><h3 id="chosen"></h3><span id="hit" class="tag"></span></div>
+<div id="text" class="source"></div><div class="note"><h3>Saved note</h3><p id="memo"></p></div>
+</article>
+<article class="box stack" id="outcome" aria-live="polite"></article>
+</div>
+<article id="truthBlock" class="box gap" hidden><h3 id="truthHeading"></h3><p id="truth" class="source"></p></article>
+<details>
+<summary>Which notes earned a closer look?</summary>
+<div class="grid">
+<div class="stack"><p id="reason"></p><p class="dim">First rank notes by the probability they assign to the incoming words. Reopen the first four and use the best original. Lower mean token loss wins. Ranking replaces eligible names with Alex before writing the note and scoring. Names shown above come from the separate reading view.</p></div>
+<div><table><thead><tr><th>Source</th><th>Note loss</th><th>Original loss</th></tr></thead><tbody id="ranking"></tbody></table><p class="dim" id="cost"></p></div>
+</div>
+</details>
+<section id="direct">
+<div class="spread"><h2>Ask for the city directly</h2><div class="row" id="provided"></div></div>
+<p class="dim gap" id="directGuide"></p>
+<div id="visit" class="note"></div>
+<table class="gap"><thead><tr><th>Earlier information</th><th id="orderA">Order 1</th><th id="orderB">Order 2</th><th>All 8</th></tr></thead><tbody id="directRows"></tbody></table>
+<p class="dim">The reader sees a single view and both current visit lines together. The columns reverse the visit lines. All 8 requires evidence and a correct first token for both name versions, both line orders and both assignments. A dash means tied logits. “Names” lists recognized people from the original.</p>
+</section>
+<section>
+<h2>Across all stories</h2>
+<div class="grid">
+<div><h3>Right source after reopening four</h3><div id="progress"></div></div>
+<div><h3>Ranking with a known book</h3><table><thead><tr><th>Procedure</th><th>Right source</th><th>Input tokens</th></tr></thead><tbody id="budgets"></tbody></table>
+<p class="dim">Counts include every return prefix used in each final candidate score. Note creation, indexing and answers cost extra. Equal budget means reading the longest lexical prefix that fits each story’s two-stage cost.</p></div>
+</div>
+</section>
+<details>
+<summary>Replay this selection in the local notebook</summary>
+<p id="instructions"></p><pre id="request"></pre>
+<p class="dim">Run <code>./memory notebook.db stream</code> on a local copy, then paste the JSON line. Model scoring needs the frozen reader on GPU 0. Batch size and re-encoding generated text can affect live predictions. This page shows the recorded measurements.</p>
+</details>
+<p class="dim gap">F610 · Open TinyStories development passages and scripted city updates. One frozen Qwen2.5-3B-Instruct reader. This page works offline. Changing a control selects an existing observation.</p>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const {stories,stats,calendar,saved}=data, total=stories.length;
+const fmt=n=>n.toLocaleString("en-US"), pct=x=>(100*x).toFixed(1)+"%", tag=v=>v?"hit":"miss";
+const stages=["eight","longer","final","early"], labels=["First 8 words","First 24 words","Full fragment","Earlier archive"];
+let stage="final",scope="hint",who=0,flip=false,provided="hint",story;
+function el(t,text,c=""){const e=document.createElement(t);if(text!==undefined)e.textContent=text;if(c)e.className=c;return e}
+function group(id,items,current,change){
+ const parent=$(id);parent.replaceChildren();
+ items.forEach(([key,title])=>{const b=el("button",title);b.setAttribute("aria-pressed",key===current);b.onclick=()=>{change(key);paint();$(id).querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})};parent.append(b)});
+}
+function show(id,value){$(id).textContent=value}
+function row(id,values,win=false){const item=el("tr",undefined,win?"win":"");for(const v of values)item.append(el("td",v));$(id).append(item)}
+function marked(id,text,name){
+ const re=new RegExp("\\b("+name+")\\b","g");
+ $(id).replaceChildren(...text.split(re).map((t,j)=>j%2?el("mark",t):document.createTextNode(t)));
+}
+function aggregate(){
+ show("status","F610 · "+(total===24?"Pilot · ":"")+fmt(total)+" stories");
+ show("intro","After "+fmt(data.n)+" interleaved passages, a few words bring an earlier scene back. Can the reader use a character’s name to find their latest city?");
+ for(const [k,label] of [["hint","With a known book"],["global","Without a hint"],["wide","Without a hint, up to 64 candidates"]]){
+  const v=stats.groups["final/"+k].strict,box=el("div",undefined,"box"),details=el("div");
+  details.append(el("b",label),el("small",v+" of "+total+" stories"));details.lastChild.style.display="block";
+  box.append(el("strong",pct(v/total)),details);$("score").append(box);
+ }
+ for(const s of stages.slice(0,3)){
+  for(const k of ["hint","global"]){
+   const v=stats.ranking[s+"/"+k].open4, track=el("div",undefined,"track"+(k==="global"?" alt":""));
+   track.append(el("i"));track.firstChild.style.width=pct(v/total);
+   $("progress").append(el("div",labels[stages.indexOf(s)]+" · "+(k==="hint"?"Book":"Global")+" · "+v+" / "+total,"dim"),track);
+  }
+ }
+ const a=stats.ranking["final/hint"];
+ for(const [key,label] of [["lex","Lexical first"],["lex4","First four originals"],["note","Notes alone"],["open4","Notes then four"],["budget","Equal budget"],["source","All 16 originals"]])
+  row("budgets",[label,a[key]+"/"+total,fmt(a["tokens_"+key])],key==="open4");
+}
+function addressed(p){
+ if(p===null)return ["No candidate reached the shortlist.","No note."];
+ const alternate=p===story.source&&who!==story.base;
+ return saved[p][alternate?1:0];
+}
+function city(v,old=false){
+ const when=old||stage==="early"?0:16,which=flip&&when===16?1-v:v;
+ const find=k=>calendar.slice(when,when+16).find(r=>r.name===story.pair[k]);
+ return {name:story.pair[v],time:find(v).time,city:find(which).city};
+}
+function details(a){
+ const dest=$("outcome");dest.replaceChildren();
+ if(!a.rows){
+  dest.append(el("h3","Address only"),el("h2",a.p===story.source?"The earlier scene is back.":"Still looking for the story."),
+   el("p","No name or city question was asked at this point. Continue to the full fragment to see the decision."),
+   el("p","Correct source #"+story.source+" · "+(a.seen?"considered":"outside the search"),"dim"));return;
+ }
+ const turn=a.rows.find(r=>r.version===who&&r.flip===flip),gold=city(who),old=city(who,true);
+ const visit=turn.visit, heading=el("div",undefined,"spread");
+ heading.append(el("h3","Name then location"),el("span",turn.correct?"Supported":"Miss","tag "+tag(turn.correct)));
+ dest.append(heading,el("p",visit?visit.name+" → "+visit.city:"No supported name","answer"));
+ dest.append(el("p","The two option orders gave "+turn.proposals.map(p=>p||"no clear name").join(" and ")+". "+
+ (visit?"Looked up observation #"+visit.time+".":"No visit was opened.")));
+ dest.append(el("p","Expected "+gold.name+" in "+gold.city+" at #"+gold.time+". "+(stage==="final"?"Earlier, #"+old.time+" placed "+old.name+" in "+old.city+".":"No later visit was visible."),"thin"));
+ dest.append(el("span",a.strict?"Passed every paired check":"At least one paired check failed","tag "+tag(a.strict)));
+}
+function direct(){
+ $("direct").hidden=stage!=="final";
+ if(stage!=="final")return;
+ group("provided",[["hint","Book winner"],["oracle","True source"]],provided,k=>provided=k);
+ const pick=provided==="hint"?story.stages.final.hint.p:story.source;
+ const [a,b]=[city(0),city(1)];
+ show("directGuide","This comparison always uses "+(provided==="hint"?"the known-book winner":"the supplied original")+" (#"+pick+"). The wider and global search paths were tested with a separate name lookup.");
+ const body=addressed(pick)[0], cast=calendar.slice(0,16).map(x=>x.name).sort().filter(n=>new RegExp("\\b"+n+"\\b").test(body));
+ show("visit",a.name+" is visiting "+a.city+". "+b.name+" is visiting "+b.city+". Expected "+city(who).city+". The passage mentions "+(cast.join(", ")||"no known names")+".");
+ show("orderA",a.name+" first");show("orderB",b.name+" first");$("directRows").replaceChildren();
+ for(const [k,label] of [["source","Full passage"],["note","Note"],["augmented","Note + names"],["cast","Names alone"]]){
+  const both=story.direct[provided][k],v=both[who],x=flip?2:0,pass=both.every(z=>z.strict);
+  row("directRows",[label+(!v.name?" (name absent)":""),v.answers[x]||"—",v.answers[x+1]||"—",pass?"Pass":"Miss"],pass);
+ }
+}
+function paint(){
+ const part=story.stages[stage],q=part[scope],name=story.pair[who];
+ group("scope",[["hint","Known book"],["global","All books"],["wide","Up to 64"]],scope,k=>{scope=k;if(k==="wide")stage="final"});
+ group("steps",stages.map((s,i)=>[s,labels[i]]),stage,k=>{stage=k;if(k!=="final"){flip=false;if(scope==="wide")scope="global"}});
+ [...$("steps").children].forEach((btn,i)=>{
+  const s=stages[i],e=story.stages[s][scope]||story.stages[s].global;
+  btn.append(el("span",(scope==="wide"&&s!=="final"?"16 · ":"")+(e.p?"#"+e.p:"No match")+(e.p===story.source?" · hit":" · miss")));
+ });
+ show("when","Story "+story.i+" · "+story.label+" · Through observation "+fmt(part.at));
+ show("cue",part.cue);
+ group("names",story.pair.map((n,i)=>[i,n+(i===story.base?" · saved":" · edit")]),who,k=>who=k);
+ $("cities").hidden=stage!=="final";
+ group("cities",[[false,"Latest visits"],[true,"Swap cities"]],flip,k=>flip=k);
+ show("why","Only the true source changes names. The search never sees the name options. "+
+ (stage==="early"?"This earlier return uses the same full fragment and just one quarter of the passages.":"The 8-word, 24-word and full return use the same final archive."));
+ const hit=q.p===story.source;
+ show("chosen",q.p?"Chosen passage #"+q.p:"Empty result");show("hit",hit?"Right source":"Missed #"+story.source);$("hit").className="tag "+tag(hit);
+ const [body,memo]=addressed(q.p);marked("text",body,name);marked("memo",memo,name);
+ $("truthBlock").hidden=hit;show("truthHeading","Expected passage #"+story.source);marked("truth",addressed(story.source)[0],name);
+ details(q);direct();
+ show("reason",fmt(q.num)+" passages considered, "+q.slots+" shortlisted. "+
+  (!q.seen?"The search never reached the source.":!q.pos?"The source fell outside the shortlist.":
+   "The correct source ranked "+q.pos+" by shared words and "+q.rank+" by note likelihood."));
+ $("ranking").replaceChildren();q.top.forEach(([p,n,s])=>row("ranking",["#"+p+(p===story.source?" · true":""),n.toFixed(4),s.toFixed(4)],p===q.p));
+ show("cost",fmt(q.tokens)+" ranking tokens for notes and reopens. Scoring all shortlisted originals uses "+fmt(q.all)+".");
+ const state=[story.i,scope,stage,who,Number(flip),provided].join("/");
+ try{history.replaceState(null,"","#"+state)}catch(e){/* Browsers may restrict local history updates. */}
+ const request=["resume",part.cue,"--rank","note","--reopen","4","--at",String(part.at)];
+ if(scope==="hint")request.push("--mode","book","--label",story.label);else request.push("--mode","pairs");
+ if(q.rows)request.push("--names",...story.pair,"--follow","city");
+ show("request",JSON.stringify(request));
+ show("instructions","The notebook contains the saved spelling and unchanged visits. "+
+ (scope==="wide"?"This command uses 16 candidates. The 64-candidate comparison is available in the study.":"This command reuses the same return and cutoff."));
+}
+function choose(i){story=stories.find(s=>s.i===i)||stories[0];who=story.base;flip=false;$("story").value=story.i;paint()}
+aggregate();
+for(const s of stories)$("story").add(new Option("Story "+s.i+" · "+s.pair.join(" / "),s.i));
+$("story").onchange=()=>choose(+$("story").value);
+for(const [id,n] of [["prev",-1],["next",1]])$(id).onclick=()=>choose(stories[(stories.indexOf(story)+total+n)%total].i);
+const examples=[
+ ["Recovered after more words",s=>s.stages.eight.hint.p!==s.source&&s.stages.final.hint.strict],
+ ["Lost after more words",s=>s.stages.eight.hint.p===s.source&&s.stages.final.hint.p!==s.source],
+ ["Helped by the book",s=>!s.stages.final.global.strict&&s.stages.final.hint.strict],
+ ["Missed despite the book",s=>!s.stages.final.hint.strict],
+ ["A note dropped a name",s=>s.direct.oracle.note.some(v=>!v.name)],
+ ["Correct lookup, direct miss",s=>s.stages.final.hint.strict&&!s.direct.hint.source.every(v=>v.strict)]
+];
+$("jump").add(new Option("Find an example…",""));
+examples.forEach(([label,test],i)=>{const n=stories.filter(test).length;if(n)$("jump").add(new Option(label+" ("+n+")",i))});
+$("jump").onchange=()=>{if(!$("jump").value)return;const index=+$("jump").value,f=examples[index][1],j=stories.indexOf(story);
+ const match=[...stories.slice(j+1),...stories.slice(0,j+1)].find(f);scope="hint";stage="final";provided=index===4?"oracle":"hint";choose(match.i);
+ if(index===4){who=story.direct.oracle.note.findIndex(v=>!v.name);paint()}$("jump").value=""};
+const [id,method,phase,v,swap,supply]=location.hash.slice(1).split("/");
+const requested=id&&stories.find(s=>s.i===Number(id));
+if(requested){
+ if(stages.includes(phase))stage=phase;
+ if(["global","hint"].includes(method)||method==="wide"&&stage==="final")scope=method;
+ if(supply==="oracle")provided=supply;
+ choose(requested.i);if(["0","1"].includes(v))who=Number(v);flip=swap==="1"&&stage==="final";paint();
+}else choose((stories.find(s=>examples[0][1](s)&&examples[2][1](s))||stories.find(examples[0][1])||stories[0]).i);
+</script>
+</body>
+</html>
