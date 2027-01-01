@@ -49,3 +49,10 @@ adaptation, LongMemEval S, MuSiQue-Ans dev and LoCoMo-Plus Cognitive. Compare
 16 and 256 lines on paired NoLiMa questions. Derive no scale claim for mixed
 lengths. Keep all missing-answer cases and report labeled abstentions separately.
 This is an instrument check. No winner threshold or model selection.
+
+A pre-run review found a shared verb and a constant four-hop answer in the
+synthetic fixtures. Fix those and use parallel competing chains. The reviewer
+also counted overlap on public data. Record whether every required source has
+an indexable word in the question, using the notebook's actual chunk and term
+limits. This is an explanatory diagnostic, computed only after prediction.
+No changes to the retrieval system or primary score.
