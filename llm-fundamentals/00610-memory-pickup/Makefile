@@ -58,3 +58,7 @@ writer-pilot writer-run:
 .PHONY: live-diff
 live-diff:
 	$(PYTHON) -B ../dev/pickup_live_diff.py "$(OUT)/$(SPLIT)" "$(MODEL)" >"$(OUT)/$(SPLIT)/live/diff.json"
+
+.PHONY: restore-pilot restore-run
+restore-pilot restore-run:
+	$(PYTHON) -Bu ../dev/pickup_restore.py $(patsubst restore-%,%,$@) "$(OUT)" "$(MODEL)"

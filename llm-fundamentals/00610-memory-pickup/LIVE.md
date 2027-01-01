@@ -98,3 +98,35 @@ without server, network or other GPU work. Compare the same first
 request across restarts at its original cutoff. No requirement that
 the model's selection agree with the correct answer. Verify the
 version of any selected key independently.
+
+## Verify restoration of a notebook
+
+The incremental pilot preserved all records. Regenerating summaries
+for the same passages in smaller groups changed 458 natural notes and
+498 masked notes. In total 681/2,048 passages differed in one or both
+views. This motivates an additional **software check**. The stored
+writer ID identifies the recipe. It cannot promise a byte-identical
+regeneration in a different batch.
+
+Keep both archives. Exercise the same CLI, spelling, calendar and
+requests as above. Save a local SQLite snapshot of the original export
+and of the incrementally written notebook. Verify each without a
+model. Do not regenerate notes on restoration or put test requests in
+the database. Repeat the original export's 4-stage command log from
+the snapshot using the final CLI. Require byte-identical requests
+and responses. For the incremental database, test the complete
+first-window requests only, since the second window can be incomplete.
+Require the same lexical candidates as the export and check the
+source and fact used by each answer. Record any changes in note
+strings, reopened sets, chosen originals, decisions and correct keys
+against the corresponding saved live commands. Repeat the incremental
+requests in a fresh process from the snapshot, requiring byte identity
+with those from the same incremental database. Count losses and gains
+separately. No change to the study comparison or success criteria.
+
+Start from the 24 pilot stories. Stop for an integrity or evidence
+failure, altered original data, changed commands or failure to replay
+an exact saved snapshot. If all these pass, use measured pilot time
+multiplied by 16 plus 15 minutes of transfer and audit allowance to
+decide whether to include the 384 main returns before 13:25 UTC.
+Only one GPU job at a time. Preserve failed checks and logs.

@@ -34,11 +34,11 @@ def commands(root):
             yield dict(i=i,stage=stage,command=command)
 
 
-def run(root, model, work):
+def run(root, model, work, *, archive=None, early_only=False):
     begin = time.monotonic()
     with tempfile.TemporaryDirectory() as folder:
         db = Path(folder)/"notebook.db"
-        origin = root/"notebook.db"
+        origin = root/"notebook.db" if archive is None else archive
         shutil.copyfile(origin,db)
         pin = digest(origin)
         assert digest(db)==pin
@@ -47,6 +47,8 @@ def run(root, model, work):
                               stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
             with (work/"live.jsonl").open("x") as outputs, (work/"times.jsonl").open("x") as times:
                 for j,req in enumerate(commands(root),1):
+                    if early_only and req["stage"]!="early":
+                        break
                     start = time.monotonic()
                     print(json.dumps(req["command"]),file=proc.stdin,flush=True)
                     line = proc.stdout.readline()
