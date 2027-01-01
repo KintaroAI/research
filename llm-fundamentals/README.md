@@ -789,6 +789,7 @@ pip install torch numpy
 | [00612-e5-retrieval](./00612-e5-retrieval/) | Verified | Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. Supported exact copies fell from 24 to 20 of 24. Only 5/405 four-hop sets were complete. Access and scoring both changed. |
 | [00613-e5-tree](./00613-e5-tree/) | Verified | The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Time kept 332. Both trees missed 90% retention and were slower on LongMemEval. Rebuilding each snapshot is expensive. |
 | [00614-e5-pairs](./00614-e5-pairs/) | Verified | One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Both used 56.1% of flat comparisons. The original bottom groups were 94.9% singletons. At four required sources, time kept 2 and similarity 4 of 7 flat wins. |
+| [00615-e5-short](./00615-e5-short/) | Running | Compare 120 with 480 WordPieces on the same flat and two-level retrieval tasks. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
