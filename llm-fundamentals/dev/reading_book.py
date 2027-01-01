@@ -12,6 +12,7 @@ from math import isfinite
 
 from reading_clues import catch_up, search, through
 from reading_index import Library
+from reading_collection import collection
 
 NOTES="""CREATE TABLE IF NOT EXISTS notes(
     writer TEXT, stamp INTEGER, source TEXT NOT NULL,
@@ -93,6 +94,10 @@ def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32):
 
 def retrieve(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto"):
     at=db.cutoff(at)
+    if mode=="book":
+        if label is None:
+            raise ValueError("--mode book needs an explicit --label")
+        return collection(db,cue,label,k=k,at=at)
     if label is not None or mode=="newest" or mode=="auto" and through(db) is None:
         if label is not None and mode not in ("auto","newest"):
             raise ValueError("the label filter uses its own shortlist")
@@ -102,12 +107,17 @@ def retrieve(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto"):
 
 
 def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
-           rank="lexical",read="source",writer=None,score=None,names=None,choose=None):
+           rank="lexical",read="source",reopen=0,writer=None,score=None,names=None,choose=None):
     """Select one source from a fragment alone. Name choices enter after selection."""
     if rank not in ("lexical","source","note") or read not in ("source","note"):
         raise ValueError("unknown ranker or view")
     if writer is not None and read!="note" and rank!="note":
         raise ValueError("--writer requires --rank note or --read note")
+    if type(reopen) is not int or not 0<=reopen<=32 or (reopen and rank!="note"):
+        raise ValueError("--reopen requires --rank note and a limit from 0 to 32")
+    if names is not None and (choose is None or not isinstance(names,(list,tuple)) or len(names)!=2
+            or not all(isinstance(n,str) and n.isalpha() for n in names) or names[0]==names[1]):
+        raise ValueError("name selection needs a reader and two distinct names")
     trace=retrieve(db,cue,at=at,label=label,k=k,mode=mode)
     at=trace["at"]
     result=dict(at=at,trace=trace,rank=rank,view=read,writer=None,
@@ -132,6 +142,17 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
         result["ranking"]=sorted([dict(stamp=i,nll=loss) for i,loss in zip(shortlist,losses,strict=True)],
                                  key=lambda z:z["nll"])
         selected=result["ranking"][0]["stamp"]
+        if reopen:
+            # Break equal source losses by the first lexical order, even if notes disagree.
+            top={x["stamp"] for x in result["ranking"][:reopen]}
+            subset=[p for p in shortlist if p in top]
+            originals=[db.read(p,at)["body"] for p in subset]
+            losses=score(originals,cue,db.ignored,db.ignored)
+            if len(losses)!=len(subset) or not all(isfinite(x) for x in losses):
+                raise ValueError("one finite score required per reopened passage")
+            result["reopened"]=sorted([dict(stamp=p,nll=x) for p,x in zip(subset,losses,strict=True)],
+                                      key=lambda r:r["nll"])
+            selected=result["reopened"][0]["stamp"]
     else:
         selected=shortlist[0]
     original=db.read(selected,at)
@@ -142,8 +163,6 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
         result["writer"]=note["writer"]
     result.update(passages=[row],status="retrieved")
     if names is not None:
-        if choose is None or len(names)!=2 or len(set(names))!=2 or not all(n.isalpha() for n in names):
-            raise ValueError("name selection needs a reader and two distinct names")
         proposals=choose(row["body"],cue,names)
         if len(proposals)!=2:
             raise ValueError("both option orders required")
@@ -153,6 +172,9 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
             result["status"]="unsupported"
             # Check the original only after the two separate answer calls.
             result["in_source"]=bool(mentions(original["body"],proposals[0]))
+            rival=next(n for n in names if n!=proposals[0])
+            if mentions(original["body"],rival):
+                result["other_name_present"]=rival
             if result["in_source"] and mentions(row["body"],proposals[0]):
                 result.update(status="answered",answer=proposals[0])
     return result

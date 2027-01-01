@@ -7,19 +7,29 @@ import sqlite3
 import sys
 
 from reading_assist import Assistant
-from reading_book import append,enable,resume,saved,summarize
+from reading_timeline import Notebook
 from reading_index import Library
 
 
-def actions(p):
+def actions(p,*,nested=False):
     child=p.add_subparsers(dest="action",required=True)
+    if not nested:
+        stream=child.add_parser("stream",help="read one JSON argument list per line, keeping the same reader loaded")
+        stream.add_argument("--model",default="/tmp/frozen590/Qwen2.5-3B-Instruct",help="pinned model folder")
     init=child.add_parser("init",help="create a new database without replacing any existing one")
     init.add_argument("--pairs",action="store_true",help="also index pairs of words")
+    init.add_argument("--ignore",nargs="+",metavar="NAME",help="exclude these terms from search and mask names for model ranking")
+    fact=child.add_parser("fact",help="record a new version of a named fact")
+    lookup=child.add_parser("lookup",help="read a named fact at the requested observation")
+    for ap in (fact,lookup):
+        ap.add_argument("subject")
+        ap.add_argument("field")
+    fact.add_argument("value")
     note=child.add_parser("add",help="write an observation, using '-' to read standard input")
     note.add_argument("body")
     note.add_argument("--label",default="")
     child.add_parser("index",help="build or catch up a directory of word pairs")
-    read=child.add_parser("open",help="show an original passage by number")
+    read=child.add_parser("open",help="show any original observation by number")
     read.add_argument("stamp",type=int)
     read.add_argument("--note",action="store_true",help="show the saved short note")
     query=child.add_parser("search",help="find passages by their most recent word matches")
@@ -28,53 +38,63 @@ def actions(p):
     write=child.add_parser("summarize",help="save missing short notes with the frozen model")
     recall=child.add_parser("resume",help="select one passage for a returning fragment")
     recall.add_argument("cue",help="observed next fragment, not the answer")
-    recall.add_argument("--mode",choices=["auto","newest","rescore","spaced","pairs_recent","pairs"],default="auto",
-                        help="auto uses paired and spaced search if indexed")
+    recall.add_argument("--mode",choices=["auto","book","newest","rescore","spaced","pairs_recent","pairs"],default="auto",
+                        help="auto uses paired and spaced search if indexed. book ranks the last 256 passages of a label including zero overlaps")
     recall.add_argument("--rank",choices=["lexical","source","note"],default="lexical",
                         help="use the model to rank past text by how well it predicts the fragment")
+    recall.add_argument("--reopen",type=int,default=0,metavar="N",
+                        help="rerank the N strongest notes with the original passages")
+    recall.add_argument("--follow",metavar="FIELD",
+                        help="look up a fact only for a name supported by both answers and the source")
     recall.add_argument("--read",choices=["source","note"],default="source")
     recall.add_argument("--names",nargs=2,metavar=("FIRST","SECOND"),
                         help="ask the model which name the selected passage mentioned")
-    for ap in (read,query,recent,write,recall):
+    for ap in (read,query,recent,write,recall,lookup):
         ap.add_argument("--at",type=int,help="last visible observation number")
     for ap in (query,recent,recall):
-        ap.add_argument("--label",help="limit to the 32 latest entries under this exact label")
+        ap.add_argument("--label",help="limit to this exact label (latest 32 passages, 256 with resume --mode book)")
         ap.add_argument("-k",type=int,default=16 if ap==recall else 4,help="number of passages, at most 32")
-    for ap in (write,recall):
+    for ap in (() if nested else (write,recall)):
         ap.add_argument("--model",default="/tmp/frozen590/Qwen2.5-3B-Instruct",help="pinned model folder")
     for ap in (read,recall):
         ap.add_argument("--writer",help="select an older note writer by its exact ID")
 
 
-def run(db,args):
+def run(store,args,assistant=None):
+    db=Notebook(store)
     if args.action=="init":
         if args.pairs:
-            enable(db)
+            db.index()
         return dict(created=str(args.file),at=db.clock)
     if args.action=="index":
-        return enable(db)
+        return db.index()
     if args.action=="add":
         body=sys.stdin.read(8193) if args.body=="-" else args.body
-        return dict(added=append(db,body,args.label))
-    at=db.cutoff(args.at)
+        return dict(added=db.append(body,args.label))
+    if args.action=="fact":
+        return dict(added=db.record(args.subject,args.field,args.value))
+    if args.action=="lookup":
+        at=db.cutoff(args.at)
+        return dict(at=at,fact=db.lookup(args.subject,args.field,at=at))
     if args.action=="search":
-        r=db.search(args.cue,k=args.k,at=at,label=args.label)
-        return dict(r,passages=[db.read(hit["stamp"],at) for hit in r["hits"]])
+        return db.search(args.cue,k=args.k,at=args.at,label=args.label)
     if args.action in ("summarize","resume"):
-        assistant=Assistant(args.model)
+        assistant=assistant or Assistant(args.model)
         if args.action=="summarize":
-            return summarize(db,assistant.writer,assistant.generate,at=at)
-        return resume(db,args.cue,at=at,label=args.label,k=args.k,mode=args.mode,
-                      writer=args.writer,rank=args.rank,read=args.read,score=assistant.score,
-                      names=args.names,choose=assistant.choose)
-    if args.action=="open" and args.writer and not args.note:
-        raise ValueError("--writer requires --note when opening a passage")
-    if args.action=="open" and args.note:
-        note=saved(db,args.stamp,at=at,writer=args.writer)
-        return dict(at=at,writer=note["writer"],passages=[
-            dict(stamp=args.stamp,label="short note",body=note["text"])])
-    stamps=[args.stamp] if args.action=="open" else db.recent(args.k,at,args.label)
-    return dict(at=at,passages=[db.read(i,at) for i in stamps])
+            return db.summarize(assistant.writer,assistant.generate,at=args.at)
+        return db.resume(args.cue,at=args.at,label=args.label,k=args.k,mode=args.mode,
+                         writer=args.writer,rank=args.rank,read=args.read,score=assistant.score,
+                         names=args.names,choose=assistant.choose,follow=args.follow,reopen=args.reopen)
+    if args.action=="open":
+        return db.open(args.stamp,at=args.at,note=args.note,writer=args.writer)
+    return db.recent(at=args.at,label=args.label,k=args.k)
+
+
+def show_fact(row):
+    if row is None:
+        print("No matching fact at this time.")
+    else:
+        print("#"+str(row["stamp"]),row["subject"],"·",row["field"],"·",row["value"])
 
 
 def render(result):
@@ -89,10 +109,17 @@ def render(result):
         print("Writer",result["writer"])
     else:
         print("Through observation",result["at"])
+        if "fact" in result:
+            show_fact(result["fact"])
+            return
         if "trace" in result:
             trace=result["trace"]
             print(trace["mode"],"·",len(trace["candidates"]),"candidates ·",len(trace["hits"]),
                   "on shortlist · ranked by",result["rank"])
+            if "reopened" in result:
+                print("Reopened",", ".join("#"+str(x["stamp"]) for x in result["reopened"]))
+            if trace["mode"]=="book" and trace["hits"] and not trace["hits"][0]["matched"]:
+                print("No shared terms. The shortlist is ordered by recency.")
         if "keys" in result:
             print("Search terms",", ".join(result["keys"]) or "(none)")
             print("Retrieved",len(result["candidates"]),"candidates in",result["reads"],"reads")
@@ -105,6 +132,50 @@ def render(result):
             print("No matching passages.")
         if "proposals" in result:
             print("\nName from this passage",result["answer"] or result["status"])
+        if "other_name_present" in result:
+            print("The source also mentions",result["other_name_present"]+". Check the passage.")
+        if "follow" in result:
+            if result["follow"]["status"]=="skipped":
+                print("Skipped the fact lookup because the name lacks support.")
+            else:
+                show_fact(result["follow"]["fact"])
+
+
+class LineParser(argparse.ArgumentParser):
+    def __init__(self,*args,**kw):
+        super().__init__(*args,**dict(kw,allow_abbrev=False))
+
+    def error(self,message):
+        raise ValueError(message)
+
+    def exit(self,status=0,message=None):
+        raise ValueError(message or "use command help outside the stream")
+
+
+ERRORS=(OSError,ValueError,RuntimeError,ImportError,sqlite3.Error)
+
+
+def session(db,model,source,sink):
+    """One reader, no prompt carry-over and no database writes on searches."""
+    parser=LineParser(prog="memory stream")
+    actions(parser,nested=True)
+    assistant=Assistant(model)
+    for sequence,line in enumerate(source,1):
+        try:
+            tokens=json.loads(line)
+            if not isinstance(tokens,list) or not tokens or not all(type(s) is str for s in tokens):
+                raise ValueError("each command must be a JSON list of strings")
+            for token in tokens:
+                token.encode("utf-8")
+            with redirect_stdout(sys.stderr):
+                request=parser.parse_args(tokens)
+                if request.action=="init" or request.action=="add" and request.body=="-":
+                    raise ValueError("initialize before streaming and supply each passage in the list")
+                result=run(db,request,assistant=assistant)
+            payload=dict(line=sequence,ok=True,result=result)
+        except ERRORS as exc:
+            payload=dict(line=sequence,ok=False,error=str(exc))
+        print(json.dumps(payload,ensure_ascii=False,allow_nan=False),file=sink,flush=True)
 
 
 def main(argv=None):
@@ -114,15 +185,20 @@ def main(argv=None):
     actions(p)
     args=p.parse_args(argv)
     try:
-        writable=args.action in ("init","add","index","summarize")
-        with Library(args.file,create=args.action=="init",readonly=not writable) as db:
+        writable=args.action in ("init","add","fact","index","summarize","stream")
+        ignored=getattr(args,"ignore",None)
+        if ignored and not all(s.isascii() and s.isalpha() and len(s)<=48 for s in ignored):
+            raise ValueError("--ignore requires names of up to 48 ASCII letters")
+        with Library(args.file,create=args.action=="init",readonly=not writable,ignored=ignored) as db:
+            if args.action=="stream":
+                return session(db,args.model,sys.stdin,sys.stdout)
             with redirect_stdout(sys.stderr):
                 result=run(db,args)
         if args.json:
             print(json.dumps(result,ensure_ascii=False,allow_nan=False))
         else:
             render(result)
-    except (OSError,ValueError,RuntimeError,ImportError,sqlite3.Error) as e:
+    except ERRORS as e:
         p.error(str(e))
 
 
