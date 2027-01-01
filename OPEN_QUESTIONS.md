@@ -1362,3 +1362,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can an inferred role survive a second transfer and an interruption?
 
 **31 December 2026.** [F602](llm-fundamentals/00602-memory-transfer-roles/README.md) Combine the F602 role writer with F599 versioned lookup on an interleaved stream. Hold out transfer verbs and include absent and conflicting evidence as in F601.
+
+## Can a frozen reader choose which memory to open next?
+
+**31 December 2026.** [F603](llm-fundamentals/00603-memory-transfer-history/README.md) Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.

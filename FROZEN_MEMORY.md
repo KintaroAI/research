@@ -41,7 +41,9 @@ better. Swapping the actors in one sentence then defeated the mean.
 change the relation.** This applies both to the initial record and
 to each decision made from it.
 
-### What to build next
+### Follow-up
+
+[Continuous memory](CONTINUOUS_MEMORY.md) implements the first test in [F603](llm-fundamentals/00603-memory-transfer-history/README.md). The original proposal follows.
 
 Try one uninterrupted stream of transfers with a single active
 context. Write the directed roles from F602 once per event. Index
@@ -52,7 +54,7 @@ people and held-out verbs. Score the first wrong step, the eventual
 answer, refusals on valid evidence and how many tokens and lookups
 were spent. Compare with the whole English history at equal calls,
 a template parser and supplied-address controls. These parts have
-been tested separately. Their combined result is still unknown.
+been tested separately. See the follow-up for the measured scope.
 
 ## What did we actually compress?
 

@@ -12,13 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Frozen reader study](FROZEN_MEMORY.md)** · [F602](llm-fundamentals/00602-memory-transfer-roles/README.md)
-Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs.
+**31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F603](llm-fundamentals/00603-memory-transfer-history/README.md)
+Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. The activity, event schema and question program were supplied.
 
-**In progress** [F603 plan](llm-fundamentals/tasks/00591-memory-transfer-history.md) on one RTX 3090. Combine the F602 role writer with F599 versioned lookup. First qualify the pilot and check `./lab status continuous-0101` before the comparison. Logs in `~/data/research/llm-fundamentals/exp_00603/001_history`. Development until 08:00 Chicago on 1 January.
-[Inspect the eight offline demonstrations](/home/user/data/research/2026-12-31-frozen/study.html). First compare a literal parser and equal-call English. Keep the closed exam sealed.
+**Next** Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off. Use the [verified handovers](llm-fundamentals/00603-memory-transfer-history/README.md) and GPU 0. F603 is complete. Keep the closed exam sealed.
 
-**Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the interleaved memory test first.
+**Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
+
+## Previous frozen reader study
+
+[Thirteen comparisons](FROZEN_MEMORY.md) · [Explore eight demonstrations](/home/user/data/research/2026-12-31-frozen/study.html). [F602](llm-fundamentals/00602-memory-transfer-roles/README.md) preserved both roles in 120/128 panels per vocabulary. A grammar rule solved all 128.
 
 ## Previous retrieval study
 

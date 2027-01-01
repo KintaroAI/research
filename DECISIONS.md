@@ -2362,3 +2362,7 @@ replay a memory lookup and inspect its evidence, the next major project is to
 [train a small reasoning model from scratch](REUSABLE_PREDICTORS.md#a-small-reasoning-model-from-scratch).
 Using the same context with frozen Qwen and a locally trained model will help us distinguish
 retrieval failures from limits of the reader.
+
+## Preserve the journal and remove the fixed question plan next
+
+**31 December 2026.** [F603](llm-fundamentals/00603-memory-transfer-history/README.md) Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied. Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.

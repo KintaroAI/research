@@ -3644,10 +3644,11 @@
     "outputs": "Paired first-token preferences, full-vocabulary first-token hits and complete eight-answer scenes split by order.",
     "evidence": "F590 Inverse English solved 88/128 complete scenes. Direct English solved 65/128 and missed the row floor. Compact text solved 87/128. F591 Both adapters solved 0/128 complete scenes after 1,024 updates. F592 A frozen reader solved 76/128 complete scenes from continuous vectors with punctuation. Removing punctuation left 8/128. Compact text solved 87/128. F593 The same vectors solved 26/128 scenes in reverse versus 94 with English. Changing both verbs left 0/128 forward scenes versus 84 with English. F594 Teaching the word roles solved 88/128 scenes with changed verbs. Answer labels and teacher probabilities each solved zero. F595 A saved conclusion solved 249/512 location groups versus 83 with one read of the original facts. Direct color matching solved 364. F596 Paired events recovered every familiar role in three starts. Shuffled events also passed every local lookup. One start reversed both roles. F597 At 131,072 writes a lookup visited at most 20 nodes. Discrete roles found 65,536/65,536 familiar versions and 64,032 with unseen words. F598 The learned key found 1,024/1,024 familiar records and 924 with new words. Four stored word IDs supported 77 and 61 complete scenes out of 128. F599 A predicted owner recovered 77/128 complete scenes with updated schedules. The distilled helper and an exact join each solved 128. With replacement words they each solved 108. F600 The original fit got every binary answer right and every first box wrong on familiar words. With four boxes it got 1,185/2,048. A positive start gave 2,040. F601 Greedy vectors solved 254/256 familiar and 247/256 replacement panels with missing and conflicting evidence. Ordinary sentence means solved 254 and 256. F602 Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero.",
     "limits": "Binary assignments with supplied records can be solved by matching positions when orders agree. Keep the opposite order separate.",
-    "next": "Combine the F602 role writer with F599 versioned lookup on an interleaved stream. Hold out transfer verbs and include absent and conflicting evidence as in F601.",
+    "next": "Follow the two role predictions into a versioned archive as in F603. Then test who chooses the query.",
     "related": {
       "reading-compressed-history-for-prediction": "Test early changes through the interface.",
-      "testing-who-did-what-to-whom": "Reverse the binding between actors and objects."
+      "testing-who-did-what-to-whom": "Reverse the binding between actors and objects.",
+      "using-a-continuous-memory-journal": "Trace the actual address after the writer records who owned a box."
     },
     "negative": {
       "F590": "Both records are supplied and names are scored as a pair.",
@@ -3730,6 +3731,40 @@
       "llm-fundamentals/dev/memory_roles_audit.py",
       "llm-fundamentals/dev/memory_role_clusters.py",
       "llm-fundamentals/dev/memory_roles_browser.py"
+    ]
+  },
+  "using-a-continuous-memory-journal": {
+    "aliases": [
+      "versioned journal",
+      "continuous memory",
+      "interleaved activities",
+      "time travel",
+      "evidence trace"
+    ],
+    "inputs": "One chronological stream of short observations. Include later revisions, missing evidence and matched changes to the past.",
+    "outputs": "Answers, abstentions, exact versions and per-hop costs. Count an answer with wrong evidence separately.",
+    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048.",
+    "limits": "An explicit activity key and query program can supply most of the reasoning. Charge the whole path and compare against a grammar rule.",
+    "next": "Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.",
+    "related": {
+      "combining-two-memories-in-a-frozen-reader": "Preserve both sides of a handover.",
+      "searching-a-tree-of-past-tokens": "Check what remains bounded as the archive grows."
+    },
+    "negative": {
+      "F603": "The activity, event schema and question program were supplied."
+    },
+    "code": [
+      "llm-fundamentals/dev/continuous.py:Journal",
+      "llm-fundamentals/dev/memory_avl.py:Archive",
+      "llm-fundamentals/dev/handover_stream.py:answer",
+      "llm-fundamentals/dev/handover_stream.py:observe",
+      "llm-fundamentals/dev/handover_cli.py:Desk",
+      "llm-fundamentals/dev/handover_cases.py",
+      "llm-fundamentals/dev/handover_trial.py",
+      "llm-fundamentals/dev/handovers.py",
+      "llm-fundamentals/dev/handover_checks.py",
+      "llm-fundamentals/dev/handovers_audit.py",
+      "llm-fundamentals/dev/handovers_page.py"
     ]
   }
 }

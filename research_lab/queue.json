@@ -1,18 +1,18 @@
 [
   {
-    "id": "memory-transfer-history",
+    "id": "memory-reader-choices",
     "track": "integration",
-    "title": "Recall a changed role in a stream of transfers",
-    "hypothesis": "An ordered record may preserve who had an object across multiple changes with bounded access.",
-    "test": "Use new transfer verbs and people, irrelevant same-name events and missing or conflicting histories. Compare literal rules, English at equal cost and frozen role records.",
-    "prerequisite": "Check both roles before removing the supplied address. Verify latest, earlier and missing versions independently.",
-    "stop": "Reject a claim of reusable meaning if a role or verb fails, or if leaked keys or simple overlaps determine the outcome.",
-    "cost": "One short chronological pilot with frozen Qwen",
+    "title": "Can a frozen reader choose which memory to open next?",
+    "hypothesis": "A frozen reader may compose the same indexed evidence with a few bounded requests.",
+    "test": "Let frozen Qwen choose the next read from a natural question. Preserve the journal and compare with the scripted path, correct evidence and memory off.",
+    "prerequisite": "Recover every required record with reference requests. Change source, roles and time separately. Validate malformed requests, refusal and ties.",
+    "stop": "Stop on leakage or a failed oracle path. Do not attribute reader errors to missing records.",
+    "cost": "One pilot and a matched frozen evaluation on the RTX 3090.",
     "evidence": [
-      "F597",
       "F599",
       "F601",
-      "F602"
+      "F602",
+      "F603"
     ]
   },
   {

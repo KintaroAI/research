@@ -25,7 +25,7 @@ The [December 27 summary](/home/user/data/research/2026-12-27/morning.html) and 
 
 ## Find a tool
 
-159 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
+160 entries in 20 categories. Short links open the original reports. **S** means [sorting](thalamus-sorter/README.md),
 **C** means [columns](column/README.md), **F** means [LLM fundamentals](llm-fundamentals/README.md)
 and **V** means [visual motor](visual-motor-agent/README.md).
 For example, [V100] opens experiment `vm-00100`.
@@ -36,7 +36,7 @@ For example, [V100] opens experiment `vm-00100`.
 | How do neighborhoods become stable groups with useful outputs? | [Clustering and local competition](#clustering-and-local-competition) |
 | How can small cells learn different rules, exchange information and abandon a shortcut? | [Learning with neighboring cells](#learning-with-neighboring-cells) |
 | Can a summary keep both details and meaning? | [Copying](#practicing-unpredictable-symbols) · [Storage](#pricing-a-discrete-memory-tree) · [Old messages](#reading-messages-after-the-writer-changes) · [Related words](#finding-related-words-across-stories) · [Who did what](#testing-who-did-what-to-whom) |
-| How do I reopen distant details without scanning every token? | [Searching a tree of past tokens](#searching-a-tree-of-past-tokens) |
+| How do I reopen distant details without scanning every token? | [Searching a tree of past tokens](#searching-a-tree-of-past-tokens) · [Continuous memory](#using-a-continuous-memory-journal) |
 | What changes if I restrict connections, mix tokens or change the loss? | [Transformer fundamentals](#transformer-fundamentals) |
 | How much language memory do counts, tiny experts and shared representations buy? | [Predicting text with limited memory](#predicting-text-with-limited-memory) |
 | Did the model ever learn the skill, retain it or just relearn it faster? | [Memory and generalization tests](#memory-and-generalization-tests) |
@@ -2800,6 +2800,12 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 [F339] scaled grouped search to 98,304 ordinary TinyStories passages. At 430 vector scores per query it recovered 72.34% of the flat top ten, versus 10.68% in source order. Width 64 recovered 89.74% with 1,470 scores. Stored parents cost 67.1 MB versus 4.72 MB of addresses. Matching a reference neighborhood does not imply useful prediction.
 
+### Using a continuous memory journal
+
+[F603] Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied.
+
+Write each observed version once. Let one recall name the next key. Preserve evidence timestamps, earlier states and reasons for requesting clarification. A later version can update a location while two incompatible reports about the same handover conflict. Count every lookup and verify every stamp with a plain history scan. [Try the journal](CONTINUOUS_MEMORY.md).
+
 ### Combining two memories in a frozen reader
 
 [F602] Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. Use paired role reversals with identical word bags. A frozen writer can record ordered roles for later questions. A template rule solved all 128. Roles, wording and the event address were supplied. Each vocabulary used 24 recurring name pairs.
@@ -5104,15 +5110,15 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2026-12-31 the toolbox links all **1246 numbered reports**. The 701 recent records include replications,
+As of 2026-12-31 the toolbox links all **1247 numbered reports**. The 702 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
-| Series | Reports | December 27–31 additions | Numbering |
+| Series | Reports | Additions since December 27 | Numbering |
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 603 | [F22]–[F602] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 604 | [F22]–[F603] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6370,3 +6376,5 @@ Run `./research check` after editing.
 [F600]: llm-fundamentals/00600-memory-width/README.md
 [F601]: llm-fundamentals/00601-memory-insufficient/README.md
 [F602]: llm-fundamentals/00602-memory-transfer-roles/README.md
+
+[F603]: llm-fundamentals/00603-memory-transfer-history/README.md

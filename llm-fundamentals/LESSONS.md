@@ -994,3 +994,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F601](00601-memory-insufficient/README.md) Count competing links locally. Always include a plain mean when the correct relation can be found by word overlap.
 
 [F602](00602-memory-transfer-roles/README.md) Use paired role reversals with identical word bags. A frozen writer can record ordered roles for later questions. A template rule solved all 128.
+
+[F603](00603-memory-transfer-history/README.md) Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied.

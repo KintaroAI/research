@@ -1,0 +1,83 @@
+# Returning to an interrupted activity
+
+[Resume](REUSABLE_PREDICTORS.md#where-to-resume) · [Earlier frozen reader tests](FROZEN_MEMORY.md) · [Transfer replay](/home/user/data/research/2027-01-01-continuous/transfers.html)
+
+We want one live context. As observations arrive, write records with
+their original evidence. When the question changes, use an answer to
+find the next record. Keep earlier versions accessible. The practical
+test is to restart, inspect the evidence available at the time and
+change a relevant event to see exactly which answer changes.
+
+## Try a transfer on the CPU
+
+From the repository root, run the complete example or use a fresh
+journal. The grammar in this example is deliberately small.
+
+```bash
+cd llm-fundamentals/dev
+python3 handover_cli.py --demo
+work=$(mktemp -d)
+python3 handover_cli.py --journal "$work/notes.jsonl" <<'STREAM'
+desk library
+1 Alice gave the green box to Bob.
+Alice is in Paris.
+desk workshop
+1 Bob received the green box from Jane.
+desk library
+2 Charlie took the green box from Bob.
+Alice is in London.
+The green box has contained the diamond throughout.
+STREAM
+python3 handover_cli.py --read-only --journal "$work/notes.jsonl" <<'STREAM'
+desk library
+? diamond initial
+? diamond middle
+? diamond current
+? diamond city
+STREAM
+```
+
+The second process can answer without any model. It reads the green
+box, then the first handover and finally Alice's updated location.
+The answers are Alice, Bob, Charlie and London. Add an observation
+number after a question to query the journal as of that point. Only
+observations already in the journal can be requested. Use `--json`
+to see keys, witnesses and node counts. Questions never become facts.
+Select the desk again when reopening. A desk is an explicit activity
+key within one archive. There is no separate language model per desk.
+
+Run `make fetch` in [the experiment directory](llm-fundamentals/00603-memory-transfer-history/)
+to download and verify the pinned model if needed. For neural writes
+use `venv/bin/python handover_cli.py --model /tmp/frozen590/Qwen2.5-3B-Instruct`
+from `llm-fundamentals/dev` with a fresh journal. Only the two names
+are inferred. Other fields, the question plan and the interpretation
+of missing evidence are provided by the program. Omit `--model` for
+a literal parser. Each record identifies its own writer. The benchmark
+uses batches of independent prompts. Single calls may differ on close logits.
+
+## How the journal works
+
+* [Journal](llm-fundamentals/dev/continuous.py) appends the source, key,
+  writer and small value together. A location update supersedes the
+  previous version. Two reports about the same event should agree.
+  A disagreement preserves two witnesses for inspection. A duplicate
+  cannot silently resolve it. Round one and round two have different keys.
+* [Queries](llm-fundamentals/dev/handover_stream.py) resolve two or three
+  links. A missing link returns the failed address. The middle owner
+  must agree on both sides of the handoff. Here “current” means after
+  the required second transfer. If that event is absent we ask for it.
+* The [AVL index](llm-fundamentals/dev/memory_avl.py) searches by key
+  and observation time. With bounded keys and payloads, reads and writes
+  take O(log N) work each and storage is O(N). Restart rebuilds the
+  tree in O(N log N). The text model still uses dense attention on
+  individual prompts. Replaying all history per question would discard
+  this advantage.
+* Use one local file and a single writer. The prototype keeps the whole
+  journal in RAM, flushes records and syncs on clean CLI exit. Truncated
+  records or broken timestamp sequences raise an error. Back up the
+  original before any manual recovery. There is no concurrent server,
+  encryption, tamper detection or automatic recovery of lost suffixes.
+
+## [F603](llm-fundamentals/00603-memory-transfer-history/README.md) · Return after two handovers
+
+Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied.
