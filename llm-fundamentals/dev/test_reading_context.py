@@ -143,3 +143,59 @@ class ContextTests(unittest.TestCase):
                                score=lambda *a:next(scores),min_gap=.1)
         self.assertEqual(result["gap"],.0625)
         self.assertEqual(result["status"],"uncertain-source")
+
+    def test_citation_check(self):
+        from reading_context import citation_check, citation_status
+        old = citation_check("Lily departed from Boston.",[1,2])
+        self.assertEqual(old,dict(missing=[1,2],unexpected=[],complete=False))
+        wrong = citation_check("Unrelated [#2] [#3]",[1,2])
+        self.assertEqual(wrong,dict(missing=[1],unexpected=["3"],complete=False))
+        self.assertIn("unknown #3",citation_status(wrong))
+        good = citation_check("[#1] and [#2] and [#2].",[1,2])
+        self.assertTrue(good["complete"])
+        self.assertIn("review",citation_status(good))
+
+    def test_stop_before_guessing(self):
+        args = dict(names=["Iris","Sam"],choose=wrong_call,draft=wrong_call,follow="city")
+        with patch.object(self.b,"lookup",side_effect=wrong_call):
+            absent = context(self.b,"nothing applicable","?",mode="book",label="reading",**args)
+            self.assertEqual(absent["reason"],"no-overlap")
+            tied = context(self.b,"journal","?",rank="source",mode="book",label="reading",
+                           score=lambda *a:[.1,.1],**args)
+            self.assertIsNone(tied["answer"])
+            self.assertEqual(tied["reason"],"tie")
+            self.b.summarize("mix",lambda texts,_:[
+                              ("Sam read Iris's journal.","short") for t in texts])
+            mixed = context(self.b,"journal","?",read="note",**args)
+            self.assertEqual(mixed["reason"],"name-evidence")
+            self.assertEqual(mixed["context"]["status"],"clarify")
+            self.assertIsNone(mixed["answer"])
+
+    def test_incomplete_note_backlog(self):
+        texts = []
+        def score(rows,*args):
+            texts.append(rows)
+            return [float(i+1) for i,_ in enumerate(rows)]
+        def write(rows,*args):
+            return [("Iris read a journal.","Alex read a journal.") for _ in rows]
+        opts = dict(rank="note",reopen=1,mode="book",label="reading",score=score)
+        with self.assertRaises(ValueError):
+            self.b.resume("journal",**opts)
+        for n in (0,1):
+            if n:
+                self.b.summarize("w",write,limit=n)
+            r = self.b.resume("journal",pending="source",**opts)
+            ctrl = self.b.resume("journal",rank="source",mode="book",label="reading",score=score)
+            self.assertEqual(r.pop("fallback"),"pending-notes")
+            self.assertEqual(r,ctrl)
+            self.assertIn("gallery",texts[-2][1])
+        for constraint in (dict(read="note"),dict(writer="w")):
+            with self.assertRaises(ValueError):
+                self.b.resume("journal",**opts,pending="source",**constraint)
+        self.b.summarize("w",write)
+        normal = self.b.resume("journal",**opts,pending="source")
+        self.assertEqual(normal,self.b.resume("journal",**opts))
+        self.assertIn("reopened",normal)
+        self.b.store.db.execute("UPDATE notes SET source='bad' WHERE stamp=1")
+        with self.assertRaisesRegex(ValueError,"different source"):
+            self.b.resume("journal",pending="source",**opts)

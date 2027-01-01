@@ -7,6 +7,7 @@ in the notebook. A generated draft has no authority to update it.
 from __future__ import annotations
 
 import json
+import re
 
 from reading_timeline import Notebook, MAX_TEXT, check_text
 
@@ -19,6 +20,25 @@ INSTRUCTION = (
     "Cite observation numbers as [#number]. A generated note can omit details. "
     "If the evidence does not settle the question, state what you need to know."
 )
+
+
+def citation_check(text, sources):
+    """Check references only. Even an exact set says nothing about entailment."""
+    allowed = {str(n) for n in sources}
+    used = set(re.findall(r"\[#([0-9]+)\]",text))
+    return dict(missing=[n for n in sources if str(n) not in used],
+                unexpected=sorted(used - allowed), complete=allowed==used)
+
+
+def citation_status(check):
+    if check["complete"]:
+        return "All source numbers appear. The claims still need review."
+    issues = []
+    if check["missing"]:
+        issues.append("missing "+", ".join("#"+str(n) for n in check["missing"]))
+    if check["unexpected"]:
+        issues.append("unknown "+", ".join("#"+n for n in check["unexpected"]))
+    return "Check citations · "+" · ".join(issues)
 
 
 def context(book: Notebook, cue, question, *, include=(), follow=None, draft=None, **options):
@@ -36,22 +56,20 @@ def context(book: Notebook, cue, question, *, include=(), follow=None, draft=Non
         if options.get("names") is None:
             raise ValueError("--follow needs --names")
 
-    result = book.resume(cue,**options)
+    result = book.resume(cue,require_clear=True,**options)
     at = result["at"]
     def ask(reason):
         return dict(result,context=dict(status="clarify",request=reason))
 
+    if result.get("reason")=="no-overlap":
+        return ask("Which words connect this fragment to the earlier activity?")
+    if result.get("reason")=="tie":
+        return ask("Two passages have the same score. Can you give more of the fragment?")
     if result["status"]=="uncertain-source":
         return ask("No passage cleared the comparison. Can you give a longer fragment or a known activity?")
     if not result["passages"]:
         return ask("Which earlier activity or more specific fragment should I look for?")
     passage, = result["passages"]
-    if result["rank"]=="lexical" and not result["trace"]["hits"][0]["matched"]:
-        return ask("Which words connect this fragment to the earlier activity?")
-    if result["rank"]!="lexical":
-        ordered = result.get("reopened",result["ranking"])
-        if len(ordered)>1 and ordered[0]["nll"] == ordered[1]["nll"]:
-            return ask("Two passages have the same score. Can you give more of the fragment?")
     if options.get("names") is not None:
         if result["status"]!="answered" or result.get("other_name_present"):
             return ask("Which person does this refer to? The name evidence is ambiguous or missing.")
@@ -78,4 +96,5 @@ def context(book: Notebook, cue, question, *, include=(), follow=None, draft=Non
                sources=[passage["stamp"]]+[f["stamp"] for f in facts])
     if draft is not None:
         out["draft"] = draft(message["content"])
+        out["citations"] = citation_check(out["draft"]["text"],out["sources"])
     return dict(result,context=out)

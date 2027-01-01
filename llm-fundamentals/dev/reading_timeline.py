@@ -8,7 +8,8 @@ Existing passage-only libraries need no migration or additional writes.
 from __future__ import annotations
 
 from reading_index import Library, MAX_TEXT
-from reading_book import append, enable, resume, saved, summarize
+from reading_book import append, enable, resume, saved, summarize, writer_heads
+from reading_clues import through
 
 
 FACTS = """CREATE TABLE IF NOT EXISTS facts(
@@ -157,9 +158,20 @@ class Notebook:
         out["passages"] = [self.store.read(hit["stamp"],limit) for hit in out["hits"]]
         return self._public(out,at)
 
-    def summarize(self, writer, generate, *, at=None, batch=32):
+    def status(self, *, at=None):
+        limit = self.cutoff(at)
+        n = self._passages(limit)
+        pair_head = through(self.store)
+        writers = [dict(writer=writer,ready=last,through=self._time(last),remaining=n-last)
+                   for writer,last in writer_heads(self.store,n)]
+        return dict(at=limit,passage_count=n,fact_count=limit-n,writers=writers,
+                    paired=None if pair_head is None else min(pair_head,n))
+
+    def summarize(self, writer, generate, *, at=None, batch=32, limit=None):
         at = self.cutoff(at)
-        out = summarize(self.store,writer,generate,at=self._passages(at),batch=batch)
+        out = summarize(self.store,writer,generate,at=self._passages(at),batch=batch,limit=limit)
+        if "through" in out:
+            out["through"] = self._time(out["through"])
         return dict(out,at=at)
 
     def resume(self, cue, *, at=None, follow=None, **options):

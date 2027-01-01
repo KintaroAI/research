@@ -179,3 +179,48 @@ class ClockTests(unittest.TestCase):
         self.assertEqual(out[-1]["result"]["at"],4)
         with Library(self.path,readonly=True) as db:
             self.assertEqual(Notebook(db).lookup("Lily","city")["value"],"Boston")
+
+    def test_idle_budget(self):
+        with Library(self.path) as db:
+            b = Notebook(db)
+            self.assertEqual(b.status(),dict(at=1,passage_count=1,fact_count=0,paired=None,writers=[]))
+            b.record("s","f","x")
+            b.append("Second passage")
+            b.record("s","f","y")
+            b.record("s","f","z")
+            b.append("Third passage")
+            b.index()
+            self.assertEqual(b.summarize("writer",writer,limit=2),
+                             dict(writer="writer",at=6,added_notes=2,remaining=1,through=3))
+            self.assertEqual(b.status()["writers"][0]["remaining"],1)
+            self.assertEqual(b.status(at=2)["writers"][0]["through"],1)
+            self.assertEqual(b.status(at=2)["paired"],1)
+            self.assertEqual(b.summarize("writer",writer,limit=1)["through"],6)
+            self.assertEqual(b.summarize("writer",writer,limit=2,at=4)["added_notes"],0)
+            self.assertEqual(b.summarize("second",writer,limit=1)["remaining"],2)
+            self.assertEqual(b.status(at=0)["writers"],[])
+            for bad in (False,0,-1):
+                with self.assertRaises(ValueError):
+                    b.summarize("wrong",writer,limit=bad)
+        with Library(self.path,readonly=True) as db:
+            st = Notebook(db).status()
+            self.assertEqual([r["ready"] for r in st["writers"]],[1,3])
+            self.assertEqual(st["fact_count"],3)
+
+    def test_busy_stream(self):
+        tool = Path(__file__).resolve().parents[2]/"memory"
+        commands = [["status"],["fact","Iris","city","Vienna"],["add","Iris found the key.","--label","home"],
+                    ["status","--at","2"],["status"],["resume","banana","--mode","book","--label","home",
+                    "--question","Where?","--names","Iris","Sam","--follow","city","--draft"],
+                    ["summarize","--limit","0"],["status"]]
+        p = subprocess.run([tool,self.path,"stream","--model",self.path.parent/"absent"],
+                           input="".join(json.dumps(c)+"\n" for c in commands),
+                           text=True,capture_output=True,check=True)
+        rows = list(map(json.loads,p.stdout.splitlines()))
+        self.assertEqual([i for i,r in enumerate(rows) if not r["ok"]],[6])
+        self.assertEqual(rows[0]["result"]["at"],1)
+        self.assertEqual(rows[3]["result"]["passage_count"],1)
+        self.assertEqual(rows[4]["result"]["passage_count"],2)
+        self.assertEqual(rows[4]["result"],rows[-1]["result"])
+        self.assertEqual(rows[5]["result"]["context"]["status"],"clarify")
+        self.assertEqual(rows[5]["result"]["reason"],"no-overlap")

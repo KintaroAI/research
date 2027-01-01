@@ -44,33 +44,56 @@ def available(db: Library):
     return bool(db.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='notes'").fetchone())
 
 
+class PendingNote(ValueError):
+    """The observation is present but the requested summary is not yet available."""
+
+
 def saved(db: Library,i: int,*,at=None,writer=None):
     """No fallback to an earlier writer when a particular version was requested."""
     src=db.read(i,at=at)
     if not available(db):
-        raise ValueError("no short notes yet, run summarize first")
+        raise PendingNote("no short notes yet, run summarize first")
     sql="SELECT writer,source,content,masked FROM notes WHERE stamp=?"
     if writer is None:
         data=db.db.execute(sql,(i,)).fetchmany(2)
         if len(data)>1:
             choices=" or ".join(r[0] for r in data)
-            raise ValueError(f"multiple notes for passage {i}, use --writer {choices}")
+            raise ValueError(f"multiple note versions, use --writer {choices}")
         row=data[0] if data else None
     else:
         row=db.db.execute(sql+" AND writer=?",(i,writer)).fetchone()
     if row is None:
-        raise ValueError(f"no matching note for passage {i}, run summarize first")
+        raise PendingNote("no matching note for the requested passage, run summarize first")
     if row[1]!=digest_text(src["body"]):
         raise ValueError("stored note refers to a different source")
     return dict(stamp=i,writer=row[0],source=row[1],text=row[2],masked=row[3])
 
 
-def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32):
+def writer_heads(db: Library,at):
+    """One indexed seek per writer, regardless of the number of observations."""
+    if not available(db):
+        return
+    after=""
+    while True:
+        key=db.db.execute("SELECT writer FROM notes WHERE writer>? ORDER BY writer LIMIT 1",
+                          (after,)).fetchone()
+        if not key:
+            break
+        after=key[0]
+        row=db.db.execute("""SELECT stamp FROM notes WHERE writer=? AND stamp<=?
+                             ORDER BY stamp DESC LIMIT 1""",(after,at)).fetchone()
+        if row:
+            yield after,row[0]
+
+
+def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limit=None):
     """Generate on observations alone, outside write transactions.
 
     Each transaction appends a complete batch. A concurrent writer using
     the same revision causes an integrity error, never a replacement.
     """
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ValueError("choose a positive number of passages to summarize")
     if not writer or len(writer)>256 or not 1<=batch<=64:
         raise ValueError("invalid writer or batch size")
     at=db.cutoff(at)
@@ -79,8 +102,9 @@ def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32):
         db.db.execute("CREATE INDEX IF NOT EXISTS by_source ON notes(stamp)")
     row=db.db.execute("SELECT stamp FROM notes WHERE writer=? ORDER BY stamp DESC LIMIT 1",(writer,)).fetchone()
     start=min(row[0] if row else 0,at)
-    for offset in range(start+1,at+1,batch):
-        ids=range(offset,min(offset+batch,at+1))
+    stop=at if limit is None else min(at,start+limit)
+    for offset in range(start+1,stop+1,batch):
+        ids=range(offset,min(offset+batch,stop+1))
         records=[db.read(i,at) for i in ids]
         pairs=generate([r["body"] for r in records],db.ignored)
         with db.batch():
@@ -89,7 +113,10 @@ def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32):
                     raise ValueError("invalid note")
                 db.db.execute("INSERT INTO notes VALUES(?,?,?,?,?)",
                     (writer,item["stamp"],digest_text(item["body"]),note,masked))
-    return dict(writer=writer,at=at,added_notes=at-start)
+    result=dict(writer=writer,at=at,added_notes=stop-start)
+    if limit is not None:
+        result.update(through=stop,remaining=at-stop)
+    return result
 
 
 def retrieve(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto"):
@@ -107,10 +134,15 @@ def retrieve(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto"):
 
 
 def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
-           rank="lexical",read="source",reopen=0,min_gap=None,writer=None,score=None,names=None,choose=None):
+           rank="lexical",read="source",reopen=0,min_gap=None,writer=None,score=None,names=None,choose=None,
+           require_clear=False,pending="error"):
     """Select one source from a fragment alone. Name choices enter after selection."""
     if rank not in ("lexical","source","note") or read not in ("source","note"):
         raise ValueError("unknown ranker or view")
+    if pending not in ("source","error"):
+        raise ValueError("choose error or source for pending notes")
+    if pending=="source" and (rank!="note" or read!="source" or writer is not None):
+        raise ValueError("--pending source requires --rank note, --read source and no specific writer")
     if writer is not None and read!="note" and rank!="note":
         raise ValueError("--writer requires --rank note or --read note")
     if type(reopen) is not int or not 0<=reopen<=32 or (reopen and rank!="note"):
@@ -131,10 +163,19 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
     if rank!="lexical":
         if score is None:
             raise ValueError("the requested ranking needs a reader")
+        if rank=="note":
+            try:
+                notes=[saved(db,i,at=at,writer=writer) for i in shortlist]
+            except PendingNote:
+                if pending=="error":
+                    raise
+                # Compare the same view for every candidate. No hidden selection
+                # of older passages just because newer notes have not been made.
+                rank,reopen="source",0
+                result.update(rank=rank,fallback="pending-notes")
         if rank=="source":
             contexts=[db.read(i,at)["body"] for i in shortlist]
         else:
-            notes=[saved(db,i,at=at,writer=writer) for i in shortlist]
             if len({r["writer"] for r in notes})!=1:
                 raise ValueError("ranking needs the same note writer for all candidates")
             result["writer"]=notes[0]["writer"]
@@ -159,10 +200,16 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
         final=result.get("reopened",result["ranking"])
         gap=final[1]["nll"]-final[0]["nll"] if len(final)>1 else None
         result["gap"]=gap
+        if require_clear and gap==0:
+            result.update(status="uncertain-source",reason="tie")
+            return result
         if min_gap is not None and (gap is None or gap<min_gap):
             result.update(status="uncertain-source",min_gap=min_gap)
             return result
     else:
+        if require_clear and not trace["hits"][0]["matched"]:
+            result.update(status="uncertain-source",reason="no-overlap")
+            return result
         selected=shortlist[0]
     original=db.read(selected,at)
     row=original
@@ -172,17 +219,24 @@ def resume(db: Library,cue: str,*,at=None,label=None,k=16,mode="auto",
         result["writer"]=note["writer"]
     result.update(passages=[row],status="retrieved")
     if names is not None:
+        from reading_cases import mentions
+        if require_clear:
+            # A draft needs an unambiguous name in both the original and the view.
+            original_names=[w for w in names if mentions(original["body"],w)]
+            shown_names=[w for w in names if mentions(row["body"],w)]
+            if len(original_names)!=1 or shown_names!=original_names:
+                result.update(status="uncertain",reason="name-evidence")
+                return result
         proposals=choose(row["body"],cue,names)
         if len(proposals)!=2:
             raise ValueError("both option orders required")
         result.update(proposals=proposals,status="uncertain")
         if proposals[0]==proposals[1] and proposals[0] in names:
-            from reading_cases import mentions
             result["status"]="unsupported"
-            # Check the original only after the two separate answer calls.
+            # Raw two-choice evaluation checks support after the separate answer calls.
             result["in_source"]=bool(mentions(original["body"],proposals[0]))
             rival=next(n for n in names if n!=proposals[0])
-            if mentions(original["body"],rival):
+            if mentions(original["body"],rival) or mentions(row["body"],rival):
                 result["other_name_present"]=rival
             if result["in_source"] and mentions(row["body"],proposals[0]):
                 result.update(status="answered",answer=proposals[0])

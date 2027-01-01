@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from reading_assist import Assistant
-from reading_context import context
+from reading_context import context, citation_status
 from reading_index import Library
 from reading_timeline import Notebook
 
@@ -47,7 +47,7 @@ def example(folder, assistant=None):
         reopened = read(book,at=5)
         # A generation can vary with the device. Compare the evidence handed to the model.
         def evidence(r):
-            return {k:v for k,v in r["context"].items() if k!="draft"}
+            return {k:v for k,v in r["context"].items() if k not in ("draft","citations")}
         return dict(events=events,cue=CLUE,question=QUESTION,reader=bool(assistant),before=before,
                     after=after,missing=missing,restored=evidence(before)==evidence(reopened),
                     writes=book.clock)
@@ -86,4 +86,5 @@ def main(argv):
               ", ".join("#"+str(i) for i in packet["sources"]))
         if "draft" in packet:
             print("Draft",packet["draft"]["text"])
+            print(citation_status(packet["citations"]))
     print("After restart · same earlier context",data["restored"],"· saved observations",data["writes"])

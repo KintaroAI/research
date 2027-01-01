@@ -96,6 +96,10 @@ in the prompt.
   message builder allows 32,768 UTF-8 bytes. An oversized message
   requests a shorter input. Drafts, including citations they generate,
   are unverified. Printed evidence numbers come from the database.
+  The command flags missing or unexpected references of the form
+  `[#2]`. Matching references do not establish that the claim is true.
+  In the demo the reader correctly found Lily and Boston, then invented
+  a departure from Boston. The observation says only that she visited.
   Only use trusted input. Storing text as JSON cannot prevent a model
   from following instructions in it.
 
@@ -235,9 +239,10 @@ cue='The boat rocked gently on the lake as the fishing line began to move.'
 * `--read` chooses what you see and what goes into the answer prompt.
   `--names` is optional. Only this final step sees those two options.
   The two answer orders must agree, and the selected name must appear
-  in both the reading view and the original. That last check happens
-  after the model answers. It cannot establish that the passage itself
-  was the right one. A wrong memory can contain a plausible name.
+  in both the reading view and the original. For a question, conflicting
+  or missing names stop the call before the model chooses. For a raw
+  probe the check happens after the model answers. Neither check
+  establishes that the passage itself was the right one. A wrong memory can contain a plausible name.
 * CPU search and source checks still access text. Saved notes do not
   replace the original. Personal notes keep names in search by default. The F609
   study deliberately masks its 16 names for ranking and uses saved
@@ -247,8 +252,46 @@ cue='The boat rocked gently on the lake as the fishing line began to move.'
   budget. Summarization allows 12,288 input tokens per batch, ranking
   4,608 and answering 6,144.
 
+### Make notes when time is available
+
+You can record text immediately and delay the model work. In the
+example above, `$book` already has notes. Append more events in the
+same process and use spare turns to catch up.
+
+```bash
+./memory "$book" stream <<'STREAM'
+["add","They tied the fishing boat to the western dock.","--label","reading"]
+["fact","Lily","city","Chicago"]
+["status"]
+["resume","The fishing boat drifted beside the western dock.","--rank","note","--reopen","4","--pending","source"]
+["summarize","--limit","1"]
+["status"]
+STREAM
+```
+
+* `status` reports the visible passage and fact counts. For each writer
+  with at least one completed note you get a number ready, the last
+  passage's observation number and the remaining work. Before the
+  first note, all passages are pending. `status --at N` restricts the
+  report to passages already visible at N.
+* `summarize --limit 32` takes up to 32 pending passages, oldest first.
+  The limit applies to passages, not tokens or seconds. Each command
+  runs to completion before the next line. Keep one writer. A restart
+  uses completed batches. Reissuing a command after an interruption
+  may add another batch if earlier work already committed.
+* With missing notes, `--rank note` normally reports an error. Add
+  `--pending source` with the default source view to rank the entire
+  shortlist using original text instead. This can cost more. The
+  response says `fallback: pending-notes` in JSON and identifies its
+  actual ranker. No passage is dropped to favor an older summary.
+  This option cannot be combined with an explicit writer or a note
+  readout. After catch-up the same request may rank differently.
+
 ## Try a transfer on the CPU
 
+This separate handover example requires the repository checkout.
+The portable bundle includes the notebook and the recorded handover
+viewer.
 From the repository root, run the complete example or use a fresh
 journal. The grammar in this example is deliberately small.
 

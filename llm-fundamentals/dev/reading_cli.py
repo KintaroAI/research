@@ -9,7 +9,7 @@ import sys
 from reading_assist import Assistant
 from reading_timeline import Notebook
 from reading_index import Library
-from reading_context import context
+from reading_context import context, citation_status
 
 
 def actions(p,*,nested=False):
@@ -29,6 +29,7 @@ def actions(p,*,nested=False):
     note=child.add_parser("add",help="write an observation, using '-' to read standard input")
     note.add_argument("body")
     note.add_argument("--label",default="")
+    status=child.add_parser("status",help="show passage, fact and note counts at a cutoff")
     child.add_parser("index",help="build or catch up a directory of word pairs")
     read=child.add_parser("open",help="show any original observation by number")
     read.add_argument("stamp",type=int)
@@ -37,6 +38,7 @@ def actions(p,*,nested=False):
     query.add_argument("cue")
     recent=child.add_parser("recent",help="show the latest passages")
     write=child.add_parser("summarize",help="save missing short notes with the frozen model")
+    write.add_argument("--limit",type=int,metavar="N",help="process at most N pending passages, oldest first")
     recall=child.add_parser("resume",help="select one passage for a returning fragment")
     recall.add_argument("cue",help="observed next fragment, not the answer")
     recall.add_argument("--mode",choices=["auto","book","newest","rescore","spaced","pairs_recent","pairs"],default="auto",
@@ -45,6 +47,8 @@ def actions(p,*,nested=False):
                         help="use the model to rank past text by how well it predicts the fragment")
     recall.add_argument("--reopen",type=int,default=0,metavar="N",
                         help="rerank the N strongest notes with the original passages")
+    recall.add_argument("--pending",choices=["error","source"],default="error",
+                        help="if notes are missing, optionally rank the whole shortlist by original text")
     recall.add_argument("--min-gap",type=float,metavar="LOSS",
                         help="request more evidence unless the two best final model losses differ by at least LOSS")
     recall.add_argument("--follow",metavar="FIELD",
@@ -56,7 +60,7 @@ def actions(p,*,nested=False):
     recall.add_argument("--read",choices=["source","note"],default="source")
     recall.add_argument("--names",nargs=2,metavar=("FIRST","SECOND"),
                         help="ask the model which name the selected passage mentioned")
-    for ap in (read,query,recent,write,recall,lookup):
+    for ap in (read,query,recent,write,recall,lookup,status):
         ap.add_argument("--at",type=int,help="last visible observation number")
     for ap in (query,recent,recall):
         ap.add_argument("--label",help="limit to this exact label (latest 32 passages, 256 with resume --mode book)")
@@ -73,6 +77,8 @@ def run(store,args,assistant=None):
         if args.pairs:
             db.index()
         return dict(created=str(args.file),at=db.clock)
+    if args.action=="status":
+        return db.status(at=args.at)
     if args.action=="index":
         return db.index()
     if args.action=="add":
@@ -88,10 +94,13 @@ def run(store,args,assistant=None):
     if args.action in ("summarize","resume"):
         assistant=assistant or Assistant(args.model)
         if args.action=="summarize":
-            return db.summarize(assistant.writer,assistant.generate,at=args.at)
+            if args.limit is not None and args.limit < 1:
+                raise ValueError("--limit must be at least one passage")
+            return db.summarize(assistant.writer,assistant.generate,at=args.at,limit=args.limit)
         options=dict(at=args.at,label=args.label,k=args.k,mode=args.mode,writer=args.writer,
                      rank=args.rank,read=args.read,score=assistant.score,names=args.names,
-                     choose=assistant.choose,follow=args.follow,reopen=args.reopen,min_gap=args.min_gap)
+                     choose=assistant.choose,follow=args.follow,reopen=args.reopen,min_gap=args.min_gap,
+                     pending=args.pending)
         if args.question is not None:
             return context(db,args.cue,args.question,include=args.include,
                            draft=assistant.draft if args.draft else None,**options)
@@ -117,8 +126,21 @@ def render(result):
         print("Saved #"+str(result["added"]))
     elif "indexed" in result:
         print("Indexed through",result["indexed"],"· added",result["added_pairs"],"word pairs")
+    elif "passage_count" in result:
+        print("Through observation",result["at"],"·",result["passage_count"],"passages ·",
+              result["fact_count"],"fact versions")
+        if result["paired"] is not None:
+            print("Word pairs indexed for",result["paired"],"passages")
+        for record in result["writers"]:
+            print("Writer",record["writer"])
+            print("Notes",record["ready"],"· last source #"+str(record["through"]),
+                  "· pending",record["remaining"])
+        if not result["writers"]:
+            print("No saved notes for these passages.")
     elif "added_notes" in result:
-        print("New notes",result["added_notes"],"· through",result["at"])
+        print("New notes",result["added_notes"],"· through",result.get("through",result["at"]))
+        if "remaining" in result:
+            print("Pending in this cutoff",result["remaining"])
         print("Writer",result["writer"])
     else:
         print("Through observation",result["at"])
@@ -129,6 +151,8 @@ def render(result):
             trace=result["trace"]
             print(trace["mode"],"·",len(trace["candidates"]),"candidates ·",len(trace["hits"]),
                   "on shortlist · ranked by",result["rank"])
+            if result.get("fallback")=="pending-notes":
+                print("Some notes are pending. Ranked every shortlisted original.")
             if "reopened" in result:
                 print("Reopened",", ".join("#"+str(x["stamp"]) for x in result["reopened"]))
             if "gap" in result:
@@ -154,7 +178,7 @@ def render(result):
         if "proposals" in result:
             print("\nName from this passage",result["answer"] or result["status"])
         if "other_name_present" in result:
-            print("The source also mentions",result["other_name_present"]+". Check the passage.")
+            print("The source or note also mentions",result["other_name_present"]+". Check the passage.")
         if "follow" in result:
             if result["follow"]["status"]=="skipped":
                 print("Skipped the fact lookup because the name lacks support.")
@@ -173,6 +197,7 @@ def render(result):
                     draft=packet["draft"]
                     print("\nUnverified local draft")
                     print(draft["text"])
+                    print(citation_status(packet["citations"]))
                     if not draft["ended"]:
                         print("Generation reached its limit.")
 
