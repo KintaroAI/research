@@ -40,6 +40,8 @@ def check(records, stores, restarted, lengths, identities):
             rows = [truth.source(i) for i in q["path"]]
             assert all(z.key[0] == r["activity"] for z in rows)
             selected = rows[-1].value[int(q["ask"]=="current")]
+            if q["ask"] == "middle":
+                assert selected == rows[1].value[1]
             assert selected == q["gold"]
             counts["supplied"] += 1
             if q["ask"] == "city":

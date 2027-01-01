@@ -40,3 +40,27 @@ class TransferTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             observe(j,"a","Alice received the red box to Bob.",step=2)
         self.assertEqual(answer(j,"b","coin","city")["status"],"missing-contains")
+
+
+class CliTest(unittest.TestCase):
+    def test_interruption(self):
+        import tempfile
+        from pathlib import Path
+        from handover_cli import Desk, DEMO
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/"stream"
+            full = Desk(Journal())
+            continuous = [full.step(line) for line in DEMO.splitlines()]
+            relaunch = []
+            with Journal(path) as store:
+                first = Desk(store)
+                for line in DEMO.splitlines()[:6]:
+                    relaunch.append(first.step(line))
+            with Journal(path) as store:
+                second = Desk(store)
+                for line in DEMO.splitlines()[6:]:
+                    relaunch.append(second.step(line))
+            self.assertEqual(continuous, relaunch)
+            self.assertEqual([r["answer"] for r in continuous if "answer" in r],
+                             ["Alice","Bob","Charlie","London",None,None,None,"Alice"])
+            self.assertEqual(continuous[-2]["status"], "conflict-transfer")

@@ -17,3 +17,9 @@ pilot run verify:
 	timeout 1300 $(PYTHON) -Bu ../dev/handovers.py $@ "$(MODEL)" "$(OUT)"
 audit:
 	python3 -B ../dev/handovers_audit.py "$(OUT)"
+PAGE ?= $(HOME)/data/research/2027-01-01-continuous/transfers.html
+.PHONY: page demo
+page:
+	python3 -B ../dev/handovers_page.py "$(OUT)" "$(PAGE)"
+demo:
+	python3 -B ../dev/handover_cli.py --demo

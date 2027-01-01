@@ -52,8 +52,10 @@ def replay(records, journal):
             q["path"] = [r["base"]+i for i in q["path"]]
             # Supplied address control uses the very same payloads.
             rows = [journal.source(i).value for i in q["path"]]
-            q["supplied"] = dict(initial=rows[1][0], current=rows[1][1],
-                middle=rows[1][1], city=rows[-1][0])[q["ask"]]
+            field = rows[1][1] if q["ask"] in ("middle", "current") else rows[-1][0]
+            if q["ask"] == "middle":
+                field = field if field and field == rows[2][0] else None
+            q["supplied"] = field
         for kind in ("duplicate", "conflicting"):
             for e in first:
                 present(stores, activity, e if kind == "duplicate" else e["challenge"])

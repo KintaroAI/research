@@ -97,6 +97,9 @@ def execute(reader, folder, pilot):
             count = audit_restart(records,restored)
         (folder/"journal.jsonl").write_bytes(filename.read_bytes())
     report = score(records)
+    extra = [t["visits"] for r in records for p in r["probes"].values()
+             for a in p["record"] for t in a["trace"]]
+    cost["auxiliary"].update(lookups=len(extra), visits=sum(extra), max_visits=max(extra))
     stats = dict(cost=cost, bytes=journal.bytes, observations=journal.clock, max_write=journal.max_write_visits,
                  total_write=journal.write_visits, height=journal.index.height, cpu_replay_s=elapsed,
                  reopen_s=restart, peak_bytes=torch.cuda.max_memory_allocated(), **reader.info)
