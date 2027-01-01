@@ -1398,3 +1398,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a second look preserve a full chain of evidence?
 
 **1 January 2027.** [F611](llm-fundamentals/00611-associative-memory/README.md) Ranking discarded 1,273 complete MuSiQue chains. On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost. Can an independent cue also recover an isolated record that shares no words with the question? Check short histories before testing longer ones.
+
+## What survives selective access to passage vectors?
+
+**1 January 2027** · [F612](llm-fundamentals/00612-e5-retrieval/README.md) Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. With 392 complete LongMemEval successes, can a hierarchy preserve at least 90% while scoring half as many vectors? Track gains and losses separately and measure wall time.

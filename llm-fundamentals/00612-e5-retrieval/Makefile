@@ -30,3 +30,4 @@ verify:
 	$(PY) -m e5_memory.latency "$(SOURCES)" "$(MODEL)" "$(CACHE)" "$(OUT)"
 	$(PY) -m e5_memory.verify_flat "$(OUT)" "$(SOURCES)" "$(CACHE)"
 	$(PY) -m e5_memory.audit "$(OUT)" "$(REF)" "$(SOURCES)"
+	$(PY) coverage.py "$(REF)" "$(OUT)" "$(SOURCES)"

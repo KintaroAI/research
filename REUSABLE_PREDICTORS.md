@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F611](llm-fundamentals/00611-associative-memory/README.md)
-The permanent CPU suite and reference runs are ready. Start with `./memory-eval check` and `./memory-eval run chains --system notebook --system recent`. [Try the reader example](/home/user/data/research/llm-fundamentals/exp_00611/001_reference/index.html). The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. Every required paragraph was already among the candidates for 1,580. Use `nolima-fixed` for indirect cues. Host words explained the original short hits.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F612](llm-fundamentals/00612-e5-retrieval/README.md)
+Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. It lost four exact copies. Start with `./memory-eval check`. [F611](llm-fundamentals/00611-associative-memory/README.md) defines the open inputs. The [cache instructions](MEMORY_EVAL.md#use-the-frozen-e5-reference) cover CPU reuse.
 
-**Next proposal** · On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost. See `./lab queue memory-links`. No method is running. Keep the closed exam sealed.
+**Next** · Use the same E5 vectors in F444’s similarity and chronological trees. Check LongMemEval retention, comparisons and latency against the scan. This second baseline is authorized. Use the pinned F612 vectors and four matched panels. Defer `./lab queue memory-links` until after the comparison. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

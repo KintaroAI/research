@@ -2398,3 +2398,7 @@ retrieval failures from limits of the reader.
 ## Require the whole evidence path and distinguish incidental matches
 
 **1 January 2027.** [F611](llm-fundamentals/00611-associative-memory/README.md) Measure complete retrieval separately from any hit and from answering. The [suite](MEMORY_EVAL.md) keeps the original NoLiMa host-line panel for reproduction. Use the isolated record with an identical prefix for length checks. The host word “been” produced all ten short hits. Revisit the placement if sentence style or a fixed early position becomes a shortcut.
+
+## Keep a full scan as a reference for summary routing
+
+**1 January 2027** · [F612](llm-fundamentals/00612-e5-retrieval/README.md) Freeze the E5-base-v2 vectors and preserve the same window boundaries and original addresses in both systems. Changing encoder and routing together would obscure the cost of pruning. Keep exact copying in the tests because E5 lost four bindings.

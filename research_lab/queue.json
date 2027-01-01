@@ -5,10 +5,11 @@
     "title": "Can a link from the first selected source recover a complete chain?",
     "hypothesis": "For 1,580 MuSiQue questions the notebook proposed all required paragraphs, but only 307 kept them in the first four. A second selection could recover some losses.",
     "test": "On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost.",
-    "prerequisite": "Run ./memory-eval check. Use fresh competing chains and verify that gold evidence fits. Keep candidate costs, returned bytes and decision times. Test the reader on gold and empty evidence before any answer claims.",
+    "prerequisite": "Run ./memory-eval check. Use fresh competing chains and verify that gold evidence fits. Keep candidate costs, returned bytes and decision times. Test the reader on gold and empty evidence before any answer claims. Include flat E5 as a reference for full candidate access. Preserve exact lookup and check rotated questions.",
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F612",
       "F611",
       "F610",
       "F609"

@@ -655,3 +655,7 @@ in the [deployment checks](llm-fundamentals/00610-memory-pickup/README.md#accept
 ## [F611](llm-fundamentals/00611-associative-memory/README.md) · Test all the links
 
 Run the [open suite](MEMORY_EVAL.md) or [compare the evidence delivered to the same reader](/home/user/data/research/llm-fundamentals/exp_00611/001_reference/index.html). On MuSiQue the candidate pool contained the complete chain for 1,580 questions. Only 307 kept the complete chain in the first four. On the isolated NoLiMa panel the index had no term connecting the question to its target. Ranking alone cannot fix a missing candidate.
+
+## [F612](llm-fundamentals/00612-e5-retrieval/README.md) · Dense passage retrieval
+
+Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. It gained 440 and lost 114. During an exact binding check the word index kept all 24 and E5 kept 20. Keep both as references. Use the [frozen vector recipe](MEMORY_EVAL.md#use-the-frozen-e5-reference) before varying which passages the search can see.

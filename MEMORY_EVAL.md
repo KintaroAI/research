@@ -185,3 +185,28 @@ Check the reader on the actual task with sufficient supplied evidence and with
 none. Check scripts and lexical decoys. Report costs and failures separately.
 An answer change after editing a single relevant record is stronger evidence
 of memory use than a correct guess. See the [lab checks](LAB.md#before-spending-the-budget).
+
+## Use the frozen E5 reference
+
+[F612](llm-fundamentals/00612-e5-retrieval/README.md) replaces the word
+index with a scan of E5-base-v2 passage vectors. A long observation can
+have many overlapping windows but occupies at most one of the four
+returned addresses. The reader would receive the original observation.
+To reuse the archived vectors on CPU from the repository root, run
+
+```bash
+export E5_CACHE="$HOME/data/research/llm-fundamentals/exp_00612/vectors"
+export OPENBLAS_NUM_THREADS=1
+llm-fundamentals/dev/venv/bin/python -B ./memory-eval run nolima-fixed \
+  --data "$HOME/data/research/memory-eval/sources/nolima" \
+  --system notebook --system llm-fundamentals/dev/e5_memory/flat.py
+```
+
+Requires NumPy and the verified cache. It covers the F611 inputs at seed
+610, local sizes 16, 256 and 4096 and the pinned public and fixed panels.
+A new input requires encoding first. Use the [Makefile](llm-fundamentals/00612-e5-retrieval/Makefile)
+with fresh scratch and output directories to build it. The plugin matches
+only the current cue and visible observations by the hash of each prefixed
+string. Never search across the memoization file. Read counts measure scored
+vectors, including repeated occurrences. Query timings exclude the shared
+encoder. See the separate single-question timings in F612.

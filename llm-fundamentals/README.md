@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 612 experiments listed. [F00611](00611-associative-memory/README.md) · [Run the suite](../MEMORY_EVAL.md). The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four.
+**State (2027-01-01)** · 613 experiments listed. [F00612](00612-e5-retrieval/README.md) · [Run the suite](../MEMORY_EVAL.md). Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -786,7 +786,7 @@ pip install torch numpy
 | [00609-memory-note-rank](./00609-memory-note-rank/) | Choose a memory by predicting the return | Score the observed words against earlier candidates before asking the question. Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. |
 | [00610-memory-pickup](./00610-memory-pickup/) | Pick up an activity and follow a changing fact | Rank notes by the returning fragment, reopen four originals and verify both observation numbers. With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. |
 | [00611-associative-memory](./00611-associative-memory/) | Reference verified | The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. The isolated NoLiMa target had zero hits at either length. Retrieval only on public inputs. |
-| [00612-e5-retrieval](./00612-e5-retrieval/) | Running | Establish flat E5 retrieval with complete window coverage. |
+| [00612-e5-retrieval](./00612-e5-retrieval/) | Verified | Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. Supported exact copies fell from 24 to 20 of 24. Only 5/405 four-hop sets were complete. Access and scoring both changed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
