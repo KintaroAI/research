@@ -81,3 +81,22 @@ uses batches of independent prompts. Single calls may differ on close logits.
 ## [F603](llm-fundamentals/00603-memory-transfer-history/README.md) · Return after two handovers
 
 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. Swap the original owners while keeping the ending fixed. Follow the predicted name to the updated visit and verify every stamp. The activity, event schema and question program were supplied.
+
+### Let the frozen reader choose
+
+From the [F604 directory](llm-fundamentals/00604-memory-reader-choices/),
+`make ask` runs the four first-day questions on a saved journal.
+The following command from `llm-fundamentals/dev` changes the item or
+question without rebuilding the archive.
+
+```bash
+journal=~/data/research/llm-fundamentals/exp_00603/001_history/run/journal.jsonl
+venv/bin/python memory_ask.py "$journal" --desk day-1 --item coin --at 12 --json \
+    "In what city is the original owner of the coin now?"
+```
+
+Omit the final question to read one per line on standard input.
+The model can finish too early. Inspect the retrieved sources before
+trusting its answer. The answer prompt sees only short summaries.
+The original text in the JSON is included afterwards for inspection.
+These prompts and the demos use one-token names and cities.

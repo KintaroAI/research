@@ -18,3 +18,10 @@ pilot run verify:
 	timeout 2050 $(PYTHON) -Bu ../dev/memory_choices.py $@ "$(MODEL)" "$(SRC)" "$(OUT)"
 audit:
 	python3 -B ../dev/memory_choices_audit.py "$(SRC)" "$(OUT)"
+
+PAGE ?= $(HOME)/data/research/2027-01-01-continuous/choices.html
+.PHONY: page ask
+page:
+	python3 -B ../dev/memory_choice_page.py "$(OUT)" "$(PAGE)"
+ask:
+	$(PYTHON) -B ../dev/memory_ask.py "$(SRC)/run/journal.jsonl" --model "$(MODEL)" --desk day-1 --item coin --at 12 < questions.txt
