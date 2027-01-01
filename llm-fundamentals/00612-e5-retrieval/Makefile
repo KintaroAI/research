@@ -16,6 +16,7 @@ SYS=../dev/e5_memory/flat.py
 .PHONY: all prepare score verify
 all: prepare score verify
 prepare:
+	$(PY) -m e5_memory.model "$(MODEL)"
 	$(EVAL) check --sources "$(SOURCES)"
 	$(PY) -m e5_memory.encode --sources "$(SOURCES)" --model "$(MODEL)" --cache "$(CACHE)" --out "$(OUT)"
 score:
@@ -24,4 +25,5 @@ score:
 	$(EVAL) run public --data "$(SOURCES)" --system $(SYS) --out "$(OUT)/public"
 	$(EVAL) run nolima-fixed --data "$(SOURCES)/nolima" --system $(SYS) --out "$(OUT)/fixed"
 verify:
+	$(PY) -m e5_memory.verify_flat "$(OUT)" "$(SOURCES)" "$(CACHE)"
 	$(PY) -m e5_memory.audit "$(OUT)" "$(REF)" "$(SOURCES)"
