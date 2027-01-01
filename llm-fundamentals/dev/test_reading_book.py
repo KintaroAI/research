@@ -4,6 +4,7 @@ import sqlite3
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from reading_book import append,enable,resume,summarize,saved
 from reading_clues import through
@@ -24,6 +25,40 @@ class NotebookTests(unittest.TestCase):
             append(db,"Lily found a bell. A green bell.","book")
             append(db,"Buy pears at the market.","chores")
             append(db,"Lucy rang the school bell.","book")
+
+    def test_summary_waits_for_append_without_rereading_or_regenerating(self):
+        with Library(self.path) as db, Library(self.path) as appender:
+            def timeout():
+                return db.db.execute("PRAGMA busy_timeout").fetchone()[0]
+            old = timeout()
+            calls = []
+            def delayed(texts,ignored):
+                self.assertFalse(db.db.in_transaction)
+                calls.append(list(texts))
+                appender.db.execute("BEGIN IMMEDIATE")
+                appender.append("One more passage.")
+                return brief(texts,ignored)
+            with patch("reading_book.time.sleep",side_effect=lambda _:appender.db.commit()) as gap:
+                result=summarize(db,"test",delayed)
+            gap.assert_called_once()
+            self.assertEqual(timeout(),old)
+            self.assertEqual(len(calls),1)
+            self.assertEqual((result["at"],result["added_notes"],db.clock),(3,3,4))
+            self.assertEqual(summarize(db,"test",brief)["added_notes"],1)
+
+    def test_summary_does_not_swallow_a_timeout_or_retry_an_insert(self):
+        with Library(self.path) as db, Library(self.path) as other:
+            db.db.execute("PRAGMA busy_timeout=0")
+            with other.batch(), self.assertRaises(sqlite3.OperationalError):
+                summarize(db,"test",brief)
+            self.assertEqual(db.db.execute("PRAGMA busy_timeout").fetchone()[0],0)
+            def failed(texts,ignored):
+                yield ("first","first")
+                raise sqlite3.OperationalError("failed after first row")
+            with self.assertRaisesRegex(sqlite3.OperationalError,"failed after"):
+                summarize(db,"test",failed)
+            self.assertFalse(db.db.in_transaction)
+            self.assertEqual(summarize(db,"test",brief)["added_notes"],3)
 
     def test_revisions(self):
         with Library(self.path) as db:

@@ -7,8 +7,11 @@ the optional frozen reader. No model is imported until a caller asks for one.
 from __future__ import annotations
 
 from collections.abc import Callable
+from contextlib import contextmanager, ExitStack
 from hashlib import sha256
 from math import isfinite
+import sqlite3
+import time
 
 from reading_clues import catch_up, search, through
 from reading_index import Library
@@ -86,6 +89,31 @@ def writer_heads(db: Library,at):
             yield after,row[0]
 
 
+@contextmanager
+def _note_batch(db: Library):
+    """Look for short gaps between appends within the connection's existing wait budget.
+
+    Retry only the initial BEGIN IMMEDIATE on SQLITE_BUSY. The original
+    timeout applies to statements and commit, which always run just once.
+    """
+    wait = db.db.execute("PRAGMA busy_timeout").fetchone()[0]
+    deadline = time.monotonic() + wait/1000
+    with ExitStack() as transaction:
+        db.db.execute("PRAGMA busy_timeout=0")
+        try:
+            while True:
+                try:
+                    transaction.enter_context(db.batch())
+                    break
+                except sqlite3.OperationalError as exc:
+                    if getattr(exc,"sqlite_errorcode",None)!=sqlite3.SQLITE_BUSY or time.monotonic()>=deadline:
+                        raise
+                    time.sleep(.002)
+        finally:
+            db.db.execute(f"PRAGMA busy_timeout={wait}")
+        yield
+
+
 def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limit=None,whole_batches=False):
     """Generate on observations alone, outside write transactions.
 
@@ -97,7 +125,7 @@ def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limi
     if not writer or len(writer)>256 or not 1<=batch<=64:
         raise ValueError("invalid writer or batch size")
     at=db.cutoff(at)
-    with db.batch():
+    with _note_batch(db):
         db.db.execute(NOTES)
         db.db.execute("CREATE INDEX IF NOT EXISTS by_source ON notes(stamp)")
     row=db.db.execute("SELECT stamp FROM notes WHERE writer=? ORDER BY stamp DESC LIMIT 1",(writer,)).fetchone()
@@ -113,7 +141,7 @@ def summarize(db: Library,writer: str,generate: Callable,*,at=None,batch=32,limi
         ids=range(offset,min(offset+batch,stop+1))
         records=[db.read(i,at) for i in ids]
         pairs=generate([r["body"] for r in records],db.ignored)
-        with db.batch():
+        with _note_batch(db):
             for item,(note,masked) in zip(records,pairs,strict=True):
                 if not all(isinstance(t,str) and t.strip() and len(t)<=8192 for t in (note,masked)):
                     raise ValueError("invalid note")

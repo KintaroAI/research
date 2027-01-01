@@ -184,3 +184,16 @@ backfill summaries. It has no conversation or activity of its own.
   the generated notes fails this check. Preserve failures. This is a
   software test on one machine. It grants no second GPU process,
   new benchmark policy, score or training. Keep the same stop time.
+
+### First concurrent check failed
+
+The initial check in `b3dcfb81` failed on the first summary command
+with SQLite reporting that the database was locked. The foreground
+completed all 512 passage writes and reads from the first two blocks.
+No successful final comparison. The logs are under
+`pilot/overlap-failed`. SQLite permits only one write transaction
+at a time. Repeated short appends can leave narrow gaps between writes.
+Try acquiring the lock for a note transaction at short intervals
+within the existing timeout. Never retry a transaction after it
+begins. Keep all timings, validation and success requirements above.
+Run the identical check again from an empty temporary database.
