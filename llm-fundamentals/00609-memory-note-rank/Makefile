@@ -17,4 +17,4 @@ test:
 pilot run verify:
 	timeout 5400 $(PYTHON) -Bu ../dev/memory_note_rank.py $@ "$(MODEL)" "$(SRC)" "$(OUT)"
 audit:
-	python3 -B ../dev/reading_note_audit.py "$(SRC)" "$(OUT)"
+	$(PYTHON) -B ../dev/reading_note_audit.py "$(SRC)" "$(OUT)" "$(MODEL)"
