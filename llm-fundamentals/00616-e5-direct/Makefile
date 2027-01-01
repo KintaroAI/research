@@ -17,8 +17,8 @@ PY=../dev/venv/bin/python -B
 EVAL=$(PY) ../../memory-eval
 ARMS=--system ../dev/e5_memory/quad_time.py --system ../dev/e5_memory/quad_group.py
 .NOTPARALLEL:
-.PHONY: all setup prepare check score verify analyze page
-all: setup prepare check score verify analyze page
+.PHONY: all setup prepare check score verify analyze windows page
+all: setup prepare check score verify analyze windows page
 setup:
 	$(EVAL) check --sources "$(SOURCES)"
 	$(PY) -m unittest e5_memory.test_quads e5_memory.test_pairs e5_memory.test_short
@@ -35,5 +35,7 @@ verify:
 	$(PY) -m e5_memory.verify_quads "$(OUT)" "$(SOURCES)" "$(SHORT)" "$(TOP)"
 analyze:
 	$(PY) analysis.py "$(OUT)" "$(REF)" "$(LONGFLAT)" "$(SOURCES)"
+windows:
+	$(PY) windows.py "$(OUT)" "$(REF)" "$(SOURCES)"
 page:
 	$(PY) page.py "$(LONGFLAT)" "$(LONGPAIRS)" "$(REF)" "$(OUT)"
