@@ -14,6 +14,7 @@ export E5_CACHE=$(SHORT)
 export ABCD_CACHE=$(TOP)
 export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -B
+EVAL=$(PY) ../../memory-eval
 DIRECT ?= $(BASE)/exp_00616/001_direct
 WORK ?= $(BASE)/exp_00617/training
 export PARENT_MODEL=$(OUT)/parent.pt
