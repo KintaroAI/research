@@ -9,8 +9,8 @@ def bucket(x):
     return np.einsum('ij,ij->i',x,x)
 
 
-def levels(keys,arm,seed):
-    """Build the entire hierarchy before seeing any query or true address."""
+def levels(keys,arm,seed, *, order_only=False):
+    """Build before seeing the query. F614 can request only the leaf order."""
     assert arm in ARMS and len(keys)>1
     rows = np.arange(len(keys))
     if arm=='Shuffle':
@@ -47,6 +47,8 @@ def levels(keys,arm,seed):
         size = np.stack([half,size-half],1).reshape(-1)
         valid = size>0
         size = size[valid]
+        if order_only:
+            continue
         starts = size.cumsum()-size
         x = np.add.reduceat(keys[rows],starts,axis=0)
         x /= np.maximum(1.e-12,np.linalg.norm(x,axis=1,keepdims=True))
