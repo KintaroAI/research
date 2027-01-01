@@ -1,0 +1,26 @@
+---
+name: memory-evaluation
+description: Run or extend this repo’s open associative memory suite. Use for cue-based retrieval, changing facts, linked evidence, implicit constraints or evaluating a reader on retrieved passages. Use separate tests for weight retention or attention replay.
+---
+
+# Evaluate associative memory
+
+From the repository root use `./memory-eval list`, then `./memory-eval check`.
+Read the [guide](../../../MEMORY_EVAL.md) and the [F611 reference](../../../llm-fundamentals/00611-associative-memory/README.md).
+If asked only to explain existing results, use the reference directly.
+
+* Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
+  for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
+  The default `run` is a small open smoke test. Keep public adaptations separate.
+* For a new method use [the example](../../../llm-fundamentals/dev/memory_eval/example.py)
+  and repeat `--system notebook --system PATH.py` on identical histories. Specify the reader,
+  record budget, seed, sizes and fresh output folder. For public data check the pinned files
+  with `./memory-eval check --sources ~/data/research/memory-eval/sources`.
+* For answer claims first test that reader with `--system oracle` and `--system empty`.
+  Supply sufficient k for the oracle. Stop attributing failures to retrieval if the
+  reader cannot answer from the right sources. A correct unsupported guess is possible.
+* Report All@k beside Any@k, eligible counts, over-budget cases, missing evidence,
+  answer coverage, returned bytes, reads, storage and latency. Compare the same input
+  digest and depth. Inspect changed rankings at the actual cutoff. Do not pool tasks.
+* Hand off the exact command, revision, input digest, report path, limits and failed checks.
+  Give subagents different output folders. Keep the closed exam sealed.

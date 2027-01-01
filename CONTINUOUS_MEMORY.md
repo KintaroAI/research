@@ -8,6 +8,37 @@ find the next record. Keep earlier versions accessible. The practical
 test is to restart, inspect the evidence available at the time and
 change a relevant event to see exactly which answer changes.
 
+## What runs when an activity resumes
+
+```text
+passages ──→ append originals ──→ word and word-pair indexes ─┐
+                  │                                          │
+                  └─ optional background notes per passage    │
+                                                            ↓
+returning fragment + optional book ────────────────→ short list
+                                                            │
+               optional frozen reader ranks notes ←──────────┘
+               then reopens promising originals
+                                 ↓
+question + one selected passage + up to four facts ──→ one active context
+                                              ↑
+dated updates ──→ fact history by subject and field ─┘
+```
+
+Both kinds of observation use the same clock. Pin a cutoff when the request
+starts. New observations may arrive before it finishes. A later request sees
+the updates. The optional reader never trains on them. It can choose between
+two supplied people and follow the selected name to a recorded field. The
+[context builder](llm-fundamentals/dev/reading_context.py) can ask for
+clarification when selection fails. A model draft stays outside the journal.
+
+[F610](llm-fundamentals/00610-memory-pickup/README.md) tested a supplied
+book, a shortlist of 16 and four reopened originals. A note can help order
+the list only after a passage enters it. The [associative memory suite](MEMORY_EVAL.md)
+tests that first stage without a book by default. Run
+`./memory-eval run chains --system notebook --system recent` and compare
+finding any link with finding every link.
+
 ## Try it in one command
 
 From the root, run `./memory --demo`. This CPU example uses a temporary

@@ -6,6 +6,8 @@ Experimental research artifacts for AGI development.
 
 Can predictors decide when to participate, learn, protect a skill or connect to another predictor? Start with [temporary branching](REUSABLE_PREDICTORS.md#1-temporary-branching), then test smaller branches, learned connections and recursive composition.
 
+[Associative memory suite](MEMORY_EVAL.md) · `./memory-eval check` · [Reference results](llm-fundamentals/00611-associative-memory/README.md)
+
 Try `./memory --demo --console` · [Notebook guide](CONTINUOUS_MEMORY.md) · [Explore all eight studies](/home/user/data/research/2027-01-01-continuous/index.html) · [Watch a visit change mid-answer](/home/user/data/research/llm-fundamentals/exp_00610/001_pickup/tag/updates.html) · [Portable notebook and replays](/home/user/data/research/2027-01-01-continuous/continuous-memory.zip)
 
 [Frozen language model and compressed memory](FROZEN_MEMORY.md) · [Eight interactive tests](/home/user/data/research/2026-12-31-frozen/study.html) · [Offline archive](/home/user/data/research/2026-12-31-frozen/frozen-memory.zip)

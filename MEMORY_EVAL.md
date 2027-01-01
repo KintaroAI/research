@@ -1,0 +1,172 @@
+# Associative memory evaluation
+
+[Reference run F611](llm-fundamentals/00611-associative-memory/README.md) · [Notebook architecture](CONTINUOUS_MEMORY.md) · [Agent instructions](.agents/skills/memory-evaluation/SKILL.md) · [Code](llm-fundamentals/dev/memory_eval)
+
+**Can a cue recover all the evidence a reader needs, at a known cost?** Start with
+the open CPU probes. They work with Python 3.10+ and the standard library from
+a clean checkout. No model, GPU, network, existing notebook or closed exam is needed.
+
+```bash
+./memory-eval list
+./memory-eval check
+./memory-eval run --system notebook --system recent
+```
+
+The default run covers 12 histories and 42 questions per system at two archive
+sizes. A dash means no eligible score. To see answer accuracy too, run the
+copy example. An empty memory should make the copy reader abstain.
+
+```bash
+example=llm-fundamentals/dev/memory_eval/example.py
+./memory-eval run mqar --reader "$example" --system notebook --system empty
+```
+
+## Choose a test
+
+| Question | Fast probe | Public input and protocol |
+|---|---|---|
+| Can I recall many arbitrary bindings? | `mqar` with eight queries per history | [MQAR generation and Zoology imports](llm-fundamentals/dev/memory_eval/mqar.md) |
+| Can I return with different words? | `bridges` pairs a literal cue with an indirect cue and lexical decoy | [NoLiMa](llm-fundamentals/dev/memory_eval/nolima.md) with 58 paired questions at two sizes |
+| Can I follow a revision or say I don't know? | `revisions` asks before, during and after a move | [LongMemEval S](llm-fundamentals/dev/memory_eval/longmemeval.md) with 500 questions including 30 abstentions |
+| Can I connect facts in different places? | `chains` has competing paths of two to four steps | [MuSiQue-Ans dev](llm-fundamentals/dev/memory_eval/musique.md) with 2,417 questions |
+| Does a past preference change the decision? | `constraints` changes one record and flips the correct dessert | [LoCoMo-Plus Cognitive](llm-fundamentals/dev/memory_eval/locomoplus.md) with 401 triggers, cue retrieval only |
+
+All scores here are **development diagnostics**. Local probes are small and
+deliberately transparent. The public adapters use our observation units,
+depths and scorer. Use the authors' protocols separately for leaderboard scores.
+LoCoMo-Plus needs a judge for response quality. A high retrieval score cannot
+establish that a reader respected the constraint.
+
+## Run a comparison
+
+```bash
+base="$HOME/data/research/memory-eval"
+out="$base/runs/$(date -u +%Y%m%dT%H%M%SZ)-chains-$$"
+./memory-eval run chains --sizes 16,256,4096 --seeds 610,611 -k 4 \
+  --system notebook --system recent --system random \
+  --system llm-fundamentals/dev/memory_eval/example.py --out "$out"
+cat "$out/report.md"
+```
+
+Use a fresh output directory for each command. The runner refuses to overwrite
+one. Only completed runs have a valid `report.json`. Without `--out` results go
+to stdout. Use `--json` for the full machine-readable summary. Runs are serial.
+SQLite scratch files go to the local temporary directory. For a faster check on
+Linux with ample free memory use `TMPDIR=/dev/shm`. Keep the same storage medium
+when comparing latency. Put saved outputs under the data folder.
+
+| System | What it receives or does |
+|---|---|
+| `notebook` | Existing [word and pair search](llm-fundamentals/dev/reading_clues.py) over a fresh SQLite archive. Uses the whole question as cue. No book label, fact key, note ranking or answer generation. |
+| `spaced`, `newest` | Spaced single-word postings or the base index's latest matching postings. |
+| `recent`, `random` | Last k records or a uniform sample without replacement. Random uses a separate seed per history in input order from `--random-seed`, default 610. |
+| `empty`, `oracle` | No records or the first k gold addresses in chronological order. The oracle uses labels and can reveal answerability. Use it only as a control. |
+| `FILE.py` | A trusted Python implementation. The [example](llm-fundamentals/dev/memory_eval/example.py) scans all records for word overlap. |
+
+The [notebook adapter](llm-fundamentals/dev/memory_eval/systems.py) batches writes
+between queries. It splits observations at 8,192 characters and ignores blank
+chunks. Each chunk indexes up to 192 distinct eligible terms. The query uses up
+to 96. The pair directory uses the last 24 indexed terms per chunk. Search
+returns up to 32 ranked chunks, then keeps each original address once and returns
+at most k **whole records**. Multiple chunks may consume the shortlist.
+A LongMemEval session costs much more to read than a single turn. Compare
+returned bytes and model tokens as well as k. The notebook can select from text
+directly. The F610 versioned fact lookup and note reranking are separate stages.
+
+## Public inputs
+
+The links above include the upstream sources, use conditions, pinned downloads,
+checksums and format changes. Prepare the data only once, outside Git. On the
+research machine the verified copies are already in the directory below.
+
+```bash
+src="$HOME/data/research/memory-eval/sources"
+./memory-eval check --sources "$src"
+./memory-eval run nolima --data "$src/nolima" --limit 2
+./memory-eval run public --data "$src" --system notebook --system recent
+```
+
+The first command checks all six files, the group counts of all 3,434 histories
+and gold, dropped-source and refusal controls. The final command checks the
+hashes and runs all four public adaptations. It takes several minutes. Use a
+named adapter for a small rehearsal. `--limit` requests exactly the first N
+histories across the selected input. These need not cover every subgroup.
+Individual loaders accept other files in the same format. Identify such runs
+by their actual input digest. Do not substitute another release in a reference run.
+
+## Add a system or a reader
+
+Copy [example.py](llm-fundamentals/dev/memory_eval/example.py) to a new file.
+Pass its path to `--system` or `--reader`. Loaded Python files execute locally
+with your permissions. This is an interface for trusted code, without sandboxing.
+
+1. `create(work: Path)` returns a new system for one history. Observation
+   numbers start at 1. The scratch directory is unique and removed after closing.
+2. `observe(record: str)` sees one record in order. Optional `flush()` completes
+   writes before a read. Optional `close()` releases resources. Never share
+   predictions or histories between instances.
+3. `ask(question: str, k: int)` returns `{"ranking": [7, 2]}` in best-first order.
+   Use at most k distinct visible addresses. An empty ranking is allowed. The
+   evaluator rejects duplicate, future, zero, noninteger and over-budget entries.
+   A combined system may include `"answer": "Paris"` or `"answer": null` on **every**
+   query. Omit the field on every query for retrieval only. Additional optional
+   nonnegative integer counts are `candidates`, `reads`, `input_tokens`, `output_tokens`.
+4. A separate reader implements `answer(question, hits)`. Each hit is a
+   `(number, original_text)` pair. Return a dict with `answer` and optionally
+   token counts. Readers run on empty hits too. Keep the function stateless.
+   Weights may remain loaded. A cache keyed on the question alone would let
+   an oracle answer leak into an empty control. For the optional frozen GPU reader
+   see [Qwen setup and limits](llm-fundamentals/dev/memory_eval/qwen.md).
+
+Only observations and current questions are inputs. Case names, groups, support,
+answer keys and future records belong to the evaluator. Keep reads side-effect
+free. The runner never appends questions, predictions, labels or reader drafts.
+Freeze methods before a fresh comparison. Early probes used for design remain open.
+
+## Add a history
+
+Use `./memory-eval run jsonl --data FILE` with one object per line.
+
+```json
+{"id":"office-1","records":["Mira works in Rome.","Mira works in Lima."],"queries":[{"text":"Where does Mira work?","at":0,"support":[],"answers":[],"group":"before"},{"text":"Where does Mira work?","at":1,"support":[1],"answers":["Rome"],"group":"initial"},{"text":"Where does Mira work?","at":2,"support":[2],"answers":["Lima"],"group":"updated"}]}
+```
+
+IDs are unique. `at` counts visible records. Queries must be in nondecreasing
+cutoff order. `support` lists **all** required one-based addresses.
+`answers` lists acceptable strings. Empty arrays mark unanswerable queries.
+Use `null` for a metric without labels. Multiple valid evidence paths require
+a separate scorer. Never publish a partial chain as the required complete set.
+
+## Read the output
+
+* `report.json` groups by dataset, system, archive size and question type.
+  Compare matched `digest`, k, reader and seed. The digest includes the ordered
+  records, questions, support and answers. Code, plugins and revision have
+  separate identifiers. Mixed-size inputs report the range of actual cutoffs.
+* `queries.jsonl` logs positions, cutoffs, predicted answers where requested,
+  scores, counters and times. Join by dataset, case and index. `first` means a
+  relevant top result. `any` accepts one required record in the top k. `all`
+  requires every one. `recall` averages the fraction recovered per question.
+  `rr` is reciprocal rank of the first hit, zero on misses. Empty and ungraded
+  support do not contribute. `too_many_sources` counts unavoidable misses at k.
+  `zero_overlap` lists required records sharing no indexed term with the question.
+  This diagnostic uses the notebook's vocabulary even for other systems.
+* `em` checks an answerable question after case folding and whitespace normalization.
+  `em_all` requires a matching answer and all evidence in the ranking. It does
+  not prove the answer used the evidence. `em_when_all` is conditional on full
+  retrieval. `refused` counts abstentions on answerable inputs. For missing
+  evidence, `empty` scores an empty list and `abstained` scores an explicit
+  null answer. Only a reader or answering system can earn abstention credit.
+* `histories.jsonl` records input bytes, initialization and write time and file
+  bytes in the work directory at the end of each stream. `max_file_bytes` is the
+  largest such snapshot. In-memory state and model weights are excluded.
+  `process_maxrss`, when available, covers the whole process including the
+  evaluator (KiB on Linux). Run arms separately for process memory. Query p50
+  and p95 include any reader and cold start. Postings, candidates, returned bytes
+  and token counts have different units. Unreported counters are unknown.
+
+Before claiming a gain inspect lost as well as gained cases, by subgroup.
+Check the reader on the actual task with sufficient supplied evidence and with
+none. Check scripts and lexical decoys. Report costs and failures separately.
+An answer change after editing a single relevant record is stronger evidence
+of memory use than a correct guess. See the [lab checks](LAB.md#before-spending-the-budget).

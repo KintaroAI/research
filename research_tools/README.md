@@ -8,6 +8,7 @@ Makefile, imports model code or reads checkpoints. No database setup or refresh 
 
 | I need to… | Command |
 |---|---|
+| Find and run the [associative memory suite](../MEMORY_EVAL.md) | `./research tool "associative memory"` then `./memory-eval check` |
 | Load all method names with a practical finding per category | `./research brief` |
 | Read just the lessons and how to combine them | `./research brief --short` |
 | See the topics and coverage | `./research index` |

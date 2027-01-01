@@ -1,5 +1,9 @@
 # Long context and searchable memory
 
+Use [the associative memory suite](MEMORY_EVAL.md) for open tests of retrieval,
+indirect cues, revisions and linked evidence. See [F611](llm-fundamentals/00611-associative-memory/README.md)
+for the distinction between finding one source and recovering a full chain.
+
 **29 December 2026** · [Research handoff](REUSABLE_PREDICTORS.md#where-to-resume) · [Our text experiments](TOOLBOX.md#causal-block-summaries-and-crossed-channels)
 
 [Recursive attention, search and memory over time](RECSA_STUDY.md) · [Inspect 104 experiments](/home/user/data/research/2026-12-30-recsa/index.html) · [Offline notebook](/home/user/data/research/2026-12-30-recsa/notebook.zip)

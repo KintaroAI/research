@@ -1,0 +1,4 @@
+interface:
+  display_name: "Associative Memory Evaluation"
+  short_description: "Check retrieval, answers and costs on matched histories"
+  default_prompt: "Use $memory-evaluation to test the notebook on open associative recall probes and explain the evidence and limits."

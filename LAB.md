@@ -19,6 +19,11 @@ runs use the topic's Python environment and data. `./lab run --help` lists
 registered comparisons. Only F142 is registered so far. Proposals stay
 inert until a person or agent implements and runs an authorized plan.
 
+For text memory, [the associative suite](MEMORY_EVAL.md) provides a chronological
+runner, open controls and four pinned public retrieval adaptations. Run
+`./memory-eval check` before using the [F611 baseline](llm-fundamentals/00611-associative-memory/README.md).
+Use `--system oracle` with enough room for every required record to qualify the reader.
+
 ## Before spending the budget
 
 Write down **the cheapest observation that could invalidate the experiment**.

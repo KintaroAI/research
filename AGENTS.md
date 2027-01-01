@@ -25,12 +25,18 @@ instructions directly. The skills describe workflows and grant no additional per
 
 | Task | Skill |
 |---|---|
+| Evaluate associative recall, revised facts or evidence for a reader | [memory-evaluation](.agents/skills/memory-evaluation/SKILL.md) |
 | Locate evidence, counterexamples or code | [research-discovery](.agents/skills/research-discovery/SKILL.md) |
 | Combine techniques and rank hypotheses | [research-exploration](.agents/skills/research-exploration/SKILL.md) |
 | Specify a small test and its controls | [experiment-design](.agents/skills/experiment-design/SKILL.md) |
 | Implement or run an authorized comparison | [experiment-execution](.agents/skills/experiment-execution/SKILL.md) |
 | Check a claim, experimental design or implementation | [research-review](.agents/skills/research-review/SKILL.md) |
 | Consolidate findings and update research memory | [research-synthesis](.agents/skills/research-synthesis/SKILL.md) |
+
+For associative memory use [the suite](MEMORY_EVAL.md). Start with `./memory-eval check` and
+`./memory-eval run --system notebook --system recent`. Give subagents the same input digest,
+k and reader, with separate output directories. Report all required sources at k separately
+from answer accuracy. Keep the closed exam sealed.
 
 ## Research lab and setup checks
 
