@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F604](llm-fundamentals/00604-memory-reader-choices/README.md)
-Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.
+**31 December 2026 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F605](llm-fundamentals/00605-memory-role-display/README.md)
+With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. Even a broken chain gave the original intermediate name 417 times. The city address was supplied.
 
-**In progress** [F605 plan](llm-fundamentals/tasks/00593-memory-role-display.md) · Can explicit time labels restore the missing roles when the right records are supplied? Check `./lab status display-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00605/001_display`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
+**Next** Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases. Keep F603 event versions and the consistency check. F605 is complete. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

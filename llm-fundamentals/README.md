@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2026-12-31)** · 605 experiments listed. [F00604](00604-memory-reader-choices/README.md). Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044.
+**State (2026-12-31)** · 606 experiments listed. [F00605](00605-memory-role-display/README.md). With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -779,7 +779,7 @@ pip install torch numpy
 | [00602-memory-transfer-roles](./00602-memory-transfer-roles/) | Preserve who gave what to whom | Saving the previous and current owners solved 120/128 panels per vocabulary. Asking Qwen later with all facts solved 104 and 87. Sentence means solved zero. |
 | [00603-memory-transfer-history](./00603-memory-transfer-history/) | Return after two handovers | Frozen Qwen, seed 603, 64 paired histories per verb family. Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. |
 | [00604-memory-reader-choices](./00604-memory-reader-choices/) | Which record should I open? | Frozen Qwen, menu seed 604, 64 matched situations. Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. |
-| [00605-memory-role-display](./00605-memory-role-display/) | Does labeling the two sides of a handover help? | Planned · Can explicit time labels restore the missing roles when the right records are supplied? |
+| [00605-memory-role-display](./00605-memory-role-display/) | Label the two sides of a handover | Frozen Qwen on all F604 questions, four renderings. With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

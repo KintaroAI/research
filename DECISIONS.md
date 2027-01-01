@@ -2370,3 +2370,7 @@ retrieval failures from limits of the reader.
 ## Check interpretation before changing the retrieval policy again
 
 **31 December 2026.** [F604](llm-fundamentals/00604-memory-reader-choices/README.md) Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions. Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.
+
+## Check both witnesses explicitly before answering about an intermediate owner
+
+**31 December 2026.** [F605](llm-fundamentals/00605-memory-role-display/README.md) Reverse the lines without changing the facts. Only 108/512 intermediate owners were right in both orders. Even a broken chain gave the original intermediate name 417 times. The city address was supplied. Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases.

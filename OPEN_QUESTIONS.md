@@ -1370,3 +1370,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a clearer summary restore the missing ownership roles?
 
 **31 December 2026.** [F604](llm-fundamentals/00604-memory-reader-choices/README.md) Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.
+
+## Can the reader compose a time and a requested property?
+
+**31 December 2026.** [F605](llm-fundamentals/00605-memory-role-display/README.md) Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases.

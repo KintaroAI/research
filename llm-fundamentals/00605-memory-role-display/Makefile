@@ -18,3 +18,10 @@ pilot run verify:
 	timeout 1200 $(PYTHON) -Bu ../dev/memory_display.py $@ "$(MODEL)" "$(SRC)" "$(OUT)"
 audit:
 	python3 -B ../dev/memory_display_audit.py "$(SRC)" "$(OUT)"
+PAGE ?= $(HOME)/data/research/2027-01-01-continuous/display.html
+.PHONY: page
+page:
+	python3 -B ../dev/memory_display_page.py "$(SRC)" "$(OUT)" "$(PAGE)"
+.PHONY: errors
+errors:
+	python3 -B ../dev/memory_display_errors.py "$(SRC)" "$(OUT)"

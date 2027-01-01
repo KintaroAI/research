@@ -104,3 +104,7 @@ These prompts and the demos use one-token names and cities.
 ## [F604](llm-fundamentals/00604-memory-reader-choices/README.md) · Which record should I open?
 
 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. Measure stopping and interpretation separately. Qwen finished on the box color alone on 1,390 valid questions. The supplied evidence produced only 22/512 correct intermediate owners. Unknown was always right with no memory on adverse questions.
+
+## [F605](llm-fundamentals/00605-memory-role-display/README.md) · Label the two sides of a handover
+
+With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. Reverse the lines without changing the facts. Only 108/512 intermediate owners were right in both orders. Even a broken chain gave the original intermediate name 417 times. The city address was supplied.

@@ -1,17 +1,17 @@
 [
   {
-    "id": "memory-role-display",
+    "id": "memory-question-program",
     "track": "integration",
-    "title": "Can a clearer summary restore the missing ownership roles?",
-    "hypothesis": "Labeled state changes may preserve time better than a sentence describing a handover.",
-    "test": "Keep addresses fixed. Compare a sentence with labeled before and after fields. Swap values and order independently and check ambiguous questions.",
-    "prerequisite": "Recover all reference roles through the exact text interface. Damage order and direction independently and compare with the original reader.",
-    "stop": "Do not build a controller around a representation that fails the supplied-evidence test.",
-    "cost": "A disjoint pilot and one frozen reader comparison.",
+    "title": "Can the reader compose a time and a requested property?",
+    "hypothesis": "Separating the time from the requested property may preserve the meaning of unseen queries.",
+    "test": "Let Qwen choose a time and a property from the question. Execute these choices explicitly and test unfamiliar combinations with independent paraphrases.",
+    "prerequisite": "Check all six combinations through the reference program. Reverse the facts without changing the request and test missing links.",
+    "stop": "Do not infer a general language from a small request schema. Count distinct wording failures separately.",
+    "cost": "One pilot and one frozen question reading comparison.",
     "evidence": [
-      "F602",
       "F603",
-      "F604"
+      "F604",
+      "F605"
     ]
   },
   {
