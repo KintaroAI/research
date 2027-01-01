@@ -1,17 +1,18 @@
 [
   {
-    "id": "memory-note-rank",
+    "id": "memory-pickup",
     "track": "integration",
-    "title": "Can short notes identify the earlier activity from the returning text?",
-    "hypothesis": "Earlier records with matching word pairs may predict the returning fragment even after their common words are displaced.",
-    "test": "Sample postings across time and reserve part of the same budget for term pairs. Let a short note compete to explain the returning text, then test answering from the note alone.",
-    "prerequisite": "Verify indexed ordinals against historical postings. Check note provenance, name swaps and exact return-token scoring.",
-    "stop": "Keep the note writer blind to the return. Count reader, note and search errors separately. Verify time before scaling.",
-    "cost": "One pilot, frozen note generation and a paired reading comparison with replay.",
+    "title": "Can a partial activity cue support a second decision after a long interruption?",
+    "hypothesis": "A modest activity hint and a few arriving words may identify older passages. Notes can narrow the costly reread before following an updated link.",
+    "test": "On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location.",
+    "prerequisite": "Check earlier and later visit versions, identical queries across edits, original names, visit lines and cue boundaries.",
+    "stop": "Report explicit hints separately from inferred addresses. End by 08:00 Chicago.",
+    "cost": "One pilot and one larger transfer study with CPU and single-GPU replay.",
     "evidence": [
-      "F571",
-      "F583",
-      "F608"
+      "F325",
+      "F599",
+      "F608",
+      "F609"
     ]
   },
   {

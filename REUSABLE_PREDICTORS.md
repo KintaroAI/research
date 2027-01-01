@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F608](llm-fundamentals/00608-memory-reading/README.md)
-The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. Supplying all three passages at once gave 72. Counting names gave 192 because each distractor contained a different option.
+**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F609](llm-fundamentals/00609-memory-note-rank/README.md)
+Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words.
 
-**In progress** [F609 plan](llm-fundamentals/tasks/00597-memory-note-rank.md) · Can a short note predict the next fragment well enough to identify an earlier memory? Check `./lab status notes-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00609/001_notes`. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
+**Next** On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location. The CLI and viewer are in CONTINUOUS_MEMORY.md. F609 is complete. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

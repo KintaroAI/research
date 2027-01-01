@@ -1386,3 +1386,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can short notes identify the earlier activity from the returning text?
 
 **1 January 2027.** [F608](llm-fundamentals/00608-memory-reading/README.md) Sample postings across time and reserve part of the same budget for term pairs. Let a short note compete to explain the returning text, then test answering from the note alone.
+
+## Can a partial activity cue support a second decision after a long interruption?
+
+**1 January 2027.** [F609](llm-fundamentals/00609-memory-note-rank/README.md) On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location.

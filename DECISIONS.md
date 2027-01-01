@@ -2386,3 +2386,7 @@ retrieval failures from limits of the reader.
 ## Count sources lost at each step of a bounded search
 
 **1 January 2027.** [F608](llm-fundamentals/00608-memory-reading/README.md) Separate failure to reach a source from ranking and reading. In 126 cases a selected word matched, but newer postings crowded out the source. Supplying all three passages at once gave 72. Counting names gave 192 because each distractor contained a different option. Sample postings across time and reserve part of the same budget for term pairs. Let a short note compete to explain the returning text, then test answering from the note alone.
+
+## Use note likelihood to decide which originals are worth checking
+
+**1 January 2027.** [F609](llm-fundamentals/00609-memory-note-rank/README.md) When 95 true sources reached the shortlist, predicting from original text selected 94. The top four notes included 91. Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words. On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location.

@@ -48,6 +48,73 @@ originals. It has no automatic redaction, access control or tamper
 protection. Use trusted text and close writers before copying the file.
 The older handover example below uses a separate JSONL format.
 
+## Let older passages compete
+
+The same notebook can look beyond the latest matches. Enable the extra
+index on an existing database or start one with `init --pairs`.
+Here `$book` refers to the example above.
+
+```bash
+./memory "$book" index
+./memory "$book" --json resume 'The brass compass was missing from the boathouse.'
+./memory "$book" resume 'The brass compass was missing.' --mode spaced
+```
+
+`search` always uses the original word lookup. `resume` returns one
+passage. It defaults to combined word-pair and age sampling when the
+extra index exists. `--mode spaced` uses sampled single words. The
+pair directory adds a substantial storage cost. `--label` uses a
+separate search over the last 32 records with that label. Only use
+a label you actually know. New observations extend an enabled index
+in the same transaction. Each search can use `--at N`.
+
+### Optional frozen reader
+
+The notebook can write notes locally with the same frozen weights as
+the study. Use the Python environment under `llm-fundamentals/dev/venv`
+and GPU 0. If needed, `make -C llm-fundamentals/00609-memory-note-rank fetch`
+downloads and verifies the weights. No notebook content is uploaded.
+The following commands create a fresh local example.
+
+```bash
+work=$(mktemp -d)
+book=$work/demo.db
+./memory "$book" init --pairs
+./memory "$book" add --label reading 'Lily and her father set off in their little fishing boat. They wanted to try their luck on the lake before sunrise.'
+./memory "$book" add --label errands 'Bring home lemons from the market for tea.'
+./memory "$book" add --label reading 'Lucy caught a yellow butterfly in a net. She opened her hands and watched it fly past the pond.'
+./memory "$book" summarize
+./memory "$book" open 1 --note
+cue='The boat rocked gently on the lake as the fishing line began to move.'
+./memory "$book" resume "$cue" --rank note --read note --names Lily Lucy
+./memory "$book" resume "$cue" --rank source --read source --names Lily Lucy
+```
+
+* `summarize` backfills missing notes in batches. It leaves existing
+  notes unchanged. A note records a source digest and writer version.
+  To inspect another version pass `--writer` with its exact ID. The
+  cutoff refers to source observation time. Summarizing an old entry
+  today also makes the note available in earlier views of that entry.
+* `--rank` chooses how to sort the shortlist of up to 16 passages
+  (change with `-k`, up to 32). Use `lexical` for words only. Model
+  ranking uses a short note or full passage to estimate how likely the
+  **observed fragment** is. A fragment is different from a question
+  about it. The model processes one candidate per independent prompt.
+* `--read` chooses what you see and what goes into the answer prompt.
+  `--names` is optional. Only this final step sees those two options.
+  The two answer orders must agree, and the selected name must appear
+  in both the reading view and the original. That last check happens
+  after the model answers. It cannot establish that the passage itself
+  was the right one. A wrong memory can contain a plausible name.
+* CPU search and source checks still access text. Saved notes do not
+  replace the original. Personal notes keep names in search. The F609
+  study deliberately masks its 16 names for ranking and uses saved
+  token IDs. The CLI re-encodes the note text, so use the study scripts
+  for exact reproduction. Each command loads the model only when
+  needed. Use shorter inputs if a neural prompt exceeds its token
+  budget. Summarization allows 12,288 input tokens per batch, ranking
+  4,608 and answering 6,144.
+
 ## Try a transfer on the CPU
 
 From the repository root, run the complete example or use a fresh
@@ -166,3 +233,9 @@ On new phrasings, fictional examples gave 421/768 correct requests versus 289 fo
 The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. Separate failure to reach a source from ranking and reading. In 126 cases a selected word matched, but newer postings crowded out the source. Supplying all three passages at once gave 72. Counting names gave 192 because each distractor contained a different option.
 
 [Try the interrupted story](/home/user/data/research/2027-01-01-continuous/reading.html). Open story 39 and step through the three archive sizes to see an old passage fall off the newest-16 list.
+
+## [F609](llm-fundamentals/00609-memory-note-rank/README.md) · Choose a memory by predicting the return
+
+Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. When 95 true sources reached the shortlist, predicting from original text selected 94. The top four notes included 91. Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words.
+
+[Inspect a real note, the source and how they predict the return](/home/user/data/research/2027-01-01-continuous/notes.html). The explorer includes successful and failed name edits.
