@@ -1390,3 +1390,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a partial activity cue support a second decision after a long interruption?
 
 **1 January 2027.** [F609](llm-fundamentals/00609-memory-note-rank/README.md) On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location.
+
+## When should a reader ask for another clue or reopen another passage?
+
+**1 January 2027.** [F610](llm-fundamentals/00610-memory-pickup/README.md) On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys.

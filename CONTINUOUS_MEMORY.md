@@ -1,6 +1,6 @@
 # Returning to an interrupted activity
 
-[Resume](REUSABLE_PREDICTORS.md#where-to-resume) · [Earlier frozen reader tests](FROZEN_MEMORY.md) · [Transfer replay](/home/user/data/research/2027-01-01-continuous/transfers.html)
+[Resume](REUSABLE_PREDICTORS.md#where-to-resume) · [Earlier frozen reader tests](FROZEN_MEMORY.md) · [All eight studies](/home/user/data/research/2027-01-01-continuous/index.html)
 
 We want one live context. As observations arrive, write records with
 their original evidence. When the question changes, use an answer to
@@ -21,7 +21,7 @@ and Lucy and draft an answer. The reader needs the study environment
 described [below](#optional-frozen-reader). The demo discards its
 temporary notebook. Neither option sends observations to a service.
 
-[Open all eight studies](/home/user/data/research/2027-01-01-continuous/index.html)
+[Step through the notebook](/home/user/data/research/2027-01-01-continuous/index.html#timeline), [open all eight studies](/home/user/data/research/2027-01-01-continuous/index.html)
 or [try story 10](/home/user/data/research/2027-01-01-continuous/pickup.html#10/hint/final/0/0/hint).
 The offline viewer shows the recorded decisions. It needs no model.
 
@@ -596,3 +596,27 @@ The reader recovered 192/192 stories with the right passage. Searching 16,384 pa
 Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. When 95 true sources reached the shortlist, predicting from original text selected 94. The top four notes included 91. Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words.
 
 [Inspect a real note, the source and how they predict the return](/home/user/data/research/2027-01-01-continuous/notes.html). The explorer includes successful and failed name edits.
+
+## [F610](llm-fundamentals/00610-memory-pickup/README.md) · Pick up an activity and follow a changing fact
+
+With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. Reopening four originals kept 339/345 of the full-list wins at 60.69% of ranking inputs. With the same per-question ceiling, reading in lexical order solved 327. The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries.
+
+
+[Explore the full series](/home/user/data/research/2027-01-01-continuous/index.html).
+The CLI recovered the exact source and latest visit in 336 of 384
+final returns. Sixteen other accepted answers came from a different
+story. These cases used one stored history. The intervention study
+above also changed the name and the schedule. All 45 final failures
+with the book were in the lowest quarter of the final score gaps.
+The three further live misses each moved the true note from fourth
+to fifth. These observations suggest two different places to check
+uncertainty. Neither gives a threshold that has been validated on new
+stories.
+
+Changing the generation batches changed one or both notes on
+5,595 of 16,640 passages. After a restart, fixed chronological groups
+of 32 reproduced both views exactly on this device. A snapshot also
+preserves pending work. In the smaller 2,048-passage check a foreground
+process recorded new events while the GPU summarized older ones.
+The original lock failure and the successful retry are documented
+in the [deployment checks](llm-fundamentals/00610-memory-pickup/README.md#accepting-observations-while-the-gpu-works).

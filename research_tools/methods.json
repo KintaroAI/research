@@ -3745,13 +3745,18 @@
       "posting cutoff",
       "resuming a book",
       "likelihood ranking",
-      "memory notes"
+      "memory notes",
+      "summary batches",
+      "evidence cutoff",
+      "reopening a passage",
+      "resume an activity",
+      "notebook snapshot"
     ],
-    "inputs": "One chronological stream of observations. Use matched changes to the past and the same returning fragment after different amounts of intervening text.",
-    "outputs": "Answers and abstentions, exact source versions, candidate ranks, saved notes and per-hop costs. Count an answer with wrong evidence separately.",
-    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. F604 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. F605 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. F606 Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. F607 On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. F608 The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. F609 Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94.",
-    "limits": "Explicit activity labels and program choices carry information. Keeping only recent occurrences of a term can hide surviving old records. Count retrievals with exact evidence before measuring the reader.",
-    "next": "On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location.",
+    "inputs": "One ordered stream of passages and revised facts. Ask at a visible cutoff with a returning fragment. Vary a known label, source name and fact schedule separately.",
+    "outputs": "Shortlists, scores, exact source and version numbers, a message for a reader or a clarification. Separate a wrong address from an unsupported answer and charge writing, ranking and reading.",
+    "evidence": "F603 Ordered records gave 2,044/2,048 correct answers with the right evidence. Direct English gave 704. A grammar rule gave 2,048. F604 Qwen chose sufficient evidence and answered correctly on 193/2,048 valid questions. Supplied records gave 1,214 correct answers and the F603 script gave 2,044. F605 With supplied evidence, labels improved 1,214 to 1,678 of 2,048 valid answers. Reversing the lines gave 1,862. F606 Four examples improved reliable interpretation from 206 to 339 of 768 questions. A keyword rule got 544. F607 On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. F608 The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. F609 Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. F610 With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115.",
+    "limits": "Supplying an activity label or an exact key can do most of the work. Bounded search can miss an old source entirely. Save the actual notes. A change of batch can change the text even with the same weights. A prepared message or correct citation does not verify a draft.",
+    "next": "On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys.",
     "related": {
       "combining-two-memories-in-a-frozen-reader": "Preserve both sides of a handover.",
       "searching-a-tree-of-past-tokens": "Check what remains bounded as the archive grows. Compare spaced occurrence numbers and word pairs before opening the best note."
@@ -3763,7 +3768,8 @@
       "F606": "Every question about a location included the word “city”. Only 14 of 48 wordings worked across all items with examples.",
       "F607": "Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain.",
       "F608": "Supplying all three passages at once gave 72. Counting names gave 192 because each distractor contained a different option.",
-      "F609": "Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words."
+      "F609": "Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words.",
+      "F610": "The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries."
     },
     "code": [
       "llm-fundamentals/dev/continuous.py:Journal",
@@ -3816,7 +3822,36 @@
       "llm-fundamentals/dev/reading_assist.py",
       "llm-fundamentals/dev/memory_note_rank.py",
       "llm-fundamentals/dev/reading_note_audit.py",
-      "llm-fundamentals/dev/reading_note_page.py"
+      "llm-fundamentals/dev/reading_note_page.py",
+      "llm-fundamentals/dev/reading_collection.py:collection",
+      "llm-fundamentals/dev/reading_timeline.py:Notebook",
+      "llm-fundamentals/dev/reading_cli.py:session",
+      "llm-fundamentals/dev/reading_context.py:context",
+      "llm-fundamentals/dev/reading_demo.py:example",
+      "llm-fundamentals/dev/reading_integrity.py:verify",
+      "llm-fundamentals/dev/reading_book.py:summarize",
+      "llm-fundamentals/dev/memory_pickup.py",
+      "llm-fundamentals/dev/pickup_panel.py:panel",
+      "llm-fundamentals/dev/pickup_visits.py",
+      "llm-fundamentals/dev/pickup_search.py:routes",
+      "llm-fundamentals/dev/pickup_rank.py:policies",
+      "llm-fundamentals/dev/pickup_questions.py:follow",
+      "llm-fundamentals/dev/pickup_scores.py:aggregate",
+      "llm-fundamentals/dev/pickup_audit.py",
+      "llm-fundamentals/dev/pickup_check_search.py",
+      "llm-fundamentals/dev/pickup_diagnostics.py",
+      "llm-fundamentals/dev/pickup_notebook.py",
+      "llm-fundamentals/dev/pickup_live.py",
+      "llm-fundamentals/dev/pickup_live_diff.py",
+      "llm-fundamentals/dev/pickup_writer.py",
+      "llm-fundamentals/dev/pickup_restore.py",
+      "llm-fundamentals/dev/pickup_browse.py",
+      "llm-fundamentals/dev/pickup_groups.py",
+      "llm-fundamentals/dev/pickup_page.py",
+      "llm-fundamentals/dev/continuous_overview.py",
+      "llm-fundamentals/dev/continuous_release.py",
+      "llm-fundamentals/dev/pickup_overlap.py",
+      "llm-fundamentals/dev/pickup_portable.py"
     ]
   }
 }

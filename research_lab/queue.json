@@ -1,18 +1,17 @@
 [
   {
-    "id": "memory-pickup",
+    "id": "memory-clarify",
     "track": "integration",
-    "title": "Can a partial activity cue support a second decision after a long interruption?",
-    "hypothesis": "A modest activity hint and a few arriving words may identify older passages. Notes can narrow the costly reread before following an updated link.",
-    "test": "On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location.",
-    "prerequisite": "Check earlier and later visit versions, identical queries across edits, original names, visit lines and cue boundaries.",
-    "stop": "Report explicit hints separately from inferred addresses. End by 08:00 Chicago.",
-    "cost": "One pilot and one larger transfer study with CPU and single-GPU replay.",
+    "title": "When should a reader ask for another clue or reopen another passage?",
+    "hypothesis": "A small loss difference at the last reopening slot or between the final two originals could identify which returns justify another read. Missing books could still be confidently wrong.",
+    "test": "On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys.",
+    "prerequisite": "Use a fresh split with enough solvable returns, validate the supplied source and later facts, hold the candidate path fixed, and charge calls, input and waiting separately.",
+    "stop": "Stop on evidence leaks, script-only shortcuts or a failed supplied-source control. Require improvement over matched fixed and random policies without increasing unsupported answers.",
+    "cost": "One independent calibration split and one held-out comparison with a frozen reader on a single GPU.",
     "evidence": [
-      "F325",
-      "F599",
       "F608",
-      "F609"
+      "F609",
+      "F610"
     ]
   },
   {

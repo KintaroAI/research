@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F609](llm-fundamentals/00609-memory-note-rank/README.md)
-Ranking and answering from short notes solved 63/192 returns versus six using the original search and 42 with improved word search. Ranking full passages solved 94. Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words.
+**1 January 2027 · [Continuous memory](CONTINUOUS_MEMORY.md)** · [F610](llm-fundamentals/00610-memory-pickup/README.md)
+With a supplied book, the reader recovered the story, person and updated city on 339/384 paired returns. Global search solved 115. The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries.
 
-**In progress** [F610 plan](llm-fundamentals/tasks/00598-memory-pickup.md) · Can a book hint and a growing fragment recover a useful memory for the next decision? Check `./lab status pickup-0101` before resuming. GPU 0 only, logs at `~/data/research/llm-fundamentals/exp_00610/001_pickup`. The CPU audit and export passed. Check `/tmp/continuous603/jobs/{main610,demo610,livepilot610}/status` for the GPU replay, CLI demo and [live check](llm-fundamentals/00610-memory-pickup/LIVE.md). Price and verify the full live reproduction after its pilot. Stop by 08:00 Chicago on 1 January. Keep the closed exam sealed.
+**Next** On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys. Try `./memory --demo --console`, then [inspect the stories](/home/user/data/research/2027-01-01-continuous/index.html). The one-GPU F603–F610 series is complete. No threshold was calibrated. Keep the closed exam sealed.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

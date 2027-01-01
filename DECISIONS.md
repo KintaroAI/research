@@ -2390,3 +2390,7 @@ retrieval failures from limits of the reader.
 ## Use note likelihood to decide which originals are worth checking
 
 **1 January 2027.** [F609](llm-fundamentals/00609-memory-note-rank/README.md) When 95 true sources reached the shortlist, predicting from original text selected 94. The top four notes included 91. Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words. On different stories test whether a known book and a widening cue restore more of the context. Reopen four promising memories and follow a recovered name to its latest location.
+
+## Keep earlier evidence and use notes to select rereads
+
+**1 January 2027.** [F610](llm-fundamentals/00610-memory-pickup/README.md) Reopening four originals kept 339/345 of the full-list wins at 60.69% of ranking inputs. With the same per-question ceiling, reading in lexical order solved 327. The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries. On fresh interruptions test whether asking for a longer cue or checking a fifth original near a close decision improves supported answers. Freeze each rule separately and match its extra requests and input cost against scheduled and random checks. Include absent and wrong books, paraphrases and convincing lexical decoys.
