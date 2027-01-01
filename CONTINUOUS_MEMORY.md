@@ -663,3 +663,7 @@ Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for t
 ## [F613](llm-fundamentals/00613-e5-tree/README.md) · Follow a cue through the summaries
 
 The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Time grouping kept 332. In Group, 45 of the 47 lost queries returned four records. Triggering extra work only when a result list is short misses those cases. Use the [comparison page](/home/user/data/research/llm-fundamentals/exp_00613/001_tree/index.html) to separate sources lost during pruning from failures at ranking. Test ten branches against eight on the same Group tree. Count retained multi-source wins, all comparisons, rebuild cost and latency.
+
+## [F614](llm-fundamentals/00614-e5-pairs/README.md) · Measure the cost of each summary level
+
+One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. The top eight similarity pairs contained at least one window of every required source on 380 of those 392. The ranker retained 365. Separate source access from final selection. [Inspect coverage](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html). Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step.

@@ -2406,3 +2406,7 @@ retrieval failures from limits of the reader.
 ## Keep flat E5 as the small-archive reference and examine routing losses first
 
 **1 January 2027** · [F613](llm-fundamentals/00613-e5-tree/README.md) The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Time grouping kept 332. Both were slower than the scan on LongMemEval. At 4,096 records Group searched 7.5 times faster on a fixed index while losing one of two bridge cues. Recheck the quality threshold with ten branches before changing the record representation. The full MuSiQue set reached ranking on 1,481 Group questions but only 632 kept all evidence. Selection remains a separate question there.
+
+## Use literal pairs as the reference for hierarchical summaries
+
+**1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) The original bottom groups on LongMemEval contained 120,772 singletons and only 6,460 true pairs. Scanning them all cost nearly as much as full retrieval. Keep the windows and pair boundaries from this two-level run fixed when adding a level or training a summary model. The first test used more than half the flat comparisons. No learned summary limit was established.

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 614 experiments listed. [F00613](00613-e5-tree/README.md) · [Run the suite](../MEMORY_EVAL.md). The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins.
+**State (2027-01-01)** · 615 experiments listed. [F00614](00614-e5-pairs/README.md) · [Run the suite](../MEMORY_EVAL.md). One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -788,7 +788,7 @@ pip install torch numpy
 | [00611-associative-memory](./00611-associative-memory/) | Reference verified | The notebook found some supporting evidence on 2,028/2,417 MuSiQue questions and all of it on 307 at depth four. The isolated NoLiMa target had zero hits at either length. Retrieval only on public inputs. |
 | [00612-e5-retrieval](./00612-e5-retrieval/) | Verified | Flat E5 recovered full evidence on 633/2,417 MuSiQue questions against 307 for the notebook. Supported exact copies fell from 24 to 20 of 24. Only 5/405 four-hop sets were complete. Access and scoring both changed. |
 | [00613-e5-tree](./00613-e5-tree/) | Verified | The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. Time kept 332. Both trees missed 90% retention and were slower on LongMemEval. Rebuilding each snapshot is expensive. |
-| [00614-e5-pairs](./00614-e5-pairs/) | Running | Score all first-level summaries and reopen eight pairs of original E5 windows. |
+| [00614-e5-pairs](./00614-e5-pairs/) | Verified | One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Both used 56.1% of flat comparisons. The original bottom groups were 94.9% singletons. At four required sources, time kept 2 and similarity 4 of 7 flat wins. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

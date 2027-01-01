@@ -1406,3 +1406,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can a wider beam recover the missing sessions within budget?
 
 **1 January 2027** · [F613](llm-fundamentals/00613-e5-tree/README.md) Eight branches missed the 90% target. Even perfect selection could keep just 349/392 existing successes. Test ten branches against eight on the same Group tree. Count retained multi-source wins, all comparisons, rebuild cost and latency. On these fixed histories ten branches can cost at most 65,000 comparisons. Can it keep 353 without dropping one-source wins?
+
+## How much quality does one more level cost?
+
+**1 January 2027** · [F614](llm-fundamentals/00614-e5-pairs/README.md) One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step. Can a learned summary later preserve more of the same successes at fixed work than normalized pooling?

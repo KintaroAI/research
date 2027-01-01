@@ -235,3 +235,24 @@ on each changed snapshot. Retention means the fraction of successful
 flat queries still complete after pruning. Additional successes count
 separately. Use the [comparison page](/home/user/data/research/llm-fundamentals/exp_00613/001_tree/index.html)
 to inspect task-level results and cost.
+
+### Measure one summary level
+
+[F614](llm-fundamentals/00614-e5-pairs/README.md) keeps two levels,
+the original windows and one vector per pair. It scores every summary
+and opens eight. No higher summary is used. With the frozen cache
+configured above, run a small check from the root.
+
+```bash
+tools=llm-fundamentals/dev/e5_memory
+llm-fundamentals/dev/venv/bin/python -B ./memory-eval run bridges --sizes 16,256,4096 \
+  --system "$tools/flat.py" --system "$tools/pair_time.py" --system "$tools/pair_group.py"
+```
+
+Count each singleton tail as one summary. At 16 windows expect 24
+comparisons with identical flat rankings. At 4,096 expect 2,064
+comparisons. [Inspect the coverage curve](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html)
+before replacing the pooling rule. It measures which required
+addresses are available to the ranker. Only width eight has final
+retrieval scores. Keep the same window pairs when testing another
+level. The old balanced tree has many singleton parents near the leaves.

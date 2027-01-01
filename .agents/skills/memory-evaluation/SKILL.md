@@ -14,6 +14,9 @@ If asked only to explain existing results, use the reference directly.
   new successes. Count internal comparisons, distinct terminal source addresses,
   encoder time and rebuilding. [F612](../../../llm-fundamentals/00612-e5-retrieval/README.md)
   and [F613](../../../llm-fundamentals/00613-e5-tree/README.md) include the controls.
+  Use [F614](../../../llm-fundamentals/00614-e5-pairs/README.md) for one summary
+  per disjoint pair. Freeze pair membership before adding an upper level.
+  Check how many groups have only one child.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

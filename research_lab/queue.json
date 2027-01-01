@@ -1,5 +1,20 @@
 [
   {
+    "id": "memory-pairs",
+    "track": "integration",
+    "title": "What does one extra routing decision cost on fixed pairs?",
+    "hypothesis": "The first summary layer preserved 365 flat successes with similarity ordering. One extra decision might preserve at least 353 with half the vector comparisons.",
+    "test": "Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step. Measure both orders against F614. For similarity, require 353 of 392 F612 successes and at most 66,846 comparisons across all 500 LongMemEval histories. Report new wins separately.",
+    "prerequisite": "Check the F612 cache, F614 pair identity, terminal coverage and ties. With full opening of upper groups, require exact F614 parity. Check singleton handling and the rotated controls.",
+    "stop": "Stop if the pairing changes, an exhaustive check fails or marked addresses leak. Do not train a combiner in this comparison.",
+    "cost": "One open CPU comparison on the F612 cache.",
+    "evidence": [
+      "F614",
+      "F613",
+      "F612"
+    ]
+  },
+  {
     "id": "memory-width",
     "track": "integration",
     "title": "Can ten branches retain 90% of full-scan successes?",
@@ -25,6 +40,7 @@
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F614",
       "F613",
       "F612",
       "F611",

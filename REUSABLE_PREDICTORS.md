@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F613](llm-fundamentals/00613-e5-tree/README.md)
-The two retrieval baselines are verified. [Compare the results](/home/user/data/research/llm-fundamentals/exp_00613/001_tree/index.html). [F612](llm-fundamentals/00612-e5-retrieval/README.md) improved complete MuSiQue retrieval from 307 to 633/2,417 and lost four exact copies. The E5 similarity tree kept 345/392 flat LongMemEval wins at 38.8% of comparisons. Pruning removed a required source on 43 of the 47 lost wins. It missed the 90% target. Use the [F611 suite](llm-fundamentals/00611-associative-memory/README.md) and [cached vectors](MEMORY_EVAL.md#use-the-frozen-e5-reference).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F614](llm-fundamentals/00614-e5-pairs/README.md)
+One layer of E5 pairs kept 354/392 flat LongMemEval wins in time order and 365 in similarity order, up from 332 and 345 with deep routing. Both used 56.1% of flat comparisons. [Inspect coverage and costs](/home/user/data/research/llm-fundamentals/exp_00614/001_pairs/index.html). [F612](llm-fundamentals/00612-e5-retrieval/README.md) is the flat reference and [F613](llm-fundamentals/00613-e5-tree/README.md) the deep tree. Start with the [F611 suite](llm-fundamentals/00611-associative-memory/README.md) and [pair recipe](MEMORY_EVAL.md#measure-one-summary-level).
 
-**Next** · Test ten branches against eight on the same Group tree. Count retained multi-source wins, all comparisons, rebuild cost and latency. Proposal only. See `./lab queue memory-width`. Ten fits the half-scan budget on this panel. Keep flat E5 for small archives and revisit `memory-links` for MuSiQue. No experiments are running. Keep the closed exam sealed.
+**Next** · Keep the F614 pairs fixed. Add one level, open 16 groups of two pairs, then select eight pairs. Measure lost sources at each step. See `./lab queue memory-pairs`. Use this comparison before a learned summary. The earlier width-ten proposal remains separate. No experiment is running. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
