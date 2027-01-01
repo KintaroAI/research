@@ -2382,3 +2382,7 @@ retrieval failures from limits of the reader.
 ## Keep the fictional examples as a diagnostic for understanding requests
 
 **1 January 2027.** [F607](llm-fundamentals/00607-memory-concrete-queries/README.md) Require agreement after changing both identities and record order, then count accepted mistakes. Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain. Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions.
+
+## Count sources lost at each step of a bounded search
+
+**1 January 2027.** [F608](llm-fundamentals/00608-memory-reading/README.md) Separate failure to reach a source from ranking and reading. In 126 cases a selected word matched, but newer postings crowded out the source. Supplying all three passages at once gave 72. Counting names gave 192 because each distractor contained a different option. Sample postings across time and reserve part of the same budget for term pairs. Let a short note compete to explain the returning text, then test answering from the note alone.

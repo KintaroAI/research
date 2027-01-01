@@ -8,6 +8,46 @@ find the next record. Keep earlier versions accessible. The practical
 test is to restart, inspect the evidence available at the time and
 change a relevant event to see exactly which answer changes.
 
+## Search a notebook locally
+
+From the repository root, run the following in one shell. The notebook
+uses Python and SQLite. It works offline on a CPU. Each command reopens
+the same local file. Use a fresh directory to try the example.
+
+```bash
+work=$(mktemp -d)
+book=$work/day.db
+./memory "$book" init
+./memory "$book" add --label reading 'Iris found a brass compass in the boathouse.'
+./memory "$book" add --label work 'Reserve the meeting room for the design review.'
+./memory "$book" add --label shopping 'Ask for a replacement compass.'
+./memory "$book" search 'Who found the compass in the boathouse?'
+./memory "$book" search 'compass' --at 2
+./memory "$book" --json search 'compass' --label reading
+./memory "$book" open 1
+./memory "$book" recent -k 2
+```
+
+A search shows earlier passages and evidence numbers. You can inspect
+a numbered source or change `--at` to see exactly what was available
+before a later observation. A label is an optional hint you provide.
+The example uses three labels, with one shared chronology. When using
+a label, search covers the 32 most recent matching notes at the cutoff.
+For multiline input, pipe text to `./memory "$book" add -`.
+Each observation may contain up to 8,192 characters.
+
+The prototype indexes English words and simple plurals. Names are
+searchable in your notebook. The study suppresses the 16 possible
+names in its index to rule out a shortcut. An unlabeled query considers
+up to 96 distinct terms. The current default reads the newest 16
+matches for each of 12 rare terms. A frequent word can crowd out an
+old note. Check the retrieved passage before relying on it.
+
+This is a local, unencrypted database. Store it on local disk. Keep the
+originals. It has no automatic redaction, access control or tamper
+protection. Use trusted text and close writers before copying the file.
+The older handover example below uses a separate JSONL format.
+
 ## Try a transfer on the CPU
 
 From the repository root, run the complete example or use a fresh
@@ -120,3 +160,9 @@ Run `make ask` in the [F606 directory](llm-fundamentals/00606-memory-question-pr
 On new phrasings, fictional examples gave 421/768 correct requests versus 289 for abstract choices. A keyword rule got 368. Require agreement after changing both identities and record order, then count accepted mistakes. Four readings still agreed on 101 wrong requests. The gain over the rule was uncertain.
 
 [Explore the requests and evidence](/home/user/data/research/2027-01-01-continuous/questions.html). Select a question, change the story or reverse the line order. Inspect where the decoded program goes in the actual journal. This page runs offline.
+
+## [F608](llm-fundamentals/00608-memory-reading/README.md) · Returning to an interrupted story
+
+The reader recovered 192/192 stories with the right passage. Searching 16,384 passages gave six. A supplied group of three narrowed search enough to recover 172. Separate failure to reach a source from ranking and reading. In 126 cases a selected word matched, but newer postings crowded out the source. Supplying all three passages at once gave 72. Counting names gave 192 because each distractor contained a different option.
+
+[Try the interrupted story](/home/user/data/research/2027-01-01-continuous/reading.html). Open story 39 and step through the three archive sizes to see an old passage fall off the newest-16 list.

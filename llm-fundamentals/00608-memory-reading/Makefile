@@ -14,8 +14,12 @@ export HF_HUB_DISABLE_PROGRESS_BARS := 1
 fetch:
 	$(PYTHON) -Bu ../dev/memory_fetch.py "$(MODEL)"
 test:
-	cd ../dev && python3 -B -m unittest test_reading_index test_reading_cases
+	cd ../dev && python3 -B -m unittest test_reading_index test_reading_cases test_reading_cli
 pilot run verify:
 	timeout 3100 $(PYTHON) -Bu ../dev/memory_reading.py $@ "$(MODEL)" "$(SRC)" "$(CORPUS)" "$(OUT)"
 audit:
 	python3 -B ../dev/reading_audit.py "$(SRC)" "$(CORPUS)" "$(OUT)"
+HTML ?= $(HOME)/data/research/2027-01-01-continuous/reading.html
+.PHONY: page
+page:
+	python3 -B ../dev/reading_page.py "$(OUT)" "$(HTML)"

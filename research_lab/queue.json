@@ -1,17 +1,17 @@
 [
   {
-    "id": "memory-reading",
+    "id": "memory-note-rank",
     "track": "integration",
-    "title": "Can we pick up an interrupted story without an explicit address?",
-    "hypothesis": "A short fragment may supply enough shared terms to reopen an earlier passage after many other observations.",
-    "test": "Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions.",
-    "prerequisite": "Pass the actual earlier passage through the frozen reader. Require evidence changes and invariance to future writes.",
-    "stop": "Stop if the supplied-source reader fails or alternative names affect routing. Count cue failures separately.",
-    "cost": "One disjoint pilot then one stream with three archive sizes and a replay.",
+    "title": "Can short notes identify the earlier activity from the returning text?",
+    "hypothesis": "Earlier records with matching word pairs may predict the returning fragment even after their common words are displaced.",
+    "test": "Sample postings across time and reserve part of the same budget for term pairs. Let a short note compete to explain the returning text, then test answering from the note alone.",
+    "prerequisite": "Verify indexed ordinals against historical postings. Check note provenance, name swaps and exact return-token scoring.",
+    "stop": "Keep the note writer blind to the return. Count reader, note and search errors separately. Verify time before scaling.",
+    "cost": "One pilot, frozen note generation and a paired reading comparison with replay.",
     "evidence": [
-      "F413",
-      "F603",
-      "F607"
+      "F571",
+      "F583",
+      "F608"
     ]
   },
   {

@@ -1382,3 +1382,7 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can we pick up an interrupted story without an explicit address?
 
 **1 January 2027.** [F607](llm-fundamentals/00607-memory-concrete-queries/README.md) Retrieve an earlier TinyStories passage from the returning fragment alone. Change one earlier name and demand the right evidence and answer in both versions.
+
+## Can short notes identify the earlier activity from the returning text?
+
+**1 January 2027.** [F608](llm-fundamentals/00608-memory-reading/README.md) Sample postings across time and reserve part of the same budget for term pairs. Let a short note compete to explain the returning text, then test answering from the note alone.
