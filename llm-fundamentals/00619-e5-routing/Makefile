@@ -41,6 +41,7 @@ verify:
 analyze:
 	$(PY) analysis.py "$(OUT)" "$(SOURCES)"
 page:
+	$(PY) training_page.py "$(OUT)"
 	$(PY) page.py "$(OUT)"
 transfer:
 	$(PY) -m e5_memory.route_transfer "$(WORK)" "$(OUT)"
