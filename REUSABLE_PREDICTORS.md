@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F618](llm-fundamentals/00618-e5-octets/README.md)
-Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first cut kept every required session but removed a previous best passage in six of eight losses against F617. The original scan was fastest on these histories. [Inspect the comparison](/home/user/data/research/llm-fundamentals/exp_00618/001_octets/index.html).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F619](llm-fundamentals/00619-e5-routing/README.md)
+On LongMemEval, averaging found all evidence on 388/470, learned weighting on 384, a Transformer on 379 and two learned vectors on 363 against 361 for two fixed vectors. No method reached 390. At a fixed 16-window capacity on 8,439 held-out SQuAD questions, the Transformer gained 548 over averaging at its second trained merge and lost 230 at the unseen third. On LongMemEval an unmerged window beat every merged top vector in 64/64 singleton cases for both Transformers. [Suite](/home/user/data/research/llm-fundamentals/exp_00619/001_routing/index.html) · [Training and depth](/home/user/data/research/llm-fundamentals/exp_00619/001_routing/training.html).
 
-**Next** · Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. Proposal only in `./lab queue memory-pairs`. Track new and recovered multi-session wins. [Warming the tree with cached reader K and V](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) remains separate. Keep the closed exam sealed.
+**Next** · Test F618’s exact first selection with F619’s frozen single-vector Transformer at the two trained merges below it. Verify top selections, charge both builds and compare against both original methods. Proposal only in `./lab queue memory-routing`. Test partial groups separately. Width 44 and [warming the tree with cached reader keys and values](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) remain separate proposals. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

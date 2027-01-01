@@ -2,13 +2,14 @@
   {
     "id": "memory-routing",
     "track": "integration",
-    "title": "Can a shared learned summary preserve a search route at an unseen depth?",
-    "hypothesis": "Retrieval supervision can preserve the best passage when child scores disagree.",
-    "test": "Compare F618 with a weighted mean and residual Transformer, plus two slots against their fixed control. Train two merges, test three. Require at least 390 complete LongMemEval hits below 133,692 comparisons and a gain over the matched control.",
-    "prerequisite": "Freeze E5, isolate SQuAD by article, check swapped cues, exact F618 and missing evidence, tail and slot costs and a damaged route.",
-    "stop": "Stop on leakage, failed control, nonfinite loss or the deadline. Reserve time for independent replay.",
-    "cost": "One comparison of four mechanisms and an untrained control, one seed, within four hours.",
+    "title": "Do learned lower levels improve retrieval with the first selection held fixed?",
+    "hypothesis": "The two trained merges may help once a mean selects the first branches and avoids the untrained third correction.",
+    "test": "Test F618’s exact first selection with F619’s frozen single-vector Transformer at the two trained merges below it. Verify top selections, charge both builds and compare against both original methods. Compare article-held-out retrieval and complete LongMemEval evidence, best-window survival, gains and losses. Count partial groups separately. Aim for 390/470 below 133,692 comparisons and a gain on both tasks against averaging.",
+    "prerequisite": "Verify the F619 C checkpoint and F615 cache. Reproduce F618 and F619 C exactly. Compute top means independently from the original windows. Check every top choice, ties, incomplete groups, altered cues and full opening.",
+    "stop": "Stop for input drift, top choice mismatch, lost control parity or a budget violation. Do not mix with width or calibration changes.",
+    "cost": "Proposed frozen comparison on archived vectors. Include construction of both representations and cached lookup time.",
     "evidence": [
+      "F619",
       "F618",
       "F617",
       "F540",
@@ -58,6 +59,7 @@
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F619",
       "F618",
       "F617",
       "F616",

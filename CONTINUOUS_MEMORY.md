@@ -688,6 +688,16 @@ Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. 
 
 **Proposal** · Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. Count both gains and losses. On these histories the bound is 131,185 comparisons. Fixed-depth search still scans all top summaries.
 
+## [F619](llm-fundamentals/00619-e5-routing/README.md) · What transfers when we train summaries for retrieval?
+
+On LongMemEval, averaging found all evidence on 388/470, learned weighting on 384, a Transformer on 379 and two learned vectors on 363 against 361 for two fixed vectors. All fit the work budget. No method met 390. [Suite](/home/user/data/research/llm-fundamentals/exp_00619/001_routing/index.html) · [Training and depth](/home/user/data/research/llm-fundamentals/exp_00619/001_routing/training.html).
+
+**Depth** · Train a shared merge on two levels of [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/), then apply it again. With space for 16 original windows the single-vector Transformer kept the desired passage on 548 more of 8,439 held-out questions at the second merge and 230 fewer at the third. Full search gained 40 with an interval spanning zero.
+
+**Incomplete groups** · Across 64 LongMemEval histories a leftover raw passage outranked every top summary in both Transformers. Only one reached the top 16 on the original vectors. Training always compared full groups within a level. It could change the common score offset without affecting the loss. A and C still had the same 46 successes here. Check absolute scores as well as ranking at each merge.
+
+**Proposal** · Test F618’s exact first selection with F619’s frozen single-vector Transformer at the two trained merges below it. Verify top selections, charge both builds and compare against both original methods. Build the top summaries directly along the mean path from the originals. Test variable archive sizes in a separate comparison. The original top scan still grows linearly.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

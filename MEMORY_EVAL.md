@@ -363,3 +363,42 @@ their `best_` counterparts in `visited.jsonl`. Charge the full top scan
 and all child comparisons. Report timings and snapshot build work
 separately. The [comparison](/home/user/data/research/llm-fundamentals/exp_00618/001_octets/index.html)
 also includes two archived short-window references.
+
+### Compare retrieval-trained summaries
+
+[F619](llm-fundamentals/00619-e5-routing/README.md) uses the F615 short
+windows and three frozen retrieval checkpoints. Run the original
+five-way comparison on the local probes from the repository root.
+
+```bash
+base="$HOME/data/research/llm-fundamentals"
+export E5_CACHE="$base/exp_00615/vectors"
+export ROUTE_MODELS="$base/exp_00619/001_routing"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+tools=llm-fundamentals/dev/e5_memory
+llm-fundamentals/dev/venv/bin/python -B ./memory-eval run bridges --sizes 16,256,4096 \
+  --system "$tools/octets.py" --system "$tools/route_b.py" \
+  --system "$tools/route_c.py" --system "$tools/route_d0.py" --system "$tools/route_d.py"
+```
+
+Keep `training.json` beside `B.pt`, `C.pt` and `D.pt` for hash verification.
+A is F618 at width 32. B weights the children. C corrects their mean.
+D uses two vectors per node and opens half as many nodes as C. Compare D
+with D0, its fixed control, and count every vector scored. The
+[Makefile](llm-fundamentals/00619-e5-routing/Makefile) separates training,
+the article-held-out depth test, and public scoring with CPU replay.
+From the experiment directory, set `OUT` to a fresh directory containing
+just the three checkpoints and `training.json` to run `make score verify analyze boundaries`
+without training. To regenerate both interactive pages, keep the original
+training curves, transfer diagnostics, boundary audit and replay files alongside those
+checkpoints and run `make page`. Check the
+[depth comparison](/home/user/data/research/llm-fundamentals/exp_00619/001_routing/training.html)
+separately from the
+[full suite](/home/user/data/research/llm-fundamentals/exp_00619/001_routing/index.html).
+
+Audit partial groups on the real archive lengths. In F619 an unmerged
+passage beat every vector at the top of both learned Transformer trees
+in 64/64 histories with one remaining window. It reached the top 16 of
+a flat search only once. Check the absolute score scale as well as the
+ordering at each depth. The diagnostic scans in `make boundaries` are
+outside the live budget.

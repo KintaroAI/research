@@ -44,7 +44,12 @@ def assemble(out):
         if (goal["met_open_target"] != passed or goal["control"] != ref or
                 goal["score"] != row["all"] or change["net"] != row["all"]-control["all"]):
             raise ValueError("gate and comparison disagree")
-    return dict(tasks=tasks, targets=summary["targets"], damage=summary["damage"])
+    edges = json.loads((out/"boundaries.json").read_text())
+    detail = edges["singleton"].pop("rows")
+    if len(detail) != edges["one"]["A"]["histories"] or any(
+            edges["all"][a]["complete"] != lm["arms"][a]["all"] for a in ARMS):
+        raise ValueError("boundary audit does not match panel")
+    return dict(tasks=tasks, targets=summary["targets"], damage=summary["damage"], edges=edges)
 
 
 PAGE = """<!doctype html>
@@ -148,6 +153,28 @@ they check whether any passage remains, then whether a highest-scoring passage f
 entire session remains. The last two measures start from A’s successes and track A’s
 best visited passage per required session. Ties count. Labels identify whole sessions.</p>
 
+<h2>What if one passage has no partner?</h2>
+<p id="single"></p>
+<p>Each column shows the median best query similarity among merged vectors at that depth,
+scanning the entire level. The last column counts how often the unmerged passage beat every
+top vector. A higher number here can mean an unrelated passage gets priority.</p>
+<div class="scroll" role="region" aria-label="Scores of merged and unmerged passages" tabindex="0">
+<table><thead><tr><th>Summary</th><th>Merge 1</th><th>Merge 2</th><th>Merge 3</th>
+<th>Unmerged wins</th></tr></thead><tbody id="peaks"></tbody></table></div>
+<p class="note">This check followed the main evaluation. The models trained on complete groups.
+The search ranks passages within each level. An unchanged passage competes against vectors
+that have already gone through the model. D and D0 each use the stronger of two scores.</p>
+<label>Windows left after grouping by eight<select id="tail">
+<option value="one">One</option><option value="one_to_four">One to four</option>
+<option value="other">Zero or five to seven</option><option value="all">All histories</option>
+</select></label>
+<div class="scroll" role="region" aria-label="Coverage by length" tabindex="0">
+<table><thead><tr><th>Summary</th><th>Fewer than 16 windows scored</th><th>Complete retrieval</th>
+<th>Gained</th><th>Lost</th></tr></thead><tbody id="edges"></tbody></table></div>
+<p class="note">Work covers every request. Retrieval counts only questions with evidence.
+Gains and losses compare D to D0 and the others to A. Groups of eight follow similarity order.
+The unmerged passage can come from any time in the history.</p>
+
 <h2>All open tasks</h2>
 <label>Benchmark<select id="task"></select></label>
 <p id="info" class="note" aria-live="polite"></p>
@@ -206,7 +233,7 @@ function update(){
 id('base').onchange=id('subset').onchange=update
 update()
 arms.forEach(m=>id('inspect').add(new Option(names[m],m)))
-id('inspect').value='D'
+id('inspect').value='C'
 function inspect(){
  const m=id('inspect').value, r=lm[m], v=r.vs.A, s=r.survival
  const stages=m.startsWith('D')?['16 groups of 16','8 groups of 8','4 groups of 4']:['32 groups of 8','16 groups of 4','8 pairs']
@@ -222,6 +249,23 @@ function inspect(){
 }
 id('inspect').onchange=inspect
 inspect()
+const stats=data.edges.singleton, total=data.edges.one.A.histories
+id('single').textContent='In '+total+' histories, one passage passed through all three merges unchanged. '+
+ 'Its median similarity was '+stats.median_singleton_score.toFixed(3)+
+ '. Across the original passages its median rank was '+stats.median_flat_rank+
+ ' out of a median of '+fmt(stats.median_size)+'. It reached the top 16 in '+stats.flat_first_16+' of the '+total+' cases.'
+id('peaks').innerHTML=rows(arms,m=>'<tr>'+th(m)+rows(stats.median_best_score[m],v=>
+ '<td>'+v.toFixed(3)+'</td>')+'<td>'+fraction(stats.ahead_of_every_merged_key[m],total)+'</td></tr>')
+function tail(){
+ const group=data.edges[id('tail').value]
+ id('edges').innerHTML=rows(arms,m=>{
+  const r=group[m]
+  return '<tr>'+th(m)+'<td>'+fraction(r.short_leaves,r.histories)+'</td>'+
+    bar(r.complete,r.supported,fraction(r.complete,r.supported))+'<td>'+r.gained+'</td><td>'+r.lost+'</td></tr>'
+ })
+}
+id('tail').onchange=tail
+tail()
 data.tasks.forEach((t,i)=>id('task').add(new Option(t.label,i)))
 function show(){
  const t=data.tasks[+id('task').value], copy='em_all' in t.arms.A

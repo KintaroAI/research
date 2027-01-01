@@ -29,6 +29,12 @@ If asked only to explain existing results, use the reference directly.
   set `E5_CACHE` for both short-window trees and `E5_LONG` for the
   original scan. Check full opening against F617 and separate vector
   comparisons from cached latency and the cost of rebuilding the tree.
+  For [F619 trained summaries](../../../MEMORY_EVAL.md#compare-retrieval-trained-summaries)
+  verify the frozen checkpoint hashes. Compare one vector with A and
+  two vectors with D0. Separate recall at each trained merge, the first
+  unseen merge, and the final ranking. Count both slots in the budget.
+  Check that unmerged passages and learned summaries have comparable
+  scores on histories with partial groups.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

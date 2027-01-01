@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 619 experiments listed. [F00618](00618-e5-octets/README.md) · [Run the suite](../MEMORY_EVAL.md). Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692.
+**State (2027-01-01)** · 620 experiments listed. [F00619](00619-e5-routing/README.md) · [Run the suite](../MEMORY_EVAL.md). On LongMemEval, averaging found all evidence on 388/470, learned weighting on 384, a Transformer on 379 and two learned vectors on 363 against 361 for two fixed vectors.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -793,7 +793,7 @@ pip install torch numpy
 | [00616-e5-direct](./00616-e5-direct/) | Verified | Direct E5 summaries of four windows kept 368/382 chronological and 377/392 similarity pair successes on LongMemEval with 42.3% fewer comparisons. The similarity result was 390/470 with 150,112 comparisons. The original 480-token scan got 392 with 133,692. The top scan is still linear. |
 | [00617-e5-parents](./00617-e5-parents/) | Verified | With similarity grouping, LongMemEval complete retrieval was 391/470 for the normalized mean, 390 for direct E5 and 388 for the learned parent. No reliable gain from the Transformer. In time order both child-only methods scored 378 against 381 direct. One merge and one training seed were tested. |
 | [00618-e5-octets](./00618-e5-octets/) | Verified | Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The fourth level missed the target by two. All eight losses against three levels needed several sessions. Median cached lookup took .444 ms against .246 for the original scan. |
-| [00619-e5-routing](./00619-e5-routing/) | In progress | Can a learned recursive summary preserve retrieval one merge beyond training? |
+| [00619-e5-routing](./00619-e5-routing/) | Verified | Seed 619, 4,096 updates per learned merger. On LongMemEval, averaging found all evidence on 388/470, learned weighting on 384, a Transformer on 379 and two learned vectors on 363 against 361 for two fixed vectors. At a fixed 16-window capacity on 8,439 held-out SQuAD questions, the Transformer gained 548 over averaging at its second trained merge and lost 230 at the unseen third. On LongMemEval an unmerged window beat every merged top vector in 64/64 singleton cases for both Transformers. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
