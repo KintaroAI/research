@@ -2,12 +2,12 @@
   {
     "id": "memory-routing",
     "track": "integration",
-    "title": "Do learned lower levels improve retrieval with the first selection held fixed?",
+    "title": "Can hybrid selection, moment alignment or mixed-depth competition improve retrieval?",
     "hypothesis": "The two trained merges may help once a mean selects the first branches and avoids the untrained third correction.",
-    "test": "Test F618’s exact first selection with F619’s frozen single-vector Transformer at the two trained merges below it. Verify top selections, charge both builds and compare against both original methods. Compare article-held-out retrieval and complete LongMemEval evidence, best-window survival, gains and losses. Count partial groups separately. Aim for 390/470 below 133,692 comparisons and a gain on both tasks against averaging.",
+    "test": "Compare each separately to F619 A and C with identical inputs, budgets and controls. Aim for 390/470 below 133,692 comparisons and a held-out gain over A. Replay every route and check F620 geometry.",
     "prerequisite": "Verify the F619 C checkpoint and F615 cache. Reproduce F618 and F619 C exactly. Compute top means independently from the original windows. Check every top choice, ties, incomplete groups, altered cues and full opening. Track winner agreement on complete nodes and singleton margins separately as in F620.",
-    "stop": "Stop for input drift, top choice mismatch, lost control parity or a budget violation. Do not mix with width or calibration changes.",
-    "cost": "Proposed frozen comparison on archived vectors. Include construction of both representations and cached lookup time.",
+    "stop": "Stop on failed controls, nonfinite loss or time limit. Keep each change separate.",
+    "cost": "One matched study with a frozen hybrid and two independent 4,096-step fits on the 3090.",
     "evidence": [
       "F620",
       "F619",

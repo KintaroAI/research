@@ -1,0 +1,213 @@
+{
+  "id": "memory-routing",
+  "plan": "llm-fundamentals/tasks/00609-e5-repair.md",
+  "plan_sha256": "10a9e40538b506365e2997122e8fffec486151f842381db10e48f738ada622e0",
+  "claim": "Can hybrid selection, moment alignment or mixed-depth fitting improve F619 retrieval within the F618 budget?",
+  "setup": "Frozen E5-base-v2 f52bf8ec8c7124536f0efb74aca902b2995e5bcd, F615 windows, F619 checkpoint C and SQuAD training split, seed 619, Group 610, F611 top four and F620 singleton checks.",
+  "input": [
+    {
+      "metric": "top-one fraction",
+      "group": "train",
+      "op": ">=",
+      "limit": 0.05,
+      "min_count": 256,
+      "reason": "Frozen leaf retrieval must work."
+    },
+    {
+      "metric": "top-one fraction",
+      "group": "dev",
+      "op": ">=",
+      "limit": 0.05,
+      "min_count": 256,
+      "reason": "Frozen leaf retrieval must work."
+    },
+    {
+      "metric": "top-one fraction",
+      "group": "test",
+      "op": ">=",
+      "limit": 0.05,
+      "min_count": 256,
+      "reason": "Frozen leaf retrieval must work."
+    },
+    {
+      "metric": "pinned",
+      "group": "F619 schedule",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Ensure the reference is comparable."
+    },
+    {
+      "metric": "pinned",
+      "group": "initial loss",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Ensure the reference is comparable."
+    },
+    {
+      "metric": "pinned",
+      "group": "F619 checkpoint",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Ensure the reference is comparable."
+    },
+    {
+      "metric": "pinned",
+      "group": "F615 vectors",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Ensure the reference is comparable."
+    }
+  ],
+  "control": [
+    {
+      "metric": "gain over rotated",
+      "group": "train",
+      "op": ">=",
+      "limit": 0.04,
+      "min_count": 256,
+      "reason": "Identify damaged queries."
+    },
+    {
+      "metric": "gain over rotated",
+      "group": "dev",
+      "op": ">=",
+      "limit": 0.04,
+      "min_count": 256,
+      "reason": "Identify damaged queries."
+    },
+    {
+      "metric": "gain over rotated",
+      "group": "test",
+      "op": ">=",
+      "limit": 0.04,
+      "min_count": 256,
+      "reason": "Identify damaged queries."
+    },
+    {
+      "metric": "objective",
+      "group": "coverage",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Check query targets, partition and distribution behavior."
+    },
+    {
+      "metric": "objective",
+      "group": "labels",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Check query targets, partition and distribution behavior."
+    },
+    {
+      "metric": "objective",
+      "group": "damaged",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Check query targets, partition and distribution behavior."
+    },
+    {
+      "metric": "objective",
+      "group": "moments",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Check query targets, partition and distribution behavior."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "finite gradients",
+      "group": "L",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Pass information through both merges."
+    },
+    {
+      "metric": "finite gradients",
+      "group": "M",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Pass information through both merges."
+    },
+    {
+      "metric": "partial and tied",
+      "group": "A",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 27,
+      "reason": "Reproduce tie choices and charge all active vectors."
+    },
+    {
+      "metric": "full opening",
+      "group": "A",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Recover flat results at the real cutoff."
+    },
+    {
+      "metric": "reference",
+      "group": "A",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Check A and C exactly and both parts of H."
+    },
+    {
+      "metric": "partial and tied",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 27,
+      "reason": "Reproduce tie choices and charge all active vectors."
+    },
+    {
+      "metric": "full opening",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Recover flat results at the real cutoff."
+    },
+    {
+      "metric": "reference",
+      "group": "C",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Check A and C exactly and both parts of H."
+    },
+    {
+      "metric": "partial and tied",
+      "group": "H",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 27,
+      "reason": "Reproduce tie choices and charge all active vectors."
+    },
+    {
+      "metric": "full opening",
+      "group": "H",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Recover flat results at the real cutoff."
+    },
+    {
+      "metric": "reference",
+      "group": "H",
+      "op": ">=",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Check A and C exactly and both parts of H."
+    }
+  ]
+}
