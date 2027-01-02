@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F666](llm-fundamentals/00666-e5-absent/README.md)
 Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. Just two of 512 complete sets passed both tests for all 16 cues with StrictRole. Rule4 passed 417.
 
-**Next** · Keep the known-role prompt unchanged and add only the predicted color check. Compare a rotated color and a reversed role. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
+**Running** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md), lab colorcheck667. Keep the known-role prompt unchanged and add only the predicted color check. Compare a rotated color and a reversed role. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

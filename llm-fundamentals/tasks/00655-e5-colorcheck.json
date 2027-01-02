@@ -1,0 +1,53 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00655-e5-colorcheck.md",
+  "plan_sha256": "89425089b61e00d7b754ca30ed7a7eaa7180dda1c45dd5cc323057d687625146",
+  "claim": "Does matching one predicted color token retain 90 percent grounded positives while rejecting 90 percent of absent transfers?",
+  "setup": "Keep the original F666 candidates and add a single comparison with the fourth predicted token.",
+  "input": [
+    {
+      "metric": "color",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Single-token color in each source and known cue color vocabulary"
+    },
+    {
+      "metric": "color",
+      "group": "colors",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Single-token color in each source and known cue color vocabulary"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "StrictRole",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16384,
+      "reason": "Reproduce candidate names and F666 reference choices"
+    },
+    {
+      "metric": "replay",
+      "group": "Rule4",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16384,
+      "reason": "Reproduce candidate names and F666 reference choices"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "fixture",
+      "group": "cases",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Synthetic tie, fallback, color and ordering checks"
+    }
+  ]
+}

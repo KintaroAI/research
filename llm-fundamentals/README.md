@@ -841,6 +841,7 @@ pip install torch numpy
 | [00664-e5-partners](./00664-e5-partners/) | Verified | Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel. |
 | [00665-e5-confirm](./00665-e5-confirm/) | Verified | Checking the known participant in four E5 results raised grounded answers from 4,288 to 7,994 of 8,192 and complete combinations from 1 to 409 of 512. Wrong-role confirmation solved zero. A hand-written role and color key within four solved 429. Every archive had an answer. |
 | [00666-e5-absent](./00666-e5-absent/) | Verified | Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. |
+| [00667-e5-colorcheck](./00667-e5-colorcheck/) | Running | Does matching one predicted color token retain 90 percent grounded positives while rejecting 90 percent of absent transfers? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
