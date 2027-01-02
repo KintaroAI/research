@@ -15,3 +15,8 @@ all: check fit audit
 check fit audit:
 	$(PY) -m event_memory.duo $@ "$(PRIOR)" "$(INPUT)" "$(E5)" "$(OUT)" "$(SPEC)"
 	$(if $(filter audit,$@),$(PY) -m event_memory.duo_audit "$(PRIOR)" "$(OUT)")
+PAGE ?= $(BASE)/2027-01-02-events/pairs.html
+.PHONY: gallery
+gallery:
+	mkdir -p "$(dir $(PAGE))"
+	$(PY) -m event_memory.duo_page "$(OUT)" "$(INPUT)/exp_00257/001_corpus/pieces.json" "$(PAGE)"
