@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F657](llm-fundamentals/00657-e5-stages/README.md)
 Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. Keep the mean reference at 388. Replaying all eight score combinations locates the improvement without exchanging hidden states between models.
 
-**Next** · Test four-bit graph keys separately during insertion and retrieval. Verify complete restoration and measure retained old hits. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-codes`. Next test which evidence a second search should replace. Keep the closed exam sealed.
+**Running** · [F658](llm-fundamentals/00658-e5-quant/README.md), lab quant658. Test four-bit graph keys separately during insertion and retrieval. Verify complete restoration and measure retained old hits. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-codes`. Next test which evidence a second search should replace. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

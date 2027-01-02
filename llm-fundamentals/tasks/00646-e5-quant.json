@@ -1,0 +1,181 @@
+{
+  "id": "memory-codes",
+  "plan": "llm-fundamentals/tasks/00646-e5-quant.md",
+  "plan_sha256": "9f95e74bf322aad48fdd9797c396f52434338b06b069cf78a0493864b62eeb99",
+  "claim": "Can four-bit graph construction and lookup keep at least 90 percent of raw exact hits while shrinking the stored graph below a quarter and scoring less than a scan?",
+  "setup": "Hold graph degree and arrival order fixed. Cross quantized and raw keys for construction and traversal. Verify a standalone packed graph.",
+  "input": [
+    {
+      "metric": "codec",
+      "group": "previous",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "F634 small-pool choices and full nibble and scale round trip"
+    },
+    {
+      "metric": "codec",
+      "group": "stored",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "F634 small-pool choices and full nibble and scale round trip"
+    },
+    {
+      "metric": "codec",
+      "group": "bytes",
+      "op": "==",
+      "limit": 1,
+      "min_count": 50855936,
+      "reason": "F634 small-pool choices and full nibble and scale round trip"
+    }
+  ],
+  "control": [
+    {
+      "metric": "control",
+      "group": "initial",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Raw and displaced early cues, exact F652 original graph and complete event trace"
+    },
+    {
+      "metric": "control",
+      "group": "endpoint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Raw and displaced early cues, exact F652 original graph and complete event trace"
+    },
+    {
+      "metric": "control",
+      "group": "calls",
+      "op": "==",
+      "limit": 1,
+      "min_count": 943340,
+      "reason": "Raw and displaced early cues, exact F652 original graph and complete event trace"
+    },
+    {
+      "metric": "flat",
+      "group": "reference",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Recompute all original exact rankings including ties at the boundary"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "crossed",
+      "group": "cells",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Switch scoring bank, preserve topology, reject a wrong source and keep the original writer intact"
+    },
+    {
+      "metric": "probe",
+      "group": "insertions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "continued",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 72,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "reachable",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "evicted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "policy",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "policies",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "chain",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "cut",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "duplicate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "bridge",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    }
+  ]
+}

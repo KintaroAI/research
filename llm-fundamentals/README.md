@@ -832,6 +832,7 @@ pip install torch numpy
 | [00655-e5-walk](./00655-e5-walk/) | Verified | Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. |
 | [00656-e5-mixed](./00656-e5-mixed/) | Verified | On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. |
 | [00657-e5-stages](./00657-e5-stages/) | Verified | Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. |
+| [00658-e5-quant](./00658-e5-quant/) | Running | Can four-bit graph construction and lookup keep at least 90 percent of raw exact hits while shrinking the stored graph below a quarter and scoring less than a scan? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
