@@ -1,0 +1,85 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00664-event-duo.md",
+  "plan_sha256": "441f06a4ab5374f328fba18abfb6e43da2b38c27ce6f17d0ea033b7d4dc74f89",
+  "claim": "Does sharing summaries help a local reader see a whole handoff, and what stops duplicate copies from occupying both slots in a recursive summary?",
+  "setup": "Freeze F674 as packaged by F675. Derive two transfers from the 10,240 original fourth-block cases. For a chain A gives the item to B, then B gives it to C, choose C as the next name after A in the existing ring. Use the same item and advance the second template by three modulo eight. Check the old F674 independent dual control before proceeding. No gradients, added search cues or target positions.",
+  "input": [
+    {
+      "metric": "chain",
+      "group": "verified",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Check the connected transfers and reversed order by the independent parser"
+    },
+    {
+      "metric": "stress",
+      "group": "forms",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1280,
+      "reason": "Verify repeated evidence and all eight templates"
+    }
+  ],
+  "control": [
+    {
+      "metric": "old",
+      "group": "both",
+      "op": "==",
+      "limit": 10224,
+      "min_count": 10240,
+      "reason": "Recreate the flat F674 independent two-record count"
+    },
+    {
+      "metric": "fixture",
+      "group": "both",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Known handoff survives an overlapping read at every placement"
+    },
+    {
+      "metric": "fixture",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6,
+      "reason": "Erasing one transfer breaks recovery"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "coverage",
+      "group": "disjoint",
+      "op": "==",
+      "limit": 4,
+      "min_count": 6,
+      "reason": "Four resident pairs"
+    },
+    {
+      "metric": "coverage",
+      "group": "matched",
+      "op": "==",
+      "limit": 5,
+      "min_count": 6,
+      "reason": "Five resident pairs"
+    },
+    {
+      "metric": "coverage",
+      "group": "overlap",
+      "op": "==",
+      "limit": 6,
+      "min_count": 6,
+      "reason": "Six resident pairs"
+    },
+    {
+      "metric": "recursive",
+      "group": "keys",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Separate aliasing a leaf from observing the same event again"
+    }
+  ]
+}

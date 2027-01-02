@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F676](llm-fundamentals/00676-event-duo/README.md) · Does sharing summaries help a local reader see a whole handoff, and what stops duplicate copies from occupying both slots in a recursive summary? See [campaign](EVENT_SUMMARIES.md), `./lab status events676` and [plan](llm-fundamentals/tasks/00664-event-duo.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F675](llm-fundamentals/00675-event-windows/README.md)
 Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences.
 
