@@ -852,6 +852,7 @@ pip install torch numpy
 | [00675-event-windows](./00675-event-windows/) | Verified | Frozen F674 with seven window schedules and two parent strides. Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences. |
 | [00676-event-duo](./00676-event-duo/) | Verified | Two orders, six placements, then two slots at every level. Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap. |
 | [00677-event-spacing](./00677-event-spacing/) | Verified | Five lengths, three gaps, five window schedules. At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. |
+| [00678-s4-probe](./00678-s4-probe/) | Running | Can a fixed reader recover a transfer from the original S2 and detect a switched middle before testing S4? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

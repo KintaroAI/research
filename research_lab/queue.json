@@ -28,6 +28,22 @@
     ]
   },
   {
+    "id": "memory-expansion",
+    "track": "exploration",
+    "title": "Can S4 recover three useful overlapping children before they reconstruct the passage?",
+    "hypothesis": "Explicit ordered child targets preserve computations that a correct final passage can conceal. S1 and S3 alone already cover the text.",
+    "test": "Expand S4 alone into the summaries for ABCD, CDEF and EFGH. Test the middle summary on a relation across D and E. Decode the three predicted children and reconcile shared positions once. Add overlap consistency and then masked recovery separately.",
+    "prerequisite": "Check the frozen reader on original children, a changed middle relation and swapped messages. Exclude cached children, original tokens and any clean parent after masking.",
+    "stop": "Stop if the original reader misses the distinction or a swapped middle child is undetectable. Use the five-point preservation margin from F371 for the restored reader. Report passage accuracy independently.",
+    "cost": "One open pilot with fixed child targets before extending to deeper trees.",
+    "evidence": [
+      "F263",
+      "F335",
+      "F371",
+      "F676"
+    ]
+  },
+  {
     "id": "memory-lexical",
     "track": "main",
     "title": "Can a bounded shortlist and a learned cue check reject near matches in natural records?",

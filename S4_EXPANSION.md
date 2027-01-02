@@ -1,0 +1,23 @@
+# Recovering overlapping summaries from one parent
+
+**Scoped investigation · 2 January 2027** · [S4 design](RECURSIVE_SUMMARIES.md#s4-expansion) · [Separate event work](EVENT_SUMMARIES.md)
+
+Can a parent return a usable middle summary even when the two outer ones suffice to spell the passage? Use the open controls only. Leave the closed exam sealed. The authorized window ends at 19:35 UTC on 2 January.
+
+Each letter below represents **two** F257 subword IDs. Each message contains two 256-dimensional FP16 vectors. A parent is 1,024 bytes versus 3,072 bytes for three such children and 32 bytes for the 16 original uint16 IDs. Reducing the number of messages here costs more bytes than storing raw text.
+
+    ABCD    CDEF    EFGH
+      S1      S2      S3
+          ↓ write
+             S4
+          ↓ expand
+      Ŝ1      Ŝ2      Ŝ3
+    ABCD    CDEF    EFGH
+          ↓ combine
+          ABCDEFGH
+
+1. Learn to reconstruct each ordered child with the original leaf encoder and its text decoder frozen. Only the serialized parent and fixed layout may cross the boundary. Check a separate reader of the middle summary on its own.
+2. Encourage agreement at shared positions. Check agreement on wrong answers too. Average probabilities once per shared position at the end.
+3. Omit a child before forming the parent. A missing middle has full coverage. At an outer edge four subword IDs are unobserved. Keep guesses on those positions separate.
+
+Use the original leaf, swapped roles, joining the inner halves, native binary folding of the endpoints and decoding then writing the middle again as controls. Separate representation quality from text recovery and retrieval. Success in this example does not set requirements for other kinds of summaries.

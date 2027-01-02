@@ -1,0 +1,77 @@
+{
+  "id": "memory-expansion",
+  "plan": "llm-fundamentals/tasks/00666-s4-probe.md",
+  "plan_sha256": "7beaf822b1a0b19bc21ac04c4b537c550c5ef5f06950b2c633dbb320ac242fcf",
+  "claim": "Can a fixed reader recover a transfer from the original S2 and detect a switched middle before testing S4?",
+  "setup": "Use F321 Random and the F257 tokenizer on the RTX 3090. Freeze the writer and reader. S1, S2 and S3 span IDs 0\u20137, 4\u201311 and 8\u201315. Serialize each pair of vectors as 1,024 bytes. Only the role probe learns.",
+  "input": [
+    {
+      "metric": "verified",
+      "group": "assets",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Pin tokenizer, vocabulary and codec"
+    },
+    {
+      "metric": "separate",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 496,
+      "reason": "No name pair leakage"
+    },
+    {
+      "metric": "token",
+      "group": "S1",
+      "op": ">=",
+      "limit": 0.98,
+      "min_count": 12288,
+      "reason": "Frozen reader must recover original IDs"
+    },
+    {
+      "metric": "token",
+      "group": "S2",
+      "op": ">=",
+      "limit": 0.98,
+      "min_count": 12288,
+      "reason": "Frozen reader must recover original IDs"
+    },
+    {
+      "metric": "token",
+      "group": "S3",
+      "op": ">=",
+      "limit": 0.98,
+      "min_count": 12288,
+      "reason": "Frozen reader must recover original IDs"
+    }
+  ],
+  "control": [
+    {
+      "metric": "exact",
+      "group": "known",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12288,
+      "reason": "Lossless transfer messages"
+    },
+    {
+      "metric": "exact",
+      "group": "reversed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 12288,
+      "reason": "Reversing the two people must fail"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "correct",
+      "group": "fixture",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Check exact, swapped, wrong object and wrong name"
+    }
+  ]
+}

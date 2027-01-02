@@ -12,6 +12,12 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+<!-- S4 begin -->
+
+**Scoped S4 test in progress** · [F678](llm-fundamentals/00678-s4-probe/README.md) · Can a fixed reader recover a transfer from the original S2 and detect a switched middle before testing S4? See [campaign](S4_EXPANSION.md), `./lab status s4678` and [plan](llm-fundamentals/tasks/00666-s4-probe.md). Check admission, logs and existing outputs before resuming. Keep the event work below separate.
+
+<!-- S4 end -->
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F677](llm-fundamentals/00677-event-spacing/README.md)
 At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length.
 
