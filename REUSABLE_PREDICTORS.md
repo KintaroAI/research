@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F622](llm-fundamentals/00622-e5-middle/README.md)
-Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. Mean pair scores recovered six of seven targeted misses but kept only two of the hybrid’s five gains. Both conversation intervals include zero. On held-out SQuAD, middle-only scoring got 7,821/8,439 against 7,703 for averaging and 7,888 for the hybrid. [Inspect individual cases](/home/user/data/research/llm-fundamentals/exp_00622/001_middle/index.html).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F623](llm-fundamentals/00623-e5-budget/README.md)
+Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. It retained 374 of the long scan’s 392 successes. [Inspect the requests](/home/user/data/research/llm-fundamentals/exp_00623/001_budget/index.html).
 
-**Running** · [Six-hour campaign](MEMORY_SIX_HOURS.md) begins with [F623](llm-fundamentals/00623-e5-budget/README.md), lab width623. With averaging, compare widening the first selection from 32 to 40 groups against widening the last selection from eight to 16 pairs. Both add up to 16 comparisons per request. Proposed in `./lab queue memory-routing`. Check which sessions survive each cut, returned evidence and actual work. Width 44 and [reader caching](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) remain separate proposals. Keep the closed exam sealed.
+**Next** · Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-growth`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

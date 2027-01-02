@@ -1,14 +1,32 @@
 [
   {
+    "id": "memory-growth",
+    "track": "main",
+    "title": "Can immutable summaries support logarithmic insertion and search?",
+    "hypothesis": "Pair an old root with a similar root in a bounded buffer to preserve more exact successes than chronological merges at equal search work.",
+    "test": "Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search. Keep original evidence available. Measure retained flat successes, displaced cases, work at each depth, peak and average update costs and storage.",
+    "prerequisite": "Verify the frozen SQuAD and E5 caches. Require real target coverage, gold and damaged readouts, unchanged closed nodes, exact full opening, causal prefix and independent work checks. Keep the closed exam sealed.",
+    "stop": "Stop for changed roots, unrestricted prefix ranking, uncharged archive scans or broken controls. Require at least 100 distinct successful reference targets for an endpoint retention claim.",
+    "cost": "One CPU experiment on cached E5 vectors. No training.",
+    "evidence": [
+      "F623",
+      "F619",
+      "F615",
+      "F613",
+      "F597"
+    ]
+  },
+  {
     "id": "memory-routing",
     "track": "integration",
-    "title": "Does the same extra search budget help more at the first or last selection?",
-    "hypothesis": "Keeping more original windows through the last pair choice may preserve complete sessions better than widening the initial search.",
-    "test": "With averaging, compare widening the first selection from 32 to 40 groups against widening the last selection from eight to 16 pairs. Both add up to 16 comparisons per request. Compare both separately to 32/16/8 at four final sessions. Each ceiling is 127,185 comparisons. Seek 390/470 below 133,692. Track F618’s early lost best passages, A’s 46 losses at the pair decision, displaced successes and cached timing.",
-    "prerequisite": "Replay F622 A on all requests, verify the F615 vectors and F444 order. Require exact earlier selections for the pair-only change. Check charged work, full opening, partial groups, ties and rotated cues. Keep the closed exam sealed.",
-    "stop": "Stop for failed controls, altered inputs or changes to final scoring. Keep the 44-group proposal separate. Confirm gains on fresh histories before adoption.",
+    "title": "Does wider terminal selection transfer to fresh histories?",
+    "hypothesis": "The extra leaf comparisons can recover required evidence even though other records threaten previous successes.",
+    "test": "Compare 32/16/8, 40/16/8 and 32/16/16 on independent histories at four records. Count restored candidate sets versus final returns. Check previously correct cases displaced at the last step.",
+    "prerequisite": "Replay F623 and qualify the holdout, its denominators and history cutoffs. Verify all ties, work counters and damaged cues.",
+    "stop": "Stop on source overlap or failed controls. Require a positive paired interval before recommending wider terminal selection.",
     "cost": "One proposed CPU comparison of two changes against the mean tree, with frozen vectors. No training.",
     "evidence": [
+      "F623",
       "F622",
       "F621",
       "F620",

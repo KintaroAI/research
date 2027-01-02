@@ -44,6 +44,9 @@ If asked only to explain existing results, use the reference directly.
   For [F622](../../../MEMORY_EVAL.md#isolate-the-final-pair-selection), keep learned
   pairs inside the quartet computation. Test a change in selection by
   verifying the identities of surviving windows at all earlier cuts.
+  For [F623](../../../MEMORY_EVAL.md#spend-the-same-search-budget-at-different-depths)
+  check actual reads and recovery within the final four separately from
+  recovered candidates. Compare specific flat successes at both window sizes.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

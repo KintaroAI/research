@@ -2442,3 +2442,7 @@ retrieval failures from limits of the reader.
 ## Keep mean scores as the conversation reference after the pair test
 
 **1 January 2027** · [F622](llm-fundamentals/00622-e5-middle/README.md) Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. Mean pair scores recovered six of seven targeted misses but kept only two of the hybrid’s five gains. Both conversation intervals include zero. On held-out SQuAD, middle-only scoring got 7,821/8,439 against 7,703 for averaging and 7,888 for the hybrid. The hybrid's first two choices were identical to the new method on every request. Keep learned scoring available for article experiments. Require a complete evidence gain at matched cost and confirmation on fresh histories before changing the conversation default. With averaging, compare widening the first selection from 32 to 40 groups against widening the last selection from eight to 16 pairs. Both add up to 16 comparisons per request.
+
+## Advance wider last-stage search to confirmation
+
+**1 January 2027** · [F623](llm-fundamentals/00623-e5-budget/README.md) Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. The wider search met the numeric target. Retain A as the reference until the new result holds on fresh histories. The linear top scan still blocks use in a growing archive.

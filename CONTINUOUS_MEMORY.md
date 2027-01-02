@@ -718,7 +718,13 @@ Learned scores only in the middle recovered 387/470 LongMemEval questions agains
 
 H and P both use learned pairs to build quartet vectors. P uses separate mean vectors when choosing pairs. The gain against H on conversations remained uncertain, while H had a clear advantage on articles. Keep the full original evidence available.
 
-**Proposal** · With averaging, compare widening the first selection from 32 to 40 groups against widening the last selection from eight to 16 pairs. Both add up to 16 comparisons per request. Both ceilings are 127,185 on the 500 open requests. Track newly lost successes and changes in ranking as well as the earlier misses.
+**Follow-up** · [F623](llm-fundamentals/00623-e5-budget/README.md) tests both search widths.
+
+## [F623](llm-fundamentals/00623-e5-budget/README.md) · Where to spend the next comparisons
+
+Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. It retained 374 of the long scan’s 392 successes. [Inspect the requests](/home/user/data/research/llm-fundamentals/exp_00623/001_budget/index.html).
+
+Late restored all sources to the candidate pool for 27 of 46 previous pair misses. Eight reached the final four. Seven formerly correct cases were displaced at ranking. Both new widths retain a linear top scan. Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search.
 
 ## Warming up the tree during reasoning
 

@@ -53,7 +53,7 @@ def request(item):
     check(a["paths"][:2] == late["paths"][:2] and a["counts"][:3] == late["counts"][:3],
           "late opening changed earlier selections")
     row["early"] = (bool(support) and not a["win"] and set(support) <= set(three)
-                    and 2*len(support) > sum(a["paths"][0]))
+                    and any(flag != 2 for flag in a["paths"][0]))
     row["late"] = bool(support) and all(a["paths"][1]) and not all(a["paths"][2])
     return row
 
@@ -169,7 +169,7 @@ nav{display:flex;gap:.45rem;font-size:.91rem;font-weight:620}
 .chips span,.chips mark{padding:.08rem .43rem;border-radius:.28rem;font-size:.87rem;font-weight:660;background:#eef1f3}
 .chips .missing{background:#f9dfd6;color:#883316;text-decoration:line-through}
 .chips .other{background:#fff0cf;color:#684706}
-.chips mark{background:#c6ebdb;color:#084d3f}
+.chips mark{background:#c6ebdb;color:#084d3f;box-shadow:inset 0 0 0 1px #448769}
 .rank{margin:.72rem 0 .42rem;font-size:.89rem}
 footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #d4deda}
 @media(max-width:870px){
@@ -190,7 +190,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid #d4deda}
 <div class="tag">F623 &nbsp; / &nbsp; Associative memory</div>
 <h1>Where should 16 extra comparisons go?</h1>
 <p>Opening more groups <b>early</b> lets more passages compete for a place in the search.
-Opening more pairs <b>late</b> lets the search score more original passages before returning four sessions.
+Opening more pairs <b>late</b> lets the search score more original passages before returning up to four sessions.
 Both choices raise the maximum work by the same amount.</p>
 <div id="overview" class="grid"></div>
 <p id="goal"></p>
@@ -209,6 +209,9 @@ then groups of four, then pairs. The best passage it visits in each session dete
 <div id="stages" class="panel"></div>
 <p class="note">F617 scored all groups of four before narrowing the search. We track its best visited passage
 for each required session, including ties. A different passage can still bring the session into the final four.</p>
+<p>Of the eight F617 successes that A missed, six lost a best passage at the first cut.
+On 46 questions, A still had every required session after choosing groups of four
+but lost a session when selecting pairs. Choose either group to inspect its results.</p>
 <div id="groups"></div>
 <div class="controls">
 <label>Inspect a group<select id="kind"></select></label>
@@ -306,7 +309,7 @@ function tasks(){
 
 const early=supported.filter(r=>r.early),late=supported.filter(r=>r.late)
 const filters=[
- ['Previous early losses',early,'Early kept every previous best passage at the first cut on '+
+ ['Previous early losses',early,'Early kept a best passage for every required session at the first cut on '+
   sum(early,r=>r.Early.paths[0].every(k=>k===2))+' of '+early.length+' and returned all evidence on '+sum(early,r=>r.Early.win)+'.'],
  ['Sessions lost at the pair cut',late,'Late kept every session through pair selection on '+
   sum(late,r=>r.Late.paths[2].every(Boolean))+' of '+late.length+' and returned all evidence on '+sum(late,r=>r.Late.win)+'.'],
@@ -337,8 +340,8 @@ function filter(){
  $('question').replaceChildren()
  rows.forEach((r,i)=>$('question').add(new Option((i+1)+' · '+r.case,i)))
  Array.from($('groups').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(k===i)))
- $('subset').textContent=rows.length+' requests in this group. '+(rows[0].support.length?
-    'Complete returns by method were '+arms.map(a=>a+' '+sum(rows,r=>r[a].win)).join(', ')+'.':
+ $('subset').textContent=rows.length+(rows.length===1?' request':' requests')+' in this group. '+(rows[0].support.length?
+    arms.map(a=>a+' found all evidence on '+sum(rows,r=>r[a].win)).join(' · ')+'.':
     'Only work and empty returns count here.')
  show(0)
 }

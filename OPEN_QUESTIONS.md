@@ -1415,9 +1415,10 @@ local and copy predictors. Charge both calls and score intact text.
 
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
-## Where does the same search budget help most?
+<!-- open memory -->
+## Can sealed summaries keep the right passage reachable as memory grows?
 
-**1 January 2027** · [F622](llm-fundamentals/00622-e5-middle/README.md) Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. Mean pair scores recovered six of seven targeted misses but kept only two of the hybrid’s five gains. Both conversation intervals include zero. With averaging, compare widening the first selection from 32 to 40 groups against widening the last selection from eight to 16 pairs. Both add up to 16 comparisons per request. Keep the same final four records. The maximum is 127,185 comparisons on these histories. How many strongest windows from F618 survive a wider first choice? How many of the 46 questions that lost a session at A’s pair decision can a wider last choice recover? Include previously correct returns that stronger distractors displace.
+**1 January 2027** · [F623](llm-fundamentals/00623-e5-budget/README.md) Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search. Separate search cost, update cost and final selection accuracy. Recheck the wider last cut on fresh histories before adopting.
 
 ## Can one objective serve both single passages and sets of sessions?
 

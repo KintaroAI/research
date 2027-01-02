@@ -26,5 +26,6 @@ open: verify
 	$(PY) -m e5_memory.budget "$(SOURCES)" "$(OUT)"
 audit:
 	$(PY) -m e5_memory.budget_audit "$(OUT)"
+	$(PY) overlap.py "$(BASE)" "$(OUT)"
 page:
 	$(PY) page.py "$(OUT)"

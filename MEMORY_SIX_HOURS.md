@@ -21,3 +21,5 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 Prioritize 1–5. Pursue later steps in the remaining time as their controls
 allow. Document each admission, source revision, result and limitation in the
 linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the current step.
+
+**[F623](llm-fundamentals/00623-e5-budget/README.md)** · Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero.

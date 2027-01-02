@@ -466,3 +466,15 @@ quartet identities and earlier work against H, plus pair vectors
 against A. Trace former gains and losses separately from outcomes
 that changed where both controls agreed. A session still in the
 candidate set may already have lost its strongest passage.
+
+### Spend the same search budget at different depths
+
+[F623](llm-fundamentals/00623-e5-budget/README.md) replays the F622
+mean tree with one changed width. From the root run
+`make -C llm-fundamentals/00623-e5-budget all OUT="$(mktemp -d)"`
+with the archived F615 cache and the F615, F618 and F622 controls.
+Compare work on all requests, including unsupported ones. In
+`audit.json` separate survival of a session, its best three-level
+window and its global maximum. Use `overlap.json` to compare the
+specific flat successes retained by each tree. Check the counts per
+dataset before claiming matched work. Small trees can spend less.
