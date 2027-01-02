@@ -1,0 +1,168 @@
+# Learning similar summaries for similar passages
+
+**Literature review and proposal · 2 January 2027** · [The memory tree](LEARNED_SUMMARIES.md) · [Previous experiments](MEMORY_SIX_HOURS.md)
+
+Write a passage once, before knowing the question. Keep one or a few
+continuous vectors and pointers to the two children. Repeat the same
+merge on those vectors. Can the system recognize an event across
+different descriptions and still find a single occurrence deep in a tree?
+
+## What should count as similar?
+
+Here is a real failure from [F260](llm-fundamentals/00260-subword-events/README.md).
+The query was **Then Ben handed the pen to Sue.**
+
+| Candidate | What changed | Measured cosine |
+|---|---|---:|
+| Then Sue got the pen from Ben. | Wording | 0.5815 |
+| Then Ben got the pen from Sue. | Who got the pen | **0.7030** |
+
+The decoder restored all 4,216 clauses exactly. The search key preferred
+the wrong answer every time the correct description put the names in
+the opposite order. Both candidates are good matches for *a story
+about Ben, Sue and a pen*. Only one matches the transfer.
+
+There are two different comparisons to learn.
+
+* **Equivalence.** Two accounts of the same transfer should rank above
+  an otherwise identical account with the direction reversed.
+* **Containment.** A chapter that mentions the transfer should survive
+  search for that event. Making its vector identical to every event
+  inside it would also pull unrelated events toward one another.
+  Teach it to beat competing branches for this particular cue.
+
+## What repeated exposure can teach
+
+An unchanged deterministic encoder already gives the same vector for
+the same input. Perfect agreement alone also admits one constant vector
+for every passage. The training signal comes from what varies between
+the views and from which alternatives the model must distinguish.
+
+| Method | What the model practices | Use in our tree |
+|---|---|---|
+| [SimCSE](https://aclanthology.org/2021.emnlp-main.552/) and [Contriever](https://arxiv.org/pdf/2112.09118) | Match two dropout passes or two sampled spans of one document against other examples. | Cheap training on a raw stream. Two crops can share a topic while disagreeing on a fact. Group known duplicates so they do not become false negatives. |
+| [RetroMAE](https://aclanthology.org/2022.emnlp-main.35/) and [ICAE](https://arxiv.org/abs/2307.06945) | Recover masked text through an embedding, or reconstruct and continue from a few memory slots. | A bottleneck for content. Check whether a decoder can guess from its visible input alone. Test semantic ranking separately. |
+| [I-JEPA](https://arxiv.org/abs/2301.08243), [data2vec](https://arxiv.org/pdf/2202.03555) and [NextLevelBERT](https://arxiv.org/pdf/2402.17682) | Predict representations of hidden input. NextLevelBERT uses frozen chunk embeddings as targets. | Hide a whole clause or child. The visible encoder must never see its parent or another overlapping copy. Test a misplaced target and imitation of the visible span. |
+| [Unfolding recursive autoencoders](https://proceedings.neurips.cc/paper/2011/hash/3335881e06d4d23091389226225e17c7-Abstract.html) and [Compressor-Retriever](https://arxiv.org/html/2409.01495v1) | Decode down a tree, or recursively compress groups of hidden states into new memory states. | Reuse one merge across levels. Test original descendants and an additional depth. Neither paper establishes accurate root-only semantic search at arbitrary depth. |
+| [RAPTOR](https://arxiv.org/abs/2401.18059) and [H²MT](https://arxiv.org/html/2605.24930v1) | RAPTOR recursively summarizes clusters in text. H²MT trains branch choices along evidence paths and also reads node text. | Useful references when source text is available. Give our recursive parent only its children and disclose any richer training targets. |
+
+There is a useful warning in [NextLevelBERT, table 2](https://arxiv.org/pdf/2402.17682#page=5).
+At 256-token chunks with MiniLM, contextualizing chunk embeddings raised
+BookSum hit rate at ten from 78.49% to 85.57%. QuALITY question answering
+was 31.23% against 31.89% for averaging. Success on broad similarity leaves
+fine details unresolved.
+
+## Proposed writer
+
+Start with the existing [subword tree](llm-fundamentals/dev/subword_tree.py)
+and [contrastive objective](llm-fundamentals/dev/align_objectives.py).
+Use the same tokenizer, ordered children, vector width and checkpoint
+across conditions. E5 remains an external retrieval reference.
+
+```text
+8 subwords A → encoder → [a1 a2] ┐
+                                  ├→ merge → [ab1 ab2] ┐
+8 subwords B → encoder → [b1 b2] ┘                     │
+                                                        ├→ same merge → [abcd1 abcd2]
+8 subwords C → encoder → [c1 c2] ┐                     │
+                                  ├→ merge → [cd1 cd2] ┘
+8 subwords D → encoder → [d1 d2] ┘
+```
+
+Each node emits two 256-dimensional vectors. A small projection of both
+produces a normalized 128-dimensional search key. The projection can
+discard wording while the full pair still supports reconstruction.
+The next merge consumes the full pair from each child. The key alone
+does not have to carry everything. Store the originals for exact reads
+and disable that path when evaluating what the summary itself knows.
+
+For a first pass, pool the contextual outputs for each ordered half.
+[F263](llm-fundamentals/00263-subword-recursion/README.md) restored
+98.28% of individual subwords from a 64-subword root this way, compared
+with 95.38% using two learned request positions. Only 1,023 of 2,048
+passages were fully intact even in the better condition. These are
+reconstruction results. Measure the search keys from both if a later
+comparison changes how the two outputs are formed.
+
+At FP16 a pair takes 1,024 bytes and a cached key another 256 bytes.
+This reduces positions for a reader. Raw text or token IDs may take
+far fewer bytes. Report both, along with pointers and model size.
+
+## First comparisons, in order
+
+1. **Teach equivalence.** Keep the same reconstruction objective. Train
+   a key to choose the matching account over distractors using cosine
+   scores and cross entropy. Compare two noisy views of the same
+   passage with two different descriptions of the same event. Keep the
+   alternatives, token budget and updates matched. Include the reversed
+   event in both conditions. The latter condition uses extra supervision.
+   Report it separately from learning on raw text.
+2. **Teach recursion.** At each depth embed an event in a longer passage.
+   Change its wording in the positive, reverse it in the negative and
+   keep all surrounding sentences identical across candidates. Vary the
+   event's position. Compare training only at leaves with distributing
+   the same number of comparisons across leaves and parents. Then test
+   agreement across different legal cuts of the same ordered text.
+   Keep time order fixed. A new cut must preserve every source token.
+3. **Teach search for a detail.** Ask about one randomly selected
+   descendant using an independently worded cue. At each branch rank
+   the child containing that event above a sibling with a confusable
+   event. Sample rare and common details separately. Compare against
+   averages of original child keys, the [F619](llm-fundamentals/00619-e5-routing/README.md)
+   ranking objective and exhaustive leaf scoring. Score repeated true
+   occurrences as multiple valid paths. Never provide the cue at write time.
+4. **Test masked prediction separately.** From visible neighbors predict
+   the hidden child's representation with a separate predictor. Use
+   normalized targets from a frozen encoder or a slowly updated teacher.
+   Compare the same number of updates with and without this loss.
+   Multiple continuations can be plausible. A point prediction may average
+   them, a risk explored in [this text JEPA study](https://arxiv.org/abs/2607.23531).
+
+For query key `q`, positive key `p` and distractor keys `d[i]`, give
+the correct description a high probability under
+`softmax([q·p, q·d[1], …] / temperature)`. Swap query and positive
+and repeat. Use the same relation for both directions only when the
+two descriptions are equivalent.
+
+**Cheapest probe.** Freeze the existing writer and fit only the search
+projection on cached messages. Use independent dropout in both arms.
+In one arm the two inputs describe the event with identical words.
+In the other they use different descriptions. For example, generate
+both from a single record of giver, object and recipient. Hide those
+fields from the model. Reserve separate templates and pairs of people
+for evaluation. This lets us test a specific distinction with reliable
+labels. It cannot establish spontaneous discovery of event meaning.
+If a frozen projection fails, the writer may need to change too.
+
+## What would change our minds?
+
+* **Start small.** Verify reciprocal paraphrases and reversals with a
+  deterministic text scorer. Balance actor order and answer position.
+  Hold out whole events, name pairs and wording families. Split before
+  augmentation and deduplicate across splits. Use [PAWS](https://arxiv.org/abs/1904.01130)
+  as an independent high-overlap language check. If a word-count or
+  name-position shortcut solves the task, repair the examples first.
+* **Measure by depth.** Require the correct description to outrank the
+  reversal for both actor orders. Track held-out passage retrieval,
+  full event recovery and the first level losing a correct path.
+  Test one depth beyond training with a shared or deterministic depth
+  encoding. The current tree has a finite learned level table.
+* **Detect collapse or drift.** Check unrelated-pair cosine, effective
+  rank, slot redundancy and how often a few nodes win. Compare raw and
+  merged score distributions. [F620](llm-fundamentals/00620-e5-geometry/README.md)
+  found severe score drift even while vectors stayed distinct.
+* **Stop before scaling** if the gain vanishes on held-out wordings,
+  if swapping summaries leaves answers unchanged, or if the learned
+  branch still loses to averaging at the same search budget.
+  [F364](llm-fundamentals/00364-subword-reencode/README.md) makes the
+  original child-key average a particularly important control.
+
+The new hypothesis is that **different descriptions of the same event
+at several depths** will teach a more useful similarity than nearby
+text alone. [F327](llm-fundamentals/00327-subword-sibling/README.md)
+predicted hidden siblings above chance while related-word retrieval
+stayed at chance. [F332](llm-fundamentals/00332-subword-align/README.md)
+improved the forecast and hurt both search tests when the two losses
+shared a key. [F625](llm-fundamentals/00625-e5-latent/README.md) found
+some article gains from gap prediction that did not carry to conversation
+retrieval. A better forecast alone would leave the hypothesis unresolved.

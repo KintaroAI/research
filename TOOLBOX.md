@@ -2245,7 +2245,7 @@ decisions. Test deeper descents and streaming speed separately.
 
 ### Packing subwords into learned summaries
 
-[Study](SUBWORD_STUDY.md) · [Design](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors)
+[Study](SUBWORD_STUDY.md) · [Design](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors) · [Proposed test of meaning across merges](RECURSIVE_SUMMARIES.md)
 
 Start with the source text. Recheck names and distances after
 tokenization. Use a separate decoder invocation with no access to

@@ -15,7 +15,9 @@ do this without task names, announced switches or a human specifying how to divi
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md)
 Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. The check gained 4,326 paired successes and lost none against role alone. Switching color or reversing the known role solved zero pairs.
 
-**Next** · Test bounded retrieval plus verification on larger natural archives with absent or conflicting facts. Measure source coverage before judging the reader. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
+**Next question** · [Learning recursive summaries](RECURSIVE_SUMMARIES.md) · [F260](llm-fundamentals/00260-subword-events/README.md) copied every clause but missed every paraphrase whose name order changed. The proposed first comparison uses two noisy views versus two descriptions of the same event, with the same role reversals in both. See `./lab queue memory-equivalence`. No run started. Keep the closed exam sealed.
+
+**Integration still open** · Test bounded retrieval plus verification on larger natural archives with absent or conflicting facts. Measure source coverage before judging the reader. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`.
 
 **Six-hour window complete** · [45 studies and synthesis](MEMORY_SIX_HOURS.md) · [Searchable offline notebook](/home/user/data/research/llm-fundamentals/2027-01-02-memory/index.html). The [bounded graph](llm-fundamentals/00663-e5-six/README.md) and the cue checks have been evaluated on separate tasks. Their combination remains untested.
 

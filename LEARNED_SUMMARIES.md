@@ -2,6 +2,10 @@
 
 **User hypothesis · 29 December 2026** · [Communication](COMMUNICATION.md) · [Attention budgets](ATTENTION_BUDGETS.md) · [Masked prediction](MASKED_PREDICTION.md)
 
+[Learning similar summaries for similar passages](RECURSIVE_SUMMARIES.md)
+reviews bottlenecks, contrastive learning and masked prediction, then
+proposes how to compare them in a recursive tree.
+
 A visual predictor already turns a stream of frames into latent
 tokens. A second model could learn to describe **what happened**
 over an interval in a handful of tokens. Save those tokens as a

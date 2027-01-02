@@ -1,5 +1,23 @@
 [
   {
+    "id": "memory-equivalence",
+    "track": "exploration",
+    "title": "Does a recursive summary recognize the same event when the wording changes?",
+    "hypothesis": "Matching distinct descriptions of an event will preserve who did what better than matching two noisy views of the same wording.",
+    "test": "Fit identical search projections on frozen two-vector messages. Change only the positive examples. Use the same role reversals as distractors. Test both name orders, held-out actor pairs and wording families. Compare parent similarity at successive depths and against averaging original child keys.",
+    "prerequisite": "Verify the text labels, tokenizer and frozen messages. Split before augmentation. Balance candidate order and block positional shortcuts. Keep the role-swapped and same-event sentences equally similar in vocabulary.",
+    "stop": "Do not scale if the benefit disappears when wording and actor pairs change or if one name order performs at chance. A failed frozen projection leaves joint writer training open.",
+    "cost": "First use cached outputs of the small subword tree and one projection per condition. No change to the language model.",
+    "evidence": [
+      "F260",
+      "F263",
+      "F327",
+      "F332",
+      "F364",
+      "F625"
+    ]
+  },
+  {
     "id": "memory-lexical",
     "track": "main",
     "title": "Can a bounded shortlist and a learned cue check reject near matches in natural records?",
