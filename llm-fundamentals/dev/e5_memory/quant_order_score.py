@@ -33,7 +33,7 @@ def canonical(rows,order):
     return order[ids].tolist()
 
 
-def paired_old(report,keys,hits,interval):
+def paired_old(report,keys,hits,interval,contrasts=CONTRASTS):
     """Always draw from the same 43 articles and divide by sampled Flat hits."""
     flat = hits["Flat"]
     require(flat.sum()==580,"old eligibility")
@@ -41,7 +41,7 @@ def paired_old(report,keys,hits,interval):
     for a,v in hits.items():
         report["old"][a]["retention"] = interval(v,flat)
     effects,swaps = {},{}
-    for contrast in CONTRASTS:
+    for contrast in contrasts:
         a,b = contrast.split("-")
         effects[contrast] = interval(hits[a].astype(int)-hits[b],flat)
         swaps[contrast] = changes(hits[a],hits[b],flat,keys)
@@ -52,12 +52,12 @@ def partition(ids,misses):
     return dict(qflat_hit=sorted(set(ids)-set(misses)),qflat_miss=sorted(set(ids)&set(misses)))
 
 
-def common(records):
+def common(records,arms=ARMS):
     """Histograms use the exact-hit subset. 'all' counts annotated hits on all orders."""
     report,shared = {},{}
     require(len(records)==4 and all(np.array_equal(r[a],records[0][a])
             for r in records for a in ("Flat","QFlat")),"exhaustive baseline changed")
-    for arm in ARMS:
+    for arm in arms:
         v = np.sum([r[arm] for r in records],axis=0)
         shared[arm] = v==4
         hist = np.bincount(v[records[0]["Flat"]],minlength=5).tolist()
@@ -90,15 +90,15 @@ def losses(folder,panel,order,rows,ids):
                 cutoff_ties=ties,untranslated=wrong)
 
 
-def account(raw,folder,records,old,ties,address_bytes):
+def account(raw,folder,records,old,ties,address_bytes,stride=388):
     live,replay,packed = (load(folder/f) for f in ("live.json","replay.json","packed.json"))
     build = live["build"]["Quant"]
     compact = (folder/"Quant/compact.bin").stat().st_size
     expanded = (folder/"Quant"/SNAP).stat().st_size
     raw_bytes = (raw/SNAP).stat().st_size
-    require(packed["packed_bytes"]==compact==expanded-N*2684 and
+    require(packed["packed_bytes"]==compact==expanded-N*(3072-stride) and
             packed["expanded_bytes"]==build["bytes"]==expanded and
-            packed["payload_bytes"]==N*388 and packed["restored_sha256"]==build["sha256"] and
+            packed["payload_bytes"]==N*stride and packed["restored_sha256"]==build["sha256"] and
             packed["topology_digest"]==build["topology_digest"] and
             packed["graph_allocated_bytes"]==build["stats"]["allocated_bytes"],"storage")
     storage = dict(raw_bytes=raw_bytes,packed_bytes=compact,ratio=compact/raw_bytes,
