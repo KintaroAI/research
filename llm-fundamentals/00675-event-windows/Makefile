@@ -14,3 +14,8 @@ PY=../dev/venv/bin/python -Bu
 all: check fit audit
 check fit audit:
 	$(PY) -m event_memory.windows $@ "$(PRIOR)" "$(INPUT)" "$(E5)" "$(OUT)" "$(SPEC)"
+PAGE ?= $(BASE)/2027-01-02-events/overlap.html
+.PHONY: gallery
+gallery:
+	mkdir -p "$(dir $(PAGE))"
+	$(PY) -m event_memory.window_page "$(OUT)/examples.json" "$(PAGE)"
