@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and PyTorch language tests. Latest review (2027-01-02) · F00673 · Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. See [event summaries](../EVENT_SUMMARIES.md), `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and PyTorch language tests. Latest review (2027-01-02) · F00674 · A 12-byte record preserved 99.92% of single aligned transfers on reserved pairs. Cutting the event across blocks can erase it. See [event summaries](../EVENT_SUMMARIES.md), `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## Does the one-clause result hold on reserved pairs and harder passages?
+## How can one event survive a cut between its words?
 
-**2 January 2027** · [F673](llm-fundamentals/00673-event-fusion/README.md) Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. Refit both pointers on the training split with a new seed and test on 80 reserved pairs. Stress new wording, cuts through clauses and competing transfers.
+**2 January 2027** · [F674](llm-fundamentals/00674-event-confirm/README.md) Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. Compare fixed cuts, sentence-aware boundaries and overlapping blocks at matched work. Verify all three source occurrences at each offset.
 <!-- end open event summaries -->

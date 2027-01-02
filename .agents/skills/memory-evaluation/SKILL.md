@@ -175,6 +175,9 @@ If asked only to explain existing results, use the reference directly.
   sizes and expose neither the deleted source nor the condition.
   For [F667](../../../MEMORY_EVAL.md#verify-a-second-detail) change
   only the added cue and measure its accuracy before interpreting rejection.
+* For [single event fidelity](../../../MEMORY_EVAL.md#check-one-event-summary-before-search)
+  score role recovery separately from search. Move the cut, check actual word
+  occurrences and test two simultaneous events. F674 provides a frozen baseline.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

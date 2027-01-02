@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 674 experiments listed. [F00673](00673-event-fusion/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5.
+**State (2027-01-02)** · 675 experiments listed. [F00674](00674-event-confirm/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). A 12-byte record preserved 99.92% of single aligned transfers on reserved pairs. Cutting the event across blocks can erase it.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -848,7 +848,7 @@ pip install torch numpy
 | [00671-event-features](./00671-event-features/) | Verified | Four frozen input paths, seed 670, 8,000 updates each. At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone. |
 | [00672-event-pointer](./00672-event-pointer/) | Verified | Four linear fits, seed 672, 2,000 updates each. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. |
 | [00673-event-fusion](./00673-event-fusion/) | Verified | Two fixed pointers from F672, three reductions. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. |
-| [00674-event-confirm](./00674-event-confirm/) | Running | Does the F673 whole-clause decision retain all 18 fidelity checks on untouched pairs with both the original and independently refitted pointers? |
+| [00674-event-confirm](./00674-event-confirm/) | Verified | One original fit and one refit on the same training pairs. Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

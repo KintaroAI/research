@@ -2656,3 +2656,7 @@ matched controls and removing each kind in turn.
 ## Keep the three winning words together
 
 **2 January 2027** · [F673](llm-fundamentals/00673-event-fusion/README.md) Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. Advance Bound to confirmation. It clears the gates, matches the larger priority record and beats independent choices at the same size.
+
+## Keep the single-event summary and verify its sources
+
+**2 January 2027** · [F674](llm-fundamentals/00674-event-confirm/README.md) Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. Stop early for one aligned transfer. Keep this event representation for later combinations. Test boundaries before increasing capacity or judging archive search.

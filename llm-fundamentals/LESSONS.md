@@ -1022,3 +1022,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F672](00672-event-pointer/README.md) Carry the chosen ID and strength separately. Check whether all answers came from the right clause. Use a deterministic tie rule at each merge.
 
 [F673](00673-event-fusion/README.md) Normalize contextual scores by the median training margin per role. A shared clause decision can prevent independent names crossing events. Check whether it also loses other valid facts.
+
+[F674](00674-event-confirm/README.md) A matching word in a different sentence can hide a broken event. Move block boundaries and verify each role against its source occurrence. Check simultaneous events separately.

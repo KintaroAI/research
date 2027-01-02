@@ -4,6 +4,14 @@
 
 The first kind of summary should preserve who gave what to whom. Start with one supplied node containing a transfer. The writer sees no question. For each example change the direction and the order in which the two people are mentioned independently. Require the same answer across paraphrases and the opposite answer for the reversal. Never drop a faithful representation because its search key is poor.
 
+## Confirmed on one aligned event
+
+We stopped after seven studies when [F674](llm-fundamentals/00674-event-confirm/README.md) passed the original success criteria twice on 80 reserved pairs, about 41 minutes into the six-hour allowance. The scope is a single transfer in controlled wording. The refit got 99.92% of triples right at 64 subwords, and 96.93% on short clauses with 12 additional names. [Compare readers](/home/user/data/research/llm-fundamentals/2027-01-02-events/index.html) · [Try different cuts](/home/user/data/research/llm-fundamentals/2027-01-02-events/boundaries.html).
+
+Two small learned heads read the same eight subwords through frozen TinyStories and E5 encoders. Each scores the words for giver, object and recipient. Divide each score by that role’s median training margin and average the two encoders equally. Each block keeps the best word per role and stores its 16-bit ID and half-precision score. Each parent copies the complete record with the higher total score. Ties go left. That is 12 bytes per record, independent of depth, excluding encoders and any additional nodes. This is a learned choice of words with a fixed merge rule.
+
+The leading limitation is the block boundary. When roles fall into separate blocks the writer cannot join them. We should keep this summary available for later combinations and test different boundaries next. A learned recursive vector, unstructured prose and search over many stored episodes are still open.
+
 ## Decision before training
 
 Work from 12:24:49 to 18:24:49 UTC at most, up to twelve focused comparisons. Stop early after confirming a good learned representation on fresh pairs and another seed, with similarity measured separately. Keep all training and evaluation on open inputs. No closed exam.
@@ -40,3 +48,9 @@ A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “
 ## [F673](llm-fundamentals/00673-event-fusion/README.md) · Keep the three winning words together
 
 Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event.
+
+## [F674](llm-fundamentals/00674-event-confirm/README.md) · Keep the single-event summary and verify its sources
+
+Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event.
+
+Keeping the two strongest blocks recovered both transfers in 10,224/10,240 examples in either order. That diagnostic scans the leaves and uses twice the storage. We still need to test a recursive two-record version.

@@ -835,3 +835,9 @@ best after each deletion. Score the two outcomes separately and jointly.
 four candidates and known-role answer. Verify the extra attribute
 against the originals, then test missing records and a switched value.
 Treat a perfect attribute in a fixed slot as a favorable condition.
+
+## Check one event summary before search
+
+Use [F674](llm-fundamentals/00674-event-confirm/README.md) for a controlled check on a supplied node. See [the campaign](EVENT_SUMMARIES.md) for the frozen thresholds. The model writes before any question. Cross mention order with direction, keep backgrounds fixed, and report exact triples, all-four success and matching separately. A weak retrieval score leaves a faithful event eligible for a later combination.
+
+Reproduce with `make -C llm-fundamentals/00674-event-confirm all OUT=/fresh/confirm` using the listed archives and a new directory. The full command fits two heads. To recount existing cut diagnostics without training, copy `confirm64.npz`, `fresh/answers64.npz`, `boundaries.npz` and `boundaries.json` into a scratch folder preserving paths, then run `PYTHONPATH=llm-fundamentals/dev llm-fundamentals/dev/venv/bin/python -m event_memory.provenance /scratch/folder`. Inspect `provenance.json`. Count each copied word against its actual occurrence. Check all eight shifts and whether the writer can hold two transfers. For any new method, reserve new confirmation pairs before optimizing it.

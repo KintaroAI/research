@@ -12,18 +12,16 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**In progress** · [F674](llm-fundamentals/00674-event-confirm/README.md) · Does the F673 whole-clause decision retain all 18 fidelity checks on untouched pairs with both the original and independently refitted pointers? See [campaign](EVENT_SUMMARIES.md), `./lab status events674` and [plan](llm-fundamentals/tasks/00662-event-confirm.md). Check admission, logs and the existing output before resuming.
+**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F674](llm-fundamentals/00674-event-confirm/README.md)
+Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event.
 
-**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F673](llm-fundamentals/00673-event-fusion/README.md)
-Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event.
-
-**Next** · Refit both pointers on the training split with a new seed and test on 80 reserved pairs. Stress new wording, cuts through clauses and competing transfers. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
+**Next** · Compare fixed cuts, sentence-aware boundaries and overlapping blocks at matched work. Verify all three source occurrences at each offset. This is a proposal. The event campaign stopped early on confirmation. Keep this summary eligible for later combinations independently of search quality. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 
 **Integration still open** · Test bounded retrieval plus verification on larger natural archives with absent or conflicting facts. Measure source coverage before judging the reader. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`.
 
-**Six-hour window complete** · [45 studies and synthesis](MEMORY_SIX_HOURS.md) · [Searchable offline notebook](/home/user/data/research/llm-fundamentals/2027-01-02-memory/index.html). The [bounded graph](llm-fundamentals/00663-e5-six/README.md) and the cue checks have been evaluated on separate tasks. Their combination remains untested.
+**Earlier six-hour window complete** · [45 studies and synthesis](MEMORY_SIX_HOURS.md) · [Searchable offline notebook](/home/user/data/research/llm-fundamentals/2027-01-02-memory/index.html). The [bounded graph](llm-fundamentals/00663-e5-six/README.md) and the cue checks have been evaluated on separate tasks. Their combination remains untested.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

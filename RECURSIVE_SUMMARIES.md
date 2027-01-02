@@ -195,7 +195,9 @@ fine details unresolved.
 
 ## First test with one kind of summary
 
-See [event summaries](EVENT_SUMMARIES.md) for the tests, controls and results.
+See [event summaries](EVENT_SUMMARIES.md) for F668–F674. [F674](llm-fundamentals/00674-event-confirm/README.md) confirmed a 12-byte extractive record for one aligned transfer using both E5 and TinyStories features. The fixed merge keeps one child intact. The original vector proposal below remains a separate design.
+
+### Original vector proposal
 
 Start with the existing [subword tree](llm-fundamentals/dev/subword_tree.py)
 and [contrastive objective](llm-fundamentals/dev/align_objectives.py).
