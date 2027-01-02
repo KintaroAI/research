@@ -956,6 +956,12 @@ A direct E5 path into two actor positions raised new-name, old-verb panels from 
 
 The hidden features alone left useful identity information unread. The gain depends on alignment. Check whether nearest ordinary tokens suffice and whether a smaller matrix retains them.
 
+## [F652](llm-fundamentals/00652-e5-deferred/README.md) · Saving chronology for a stall freed semantic scores
+
+Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. Both lost Cheap hits had used a chronological link. More edge inspections prevent a speed claim. The primary comparison passed on one fixed archive size.
+
+The strongest bounded endpoint setting used no chronological scores at all. Construction still uses those edges. Measure earlier sizes before dropping the fallback.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

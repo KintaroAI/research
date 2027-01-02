@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F651](llm-fundamentals/00651-e5-identity/README.md)
-A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. Both mixed groups passed. Input choices were limited to 81 training tokens. The added weights cost 12.58 MB and the packed old statistic 4.21 MB.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F652](llm-fundamentals/00652-e5-deferred/README.md)
+Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. Both lost Cheap hits had used a chronological link. More edge inspections prevent a speed claim. The primary comparison passed on one fixed archive size.
 
-**Running** · [F652](llm-fundamentals/00652-e5-deferred/README.md), lab deferred652. Test whether reserving chronological links for a stalled semantic search improves F649 across all four placements. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Then remove the 81-token restriction from F651 and test a more compact readout. Keep the closed exam sealed.
+**Next** · Check F651 against all ordinary Qwen inputs. Independently combine the fixed 81-word comparison with the readout to reduce its size. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Follow up on F648 transfer stability and check graph quality as memory grows. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

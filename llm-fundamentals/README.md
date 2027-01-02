@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 652 experiments listed. [F00651](00651-e5-identity/README.md) · [Run the suite](../MEMORY_EVAL.md). A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels.
+**State (2027-01-01)** · 653 experiments listed. [F00652](00652-e5-deferred/README.md) · [Run the suite](../MEMORY_EVAL.md). Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -826,7 +826,7 @@ pip install torch numpy
 | [00649-e5-pending](./00649-e5-pending/) | Verified | Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. |
 | [00650-e5-actors](./00650-e5-actors/) | Verified | Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. |
 | [00651-e5-identity](./00651-e5-identity/) | Verified | A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. |
-| [00652-e5-deferred](./00652-e5-deferred/) | Running | Can deferring chronological links improve common old hits against both orders of scanning all links within the same score cap? |
+| [00652-e5-deferred](./00652-e5-deferred/) | Verified | Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Do chronology links justify early search scores?
+## Can a smaller scoring matrix keep every actor choice?
 
-**1 January 2027** · [F651](llm-fundamentals/00651-e5-identity/README.md) A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. Test whether reserving chronological links for a stalled semantic search improves F649 across all four placements. Verify both immediate schedules agree through complete expansions and count rescues.
+**1 January 2027** · [F652](llm-fundamentals/00652-e5-deferred/README.md) Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. Check F651 against all ordinary Qwen inputs. Independently combine the fixed 81-word comparison with the readout to reduce its size. Measure the two methods independently, including memory, individual IDs, output logits and complete answers.
 
 ## Can one objective serve both single passages and sets of sessions?
 

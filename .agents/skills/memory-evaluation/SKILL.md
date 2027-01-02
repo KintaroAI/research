@@ -131,6 +131,9 @@ If asked only to explain existing results, use the reference directly.
   For [F651](../../../MEMORY_EVAL.md#preserve-actor-cues-with-a-second-path-to-the-output)
   require the original protected solve and separate preparation of the
   old statistic. Check discrete and continuous actors in the same surroundings.
+  For [F652](../../../MEMORY_EVAL.md#compare-deferring-a-link-to-reordering-the-same-neighbors)
+  verify a within-list reorder changes only the final partial list.
+  Separate the retained-hit floor from the intersection by query.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

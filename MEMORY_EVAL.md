@@ -726,3 +726,10 @@ Mark uses of the true words as diagnostics.
 stored E5 vector and the original hidden features. Include their
 cross terms in the old moment. Compare shuffled new coordinates
 by example and reversed features at inference. Count all parameters.
+
+### Compare deferring a link to reordering the same neighbors
+
+[F652](llm-fundamentals/00652-e5-deferred/README.md) changed the
+allocation of graph scores. A within-list reorder controls the
+interrupted last expansion. Count actual uses of a rescue path
+before claiming that fallback works.

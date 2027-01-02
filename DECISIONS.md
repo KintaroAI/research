@@ -2558,3 +2558,7 @@ retrieval failures from limits of the reader.
 ## Keep direct identity cues in the protected projection
 
 **1 January 2027** · [F651](llm-fundamentals/00651-e5-identity/README.md) A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. Use the direct connection as a qualified baseline on this small task. Check all ordinary input tokens and account for extra weights and moment storage before generalizing.
+
+## Prefer semantic links first on the bounded endpoint test
+
+**1 January 2027** · [F652](llm-fundamentals/00652-e5-deferred/README.md) Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. Keep chronological links during construction. Test when lookups actually need them over earlier prefixes before simplifying the queue.
