@@ -849,6 +849,7 @@ pip install torch numpy
 | [00672-event-pointer](./00672-event-pointer/) | Verified | Four linear fits, seed 672, 2,000 updates each. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. |
 | [00673-event-fusion](./00673-event-fusion/) | Verified | Two fixed pointers from F672, three reductions. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. |
 | [00674-event-confirm](./00674-event-confirm/) | Verified | One original fit and one refit on the same training pairs. Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. |
+| [00675-event-windows](./00675-event-windows/) | Running | With the F674 writer frozen, how much do repeated views at the text and summary levels change recovery of the three exact word occurrences? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

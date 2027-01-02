@@ -1,0 +1,16 @@
+BASE ?= $(HOME)/data/research/llm-fundamentals
+PRIOR ?= $(BASE)/exp_00674/001_confirm
+INPUT ?= $(BASE)
+E5 ?= $(BASE)/exp_00612/frozen_e5
+OUT ?= $(BASE)/exp_00675/001_windows
+SPEC=../tasks/00663-event-windows.json
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export PYTHONPATH=$(abspath ../dev)
+PY=../dev/venv/bin/python -Bu
+.NOTPARALLEL:
+.PHONY: all check fit audit
+all: check fit audit
+check fit audit:
+	$(PY) -m event_memory.windows $@ "$(PRIOR)" "$(INPUT)" "$(E5)" "$(OUT)" "$(SPEC)"

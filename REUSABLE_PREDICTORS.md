@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F675](llm-fundamentals/00675-event-windows/README.md) · With the F674 writer frozen, how much do repeated views at the text and summary levels change recovery of the three exact word occurrences? See [campaign](EVENT_SUMMARIES.md), `./lab status events675` and [plan](llm-fundamentals/tasks/00663-event-windows.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F674](llm-fundamentals/00674-event-confirm/README.md)
 Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event.
 

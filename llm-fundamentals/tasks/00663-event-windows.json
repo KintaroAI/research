@@ -1,0 +1,181 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00663-event-windows.md",
+  "plan_sha256": "7d7ec7c8a2f02dd8824ec1393ec0be826d16d2d1101261e300ee00829984ef7c",
+  "claim": "With the F674 writer frozen, how much do repeated views at the text and summary levels change recovery of the three exact word occurrences?",
+  "setup": "Leave the archived F674 refit and its calibration untouched. Reuse its 10,240 fourth-block cases at all eight offsets as development data. Score fixed width-eight windows without padding or wrapping. The evaluation rotates the passage as before. The writer never receives the shift, event location or target.",
+  "input": [
+    {
+      "metric": "source",
+      "group": "locked",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Frozen heads, confirmation calibration and panels"
+    },
+    {
+      "metric": "labels",
+      "group": "0",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    },
+    {
+      "metric": "labels",
+      "group": "1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    },
+    {
+      "metric": "labels",
+      "group": "2",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    },
+    {
+      "metric": "labels",
+      "group": "3",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    },
+    {
+      "metric": "labels",
+      "group": "4",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    },
+    {
+      "metric": "labels",
+      "group": "5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    },
+    {
+      "metric": "labels",
+      "group": "6",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    },
+    {
+      "metric": "labels",
+      "group": "7",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "Verify all three exact role offsets, templates and directions"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "0",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "replay",
+      "group": "1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "replay",
+      "group": "2",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "replay",
+      "group": "3",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "replay",
+      "group": "4",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "replay",
+      "group": "5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "replay",
+      "group": "6",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "replay",
+      "group": "7",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Reproduce archived F674 role source offsets"
+    },
+    {
+      "metric": "transmit",
+      "group": "true",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Exact known events"
+    },
+    {
+      "metric": "transmit",
+      "group": "reversed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Reversed events must fail"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "edge",
+      "group": "all",
+      "op": "==",
+      "limit": 1,
+      "min_count": 57,
+      "reason": "Tail coverage, ties and traversal"
+    },
+    {
+      "metric": "coverage",
+      "group": "all",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81920,
+      "reason": "A stride-one leaf can contain each true transfer"
+    }
+  ]
+}
