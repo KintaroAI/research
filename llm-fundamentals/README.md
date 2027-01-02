@@ -815,6 +815,7 @@ pip install torch numpy
 | [00638-e5-lexical](./00638-e5-lexical/) | Verified | Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. |
 | [00639-e5-cap](./00639-e5-cap/) | Verified | A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered. |
 | [00640-e5-placement](./00640-e5-placement/) | Verified | The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. |
+| [00641-e5-vocab](./00641-e5-vocab/) | Running | Does the protected projection retain Old, learn New and transfer to crossed combinations using the full ordinary vocabulary? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
