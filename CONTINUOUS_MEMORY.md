@@ -998,6 +998,12 @@ At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of ra
 
 It clears the floor in the first order. Raw reranking could fix only three missed old references. Change placement before optimizing the final sort.
 
+## [F659](llm-fundamentals/00659-e5-slots/README.md) · Does freeing a result help a second read?
+
+On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. Following a first link beat rereading the E5 runner-up by nine complete sets with either rule. That difference remained uncertain on the original pools.
+
+The bottleneck in this comparison is the set of matching titles. Pooling distractors left the same hard-case count for both replacement rules.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

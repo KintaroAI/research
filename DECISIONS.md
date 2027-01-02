@@ -2586,3 +2586,7 @@ retrieval failures from limits of the reader.
 ## Verify disk savings separately from lookup memory
 
 **2 January 2027** · [F658](llm-fundamentals/00658-e5-quant/README.md) At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. Keep the raw graph for comparisons. Require order robustness before relying on the compact index.
+
+## Keep the original replacement rule and test the second cue
+
+**2 January 2027** · [F659](llm-fundamentals/00659-e5-slots/README.md) On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. Look for useful evidence that was never offered. Changing which matching passage wins would leave most misses intact.

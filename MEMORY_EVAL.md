@@ -775,3 +775,10 @@ per-request changes over all orders add to the endpoint difference.
 and search precision. Preserve ordered links when changing the score
 bank. Replay unreachable and ranked-out targets separately. Verify
 standalone restoration and report the expanded allocation.
+
+### Identify what prevents a second repair
+
+[F659](llm-fundamentals/00659-e5-slots/README.md) crosses the second
+read and the slot that may change. Keep same-title siblings separate.
+Resample repeated links as well as whole archives. Compare possible
+repairs before and after requiring a cue in the chosen read.

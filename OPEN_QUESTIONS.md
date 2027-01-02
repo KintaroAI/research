@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Will releasing one protected result improve complete evidence?
+## Can a projection reuse what it learns about individual people?
 
-**2 January 2027** · [F658](llm-fundamentals/00658-e5-quant/README.md) At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. On the same second read, change which of four returned sources can be displaced. Require better complete evidence in larger MuSiQue pools. Compare the same change with and without following a first result.
+**2 January 2027** · [F659](llm-fundamentals/00659-e5-slots/README.md) On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. Test the frozen four-slot readers at 1,024 and 2,048 updates on new pairings of the twelve practiced people. Separate combinations used in input normalization from combinations absent even there.
 
 ## Can one objective serve both single passages and sets of sessions?
 
