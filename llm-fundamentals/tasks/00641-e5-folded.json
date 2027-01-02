@@ -1,0 +1,133 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00641-e5-folded.md",
+  "plan_sha256": "4a023f9750f59cbbbcca84d02a0ea9ab8fc13627ee6152aeb807a62ac95d6e86",
+  "claim": "Can either full ordinary token selection or a smaller fixed-output actor readout reproduce all F651 choices and logits?",
+  "setup": "Two frozen comparisons to F651, direct vectors and archived word-table decisions. No parameter fit.",
+  "input": [
+    {
+      "metric": "prior",
+      "group": "inputs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Verified F651 decisions, aligned actor vectors and transcription coverage"
+    },
+    {
+      "metric": "prior",
+      "group": "slots",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4608,
+      "reason": "Verified F651 decisions, aligned actor vectors and transcription coverage"
+    },
+    {
+      "metric": "prior",
+      "group": "classes",
+      "op": "==",
+      "limit": 1,
+      "min_count": 149773,
+      "reason": "Verified F651 decisions, aligned actor vectors and transcription coverage"
+    },
+    {
+      "metric": "prior",
+      "group": "ordinary",
+      "op": "==",
+      "limit": 1,
+      "min_count": 151643,
+      "reason": "Verified F651 decisions, aligned actor vectors and transcription coverage"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "answers",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6144,
+      "reason": "Reproduce F651 top two and displacements"
+    },
+    {
+      "metric": "replay",
+      "group": "Fixed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6144,
+      "reason": "Reproduce F651 top two and displacements"
+    },
+    {
+      "metric": "replay",
+      "group": "Unrelated",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6144,
+      "reason": "Reproduce F651 top two and displacements"
+    },
+    {
+      "metric": "self",
+      "group": "known",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "All ordinary inputs, known and out-of-pool probes and damaged lookup"
+    },
+    {
+      "metric": "self",
+      "group": "unseen",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "All ordinary inputs, known and out-of-pool probes and damaged lookup"
+    },
+    {
+      "metric": "self",
+      "group": "shift",
+      "op": "==",
+      "limit": 1,
+      "min_count": 337,
+      "reason": "All ordinary inputs, known and out-of-pool probes and damaged lookup"
+    },
+    {
+      "metric": "direct",
+      "group": "known",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "Match direct frozen logits"
+    },
+    {
+      "metric": "direct",
+      "group": "unseen",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Match direct frozen logits"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "previous",
+      "group": "flagged",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Reproduce earlier narrow outcomes"
+    },
+    {
+      "metric": "previous",
+      "group": "replayed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 337,
+      "reason": "Reproduce earlier narrow outcomes"
+    },
+    {
+      "metric": "numeric",
+      "group": "folded",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Shape, margin, argmax, zero and damage probes on a synthetic bank"
+    }
+  ]
+}
