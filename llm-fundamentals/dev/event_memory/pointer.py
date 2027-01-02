@@ -219,13 +219,13 @@ def measure(row,p,sel,ids,s,k,lex):
     return info
 
 
-def evaluate(net,study,extra,tok,folder,auditing):
+def evaluate(net,study,extra,tok,folder,auditing,predict=infer):
     rng = np.random.default_rng(SEED)
     scores,details = {},{}
     for k,row in [*study.items(),('new',extra)]:
         n = row['x'].shape[1]
         lex = dictionaries(tok,EXTRA if k=='new' else panel.NAMES)
-        wire,selected,s = infer(net,row['x'])
+        wire,selected,s = predict(net,row['x'])
         ids = unpack(wire)[0]
         # The only sufficient inference artifact is the twelve-byte wire.
         v = labels(ids,lex)

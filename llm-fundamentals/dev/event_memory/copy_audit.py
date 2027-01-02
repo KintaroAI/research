@@ -119,7 +119,7 @@ def recount(y, p, family, pos, k, reported):
     return scores
 
 
-def audit(roots: Path, out: Path, tok: Path):
+def audit(roots: Path, out: Path, tok: Path, arms=ARMS):
     pieces = [bytes.fromhex(v) for v in json.loads((tok/'pieces.json').read_text())]
     old, names = dictionary(NAMES, pieces)
     extra, unseen = dictionary(EXTRA, pieces)
@@ -134,7 +134,7 @@ def audit(roots: Path, out: Path, tok: Path):
         panels[k] = panel(roots/f'study{k}.npz', k, pieces, old, things, False)
     panels['new8'] = panel(out/'new8.npz', 8, pieces, extra, things, True)
     result = {}
-    for arm in ARMS:
+    for arm in arms:
         folder = out/arm
         results = json.loads((folder/'results.json').read_text())
         results['new8'] = json.loads((folder/'extra.json').read_text())
@@ -156,5 +156,5 @@ def audit(roots: Path, out: Path, tok: Path):
         check(decision == json.loads((folder/'decision.json').read_text()), f'{arm} gates')
         result[arm] = dict(decisions=decision, scores=scores, selection=selection)
     (out/'audit.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
-    print('F672 audit passed', {a: r['decisions']['writer']['passed'] for a,r in result.items()})
+    print("copy audit passed", {a: r['decisions']['writer']['passed'] for a,r in result.items()})
     return result
