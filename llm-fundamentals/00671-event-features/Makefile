@@ -14,3 +14,4 @@ PY=../dev/venv/bin/python -Bu
 all: check fit audit
 check fit audit:
 	$(PY) -m event_memory.features $@ "$(ROOTS)" "$(INPUT)" "$(E5)" "$(OUT)" "$(SPEC)"
+	$(if $(filter audit,$@),$(PY) -m event_memory.overlap "$(ROOTS)" "$(OUT)")
