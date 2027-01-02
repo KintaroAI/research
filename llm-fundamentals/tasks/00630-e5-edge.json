@@ -1,0 +1,205 @@
+{
+  "id": "memory-graph",
+  "plan": "llm-fundamentals/tasks/00630-e5-edge.md",
+  "plan_sha256": "f5d0ce607146d58fe7b37a27351ce2a7c83187d10882d4fa2bdffec0f0668010",
+  "claim": "Can replacing a covered edge retain 522 of 580 exact old successes per order and improve the shared successes at the same score limits?",
+  "setup": "F640 four placement endpoints, old snapshot replay, unchanged bounded traversal, one alternate base replacement rule.",
+  "input": [
+    {
+      "metric": "workload",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Archive, old eligibility, permutations, address checks"
+    },
+    {
+      "metric": "workload",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Archive, old eligibility, permutations, address checks"
+    },
+    {
+      "metric": "workload",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Archive, old eligibility, permutations, address checks"
+    },
+    {
+      "metric": "workload",
+      "group": "orders",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Archive, old eligibility, permutations, address checks"
+    },
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Known single and full chain scoring"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "original",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "All prior endpoint answers and counter traces from old snapshots"
+    },
+    {
+      "metric": "replay",
+      "group": "last",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "All prior endpoint answers and counter traces from old snapshots"
+    },
+    {
+      "metric": "replay",
+      "group": "shuffle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "All prior endpoint answers and counter traces from old snapshots"
+    },
+    {
+      "metric": "replay",
+      "group": "half",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "All prior endpoint answers and counter traces from old snapshots"
+    },
+    {
+      "metric": "cues",
+      "group": "Flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "H32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Same",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Path",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "probe",
+      "group": "insertions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Instrumented kernel counts, saturation, alternative links, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Instrumented kernel counts, saturation, alternative links, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "continued",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Instrumented kernel counts, saturation, alternative links, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 72,
+      "reason": "Instrumented kernel counts, saturation, alternative links, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "reachable",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Instrumented kernel counts, saturation, alternative links, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "evicted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Instrumented kernel counts, saturation, alternative links, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "alternate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Instrumented kernel counts, saturation, alternative links, ties and continuation"
+    }
+  ]
+}
