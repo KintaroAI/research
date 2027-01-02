@@ -1,14 +1,32 @@
 [
   {
+    "id": "memory-second",
+    "track": "main",
+    "title": "Can a first search decide whether to pay for a second?",
+    "hypothesis": "A weak leading cosine could indicate that opening another path is more useful now than on the next request.",
+    "test": "Time first, Near optional and one extra call per two requests. Compare a running cutoff on top score or gap versus a coin and alternation. Reverse directions as a control.",
+    "prerequisite": "Replay F632 rankings and same-target scores. Verify causal state, prefix changes, label independence, forced choices and equal comparisons.",
+    "stop": "Stop on mismatched calls, future dependence or unavailable results. Require gains over expected random and identify which targets actually survive.",
+    "cost": "One CPU replay over logged searches.",
+    "evidence": [
+      "F632",
+      "F624",
+      "F573",
+      "F576",
+      "F542"
+    ]
+  },
+  {
     "id": "memory-growth",
     "track": "main",
-    "title": "Do two paths earn their cost at multiple target ages?",
-    "hypothesis": "Disjoint misses could justify adding a time path if a single wider tree cannot recover them.",
-    "test": "Compare paired paths with wider single paths at 2,020 equal dot products at the endpoint. Keep four final addresses. Report age, coverage, storage and duplicate work. Recheck target placements.",
-    "prerequisite": "Replay F624 after disjoint controls. Verify query comparisons per arm including duplicate leaves. Pin prefix and age, check exact evidence, damage and tie handling.",
-    "stop": "Stop for unequal work, changed inputs, or weak controls. Account separately for the 199 missing in both original paths.",
-    "cost": "CPU replays over saved F624 branches and matched controls.",
+    "title": "Can a bounded graph retain old successes after dispersing them?",
+    "hypothesis": "Close neighbors in the embedding space could be easier to recover than a sequence of closed pairs after unrelated observations intervene.",
+    "test": "Compare a cheap capped graph with F631 width 32 on the original and F632 placements. Count actual write and lookup work and preserved wins across all four orders.",
+    "prerequisite": "Recheck the 934 exact rankings, all four F632 order hashes and graph counting controls. Separate changed traversal from insertion quality.",
+    "stop": "Stop on charge errors or hidden scans. Report placement reversals even when the aggregate passes.",
+    "cost": "Four serial graph builds and verified snapshots.",
     "evidence": [
+      "F632",
       "F631",
       "F624",
       "F623",

@@ -2478,3 +2478,7 @@ retrieval failures from limits of the reader.
 ## Use a counted graph as the indexed retrieval reference
 
 **1 January 2027** · [F631](llm-fundamentals/00631-e5-graph/README.md) HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. Retain the complete scan and the two bounded trees. The graph is a strong reference for quality and read cost. A shallow queue cannot guarantee a hard search budget.
+
+## Require a placement check before choosing two paths
+
+**1 January 2027** · [F632](llm-fundamentals/00632-e5-dual/README.md) Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. For interleaved streams retain the wider similarity path and graph as comparison points. Repeat exact rankings under any new placement and track which successes survive.

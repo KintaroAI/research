@@ -13,7 +13,7 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 3 | [F625](llm-fundamentals/00625-e5-latent/README.md) · Does predicting missing information make better summaries? | Compare retrieval, reconstruction and masked latent prediction. Test unseen depth and collapse. |
 | 4 | [F626](llm-fundamentals/00626-e5-links/README.md) · Can the first return lead to a second fact? | Break links and compare extra search on the same evidence pool. |
 | 5 | [F627](llm-fundamentals/00627-e5-reader/README.md) [F628](llm-fundamentals/00628-e5-bridge/README.md) [F629](llm-fundamentals/00629-e5-explicit/README.md) [F630](llm-fundamentals/00630-e5-prefix/README.md) · Can a frozen reader reason directly from summaries? | Verify the reader on originals, empty and wrong memory before teaching an interface. |
-| 6 | [F631](llm-fundamentals/00631-e5-graph/README.md) · Do time and similarity complement each other? | Compare two paths with one at equal total work. Add conventional indexed RAG and count both insertions and queries. |
+| 6 | [F631](llm-fundamentals/00631-e5-graph/README.md) [F632](llm-fundamentals/00632-e5-dual/README.md) · Do time and similarity complement each other? | Compare two paths with one at equal total work. Add conventional indexed RAG and count both insertions and queries. |
 | 7 | When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
 | 8 | Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
 | 9 | Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
@@ -39,3 +39,5 @@ linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the c
 **[F630](llm-fundamentals/00630-e5-prefix/README.md)** · A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription.
 
 **[F631](llm-fundamentals/00631-e5-graph/README.md)** · HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests.
+
+**[F632](llm-fundamentals/00632-e5-dual/README.md)** · Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements.

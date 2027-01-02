@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F632] Test the same questions after moving their targets. Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. The complete rankings stayed fixed. Match original and total comparisons and count repeated leaves.
+
 [F631] Count both index construction and query work. HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. The graph links can change. Eight snapshots restored all past searches.
 
 [F630] Match conditional changes and evaluate the actual answers independently. A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. Direction uses paired teacher states during evaluation. One isolated observation can be much harder.
@@ -5170,7 +5172,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1275 numbered reports**. The 730 recent records include replications,
+As of 2027-01-01 the toolbox links all **1276 numbered reports**. The 731 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5178,7 +5180,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 632 | [F22]–[F631] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 633 | [F22]–[F632] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6473,3 +6475,4 @@ Run `./research check` after editing.
 [F629]: llm-fundamentals/00629-e5-explicit/README.md
 [F630]: llm-fundamentals/00630-e5-prefix/README.md
 [F631]: llm-fundamentals/00631-e5-graph/README.md
+[F632]: llm-fundamentals/00632-e5-dual/README.md

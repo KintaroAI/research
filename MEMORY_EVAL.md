@@ -568,3 +568,13 @@ Verify `audit.json` and all eight snapshots. Compare retained exact
 hits, total successes and overlap separately. Include the full build
 once per alternative. Average lookup work alone can hide the cost
 of learning a new neighborhood.
+
+### Test equal work after moving targets
+
+[F632](llm-fundamentals/00632-e5-dual/README.md) rebuilds both F624
+forests with different placements of identical vectors. Verify exact
+top-four membership under the new tie keys before comparing routes.
+Count duplicate leaves during fusion. Check `replay.json` and
+`audit.json` and inspect `summary.json` for paired wins across
+placements. Separate one-cue and all-cue figures. The two dispersed
+orders share most local neighborhoods.

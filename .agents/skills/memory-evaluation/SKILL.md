@@ -71,6 +71,9 @@ If asked only to explain existing results, use the reference directly.
   For [F631](../../../MEMORY_EVAL.md#compare-indexed-rag-with-online-trees)
   count native insert and search comparisons. Retain the exact scan
   and verify old requests using saved graph versions.
+  For [F632](../../../MEMORY_EVAL.md#test-equal-work-after-moving-targets)
+  verify equal total and leaf dots, per-order ties and paired survival
+  on the very same targets. Include repeated scoring in the budget.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

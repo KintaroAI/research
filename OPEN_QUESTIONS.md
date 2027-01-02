@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Does a dual tree earn its cost?
+## Can the first return tell us when to run a second search?
 
-**1 January 2027** · [F631](llm-fundamentals/00631-e5-graph/README.md) HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. Combine the F624 time and similarity paths and compare widening one path at exactly the same total and leaf comparisons. Move the same targets to new positions. Compare both paths with the same endpoint reference and report how many distinct leaves they score.
+**1 January 2027** · [F632](llm-fundamentals/00632-e5-dual/README.md) Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. Check whether the first return can allocate one extra search per two arrivals. Compare a rolling threshold on cosine or gap against a fair coin at identical cost. Require no hindsight on the next request. Count changes on the same old hits and after moving targets.
 
 ## Can one objective serve both single passages and sets of sessions?
 

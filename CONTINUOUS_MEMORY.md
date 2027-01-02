@@ -774,6 +774,12 @@ HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 compar
 
 Use HNSW width 32 as the current indexed reference. Keep originals and historical access separate. Budget the insertion workload and distinguish observed costs from growth guarantees.
 
+## [F632](llm-fundamentals/00632-e5-dual/README.md) · Do two organizations earn their cost?
+
+Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. The 934 exact rankings stayed fixed. Only 28 of 521 Dual hits after moving the block to the end were waiting leaf roots.
+
+Hold the number of terminal and internal scores constant. One extra grouping can help when old material arrived in a block. Use the dispersed control before deploying on an interleaved stream.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare
