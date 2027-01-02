@@ -12,3 +12,4 @@ PY=../dev/venv/bin/python -Bu
 all: check cache fit audit
 check cache fit audit:
 	$(PY) -m event_memory.roles $@ "$(INPUT)" "$(OUT)" "$(SPEC)"
+	$(if $(filter audit,$@),$(PY) -m event_memory.integrity "$(OUT)")
