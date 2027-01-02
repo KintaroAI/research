@@ -60,9 +60,10 @@ def distinct(arrays):
     return np.unique(x.view('V16')).view('<i2').reshape(-1,8).astype(np.int64)
 
 
-def e5_inputs(tok,enc,ids):
+def e5_inputs(tok,enc,ids,additional=None):
     from e5_memory.encode import P
     words = panel.vocab(tok)
+    words.update(additional or {})
     by_id = {v:w for w,v in words.items()}
     assert len(by_id)==len(words)
     lex = np.full(10000,-1,dtype=np.int64)
@@ -82,7 +83,7 @@ def e5_inputs(tok,enc,ids):
 
 
 @torch.no_grad()
-def features(base,e5,ids,source):
+def features(base,e5,ids,source,additional=None):
     if source=='local':
         path = base/'exp_00258/001_dense/terminal.pt'
         assert sha(path)==LOCAL
@@ -96,7 +97,7 @@ def features(base,e5,ids,source):
     else:
         from e5_memory.encode import Encoder
         enc = Encoder(e5)
-        x,prefix,suffix = e5_inputs(base/'exp_00257/001_corpus',enc,ids)
+        x,prefix,suffix = e5_inputs(base/'exp_00257/001_corpus',enc,ids,additional)
         def both(z):
             full = torch.cat([targets(prefix).expand(len(z),-1),z,
                               targets(suffix).expand(len(z),-1)],1)
@@ -115,9 +116,9 @@ def features(base,e5,ids,source):
         yield source+'_'+label, Lookup(ids,z),digest(z)
 
 
-def sources(base,e5,ids):
+def sources(base,e5,ids,additional=None):
     for source in ('local','e5'):
-        yield from features(base,e5,ids,source)
+        yield from features(base,e5,ids,source,additional)
 
 
 def check(roots,base,e5,out,spec):
