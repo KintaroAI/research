@@ -1,0 +1,141 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00652-e5-partners.md",
+  "plan_sha256": "6385b819c66cfc6ebff0dacb9cffe57ead74a3002c1da647fd97a7c1b924abc6",
+  "claim": "Does practicing additional partners at fixed actor frequencies improve four-slot transfer on pairings outside the normalization archive?",
+  "setup": "Freeze F648 inputs, start and optimization. Rotate only the eight pairs, then compare final predictions with Varied1024 on F660.",
+  "input": [
+    {
+      "metric": "schedule",
+      "group": "options",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1527,
+      "reason": "Train-only edges, matched actor frequencies and exactly balanced eight-update cycles"
+    },
+    {
+      "metric": "schedule",
+      "group": "cycles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Train-only edges, matched actor frequencies and exactly balanced eight-update cycles"
+    },
+    {
+      "metric": "schedule",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 45,
+      "reason": "Train-only edges, matched actor frequencies and exactly balanced eight-update cycles"
+    },
+    {
+      "metric": "schedule",
+      "group": "actors",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12,
+      "reason": "Train-only edges, matched actor frequencies and exactly balanced eight-update cycles"
+    },
+    {
+      "metric": "schedule",
+      "group": "requests",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32768,
+      "reason": "Train-only edges, matched actor frequencies and exactly balanced eight-update cycles"
+    },
+    {
+      "metric": "schedule",
+      "group": "distinct",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1440,
+      "reason": "Train-only edges, matched actor frequencies and exactly balanced eight-update cycles"
+    },
+    {
+      "metric": "held",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 21,
+      "reason": "F660 primary pairs and frozen outside-normalization requests excluded from training"
+    },
+    {
+      "metric": "held",
+      "group": "requests",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "F660 primary pairs and frozen outside-normalization requests excluded from training"
+    }
+  ],
+  "control": [
+    {
+      "metric": "teacher",
+      "group": "direct",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2880,
+      "reason": "Match direct Qwen logits to F643 states for all eligible pairs and require correct actor swaps"
+    },
+    {
+      "metric": "teacher",
+      "group": "reverse",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2880,
+      "reason": "Match direct Qwen logits to F643 states for all eligible pairs and require correct actor swaps"
+    },
+    {
+      "metric": "repeat",
+      "group": "start",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Recover F648 start and endpoint, F660 Varied1024 top two and F648 first update gradient"
+    },
+    {
+      "metric": "repeat",
+      "group": "final",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Recover F648 start and endpoint, F660 Varied1024 top two and F648 first update gradient"
+    },
+    {
+      "metric": "repeat",
+      "group": "held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4224,
+      "reason": "Recover F648 start and endpoint, F660 Varied1024 top two and F648 first update gradient"
+    },
+    {
+      "metric": "repeat",
+      "group": "gradient",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Recover F648 start and endpoint, F660 Varied1024 top two and F648 first update gradient"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "score",
+      "group": "fixtures",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Reversal, role and tie fixtures and F660 text, reversed and empty controls on the outside pairs"
+    },
+    {
+      "metric": "score",
+      "group": "text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "Reversal, role and tie fixtures and F660 text, reversed and empty controls on the outside pairs"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F663](llm-fundamentals/00663-e5-six/README.md)
 Six-bit graphs kept 557, 533, 536 and 538 of 580 exact old hits in four orders. All cleared the 522 floor at about 22.9% of raw disk size. Only 492 of the same hits survived every order against 493 raw and 460 at four bits. The native graph still expands to 504.5 MB. The exhaustive six-bit scan retained all 580 exact old hits. Every graph miss was absent from the scored candidates.
 
-**Next** · Change which familiar people practice together. Hold individual exposures, training steps and the four-slot projection fixed. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Then ask the reader to check the known role within the E5 shortlist. Keep the closed exam sealed.
+**Running** · [F664](llm-fundamentals/00664-e5-partners/README.md), lab partners664. Change which familiar people practice together. Hold individual exposures, training steps and the four-slot projection fixed. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Then ask the reader to check the known role within the E5 shortlist. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
