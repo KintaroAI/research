@@ -1,0 +1,101 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00642-e5-persist.md",
+  "plan_sha256": "01716e20e6e275ea4a8e78bccb5222a0b0e1ad6343b7fb10da9b8b6c02866a2a",
+  "claim": "Does color variation keep solving the same unused combinations after equal continued training?",
+  "setup": "Resume the red and varied adapters at 1024 steps with their original optimizer states. Keep the teacher frozen.",
+  "input": [
+    {
+      "metric": "archive",
+      "group": "red",
+      "op": "==",
+      "limit": 1,
+      "min_count": 19,
+      "reason": "Both archived adapter and optimizer states are exact after reload"
+    },
+    {
+      "metric": "archive",
+      "group": "varied",
+      "op": "==",
+      "limit": 1,
+      "min_count": 19,
+      "reason": "Both archived adapter and optimizer states are exact after reload"
+    }
+  ],
+  "control": [
+    {
+      "metric": "repeat",
+      "group": "red",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Reproduce both prior terminal predictions and F648 decisions"
+    },
+    {
+      "metric": "repeat",
+      "group": "varied",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Reproduce both prior terminal predictions and F648 decisions"
+    },
+    {
+      "metric": "repeat",
+      "group": "previous",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Reproduce both prior terminal predictions and F648 decisions"
+    },
+    {
+      "metric": "teacher",
+      "group": "direct",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Check direct logits and require reversed addresses to fail"
+    },
+    {
+      "metric": "teacher",
+      "group": "reverse",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Check direct logits and require reversed addresses to fail"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "score",
+      "group": "fixtures",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Require ties, reversal and collapsed orders to score correctly"
+    },
+    {
+      "metric": "stream",
+      "group": "red",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Repeat the original schedules, matching roles, names and verbs. No unused color in either schedule."
+    },
+    {
+      "metric": "stream",
+      "group": "varied",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Repeat the original schedules, matching roles, names and verbs. No unused color in either schedule."
+    },
+    {
+      "metric": "stream",
+      "group": "aligned",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32768,
+      "reason": "Repeat the original schedules, matching roles, names and verbs. No unused color in either schedule."
+    }
+  ]
+}
