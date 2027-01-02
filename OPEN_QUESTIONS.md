@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## Can prior language features help on shifted grammar?
+## Can a learned pointer separate word identity from event roles?
 
-**2 January 2027** · [F670](llm-fundamentals/00670-event-writer/README.md) The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging. Compare frozen lexical and contextual features in the same event writer before changing the merge.
+**2 January 2027** · [F671](llm-fundamentals/00671-event-features/README.md) At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone. Score each original token for each role and copy the winner. Test role binding separately from predicting identities, including unseen names.
 <!-- end open event summaries -->

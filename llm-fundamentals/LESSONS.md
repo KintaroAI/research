@@ -1016,3 +1016,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F669](00669-event-geometry/README.md) With local cosine tests, balance each reversal and score all four comparisons jointly. Hold out a placement as well as a spelling.
 
 [F670](00670-event-writer/README.md) Train the same compressor at leaves and merges. Check isolated wording before interpreting a miss at a deeper node.
+
+[F671](00671-event-features/README.md) Score matching and identity on the same rows. Recompute the eight-piece feature cache from the pinned language checkpoints. Keep unknown wording separate from new actors.

@@ -28,3 +28,7 @@ Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for 
 ## [F670](llm-fundamentals/00670-event-writer/README.md) · A shared role-trained writer transfers across positions
 
 The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging.
+
+## [F671](llm-fundamentals/00671-event-features/README.md) · A matching key can lose the names
+
+At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone.
