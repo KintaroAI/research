@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F673](llm-fundamentals/00673-event-fusion/README.md) · Can balanced evidence from two frozen pointers repair role direction without promoting background words? See [campaign](EVENT_SUMMARIES.md), `./lab status events673` and [plan](llm-fundamentals/tasks/00661-event-fusion.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F672](llm-fundamentals/00672-event-pointer/README.md)
 A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases.
 

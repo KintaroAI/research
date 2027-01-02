@@ -847,6 +847,7 @@ pip install torch numpy
 | [00670-event-writer](./00670-event-writer/) | Verified | Two 64-wide slots, one seed, 8,000 updates. The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging. |
 | [00671-event-features](./00671-event-features/) | Verified | Four frozen input paths, seed 670, 8,000 updates each. At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone. |
 | [00672-event-pointer](./00672-event-pointer/) | Verified | Four linear fits, seed 672, 2,000 updates each. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. |
+| [00673-event-fusion](./00673-event-fusion/) | Running | Can balanced evidence from two frozen pointers repair role direction without promoting background words? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

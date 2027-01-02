@@ -1,0 +1,85 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00661-event-fusion.md",
+  "plan_sha256": "7e7369f1c711168a9e0773af48bfda4b73b4d133ff5944c37511b990451fb50c",
+  "claim": "Can balanced evidence from two frozen pointers repair role direction without promoting background words?",
+  "setup": "Use the F672 TinyStories and E5 contextual pointers unchanged. Recompute each score from the same features. Verify the cached feature hashes and reproduce the original F672 ID and strength bytes. No additional training. Use the original study and new-name panels. Keep the confirmation pairs separate.",
+  "input": [
+    {
+      "metric": "weights",
+      "group": "local_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Frozen trained pointer digest"
+    },
+    {
+      "metric": "weights",
+      "group": "e5_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Frozen trained pointer digest"
+    },
+    {
+      "metric": "median",
+      "group": "local_context",
+      "op": ">",
+      "limit": 0,
+      "min_count": 20480,
+      "reason": "All three true-role training margins have a positive median"
+    },
+    {
+      "metric": "median",
+      "group": "e5_context",
+      "op": ">",
+      "limit": 0,
+      "min_count": 20480,
+      "reason": "All three true-role training margins have a positive median"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "local_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Original correctly ordered stored ID and strength bytes"
+    },
+    {
+      "metric": "replay",
+      "group": "e5_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Original correctly ordered stored ID and strength bytes"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "flat",
+      "group": "free",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Nonrecursive agreement including boundary choices and ties"
+    },
+    {
+      "metric": "flat",
+      "group": "bound",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Nonrecursive agreement including boundary choices and ties"
+    },
+    {
+      "metric": "flat",
+      "group": "locate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Nonrecursive agreement including boundary choices and ties"
+    }
+  ]
+}
