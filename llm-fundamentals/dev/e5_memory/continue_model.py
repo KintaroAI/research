@@ -37,15 +37,20 @@ def read_arrays(reader, prior, out):
 
 
 @torch.no_grad()
-def head(reader, states):
-    # Same final position, output dtype and head as Reader.logits.
-    return reader.net.lm_head(states[:, None])[:, 0].float()
+def head(reader, states, positions):
+    # Direct Qwen passes the last-position view of [batch, positions, width]
+    # to the output layer. A contiguous copy can change BF16 rounding.
+    # Restore that stride without retaining the earlier hidden states.
+    shape = (len(states), positions, states.shape[-1])
+    last = states.new_empty(shape)[:, -1:]
+    last[:, 0].copy_(states)
+    return reader.net.lm_head(last)[:, 0].float()
 
 
 def forward(reader, net, arrays, ids, roles):
     x, states, suffix = arrays
     inputs = torch.cat([compose(reader, net(x[ids])), suffix[roles]], dim=1)
-    return reader.logits(inputs), head(reader, states[ids, roles])
+    return reader.logits(inputs), head(reader, states[ids, roles], 3+8+suffix.shape[1])
 
 
 def winners(scores, ids):
@@ -157,7 +162,7 @@ def cache_teacher(reader, prior, out):
     checks = []
     for role, expected in enumerate(references):
         for block, batch in enumerate(restored[:, role].split(BATCH)):
-            logits = head(reader, batch.contiguous())
+            logits = head(reader, batch.contiguous(), full.shape[1])
             require(torch.isfinite(logits).all().item(), "teacher logits")
             if block == 0:
                 require(torch.equal(logits, expected), "cached head logits")
