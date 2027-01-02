@@ -1,0 +1,157 @@
+{
+  "id": "memory-links",
+  "plan": "llm-fundamentals/tasks/00633-e5-expand.md",
+  "plan_sha256": "36bb8a7998aaf897b2c413b07f3fff3d36fc0216514b793ad56a18576b3b4ca5",
+  "claim": "Does a second title read from a newly promoted paragraph recover more three- and four-source evidence than another initial result?",
+  "setup": "F626 replay, 2417 reused MuSiQue histories, two body reads per policy, all titles checked and four output slots.",
+  "input": [
+    {
+      "metric": "replay",
+      "group": "evidence",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2417,
+      "reason": "F626 independent replay, official records, E5 windows, switches, title representatives and dependencies"
+    },
+    {
+      "metric": "replay",
+      "group": "switches",
+      "op": "==",
+      "limit": 1,
+      "min_count": 467,
+      "reason": "F626 independent replay, official records, E5 windows, switches, title representatives and dependencies"
+    },
+    {
+      "metric": "replay",
+      "group": "titles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 42084,
+      "reason": "F626 independent replay, official records, E5 windows, switches, title representatives and dependencies"
+    },
+    {
+      "metric": "replay",
+      "group": "windows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 48320,
+      "reason": "F626 independent replay, official records, E5 windows, switches, title representatives and dependencies"
+    },
+    {
+      "metric": "replay",
+      "group": "edges",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3987,
+      "reason": "F626 independent replay, official records, E5 windows, switches, title representatives and dependencies"
+    }
+  ],
+  "control": [
+    {
+      "metric": "fixtures",
+      "group": "follow",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Isolated cue swaps in fresh synthetic histories, damaged and edge cases"
+    },
+    {
+      "metric": "fixtures",
+      "group": "parallel",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Isolated cue swaps in fresh synthetic histories, damaged and edge cases"
+    },
+    {
+      "metric": "fixtures",
+      "group": "bridge",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Isolated cue swaps in fresh synthetic histories, damaged and edge cases"
+    },
+    {
+      "metric": "fixtures",
+      "group": "shift",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Isolated cue swaps in fresh synthetic histories, damaged and edge cases"
+    },
+    {
+      "metric": "fixtures",
+      "group": "gates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12,
+      "reason": "Isolated cue swaps in fresh synthetic histories, damaged and edge cases"
+    },
+    {
+      "metric": "swap",
+      "group": "forward",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "F626 first title swap on both arrival orders"
+    },
+    {
+      "metric": "swap",
+      "group": "reverse",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "F626 first title swap on both arrival orders"
+    },
+    {
+      "metric": "literal",
+      "group": "mqar",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "F626 title-free MQAR and rotated literal retrieval"
+    },
+    {
+      "metric": "literal",
+      "group": "rotated",
+      "op": "==",
+      "limit": 1,
+      "min_count": 116,
+      "reason": "F626 title-free MQAR and rotated literal retrieval"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "drop",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1252,
+      "reason": "Every full support set passes and every support deletion fails"
+    },
+    {
+      "metric": "drop",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 760,
+      "reason": "Every full support set passes and every support deletion fails"
+    },
+    {
+      "metric": "drop",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 405,
+      "reason": "Every full support set passes and every support deletion fails"
+    },
+    {
+      "metric": "preserve",
+      "group": "paired",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Identical positions under F626 damage"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F644](llm-fundamentals/00644-e5-canonical/README.md)
 All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. All 337 rotations changed the reader scores. For the two close cases the cosine winner was correct, but neither had the prescribed separation from the other.
 
-**Next** · Compare reading a newly promoted paragraph with reading the second original result on MuSiQue, holding body reads, title checks and output slots fixed. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-links`. F643 still needs a training curve before transfer. Keep the closed exam sealed.
+**Running** · [F645](llm-fundamentals/00645-e5-expand/README.md), lab expand645. Compare reading a newly promoted paragraph with reading the second original result on MuSiQue, holding body reads, title checks and output slots fixed. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-links`. F643 still needs a training curve before transfer. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
