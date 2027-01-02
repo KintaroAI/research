@@ -1016,6 +1016,12 @@ Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffl
 
 Four bits miss the retention floor twice. The compact graph rarely visits the missed target, even when its compressed vector is good enough for flat search.
 
+## [F662](llm-fundamentals/00662-e5-cues/README.md) · Can the reader find the event to read?
+
+A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. E5 put the right record in its first four on 8,189 requests, but ranked it first 4,357 times and solved only one 16-request combination with correct evidence.
+
+The learned words can support a manually specified role index on these examples. A natural next step is to ask the reader about the known person within the E5 shortlist.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

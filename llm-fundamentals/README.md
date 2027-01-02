@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 662 experiments listed. [F00661](00661-e5-orders/README.md) · [Run the suite](../MEMORY_EVAL.md). Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor.
+**State (2027-01-02)** · 663 experiments listed. [F00662](00662-e5-cues/README.md) · [Run the suite](../MEMORY_EVAL.md). A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -836,7 +836,7 @@ pip install torch numpy
 | [00659-e5-slots](./00659-e5-slots/) | Verified | On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. |
 | [00660-e5-held](./00660-e5-held/) | Verified | The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. |
 | [00661-e5-orders](./00661-e5-orders/) | Verified | Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor. The same-ID intersection fell from 493 raw hits to 460 compressed. Even perfect ranking of the Last candidates could reach only 519. |
-| [00662-e5-cues](./00662-e5-cues/) | Running | Can decoded actor and role keys retrieve the correct transfer and preserve 90 percent of previously solved combinations without a supplied event ID? |
+| [00662-e5-cues](./00662-e5-cues/) | Verified | A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

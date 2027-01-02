@@ -2598,3 +2598,7 @@ retrieval failures from limits of the reader.
 ## Reject four-bit keys as a default across orders
 
 **2 January 2027** · [F661](llm-fundamentals/00661-e5-orders/README.md) Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor. The same-ID intersection fell from 493 raw hits to 460 compressed. Even perfect ranking of the Last candidates could reach only 519. Test six-bit keys without changing the graph or search budget. Keep all three limits.
+
+## Separate lookup from answering even on controlled transfers
+
+**2 January 2027** · [F662](llm-fundamentals/00662-e5-cues/README.md) A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. Use E5 for a shortlist and test a reader question about the known role to locate the right transfer without parsing stored words.

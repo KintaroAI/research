@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can a cue recover the right event without an address?
+## Does higher key precision repair the four-bit failures?
 
-**2 January 2027** · [F661](llm-fundamentals/00661-e5-orders/README.md) Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor. The same-ID intersection fell from 493 raw hits to 460 compressed. Even perfect ranking of the Last candidates could reach only 519. Remove the supplied address from F656 with matched archives where a name, role and color identify one event. Score retrieval and reading together. Keep every cue ambiguous across pools and unambiguous within one.
+**2 January 2027** · [F662](llm-fundamentals/00662-e5-cues/README.md) A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. Retest all four graph orders at six bits with the unchanged 90 percent retention floor and one-quarter storage cap. Score against the same article groups.
 
 ## Can one objective serve both single passages and sets of sessions?
 

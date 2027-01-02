@@ -795,3 +795,10 @@ probes. Require both participant orders, questions and verbs at once.
 addresses exactly once. Apply the same raw eligible mask in each order.
 Count individual floors, common cases and how many losses still occur
 with exhaustive search on decoded keys.
+
+### Recover an event from a cue
+
+[F662](llm-fundamentals/00662-e5-cues/README.md) makes each cue unique
+within an archive and balances sixteen answers across archives.
+Check the first record, coverage at four and correct answers with
+the right evidence. Test role reversal, collisions and empty keys.
