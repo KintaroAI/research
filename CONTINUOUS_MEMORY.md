@@ -938,3 +938,47 @@ they go?" can read different details from the same cached chapter.
   spending saved compute on deeper retrieval improves reasoning.
 
 This is a proposal. The E5 parent comparison measures retrieval only.
+
+## A rolling attention cache for the continuous stream
+
+**Proposal · 1 January 2027.** Keep one context and two kinds of
+retained positions in its attention cache. A ring buffer holds recent
+tokens. A small number of positions hold summaries that should stay
+accessible longer. Keep the originals in the searchable archive.
+
+At inference, for each new token and each causal layer, compute its Q,
+K and V. Let the new Q attend to allowed keys including its own, mix
+the corresponding values and pass the result to the next layer. Keep
+the K and V for future tokens. Earlier queries have already produced
+their outputs. Reuse storage with a circular write pointer. The slot
+number in the buffer and the token's position in the stream are distinct.
+See the [KV cache explanation](https://huggingface.co/docs/transformers/en/cache_explanation)
+and the [rolling buffer in Mistral](https://arxiv.org/pdf/2310.06825).
+
+For example, after reading A B C D, an old block A B can leave the
+window. Append a new summary S(AB) at the current time. Keep C and D
+as they were processed and let the next token read C, D and S(AB).
+Record which part of the past S describes. The model has continuously
+experienced the original events. C and D can still carry their influence.
+Replacing the original prefix with S and asking what C and D *would
+have meant under the shorter prefix* is a different calculation. Exact
+agreement with that fresh read requires recomputing affected states.
+
+With W recent positions and M retained summary positions, attention
+scores at most W + M keys per head per step. This requires a kernel
+that reads only those positions. O(N log N) total attention work is
+possible if the number of visible positions is O(log N) at fixed
+model width and depth. Account separately for producing summaries,
+retrieval, memory writes and any rebuilding. Reuse assumes fixed
+weights and consistent positional encoding. Invalidate affected
+cache entries when a model changes.
+
+**Test for later.** First require an exact match to the same causal
+window mask evaluated without caching, including wraparound. Then
+compare recent tokens alone, a few retained initial tokens as in
+[StreamingLLM](https://arxiv.org/abs/2309.17453), and summary tokens at
+the same total number of positions. Distinguish the cost of reading a
+summary from writing it back to memory. Measure prediction, corrections,
+recovery after interruptions, latency and bytes. [Compressive
+Transformer](https://arxiv.org/abs/1911.05507) is a related approach
+to keeping a compressed record of older activations.
