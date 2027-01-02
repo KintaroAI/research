@@ -65,7 +65,7 @@ def check(qwen,prior,prefix,out,spec):
     require(not list(out.iterdir()),"empty study folder")
     gate = Setup(out,spec)
     reference = sources(prior,prefix)
-    gate.passed("panel","cases",fixtures())
+    gate.passed("scores","cases",fixtures())
     for name,r in partitions(prior)[0].items():
         gate.passed("archive",name,r["pairs"])
     gate.passed("archive","prior",1)
