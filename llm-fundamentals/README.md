@@ -803,6 +803,7 @@ pip install torch numpy
 | [00626-e5-links](./00626-e5-links/) | Verified | A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. |
 | [00627-e5-reader](./00627-e5-reader/) | Verified | One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. |
 | [00628-e5-bridge](./00628-e5-bridge/) | Verified | With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. |
+| [00629-e5-explicit](./00629-e5-explicit/) | Running | Does repeating the generated name in a question bind a later fact correctly? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

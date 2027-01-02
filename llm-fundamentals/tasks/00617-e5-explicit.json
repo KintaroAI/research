@@ -1,0 +1,101 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00617-e5-explicit.md",
+  "plan_sha256": "5c163af20216f8011e11852b7ee0795be47b367a81529b7bbc3092dfdbd8d128",
+  "claim": "Does repeating the generated name in a question bind a later fact correctly?",
+  "setup": "Use a model-generated name as a literal cue. Independent requalification after the failed pronoun pilot.",
+  "input": [
+    {
+      "metric": "pilot",
+      "group": "prior",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Match F628 text and names"
+    },
+    {
+      "metric": "only_token",
+      "group": "text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original to explicit prompt, invariant to gold change"
+    },
+    {
+      "metric": "only_token",
+      "group": "empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original to explicit prompt, invariant to gold change"
+    },
+    {
+      "metric": "only_token",
+      "group": "opposite",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original to explicit prompt, invariant to gold change"
+    },
+    {
+      "metric": "archive",
+      "group": "main",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Intact original and reader hashes"
+    }
+  ],
+  "control": [
+    {
+      "metric": "city",
+      "group": "text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Keep the original F628 gates"
+    },
+    {
+      "metric": "city",
+      "group": "empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Keep the original F628 gates"
+    },
+    {
+      "metric": "city",
+      "group": "opposite",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Keep the original F628 gates"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "grammar",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "City and owner independently verified"
+    },
+    {
+      "metric": "exact",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Input IDs and embedded text give exactly equal logits"
+    },
+    {
+      "metric": "closures",
+      "group": "panels",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Panel checks fail on a single mistake, tie or wrong first step"
+    }
+  ]
+}
