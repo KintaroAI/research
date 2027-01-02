@@ -598,3 +598,12 @@ verify packed payloads independently before interpreting hits. Retain
 the codebook hash. Compare each residual against the same precision
 without a book. Charge decoded working memory and any reopening of
 originals separately.
+
+### Read a compressed transfer
+
+[F635](llm-fundamentals/00635-e5-rolecodes/README.md) takes
+the F627 event archive and the F634 codebooks. Qualify the original
+reader, check the same stored record answers the same way, then count
+collisions, old successes and the roles that fail first. Use the panel
+intersection and distinguish repeated panels from distinct events.
+Keep the direct token byte count beside the compressed alternatives.

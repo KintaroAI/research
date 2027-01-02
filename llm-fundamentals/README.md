@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 635 experiments listed. [F00634](00634-e5-codes/README.md) · [Run the suite](../MEMORY_EVAL.md). Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book.
+**State (2027-01-01)** · 636 experiments listed. [F00635](00635-e5-rolecodes/README.md) · [Run the suite](../MEMORY_EVAL.md). Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -809,7 +809,7 @@ pip install torch numpy
 | [00632-e5-dual](./00632-e5-dual/) | Verified | Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. |
 | [00633-e5-second](./00633-e5-second/) | Verified | With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. |
 | [00634-e5-codes](./00634-e5-codes/) | Verified | Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. |
-| [00635-e5-rolecodes](./00635-e5-rolecodes/) | Running | Can F634 compact codes preserve 90 percent of F627 ownership panels in the frozen reader? |
+| [00635-e5-rolecodes](./00635-e5-rolecodes/) | Verified | Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

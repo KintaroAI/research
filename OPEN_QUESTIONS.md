@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Which stored codes preserve direction as well as topic?
+## Can the decoder change without losing old accounts of an event?
 
-**1 January 2027** · [F634](llm-fundamentals/00634-e5-codes/README.md) Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. Send these same codes through the frozen F627 reader. Count lost actor reversals and retained complete ownership panels before testing version changes. A collision at the wrong pair can make the answer unknowable from the code.
+**1 January 2027** · [F635](llm-fundamentals/00635-e5-rolecodes/README.md) Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. Continue the F627 projection on a new cast and transfer verbs. Verify new learning, use the same archived raw and eight-bit bytes, and replay the original checkpoint. Separate damage during coding from losses after further learning.
 
 ## Can one objective serve both single passages and sets of sessions?
 

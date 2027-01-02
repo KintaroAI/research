@@ -2490,3 +2490,7 @@ retrieval failures from limits of the reader.
 ## Use direct four-bit keys as the compact retrieval reference
 
 **1 January 2027** · [F634](llm-fundamentals/00634-e5-codes/README.md) Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. Measure codebook storage and old success retention separately. Revisit product codes for larger archives with stricter storage limits.
+
+## Choose storage precision separately for retrieval and answering
+
+**1 January 2027** · [F635](llm-fundamentals/00635-e5-rolecodes/README.md) Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. Use four-bit keys for shortlisting and direct eight-bit records for the next reader test. Preserve originals for exact recovery. Check for name collisions, errors and changed wins.

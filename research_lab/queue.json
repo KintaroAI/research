@@ -1,14 +1,32 @@
 [
   {
+    "id": "memory-drift",
+    "track": "main",
+    "title": "Do archived records survive further learning in the reader?",
+    "hypothesis": "Updating only the transcription projection can break the reading of an unchanged event vector, even if the original writer stays fixed.",
+    "test": "Adapt the F627 projection on replacement names and transfer verbs. Cross names and verbs at evaluation. Reuse stored raw and qualified F635 compressed bytes. Replay frozen version.",
+    "prerequisite": "Reproduce old predictions. Require headroom, positive text pilots on all wording changes, reversal and empty controls, verified target slots and disjoint unordered pairs.",
+    "stop": "Require actual acquisition, then at least 107 of 118 original ownership panels. Report both per-codec retention and end-to-end retention. Stop on any changed frozen reference.",
+    "cost": "One RTX 3090, one 4096 step adaptation with frozen writer and language model, repeated inferences.",
+    "evidence": [
+      "F635",
+      "F634",
+      "F627",
+      "F603",
+      "F602"
+    ]
+  },
+  {
     "id": "memory-rolecodes",
     "track": "main",
-    "title": "Can the frozen reader use compressed memories of a transfer?",
-    "hypothesis": "A small distortion can preserve topical retrieval while corrupting who did what.",
-    "test": "Use F634 codecs and F627 adapter and Qwen without refitting. Count reversal collisions and retained complete panels. Include the direct token byte reference.",
-    "prerequisite": "Reproduce F627 text, raw-adapter and damaged decisions and F634 codec verification. Same stored record and suffix must yield the same prediction.",
-    "stop": "Stop on a changed uncompressed reader. Require 90 percent retention of previously correct panels per arm.",
-    "cost": "One 3090, inference only.",
+    "title": "Can a reader trained on quantized keys recover actor roles?",
+    "hypothesis": "Adapting to the same distortion encountered in use might rescue names on the four-bit path.",
+    "test": "Compare F627 fits on identical training events using raw, four-bit and quantization-aware inputs. Evaluate all combinations and reversal ceiling.",
+    "prerequisite": "Require the F635 baseline, exact decoded bytes, untouched test pairs, the F627 lexical and text checks and matching total training work.",
+    "stop": "Require the same 107 of 118 complete raw panels and compare raw transfer after adaptation.",
+    "cost": "One RTX 3090 with fresh projection fits.",
     "evidence": [
+      "F635",
       "F634",
       "F627",
       "F630"

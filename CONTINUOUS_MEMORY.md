@@ -792,6 +792,12 @@ Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes
 
 Use the direct per-row scale as a control. Check identical hits, boundary ties and actual reader decisions before relying on cosine.
 
+## [F635](llm-fundamentals/00635-e5-rolecodes/README.md) · Use separate tests for retrieval and understanding
+
+Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. With a supplied address, residual bytes kept 117 panels and cost another 12 MiB for the dictionary. Storing the eight actual token IDs would cost only 32 bytes per record.
+
+Direct Byte met the retention threshold on these events. Keep the frozen adapter and test the same bytes after real acquisition on replacement names.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

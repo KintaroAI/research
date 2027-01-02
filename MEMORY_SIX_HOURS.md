@@ -15,7 +15,7 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 5 | [F627](llm-fundamentals/00627-e5-reader/README.md) [F628](llm-fundamentals/00628-e5-bridge/README.md) [F629](llm-fundamentals/00629-e5-explicit/README.md) [F630](llm-fundamentals/00630-e5-prefix/README.md) · Can a frozen reader reason directly from summaries? | Verify the reader on originals, empty and wrong memory before teaching an interface. |
 | 6 | [F631](llm-fundamentals/00631-e5-graph/README.md) [F632](llm-fundamentals/00632-e5-dual/README.md) · Do time and similarity complement each other? | Compare two paths with one at equal total work. Add conventional indexed RAG and count both insertions and queries. |
 | 7 | [F633](llm-fundamentals/00633-e5-second/README.md) · When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
-| 8 | [F634](llm-fundamentals/00634-e5-codes/README.md) · Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
+| 8 | [F634](llm-fundamentals/00634-e5-codes/README.md) [F635](llm-fundamentals/00635-e5-rolecodes/README.md) · Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
 | 9 | Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
 
 Prioritize 1–5. Pursue later steps in the remaining time as their controls
@@ -45,3 +45,5 @@ linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the c
 **[F633](llm-fundamentals/00633-e5-second/README.md)** · With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages.
 
 **[F634](llm-fundamentals/00634-e5-codes/README.md)** · Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine.
+
+**[F635](llm-fundamentals/00635-e5-rolecodes/README.md)** · Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels.

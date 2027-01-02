@@ -80,6 +80,9 @@ If asked only to explain existing results, use the reference directly.
   For [F634](../../../MEMORY_EVAL.md#compress-passage-vectors)
   test every stored representation against the original hits and
   charge all dictionaries. Separate a decoded scan from reranking.
+  For [F635](../../../MEMORY_EVAL.md#read-a-compressed-transfer)
+  check exact actor reversals and panel retention on decoded bytes.
+  A retrieval pass and distinct codes do not qualify a reader.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.
