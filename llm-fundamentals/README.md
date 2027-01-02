@@ -837,6 +837,7 @@ pip install torch numpy
 | [00660-e5-held](./00660-e5-held/) | Verified | The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. |
 | [00661-e5-orders](./00661-e5-orders/) | Verified | Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor. The same-ID intersection fell from 493 raw hits to 460 compressed. Even perfect ranking of the Last candidates could reach only 519. |
 | [00662-e5-cues](./00662-e5-cues/) | Verified | A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. |
+| [00663-e5-six](./00663-e5-six/) | Running | Does a six-bit compact graph meet the three original requirements in all four orders? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

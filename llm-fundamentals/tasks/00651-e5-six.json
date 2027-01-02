@@ -1,0 +1,157 @@
+{
+  "id": "memory-codes",
+  "plan": "llm-fundamentals/tasks/00651-e5-six.md",
+  "plan_sha256": "f11c619e86800205fbea71b54100f2b2d6379a2ebb60a1ee81c445d26af0b59e",
+  "claim": "Does a six-bit compact graph meet the three original requirements in all four orders?",
+  "setup": "Rebuild four graphs at a higher precision with the same cap, raw exact denominator and earlier four-bit benchmark.",
+  "input": [
+    {
+      "metric": "source",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Verify keys, exact scan, raw denominator and scorer alignment"
+    },
+    {
+      "metric": "source",
+      "group": "bytes",
+      "op": "==",
+      "limit": 1,
+      "min_count": 76021760,
+      "reason": "Verify keys, exact scan, raw denominator and scorer alignment"
+    },
+    {
+      "metric": "source",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Verify keys, exact scan, raw denominator and scorer alignment"
+    }
+  ],
+  "control": [
+    {
+      "metric": "orders",
+      "group": "original",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Pin earlier raw and four-bit outcomes for all prior orders"
+    },
+    {
+      "metric": "orders",
+      "group": "last",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Pin earlier raw and four-bit outcomes for all prior orders"
+    },
+    {
+      "metric": "orders",
+      "group": "shuffle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Pin earlier raw and four-bit outcomes for all prior orders"
+    },
+    {
+      "metric": "orders",
+      "group": "half",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Pin earlier raw and four-bit outcomes for all prior orders"
+    },
+    {
+      "metric": "prefix",
+      "group": "Raw",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "192 early hits and disjoint damaged targets for both exact and graph retrieval"
+    },
+    {
+      "metric": "prefix",
+      "group": "Q",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "192 early hits and disjoint damaged targets for both exact and graph retrieval"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "codec",
+      "group": "codes",
+      "op": "==",
+      "limit": 1,
+      "min_count": 63,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "offsets",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3969,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "ties",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "rows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 37,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "invalid",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 96,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "restored",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    },
+    {
+      "metric": "codec",
+      "group": "corrupted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Verify signed fields, rounding, invalid codes, corrupted images and standalone restoration"
+    }
+  ]
+}
