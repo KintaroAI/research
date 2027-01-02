@@ -828,3 +828,10 @@ Keep address errors separate from final reader errors.
 [F666](llm-fundamentals/00666-e5-absent/README.md) removes an unrelated
 distractor on one side and the source on the other. Recompute the four
 best after each deletion. Score the two outcomes separately and jointly.
+
+### Verify a second detail
+
+[F667](llm-fundamentals/00667-e5-colorcheck/README.md) keeps the same
+four candidates and known-role answer. Verify the extra attribute
+against the originals, then test missing records and a switched value.
+Treat a perfect attribute in a fixed slot as a favorable condition.

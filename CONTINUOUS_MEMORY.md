@@ -1046,6 +1046,12 @@ Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,1
 
 The same person and action frequently occurred in a different event. A second known attribute could rule out many such answers.
 
+## [F667](llm-fundamentals/00667-e5-colorcheck/README.md) · Does an additional known attribute exclude a plausible substitute?
+
+Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. The check gained 4,326 paired successes and lost none against role alone. Switching color or reversing the known role solved zero pairs.
+
+This is evidence for checking multiple facts when available. Discovering them from unstructured records is still an open problem.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Does checking one predicted attribute suffice to reject an alternative?
+## Will bounded search and cue verification work together outside a fixed grammar?
 
-**2 January 2027** · [F666](llm-fundamentals/00666-e5-absent/README.md) Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. Keep the known-role prompt unchanged and add only the predicted color check. Compare a rotated color and a reversed role.
+**2 January 2027** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md) Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. Test bounded retrieval plus verification on larger natural archives with absent or conflicting facts. Measure source coverage before judging the reader. Include matched deletions and misleading near matches. Compare the same verifier on exact and approximate shortlists.
 
 ## Can one objective serve both single passages and sets of sessions?
 

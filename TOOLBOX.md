@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F667] Verify another known detail when several events fit the same participant. Measure its reliability separately. Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs.
+
 [F666] Delete a distractor and the matching record separately. Count grounded answers and rejection on each matched cue. Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout.
 
 [F665] Ask about the known side of an event to choose its source before requesting the other side. Compare a swapped prompt and a displaced choice. Checking the known participant in four E5 results raised grounded answers from 4,288 to 7,994 of 8,192 and complete combinations from 1 to 409 of 512. Wrong-role confirmation solved zero. A hand-written role and color key within four solved 429. Every archive had an answer.
@@ -5240,7 +5242,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1310 numbered reports**. The 765 recent records include replications,
+As of 2027-01-01 the toolbox links all **1311 numbered reports**. The 766 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5248,7 +5250,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 667 | [F22]–[F666] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 668 | [F22]–[F667] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6578,3 +6580,4 @@ Run `./research check` after editing.
 [F664]: llm-fundamentals/00664-e5-partners/README.md
 [F665]: llm-fundamentals/00665-e5-confirm/README.md
 [F666]: llm-fundamentals/00666-e5-absent/README.md
+[F667]: llm-fundamentals/00667-e5-colorcheck/README.md

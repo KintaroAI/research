@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F666](llm-fundamentals/00666-e5-absent/README.md)
-Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. Just two of 512 complete sets passed both tests for all 16 cues with StrictRole. Rule4 passed 417.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md)
+Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. The check gained 4,326 paired successes and lost none against role alone. Switching color or reversing the known role solved zero pairs.
 
-**Running** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md), lab colorcheck667. Keep the known-role prompt unchanged and add only the predicted color check. Compare a rotated color and a reversed role. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
+**Next** · Test bounded retrieval plus verification on larger natural archives with absent or conflicting facts. Measure source coverage before judging the reader. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

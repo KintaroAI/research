@@ -2618,3 +2618,7 @@ retrieval failures from limits of the reader.
 ## Require a missing-event control in addition to answer quality
 
 **2 January 2027** · [F666](llm-fundamentals/00666-e5-absent/README.md) Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. Keep the full key as a reference for structured data and isolate the contribution of color next.
+
+## Separate finding a candidate from verifying each known detail
+
+**2 January 2027** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md) Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. Keep the compact graph, the role check and the explicit key as controls on different stages. Test their combined behavior before adopting it.

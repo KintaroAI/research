@@ -173,6 +173,8 @@ If asked only to explain existing results, use the reference directly.
   freeze candidate choices before revealing requested-role answers.
   For [F666](../../../MEMORY_EVAL.md#remove-the-source) match archive
   sizes and expose neither the deleted source nor the condition.
+  For [F667](../../../MEMORY_EVAL.md#verify-a-second-detail) change
+  only the added cue and measure its accuracy before interpreting rejection.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.
