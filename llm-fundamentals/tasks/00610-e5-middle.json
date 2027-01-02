@@ -1,0 +1,205 @@
+{
+  "id": "memory-routing",
+  "plan": "llm-fundamentals/tasks/00610-e5-middle.md",
+  "plan_sha256": "289fd58d2dd87dfd7cb65287306f5a098e08bc947bb10b42a59f48b19914becd",
+  "claim": "Can replacing the hybrid's last pair scores alone recover evidence on LongMemEval while beating A on the article test?",
+  "setup": "F621 A/H + P, frozen F615 E5-base-v2 short windows, F619 C b58858855f9550e0aca68e1bc3574cce0a0d20c5f11142b5e3ccd2849bbcbe21, F444 Group 610, F611 top four at visible cutoff, SQuAD seed 621.",
+  "input": [
+    {
+      "metric": "pinned",
+      "group": "checkpoint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Keep the archived weights, observations, controls and split fixed."
+    },
+    {
+      "metric": "pinned",
+      "group": "short",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Keep the archived weights, observations, controls and split fixed."
+    },
+    {
+      "metric": "pinned",
+      "group": "F621",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Keep the archived weights, observations, controls and split fixed."
+    },
+    {
+      "metric": "pinned",
+      "group": "articles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "Keep the archived weights, observations, controls and split fixed."
+    },
+    {
+      "metric": "support",
+      "group": "one",
+      "op": "==",
+      "limit": 1,
+      "min_count": 170,
+      "reason": "Detect denominator changes."
+    },
+    {
+      "metric": "support",
+      "group": "many",
+      "op": "==",
+      "limit": 1,
+      "min_count": 300,
+      "reason": "Detect denominator changes."
+    },
+    {
+      "metric": "support",
+      "group": "over",
+      "op": "==",
+      "limit": 1,
+      "min_count": 14,
+      "reason": "Detect denominator changes."
+    },
+    {
+      "metric": "support",
+      "group": "absent",
+      "op": "==",
+      "limit": 1,
+      "min_count": 30,
+      "reason": "Detect denominator changes."
+    }
+  ],
+  "control": [
+    {
+      "metric": "cohort",
+      "group": "loss",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10,
+      "reason": "The frozen earlier losses and gains must be identifiable."
+    },
+    {
+      "metric": "cohort",
+      "group": "pair",
+      "op": "==",
+      "limit": 1,
+      "min_count": 7,
+      "reason": "The frozen earlier losses and gains must be identifiable."
+    },
+    {
+      "metric": "cohort",
+      "group": "gain",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "The frozen earlier losses and gains must be identifiable."
+    },
+    {
+      "metric": "parity",
+      "group": "A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "A and H must reproduce their real rankings and costs."
+    },
+    {
+      "metric": "parity",
+      "group": "H",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "A and H must reproduce their real rankings and costs."
+    },
+    {
+      "metric": "damage",
+      "group": "pair",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Detect a displaced target and a changed upstream representation."
+    },
+    {
+      "metric": "damage",
+      "group": "quartet",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Detect a displaced target and a changed upstream representation."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "open all",
+      "group": "A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Flat ranking matches for every tested history."
+    },
+    {
+      "metric": "open all",
+      "group": "H",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Flat ranking matches for every tested history."
+    },
+    {
+      "metric": "open all",
+      "group": "P",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Flat ranking matches for every tested history."
+    },
+    {
+      "metric": "tied",
+      "group": "A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 27,
+      "reason": "Ties and partial groups must follow the same readout."
+    },
+    {
+      "metric": "tied",
+      "group": "H",
+      "op": "==",
+      "limit": 1,
+      "min_count": 27,
+      "reason": "Ties and partial groups must follow the same readout."
+    },
+    {
+      "metric": "tied",
+      "group": "P",
+      "op": "==",
+      "limit": 1,
+      "min_count": 27,
+      "reason": "Ties and partial groups must follow the same readout."
+    },
+    {
+      "metric": "same",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Only the pair scores can differ from H."
+    },
+    {
+      "metric": "same",
+      "group": "earlier",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Only the pair scores can differ from H."
+    },
+    {
+      "metric": "same",
+      "group": "singleton",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Only the pair scores can differ from H."
+    }
+  ]
+}
