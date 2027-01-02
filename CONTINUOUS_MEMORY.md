@@ -738,6 +738,12 @@ Masked prediction retrieved 7,948/8,439 article targets at the end of search but
 
 J beat the displaced control at final retrieval by 35. The live lead appeared after the middle choice. The two paths differed upstream. Keep this a secondary result and check it on fresh articles. The conversation baseline stays unchanged.
 
+## [F626](llm-fundamentals/00626-e5-links/README.md) · Read a first result as a second cue
+
+A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. Question-only promotion reached 647 and shifted promotion 626. [Explore the seven losses and 209 gains](/home/user/data/research/llm-fundamentals/exp_00626/001_links/index.html).
+
+197 repairs used a new paragraph linked in the annotated forward direction. No decomposition reaches selection. Across all histories, any support fell by one. The benefit comes from completing chains after a good start.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

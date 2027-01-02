@@ -2454,3 +2454,7 @@ retrieval failures from limits of the reader.
 ## Retain the masked merger for further article tests only
 
 **1 January 2027** · [F625](llm-fundamentals/00625-e5-latent/README.md) Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. The final article gain over the displaced target was 35 with a positive paired interval. Keep A for conversation search. Replicate the article gain and separate the effect of gradient scaling from useful supervision before choosing a new default.
+
+## Keep a title from the first answer passage as an extra search cue
+
+**1 January 2027** · [F626](llm-fundamentals/00626-e5-links/README.md) A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. 197 gains followed an annotated forward link. Recheck under a bounded candidate list with fresh histories before using it as a general retrieval mechanism.

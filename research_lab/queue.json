@@ -1,14 +1,32 @@
 [
   {
+    "id": "memory-reader",
+    "track": "main",
+    "title": "Can frozen Qwen reason from one recalled E5 event?",
+    "hypothesis": "Order differences in a frozen event vector may be readable by a learned continuous interface and reusable for a later question.",
+    "test": "Train only on familiar transfer strings. Require correct role reversal with held-out pairs. Join the recalled event to new city assignments. Compare text, empty, reversed, shuffled and constant records.",
+    "prerequisite": "Test text prompts, answer IDs and the actual embedding path. Keep all answers and later evidence out of training. Count distinct panels.",
+    "stop": "Block the composed task if full text fails. Stop all tests if the simpler role, direction or input controls fail.",
+    "cost": "One small adapter on the 3090. The language model and E5 remain frozen.",
+    "evidence": [
+      "F626",
+      "F625",
+      "F602",
+      "F596",
+      "F590"
+    ]
+  },
+  {
     "id": "memory-links",
     "track": "integration",
-    "title": "Can a link from the first selected source recover a complete chain?",
-    "hypothesis": "For 1,580 MuSiQue questions the notebook proposed all required paragraphs, but only 307 kept them in the first four. A second selection could recover some losses.",
-    "test": "On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost.",
-    "prerequisite": "Run ./memory-eval check. Use fresh competing chains and verify that gold evidence fits. Keep candidate costs, returned bytes and decision times. Test the reader on gold and empty evidence before any answer claims. Include flat E5 as a reference for full candidate access. Preserve exact lookup and check rotated questions. Log distinct addresses after pruning. Separate candidates that survive from the quality of the final ranking.",
-    "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
-    "cost": "One CPU pilot. No model training.",
+    "title": "Can another bounded expansion recover missing links?",
+    "hypothesis": "Most of the 223 possible repairs using one extra cue already happened. More evidence could come from another hop or from another first result.",
+    "test": "Give each system a second body read. Follow a newly promoted source or an independent initial hit, then compare full-chain recovery and displacement on three- and four-step cases. Include displaced links.",
+    "prerequisite": "Replay F626 including exclusive switches, four-source capacity and distinct title addresses. Check on fresh or held-out pools before a general claim.",
+    "stop": "Reject shortcuts using decomposition, labels or fixed positions. Require matched cost and inspect losses.",
+    "cost": "One CPU test with a fixed pool. No new fit.",
     "evidence": [
+      "F626",
       "F625",
       "F622",
       "F621",

@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F626] Hold the first result fixed and follow a name in its body that was absent from the question. A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Question-only promotion reached 647. Shifting entrants while keeping the same displaced paragraphs reached 626. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. No answer quality claim.
+
 [F625] Use a same-article displaced target when predicting a missing vector. Compare independent depth, conditional retrieval and reconstruction. Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. The displaced objective beat retrieval alone at the unseen depth despite a worsening auxiliary loss.
 
 [F624] Bound each open level and carry only one new parent. Charge pending roots and children together. At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. Old handles worked even as later queries lost access. Disjoint article swaps exposed only two hits of 192. An adjacent shift preserved 149 articles and hit 69 times.
@@ -5158,7 +5160,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1269 numbered reports**. The 724 recent records include replications,
+As of 2027-01-01 the toolbox links all **1270 numbered reports**. The 725 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5166,7 +5168,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 626 | [F22]–[F625] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 627 | [F22]–[F626] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6455,3 +6457,4 @@ Run `./research check` after editing.
 [F623]: llm-fundamentals/00623-e5-budget/README.md
 [F624]: llm-fundamentals/00624-e5-growth/README.md
 [F625]: llm-fundamentals/00625-e5-latent/README.md
+[F626]: llm-fundamentals/00626-e5-links/README.md

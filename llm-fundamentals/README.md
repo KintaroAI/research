@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 626 experiments listed. [F00625](00625-e5-latent/README.md) · [Run the suite](../MEMORY_EVAL.md). Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging.
+**State (2027-01-01)** · 627 experiments listed. [F00626](00626-e5-links/README.md) · [Run the suite](../MEMORY_EVAL.md). A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -800,7 +800,7 @@ pip install torch numpy
 | [00623-e5-budget](./00623-e5-budget/) | Verified | Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. |
 | [00624-e5-growth](./00624-e5-growth/) | Verified | At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. |
 | [00625-e5-latent](./00625-e5-latent/) | Verified | Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. |
-| [00626-e5-links](./00626-e5-links/) | Running | Can following a name in the first E5 return recover a missing paragraph? |
+| [00626-e5-links](./00626-e5-links/) | Verified | A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

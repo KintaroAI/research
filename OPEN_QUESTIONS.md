@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Does a first return supply a cue that finds missing evidence?
+## Can a frozen reader combine an old vector with a new fact?
 
-**1 January 2027** · [F625](llm-fundamentals/00625-e5-latent/README.md) Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. Freeze the first E5 return and test whether names in its body retrieve missing paragraphs. Compare with the original ranking, question-only cues and displaced links. In F612 even full access recovered all four supports on only 5/405 four-hop requests. Check whether following a real link helps more than merely changing which paragraphs enter the final four.
+**1 January 2027** · [F626](llm-fundamentals/00626-e5-links/README.md) A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. Teach an interface from a single frozen E5 event vector to frozen Qwen. Test reversed transfers and combine them with a later city assignment only if original text passes. Keep raw memory separate and count complete reversal panels. Retrieval gains alone cannot establish downstream use.
 
 ## Can one objective serve both single passages and sets of sessions?
 

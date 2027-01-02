@@ -53,6 +53,9 @@ If asked only to explain existing results, use the reference directly.
   For [F625](../../../MEMORY_EVAL.md#predict-a-missing-paragraph-embedding)
   exclude hidden paragraphs before grouping. Check independent depths,
   live retrieval and same-article displacement separately.
+  For [F626](../../../MEMORY_EVAL.md#follow-a-title-from-a-retrieved-passage)
+  qualify exclusive switches, compare against question cues and match
+  both the number of promotions and which records they displace.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

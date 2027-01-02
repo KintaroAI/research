@@ -504,3 +504,15 @@ depth and live selection, and `open.json` for source retrieval. Verify
 the displacement stays in the same article and outside the visible
 paragraphs. The predictor is discarded during retrieval. A good
 head score or nonzero effective dimension alone cannot qualify search.
+
+### Follow a title from a retrieved passage
+
+[F626](llm-fundamentals/00626-e5-links/README.md) uses the pinned
+F612 vectors and MuSiQue pool. Run
+`make -C llm-fundamentals/00626-e5-links all OUT="$(mktemp -d)"`
+from the root. Freeze `ranks.jsonl` before reading evidence labels.
+Inspect `summary.json` for paired gains and hops, `audit.json` for
+the independent replay and `index.html` for individual examples.
+Preserve entrants and displaced addresses when damaging the links.
+Keep paragraph IDs distinct even if titles repeat. All candidates
+are present. This test cannot establish archive-scale cost or answers.

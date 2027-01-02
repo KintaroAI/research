@@ -12,8 +12,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -B
 ARGS="$(CACHE)" "$(FLAT)" "$(SOURCES)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
-.PHONY: all setup check verify rank score audit
-all: setup check rank score audit
+.PHONY: all setup check verify rank score audit page
+all: setup check rank score audit page
 setup:
 	$(PY) ../../memory-eval check --sources "$(SOURCES)"
 	$(PY) -m unittest e5_memory.test_links
@@ -27,3 +27,5 @@ score:
 	$(PY) -m e5_memory.links_score $(ARGS)
 audit:
 	$(PY) -m e5_memory.links_audit $(ARGS)
+page:
+	$(PY) page.py "$(SOURCES)" "$(OUT)"

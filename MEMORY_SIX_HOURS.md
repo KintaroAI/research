@@ -11,7 +11,7 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 1 | [F623](llm-fundamentals/00623-e5-budget/README.md) · Where should extra search go? | Compare the first and last cuts at equal maximum work. |
 | 2 | [F624](llm-fundamentals/00624-e5-growth/README.md) · Can insertion and lookup both grow logarithmically? | Check actual work and accuracy from 1,024 to 131,072 passages against exact search. |
 | 3 | [F625](llm-fundamentals/00625-e5-latent/README.md) · Does predicting missing information make better summaries? | Compare retrieval, reconstruction and masked latent prediction. Test unseen depth and collapse. |
-| 4 | Can the first return lead to a second fact? | Break links and compare extra search on the same evidence pool. |
+| 4 | [F626](llm-fundamentals/00626-e5-links/README.md) · Can the first return lead to a second fact? | Break links and compare extra search on the same evidence pool. |
 | 5 | Can a frozen reader reason directly from summaries? | Verify the reader on originals, empty and wrong memory before teaching an interface. |
 | 6 | Do time and similarity complement each other? | Compare two search paths with one path at equal total work. |
 | 7 | When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
@@ -27,3 +27,5 @@ linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the c
 **[F624](llm-fundamentals/00624-e5-growth/README.md)** · At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven.
 
 **[F625](llm-fundamentals/00625-e5-latent/README.md)** · Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test.
+
+**[F626](llm-fundamentals/00626-e5-links/README.md)** · A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool.
