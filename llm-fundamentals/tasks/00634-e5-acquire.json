@@ -1,0 +1,85 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00634-e5-acquire.md",
+  "plan_sha256": "5e76ae779570fd940e6d75ca8a055b2b43f198ab7159f74aa3b66daa60ea02da",
+  "claim": "Does continuing the small F643 fit reach the original training criterion at both 768 and 1,024 steps?",
+  "setup": "Same frozen teacher, eight training pairs, one repeated color, identical initialization and optimizer. Reproduce the 128-step check before resuming.",
+  "input": [
+    {
+      "metric": "archive",
+      "group": "teacher",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5376,
+      "reason": "F643 target and reader, training groups and held-aside colors"
+    },
+    {
+      "metric": "archive",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "F643 target and reader, training groups and held-aside colors"
+    },
+    {
+      "metric": "archive",
+      "group": "colors",
+      "op": "==",
+      "limit": 1,
+      "min_count": 7,
+      "reason": "F643 target and reader, training groups and held-aside colors"
+    }
+  ],
+  "control": [
+    {
+      "metric": "teacher",
+      "group": "direct",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Direct vs cached top logits and actor-reversal control on the training panels"
+    },
+    {
+      "metric": "teacher",
+      "group": "reversed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Direct vs cached top logits and actor-reversal control on the training panels"
+    },
+    {
+      "metric": "anchor",
+      "group": "start",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Reproduce matches, cells and loss before continuing F643 training"
+    },
+    {
+      "metric": "anchor",
+      "group": "step128",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Reproduce matches, cells and loss before continuing F643 training"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "score",
+      "group": "fixtures",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Reject ties and order collapse. Check panel and cell alignment."
+    },
+    {
+      "metric": "resume",
+      "group": "tensors",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Optimizer and student checked on reload"
+    }
+  ]
+}

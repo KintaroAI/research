@@ -820,6 +820,7 @@ pip install torch numpy
 | [00643-e5-continue](./00643-e5-continue/) | Blocked | On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. |
 | [00644-e5-canonical](./00644-e5-canonical/) | Blocked | All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. |
 | [00645-e5-expand](./00645-e5-expand/) | Verified | A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. |
+| [00646-e5-acquire](./00646-e5-acquire/) | Running | Does continuing the small F643 fit reach the original training criterion at both 768 and 1,024 steps? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
