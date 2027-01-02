@@ -107,6 +107,9 @@ If asked only to explain existing results, use the reference directly.
   For [F643](../../../MEMORY_EVAL.md#test-the-teacher-and-the-small-fit-before-transfer)
   verify cached teacher logits including tensor layout. Stop at
   failed acquisition before measuring transfer.
+  For [F644](../../../MEMORY_EVAL.md#check-reader-behavior-and-cosine-margins-independently)
+  distinguish a correct winner from a well-separated winner.
+  Keep failed margin thresholds visible.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

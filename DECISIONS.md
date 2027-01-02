@@ -2526,3 +2526,7 @@ retrieval failures from limits of the reader.
 ## Check acquisition before distilling memory answers
 
 **1 January 2027** · [F643](llm-fundamentals/00643-e5-continue/README.md) On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. Keep the 48-answer gate. A separately planned acquisition curve can isolate the role of optimization time. Compare transfer only after the training check succeeds.
+
+## Keep an exact input distinct from a wide margin
+
+**1 January 2027** · [F644](llm-fundamentals/00644-e5-canonical/README.md) All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. Do not relax the threshold after seeing two near ties. Certify near choices independently or pass through uncertain vectors in a separate study. Preserve original IDs for quotations.

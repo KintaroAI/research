@@ -894,7 +894,7 @@ Do not assume chronology and location are interchangeable with semantic retrieva
 
 Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Three incorrect choices also differed from the intended vector in one to three coordinates. Keep exact IDs separate from equal input vectors.
 
-Keep the original token for exact quotations. A reconstructed input vector needs its own test of equality and effect on the reader. This remains untested.
+Keep the original token for exact quotations. A reconstructed input vector needs its own test of equality and effect on the reader. F644 checks both on the original probes.
 
 ## [F642](llm-fundamentals/00642-e5-edge/README.md) · The extra two-step path seldom changes shared retrieval
 
@@ -907,6 +907,12 @@ Fewer isolated vertices did not reliably improve common hits. Follow actual trav
 On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. Loss fell from 12.27 to 3.05. Two verb and role groups missed their separate floors. The archived final states needed their original stride to reproduce BF16 logits.
 
 Check acquisition on the same eight panels before using a different question or an unseen pair. The frozen teacher alone can fail on a change of wording.
+
+## [F644](llm-fundamentals/00644-e5-canonical/README.md) · Identical reader inputs can have a close competitor
+
+All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. All 337 rotations changed the reader scores. For the two close cases the cosine winner was correct, but neither had the prescribed separation from the other.
+
+The shifted control changed every response distribution. The separation failure confines this result to the input test. There are no new answers on the ownership task.
 
 ## Warming up the tree during reasoning
 

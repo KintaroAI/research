@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the projected events be read without a narrow word list?
+## Which source should supply the next search cue?
 
-**1 January 2027** · [F643](llm-fundamentals/00643-e5-continue/README.md) On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. Requalify all 337 F641 input probes using exact byte classes, then test F638 across the full ordinary input vocabulary if every class and direct logit matches. Report literal token recovery separately from equal input vectors.
+**1 January 2027** · [F644](llm-fundamentals/00644-e5-canonical/README.md) All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. Compare reading a newly promoted paragraph with reading the second original result on MuSiQue, holding body reads, title checks and output slots fixed. A matched damaged cue and a rank-only choice distinguish a useful link from another opportunity to change the list.
 
 ## Can one objective serve both single passages and sets of sessions?
 

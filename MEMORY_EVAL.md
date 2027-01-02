@@ -672,3 +672,10 @@ missing targets actually lacked incoming semantic links.
 training floor despite a large fall in KL. Check individual roles,
 verbs, complete panels, damaged targets and reader fidelity. A
 different wording may fail even on the original text.
+
+### Check reader behavior and cosine margins independently
+
+[F644](llm-fundamentals/00644-e5-canonical/README.md) recovered
+all input bytes and resulting logits but stopped on two near ties.
+Use the original token IDs for literal reconstruction. Compare direct
+scores to the reconstructed vector and a displaced control.

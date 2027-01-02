@@ -16,7 +16,7 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 6 | [F631](llm-fundamentals/00631-e5-graph/README.md) [F632](llm-fundamentals/00632-e5-dual/README.md) [F639](llm-fundamentals/00639-e5-cap/README.md) [F640](llm-fundamentals/00640-e5-placement/README.md) [F642](llm-fundamentals/00642-e5-edge/README.md) · Do time and similarity complement each other? | Compare two paths with one at equal total work. Add conventional indexed RAG and count both insertions and queries. |
 | 7 | [F633](llm-fundamentals/00633-e5-second/README.md) · When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
 | 8 | [F634](llm-fundamentals/00634-e5-codes/README.md) [F635](llm-fundamentals/00635-e5-rolecodes/README.md) · Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
-| 9 | [F636](llm-fundamentals/00636-e5-drift/README.md) [F637](llm-fundamentals/00637-e5-moments/README.md) [F638](llm-fundamentals/00638-e5-lexical/README.md) [F641](llm-fundamentals/00641-e5-vocab/README.md) · Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
+| 9 | [F636](llm-fundamentals/00636-e5-drift/README.md) [F637](llm-fundamentals/00637-e5-moments/README.md) [F638](llm-fundamentals/00638-e5-lexical/README.md) [F641](llm-fundamentals/00641-e5-vocab/README.md) [F644](llm-fundamentals/00644-e5-canonical/README.md) · Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
 
 Prioritize 1–5. Pursue later steps in the remaining time as their controls
 allow. Document each admission, source revision, result and limitation in the
@@ -63,3 +63,5 @@ linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the c
 **[F642](llm-fundamentals/00642-e5-edge/README.md)** · Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages.
 
 **[F643](llm-fundamentals/00643-e5-continue/README.md)** · On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels.
+
+**[F644](llm-fundamentals/00644-e5-canonical/README.md)** · All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison.
