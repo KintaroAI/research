@@ -974,6 +974,12 @@ At 2,048 updates four training colors yielded 199/256 unused-color answers and 1
 
 Changing an incidental detail during training gave a repeatable advantage. A longer history reveals that specific combinations still disappear and return.
 
+## [F655](llm-fundamentals/00655-e5-walk/README.md) · Does an old hit remain available throughout growth?
+
+Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. The graph paid 87.09 million scores just to insert records. Multi-source results stayed poor even for exact ranking. One original arrival order.
+
+The score budget held, but some correct answers went missing in between checks. A final total misses those gaps and the changing exact reference.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

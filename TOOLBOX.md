@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F655] Keep immutable earlier graphs. Separate a missed support from a question that the growing full scan also stops solving. Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred.
+
 [F654] Continue both optimizers, compare the same held-out combinations and track successful identities across training. At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only.
 
 [F653] For a fixed vocabulary combine the name projection and normalized word table in advance. Check all margins, then independently remove the candidate restriction. All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs.
@@ -5216,7 +5218,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1298 numbered reports**. The 753 recent records include replications,
+As of 2027-01-01 the toolbox links all **1299 numbered reports**. The 754 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5224,7 +5226,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 655 | [F22]–[F654] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 656 | [F22]–[F655] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6542,3 +6544,4 @@ Run `./research check` after editing.
 [F652]: llm-fundamentals/00652-e5-deferred/README.md
 [F653]: llm-fundamentals/00653-e5-folded/README.md
 [F654]: llm-fundamentals/00654-e5-persist/README.md
+[F655]: llm-fundamentals/00655-e5-walk/README.md

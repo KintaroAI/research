@@ -2570,3 +2570,7 @@ retrieval failures from limits of the reader.
 ## Require repeated success on the same combinations
 
 **2 January 2027** · [F654](llm-fundamentals/00654-e5-persist/README.md) At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. Preserve the matched continuation as a continuous-reader reference on the eight fixed pairs. Test new people and pairings separately.
+
+## Follow the same questions through graph growth
+
+**2 January 2027** · [F655](llm-fundamentals/00655-e5-walk/README.md) Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. Retain both searches as controls. Semantic-first passed on arrival orders where the earlier policy struggled. At earlier sizes of the original order it showed no consistent gain.

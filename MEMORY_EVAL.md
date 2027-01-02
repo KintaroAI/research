@@ -747,3 +747,10 @@ two. Count both the preparation cost and later multiplies.
 optimizers with the same phase and counted panels persisting across
 observations. Report overlap, additions and losses even if the total
 improves. Label how often performance was sampled.
+
+### Track a changing full-search reference
+
+[F655](llm-fundamentals/00655-e5-walk/README.md) compared saved graph
+snapshots with visible exact lookups. Charge prior insertions once.
+Track common hits, losses and recoveries. Count exact answers that
+disappear as other records arrive.

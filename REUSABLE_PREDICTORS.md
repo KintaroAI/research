@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F654](llm-fundamentals/00654-e5-persist/README.md)
-At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. The common successes spanned five familiar pairs and four unused colors. Nineteen unused panels still failed.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F655](llm-fundamentals/00655-e5-walk/README.md)
+Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. The graph paid 87.09 million scores just to insert records. Multi-source results stayed poor even for exact ranking. One original arrival order.
 
-**Running** · [F655](llm-fundamentals/00655-e5-walk/README.md), lab walk655. Test F652 search on all eight original F639 graph sizes and count the exact questions that stay solved. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Then test unseen name combinations and isolate the effect of the F625 selection stages. Keep the closed exam sealed.
+**Next** · Cross one familiar name from each learning phase in the same sentence and check both verb families together. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Then isolate which F625 selections matter and check compressed graph keys. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

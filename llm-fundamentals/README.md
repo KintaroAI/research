@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 655 experiments listed. [F00654](00654-e5-persist/README.md) · [Run the suite](../MEMORY_EVAL.md). At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks.
+**State (2027-01-02)** · 656 experiments listed. [F00655](00655-e5-walk/README.md) · [Run the suite](../MEMORY_EVAL.md). Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -829,7 +829,7 @@ pip install torch numpy
 | [00652-e5-deferred](./00652-e5-deferred/) | Verified | Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. |
 | [00653-e5-folded](./00653-e5-folded/) | Verified | All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. |
 | [00654-e5-persist](./00654-e5-persist/) | Verified | At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. |
-| [00655-e5-walk](./00655-e5-walk/) | Running | Does semantic-first search retain at least 90 percent of exact old hits and beat cumulative flat scores at all eight prefix sizes? |
+| [00655-e5-walk](./00655-e5-walk/) | Verified | Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

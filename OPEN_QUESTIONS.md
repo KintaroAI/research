@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the semantic traversal preserve hits while the archive grows?
+## Will the reader keep people from different updates in one record?
 
-**2 January 2027** · [F654](llm-fundamentals/00654-e5-persist/README.md) At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. Test F652 search on all eight original F639 graph sizes and count the exact questions that stay solved. Use only the saved prefix graphs. Keep the alternate graph as an endpoint control.
+**2 January 2027** · [F655](llm-fundamentals/00655-e5-walk/README.md) Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. Cross one familiar name from each learning phase in the same sentence and check both verb families together. Compare text, both learned readouts and donor controls, keeping the same addresses.
 
 ## Can one objective serve both single passages and sets of sessions?
 
