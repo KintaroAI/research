@@ -1,0 +1,117 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00648-e5-held.md",
+  "plan_sha256": "bf0a3eda8aa937d83b5e894dcdce18be739c7eb0097d21d3d57b2b35e2c88dcc",
+  "claim": "Do four continuous slots taught on several colors preserve directed transfers when two familiar people are paired for the first time?",
+  "setup": "Freeze both F654 trajectories at two checkpoints, cross the 12 practiced people in every pairing, and require original text and reader replays first.",
+  "input": [
+    {
+      "metric": "grid",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2112,
+      "reason": "Every eligible pair, both actor orders, both verbs, eight colors and two roles with original batch shapes"
+    },
+    {
+      "metric": "grid",
+      "group": "batches",
+      "op": "==",
+      "limit": 1,
+      "min_count": 66,
+      "reason": "Every eligible pair, both actor orders, both verbs, eight colors and two roles with original batch shapes"
+    },
+    {
+      "metric": "grid",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 58,
+      "reason": "Every eligible pair, both actor orders, both verbs, eight colors and two roles with original batch shapes"
+    },
+    {
+      "metric": "grid",
+      "group": "outside",
+      "op": "==",
+      "limit": 1,
+      "min_count": 21,
+      "reason": "Every eligible pair, both actor orders, both verbs, eight colors and two roles with original batch shapes"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "Red1024",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Require both IDs and logits of every top two to match the archived checkpoints"
+    },
+    {
+      "metric": "replay",
+      "group": "Varied1024",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Require both IDs and logits of every top two to match the archived checkpoints"
+    },
+    {
+      "metric": "replay",
+      "group": "Red2048",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Require both IDs and logits of every top two to match the archived checkpoints"
+    },
+    {
+      "metric": "replay",
+      "group": "Varied2048",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Require both IDs and logits of every top two to match the archived checkpoints"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "text",
+      "group": "original",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Require true text, embedded path, empty and reversal checks on the original and new pair groups"
+    },
+    {
+      "metric": "text",
+      "group": "logits",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4224,
+      "reason": "Require true text, embedded path, empty and reversal checks on the original and new pair groups"
+    },
+    {
+      "metric": "text",
+      "group": "unused",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2368,
+      "reason": "Require true text, embedded path, empty and reversal checks on the original and new pair groups"
+    },
+    {
+      "metric": "text",
+      "group": "outside",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "Require true text, embedded path, empty and reversal checks on the original and new pair groups"
+    },
+    {
+      "metric": "text",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3712,
+      "reason": "Require true text, embedded path, empty and reversal checks on the original and new pair groups"
+    }
+  ]
+}

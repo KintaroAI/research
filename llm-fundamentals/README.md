@@ -834,6 +834,7 @@ pip install torch numpy
 | [00657-e5-stages](./00657-e5-stages/) | Verified | Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. |
 | [00658-e5-quant](./00658-e5-quant/) | Verified | At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. |
 | [00659-e5-slots](./00659-e5-slots/) | Verified | On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. |
+| [00660-e5-held](./00660-e5-held/) | Running | Do four continuous slots taught on several colors preserve directed transfers when two familiar people are paired for the first time? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
