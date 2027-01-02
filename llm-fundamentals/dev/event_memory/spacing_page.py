@@ -69,7 +69,7 @@ p{margin:9px 0;color:var(--soft);max-width:91ch}
 section{background:white;border:1px solid var(--line);border-radius:16px;margin-top:18px;padding:20px 24px}
 small,label,.hint{font-size:.86rem;color:var(--soft)}
 label{font-weight:650;max-width:100%}
-select,button{font:500 .93rem system-ui;background:white;color:var(--ink);padding:8px;border:1px solid #abc0bb;cursor:pointer;border-radius:8px;max-width:100%}
+select,button{font:500 .93rem system-ui;min-width:38px;background:white;color:var(--ink);padding:8px;border:1px solid #abc0bb;cursor:pointer;border-radius:8px;max-width:100%}
 button:hover,select:hover{box-shadow:0 0 0 1px var(--teal)}
 button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
 :focus-visible{outline:3px solid #ba6000;outline-offset:3px}
@@ -97,7 +97,7 @@ td:last-child span{background:var(--teal)}
 @media(max-width:700px){
  main{padding:18px 12px}section{padding:14px 11px}
  th,td{padding:7px 3px;font-size:.85rem}td small{display:block;margin:0}
- button{font-size:.85rem;padding:8px 6px}select{display:block;margin-top:4px}
+ button{font-size:.85rem;padding:8px 6px;min-width:34px}select{display:block;margin-top:4px}
  #loss{grid-template-columns:repeat(2,1fr)}.sentence span{font-size:.89rem;padding:4px 6px}
 }
 </style>
@@ -115,7 +115,7 @@ td:last-child span{background:var(--teal)}
 <option value="edges">Punctuation first · 15 windows</option>
 </select></label></div>
 <p class="hint" id="scheduleInfo"></p>
-<p><b>Covered</b> means a window could see all three words of each transfer. <b>Proposed</b> means the windows actually copied both triples. <b>Kept</b> means both survived in the final pair with the right source positions.</p>
+<p><b>Covered</b> means each transfer had a window containing its three required words. <b>Proposed</b> means the windows proposed both correct triples. <b>Kept</b> means both survived in the final pair with the right source positions.</p>
 <table aria-label="Complete pairs by sentence length">
 <thead><tr><th>Pieces</th><th>Covered</th><th>Proposed</th><th>Kept</th></tr></thead>
 <tbody id="scores"></tbody></table>
@@ -161,7 +161,7 @@ function show(){
   }
  }
  const item=data.find(x=>x.k===size),v=item.scores[mode],{covered,available,both}=v;
- $('chosen').textContent='2   Where the pairs go at '+size+' pieces';
+ $('chosen').textContent='2   Where pairs are lost at '+size+' pieces';
  $('loss').replaceChildren();
  for(const [n,text] of [[13824-covered,'Outside coverage'],[covered-available,'Missing a proposal'],[available-both,'Lost in selection'],[both,'Both kept']]){
   const cell=add($('loss'),'div','');add(cell,'strong',number(n));add(cell,'small',text);
