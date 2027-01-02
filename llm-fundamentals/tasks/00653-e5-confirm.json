@@ -1,0 +1,93 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00653-e5-confirm.md",
+  "plan_sha256": "e6d6e3c0d1f88e8749f60e5ac732689c8901e78e92a21db8de0bfd96b02d5814",
+  "claim": "Can checking a known participant with archived reader answers recover at least 52 additional grounded joint panels from the same E5 top four?",
+  "setup": "Keep the four addresses and final reader fixed. Change the selection policy, freeze its outputs, then reproduce all choices and resample the same two casts.",
+  "input": [
+    {
+      "metric": "frozen",
+      "group": "archives",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Rebuild all F662 candidates and check every F656 prompt, source address and archived winner"
+    },
+    {
+      "metric": "frozen",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Rebuild all F662 candidates and check every F656 prompt, source address and archived winner"
+    },
+    {
+      "metric": "frozen",
+      "group": "requests",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Rebuild all F662 candidates and check every F656 prompt, source address and archived winner"
+    },
+    {
+      "metric": "frozen",
+      "group": "candidates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32768,
+      "reason": "Rebuild all F662 candidates and check every F656 prompt, source address and archived winner"
+    }
+  ],
+  "control": [
+    {
+      "metric": "original",
+      "group": "first",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4357,
+      "reason": "Reproduce the original retrieval and complete-panel controls"
+    },
+    {
+      "metric": "original",
+      "group": "top4",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8189,
+      "reason": "Reproduce the original retrieval and complete-panel controls"
+    },
+    {
+      "metric": "original",
+      "group": "E5",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Reproduce the original retrieval and complete-panel controls"
+    },
+    {
+      "metric": "original",
+      "group": "Aligned",
+      "op": "==",
+      "limit": 1,
+      "min_count": 418,
+      "reason": "Reproduce the original retrieval and complete-panel controls"
+    },
+    {
+      "metric": "original",
+      "group": "Text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 442,
+      "reason": "Reproduce the original retrieval and complete-panel controls"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "fixtures",
+      "group": "cases",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Confirm known role, fallback, ambiguity, tie, shift and abstention on synthetic choices"
+    }
+  ]
+}

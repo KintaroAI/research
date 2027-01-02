@@ -839,6 +839,7 @@ pip install torch numpy
 | [00662-e5-cues](./00662-e5-cues/) | Verified | A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. |
 | [00663-e5-six](./00663-e5-six/) | Verified | Six-bit graphs kept 557, 533, 536 and 538 of 580 exact old hits in four orders. All cleared the 522 floor at about 22.9% of raw disk size. Only 492 of the same hits survived every order against 493 raw and 460 at four bits. The native graph still expands to 504.5 MB. |
 | [00664-e5-partners](./00664-e5-partners/) | Verified | Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel. |
+| [00665-e5-confirm](./00665-e5-confirm/) | Running | Can checking a known participant with archived reader answers recover at least 52 additional grounded joint panels from the same E5 top four? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

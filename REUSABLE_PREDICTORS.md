@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F664](llm-fundamentals/00664-e5-partners/README.md)
 Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel. Absent prior partners fell from 109 responses to one, while the other actor was chosen 298 times.
 
-**Next** · Check the known participant with archived reader answers to select among four E5 results. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Then test missing records. Keep the closed exam sealed.
+**Running** · [F665](llm-fundamentals/00665-e5-confirm/README.md), lab confirm665. Check the known participant with archived reader answers to select among four E5 results. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Then test missing records. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
