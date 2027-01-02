@@ -798,6 +798,12 @@ Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit 
 
 Direct Byte met the retention threshold on these events. Keep the frozen adapter and test the same bytes after real acquisition on replacement names.
 
+## [F636](llm-fundamentals/00636-e5-drift/README.md) · The same bytes can become unreadable
+
+The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. Reloading the original 11.32 MB projection restored every old token decision and both leading scores on raw and byte keys. This required choosing the old version explicitly.
+
+Keep the previous reader beside archived codes until the next one passes a paired survival test. Changing the projection alone erased ownership performance.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

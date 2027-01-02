@@ -1,14 +1,31 @@
 [
   {
+    "id": "memory-moments",
+    "track": "main",
+    "title": "Can a single summary of old activations protect the reader during learning?",
+    "hypothesis": "A second moment of old hidden activations should penalize changes to predictions on old examples even after the examples are discarded.",
+    "test": "Hold the F627 feature map fixed, solve the incoming transcription regression with and without the old Gram matrix. Check same F636 new acquisition and old panel retention.",
+    "prerequisite": "Pin F636 controls and frozen originals. Verify the prediction change from the old Gram matrix equals the direct mean squared change on training-only records. Check exact solutions.",
+    "stop": "Require F636 acquisition first and then 107 of 118 old panels including the end-to-end Byte criterion. Report non-learning for an overly rigid feature layer.",
+    "cost": "CPU solves and one 3090 reader, no language-model updates.",
+    "evidence": [
+      "F636",
+      "F635",
+      "F627",
+      "F289"
+    ]
+  },
+  {
     "id": "memory-drift",
     "track": "main",
-    "title": "Do archived records survive further learning in the reader?",
-    "hypothesis": "Updating only the transcription projection can break the reading of an unchanged event vector, even if the original writer stays fixed.",
-    "test": "Adapt the F627 projection on replacement names and transfer verbs. Cross names and verbs at evaluation. Reuse stored raw and qualified F635 compressed bytes. Replay frozen version.",
-    "prerequisite": "Reproduce old predictions. Require headroom, positive text pilots on all wording changes, reversal and empty controls, verified target slots and disjoint unordered pairs.",
-    "stop": "Require actual acquisition, then at least 107 of 118 original ownership panels. Report both per-codec retention and end-to-end retention. Stop on any changed frozen reference.",
-    "cost": "One RTX 3090, one 4096 step adaptation with frozen writer and language model, repeated inferences.",
+    "title": "Can a cue select the right reader version without an explicit version tag?",
+    "hypothesis": "Comparing transcription consistency may select a useful old or new interface from a shared vector.",
+    "test": "Compare supplied version, a trained selector and score-based choice on Old, New and crossed combinations including changes to vocabulary shared across eras.",
+    "prerequisite": "Require the F636 raw and byte replay, real acquisition and untouched old bytes. Count inference and snapshot storage.",
+    "stop": "Require 90 percent retention on Old and New with hidden version labels. Report ambiguous crossed forms separately.",
+    "cost": "Two frozen projections and the same Qwen reader.",
     "evidence": [
+      "F636",
       "F635",
       "F634",
       "F627",

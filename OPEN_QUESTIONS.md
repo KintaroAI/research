@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the decoder change without losing old accounts of an event?
+## Can one small activation statistic protect an old reading path?
 
-**1 January 2027** · [F635](llm-fundamentals/00635-e5-rolecodes/README.md) Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. Continue the F627 projection on a new cast and transfer verbs. Verify new learning, use the same archived raw and eight-bit bytes, and replay the original checkpoint. Separate damage during coding from losses after further learning.
+**1 January 2027** · [F636](llm-fundamentals/00636-e5-drift/README.md) The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. Try a second moment of old activations as a penalty while fitting only the last layer on the new examples. Compare the full matrix against its diagonal and no protection. Require actual acquisition and preservation in the same interface, with no identifier selecting a version.
 
 ## Can one objective serve both single passages and sets of sessions?
 

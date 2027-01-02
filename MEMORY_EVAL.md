@@ -607,3 +607,13 @@ reader, check the same stored record answers the same way, then count
 collisions, old successes and the roles that fail first. Use the panel
 intersection and distinguish repeated panels from distinct events.
 Keep the direct token byte count beside the compressed alternatives.
+
+### Check compatibility after reader updates
+
+[F636](llm-fundamentals/00636-e5-drift/README.md) uses the F627,
+F634 and F635 archives. Keep both old and new inputs pinned. Before
+any update, verify new text eligibility, the wording and name split
+and room to learn. After the change, verify new acquisition, paired
+old-panel survival and recovery by reloading the original reader.
+Use the crossed name and verb probes to distinguish generalization
+from a change of vocabulary. Report the cost of retaining a version.

@@ -83,6 +83,9 @@ If asked only to explain existing results, use the reference directly.
   For [F635](../../../MEMORY_EVAL.md#read-a-compressed-transfer)
   check exact actor reversals and panel retention on decoded bytes.
   A retrieval pass and distinct codes do not qualify a reader.
+  For [F636](../../../MEMORY_EVAL.md#check-compatibility-after-reader-updates)
+  require real acquisition before interpreting old outputs. Reload
+  the frozen version and check identical scores on archived keys.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

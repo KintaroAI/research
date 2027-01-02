@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 636 experiments listed. [F00635](00635-e5-rolecodes/README.md) · [Run the suite](../MEMORY_EVAL.md). Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval.
+**State (2027-01-01)** · 637 experiments listed. [F00636](00636-e5-drift/README.md) · [Run the suite](../MEMORY_EVAL.md). The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -810,7 +810,7 @@ pip install torch numpy
 | [00633-e5-second](./00633-e5-second/) | Verified | With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. |
 | [00634-e5-codes](./00634-e5-codes/) | Verified | Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. |
 | [00635-e5-rolecodes](./00635-e5-rolecodes/) | Verified | Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. |
-| [00636-e5-drift](./00636-e5-drift/) | Running | Can the same interface acquire a replacement cast and read at least 107 of 118 previous ownership panels from the original archived bytes? |
+| [00636-e5-drift](./00636-e5-drift/) | Verified | The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

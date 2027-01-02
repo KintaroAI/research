@@ -2494,3 +2494,7 @@ retrieval failures from limits of the reader.
 ## Choose storage precision separately for retrieval and answering
 
 **1 January 2027** · [F635](llm-fundamentals/00635-e5-rolecodes/README.md) Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. Use four-bit keys for shortlisting and direct eight-bit records for the next reader test. Preserve originals for exact recovery. Check for name collisions, errors and changed wins.
+
+## Keep a compatible reader snapshot until a shared update passes retention
+
+**1 January 2027** · [F636](llm-fundamentals/00636-e5-drift/README.md) The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. A stored vector needs an interpretation path. Count the cost of the version selector and the old weights. Test the same records before and after learning, including recovery by rollback.

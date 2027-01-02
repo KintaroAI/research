@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F636] Freeze the writer and task model to isolate drift in the memory interface. The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. A rollback restored every old output on both storage formats. Check acquisition before calling an unchanged interface stable.
+
 [F635] Compare passage lookup with actual answers on actor reversals. Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. Keep the exact supplied address, stale codebook and frozen reader fixed.
 
 [F634] Keep the question and candidate addresses fixed. Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. Reopening 16 originals rescued four-bit retrieval. Charge all dictionaries and the original table.
@@ -5178,7 +5180,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1279 numbered reports**. The 734 recent records include replications,
+As of 2027-01-01 the toolbox links all **1280 numbered reports**. The 735 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5186,7 +5188,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 636 | [F22]–[F635] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 637 | [F22]–[F636] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6485,3 +6487,4 @@ Run `./research check` after editing.
 [F633]: llm-fundamentals/00633-e5-second/README.md
 [F634]: llm-fundamentals/00634-e5-codes/README.md
 [F635]: llm-fundamentals/00635-e5-rolecodes/README.md
+[F636]: llm-fundamentals/00636-e5-drift/README.md
