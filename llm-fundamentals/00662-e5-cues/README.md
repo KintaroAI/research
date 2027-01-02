@@ -1,6 +1,6 @@
 # F662 · Find the right transfer from a cue, then answer about it
 
-[Plan](../tasks/00650-e5-cues.md) · [Outputs](/home/user/data/research/llm-fundamentals/exp_00662/001_cues/) · [Campaign](../../MEMORY_SIX_HOURS.md)
+[Try a cue across all 64 archives](/home/user/data/research/llm-fundamentals/exp_00662/001_cues/index.html) · [Plan](../tasks/00650-e5-cues.md) · [Outputs](/home/user/data/research/llm-fundamentals/exp_00662/001_cues/) · [Campaign](../../MEMORY_SIX_HOURS.md)
 
 **Passed on this grammar.** Without the correct event address, the
 Aligned index and reader solved **418/512** combinations across both
@@ -91,5 +91,10 @@ Use the [Makefile](Makefile) with the F656 archive and pinned models.
 
 ```sh
 make setup check OUT=/tmp/cues-new
-make rank score audit OUT=/tmp/cues-new
+make rank score audit page OUT=/tmp/cues-new
 ```
+
+The offline viewer was added after the experiment. It checks the
+archived rankings and replayed answers. Browser verification covered
+all 196,608 selector, reader and question combinations, with layout
+and navigation checks at eight widths.

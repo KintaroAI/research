@@ -16,8 +16,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -Bu
 ARGS="$(QWEN)" "$(E5)" "$(MIXED)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
-.PHONY: all setup check rank score audit
-all: setup check rank score audit
+.PHONY: all setup check rank score audit page
+all: setup check rank score audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.cue_index
@@ -27,3 +27,5 @@ score:
 	$(PY) -m e5_memory.cue_score $(ARGS)
 audit:
 	$(PY) -m e5_memory.cue_audit $(ARGS)
+page:
+	$(PY) -m e5_memory.cue_page "$(MIXED)" "$(OUT)" "$(OUT)/index.html"
