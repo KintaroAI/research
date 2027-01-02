@@ -920,6 +920,12 @@ A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,
 
 The strongest comparison is against another source read at the same cost. Audit actual opportunities to change the outcome and how often a new result evicts needed evidence.
 
+## [F646](llm-fundamentals/00646-e5-acquire/README.md) · More updates revealed memorization of the repeated cases
+
+Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. The 128-step result reproduced exactly. Only the last red checkpoint passed. A larger transfer run remains unqualified.
+
+Keep the same names and relation and change only the color. Check both checkpoints before making a transfer claim.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

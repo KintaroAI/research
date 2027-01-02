@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F646] Change one irrelevant input after a small fit, and require success at two checkpoints. Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. Distinguish learning the repeated requests from using the rule elsewhere.
+
 [F645] Compare reading a new link with reading another original result. A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. Count actual disagreements, passage identities and displaced evidence.
 
 [F644] Separate exact token ID, input bytes, margin and behavior. All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. Check a close pair at high precision before deciding whether to abstain.
@@ -5198,7 +5200,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1289 numbered reports**. The 744 recent records include replications,
+As of 2027-01-01 the toolbox links all **1290 numbered reports**. The 745 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5206,7 +5208,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 646 | [F22]–[F645] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 647 | [F22]–[F646] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6515,3 +6517,4 @@ Run `./research check` after editing.
 [F643]: llm-fundamentals/00643-e5-continue/README.md
 [F644]: llm-fundamentals/00644-e5-canonical/README.md
 [F645]: llm-fundamentals/00645-e5-expand/README.md
+[F646]: llm-fundamentals/00646-e5-acquire/README.md

@@ -113,6 +113,9 @@ If asked only to explain existing results, use the reference directly.
   For [F645](../../../MEMORY_EVAL.md#separate-the-benefit-of-another-read-from-the-route-it-takes)
   compare returning a new link with a second independent source.
   Charge title scans and bytes. Count different sets and lost evidence.
+  For [F646](../../../MEMORY_EVAL.md#vary-a-detail-that-should-leave-the-answer-unchanged)
+  reproduce optimizer state and the original learning curve. Check
+  known pairs on different colors before changing actors or wording.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

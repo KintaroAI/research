@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F645](llm-fundamentals/00645-e5-expand/README.md)
-A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. Follow beat its shifted and rank-only controls. Six of seven harder losses against one cue repeated the same title transition. The data include supplied titles and E5 rankings.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F646](llm-fundamentals/00646-e5-acquire/README.md)
+Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. The 128-step result reproduced exactly. Only the last red checkpoint passed. A larger transfer run remains unqualified.
 
-**Running** · [F646](llm-fundamentals/00646-e5-acquire/README.md), lab acquire646. Extend the F643 training-only diagnostic through 1,024 steps. Require exact reproduction at 128, then check the same panels and unused colors separately. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. A direct comparison of the two second sources is unresolved. Keep the closed exam sealed.
+**Next** · Retain the 1e−12 flag and certify close cosine winners with exact integer products. Replay all F644 probes, then test the protected projection with all ordinary input classes if qualified. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Resolve color sensitivity in the small reader task before scaling up. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

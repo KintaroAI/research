@@ -686,3 +686,10 @@ scores to the reconstructed vector and a displaced control.
 and four-source retrieval under both policies. Hold trigger, victim
 and candidate pool fixed for damaged controls. Count the different
 sets between routes, repeated title pairs and protected capacity.
+
+### Vary a detail that should leave the answer unchanged
+
+[F646](llm-fundamentals/00646-e5-acquire/README.md) first reached
+the repeated-example floor at 1,024 steps. A color change erased
+complete panels at that step. Track all checkpoints and require
+both individual answers and whole groups under the nuisance change.

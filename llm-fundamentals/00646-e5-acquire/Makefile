@@ -18,7 +18,7 @@ PY=../dev/venv/bin/python -Bu
 ARGS="$(QWEN)" "$(PRIOR)" "$(PREFIX)" "$(TEACHER)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
 .PHONY: all setup check verify train replay audit
-all: setup check train replay audit
+all: setup check train replay audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_continue e5_memory.test_prefix e5_memory.test_acquire
@@ -26,3 +26,6 @@ check verify train replay:
 	$(PY) -m e5_memory.acquire $@ $(ARGS)
 audit:
 	$(PY) -m e5_memory.acquire_audit $(ARGS)
+.PHONY: page
+page:
+	$(PY) page.py "$(OUT)"

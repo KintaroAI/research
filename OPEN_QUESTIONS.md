@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Does more time solve the four-slot acquisition problem?
+## Can the reader resolve the flagged classes without a dictionary of training words?
 
-**1 January 2027** · [F645](llm-fundamentals/00645-e5-expand/README.md) A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. Extend the F643 training-only diagnostic through 1,024 steps. Require exact reproduction at 128, then check the same panels and unused colors separately. Keep paired transfer and the frozen reader decision separate from this acquisition check.
+**1 January 2027** · [F646](llm-fundamentals/00646-e5-acquire/README.md) Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. Retain the 1e−12 flag and certify close cosine winners with exact integer products. Replay all F644 probes, then test the protected projection with all ordinary input classes if qualified. Keep training-only color changes as a separate question for the four-slot reader.
 
 ## Can one objective serve both single passages and sets of sessions?
 

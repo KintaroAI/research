@@ -2534,3 +2534,7 @@ retrieval failures from limits of the reader.
 ## Use a second cue while keeping the choice of source open
 
 **1 January 2027** · [F645](llm-fundamentals/00645-e5-expand/README.md) A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. Distinguish a better return from a better link source. Test protected addresses and same-title passages on separate data before adopting a policy.
+
+## Require the learned response to survive a color change
+
+**1 January 2027** · [F646](llm-fundamentals/00646-e5-acquire/README.md) Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. Keep the small panel test and add unused colors when comparing training mechanisms. An isolated good checkpoint cannot show stability.
