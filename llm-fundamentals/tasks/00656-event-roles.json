@@ -1,0 +1,93 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00656-event-roles.md",
+  "plan_sha256": "b1db0d858b75f8872830f8902ee6ba93b12ee628e07bf7ffb607172560c2ad2a",
+  "claim": "Can one supervised readout recover the whole transfer from the supplied frozen root across wording, people and placement?",
+  "setup": "Use the F257 subword vocabulary and F263 Mean (SHA-256 c8920645e429ab80c90d7e203ab6d5ee639a25b2400b9d371161d3a461f40c52) on an RTX 3090. Serialize two FP16 vectors of width 256 per node. The direct readout receives only the root, without depth, text, child, cast or position. The frozen decoder with depth is a separate diagnostic.",
+  "input": [
+    {
+      "metric": "verified",
+      "group": "assets",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Frozen writer and tokenizer integrity"
+    },
+    {
+      "metric": "separate",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 496,
+      "reason": "Disjoint unordered actors, complete coverage"
+    },
+    {
+      "metric": "roundtrip",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Strict parsing and saved message integrity"
+    },
+    {
+      "metric": "roundtrip",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Strict parsing and saved message integrity"
+    },
+    {
+      "metric": "roundtrip",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Strict parsing and saved message integrity"
+    },
+    {
+      "metric": "roundtrip",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Strict parsing and saved message integrity"
+    }
+  ],
+  "control": [
+    {
+      "metric": "exact",
+      "group": "roles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Correct role vector"
+    },
+    {
+      "metric": "exact",
+      "group": "permuted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 128,
+      "reason": "Direction-flipped messages cannot solve a transfer"
+    },
+    {
+      "metric": "exact",
+      "group": "mention",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 128,
+      "reason": "A position shortcut must fail half"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "correct",
+      "group": "fixture",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Separate exact, swapped, missing and object errors"
+    }
+  ]
+}

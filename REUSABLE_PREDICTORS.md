@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F668](llm-fundamentals/00668-event-roles/README.md) · Can one supervised readout recover the whole transfer from the supplied frozen root across wording, people and placement? See [campaign](EVENT_SUMMARIES.md), `./lab status events668` and [plan](llm-fundamentals/tasks/00656-event-roles.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md)
 Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. The check gained 4,326 paired successes and lost none against role alone. Switching color or reversing the known role solved zero pairs.
 

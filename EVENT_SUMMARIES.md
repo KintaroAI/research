@@ -1,0 +1,16 @@
+# What survives in an event summary?
+
+**2 January 2027** · [Design](RECURSIVE_SUMMARIES.md) · [Resume](REUSABLE_PREDICTORS.md#where-to-resume)
+
+The first kind of summary should preserve who gave what to whom. Start with one supplied node containing a transfer. The writer sees no question. For each example change the direction and the order in which the two people are mentioned independently. Require the same answer across paraphrases and the opposite answer for the reversal. Never drop a faithful representation because its search key is poor.
+
+## Decision before training
+
+Work from 12:24:49 to 18:24:49 UTC at most, up to twelve focused comparisons. Stop early after confirming a good learned representation on fresh pairs and another seed, with similarity measured separately. Keep all training and evaluation on open inputs. No closed exam.
+
+* At eight subwords require at least 95% complete giver, object and recipient triples on familiar syntax with new actor pairs. Require at least 90% of four-row families perfect there. Require 80% triples **in each** held-out family at eight.
+* Require at least 90% familiar triples through 16 and 32. At 64 require 75% triples in each wording family on both practiced and held-out locations, and 60% complete four-row families on the held-out locations. Report individual positions too. Fail a representation that collapses on reversals. Score the learned answer from the stored node alone. A hand-coded grammar rule cannot qualify.
+* Treat geometry as another result. Compare the same search head fitted on two noisy copies or on equivalent descriptions with matched reversals. Report where the order of names wins. A search loss leaves a faithful summary eligible for later combination with other types.
+* Before a broad claim stress cuts through a clause and more than one event. Compare against exact access and record remaining failures. Synthetic transfer supervision, fixed roles and familiar names bound any claim about meaning.
+
+Begin with the existing recursive F263 writer. Distinguish information lost in writing from difficulty recovering it with a small reader. When a change helps, keep the failed comparison visible. Tests of mixtures, general archive routing and new kinds of summary can follow later.
