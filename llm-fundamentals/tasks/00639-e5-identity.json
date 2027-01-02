@@ -1,0 +1,149 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00639-e5-identity.md",
+  "plan_sha256": "8e957e492673ceb66e290bf55c6c5ec550aab2cffa9ae00be42e1b85e2b7957e",
+  "claim": "Does giving the two actor readouts the E5 vector recover both names and complete ownership panels across the vocabulary change?",
+  "setup": "One extra feature path, same F637 ridge and old-output penalty, same 81-token pool. Compare actual actor ID and reader performance with shuffled extra features.",
+  "input": [
+    {
+      "metric": "features",
+      "group": "features",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1025,
+      "reason": "Packed joint moment, old and incoming records"
+    },
+    {
+      "metric": "features",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Packed joint moment, old and incoming records"
+    },
+    {
+      "metric": "features",
+      "group": "incoming",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Packed joint moment, old and incoming records"
+    },
+    {
+      "metric": "prior",
+      "group": "oracle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "F650 oracle, F637 model and F647 pool"
+    },
+    {
+      "metric": "prior",
+      "group": "tokens",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "F650 oracle, F637 model and F647 pool"
+    },
+    {
+      "metric": "prior",
+      "group": "paired",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "F650 oracle, F637 model and F647 pool"
+    }
+  ],
+  "control": [
+    {
+      "metric": "baseline",
+      "group": "parameters",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1052672,
+      "reason": "Match F637 actor parameters, F647 discrete input rows and reader decisions"
+    },
+    {
+      "metric": "baseline",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2304,
+      "reason": "Match F637 actor parameters, F647 discrete input rows and reader decisions"
+    },
+    {
+      "metric": "baseline",
+      "group": "prompts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6144,
+      "reason": "Match F637 actor parameters, F647 discrete input rows and reader decisions"
+    },
+    {
+      "metric": "damage",
+      "group": "moment",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Misalignment, single-cycle extra block, true actor reversal and address controls"
+    },
+    {
+      "metric": "damage",
+      "group": "training",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Misalignment, single-cycle extra block, true actor reversal and address controls"
+    },
+    {
+      "metric": "damage",
+      "group": "reversed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2304,
+      "reason": "Misalignment, single-cycle extra block, true actor reversal and address controls"
+    },
+    {
+      "metric": "damage",
+      "group": "addresses",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12288,
+      "reason": "Misalignment, single-cycle extra block, true actor reversal and address controls"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "geometry",
+      "group": "moment",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "PSD and quadratic identity, unchanged initial actor output and vocabulary fixture"
+    },
+    {
+      "metric": "geometry",
+      "group": "initial",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "PSD and quadratic identity, unchanged initial actor output and vocabulary fixture"
+    },
+    {
+      "metric": "geometry",
+      "group": "lexicon",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "PSD and quadratic identity, unchanged initial actor output and vocabulary fixture"
+    },
+    {
+      "metric": "geometry",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "PSD and quadratic identity, unchanged initial actor output and vocabulary fixture"
+    }
+  ]
+}

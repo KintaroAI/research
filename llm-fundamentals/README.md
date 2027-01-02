@@ -825,6 +825,7 @@ pip install torch numpy
 | [00648-e5-colors](./00648-e5-colors/) | Verified | Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. |
 | [00649-e5-pending](./00649-e5-pending/) | Verified | Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. |
 | [00650-e5-actors](./00650-e5-actors/) | Verified | Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. |
+| [00651-e5-identity](./00651-e5-identity/) | Running | Does giving the two actor readouts the E5 vector recover both names and complete ownership panels across the vocabulary change? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
