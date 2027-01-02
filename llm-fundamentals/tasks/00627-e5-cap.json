@@ -1,0 +1,181 @@
+{
+  "id": "memory-graph",
+  "plan": "llm-fundamentals/tasks/00627-e5-cap.md",
+  "plan_sha256": "eeb664687d78aa99d480c877274332f5b8cf646d41253ce407565df6c031a767",
+  "claim": "Can a graph with hard logarithmic insertion and retrieval budgets keep 522 of 580 exact old successes while beating flat total score count?",
+  "setup": "Eight identical prefixes, pinned F631 graphs, stock and clipped native search, bounded traversal on stock and cheaper construction.",
+  "input": [
+    {
+      "metric": "workload",
+      "group": "entries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Original schedule, F624 flat replay and F631 snapshot chain"
+    },
+    {
+      "metric": "workload",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Original schedule, F624 flat replay and F631 snapshot chain"
+    },
+    {
+      "metric": "workload",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6296,
+      "reason": "Original schedule, F624 flat replay and F631 snapshot chain"
+    },
+    {
+      "metric": "workload",
+      "group": "snapshots",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Original schedule, F624 flat replay and F631 snapshot chain"
+    },
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Groups retain visibility and scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Groups retain visibility and scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Groups retain visibility and scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Groups retain visibility and scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Groups retain visibility and scoring"
+    }
+  ],
+  "control": [
+    {
+      "metric": "reference",
+      "group": "flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Retained old hits and native trajectory"
+    },
+    {
+      "metric": "reference",
+      "group": "h32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 561,
+      "reason": "Retained old hits and native trajectory"
+    },
+    {
+      "metric": "cues",
+      "group": "Flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and article-disjoint early unique target test"
+    },
+    {
+      "metric": "cues",
+      "group": "H32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and article-disjoint early unique target test"
+    },
+    {
+      "metric": "cues",
+      "group": "Same",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and article-disjoint early unique target test"
+    },
+    {
+      "metric": "cues",
+      "group": "Bound",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and article-disjoint early unique target test"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "probe",
+      "group": "insertions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Kernel cross-check, boundary stops, continuation, eviction and reachability"
+    },
+    {
+      "metric": "probe",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Kernel cross-check, boundary stops, continuation, eviction and reachability"
+    },
+    {
+      "metric": "probe",
+      "group": "continued",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Kernel cross-check, boundary stops, continuation, eviction and reachability"
+    },
+    {
+      "metric": "probe",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 72,
+      "reason": "Kernel cross-check, boundary stops, continuation, eviction and reachability"
+    },
+    {
+      "metric": "probe",
+      "group": "reachable",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Kernel cross-check, boundary stops, continuation, eviction and reachability"
+    },
+    {
+      "metric": "probe",
+      "group": "evicted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Kernel cross-check, boundary stops, continuation, eviction and reachability"
+    }
+  ]
+}
