@@ -16,8 +16,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -Bu
 ARGS="$(PRIOR)" "$(STOCK)" "$(CAP)" "$(DUAL)" "$(PLACE)" "$(EDGE)" "$(OUT)" "$(SPEC)" "$(ARCHIVE)"
 .NOTPARALLEL:
-.PHONY: all setup check verify run replay score audit
-all: setup check run replay score audit
+.PHONY: all setup check verify run replay score audit page
+all: setup check run replay score audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m e5_memory.pending_build "$(OUT)" "$(ARCHIVE)"
@@ -34,3 +34,5 @@ score:
 	$(PY) -m e5_memory.pending_score $(ARGS)
 audit:
 	$(PY) -m e5_memory.pending_audit $(ARGS)
+page:
+	$(PY) page.py "$(OUT)"

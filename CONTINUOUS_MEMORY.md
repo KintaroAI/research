@@ -938,6 +938,12 @@ Training on four box colors raised answers on four unused colors from 99 to 153 
 
 Count the same complete panels over time before adding supervision or testing new people. Keep the matched red-only trajectory as the control.
 
+## [F649](llm-fundamentals/00649-e5-pending/README.md) · Keep candidates available after the top results have been explored
+
+Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. The second graph improved from 460 to 488 but missed its floor by one. On both graphs, all recovered targets arrived by a semantic final link. Extra comparisons and queue work paid for the gains.
+
+The original beam can be full of results we already opened. Additional queue space helped use the remaining score allowance. Test whether chronological edges earn their share of that allowance.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

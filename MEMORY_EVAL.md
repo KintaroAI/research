@@ -706,3 +706,9 @@ direction and answer panels separately.
 [F648](llm-fundamentals/00648-e5-colors/README.md) improved unused
 colors at a cost on red. Keep compute, questions and pairs matched.
 Report panel identities and ties as well as accuracy.
+
+### Keep already explored results out of the waiting list
+
+[F649](llm-fundamentals/00649-e5-pending/README.md) reproduced each
+prior decision before continuing. Use a displaced priority control
+at matched scores, count queue work, and label lost paths offline.

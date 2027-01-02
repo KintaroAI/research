@@ -122,6 +122,9 @@ If asked only to explain existing results, use the reference directly.
   For [F648](../../../MEMORY_EVAL.md#compare-variation-in-training-against-the-original-condition)
   report held-color gains and the original skill together. Compare
   solved identities across fixed checkpoints.
+  For [F649](../../../MEMORY_EVAL.md#keep-already-explored-results-out-of-the-waiting-list)
+  require an identical original trace before extending a walk. Check
+  equal-score priorities and all-order intersections separately.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

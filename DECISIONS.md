@@ -2546,3 +2546,7 @@ retrieval failures from limits of the reader.
 ## Measure both initial acquisition and transfer over time
 
 **1 January 2027** · [F648](llm-fundamentals/00648-e5-colors/README.md) Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. Keep the existing stability criterion. An extension should compare red-only and varied training at equal additional work and count returning successes by name and color.
+
+## Separate how long to search from which neighbor to explore
+
+**1 January 2027** · [F649](llm-fundamentals/00649-e5-pending/README.md) Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. Use Pending as a stronger bounded reference. Do not assume its priority rule wins. Count extra queue work and require both late and dispersed targets.
