@@ -34,3 +34,6 @@ test: verify
 	$(PY) -m e5_memory.vocab_run $(ARGS)
 audit:
 	$(PY) -m e5_memory.vocab_audit $(ARGS)
+.PHONY: diagnose
+diagnose:
+	$(PY) -m e5_memory.vocab_ambiguity $(ARGS)
