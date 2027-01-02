@@ -1,0 +1,205 @@
+{
+  "id": "memory-growth",
+  "plan": "llm-fundamentals/tasks/00612-e5-growth.md",
+  "plan_sha256": "a938f3e02dc615938cde77a192733bad6763cb2849d80870755c75c63f692462",
+  "claim": "Can a bounded online tree keep 90% of full-scan hits as the archive grows?",
+  "setup": "E5 768, seed 624, FIFO or nearest of 31, beam 32/16/16, first four originals",
+  "input": [
+    {
+      "metric": "frozen",
+      "group": "short",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Pin E5 weights by cache identity and preserve sources."
+    },
+    {
+      "metric": "frozen",
+      "group": "articles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Pin E5 weights by cache identity and preserve sources."
+    },
+    {
+      "metric": "stream",
+      "group": "unique",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Require unique windows and assigned old and newer targets."
+    },
+    {
+      "metric": "stream",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Require unique windows and assigned old and newer targets."
+    },
+    {
+      "metric": "stream",
+      "group": "articles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 43,
+      "reason": "Require unique windows and assigned old and newer targets."
+    },
+    {
+      "metric": "stream",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Require unique windows and assigned old and newer targets."
+    },
+    {
+      "metric": "stream",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Require unique windows and assigned old and newer targets."
+    },
+    {
+      "metric": "stream",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Require unique windows and assigned old and newer targets."
+    },
+    {
+      "metric": "stream",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Require unique windows and assigned old and newer targets."
+    }
+  ],
+  "control": [
+    {
+      "metric": "gold and damaged",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Recover all and detect one missing required address in each group."
+    },
+    {
+      "metric": "gold and damaged",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Recover all and detect one missing required address in each group."
+    },
+    {
+      "metric": "gold and damaged",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Recover all and detect one missing required address in each group."
+    },
+    {
+      "metric": "gold and damaged",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Recover all and detect one missing required address in each group."
+    },
+    {
+      "metric": "gold and damaged",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Recover all and detect one missing required address in each group."
+    },
+    {
+      "metric": "exact",
+      "group": "intact",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Flat passes the hit and wrong-target gates on real targets."
+    },
+    {
+      "metric": "exact",
+      "group": "rotated",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Flat passes the hit and wrong-target gates on real targets."
+    },
+    {
+      "metric": "damage",
+      "group": "Near",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Reject a dropped path while intact lookup succeeds."
+    },
+    {
+      "metric": "damage",
+      "group": "Time",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Reject a dropped path while intact lookup succeeds."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "ragged",
+      "group": "Near",
+      "op": "==",
+      "limit": 1,
+      "min_count": 20,
+      "reason": "Check boundaries, ties, cost, integrity and full opening."
+    },
+    {
+      "metric": "ragged",
+      "group": "Time",
+      "op": "==",
+      "limit": 1,
+      "min_count": 20,
+      "reason": "Check boundaries, ties, cost, integrity and full opening."
+    },
+    {
+      "metric": "real",
+      "group": "Near",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Require full opening parity for four real prefixes."
+    },
+    {
+      "metric": "real",
+      "group": "Time",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Require full opening parity for four real prefixes."
+    },
+    {
+      "metric": "causality",
+      "group": "Near",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Preserve prior roots and bytes and detect tampering."
+    },
+    {
+      "metric": "causality",
+      "group": "Time",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Preserve prior roots and bytes and detect tampering."
+    }
+  ]
+}

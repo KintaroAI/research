@@ -1,0 +1,6 @@
+# F624 · Online insertion and search
+
+In progress. [Plan](../tasks/00612-e5-growth.md).
+Bounded semantic pairing might keep older evidence more often than
+chronological pairing at equal search work. Compare both on an append-only
+stream of cached windows at eight scales, using exhaustive search as control.
