@@ -831,6 +831,7 @@ pip install torch numpy
 | [00654-e5-persist](./00654-e5-persist/) | Verified | At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. |
 | [00655-e5-walk](./00655-e5-walk/) | Verified | Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. |
 | [00656-e5-mixed](./00656-e5-mixed/) | Verified | On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. |
+| [00657-e5-stages](./00657-e5-stages/) | Running | Does selecting the last two cuts with the true-center model beat the shifted model and using true centers only at the first cut? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

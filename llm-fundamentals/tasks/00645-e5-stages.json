@@ -1,0 +1,149 @@
+{
+  "id": "memory-latent",
+  "plan": "llm-fundamentals/tasks/00645-e5-stages.md",
+  "plan_sha256": "926d78ff314320a19d580dddaa9235a4e6cfde2ca99ca2bd03f998c9d1226485",
+  "claim": "Does selecting the last two cuts with the true-center model beat the shifted model and using true centers only at the first cut?",
+  "setup": "Freeze F625 J and S. Construct trees independently. Switch which stored scores are used at each cut. Hold the leaf scorer and eligible addresses constant.",
+  "input": [
+    {
+      "metric": "split",
+      "group": "articles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 44,
+      "reason": "Reconstruct F619 splits, flat rankings and F625 across-article and displaced-center checks"
+    },
+    {
+      "metric": "split",
+      "group": "questions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "Reconstruct F619 splits, flat rankings and F625 across-article and displaced-center checks"
+    },
+    {
+      "metric": "split",
+      "group": "flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8154,
+      "reason": "Reconstruct F619 splits, flat rankings and F625 across-article and displaced-center checks"
+    },
+    {
+      "metric": "split",
+      "group": "rotated",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1693,
+      "reason": "Reconstruct F619 splits, flat rankings and F625 across-article and displaced-center checks"
+    }
+  ],
+  "control": [
+    {
+      "metric": "earlier",
+      "group": "J",
+      "op": "==",
+      "limit": 1,
+      "min_count": 7948,
+      "reason": "Replay F625 article routing and final hits"
+    },
+    {
+      "metric": "earlier",
+      "group": "S",
+      "op": "==",
+      "limit": 1,
+      "min_count": 7913,
+      "reason": "Replay F625 article routing and final hits"
+    },
+    {
+      "metric": "transfer",
+      "group": "J",
+      "op": "==",
+      "limit": 1,
+      "min_count": 500,
+      "reason": "Reproduce LongMemEval ranking, traces and cost under both models"
+    },
+    {
+      "metric": "transfer",
+      "group": "S",
+      "op": "==",
+      "limit": 1,
+      "min_count": 500,
+      "reason": "Reproduce LongMemEval ranking, traces and cost under both models"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "histories",
+      "group": "histories",
+      "op": "==",
+      "limit": 1,
+      "min_count": 500,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "histories",
+      "group": "eligible",
+      "op": "==",
+      "limit": 1,
+      "min_count": 470,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "histories",
+      "group": "missing",
+      "op": "==",
+      "limit": 1,
+      "min_count": 30,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "histories",
+      "group": "over_budget",
+      "op": "==",
+      "limit": 1,
+      "min_count": 14,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "histories",
+      "group": "single",
+      "op": "==",
+      "limit": 1,
+      "min_count": 170,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "histories",
+      "group": "multi",
+      "op": "==",
+      "limit": 1,
+      "min_count": 300,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "histories",
+      "group": "singletons",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "histories",
+      "group": "checks",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1000,
+      "reason": "Separate unknown and impossible cases, repeated support, singleton and replay checks"
+    },
+    {
+      "metric": "stage",
+      "group": "reachability",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Plant a decisive and a hidden score at fixed tie priorities"
+    }
+  ]
+}
