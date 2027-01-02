@@ -47,13 +47,25 @@ def emit(stream, item):
     print(json.dumps(item, separators=(",", ":"), allow_nan=False), file=stream)
 
 
-def rotated(offset):
-    i = offset % len(ARMS)
-    return ARMS[i:] + ARMS[:i]
+def rotated(offset, merges):
+    arms = tuple(merges)
+    i = offset % len(arms)
+    return arms[i:] + arms[:i]
 
 
 class History:
     """Only observed records enter this object. The builders receive no question."""
+    refs = REFS
+    mean_pairs = ("A",)
+
+    def check_layers(self):
+        for i, ref in enumerate(("C", "C", "A")):
+            require(np.array_equal(self.stacks["H"][i], self.stacks[ref][i]),
+                    ("hybrid construction", i))
+
+    def check_selections(self, traces, visits, cue):
+        require(traces["A"]["top_groups"] == traces["H"]["top_groups"], "hybrid choices")
+
     def __init__(self, bank, merges):
         self.bank, self.merges = bank, merges
         self.pieces, self.billing = [], []
@@ -74,7 +86,7 @@ class History:
         order_ms = elapsed(start)
         require(np.array_equal(np.sort(self.order), np.arange(n)), "F444 permutation")
         self.stacks, costs = {}, {}
-        for arm in rotated(offset):
+        for arm in rotated(offset, self.merges):
             start = perf_counter()
             self.stacks[arm] = self.merges[arm](ordered)
             costs[arm] = elapsed(start)
@@ -82,15 +94,13 @@ class History:
         for arm, stack in self.stacks.items():
             require(len(stack) == 3, (arm, "depth"))
             for w, x in zip((2, 4, 8), stack):
-                dtype = np.float64 if arm == "A" and w == 2 else np.float32
+                dtype = np.float64 if arm in self.mean_pairs and w == 2 else np.float32
                 require(x.shape == ((n+w-1)//w, 768) and x.dtype == dtype
                         and np.all(np.abs(np.linalg.norm(x, axis=1)-1.) < 1.e-5),
                         (arm, w, "shape, dtype or norm"))
                 if n % w == 1:
                     require(np.array_equal(x[-1], ordered[-1]), (arm, w, "changed singleton"))
-        for i, ref in enumerate(("C", "C", "A")):
-            require(np.array_equal(self.stacks["H"][i], self.stacks[ref][i]),
-                    ("hybrid construction", i))
+        self.check_layers()
         self.billing.append(dict(at=at, windows=n, prepare_ms=prepare_ms,
                                  order_ms=order_ms, build_ms=costs))
 
@@ -134,11 +144,12 @@ def replay(history, text, responses, support, singleton=False):
                     relevant=owners[order[-1]] in support, margins=margins,
                     opened=[order[-1] in s for s in stages])
         visits[arm], traces[arm] = stages, detail
-    require(traces["A"]["top_groups"] == traces["H"]["top_groups"], "hybrid choices")
+    history.check_selections(traces, visits, cue)
+    second = history.refs[1]
     for arm, detail in traces.items():
         for stage, ids in zip(STAGES, visits[arm]):
             for prefix, subset in (("", ids), ("full_", ids & full),
-                                   ("best_", ids & tied["A"]), ("best_C_", ids & tied["C"])):
+                                   ("best_", ids & tied["A"]), (f"best_{second}_", ids & tied[second])):
                 detail[prefix+stage] = sorted({owners[i] for i in subset})
     return traces
 
@@ -146,7 +157,7 @@ def replay(history, text, responses, support, singleton=False):
 def evaluate(history, q, records, offset, copy, primary, swapped=None):
     """Run all timed searches first. Scoring, complete scans and wrong cues are diagnostics."""
     answers = {}
-    for arm in rotated(offset):
+    for arm in rotated(offset, history.merges):
         history.active = arm
         answers[arm] = query(history, q, records, 4, False, example.answer if copy else None)
     traces = replay(history, q.text, answers, q.support, primary and len(history.order)%8 == 1)
@@ -159,7 +170,7 @@ def evaluate(history, q, records, offset, copy, primary, swapped=None):
         check({**common, **r}, expected, (arm, "score or evidence"))
     if swapped is not None:
         wrong = {}
-        for arm in ARMS:
+        for arm in history.merges:
             history.active = arm
             wrong[arm] = history.ask(swapped, 4)
             answers[arm]["swapped"] = wrong[arm]
@@ -193,10 +204,10 @@ def singleton_summary(rows, traces):
     return dict(**summary, **levels["top"], levels=levels, visited=levels["pair"]["opened"])
 
 
-def summarize(group, entries, bills, copy):
+def summarize(group, entries, bills, copy, refs=REFS):
     """One group per panel/dataset/scale. Work includes unsupported requests."""
-    rows = {a:[{**e["common"], **e["arms"][a]} for e in entries] for a in ARMS}
-    traces = {a:[e["arms"][a]["trace"] for e in entries] for a in ARMS}
+    rows = {a:[{**e["common"], **e["arms"][a]} for e in entries] for a in entries[0]["arms"]}
+    traces = {a:[e["arms"][a]["trace"] for e in entries] for a in entries[0]["arms"]}
     keys = list(range(len(entries)))
     eligible = [i for i in keys if rows["A"][i]["support"]]
     by = support_slices(rows["A"], eligible)
@@ -207,12 +218,12 @@ def summarize(group, entries, bills, copy):
     if primary:
         require((len(keys),len(eligible),len(bills),len(by["over"]),len(by["single"]),
                  len(by["multi"])) == (500,470,500,14,170,300), "LongMemEval eligibility")
-    for arm in ARMS:
+    for arm in rows:
         table, stages = rows[arm], traces[arm]
         prior["verify_stages"](arm, dict(enumerate(table)), rows["A"], stages, traces["A"])
 
         def compare(subset, ci=False):
-            return {ref:prior["compare"](subset, rows[ref], table, stages, ci) for ref in REFS}
+            return {ref:prior["compare"](subset, rows[ref], table, stages, ci) for ref in refs}
 
         costs = stats(table)
         result = {s:costs["scores"][s]["total"] for s in ("all","any","first")}
@@ -234,7 +245,7 @@ def summarize(group, entries, bills, copy):
         result["survival"] = {prefix+s:sum(set(table[i]["support"]) <= set(stages[i][src+s])
                                      for i in eligible) for s in STAGES for prefix,src in
                                      (("", ""), ("full_", "full_"), ("best_A_", "best_"),
-                                      ("best_C_", "best_C_"))}
+                                      (f"best_{refs[1]}_", f"best_{refs[1]}_"))}
         if copy:
             result.update({s:costs["scores"][s]["total"] for s in ("em","em_all")})
         if primary:
