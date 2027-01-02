@@ -21,7 +21,7 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Event summaries](EVENT_SUMMARIES.md) · [F677](llm-fundamentals/00677-event-spacing/README.md) Test a same-position role check against a learned score for complete clauses on identical candidates. Include valid self-transfers. Keep nine-position spans separate for a wider or compositional writer. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
+- **Text memory** · [Recursive expansion](RECURSIVE_SUMMARIES.md#expand-one-level-at-a-time) · Check the restored middle child independently. Keep the [event selector](EVENT_SUMMARIES.md) as a separate reference. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

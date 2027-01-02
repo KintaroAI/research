@@ -3,9 +3,12 @@
 **Literature review and proposal · 2 January 2027** · [The memory tree](LEARNED_SUMMARIES.md) · [Previous experiments](MEMORY_SIX_HOURS.md)
 
 Write a passage once, before knowing the question. Keep one or a few
-continuous vectors and pointers to the two children. Repeat the same
+continuous vectors and pointers to the ordered children. Repeat the same
 merge on those vectors. Can the system recognize an event across
 different descriptions and still find a single occurrence deep in a tree?
+
+**Current goal** · [Expand one level at a time](#expand-one-level-at-a-time).
+Recover useful intermediate summaries as well as the final passage.
 
 ## One passage, several kinds of summary
 
@@ -126,6 +129,82 @@ The [frozen event writer](llm-fundamentals/dev/event_memory/record.py) remains t
 
 [F677](llm-fundamentals/00677-event-spacing/README.md) tested longer and shorter clauses. Check coverage of each required role span, whether a faithful proposal was generated, and retention after ranking. More overlapping views can introduce higher scoring errors assembled across clauses. For ten-piece sentences, 57 windows and 15 chosen using punctuation both generated every required proposal. Only 38.74% and 91.49% of the respective final pairs survived. The latter still failed the per-stream threshold. A leaf that can only copy a complete event cannot handle a role span wider than itself.
 
+## Expand one level at a time
+
+**Design decision · 2 January 2027.** Each parent reconstructs its immediate
+children in order. Only a leaf decodes to source tokens. Starting from the
+saved parent alone, the complete path is **S4 → S1, S2, S3 → ABCDEFGH**.
+Here S4 names the parent. A through H denote consecutive source positions.
+
+```text
+Write   ABCD → S1       CDEF → S2       EFGH → S3
+                     [S1 S2 S3] → S4
+
+Read                  S4
+                       ↓
+              [Ŝ1     Ŝ2     Ŝ3]
+                ↓      ↓      ↓
+              ABCD   CDEF   EFGH
+                       ↓
+                    ABCDEFGH
+```
+
+The hats mark reconstructed messages. The decoder reads the serialized S4,
+its level and the fixed layout. It cannot follow pointers to originals,
+read cached children or use a second route straight to the text. It can
+stop after expansion and operate on any child. At greater depth repeat
+this rule until the requested level is reached.
+
+### Three training objectives
+
+1. **Reconstruction.** Train each expansion against the original ordered
+   child messages. Start with a frozen child encoder and reader so the targets
+   are stable. Use a target per slot for continuous vectors or per symbol for
+   discrete codes. Train token reconstruction at the leaves. Evaluate a full
+   descent using only predicted children.
+2. **Overlap consistency.** Compare decoded predictions for C and D from
+   Ŝ1 and Ŝ2, then E and F from Ŝ2 and Ŝ3. Higher up, compare reconstructions
+   of the same child at the same source address. Keep distinct whole summaries
+   free to carry different meanings. Measure each prediction against its
+   reference before resolving disagreements. For the final text, average the
+   two token distributions at each shared position and count it once.
+3. **Partial recovery.** In a separate training condition mask a child
+   before writing the parent. Keep the clean parent and its other copies
+   inaccessible. With S2 missing, S1 and S3 cover every position. Require a
+   usable reconstructed S2 as well as the stitched text. With S1 missing,
+   A and B have no observed copy. Report guesses for them separately from
+   recovery of C through H. This tests redundancy. A prediction test of
+   entirely unseen content must also remove every overlapping view of it.
+
+### Can the recovered middle child still do its job?
+
+For an illustrative eight-word passage, use “Today Ben gave Sue a book after
+lunch”. S2 sees “gave Sue a book”. Only this window contains both the
+recipient and the item. Probe Ŝ2 alone for **who received what**, changing
+the recipient and item independently. A second test replaces Ŝ2 with one
+from a different example while leaving Ŝ1 and Ŝ3 intact. A reader that ignores
+the middle can still recover every word from the two outer windows.
+
+**Proposed first comparison.** Reuse the expansion idea in
+[F263](llm-fundamentals/00263-subword-recursion/README.md), which restored
+two disjoint children. Use three overlapping children and fix their
+representations before training the parent. Compare reconstruction alone,
+then add overlap consistency, then add child masking on matched examples.
+Verify the original messages and a deliberately swapped child first.
+Report each slot, the whole ordered triple, overlap disagreements, exact
+passages, and the gap between the same frozen reader on original and
+restored summaries. Test the middle by itself even on perfectly decoded
+passages. Track payload bytes as well as sequence length.
+
+[F371](llm-fundamentals/00371-subword-longpieces/README.md) recovered
+99.993% of subwords, yet story ordering fell from 56.23% with original
+children to 34.30% with expanded children. [F335](llm-fundamentals/00335-subword-multistep/README.md)
+also increased similarity to wrong siblings. Neither text accuracy nor
+vector similarity alone establishes preservation of meaning. The
+[F674](llm-fundamentals/00674-event-confirm/README.md) event selector
+remains useful for its own task. Selecting one winner discards the other
+children, so this test needs a reconstructive parent.
+
 ## Sharing the encoder across levels
 
 Within one kind, start with **one set of Transformer weights** for
@@ -154,9 +233,10 @@ Use a subscript for time and a span for a parent. Let each S denote
 the whole summary of one passage, which can contain multiple vectors.
 
 ```text
-Observed children       S₁, S₂, S₃         → encoder   → S[1..3]
+Observed children       S₁, S₂, S₃         → encoder   → S₄ (parent)
+Saved parent            S₄                 → decoder   → Ŝ₁, Ŝ₂, Ŝ₃
 Hidden middle passage   S₁, [gap], S₃     → predictor → estimate of S₂
-Next passage            S₁, S₂, S₃         → predictor → estimate of S₄
+Next passage            S₁, S₂, S₃         → predictor → estimate of next sibling
 Longer forecast         S₁, horizon = 3    → predictor → estimate of S₄
 Later search            cue, S[1..3]       → score     → open or skip
 ```

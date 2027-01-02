@@ -1433,3 +1433,7 @@ local and copy predictors. Charge both calls and score intact text.
 
 **2 January 2027** · [F677](llm-fundamentals/00677-event-spacing/README.md) At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. Test a same-position role check against a learned score for complete clauses on identical candidates. Include valid self-transfers. Keep nine-position spans separate for a wider or compositional writer.
 <!-- end open event summaries -->
+
+## Does the middle summary still answer the same question after expansion?
+
+**2 January 2027** · [Recursive reconstruction](RECURSIVE_SUMMARIES.md#expand-one-level-at-a-time) · Compare the original and restored S2 with the same frozen reader on a relationship across D and E. Count exact text separately. [F371](llm-fundamentals/00371-subword-longpieces/README.md) showed that almost perfect word recovery could conceal a substantial loss of prediction quality.

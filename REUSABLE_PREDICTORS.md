@@ -12,10 +12,11 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F677](llm-fundamentals/00677-event-spacing/README.md)
-At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length.
+**2 January 2027 · [Recursive reconstruction](RECURSIVE_SUMMARIES.md#expand-one-level-at-a-time)** · The goal is S4 → S1, S2, S3 → ABCDEFGH. The parent restores the ordered child messages, then the leaves restore the text. [F371](llm-fundamentals/00371-subword-longpieces/README.md) recovered 99.993% of subwords while story ordering fell from 56.23% on original children to 34.30% on restored ones.
 
-**Next** · Test a same-position role check against a learned score for complete clauses on identical candidates. Include valid self-transfers. Keep nine-position spans separate for a wider or compositional writer. F675–F677 are complete. Keep the frozen F674 record, overlap at each level and source-based duplicate handling as references. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
+**Next** · Qualify a frozen reader on the original middle child and a swapped one. Then compare ordered reconstruction, added overlap consistency and added partial recovery. Test S2 independently because S1 and S3 cover the full text. This three-child design is proposed. See `./lab queue memory-expansion`. Keep the closed exam sealed.
+
+**Event selection** · [F677](llm-fundamentals/00677-event-spacing/README.md) found both events in every ten-piece case with the best schedule but lost 1,176 pairs during ranking. Preserve the [F674–F677 building blocks](EVENT_SUMMARIES.md). The separate ranking test remains in `./lab queue memory-equivalence`.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 
