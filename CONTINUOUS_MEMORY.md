@@ -988,3 +988,45 @@ summary from writing it back to memory. Measure prediction, corrections,
 recovery after interruptions, latency and bytes. [Compressive
 Transformer](https://arxiv.org/abs/1911.05507) is a related approach
 to keeping a compressed record of older activations.
+
+## Rewind a draft and restart with a cue
+
+**Proposal · 1 January 2027.** Save a point in the single working
+context just before starting a draft. If writing reveals that a
+digression is unnecessary, keep one useful instruction outside the
+draft, return to that point and append the instruction as a new cue.
+The model can then try again without having to read its discarded prose.
+
+> **Before** · Draft a note about Friday's visit.
+> **Discarded draft** · A long history of how the visit was arranged.
+> **Cue after rewind** · Give the arrival time and entrance only.
+> **Second attempt** · Arrive at 10 on Friday. Use the east entrance.
+
+For a causal Transformer with unchanged weights, earlier positions
+do not depend on the draft. A [dynamic cache can be cropped](https://huggingface.co/docs/transformers/en/internal/generation_utils#transformers.DynamicLayer.crop).
+Keep the prefix keys and values at every layer, restore the logical
+position, visible summary set and mask, and drop the draft's suffix.
+Keep the boundary logits or recompute the last prefix token if generation
+resumes without a cue. Restoring the sampler state as well helps reproduce
+a retry. A deterministic retry without a new cue can repeat the same mistake.
+
+A [rolling cache](#a-rolling-attention-cache-for-the-continuous-stream)
+may have overwritten earlier slots. Moving its pointer back cannot
+recover them. For short drafts save the overwritten entries and their
+positions until the draft is accepted. For longer rewinds restore an
+earlier checkpoint and replay the necessary history. A summary alone
+allows an approximate restart. Editing in the middle requires replay of
+any later tokens we choose to keep.
+
+Keep incoming observations in a queue during the draft and replay each
+one once in order on restart. If the real arrival time changed while we
+were writing, the correction must survive the rewind. Keep draft-only
+summaries and memory writes tentative until acceptance. Rewind cannot
+unsend a message, undo an action or reverse weight updates.
+
+**Test for later.** Compare keeping the whole draft, rewinding without
+a cue, rewinding with a short cue and starting fresh from the same prefix
+plus cue. Check next-token scores against fresh computation, including a
+wraparound and an intervening correction. Measure whether the rewrite
+keeps required facts, drops the digression and avoids repeating it.
+Count saved cache bytes, replayed tokens and time per accepted answer.
