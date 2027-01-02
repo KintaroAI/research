@@ -44,8 +44,8 @@ def verify(rows, answer, report, length, label):
     """Recount every displayed measure and compare the aggregates with the report."""
     y = rows['y']
     check(answer.shape == y.shape and answer.dtype.kind in 'iu', label + ' answer shape')
-    valid = ((answer >= 0) & (answer < [len(NAMES), len(OBJECTS), len(NAMES)])).all(1)
-    check((valid | (answer == -1).all(1)).all(), label + ' answer vocabulary')
+    valid = (answer >= -1) & (answer < [len(NAMES), len(OBJECTS), len(NAMES)])
+    check(valid.all(), label + ' answer vocabulary')
     hits = answer == y
     exact = hits.all(1)
     # Columns are passages, exact answers, complete sets of four, and three fields.
@@ -311,7 +311,7 @@ details p{margin:8px 0;max-width:90ch}
 <div class="small muted" id="decoded"></div>
 <div class="flex between"><small id="case" aria-live="polite"></small><a href="#readers" id="edit"></a></div>
 <table id="answers" aria-label="Expected and reported answers for the selected passage"><thead><tr><th scope="col">Source</th><th scope="col">Giver</th><th scope="col">Object</th><th scope="col">Recipient</th><th scope="col">Result</th></tr></thead><tbody></tbody></table>
-<p class="muted small foot">Underlined fields differ from the original. A missing answer also counts as a miss. Changing the wording keeps the transfer intact. Reversing it exchanges the two people.</p>
+<p class="muted small foot">Underlined fields differ from the original. A dash means a missing answer or a selected word outside the expected vocabulary. Either counts as a miss. Changing the wording keeps the transfer intact. Reversing it exchanges the two people.</p>
 </section>
 <details>
 <summary>How to read these results</summary>
@@ -453,7 +453,7 @@ function show(){
    const td=field(row,'',['Giver','Object','Recipient'][j]);
    add(td,'span',x<0?'—':(j===1?data.objects:data.names)[x],x!==target[j]?'bad':'');
   });
-  const result=!i?'Reference':ok?'Correct':a[0]<0?'No answer':a[0]===target[2]&&a[2]===target[0]?'Roles swapped':
+  const result=!i?'Reference':ok?'Correct':a.every(x=>x<0)?'No answer':a.some(x=>x<0)?'Invalid field':a[0]===target[2]&&a[2]===target[0]?'Roles swapped':
    a[0]!==target[0]||a[2]!==target[2]?'Name error':'Object error';
   field(row,result,'Result',i?(ok?'good':'miss'):'muted');
  });

@@ -14,3 +14,8 @@ PY=../dev/venv/bin/python -Bu
 all: check fit audit
 check fit audit:
 	$(PY) -m event_memory.pointer $@ "$(ROOTS)" "$(INPUT)" "$(E5)" "$(OUT)" "$(SPEC)"
+PAGE ?= $(BASE)/2027-01-02-events/index.html
+.PHONY: gallery
+gallery:
+	mkdir -p "$(dir $(PAGE))"
+	$(PY) -m event_memory.gallery "$(BASE)" --config gallery.json --vocab "$(BASE)/exp_00257/001_corpus/pieces.json" --output "$(PAGE)"
