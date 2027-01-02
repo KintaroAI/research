@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F658](llm-fundamentals/00658-e5-quant/README.md)
 At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. The independent loader restored every byte of the expanded graph from 71,821,912 bytes. One insertion order passed the 90% floor.
 
-**Next** · On the same second read, change which of four returned sources can be displaced. Require better complete evidence in larger MuSiQue pools. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-links`. Then test unpracticed pairings and compact keys in three other insertion orders. Keep the closed exam sealed.
+**Running** · [F659](llm-fundamentals/00659-e5-slots/README.md), lab slots659. On the same second read, change which of four returned sources can be displaced. Require better complete evidence in larger MuSiQue pools. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-links`. Then test unpracticed pairings and compact keys in three other insertion orders. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

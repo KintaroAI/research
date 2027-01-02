@@ -1,0 +1,157 @@
+{
+  "id": "memory-links",
+  "plan": "llm-fundamentals/tasks/00647-e5-slots.md",
+  "plan_sha256": "3cd2f999786c8905e43e012cae43b58ba865ed60dd43ee6cc2eecdaf72425635",
+  "claim": "With two sources read and four returned, does releasing the weakest protected result recover more complete three and four source evidence?",
+  "setup": "Cross the F645 read choice with a rule for replacing one slot. Run unchanged and larger candidate pools on the same MuSiQue dev requests.",
+  "input": [
+    {
+      "metric": "previous",
+      "group": "cases",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2417,
+      "reason": "Verify F645 archives, ranks, scores, source choices and work"
+    },
+    {
+      "metric": "previous",
+      "group": "windows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 48320,
+      "reason": "Verify F645 archives, ranks, scores, source choices and work"
+    },
+    {
+      "metric": "previous",
+      "group": "titles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 42084,
+      "reason": "Verify F645 archives, ranks, scores, source choices and work"
+    },
+    {
+      "metric": "previous",
+      "group": "edges",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3987,
+      "reason": "Verify F645 archives, ranks, scores, source choices and work"
+    },
+    {
+      "metric": "previous",
+      "group": "switches",
+      "op": "==",
+      "limit": 1,
+      "min_count": 44,
+      "reason": "Verify F645 archives, ranks, scores, source choices and work"
+    },
+    {
+      "metric": "previous",
+      "group": "entrants",
+      "op": "==",
+      "limit": 1,
+      "min_count": 467,
+      "reason": "Verify F645 archives, ranks, scores, source choices and work"
+    },
+    {
+      "metric": "previous",
+      "group": "blocked",
+      "op": "==",
+      "limit": 1,
+      "min_count": 299,
+      "reason": "Verify F645 archives, ranks, scores, source choices and work"
+    }
+  ],
+  "control": [
+    {
+      "metric": "fixture",
+      "group": "release",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify saturated slots, alternate victim selection, same-title histories, ordering and missing cues"
+    },
+    {
+      "metric": "fixture",
+      "group": "rotate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify saturated slots, alternate victim selection, same-title histories, ordering and missing cues"
+    },
+    {
+      "metric": "fixture",
+      "group": "duplicate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify saturated slots, alternate victim selection, same-title histories, ordering and missing cues"
+    },
+    {
+      "metric": "fixture",
+      "group": "source",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify saturated slots, alternate victim selection, same-title histories, ordering and missing cues"
+    },
+    {
+      "metric": "fixture",
+      "group": "mapping",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Verify saturated slots, alternate victim selection, same-title histories, ordering and missing cues"
+    },
+    {
+      "metric": "fixture",
+      "group": "boundaries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Verify saturated slots, alternate victim selection, same-title histories, ordering and missing cues"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "mapping",
+      "group": "blocks",
+      "op": "==",
+      "limit": 1,
+      "min_count": 302,
+      "reason": "Verify original and pooled support deletions and distinct address mappings even for repeated titles"
+    },
+    {
+      "metric": "mapping",
+      "group": "histories",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2417,
+      "reason": "Verify original and pooled support deletions and distinct address mappings even for repeated titles"
+    },
+    {
+      "metric": "mapping",
+      "group": "addresses",
+      "op": "==",
+      "limit": 1,
+      "min_count": 48315,
+      "reason": "Verify original and pooled support deletions and distinct address mappings even for repeated titles"
+    },
+    {
+      "metric": "mapping",
+      "group": "drop",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4834,
+      "reason": "Verify original and pooled support deletions and distinct address mappings even for repeated titles"
+    },
+    {
+      "metric": "mapping",
+      "group": "collisions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Verify original and pooled support deletions and distinct address mappings even for repeated titles"
+    }
+  ]
+}
