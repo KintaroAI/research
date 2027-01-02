@@ -16,7 +16,7 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 6 | [F631](llm-fundamentals/00631-e5-graph/README.md) [F632](llm-fundamentals/00632-e5-dual/README.md) · Do time and similarity complement each other? | Compare two paths with one at equal total work. Add conventional indexed RAG and count both insertions and queries. |
 | 7 | [F633](llm-fundamentals/00633-e5-second/README.md) · When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
 | 8 | [F634](llm-fundamentals/00634-e5-codes/README.md) [F635](llm-fundamentals/00635-e5-rolecodes/README.md) · Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
-| 9 | [F636](llm-fundamentals/00636-e5-drift/README.md) · Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
+| 9 | [F636](llm-fundamentals/00636-e5-drift/README.md) [F637](llm-fundamentals/00637-e5-moments/README.md) · Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
 
 Prioritize 1–5. Pursue later steps in the remaining time as their controls
 allow. Document each admission, source revision, result and limitation in the
@@ -49,3 +49,5 @@ linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the c
 **[F635](llm-fundamentals/00635-e5-rolecodes/README.md)** · Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels.
 
 **[F636](llm-fundamentals/00636-e5-drift/README.md)** · The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed.
+
+**[F637](llm-fundamentals/00637-e5-moments/README.md)** · A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero.

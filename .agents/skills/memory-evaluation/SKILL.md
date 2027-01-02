@@ -86,6 +86,9 @@ If asked only to explain existing results, use the reference directly.
   For [F636](../../../MEMORY_EVAL.md#check-compatibility-after-reader-updates)
   require real acquisition before interpreting old outputs. Reload
   the frozen version and check identical scores on archived keys.
+  For [F637](../../../MEMORY_EVAL.md#preserve-a-fixed-readout-with-old-activation-statistics)
+  verify that saved activity statistics reproduce the old penalty
+  and compare with unprotected and diagonal fits.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

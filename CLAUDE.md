@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 637 listed. F00636. The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 638 listed. F00637. A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. |
 
 ### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F636](llm-fundamentals/00636-e5-drift/README.md) Run `./memory-eval check` before comparing systems. Try a second moment of old activations as a penalty while fitting only the last layer on the new examples. Compare the full matrix against its diagonal and no protection.
+- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F637](llm-fundamentals/00637-e5-moments/README.md) Run `./memory-eval check` before comparing systems. Give the protected projection a single shared word list for each position. Compare real training embeddings, one pooled vocabulary, continuous slots and rotated names.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

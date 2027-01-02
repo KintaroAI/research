@@ -2498,3 +2498,7 @@ retrieval failures from limits of the reader.
 ## Keep a compatible reader snapshot until a shared update passes retention
 
 **1 January 2027** · [F636](llm-fundamentals/00636-e5-drift/README.md) The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. A stored vector needs an interpretation path. Count the cost of the version selector and the old weights. Test the same records before and after learning, including recovery by rollback.
+
+## Compare old activity statistics with diagonal protection and no penalty
+
+**1 January 2027** · [F637](llm-fundamentals/00637-e5-moments/README.md) A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero. Keep the acquisition gate. The matrix penalizes old output drift exactly for an unchanged hidden layer. It cannot guarantee usable new answers or protect a moving feature map.

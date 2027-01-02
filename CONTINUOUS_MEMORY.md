@@ -804,6 +804,12 @@ The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old s
 
 Keep the previous reader beside archived codes until the next one passes a paired survival test. Changing the projection alone erased ownership performance.
 
+## [F637](llm-fundamentals/00637-e5-moments/README.md) · Preserve old outputs without replaying examples
+
+A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero. All 384 Old events and 346 of 384 New matched their five varying tokens at nearest training words. The reader received continuous slots.
+
+Separate an analytic guarantee about the old training distribution from actual success on held-out events. Full and diagonal protection met retention but missed acquisition.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

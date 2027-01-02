@@ -617,3 +617,12 @@ and room to learn. After the change, verify new acquisition, paired
 old-panel survival and recovery by reloading the original reader.
 Use the crossed name and verb probes to distinguish generalization
 from a change of vocabulary. Report the cost of retaining a version.
+
+### Preserve a fixed readout with old activation statistics
+
+[F637](llm-fundamentals/00637-e5-moments/README.md) saves a
+second moment of old hidden activity with the bias appended.
+Test the exact mean squared output change on training inputs against
+the penalty calculated from the matrix. Verify fitting needs only the
+statistic and incoming training records. Keep the features frozen.
+Check novel acquisition and retention on unseen old pairs separately.

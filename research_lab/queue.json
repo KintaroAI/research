@@ -1,14 +1,31 @@
 [
   {
+    "id": "memory-lexical",
+    "track": "main",
+    "title": "Can a shared word vocabulary make protected projections usable?",
+    "hypothesis": "The old activation statistic may preserve more usable words than continuous reader decisions suggest.",
+    "test": "Decode the trained F637 projections to real token embeddings. Compare union of allowed words by position, a pooled vocabulary and untouched continuous slots against the same frozen Qwen.",
+    "prerequisite": "Require F637 control replay, a shared candidate table without cast labels, exact prompt token equivalence and a damaged-name control. Never use test sentences to correct predictions.",
+    "stop": "Use F636 acquisition and end-to-end retention criteria. Do not claim latent-only reasoning from a successful transcription.",
+    "cost": "One RTX 3090, frozen inference.",
+    "evidence": [
+      "F637",
+      "F636",
+      "F635",
+      "F627"
+    ]
+  },
+  {
     "id": "memory-moments",
     "track": "main",
-    "title": "Can a single summary of old activations protect the reader during learning?",
-    "hypothesis": "A second moment of old hidden activations should penalize changes to predictions on old examples even after the examples are discarded.",
-    "test": "Hold the F627 feature map fixed, solve the incoming transcription regression with and without the old Gram matrix. Check same F636 new acquisition and old panel retention.",
-    "prerequisite": "Pin F636 controls and frozen originals. Verify the prediction change from the old Gram matrix equals the direct mean squared change on training-only records. Check exact solutions.",
-    "stop": "Require F636 acquisition first and then 107 of 118 old panels including the end-to-end Byte criterion. Report non-learning for an overly rigid feature layer.",
-    "cost": "CPU solves and one 3090 reader, no language-model updates.",
+    "title": "What is the right feature space for an old activation summary?",
+    "hypothesis": "A fixed feature map with an additional path from the original E5 representation may preserve distinctions missing from the 256 old features.",
+    "test": "Fit the same penalty and linear correction on normalized inputs. Count extra matrix and output storage. Compare no penalty and diagonal protection as in F637.",
+    "prerequisite": "Prove the old squared change from the stored matrix and check direct estimates against protected reader output on records not used for fitting.",
+    "stop": "Require F636 acquisition and retention, including compact records. Stop if the unconstrained fit cannot learn.",
+    "cost": "CPU fits and one frozen RTX 3090 reader.",
     "evidence": [
+      "F637",
       "F636",
       "F635",
       "F627",
