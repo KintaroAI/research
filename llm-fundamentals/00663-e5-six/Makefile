@@ -15,8 +15,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -Bu
 ARGS="$(PRIOR)" "$(CAP)" "$(PLACE)" "$(DEFERRED)" "$(QUANT)" "$(ORDERS)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
-.PHONY: all setup check live replay score audit
-all: setup check live replay score audit
+.PHONY: all setup check live replay score audit page
+all: setup check live replay score audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_codes
@@ -28,3 +28,5 @@ score:
 	$(PY) -m e5_memory.six_score $(ARGS)
 audit:
 	$(PY) -m e5_memory.six_audit $(ARGS)
+page:
+	$(PY) -m e5_memory.graph_page "$(ORDERS)" "$(OUT)" "$(OUT)/index.html"
