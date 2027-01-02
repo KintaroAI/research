@@ -1,0 +1,133 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00659-event-features.md",
+  "plan_sha256": "4b6f0409d283e5bf24f6820454a1cf2ad4120e5653b54f4aa44ea4f787687ba8",
+  "claim": "Can prior language features rescue shifted phrasing without any supervised examples of that construction?",
+  "setup": "Reuse the F670 writer, real F668 panel, seed, schedule, two FP16 slots and score gates. Replace the embedding table by a trained linear projection of frozen language states with per-token layer normalization. Run a lexical lookup and a contextual version of each source. The F258 reader is local and causal, the F612 E5-base-v2 encoder is bidirectional. Interpret comparisons within a source. The larger model has different data, size, vocabulary and layer depth.",
+  "input": [
+    {
+      "metric": "files",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    },
+    {
+      "metric": "files",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    },
+    {
+      "metric": "files",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    },
+    {
+      "metric": "files",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    },
+    {
+      "metric": "feature",
+      "group": "local_words",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Finite input states, preserved ID alignment, same stored-root behavior and gradient"
+    },
+    {
+      "metric": "feature",
+      "group": "local_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Finite input states, preserved ID alignment, same stored-root behavior and gradient"
+    },
+    {
+      "metric": "feature",
+      "group": "e5_words",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Finite input states, preserved ID alignment, same stored-root behavior and gradient"
+    },
+    {
+      "metric": "feature",
+      "group": "e5_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Finite input states, preserved ID alignment, same stored-root behavior and gradient"
+    }
+  ],
+  "control": [
+    {
+      "metric": "exact",
+      "group": "roles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3072,
+      "reason": "Whole correct known role vectors score perfectly"
+    },
+    {
+      "metric": "exact",
+      "group": "flipped",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Flipped roles never score"
+    },
+    {
+      "metric": "exact",
+      "group": "mention",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Mention alone fails half the cases"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "channel",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    },
+    {
+      "metric": "channel",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    },
+    {
+      "metric": "channel",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    },
+    {
+      "metric": "channel",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F671](llm-fundamentals/00671-event-features/README.md) · Can prior language features rescue shifted phrasing without any supervised examples of that construction? See [campaign](EVENT_SUMMARIES.md), `./lab status events671` and [plan](llm-fundamentals/tasks/00659-event-features.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F670](llm-fundamentals/00670-event-writer/README.md)
 The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging.
 
