@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F677](llm-fundamentals/00677-event-spacing/README.md) · Does the two-slot source-position rule survive variable clause lengths, different handoff spacing and genuine repetitions? See [campaign](EVENT_SUMMARIES.md), `./lab status events677` and [plan](llm-fundamentals/tasks/00665-event-spacing.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F676](llm-fundamentals/00676-event-duo/README.md)
 Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap.
 

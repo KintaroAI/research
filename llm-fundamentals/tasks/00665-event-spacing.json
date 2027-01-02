@@ -1,0 +1,117 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00665-event-spacing.md",
+  "plan_sha256": "51e8167173081a0cd9e0f8c50a8589c60e7f097198465256f76f6396f77e2b6b",
+  "claim": "Does the two-slot source-position rule survive variable clause lengths, different handoff spacing and genuine repetitions?",
+  "setup": "Freeze F674 as loaded by F675 and use F676 two-slot merging by the three copied positions. Use new generated streams. No updates, role hints, supplied boundaries or labels in the model. Compare eight-piece windows advancing by 8, 4, 2 or 1. Add a matched 15-window control choosing starts just after punctuation and one piece later, then filling to budget in step-four order. Include the passage start and prioritize all immediate sentence starts before adding offset views. At every higher level read four consecutive summaries every two. Check against a direct scan of scored windows.",
+  "input": [
+    {
+      "metric": "tokens",
+      "group": "7",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Exact tokenization and known positions on the new paired streams"
+    },
+    {
+      "metric": "tokens",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Exact tokenization and known positions on the new paired streams"
+    },
+    {
+      "metric": "tokens",
+      "group": "9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Exact tokenization and known positions on the new paired streams"
+    },
+    {
+      "metric": "tokens",
+      "group": "10",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Exact tokenization and known positions on the new paired streams"
+    },
+    {
+      "metric": "tokens",
+      "group": "11",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Exact tokenization and known positions on the new paired streams"
+    }
+  ],
+  "control": [
+    {
+      "metric": "prior",
+      "group": "full",
+      "op": "==",
+      "limit": 1230,
+      "min_count": 1280,
+      "reason": "F676 source rule at shift zero"
+    },
+    {
+      "metric": "fixture",
+      "group": "lossless",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Both records, different origins"
+    },
+    {
+      "metric": "fixture",
+      "group": "damaged",
+      "op": "==",
+      "limit": 0,
+      "min_count": 768,
+      "reason": "Reversal breaks the source identities"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "cover",
+      "group": "7",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Dense coverage or structural ceiling"
+    },
+    {
+      "metric": "cover",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Dense coverage or structural ceiling"
+    },
+    {
+      "metric": "cover",
+      "group": "9",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Dense coverage or structural ceiling"
+    },
+    {
+      "metric": "cover",
+      "group": "10",
+      "op": "==",
+      "limit": 1,
+      "min_count": 13824,
+      "reason": "Dense coverage or structural ceiling"
+    },
+    {
+      "metric": "cover",
+      "group": "11",
+      "op": "==",
+      "limit": 0,
+      "min_count": 13824,
+      "reason": "Dense coverage or structural ceiling"
+    }
+  ]
+}
