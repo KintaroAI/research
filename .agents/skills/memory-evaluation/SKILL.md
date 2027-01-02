@@ -164,6 +164,9 @@ If asked only to explain existing results, use the reference directly.
   For [F662](../../../MEMORY_EVAL.md#recover-an-event-from-a-cue)
   keep local IDs shuffled. Preserve the same reader prompt at every
   selected address. Require the cue alone to be ambiguous across pools.
+  For [F663](../../../MEMORY_EVAL.md#compare-six-bit-graph-storage-and-live-allocation)
+  inspect the raw, four-bit and six-bit identities. Keep the deployed
+  image and expanded native allocation as separate quantities.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

@@ -802,3 +802,10 @@ with exhaustive search on decoded keys.
 within an archive and balances sixteen answers across archives.
 Check the first record, coverage at four and correct answers with
 the right evidence. Test role reversal, collisions and empty keys.
+
+### Compare six-bit graph storage and live allocation
+
+[F663](llm-fundamentals/00663-e5-six/README.md) preserves the raw
+support mask under all four orders. The viewer compares every query
+and distinguishes unexplored targets from final ranking losses.
+Check a standalone round trip before measuring deployed bytes.

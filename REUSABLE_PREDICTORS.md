@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F662](llm-fundamentals/00662-e5-cues/README.md)
-A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. E5 put the right record in its first four on 8,189 requests, but ranked it first 4,357 times and solved only one 16-request combination with correct evidence.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F663](llm-fundamentals/00663-e5-six/README.md)
+Six-bit graphs kept 557, 533, 536 and 538 of 580 exact old hits in four orders. All cleared the 522 floor at about 22.9% of raw disk size. Only 492 of the same hits survived every order against 493 raw and 460 at four bits. The native graph still expands to 504.5 MB. The exhaustive six-bit scan retained all 580 exact old hits. Every graph miss was absent from the scored candidates.
 
-**Running** · [F663](llm-fundamentals/00663-e5-six/README.md), lab quant663. Retest all four graph orders at six bits with the unchanged 90 percent retention floor and one-quarter storage cap. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-codes`. Then vary training partners and check whether the reader can select among E5 candidates. Keep the closed exam sealed.
+**Next** · Change which familiar people practice together. Hold individual exposures, training steps and the four-slot projection fixed. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Then ask the reader to check the known role within the E5 shortlist. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

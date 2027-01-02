@@ -2602,3 +2602,7 @@ retrieval failures from limits of the reader.
 ## Separate lookup from answering even on controlled transfers
 
 **2 January 2027** · [F662](llm-fundamentals/00662-e5-cues/README.md) A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery. Use E5 for a shortlist and test a reader question about the known role to locate the right transfer without parsing stored words.
+
+## Keep the six-bit snapshot as a storage candidate
+
+**2 January 2027** · [F663](llm-fundamentals/00663-e5-six/README.md) Six-bit graphs kept 557, 533, 536 and 538 of 580 exact old hits in four orders. All cleared the 522 floor at about 22.9% of raw disk size. Only 492 of the same hits survived every order against 493 raw and 460 at four bits. The native graph still expands to 504.5 MB. Keep uncompressed retrieval as a reference. Direct packed access and independent data remain separate checks.
