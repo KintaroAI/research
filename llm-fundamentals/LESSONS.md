@@ -1030,3 +1030,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F676](00676-event-duo/README.md) A shared source can fill both slots on every example. Keep the two strongest distinct source occurrences and test genuine repetition separately from multiple paths.
 
 [F677](00677-event-spacing/README.md) Check coverage, extraction and final rank separately. For the same perfect proposal coverage, additional views can still select more invalid combinations across sentence boundaries.
+
+[F678](00678-s4-probe/README.md) Moving inner slots across positions lost every complete middle window. Decoding and rewriting recovered them. Qualify the reader on the exact grammar before interpreting losses.

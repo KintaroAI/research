@@ -2672,3 +2672,7 @@ matched controls and removing each kind in turn.
 ## Measure competition after overlap restores coverage
 
 **2 January 2027** · [F677](llm-fundamentals/00677-event-spacing/README.md) At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. Keep overlapping windows and position keys. Test the ranking of already available events before increasing window count. A span longer than the leaf needs a separate change.
+
+## Measure role preservation on qualified original messages
+
+**2 January 2027** · [F678](llm-fundamentals/00678-s4-probe/README.md) The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar. Use the familiar grammar as a qualified test and the same-size binary rewrite as a reference. An inaccessible answer on unfamiliar grammar does not establish erasure.

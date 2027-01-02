@@ -21,3 +21,9 @@ Each letter below represents **two** F257 subword IDs. Each message contains two
 3. Omit a child before forming the parent. A missing middle has full coverage. At an outer edge four subword IDs are unobserved. Keep guesses on those positions separate.
 
 Use the original leaf, swapped roles, joining the inner halves, native binary folding of the endpoints and decoding then writing the middle again as controls. Separate representation quality from text recovery and retrieval. Success in this example does not set requirements for other kinds of summaries.
+
+## [F678](llm-fundamentals/00678-s4-probe/README.md) · Measure role preservation on qualified original messages
+
+The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar.
+
+The supervised reader handled new pairs of known names. It got 98.44% with new verbs and only 0.20% on shifted constructions. Reversal and mention order separately test whether it uses roles.

@@ -2245,6 +2245,8 @@ decisions. Test deeper descents and streaming speed separately.
 
 ### Packing subwords into learned summaries
 
+[F678] Include both a cheap slot join and a decode-and-rewrite control when testing overlapping summaries. The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar.
+
 [Study](SUBWORD_STUDY.md) · [Design](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors) · [Proposed test of meaning across merges](RECURSIVE_SUMMARIES.md)
 
 Start with the source text. Recheck names and distances after
@@ -5262,7 +5264,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-02 the toolbox links all **1321 numbered reports**. The 776 recent records include replications,
+As of 2027-01-02 the toolbox links all **1322 numbered reports**. The 777 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5270,7 +5272,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 678 | [F22]–[F677] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 679 | [F22]–[F678] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6611,3 +6613,4 @@ Run `./research check` after editing.
 [F675]: llm-fundamentals/00675-event-windows/README.md
 [F676]: llm-fundamentals/00676-event-duo/README.md
 [F677]: llm-fundamentals/00677-event-spacing/README.md
+[F678]: llm-fundamentals/00678-s4-probe/README.md

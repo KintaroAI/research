@@ -1433,3 +1433,9 @@ local and copy predictors. Charge both calls and score intact text.
 
 **2 January 2027** · [F677](llm-fundamentals/00677-event-spacing/README.md) At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. Test a same-position role check against a learned score for complete clauses on identical candidates. Include valid self-transfers. Keep nine-position spans separate for a wider or compositional writer.
 <!-- end open event summaries -->
+
+<!-- open S4 expansion -->
+## Does direct expansion recover usable children without a text round trip?
+
+**2 January 2027** · [F678](llm-fundamentals/00678-s4-probe/README.md) The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar. Train a direct parent on ordered child targets, then isolate overlap agreement and missing-middle practice on matched text.
+<!-- end open S4 expansion -->

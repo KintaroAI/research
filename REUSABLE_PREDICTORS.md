@@ -14,7 +14,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 <!-- S4 begin -->
 
-**Scoped S4 test in progress** · [F678](llm-fundamentals/00678-s4-probe/README.md) · Can a fixed reader recover a transfer from the original S2 and detect a switched middle before testing S4? See [campaign](S4_EXPANSION.md), `./lab status s4678` and [plan](llm-fundamentals/tasks/00666-s4-probe.md). Check admission, logs and existing outputs before resuming. Keep the event work below separate.
+**2 January 2027 · [S4 expansion](S4_EXPANSION.md) · Two-hour study** · [F678](llm-fundamentals/00678-s4-probe/README.md)
+The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar.
+
+**Next in this study** · Train a direct parent on ordered child targets, then isolate overlap agreement and missing-middle practice on matched text. See `./lab queue memory-expansion`. The event priority below resumes after this study. Keep the closed exam sealed.
 
 <!-- S4 end -->
 
