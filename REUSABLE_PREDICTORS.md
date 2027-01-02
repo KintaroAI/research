@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F627](llm-fundamentals/00627-e5-reader/README.md)
 One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. Reversing the recalled actors cut accuracy to 10/1,024. Nearest training tokens recovered every slot, but the record costs 3,072 bytes against 32 for IDs.
 
-**Next** · Qualify city composition again by letting Qwen generate the owner before reading new visits in the same context. Intervene on that intermediate token alone. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Keep the closed exam sealed.
+**Running** · [F628](llm-fundamentals/00628-e5-bridge/README.md), lab bridge628. Qualify city composition again by letting Qwen generate the owner before reading new visits in the same context. Intervene on that intermediate token alone. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

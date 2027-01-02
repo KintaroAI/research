@@ -1,0 +1,93 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00616-e5-bridge.md",
+  "plan_sha256": "d96214b02d3c0a30888c7259445f271ad739dc77675e2df5b186dcb21d594305",
+  "claim": "Can a generated name connect an old transfer with new facts in the same context?",
+  "setup": "F627 frozen owner path with two new visit statements and a second turn",
+  "input": [
+    {
+      "metric": "archive",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Original decisions and recalled address hashes"
+    },
+    {
+      "metric": "archive",
+      "group": "test",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Original decisions and recalled address hashes"
+    },
+    {
+      "metric": "mapping",
+      "group": "city",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Correct visit assignment and order, swapped owners"
+    },
+    {
+      "metric": "one_context",
+      "group": "city",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Preserve earlier question and unrestricted next token"
+    }
+  ],
+  "control": [
+    {
+      "metric": "city",
+      "group": "text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original reaches gates, empty and exchanged intermediates fail"
+    },
+    {
+      "metric": "city",
+      "group": "empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original reaches gates, empty and exchanged intermediates fail"
+    },
+    {
+      "metric": "city",
+      "group": "opposite",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original reaches gates, empty and exchanged intermediates fail"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "grammar",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "City and owner independently verified"
+    },
+    {
+      "metric": "exact",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Teacher IDs and embedded text give exactly equal logits"
+    },
+    {
+      "metric": "closures",
+      "group": "panels",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Scores reject single errors, ties and switched intermediate answers"
+    }
+  ]
+}
