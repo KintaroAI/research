@@ -810,6 +810,12 @@ A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, v
 
 Separate an analytic guarantee about the old training distribution from actual success on held-out events. Full and diagonal protection met retention but missed acquisition.
 
+## [F638](llm-fundamentals/00638-e5-lexical/README.md) · A shared word list can restore usable predictions
+
+Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. Full and diagonal protection passed the joint criteria. The same pooled vocabulary as a whole returned identical token IDs to the position-specific choices with Full. Addresses were supplied.
+
+The addresses and grammar were given. Verify entire-vocabulary decoding, genuinely unseen expressions and a retrieval path before assuming this scales to a free-form journal.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

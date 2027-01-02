@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the reader use the information preserved by protected projections?
+## Can logarithmic work limits preserve the graph advantage after charging insertion?
 
-**1 January 2027** · [F637](llm-fundamentals/00637-e5-moments/README.md) A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero. Give the protected projection a single shared word list for each position. Compare real training embeddings, one pooled vocabulary, continuous slots and rotated names. Use the same trained network. Check identities with no information about the expected cast or answer.
+**1 January 2027** · [F638](llm-fundamentals/00638-e5-lexical/README.md) Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. Test hard limits on similarity index writes and lookups against F631. Count every similarity evaluation and require at least 522 of the same 580 old retrieval successes. F638 works at a supplied address. Keep that distinction explicit in future end-to-end comparisons.
 
 ## Can one objective serve both single passages and sets of sessions?
 

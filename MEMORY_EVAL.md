@@ -626,3 +626,12 @@ Test the exact mean squared output change on training inputs against
 the penalty calculated from the matrix. Verify fitting needs only the
 statistic and incoming training records. Keep the features frozen.
 Check novel acquisition and retention on unseen old pairs separately.
+
+### Read the stored words with one shared vocabulary
+
+[F638](llm-fundamentals/00638-e5-lexical/README.md) uses F637
+checkpoints. Select nearest training tokens before any questions and
+compare the unrestricted answers with the matching continuous reader.
+Test against a pooled list, rotated names and the unprotected fit.
+Keep vocabulary coverage explicit and record which successes survived
+both compression and later learning.

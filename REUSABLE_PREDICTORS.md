@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F637](llm-fundamentals/00637-e5-moments/README.md)
-A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero. All 384 Old events and 346 of 384 New matched their five varying tokens at nearest training words. The reader received continuous slots.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F638](llm-fundamentals/00638-e5-lexical/README.md)
+Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. Full and diagonal protection passed the joint criteria. The same pooled vocabulary as a whole returned identical token IDs to the position-specific choices with Full. Addresses were supplied.
 
-**Running** · [F638](llm-fundamentals/00638-e5-lexical/README.md), lab lexical638. Give the protected projection a single shared word list for each position. Compare real training embeddings, one pooled vocabulary, continuous slots and rotated names. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
+**Next** · Test hard limits on similarity index writes and lookups against F631. Count every similarity evaluation and require at least 522 of the same 580 old retrieval successes. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. The reader follow-up is `./lab queue memory-lexical`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

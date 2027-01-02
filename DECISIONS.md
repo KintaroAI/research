@@ -2502,3 +2502,7 @@ retrieval failures from limits of the reader.
 ## Compare old activity statistics with diagonal protection and no penalty
 
 **1 January 2027** · [F637](llm-fundamentals/00637-e5-moments/README.md) A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero. Keep the acquisition gate. The matrix penalizes old output drift exactly for an unchanged hidden layer. It cannot guarantee usable new answers or protect a moving feature map.
+
+## Keep the protected word reconstruction as a constrained reference
+
+**1 January 2027** · [F638](llm-fundamentals/00638-e5-lexical/README.md) Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. Use the pooled list when testing whether position hints were necessary. Verify novel vocabulary and crossed combinations separately before using this as general memory.

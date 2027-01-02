@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F638] Compare protected continuous transcription against nearest training words. Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. Keep the word list shared and test changed names. This tests reading at known addresses.
+
 [F637] With fixed features, the old second moment gives the exact mean training output change for a linear update. A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero. Check seen output drift and held-out acquisition separately.
 
 [F636] Freeze the writer and task model to isolate drift in the memory interface. The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. A rollback restored every old output on both storage formats. Check acquisition before calling an unchanged interface stable.
@@ -5182,7 +5184,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1281 numbered reports**. The 736 recent records include replications,
+As of 2027-01-01 the toolbox links all **1282 numbered reports**. The 737 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5190,7 +5192,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 638 | [F22]–[F637] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 639 | [F22]–[F638] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6491,3 +6493,4 @@ Run `./research check` after editing.
 [F635]: llm-fundamentals/00635-e5-rolecodes/README.md
 [F636]: llm-fundamentals/00636-e5-drift/README.md
 [F637]: llm-fundamentals/00637-e5-moments/README.md
+[F638]: llm-fundamentals/00638-e5-lexical/README.md
