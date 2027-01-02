@@ -1,0 +1,141 @@
+{
+  "id": "memory-codes",
+  "plan": "llm-fundamentals/tasks/00622-e5-codes.md",
+  "plan_sha256": "5f7669ac84f5c345b38feb1168b9db403e017d465c63af3549da8ecfc799d08a",
+  "claim": "Can one passage ID among 4096 preserve 90 percent of exact old hits, and when are residuals worthwhile?",
+  "setup": "F619 static article pools, exact rank validation, frozen questions and dictionary fits on training vectors alone.",
+  "input": [
+    {
+      "metric": "sources",
+      "group": "train",
+      "op": "==",
+      "limit": 1,
+      "min_count": 22530,
+      "reason": "Pinned observed articles, raw vectors and reference hits"
+    },
+    {
+      "metric": "sources",
+      "group": "passages",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2654,
+      "reason": "Pinned observed articles, raw vectors and reference hits"
+    },
+    {
+      "metric": "sources",
+      "group": "articles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 44,
+      "reason": "Pinned observed articles, raw vectors and reference hits"
+    },
+    {
+      "metric": "sources",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "Pinned observed articles, raw vectors and reference hits"
+    },
+    {
+      "metric": "pools",
+      "group": "archives",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Every candidate and test question has the same eligible pool"
+    },
+    {
+      "metric": "pools",
+      "group": "questions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "Every candidate and test question has the same eligible pool"
+    }
+  ],
+  "control": [
+    {
+      "metric": "reference",
+      "group": "matches",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "Exact top four and original-ID byte restoration"
+    },
+    {
+      "metric": "reference",
+      "group": "hits",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8154,
+      "reason": "Exact top four and original-ID byte restoration"
+    },
+    {
+      "metric": "reference",
+      "group": "raw",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2654,
+      "reason": "Exact top four and original-ID byte restoration"
+    },
+    {
+      "metric": "damage",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8439,
+      "reason": "Rotate cues to disjoint articles at same width and eligibility"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "codecs",
+      "group": "scales",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Signed packed extrema, ties, assignments, decoding without originals, empty clusters"
+    },
+    {
+      "metric": "codecs",
+      "group": "product",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Signed packed extrema, ties, assignments, decoding without originals, empty clusters"
+    },
+    {
+      "metric": "codecs",
+      "group": "spherical",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Signed packed extrema, ties, assignments, decoding without originals, empty clusters"
+    },
+    {
+      "metric": "codecs",
+      "group": "empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Signed packed extrema, ties, assignments, decoding without originals, empty clusters"
+    },
+    {
+      "metric": "exercise",
+      "group": "fits",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Disposable toy fits and independent decoder checks"
+    },
+    {
+      "metric": "exercise",
+      "group": "codecs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Disposable toy fits and independent decoder checks"
+    }
+  ]
+}

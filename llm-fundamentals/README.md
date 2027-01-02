@@ -808,6 +808,7 @@ pip install torch numpy
 | [00631-e5-graph](./00631-e5-graph/) | Verified | HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. |
 | [00632-e5-dual](./00632-e5-dual/) | Verified | Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. |
 | [00633-e5-second](./00633-e5-second/) | Verified | With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. |
+| [00634-e5-codes](./00634-e5-codes/) | Running | Can one passage ID among 4096 preserve 90 percent of exact old hits, and when are residuals worthwhile? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
