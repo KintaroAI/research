@@ -853,6 +853,7 @@ pip install torch numpy
 | [00676-event-duo](./00676-event-duo/) | Verified | Two orders, six placements, then two slots at every level. Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap. |
 | [00677-event-spacing](./00677-event-spacing/) | Verified | Five lengths, three gaps, five window schedules. At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. |
 | [00678-s4-probe](./00678-s4-probe/) | Verified | The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar. |
+| [00679-s4-objectives](./00679-s4-objectives/) | Running | On the same training draws, what do ordered child reconstruction, shared-position agreement and masking before writing contribute? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

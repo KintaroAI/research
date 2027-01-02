@@ -14,10 +14,7 @@ do this without task names, announced switches or a human specifying how to divi
 
 <!-- S4 begin -->
 
-**2 January 2027 · [S4 expansion](S4_EXPANSION.md) · Two-hour study** · [F678](llm-fundamentals/00678-s4-probe/README.md)
-The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar.
-
-**Next in this study** · Train a direct parent on ordered child targets, then isolate overlap agreement and missing-middle practice on matched text. See `./lab queue memory-expansion`. The event priority below resumes after this study. Keep the closed exam sealed.
+**Scoped S4 test in progress** · [F679](llm-fundamentals/00679-s4-objectives/README.md) · On the same training draws, what do ordered child reconstruction, shared-position agreement and masking before writing contribute? See [campaign](S4_EXPANSION.md), `./lab status s4679` and [plan](llm-fundamentals/tasks/00667-s4-objectives.md). Check admission, logs and existing outputs before resuming. Keep the event work below separate.
 
 <!-- S4 end -->
 

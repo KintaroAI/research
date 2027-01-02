@@ -1,0 +1,85 @@
+{
+  "id": "memory-expansion",
+  "plan": "llm-fundamentals/tasks/00667-s4-objectives.md",
+  "plan_sha256": "800180b34723ee1b92e92d86749864918317a48c0569640455094ac642e3a299",
+  "claim": "On the same training draws, what do ordered child reconstruction, shared-position agreement and masking before writing contribute?",
+  "setup": "Freeze F321 Random and the F678 role probe. Write three overlapping eight-ID children into one 1,024-byte FP16 parent. Expand that parent alone into all three children before decoding. No text path or original children at inference. Use the RTX 3090.",
+  "input": [
+    {
+      "metric": "verified",
+      "group": "assets",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Pin task inputs and qualified reader"
+    },
+    {
+      "metric": "isolated",
+      "group": "payload",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Only saved parent crosses boundary"
+    },
+    {
+      "metric": "invariant",
+      "group": "left",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Masked values cannot affect parent"
+    },
+    {
+      "metric": "invariant",
+      "group": "middle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Masked values cannot affect parent"
+    },
+    {
+      "metric": "invariant",
+      "group": "right",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Masked values cannot affect parent"
+    }
+  ],
+  "control": [
+    {
+      "metric": "exact",
+      "group": "original",
+      "op": ">=",
+      "limit": 0.98,
+      "min_count": 4096,
+      "reason": "Usable natural original windows"
+    },
+    {
+      "metric": "exact",
+      "group": "role",
+      "op": ">=",
+      "limit": 0.95,
+      "min_count": 6144,
+      "reason": "Correct original transfers"
+    },
+    {
+      "metric": "exact",
+      "group": "shuffled",
+      "op": "<=",
+      "limit": 0.05,
+      "min_count": 512,
+      "reason": "Damaged parent should fail"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "exact",
+      "group": "fixture",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Agreement, conflict and unknown position accounting"
+    }
+  ]
+}
