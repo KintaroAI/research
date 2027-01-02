@@ -1,0 +1,52 @@
+[
+  {
+    "label": "Study",
+    "path": "exp_00668/001_roles",
+    "split": "study",
+    "decoder": "F668 restored sentence",
+    "arms": [
+      {
+        "path": "exp_00668/001_roles",
+        "key": "direct",
+        "label": "F668 · Direct reader",
+        "note": "A trained network reads the two stored vectors directly."
+      },
+      {
+        "path": "exp_00668/001_roles",
+        "key": "rule",
+        "label": "F668 · Decoded text + rule",
+        "note": "A decoder gets the passage length. A hand-written rule then reads the restored text. This is a diagnostic."
+      },
+      {
+        "path": "exp_00670/001_writer",
+        "key": "writer",
+        "label": "F670 · From scratch",
+        "note": "The same small Transformer writes and combines event summaries. Only the final stored vectors reach the reader."
+      },
+      {
+        "path": "exp_00671/001_features/local_words",
+        "key": "writer",
+        "label": "F671 · Local words",
+        "note": "The word vectors are frozen."
+      },
+      {
+        "path": "exp_00671/001_features/local_context",
+        "key": "writer",
+        "label": "F671 · Local in context",
+        "note": "Word vectors depend on the eight pieces in one sentence."
+      },
+      {
+        "path": "exp_00671/001_features/e5_words",
+        "key": "writer",
+        "label": "F671 · E5 words",
+        "note": "The word vectors are frozen."
+      },
+      {
+        "path": "exp_00671/001_features/e5_context",
+        "key": "writer",
+        "label": "F671 · E5 in context",
+        "note": "Word vectors depend on the eight pieces in one sentence."
+      }
+    ]
+  }
+]
