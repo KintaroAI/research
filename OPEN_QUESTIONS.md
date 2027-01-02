@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## How much memory does a similarity graph need?
+## Will releasing one protected result improve complete evidence?
 
-**2 January 2027** · [F657](llm-fundamentals/00657-e5-stages/README.md) Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. Test four-bit graph keys separately during insertion and retrieval. Verify complete restoration and measure retained old hits. Count storage and expanded working memory separately.
+**2 January 2027** · [F658](llm-fundamentals/00658-e5-quant/README.md) At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. On the same second read, change which of four returned sources can be displaced. Require better complete evidence in larger MuSiQue pools. Compare the same change with and without following a first result.
 
 ## Can one objective serve both single passages and sets of sessions?
 

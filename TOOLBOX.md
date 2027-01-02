@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F658] Cross the precision used to build a graph with the precision used at every lookup. Separate unreachable targets from misranked ones. At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32.
+
 [F657] Build each summary hierarchy independently, switch score sources at frozen search decisions and average marginal effects across orders. Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero.
 
 [F656] Cross familiar people in new pairs, require both wordings on the same pair and change one name while preserving all other words. On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed.
@@ -5222,7 +5224,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1301 numbered reports**. The 756 recent records include replications,
+As of 2027-01-01 the toolbox links all **1302 numbered reports**. The 757 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5230,7 +5232,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 658 | [F22]–[F657] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 659 | [F22]–[F658] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6551,3 +6553,4 @@ Run `./research check` after editing.
 [F655]: llm-fundamentals/00655-e5-walk/README.md
 [F656]: llm-fundamentals/00656-e5-mixed/README.md
 [F657]: llm-fundamentals/00657-e5-stages/README.md
+[F658]: llm-fundamentals/00658-e5-quant/README.md

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 658 experiments listed. [F00657](00657-e5-stages/README.md) · [Run the suite](../MEMORY_EVAL.md). Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph.
+**State (2027-01-02)** · 659 experiments listed. [F00658](00658-e5-quant/README.md) · [Run the suite](../MEMORY_EVAL.md). At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -832,7 +832,7 @@ pip install torch numpy
 | [00655-e5-walk](./00655-e5-walk/) | Verified | Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. |
 | [00656-e5-mixed](./00656-e5-mixed/) | Verified | On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. |
 | [00657-e5-stages](./00657-e5-stages/) | Verified | Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. |
-| [00658-e5-quant](./00658-e5-quant/) | Running | Can four-bit graph construction and lookup keep at least 90 percent of raw exact hits while shrinking the stored graph below a quarter and scoring less than a scan? |
+| [00658-e5-quant](./00658-e5-quant/) | Verified | At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

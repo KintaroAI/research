@@ -149,6 +149,9 @@ If asked only to explain existing results, use the reference directly.
   In [F657](../../../MEMORY_EVAL.md#separate-tree-construction-from-cuts)
   check all eight paths, identical prefixes and attribution additivity.
   Charge offline all-node tables separately from reachable scores.
+  For [F658](../../../MEMORY_EVAL.md#check-a-compressed-graph)
+  keep the raw exact denominator through all four cells. Require a
+  standalone byte-identical restore before counting storage savings.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

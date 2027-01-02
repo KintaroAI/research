@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F657](llm-fundamentals/00657-e5-stages/README.md)
-Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. Keep the mean reference at 388. Replaying all eight score combinations locates the improvement without exchanging hidden states between models.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F658](llm-fundamentals/00658-e5-quant/README.md)
+At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. The independent loader restored every byte of the expanded graph from 71,821,912 bytes. One insertion order passed the 90% floor.
 
-**Running** · [F658](llm-fundamentals/00658-e5-quant/README.md), lab quant658. Test four-bit graph keys separately during insertion and retrieval. Verify complete restoration and measure retained old hits. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-codes`. Next test which evidence a second search should replace. Keep the closed exam sealed.
+**Next** · On the same second read, change which of four returned sources can be displaced. Require better complete evidence in larger MuSiQue pools. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-links`. Then test unpracticed pairings and compact keys in three other insertion orders. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

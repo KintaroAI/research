@@ -768,3 +768,10 @@ where the unchanged person remains the answer.
 to each model familiar by constructing both complete trees. Replay
 the reachable descendants for each score choice and check that
 per-request changes over all orders add to the endpoint difference.
+
+### Check a compressed graph
+
+[F658](llm-fundamentals/00658-e5-quant/README.md) crosses construction
+and search precision. Preserve ordered links when changing the score
+bank. Replay unreachable and ranked-out targets separately. Verify
+standalone restoration and report the expanded allocation.

@@ -2582,3 +2582,7 @@ retrieval failures from limits of the reader.
 ## Keep the middle-cut improvement specific to articles
 
 **2 January 2027** · [F657](llm-fundamentals/00657-e5-stages/README.md) Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. Continue to use means as the conversation reference. Require an independent source for a claim of a reusable middle layer.
+
+## Verify disk savings separately from lookup memory
+
+**2 January 2027** · [F658](llm-fundamentals/00658-e5-quant/README.md) At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. Keep the raw graph for comparisons. Require order robustness before relying on the compact index.

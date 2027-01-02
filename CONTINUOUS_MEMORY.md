@@ -992,6 +992,12 @@ Across six orders of changing search decisions, the middle cut accounted for 32 
 
 Switch one decision at a time on independently constructed trees. A better final result can coexist with a weaker opening cut.
 
+## [F658](llm-fundamentals/00658-e5-quant/README.md) · Can a four-bit index preserve exact hits?
+
+At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. The independent loader restored every byte of the expanded graph from 71,821,912 bytes. One insertion order passed the 90% floor.
+
+It clears the floor in the first order. Raw reranking could fix only three missed old references. Change placement before optimizing the final sort.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare
