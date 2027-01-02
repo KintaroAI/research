@@ -914,6 +914,12 @@ All 337 Qwen probes reproduced the input bytes and every next-token score. Two g
 
 The shifted control changed every response distribution. The separation failure confines this result to the input test. There are no new answers on the ownership task.
 
+## [F645](llm-fundamentals/00645-e5-expand/README.md) · A second source helps more clearly than the choice of route
+
+A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. Follow beat its shifted and rank-only controls. Six of seven harder losses against one cue repeated the same title transition. The data include supplied titles and E5 rankings.
+
+The strongest comparison is against another source read at the same cost. Audit actual opportunities to change the outcome and how often a new result evicts needed evidence.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

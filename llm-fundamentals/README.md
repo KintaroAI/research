@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 645 experiments listed. [F00644](00644-e5-canonical/README.md) · [Run the suite](../MEMORY_EVAL.md). All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12.
+**State (2027-01-01)** · 646 experiments listed. [F00645](00645-e5-expand/README.md) · [Run the suite](../MEMORY_EVAL.md). A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -819,7 +819,7 @@ pip install torch numpy
 | [00642-e5-edge](./00642-e5-edge/) | Verified | Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. |
 | [00643-e5-continue](./00643-e5-continue/) | Blocked | On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. |
 | [00644-e5-canonical](./00644-e5-canonical/) | Blocked | All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. |
-| [00645-e5-expand](./00645-e5-expand/) | Running | Does a second title read from a newly promoted paragraph recover more three- and four-source evidence than another initial result? |
+| [00645-e5-expand](./00645-e5-expand/) | Verified | A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

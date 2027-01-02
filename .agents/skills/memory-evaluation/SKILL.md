@@ -110,6 +110,9 @@ If asked only to explain existing results, use the reference directly.
   For [F644](../../../MEMORY_EVAL.md#check-reader-behavior-and-cosine-margins-independently)
   distinguish a correct winner from a well-separated winner.
   Keep failed margin thresholds visible.
+  For [F645](../../../MEMORY_EVAL.md#separate-the-benefit-of-another-read-from-the-route-it-takes)
+  compare returning a new link with a second independent source.
+  Charge title scans and bytes. Count different sets and lost evidence.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

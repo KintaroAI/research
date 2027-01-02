@@ -2530,3 +2530,7 @@ retrieval failures from limits of the reader.
 ## Keep an exact input distinct from a wide margin
 
 **1 January 2027** · [F644](llm-fundamentals/00644-e5-canonical/README.md) All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. Do not relax the threshold after seeing two near ties. Certify near choices independently or pass through uncertain vectors in a separate study. Preserve original IDs for quotations.
+
+## Use a second cue while keeping the choice of source open
+
+**1 January 2027** · [F645](llm-fundamentals/00645-e5-expand/README.md) A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. Distinguish a better return from a better link source. Test protected addresses and same-title passages on separate data before adopting a policy.

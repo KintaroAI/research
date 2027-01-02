@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Which source should supply the next search cue?
+## Does more time solve the four-slot acquisition problem?
 
-**1 January 2027** · [F644](llm-fundamentals/00644-e5-canonical/README.md) All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. Compare reading a newly promoted paragraph with reading the second original result on MuSiQue, holding body reads, title checks and output slots fixed. A matched damaged cue and a rank-only choice distinguish a useful link from another opportunity to change the list.
+**1 January 2027** · [F645](llm-fundamentals/00645-e5-expand/README.md) A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. Extend the F643 training-only diagnostic through 1,024 steps. Require exact reproduction at 128, then check the same panels and unused colors separately. Keep paired transfer and the frozen reader decision separate from this acquisition check.
 
 ## Can one objective serve both single passages and sets of sessions?
 

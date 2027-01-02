@@ -679,3 +679,10 @@ different wording may fail even on the original text.
 all input bytes and resulting logits but stopped on two near ties.
 Use the original token IDs for literal reconstruction. Compare direct
 scores to the reconstructed vector and a displaced control.
+
+### Separate the benefit of another read from the route it takes
+
+[F645](llm-fundamentals/00645-e5-expand/README.md) improved three-
+and four-source retrieval under both policies. Hold trigger, victim
+and candidate pool fixed for damaged controls. Count the different
+sets between routes, repeated title pairs and protected capacity.

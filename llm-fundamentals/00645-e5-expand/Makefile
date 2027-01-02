@@ -14,7 +14,7 @@ PY=../dev/venv/bin/python -B
 ARGS="$(CACHE)" "$(FLAT)" "$(SOURCES)" "$(LINKS)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
 .PHONY: all setup check verify rank score audit
-all: setup check rank score audit repeated
+all: setup check rank score audit repeated page
 setup:
 	$(PY) ../../memory-eval check --sources "$(SOURCES)"
 	$(PY) -m unittest e5_memory.test_links e5_memory.test_expand
@@ -31,3 +31,6 @@ audit:
 .PHONY: repeated
 repeated:
 	$(PY) -m e5_memory.expand_repeat $(ARGS)
+.PHONY: page
+page:
+	$(PY) page.py "$(SOURCES)" "$(OUT)"
