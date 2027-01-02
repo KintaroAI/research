@@ -854,6 +854,7 @@ pip install torch numpy
 | [00677-event-spacing](./00677-event-spacing/) | Verified | Five lengths, three gaps, five window schedules. At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. |
 | [00678-s4-probe](./00678-s4-probe/) | Verified | The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar. |
 | [00679-s4-objectives](./00679-s4-objectives/) | Verified | With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text. |
+| [00680-s4-readers](./00680-s4-readers/) | Running | When S2 is hidden, why can the recovered text be correct while a previously perfect role reader chooses the wrong person? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

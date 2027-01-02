@@ -1,0 +1,69 @@
+{
+  "id": "memory-expansion",
+  "plan": "llm-fundamentals/tasks/00668-s4-readers.md",
+  "plan_sha256": "852838cc2fd4d1c0f663d11e4a3add026dc558962e3615ce06815c8a1f534fa7",
+  "claim": "When S2 is hidden, why can the recovered text be correct while a previously perfect role reader chooses the wrong person?",
+  "setup": "Use F678 and three replicas of its supervised reader on the frozen F321 S2, all four frozen F679 parents and the existing open study rows. Keep the confirmation stories and actor pairs untouched. The concentration on Billy and Bob was discovered on these study rows.",
+  "input": [
+    {
+      "metric": "verified",
+      "group": "assets",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Four parents, original reader and codec"
+    },
+    {
+      "metric": "coverage",
+      "group": "names",
+      "op": "==",
+      "limit": 384,
+      "min_count": 32,
+      "reason": "Balanced giver and recipient opportunities"
+    }
+  ],
+  "control": [
+    {
+      "metric": "exact",
+      "group": "original",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6144,
+      "reason": "Known good F678"
+    },
+    {
+      "metric": "exact",
+      "group": "reversed",
+      "op": "==",
+      "limit": 0,
+      "min_count": 6144,
+      "reason": "Reject opposite roles"
+    },
+    {
+      "metric": "same",
+      "group": "replay",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Reproduce all F679 clean and middle answers"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "angle",
+      "group": "fixture",
+      "op": "<=",
+      "limit": 1e-05,
+      "min_count": 512,
+      "reason": "Matched cosine for random directions"
+    },
+    {
+      "metric": "correct",
+      "group": "attribution",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Assign names to their true roles"
+    }
+  ]
+}
