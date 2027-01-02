@@ -2562,3 +2562,7 @@ retrieval failures from limits of the reader.
 ## Prefer semantic links first on the bounded endpoint test
 
 **1 January 2027** · [F652](llm-fundamentals/00652-e5-deferred/README.md) Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. Keep chronological links during construction. Test when lookups actually need them over earlier prefixes before simplifying the queue.
+
+## Separate a full vocabulary check from a compact fixed readout
+
+**1 January 2027** · [F653](llm-fundamentals/00653-e5-folded/README.md) All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. Use the smaller matrix for the same word bank when discrete names suffice. Keep the original weights for later adaptation.

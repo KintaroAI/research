@@ -962,6 +962,12 @@ Reserving chronological links for a stall raised the worst placement from 520 to
 
 The strongest bounded endpoint setting used no chronological scores at all. Construction still uses those edges. Measure earlier sizes before dropping the fallback.
 
+## [F653](llm-fundamentals/00653-e5-folded/README.md) · How much of a word choice can be computed in advance?
+
+All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. The original name readout used 17.46 MB. All tested words had been available in training. Novel pairings remain open.
+
+The two names only need a small projection when the choices stay fixed. This says nothing about speed through the frozen reader. Test new combinations before adding more words.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

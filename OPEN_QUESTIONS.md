@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can a smaller scoring matrix keep every actor choice?
+## Do color gains survive more training on the same data?
 
-**1 January 2027** · [F652](llm-fundamentals/00652-e5-deferred/README.md) Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. Check F651 against all ordinary Qwen inputs. Independently combine the fixed 81-word comparison with the readout to reduce its size. Measure the two methods independently, including memory, individual IDs, output logits and complete answers.
+**1 January 2027** · [F653](llm-fundamentals/00653-e5-folded/README.md) All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. Continue both F648 trajectories to 2,048 updates and check which unused color panels stay solved. Require the original transfer gates and overlap by pair and color.
 
 ## Can one objective serve both single passages and sets of sessions?
 

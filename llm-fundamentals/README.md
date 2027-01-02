@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 653 experiments listed. [F00652](00652-e5-deferred/README.md) · [Run the suite](../MEMORY_EVAL.md). Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores.
+**State (2027-01-01)** · 654 experiments listed. [F00653](00653-e5-folded/README.md) · [Run the suite](../MEMORY_EVAL.md). All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -827,7 +827,7 @@ pip install torch numpy
 | [00650-e5-actors](./00650-e5-actors/) | Verified | Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. |
 | [00651-e5-identity](./00651-e5-identity/) | Verified | A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. |
 | [00652-e5-deferred](./00652-e5-deferred/) | Verified | Reserving chronological links for a stall raised the worst placement from 520 to 529 of 580 on Cheap. It kept 493 common hits, up from 482 at the same 1,010 scores. Every lookup spent its full allowance on semantic search without using the fallback. The Path graph improved from 488 to 492 with an interval through zero. |
-| [00653-e5-folded](./00653-e5-folded/) | Running | Can either full ordinary token selection or a smaller fixed-output actor readout reproduce all F651 choices and logits? |
+| [00653-e5-folded](./00653-e5-folded/) | Verified | All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

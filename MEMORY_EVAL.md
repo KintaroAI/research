@@ -733,3 +733,10 @@ by example and reversed features at inference. Count all parameters.
 allocation of graph scores. A within-list reorder controls the
 interrupted last expansion. Count actual uses of a rescue path
 before claiming that fallback works.
+
+### Check all candidates before compressing a fixed name readout
+
+[F653](llm-fundamentals/00653-e5-folded/README.md) separated full
+vocabulary verification from combining the name projection and
+normalized choices. Require every ID, score margin and reader top
+two. Count both the preparation cost and later multiplies.
