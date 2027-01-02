@@ -1,0 +1,173 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00618-e5-prefix.md",
+  "plan_sha256": "5d22e4feb235d9899df605d2919cd474e57cc3557e125898bc4cc88f8b42e0b4",
+  "claim": "Can a four-slot event prefix use only contextual supervision to preserve reversed transfers?",
+  "setup": "Qwen layerwise final-position distillation on paired actor reversals",
+  "input": [
+    {
+      "metric": "train",
+      "group": "events",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Archived templates and exact E5 vectors"
+    },
+    {
+      "metric": "reference",
+      "group": "text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Replay text, empty and transcription logits"
+    },
+    {
+      "metric": "reference",
+      "group": "empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Replay text, empty and transcription logits"
+    },
+    {
+      "metric": "reference",
+      "group": "soft",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Replay text, empty and transcription logits"
+    },
+    {
+      "metric": "states",
+      "group": "path",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Three layer outputs on real IDs vs embeddings"
+    },
+    {
+      "metric": "stable",
+      "group": "l12v0",
+      "op": "==",
+      "limit": 1,
+      "min_count": 672,
+      "reason": "Positive directional cosine for at least 90 percent per verb and layer"
+    },
+    {
+      "metric": "stable",
+      "group": "l12v1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 672,
+      "reason": "Positive directional cosine for at least 90 percent per verb and layer"
+    },
+    {
+      "metric": "stable",
+      "group": "l24v0",
+      "op": "==",
+      "limit": 1,
+      "min_count": 672,
+      "reason": "Positive directional cosine for at least 90 percent per verb and layer"
+    },
+    {
+      "metric": "stable",
+      "group": "l24v1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 672,
+      "reason": "Positive directional cosine for at least 90 percent per verb and layer"
+    },
+    {
+      "metric": "stable",
+      "group": "l36v0",
+      "op": "==",
+      "limit": 1,
+      "min_count": 672,
+      "reason": "Positive directional cosine for at least 90 percent per verb and layer"
+    },
+    {
+      "metric": "stable",
+      "group": "l36v1",
+      "op": "==",
+      "limit": 1,
+      "min_count": 672,
+      "reason": "Positive directional cosine for at least 90 percent per verb and layer"
+    }
+  ],
+  "control": [
+    {
+      "metric": "loss",
+      "group": "perfect",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "Over all training reversal pairs"
+    },
+    {
+      "metric": "loss",
+      "group": "reverse",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "Over all training reversal pairs"
+    },
+    {
+      "metric": "loss",
+      "group": "identical",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "Over all training reversal pairs"
+    },
+    {
+      "metric": "loss",
+      "group": "damage",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "Over all training reversal pairs"
+    },
+    {
+      "metric": "gradient",
+      "group": "frozen",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Only small projection receives updates and all frozen weights stay identical"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "overfit",
+      "group": "loss",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Training examples lower loss and at least 6 of 8 directional signs per verb"
+    },
+    {
+      "metric": "overfit",
+      "group": "gave",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Training examples lower loss and at least 6 of 8 directional signs per verb"
+    },
+    {
+      "metric": "overfit",
+      "group": "received",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Training examples lower loss and at least 6 of 8 directional signs per verb"
+    },
+    {
+      "metric": "panel",
+      "group": "cases",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Complete panel, reversal effects, damage, ties"
+    }
+  ]
+}

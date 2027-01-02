@@ -804,6 +804,7 @@ pip install torch numpy
 | [00627-e5-reader](./00627-e5-reader/) | Verified | One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. |
 | [00628-e5-bridge](./00628-e5-bridge/) | Verified | With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. |
 | [00629-e5-explicit](./00629-e5-explicit/) | Verified | Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. |
+| [00630-e5-prefix](./00630-e5-prefix/) | Running | Can a four-slot event prefix use only contextual supervision to preserve reversed transfers? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
