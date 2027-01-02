@@ -26,5 +26,6 @@ stream: verify
 audit:
 	$(PY) -u -m e5_memory.growth_audit "$(OUT)"
 	$(PY) -u -m e5_memory.growth_score "$(OUT)"
+	$(PY) diagnostics.py "$(OUT)"
 page:
 	$(PY) page.py "$(OUT)"
