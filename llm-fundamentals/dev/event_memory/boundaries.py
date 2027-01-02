@@ -12,7 +12,7 @@ def qualify(base,e5,study,tok):
     lex = ptr.dictionaries(tok,panel.NAMES)
     render = rows['render']
     # Explicit positional control only for auditing the synthetic rendering.
-    slots = np.array([(1,5,3),(6,4,0),(4,1,6),(6,1,4)])
+    slots = np.array([(1,6,3),(6,4,0),(4,1,6),(6,1,4)])
     ref = np.take_along_axis(render['x'],slots[render['template']],axis=1)
     assert np.array_equal(ref,ptr.literal(render['y'],lex))
     for i in range(8):
