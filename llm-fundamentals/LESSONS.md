@@ -1032,3 +1032,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F677](00677-event-spacing/README.md) Check coverage, extraction and final rank separately. For the same perfect proposal coverage, additional views can still select more invalid combinations across sentence boundaries.
 
 [F678](00678-s4-probe/README.md) Moving inner slots across positions lost every complete middle window. Decoding and rewriting recovered them. Qualify the reader on the exact grammar before interpreting losses.
+
+[F679](00679-s4-objectives/README.md) Mask before writing. Agreement alone lost 408 exact triples with the middle missing. A supervised reader still failed on one name despite exact text.

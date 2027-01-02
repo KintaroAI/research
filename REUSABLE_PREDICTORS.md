@@ -14,7 +14,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 <!-- S4 begin -->
 
-**Scoped S4 test in progress** · [F679](llm-fundamentals/00679-s4-objectives/README.md) · On the same training draws, what do ordered child reconstruction, shared-position agreement and masking before writing contribute? See [campaign](S4_EXPANSION.md), `./lab status s4679` and [plan](llm-fundamentals/tasks/00667-s4-objectives.md). Check admission, logs and existing outputs before resuming. Keep the event work below separate.
+**2 January 2027 · [S4 expansion](S4_EXPANSION.md) · Two-hour study** · [F679](llm-fundamentals/00679-s4-objectives/README.md)
+With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text.
+
+**Next in this study** · Repeat the role readout with independent seeds. Replace one slot at a time and compare matched random perturbations to the systematic errors. See `./lab queue memory-expansion`. The event priority below resumes after this study. Keep the closed exam sealed.
 
 <!-- S4 end -->
 

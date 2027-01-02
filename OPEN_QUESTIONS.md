@@ -1438,4 +1438,8 @@ local and copy predictors. Charge both calls and score intact text.
 ## Does direct expansion recover usable children without a text round trip?
 
 **2 January 2027** · [F678](llm-fundamentals/00678-s4-probe/README.md) The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar. Train a direct parent on ordered child targets, then isolate overlap agreement and missing-middle practice on matched text.
+
+## Is a name-specific failure tied to just one reader?
+
+**2 January 2027** · [F679](llm-fundamentals/00679-s4-objectives/README.md) With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text. Repeat the role readout with independent seeds. Replace one slot at a time and compare matched random perturbations to the systematic errors.
 <!-- end open S4 expansion -->

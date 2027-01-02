@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and language model memory | Active · 2027-01-02 | 679 listed. F00678. The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and language model memory | Active · 2027-01-02 | 680 listed. F00679. With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. |
 
 ### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [S4 expansion](S4_EXPANSION.md) · [F678](llm-fundamentals/00678-s4-probe/README.md) Train a direct parent on ordered child targets, then isolate overlap agreement and missing-middle practice on matched text. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
+- **Text memory** · [S4 expansion](S4_EXPANSION.md) · [F679](llm-fundamentals/00679-s4-objectives/README.md) Repeat the role readout with independent seeds. Replace one slot at a time and compare matched random perturbations to the systematic errors. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

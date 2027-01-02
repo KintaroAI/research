@@ -2676,3 +2676,7 @@ matched controls and removing each kind in turn.
 ## Measure role preservation on qualified original messages
 
 **2 January 2027** · [F678](llm-fundamentals/00678-s4-probe/README.md) The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar. Use the familiar grammar as a qualified test and the same-size binary rewrite as a reference. An inaccessible answer on unfamiliar grammar does not establish erasure.
+
+## Use missing-child practice for direct S4 expansion
+
+**2 January 2027** · [F679](llm-fundamentals/00679-s4-objectives/README.md) With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text. Keep reconstruction with masking as the direct baseline and endpoint rewrite as the fidelity control. Test agreement separately before adding its training cost.
