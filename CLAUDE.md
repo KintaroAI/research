@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 634 listed. F00633. With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 635 listed. F00634. Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. |
 
 ### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F633](llm-fundamentals/00633-e5-second/README.md) Run `./memory-eval check` before comparing systems. Test passage compression on the fixed F619 archives. Compare a single discrete ID, residuals, direct low-bit keys and product codes. Then verify actual F627 reader decisions.
+- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F634](llm-fundamentals/00634-e5-codes/README.md) Run `./memory-eval check` before comparing systems. Send these same codes through the frozen F627 reader. Count lost actor reversals and retained complete ownership panels before testing version changes.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

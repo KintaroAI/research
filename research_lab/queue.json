@@ -1,14 +1,30 @@
 [
   {
+    "id": "memory-rolecodes",
+    "track": "main",
+    "title": "Can the frozen reader use compressed memories of a transfer?",
+    "hypothesis": "A small distortion can preserve topical retrieval while corrupting who did what.",
+    "test": "Use F634 codecs and F627 adapter and Qwen without refitting. Count reversal collisions and retained complete panels. Include the direct token byte reference.",
+    "prerequisite": "Reproduce F627 text, raw-adapter and damaged decisions and F634 codec verification. Same stored record and suffix must yield the same prediction.",
+    "stop": "Stop on a changed uncompressed reader. Require 90 percent retention of previously correct panels per arm.",
+    "cost": "One 3090, inference only.",
+    "evidence": [
+      "F634",
+      "F627",
+      "F630"
+    ]
+  },
+  {
     "id": "memory-codes",
     "track": "main",
-    "title": "Does a discrete passage representation preserve the same evidence?",
-    "hypothesis": "A compact code may recover correct passages. Residuals or product codes may be needed to distinguish nearby records.",
-    "test": "Keep fixed F619 article pools and top four. Compare an ID among 4096, low-bit residuals, product quantization and direct quantizers. Charge dictionaries and test restoration of original candidates.",
-    "prerequisite": "Reproduce all F619 exact rankings with the original order. Freeze fitting on training passages only. Check duplicate codes, packing, known nearest neighbors and disjoint cue controls.",
-    "stop": "Keep the full scan as reference. Require 90 percent of the same wins. Include dictionary cost and test actual reader decisions separately.",
-    "cost": "One seeded codec comparison on the 3090 plus independent CPU retrieval verification.",
+    "title": "Can low-bit keys safely route a growing graph?",
+    "hypothesis": "Direct four-bit coordinates may retain search when keys also determine graph structure.",
+    "test": "Compare indexing with compressed keys to a fixed graph searched with the same keys. Charge the graph and buffers as well as the stored keys.",
+    "prerequisite": "Reproduce F631 counts and F634 codecs. Keep candidate addresses, insertion orders and queries fixed.",
+    "stop": "Require 90 percent old hit retention. Separate traversal failure from the cost of scoring approximate keys.",
+    "cost": "One CPU index build per variant and placement.",
     "evidence": [
+      "F634",
       "F619",
       "F627",
       "F630",

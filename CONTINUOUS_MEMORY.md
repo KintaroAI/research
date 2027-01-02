@@ -786,6 +786,12 @@ With half the second searches, low first similarity recovered 56.8% of 114 avail
 
 Verify possible incremental gains and paired oracle limits before interpreting a second search. Placement changed the benefit more than either signal.
 
+## [F634](llm-fundamentals/00634-e5-codes/README.md) · Preserve successful retrieval when compressing keys
+
+Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. Reopening 16 originals after four-bit search restored every old win. The full table of original vectors costs another 8,153,088 bytes.
+
+Use the direct per-row scale as a control. Check identical hits, boundary ties and actual reader decisions before relying on cosine.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

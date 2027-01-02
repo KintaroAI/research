@@ -588,3 +588,13 @@ when deciding on a second search. Inspect `permissions.npz` and
 denominator, the cost of maintaining both indexes, and the hindsight
 upper bound for the specific group. Compare to both the mean of
 a fair coin and a seeded coin.
+
+### Compress passage vectors
+
+[F634](llm-fundamentals/00634-e5-codes/README.md) uses the F619
+training split and original held-out pools. Run the numbered Makefile
+with a fresh OUT. Reproduce all exact rankings, test displaced cues and
+verify packed payloads independently before interpreting hits. Retain
+the codebook hash. Compare each residual against the same precision
+without a book. Charge decoded working memory and any reopening of
+originals separately.

@@ -77,6 +77,9 @@ If asked only to explain existing results, use the reference directly.
   For [F633](../../../MEMORY_EVAL.md#allocate-one-extra-search-in-a-pair)
   verify permission masks before using correctness, then check
   matched cost, expected random wins and placement changes.
+  For [F634](../../../MEMORY_EVAL.md#compress-passage-vectors)
+  test every stored representation against the original hits and
+  charge all dictionaries. Separate a decoded scan from reranking.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

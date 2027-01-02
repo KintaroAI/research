@@ -2486,3 +2486,7 @@ retrieval failures from limits of the reader.
 ## Keep score gaps as a secondary control for second searches
 
 **1 January 2027** · [F633](llm-fundamentals/00633-e5-second/README.md) With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. Start from a strong index. A rolling cutoff cannot rescue sources missed by both paths. Keep the exact expected random payoff and test different placements.
+
+## Use direct four-bit keys as the compact retrieval reference
+
+**1 January 2027** · [F634](llm-fundamentals/00634-e5-codes/README.md) Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. Measure codebook storage and old success retention separately. Revisit product codes for larger archives with stricter storage limits.

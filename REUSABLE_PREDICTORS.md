@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F633](llm-fundamentals/00633-e5-second/README.md)
-With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. All six policies used 1,415,010 endpoint comparisons. These are offline replays. Neither scattered gap advantage excluded zero.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F634](llm-fundamentals/00634-e5-codes/README.md)
+Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. Reopening 16 originals after four-bit search restored every old win. The full table of original vectors costs another 8,153,088 bytes.
 
-**Running** · [F634](llm-fundamentals/00634-e5-codes/README.md), lab codes634. Test passage compression on the fixed F619 archives. Compare a single discrete ID, residuals, direct low-bit keys and product codes. Then verify actual F627 reader decisions. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-codes`. Keep the closed exam sealed.
+**Next** · Send these same codes through the frozen F627 reader. Count lost actor reversals and retained complete ownership panels before testing version changes. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-rolecodes`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
