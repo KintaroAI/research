@@ -1,0 +1,117 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00631-e5-continue.md",
+  "plan_sha256": "19b909a97d6bb747363727c9c621905da52fbc1b3d41a78057b2c6258d8c1c24",
+  "claim": "Can four learned input slots preserve answers on held-out pairs and question wording after distillation on training questions?",
+  "setup": "Repeat F630 initialization and schedule. Distill frozen next-token distributions with intact and symmetrized reversal partners.",
+  "input": [
+    {
+      "metric": "reference",
+      "group": "text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Replay F627 top two in the original wording"
+    },
+    {
+      "metric": "reference",
+      "group": "empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Replay F627 top two in the original wording"
+    },
+    {
+      "metric": "reference",
+      "group": "soft",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Replay F627 top two in the original wording"
+    },
+    {
+      "metric": "archive",
+      "group": "train",
+      "op": "==",
+      "limit": 1,
+      "min_count": 84,
+      "reason": "Verified F630 references and disjoint name pairs"
+    },
+    {
+      "metric": "archive",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 9,
+      "reason": "Verified F630 references and disjoint name pairs"
+    },
+    {
+      "metric": "archive",
+      "group": "test",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Verified F630 references and disjoint name pairs"
+    },
+    {
+      "metric": "archive",
+      "group": "prior",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Verified F630 references and disjoint name pairs"
+    }
+  ],
+  "control": [
+    {
+      "metric": "text",
+      "group": "primary",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Frozen teacher qualifies on original text with damaged addresses and empty controls"
+    },
+    {
+      "metric": "text",
+      "group": "training",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Frozen teacher qualifies on original text with damaged addresses and empty controls"
+    },
+    {
+      "metric": "text",
+      "group": "train",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5376,
+      "reason": "Frozen teacher qualifies on original text with damaged addresses and empty controls"
+    },
+    {
+      "metric": "loss",
+      "group": "roles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Both role targets respond to actor reversal"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "probe",
+      "group": "rows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Disposable probe on training pairs lowers KL, matches 48 of 64 and at least 9 per role and verb, completes at least one panel"
+    },
+    {
+      "metric": "scores",
+      "group": "cases",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Panel answers and interventions"
+    }
+  ]
+}

@@ -817,6 +817,7 @@ pip install torch numpy
 | [00640-e5-placement](./00640-e5-placement/) | Verified | The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. |
 | [00641-e5-vocab](./00641-e5-vocab/) | Blocked | Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. |
 | [00642-e5-edge](./00642-e5-edge/) | Verified | Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. |
+| [00643-e5-continue](./00643-e5-continue/) | Running | Can four learned input slots preserve answers on held-out pairs and question wording after distillation on training questions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
