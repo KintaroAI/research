@@ -2632,3 +2632,7 @@ Keep qualifying summaries for combination trials even when standalone
 retrieval regresses. Whether different kinds improve one another remains
 open. Decide which to deploy after comparing the combined system with
 matched controls and removing each kind in turn.
+
+## Separate readout failure from damaged role tokens
+
+**2 January 2027** · [F668](llm-fundamentals/00668-event-roles/README.md) At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations. Measure role recovery before judging search geometry. Revisit the frozen writer with a reader that succeeds at new locations.

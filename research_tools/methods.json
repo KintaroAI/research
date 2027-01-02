@@ -2998,13 +2998,15 @@
       "handoff",
       "semantic role",
       "actor swap",
-      "role probe"
+      "role probe",
+      "event summaries",
+      "joint role recovery"
     ],
     "inputs": "Passages with the same two names and object but changed transfer direction, new actors and multiple locations.",
     "outputs": "Text integrity, individual direction decisions, supervised readout transfer and a separately labeled one-to-one assignment.",
-    "evidence": "F260 achieved exact reconstruction while reversing all changed-order choices. F300 expanded a root before applying a local probe. F316 four substitutions improved supervised accuracy on expanded children from 67.90% to 78.07%.",
+    "evidence": "F668 At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. F260 achieved exact reconstruction while reversing all changed-order choices. F300 expanded a root before applying a local probe. F316 four substitutions improved supervised accuracy on expanded children from 67.90% to 78.07%.",
     "limits": "Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.",
-    "next": "Use unfamiliar grammar and vary a word without changing roles. Compare fixed and refitted readouts.",
+    "next": "Compare dropout on identical wording with matched paraphrases on the same F668 roots, then train an event writer if ordinary reconstruction remains inadequate.",
     "related": {
       "finding-related-words-across-stories": "Check whether names or category explain an effect.",
       "practicing-unpredictable-symbols": "Control for copying improvements."
@@ -3017,9 +3019,14 @@
       "F297": "The F284 Synopsis projection scored 49.81%. Passage transfer to unseen locations was weak even for F263.",
       "F300": "Overall role accuracy stayed near 69%. A high cosine between predicted and actual event messages coexisted with only 3.74% exact event recovery.",
       "F302": "Role matching changed by −0.56 points with a wide interval. The two-query assignment has extra information.",
-      "F316": "Backward accuracy was only 63.12% and the original readout was near chance. Eight was inconclusive on roles."
+      "F316": "Backward accuracy was only 63.12% and the original readout was near chance. Eight was inconclusive on roles.",
+      "F668": "At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations."
     },
     "code": [
+      "llm-fundamentals/dev/event_memory/panel.py:rows",
+      "llm-fundamentals/dev/event_memory/roles.py:transmit",
+      "llm-fundamentals/dev/event_memory/common.py:decision",
+      "llm-fundamentals/dev/event_memory/audit.py:audit",
       "llm-fundamentals/dev/subword_doseroles.py",
       "llm-fundamentals/dev/roleprobe_score.py:learn",
       "llm-fundamentals/dev/subword_events.py",

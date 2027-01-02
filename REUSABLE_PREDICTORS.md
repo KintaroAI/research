@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**In progress** · [F668](llm-fundamentals/00668-event-roles/README.md) · Can one supervised readout recover the whole transfer from the supplied frozen root across wording, people and placement? See [campaign](EVENT_SUMMARIES.md), `./lab status events668` and [plan](llm-fundamentals/tasks/00656-event-roles.md). Check admission, logs and the existing output before resuming.
+**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F668](llm-fundamentals/00668-event-roles/README.md)
+At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md)
-Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. The check gained 4,326 paired successes and lost none against role alone. Switching color or reversing the known role solved zero pairs.
-
-**Next question** · [Seven kinds of summary](RECURSIVE_SUMMARIES.md#one-passage-several-kinds-of-summary). Start with **event and roles**. [F260](llm-fundamentals/00260-subword-events/README.md) copied every clause but missed every paraphrase whose name order changed. First supply the right node and measure who gave what to whom. Test similarity and tree search separately. [Keep qualifying summaries for combination trials](RECURSIVE_SUMMARIES.md#when-to-keep-a-summary) even if standalone retrieval regresses. See `./lab queue memory-equivalence`. This remains a proposal. Keep the closed exam sealed.
+**Next** · Compare dropout on identical wording with matched paraphrases on the same F668 roots, then train an event writer if ordinary reconstruction remains inadequate. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 

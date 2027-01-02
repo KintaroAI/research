@@ -1427,3 +1427,9 @@ local and copy predictors. Charge both calls and score intact text.
 ## Can cached keys and values pay for another reasoning step?
 
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
+
+<!-- open event summaries -->
+## Does matching paraphrases fix name order on stored roots?
+
+**2 January 2027** · [F668](llm-fundamentals/00668-event-roles/README.md) At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations. Compare dropout on identical wording with matched paraphrases on the same F668 roots, then train an event writer if ordinary reconstruction remains inadequate.
+<!-- end open event summaries -->

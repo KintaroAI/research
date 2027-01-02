@@ -14,3 +14,9 @@ Work from 12:24:49 to 18:24:49 UTC at most, up to twelve focused comparisons. St
 * Before a broad claim stress cuts through a clause and more than one event. Compare against exact access and record remaining failures. Synthetic transfer supervision, fixed roles and familiar names bound any claim about meaning.
 
 Begin with the existing recursive F263 writer. Distinguish information lost in writing from difficulty recovering it with a small reader. When a change helps, keep the failed comparison visible. Tests of mixtures, general archive routing and new kinds of summary can follow later.
+
+## [F668](llm-fundamentals/00668-event-roles/README.md) · Separate readout failure from damaged role tokens
+
+At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.
+
+At eight subwords all 12,288 events decoded perfectly. The direct reader solved only 2/3,072 double-object and passive cases.

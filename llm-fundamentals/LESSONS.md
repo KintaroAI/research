@@ -1010,3 +1010,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F609](00609-memory-note-rank/README.md) When 95 true sources reached the shortlist, predicting from original text selected 94. The top four notes included 91. Supplied notes retained 166/192 wins, below the 90% target. Exact name counts matched the reader. The pair directory added only one net shortlist hit over spaced words.
 
 [F610](00610-memory-pickup/README.md) Reopening four originals kept 339/345 of the full-list wins at 60.69% of ranking inputs. With the same per-question ceiling, reading in lexical order solved 327. The hint and candidate search both changed. The live command got 336/384 on stored history. Counting names matched the model. Writing and ranking with notes cost 10.11 times as many tokens as ranking originals over 384 queries.
+
+[F668](00668-event-roles/README.md) stores the two FP16 slots for each transfer once. Pair by unordered actors before sampling wording. Check every direction and mention order jointly. A failed direct read at a new position can coexist with an almost perfect decode.

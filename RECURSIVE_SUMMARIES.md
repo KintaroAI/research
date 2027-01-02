@@ -195,6 +195,8 @@ fine details unresolved.
 
 ## First test with one kind of summary
 
+See [event summaries](EVENT_SUMMARIES.md) for the tests, controls and results.
+
 Start with the existing [subword tree](llm-fundamentals/dev/subword_tree.py)
 and [contrastive objective](llm-fundamentals/dev/align_objectives.py).
 Use the same tokenizer, ordered children, vector width and checkpoint
