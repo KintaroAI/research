@@ -15,3 +15,9 @@ all: check fit audit
 check fit audit:
 	$(PY) -m event_memory.spacing $@ "$(PRIOR)" "$(INPUT)" "$(E5)" "$(OUT)" "$(SPEC)"
 	$(if $(filter audit,$@),$(PY) -m event_memory.spacing_audit "$(OUT)")
+	$(if $(filter audit,$@),$(PY) -m event_memory.competition "$(OUT)")
+PAGE ?= $(BASE)/2027-01-02-events/spacing.html
+.PHONY: gallery
+gallery:
+	mkdir -p "$(dir $(PAGE))"
+	$(PY) -m event_memory.spacing_page "$(OUT)" "$(INPUT)/exp_00257/001_corpus/pieces.json" "$(PAGE)"
