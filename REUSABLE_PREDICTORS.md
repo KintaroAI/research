@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F672](llm-fundamentals/00672-event-pointer/README.md) · Can three learned attention queries assign the right roles to actual words across constructions, including unfamiliar names? See [campaign](EVENT_SUMMARIES.md), `./lab status events672` and [plan](llm-fundamentals/tasks/00660-event-pointer.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F671](llm-fundamentals/00671-event-features/README.md)
 At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone.
 

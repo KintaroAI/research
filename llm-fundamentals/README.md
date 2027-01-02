@@ -846,6 +846,7 @@ pip install torch numpy
 | [00669-event-geometry](./00669-event-geometry/) | Verified | Copy and Pair, one seed, 8,000 updates each. Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations. |
 | [00670-event-writer](./00670-event-writer/) | Verified | Two 64-wide slots, one seed, 8,000 updates. The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging. |
 | [00671-event-features](./00671-event-features/) | Verified | Four frozen input paths, seed 670, 8,000 updates each. At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone. |
+| [00672-event-pointer](./00672-event-pointer/) | Running | Can three learned attention queries assign the right roles to actual words across constructions, including unfamiliar names? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

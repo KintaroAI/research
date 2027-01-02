@@ -1,0 +1,16 @@
+BASE ?= $(HOME)/data/research/llm-fundamentals
+INPUT ?= $(BASE)
+ROOTS ?= $(BASE)/exp_00668/001_roles
+E5 ?= $(BASE)/exp_00612/frozen_e5
+OUT ?= $(BASE)/exp_00672/001_pointer
+SPEC=../tasks/00660-event-pointer.json
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export PYTHONPATH=$(abspath ../dev)
+PY=../dev/venv/bin/python -Bu
+.NOTPARALLEL:
+.PHONY: all check fit audit
+all: check fit audit
+check fit audit:
+	$(PY) -m event_memory.pointer $@ "$(ROOTS)" "$(INPUT)" "$(E5)" "$(OUT)" "$(SPEC)"

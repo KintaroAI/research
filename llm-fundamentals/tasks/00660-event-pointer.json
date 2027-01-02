@@ -1,0 +1,149 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00660-event-pointer.md",
+  "plan_sha256": "48ac7de796354cc0242e1daad04e83397549c93925f8d5e29c437429aa0a09ee",
+  "claim": "Can three learned attention queries assign the right roles to actual words across constructions, including unfamiliar names?",
+  "setup": "Use each F671 frozen word or contextual feature source. Score every word separately for giver, item and recipient using a shared linear map of normalized token states. Supply no candidate masks, sentence labels, query names or event locations. Each role passes only its winning token ID and score up the tree. This is a supervised extractive control with a fixed max merge.",
+  "input": [
+    {
+      "metric": "sha",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Exact archived train and study files"
+    },
+    {
+      "metric": "sha",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Exact archived train and study files"
+    },
+    {
+      "metric": "sha",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Exact archived train and study files"
+    },
+    {
+      "metric": "sha",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Exact archived train and study files"
+    },
+    {
+      "metric": "new",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12,
+      "reason": "Distinct new single-token actors"
+    },
+    {
+      "metric": "exact",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8448,
+      "reason": "Recover exact unambiguous known answers from shifted names"
+    },
+    {
+      "metric": "valid",
+      "group": "local_words",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verified finite frozen states and gradients on actual inputs"
+    },
+    {
+      "metric": "valid",
+      "group": "local_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verified finite frozen states and gradients on actual inputs"
+    },
+    {
+      "metric": "valid",
+      "group": "e5_words",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verified finite frozen states and gradients on actual inputs"
+    },
+    {
+      "metric": "valid",
+      "group": "e5_context",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verified finite frozen states and gradients on actual inputs"
+    }
+  ],
+  "control": [
+    {
+      "metric": "answer",
+      "group": "correct",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "True token wins"
+    },
+    {
+      "metric": "answer",
+      "group": "flip",
+      "op": "==",
+      "limit": 0,
+      "min_count": 256,
+      "reason": "Wrong direction fails"
+    },
+    {
+      "metric": "answer",
+      "group": "mention",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 256,
+      "reason": "Mention order fails half"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "argmax",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify flat versus recursive score and ID including ties"
+    },
+    {
+      "metric": "argmax",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify flat versus recursive score and ID including ties"
+    },
+    {
+      "metric": "argmax",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify flat versus recursive score and ID including ties"
+    },
+    {
+      "metric": "argmax",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Verify flat versus recursive score and ID including ties"
+    }
+  ]
+}
