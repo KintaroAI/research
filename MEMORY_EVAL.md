@@ -788,3 +788,10 @@ repairs before and after requiring a cue in the chosen read.
 [F660](llm-fundamentals/00660-e5-held/README.md) retains every person
 and recombines partners. Separate updates, normalization and earlier
 probes. Require both participant orders, questions and verbs at once.
+
+### Stress compact keys with placement
+
+[F661](llm-fundamentals/00661-e5-orders/README.md) translates local
+addresses exactly once. Apply the same raw eligible mask in each order.
+Count individual floors, common cases and how many losses still occur
+with exhaustive search on decoded keys.

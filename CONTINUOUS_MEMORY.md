@@ -1010,6 +1010,12 @@ The four-slot projection solved 13/32 practiced pair and unused color panels but
 
 Color generalization on practiced pairs did not extend to other combinations of those people. Test partner variety with fixed exposure per person.
 
+## [F661](llm-fundamentals/00661-e5-orders/README.md) · Does the first compressed result survive arrival order?
+
+Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor. The same-ID intersection fell from 493 raw hits to 460 compressed. Even perfect ranking of the Last candidates could reach only 519. Each compact file used about 17% of the raw bytes. All actual score totals cleared the limit. The worst-case allowance exceeds the exhaustive endpoint bill.
+
+Four bits miss the retention floor twice. The compact graph rarely visits the missed target, even when its compressed vector is good enough for flat search.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can a compact graph clear its retention floor in all four placements?
+## Can a cue recover the right event without an address?
 
-**2 January 2027** · [F660](llm-fundamentals/00660-e5-held/README.md) The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. Rebuild the four-bit graph with old passages last, shuffled or interleaved. Test the same quality, storage and work requirements in every order. Compare both the minimum and the intersection.
+**2 January 2027** · [F661](llm-fundamentals/00661-e5-orders/README.md) Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor. The same-ID intersection fell from 493 raw hits to 460 compressed. Even perfect ranking of the Last candidates could reach only 519. Remove the supplied address from F656 with matched archives where a name, role and color identify one event. Score retrieval and reading together. Keep every cue ambiguous across pools and unambiguous within one.
 
 ## Can one objective serve both single passages and sets of sessions?
 

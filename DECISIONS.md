@@ -2594,3 +2594,7 @@ retrieval failures from limits of the reader.
 ## Withhold combinations when claiming that slots describe roles
 
 **2 January 2027** · [F660](llm-fundamentals/00660-e5-held/README.md) The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. Keep the same people and presentation counts. Test more partner variety before extending the repeated schedule.
+
+## Reject four-bit keys as a default across orders
+
+**2 January 2027** · [F661](llm-fundamentals/00661-e5-orders/README.md) Four-bit retrieval kept 545, 514, 520 and 529 of 580 exact hits. Last and Shuffle fell below the 522 floor. The same-ID intersection fell from 493 raw hits to 460 compressed. Even perfect ranking of the Last candidates could reach only 519. Test six-bit keys without changing the graph or search budget. Keep all three limits.
