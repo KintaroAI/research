@@ -1,0 +1,125 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00657-event-geometry.md",
+  "plan_sha256": "cf3fa2cbe1d04d0112aad1acdab34bf3e193a73f17aeaf9cda42375c4e1bd510",
+  "claim": "Does the same cosine head rank opposite-order descriptions above their role reversals more reliably after training on paraphrases?",
+  "setup": "Read the eight hash-verified F668 train and study files. Freeze every F263 message. Use independent dropout on both views in both conditions. Change only which wording is targeted. Keep this test separate from the event retention decision.",
+  "input": [
+    {
+      "metric": "sha",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Match the two frozen F668 files at this depth"
+    },
+    {
+      "metric": "sha",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Match the two frozen F668 files at this depth"
+    },
+    {
+      "metric": "sha",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Match the two frozen F668 files at this depth"
+    },
+    {
+      "metric": "sha",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Match the two frozen F668 files at this depth"
+    }
+  ],
+  "control": [
+    {
+      "metric": "perfect",
+      "group": "8_role",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    },
+    {
+      "metric": "perfect",
+      "group": "8_mention",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    },
+    {
+      "metric": "perfect",
+      "group": "16_role",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    },
+    {
+      "metric": "perfect",
+      "group": "16_mention",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    },
+    {
+      "metric": "perfect",
+      "group": "32_role",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    },
+    {
+      "metric": "perfect",
+      "group": "32_mention",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    },
+    {
+      "metric": "perfect",
+      "group": "64_role",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    },
+    {
+      "metric": "perfect",
+      "group": "64_mention",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Exact role control and mention shortcut on every quartet"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "tie",
+      "group": "constant",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3072,
+      "reason": "No tie counts as correct"
+    },
+    {
+      "metric": "unique",
+      "group": "batch",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "No duplicate events among distinct negatives"
+    }
+  ]
+}

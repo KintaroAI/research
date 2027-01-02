@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F669](llm-fundamentals/00669-event-geometry/README.md) · Does the same cosine head rank opposite-order descriptions above their role reversals more reliably after training on paraphrases? See [campaign](EVENT_SUMMARIES.md), `./lab status events669` and [plan](llm-fundamentals/tasks/00657-event-geometry.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F668](llm-fundamentals/00668-event-roles/README.md)
 At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.
 

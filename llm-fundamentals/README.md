@@ -843,6 +843,7 @@ pip install torch numpy
 | [00666-e5-absent](./00666-e5-absent/) | Verified | Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. |
 | [00667-e5-colorcheck](./00667-e5-colorcheck/) | Verified | Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. |
 | [00668-event-roles](./00668-event-roles/) | Verified | F263 Mean, one seed, 8,000 updates. At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations. |
+| [00669-event-geometry](./00669-event-geometry/) | Running | Does the same cosine head rank opposite-order descriptions above their role reversals more reliably after training on paraphrases? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
