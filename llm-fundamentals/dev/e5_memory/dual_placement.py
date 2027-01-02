@@ -26,7 +26,8 @@ def _positions(placements):
     result = {}
     for name, plan in expected.items():
         actual = placements[name]
-        require(actual.dtype == np.int64 and np.array_equal(actual, plan),
+        require(isinstance(actual, np.ndarray) and actual.dtype == np.int64
+                and np.array_equal(actual, plan),
                 (name, "placement changed"))
         pos = np.full(N, -1, dtype=np.int64)
         pos[actual] = ids
