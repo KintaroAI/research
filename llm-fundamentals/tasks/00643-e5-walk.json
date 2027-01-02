@@ -1,0 +1,221 @@
+{
+  "id": "memory-graph",
+  "plan": "llm-fundamentals/tasks/00643-e5-walk.md",
+  "plan_sha256": "2e76c985177730a176a0d70b4c00aad497867f064236e63ac0d0aa26a6abc260",
+  "claim": "Does semantic-first search retain at least 90 percent of exact old hits and beat cumulative flat scores at all eight prefix sizes?",
+  "setup": "Replay original-order snapshots as they existed. Measure both F652 traversals on identical graphs with historical budgets.",
+  "input": [
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Single and multi-source evaluation with final additions kept invisible until eligible"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Single and multi-source evaluation with final additions kept invisible until eligible"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Single and multi-source evaluation with final additions kept invisible until eligible"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Single and multi-source evaluation with final additions kept invisible until eligible"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Single and multi-source evaluation with final additions kept invisible until eligible"
+    }
+  ],
+  "control": [
+    {
+      "metric": "bound",
+      "group": "Cheap",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6296,
+      "reason": "Reproduce every archived beam prediction and work counter"
+    },
+    {
+      "metric": "bound",
+      "group": "Path",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Reproduce every archived beam prediction and work counter"
+    },
+    {
+      "metric": "endpoint",
+      "group": "Cheap",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1868,
+      "reason": "Reproduce all F652 endpoint rankings and native trace events"
+    },
+    {
+      "metric": "endpoint",
+      "group": "Path",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1868,
+      "reason": "Reproduce all F652 endpoint rankings and native trace events"
+    },
+    {
+      "metric": "cues",
+      "group": "Flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and damaged prefix controls with the same matched cues"
+    },
+    {
+      "metric": "cues",
+      "group": "Pending",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and damaged prefix controls with the same matched cues"
+    },
+    {
+      "metric": "cues",
+      "group": "Last",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and damaged prefix controls with the same matched cues"
+    },
+    {
+      "metric": "cues",
+      "group": "Deferred",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and damaged prefix controls with the same matched cues"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "probe",
+      "group": "insertions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "continued",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 72,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "reachable",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "evicted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "policy",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "policies",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "chain",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "cut",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "duplicate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "bridge",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    }
+  ]
+}

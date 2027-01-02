@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F654](llm-fundamentals/00654-e5-persist/README.md)
 At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. The common successes spanned five familiar pairs and four unused colors. Nineteen unused panels still failed.
 
-**Next** · Test F652 search on all eight original F639 graph sizes and count the exact questions that stay solved. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Then test unseen name combinations and isolate the effect of the F625 selection stages. Keep the closed exam sealed.
+**Running** · [F655](llm-fundamentals/00655-e5-walk/README.md), lab walk655. Test F652 search on all eight original F639 graph sizes and count the exact questions that stay solved. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Then test unseen name combinations and isolate the effect of the F625 selection stages. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
