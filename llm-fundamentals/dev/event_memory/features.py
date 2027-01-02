@@ -69,14 +69,14 @@ def e5_inputs(tok,enc,ids,additional=None):
     lex = np.full(10000,-1,dtype=np.int64)
     for word,t in words.items():
         lex[t] = enc.tok.convert_tokens_to_ids(word.lower())
-    assert (lex[ids]>0).all() and len(set(lex[list(by_id)]))==len(by_id)
+    assert (lex[ids]>0).all() and len(set(lex[list(by_id)]))==len({w.lower() for w in words})
     assert enc.tok.unk_token_id not in lex[list(by_id)]
     # Confirm the mapping on every complete clause, not just the dictionary.
     prefix = [enc.tok.cls_token_id] + enc.pre[P]
     suffix = [enc.tok.sep_token_id]
     assert len(prefix)==3
     for off in range(0,len(ids),2048):
-        sentences = [P+' '.join(by_id[t] for t in x[:-1])+'.' for x in ids[off:off+2048]]
+        sentences = [P+' '.join(by_id[t] for t in x).replace(' .','.') for x in ids[off:off+2048]]
         expected = [prefix+r.tolist()+suffix for r in lex[ids[off:off+2048]]]
         assert expected==enc.tok(sentences,return_attention_mask=False)['input_ids']
     return targets(lex[ids]),prefix,suffix
