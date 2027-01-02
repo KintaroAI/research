@@ -17,6 +17,8 @@ Adding one predicted color token to the same role check raised rejection from 3,
 
 **Next** · Test bounded retrieval plus verification on larger natural archives with absent or conflicting facts. Measure source coverage before judging the reader. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
 
+**Six-hour window complete** · [45 studies and synthesis](MEMORY_SIX_HOURS.md) · [Searchable offline notebook](/home/user/data/research/llm-fundamentals/2027-01-02-memory/index.html). The [bounded graph](llm-fundamentals/00663-e5-six/README.md) and the cue checks have been evaluated on separate tasks. Their combination remains untested.
+
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
 **Design to revisit** · [Continuous recall in one stream](CONTINUOUS_MEMORY.md#continuous-recall-in-one-stream). Let reasoning steer ongoing recall alongside sensory input. The [rolling cache](CONTINUOUS_MEMORY.md#a-rolling-attention-cache-for-the-continuous-stream) with summaries appended at the current time is for later. [Rewind a draft](CONTINUOUS_MEMORY.md#rewind-a-draft-and-restart-with-a-cue) to retry with a short cue while keeping new external events. Whether to keep the recall itself is open. Compare no recall tokens, a few high-level tokens and a full copy. Keep source identity separate from recall history.

@@ -1,10 +1,139 @@
 # Continuous memory experiments · 1–2 January 2027
 
-Six-hour research window from 01:11 to 07:11 UTC on 2 January (19:11–01:11 Chicago).
-One RTX 3090. Open data only. Keep originals available, preserve one interleaved
-stream and separate retrieval from answering. Use the lab to qualify each study
-before the main run. Stop at the deadline, log unfinished work, and keep a
-negative result if a mechanism fails. Do not change the target after seeing a score.
+**Complete · 45 studies, F623–F667.** The six-hour window ran from
+01:11 to 07:11 UTC on 2 January (19:11–01:11 Chicago). One RTX 3090,
+CPU replays and open data. The closed exam stayed sealed. The
+[offline notebook](/home/user/data/research/llm-fundamentals/2027-01-02-memory/index.html)
+includes positive and negative results. Several studies use the same
+archived model outputs, so their results are dependent.
+
+## What to build next
+
+Keep retrieval, disambiguation and reading separately measurable. A
+useful memory can surface the right passage and still reverse who did
+what. Start with a bounded similarity search, then use a known
+detail of the question to check the candidates. Verify the remaining
+constraints before answering. Keep a path back to the original event.
+The parts have passed different tests. Their combination is a proposal.
+
+### What the five initial questions taught us
+
+1. **Where to spend another comparison.** Widening the last cut
+   recovered 392/470 conversations versus 388 for widening the first
+   at equal work. The interval included zero. Keep both as controls
+   ([F623](llm-fundamentals/00623-e5-budget/README.md)).
+2. **Scaling.** At 131,072 passages and 1,010 comparisons per lookup
+   the chronological and similarity trees preserved 267 and 199 of
+   580 raw exact hits. The bounded graph with deferred chronological
+   edges preserved 529–558 across four orders. It never required a
+   chronological rescue here. Stock HNSW shared more hits across orders
+   (528 against 493) at higher construction cost. See
+   [F624](llm-fundamentals/00624-e5-growth/README.md),
+   [F640](llm-fundamentals/00640-e5-placement/README.md) and
+   [F652](llm-fundamentals/00652-e5-deferred/README.md).
+3. **Learned summaries.** Predicting missing paragraphs lost 16
+   hits to a displaced target at the planned unseen depth. The final
+   four gained 35 net article hits. The middle selection accounted
+   for 32 on average. On conversations this recipe reached
+   383/470 versus 388 with averaging. Keep means as a control
+   ([F625](llm-fundamentals/00625-e5-latent/README.md),
+   [F657](llm-fundamentals/00657-e5-stages/README.md)).
+4. **Finding a second fact.** Following a mentioned title raised
+   complete evidence from 633 to 835 of 2,417 questions. Following
+   another link when available, with the runner-up as fallback,
+   reached 877. Always reading the runner-up yielded 873. The
+   difference on hard cases was uncertain. Freeing a protected
+   slot exchanged one hard success for one failure in each pool.
+   The hard part is getting the missing fact into the candidate set
+   ([F626](llm-fundamentals/00626-e5-links/README.md),
+   [F645](llm-fundamentals/00645-e5-expand/README.md),
+   [F659](llm-fundamentals/00659-e5-slots/README.md)).
+5. **Reasoning from memory.** A direct path from the original
+   vector raised complete panels with new names and old verbs from
+   11 to 87 of 128. Shuffling those features yielded nine. The new
+   reader retained all 118 original successes after a vocabulary
+   update. In new pairings,
+   explicit tokens preserved 442/483 combinations that text solved.
+   A separate four-slot experiment showed no complete transfer on
+   232 new pair and unused color cases. These experiments differ in
+   data, supervision and readout. They do not rank representation
+   types in general ([F651](llm-fundamentals/00651-e5-identity/README.md),
+   [F656](llm-fundamentals/00656-e5-mixed/README.md),
+   [F660](llm-fundamentals/00660-e5-held/README.md)).
+
+### Findings that changed the recommendation
+
+* **Search under a budget.** At 131,072 passages, the six-bit graph
+  retained 533–557 of the 580 earlier exact hits in four insertion
+  orders. Only 492 of the same hits survived all four. Its saved
+  index shrank from about 424 MB to 97 MB. The live graph expanded
+  to about 505 MB. Construction plus 934 lookups cost 87.95–88.66
+  million similarities per order against 122.42 million for scanning.
+  Counts on one archive do not prove a speed advantage or an
+  asymptotic guarantee ([F663](llm-fundamentals/00663-e5-six/README.md)).
+* **Learning roles.** Rotating partners increased single answers
+  from 150 to 296 of 672 on excluded pairs and unused colors. Asking
+  the first question twice scored just as well. Both training
+  schedules solved zero of 84 complete sets. A model can give the
+  right names and still reverse the transfer
+  ([F664](llm-fundamentals/00664-e5-partners/README.md)).
+* **Using a cue.** In a separate test with explicit predicted words,
+  E5 found the source in four results 8,189 times out of 8,192 and
+  placed it first 4,357 times. When asked who gave Sarah the red box,
+  first check who received it. That check raised correct answers
+  grounded in the right event from 4,288 to 7,994. Across all 16
+  variations per combination, complete successes went from 1 to
+  409 of 512. The hand-written name, role and color index reached 418
+  and a supplied source reached 442
+  ([F662](llm-fundamentals/00662-e5-cues/README.md),
+  [F665](llm-fundamentals/00665-e5-confirm/README.md)).
+* **Recognizing absence.** With no fallback, checking the person and
+  role rejected 3,723 of 8,192 missing transfers. In 4,387 of the
+  4,469 false accepts, the wrong event fit both details and differed
+  in color. The hand-written key within four rejected 8,158
+  ([F666](llm-fundamentals/00666-e5-absent/README.md)).
+* **Checking one more detail.** Holding the role prompt fixed and
+  reading only the predicted color as an extra condition reached
+  7,982/8,192 grounded answers and 8,133/8,192 correct refusals.
+  It gained 4,326 paired successes and lost none. The color was
+  always correct in a fixed location. This favorable condition
+  will need its own test in natural language
+  ([F667](llm-fundamentals/00667-e5-colorcheck/README.md)).
+
+### Next test
+
+Take a small, manually checked set of natural histories. Ask the same
+question with the source present, absent and contradicted. Compare
+exact search with the bounded graph under the same four-result limit.
+First measure how often each offers the right source and whether the
+reader can use the original. Then hold the retrieved set fixed while
+comparing the first result with a learned cue check and a deliberately
+wrong cue. Score grounded answers, justified refusals, conflicts,
+similarity comparisons and reader calls separately. The role studies
+used exhaustive retrieval over tiny archives and cached answers.
+They cannot establish the cost or quality of this combined system.
+
+The [rolling attention cache](CONTINUOUS_MEMORY.md#a-rolling-attention-cache-for-the-continuous-stream)
+and [rewinding an unfinished draft](CONTINUOUS_MEMORY.md#rewind-a-draft-and-restart-with-a-cue)
+remain design ideas for a single active stream.
+
+### Browse the evidence
+
+Open the [offline notebook](/home/user/data/research/llm-fundamentals/2027-01-02-memory/index.html)
+to search all reports and plans by ID, topic or text. It links to 21
+interactive examples in the data directory. Start with
+[the same question with and without its source](/home/user/data/research/llm-fundamentals/exp_00666/001_absent/index.html#1)
+and [a case where an error in the stored sentence misleads the verifier](/home/user/data/research/llm-fundamentals/exp_00666/001_absent/index.html#287).
+
+Rebuild from the repository root with the data directory populated.
+
+```sh
+base="$HOME/data/research/llm-fundamentals"
+PYTHONPATH=llm-fundamentals/dev llm-fundamentals/dev/venv/bin/python -m e5_memory.window_page \
+  "$base" "$base/2027-01-02-memory/index.html"
+```
+
+## Study index
 
 | Order | Question | Decision |
 |---|---|---|
@@ -18,9 +147,11 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 8 | [F634](llm-fundamentals/00634-e5-codes/README.md) [F635](llm-fundamentals/00635-e5-rolecodes/README.md) [F658](llm-fundamentals/00658-e5-quant/README.md) [F661](llm-fundamentals/00661-e5-orders/README.md) [F663](llm-fundamentals/00663-e5-six/README.md) · Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
 | 9 | [F636](llm-fundamentals/00636-e5-drift/README.md) [F637](llm-fundamentals/00637-e5-moments/README.md) [F638](llm-fundamentals/00638-e5-lexical/README.md) [F641](llm-fundamentals/00641-e5-vocab/README.md) [F644](llm-fundamentals/00644-e5-canonical/README.md) [F647](llm-fundamentals/00647-e5-certify/README.md) [F650](llm-fundamentals/00650-e5-actors/README.md) [F651](llm-fundamentals/00651-e5-identity/README.md) [F653](llm-fundamentals/00653-e5-folded/README.md) [F656](llm-fundamentals/00656-e5-mixed/README.md) [F662](llm-fundamentals/00662-e5-cues/README.md) [F665](llm-fundamentals/00665-e5-confirm/README.md) [F666](llm-fundamentals/00666-e5-absent/README.md) [F667](llm-fundamentals/00667-e5-colorcheck/README.md) · Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
 
-Prioritize 1–5. Pursue later steps in the remaining time as their controls
-allow. Document each admission, source revision, result and limitation in the
-linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the current step.
+Questions 1–5 were the initial priorities. Questions 6–9 followed the
+observed failures. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume)
+tracks what comes next.
+
+## Results in order
 
 **[F623](llm-fundamentals/00623-e5-budget/README.md)** · Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero.
 
