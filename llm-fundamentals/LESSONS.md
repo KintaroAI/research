@@ -1018,3 +1018,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F670](00670-event-writer/README.md) Train the same compressor at leaves and merges. Check isolated wording before interpreting a miss at a deeper node.
 
 [F671](00671-event-features/README.md) Score matching and identity on the same rows. Recompute the eight-piece feature cache from the pinned language checkpoints. Keep unknown wording separate from new actors.
+
+[F672](00672-event-pointer/README.md) Carry the chosen ID and strength separately. Check whether all answers came from the right clause. Use a deterministic tie rule at each merge.

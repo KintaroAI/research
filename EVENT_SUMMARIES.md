@@ -32,3 +32,7 @@ The shared event writer solved 11,807/12,288 familiar transfers at unseen positi
 ## [F671](llm-fundamentals/00671-event-features/README.md) · A matching key can lose the names
 
 At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone.
+
+## [F672](llm-fundamentals/00672-event-pointer/README.md) · A token pointer preserves identity while role errors remain
+
+A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases.

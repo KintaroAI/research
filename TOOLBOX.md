@@ -2627,6 +2627,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 ### Testing who did what to whom
 
+[F672] Count source mistakes even when the right name repeats in the background. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases.
+
 [F671] Keep two scores for a summary. Cross the matching decisions with exact identity recovery. At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone.
 
 [F670] Train the writer for the property to preserve. Locate the first failure at leaves or parents. The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging.
@@ -5250,7 +5252,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-02 the toolbox links all **1315 numbered reports**. The 770 recent records include replications,
+As of 2027-01-02 the toolbox links all **1316 numbered reports**. The 771 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5258,7 +5260,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 672 | [F22]–[F671] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 673 | [F22]–[F672] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6593,3 +6595,4 @@ Run `./research check` after editing.
 [F669]: llm-fundamentals/00669-event-geometry/README.md
 [F670]: llm-fundamentals/00670-event-writer/README.md
 [F671]: llm-fundamentals/00671-event-features/README.md
+[F672]: llm-fundamentals/00672-event-pointer/README.md

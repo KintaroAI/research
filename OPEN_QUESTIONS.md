@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## Can a learned pointer separate word identity from event roles?
+## Can two kinds of contextual evidence resolve different role errors?
 
-**2 January 2027** · [F671](llm-fundamentals/00671-event-features/README.md) At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone. Score each original token for each role and copy the winner. Test role binding separately from predicting identities, including unseen names.
+**2 January 2027** · [F672](llm-fundamentals/00672-event-pointer/README.md) A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. Calibrate the two frozen contextual scores on training clauses, combine them without verb exceptions and compare independent winners with one winning clause.
 <!-- end open event summaries -->

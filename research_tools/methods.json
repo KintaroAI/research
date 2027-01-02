@@ -3004,9 +3004,9 @@
     ],
     "inputs": "Passages with the same two names and object but changed transfer direction, new actors and multiple locations.",
     "outputs": "Text integrity, individual direction decisions, supervised readout transfer and a separately labeled one-to-one assignment.",
-    "evidence": "F671 At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. F670 The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. F669 Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. F668 At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. F260 achieved exact reconstruction while reversing all changed-order choices. F300 expanded a root before applying a local probe. F316 four substitutions improved supervised accuracy on expanded children from 67.90% to 78.07%.",
+    "evidence": "F672 A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. F671 At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. F670 The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. F669 Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. F668 At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. F260 achieved exact reconstruction while reversing all changed-order choices. F300 expanded a root before applying a local probe. F316 four substitutions improved supervised accuracy on expanded children from 67.90% to 78.07%.",
     "limits": "Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.",
-    "next": "Score each original token for each role and copy the winner. Test role binding separately from predicting identities, including unseen names.",
+    "next": "Calibrate the two frozen contextual scores on training clauses, combine them without verb exceptions and compare independent winners with one winning clause.",
     "related": {
       "finding-related-words-across-stories": "Check whether names or category explain an effect.",
       "practicing-unpredictable-symbols": "Control for copying improvements."
@@ -3023,9 +3023,13 @@
       "F668": "At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.",
       "F669": "Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations.",
       "F670": "At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging.",
-      "F671": "E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone."
+      "F671": "E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone.",
+      "F672": "At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases."
     },
     "code": [
+      "llm-fundamentals/dev/event_memory/pointer.py:Pointer",
+      "llm-fundamentals/dev/event_memory/pointer.py:reduce",
+      "llm-fundamentals/dev/event_memory/copy_audit.py:audit",
       "llm-fundamentals/dev/event_memory/features.py:FeatureWriter",
       "llm-fundamentals/dev/event_memory/features.py:features",
       "llm-fundamentals/dev/event_memory/overlap.py:overlap",

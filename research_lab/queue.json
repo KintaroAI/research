@@ -2,13 +2,14 @@
   {
     "id": "memory-equivalence",
     "track": "exploration",
-    "title": "Can a learned pointer separate word identity from event roles?",
-    "hypothesis": "Copying the words chosen by learned role scores may improve transfer to unseen actors and constructions.",
-    "test": "Score each original token for each role and copy the winner. Test role binding separately from predicting identities, including unseen names.",
+    "title": "Can two kinds of contextual evidence resolve different role errors?",
+    "hypothesis": "The causal and bidirectional readers can supply complementary role evidence.",
+    "test": "Calibrate the two frozen contextual scores on training clauses, combine them without verb exceptions and compare independent winners with one winning clause.",
     "prerequisite": "Check token identity, controlled role flips, held-out pairs, syntax and placement. Verify the stored payload by reloading it.",
     "stop": "Retain summaries that meet their own fidelity criteria for combined tests even if standalone search regresses. Pause only the failing search method. Diagnose a failed readout separately from the writer.",
-    "cost": "Small extractive readout over verified leaf features.",
+    "cost": "Reuse the verified F672 feature sources and weights with no additional training.",
     "evidence": [
+      "F672",
       "F671",
       "F670",
       "F669",

@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**In progress** · [F672](llm-fundamentals/00672-event-pointer/README.md) · Can three learned attention queries assign the right roles to actual words across constructions, including unfamiliar names? See [campaign](EVENT_SUMMARIES.md), `./lab status events672` and [plan](llm-fundamentals/tasks/00660-event-pointer.md). Check admission, logs and the existing output before resuming.
+**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F672](llm-fundamentals/00672-event-pointer/README.md)
+A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases.
 
-**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F671](llm-fundamentals/00671-event-features/README.md)
-At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone.
-
-**Next** · Score each original token for each role and copy the winner. Test role binding separately from predicting identities, including unseen names. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
+**Next** · Calibrate the two frozen contextual scores on training clauses, combine them without verb exceptions and compare independent winners with one winning clause. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 
