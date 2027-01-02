@@ -1,0 +1,133 @@
+{
+  "id": "memory-links",
+  "plan": "llm-fundamentals/tasks/00614-e5-links.md",
+  "plan_sha256": "7b859f2bfb412f91b79ad6bdc336b22c0bc265e0a5d2330f1c061df0e1e4e9a1",
+  "claim": "Can following a name in the first E5 return recover a missing paragraph?",
+  "setup": "Frozen F612 MuSiQue records and synthetic exclusive link interventions",
+  "input": [
+    {
+      "metric": "published_order",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1252,
+      "reason": "Exact reproduction per history"
+    },
+    {
+      "metric": "published_order",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 760,
+      "reason": "Exact reproduction per history"
+    },
+    {
+      "metric": "published_order",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 405,
+      "reason": "Exact reproduction per history"
+    },
+    {
+      "metric": "addresses",
+      "group": "all",
+      "op": "==",
+      "limit": 1,
+      "min_count": 48315,
+      "reason": "Every title accounted for"
+    },
+    {
+      "metric": "addresses",
+      "group": "windows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 48320,
+      "reason": "Every title accounted for"
+    },
+    {
+      "metric": "addresses",
+      "group": "other",
+      "op": "==",
+      "limit": 1,
+      "min_count": 45898,
+      "reason": "Every title accounted for"
+    }
+  ],
+  "control": [
+    {
+      "metric": "complete_drop",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1252,
+      "reason": "All support and one omitted"
+    },
+    {
+      "metric": "complete_drop",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 760,
+      "reason": "All support and one omitted"
+    },
+    {
+      "metric": "complete_drop",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 405,
+      "reason": "All support and one omitted"
+    },
+    {
+      "metric": "swap",
+      "group": "forward",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Require exclusive destination switches at fixed order"
+    },
+    {
+      "metric": "swap",
+      "group": "reverse",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Require exclusive destination switches at fixed order"
+    },
+    {
+      "metric": "literal",
+      "group": "mqar",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "No change to exact MQAR or E5"
+    },
+    {
+      "metric": "literal",
+      "group": "rotated",
+      "op": "==",
+      "limit": 1,
+      "min_count": 116,
+      "reason": "No change to exact MQAR or E5"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "known",
+      "group": "all",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2417,
+      "reason": "Correct score from published results"
+    },
+    {
+      "metric": "preserve",
+      "group": "paired",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Constant incumbents and entrants under shift on generated cases"
+    }
+  ]
+}

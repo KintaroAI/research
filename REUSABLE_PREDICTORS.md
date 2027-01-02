@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F625](llm-fundamentals/00625-e5-latent/README.md)
 Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. Visible reconstruction reached 3,670 there. [Inspect depth, geometry and the final ranking](/home/user/data/research/llm-fundamentals/exp_00625/001_latent/index.html).
 
-**Next** · Freeze the first E5 return and test whether names in its body retrieve missing paragraphs. Compare with the original ranking, question-only cues and displaced links. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-links`. Keep the closed exam sealed.
+**Running** · [F626](llm-fundamentals/00626-e5-links/README.md), lab links626. Freeze the first E5 return and test whether names in its body retrieve missing paragraphs. Compare with the original ranking, question-only cues and displaced links. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-links`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
