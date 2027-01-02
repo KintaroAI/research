@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**In progress** · [F669](llm-fundamentals/00669-event-geometry/README.md) · Does the same cosine head rank opposite-order descriptions above their role reversals more reliably after training on paraphrases? See [campaign](EVENT_SUMMARIES.md), `./lab status events669` and [plan](llm-fundamentals/tasks/00657-event-geometry.md). Check admission, logs and the existing output before resuming.
+**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F669](llm-fundamentals/00669-event-geometry/README.md)
+Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations.
 
-**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F668](llm-fundamentals/00668-event-roles/README.md)
-At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.
-
-**Next** · Compare dropout on identical wording with matched paraphrases on the same F668 roots, then train an event writer if ordinary reconstruction remains inadequate. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
+**Next** · Train a small shared recursive writer to preserve the event directly. Keep the F668 split and require recovery from the saved root alone. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 

@@ -20,3 +20,7 @@ Begin with the existing recursive F263 writer. Distinguish information lost in w
 At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.
 
 At eight subwords all 12,288 events decoded perfectly. The direct reader solved only 2/3,072 double-object and passive cases.
+
+## [F669](llm-fundamentals/00669-event-geometry/README.md) · Matching equivalent events helps at the leaves
+
+Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations.

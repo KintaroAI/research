@@ -2,13 +2,14 @@
   {
     "id": "memory-equivalence",
     "track": "exploration",
-    "title": "Does matching paraphrases fix name order on stored roots?",
-    "hypothesis": "Matching distinct descriptions of an event will preserve who did what better than matching two noisy views of the same wording.",
-    "test": "Compare dropout on identical wording with matched paraphrases on the same F668 roots, then train an event writer if ordinary reconstruction remains inadequate.",
+    "title": "Can an event-trained writer move the same skill to new positions?",
+    "hypothesis": "A shared role-trained writer can carry the same transfer through repeated merges at new locations.",
+    "test": "Train a small shared recursive writer to preserve the event directly. Keep the F668 split and require recovery from the saved root alone.",
     "prerequisite": "Set event fidelity thresholds before fitting. Check the readout with correct role vectors and shuffled messages. Split before augmentation. Hold out actor pairs, wording families and positions. Balance both name orders and block positional shortcuts.",
     "stop": "Retain summaries that meet their own fidelity criteria for combined tests even if standalone search regresses. Pause only the failing search method. Diagnose a failed readout separately from the writer.",
-    "cost": "Reuse the saved F668 roots before changing the writer.",
+    "cost": "Start with a small supervised writer on the F668 controlled passages.",
     "evidence": [
+      "F669",
       "F668",
       "F260",
       "F263",

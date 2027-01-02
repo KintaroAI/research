@@ -2627,6 +2627,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 ### Testing who did what to whom
 
+[F669] Expose both name orders and check a different construction before transferring a cosine key. Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations.
+
 [F668] Separate access to a role from damage during reconstruction. At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.
 
 [Study](SUBWORD_STUDY.md#testing-who-did-what-to-whom) · Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.
@@ -5244,7 +5246,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-02 the toolbox links all **1312 numbered reports**. The 767 recent records include replications,
+As of 2027-01-02 the toolbox links all **1313 numbered reports**. The 768 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5252,7 +5254,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 669 | [F22]–[F668] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 670 | [F22]–[F669] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6584,3 +6586,4 @@ Run `./research check` after editing.
 [F666]: llm-fundamentals/00666-e5-absent/README.md
 [F667]: llm-fundamentals/00667-e5-colorcheck/README.md
 [F668]: llm-fundamentals/00668-event-roles/README.md
+[F669]: llm-fundamentals/00669-event-geometry/README.md
