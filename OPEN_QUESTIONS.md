@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## Do overlapping event summaries hold up when sentence lengths change?
+## Can a parent reject mixed or repeated roles without losing real repetitions?
 
-**2 January 2027** · [F676](llm-fundamentals/00676-event-duo/README.md) Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap. Keep source positions and test fresh placements, varied sentence lengths and gaps. Measure geometric, extraction and ranking losses separately.
+**2 January 2027** · [F677](llm-fundamentals/00677-event-spacing/README.md) At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. Test a same-position role check against a learned score for complete clauses on identical candidates. Include valid self-transfers. Keep nine-position spans separate for a wider or compositional writer.
 <!-- end open event summaries -->

@@ -10,7 +10,15 @@ We stopped after seven studies when [F674](llm-fundamentals/00674-event-confirm/
 
 Two small learned heads read the same eight subwords through frozen TinyStories and E5 encoders. Each scores the words for giver, object and recipient. Divide each score by that role’s median training margin and average the two encoders equally. Each block keeps the best word per role and stores its 16-bit ID and half-precision score. Each parent copies the complete record with the higher total score. Ties go left. That is 12 bytes per record, independent of depth, excluding encoders and any additional nodes. This is a learned choice of words with a fixed merge rule.
 
-The leading limitation is the block boundary. When roles fall into separate blocks the writer cannot join them. We should keep this summary available for later combinations and test different boundaries next. A learned recursive vector, unstructured prose and search over many stored episodes are still open.
+The leading limitation is the block boundary. When roles fall into separate blocks the writer cannot join them. We kept the original writer for later combinations and tested boundaries in the follow-up below. A learned recursive vector, unstructured prose and search over many stored episodes are still open.
+
+## Overlap from text to summaries
+
+**Follow-up F675–F677** · [Move the windows](/home/user/data/research/llm-fundamentals/2027-01-02-events/overlap.html) · [Inspect duplicates](/home/user/data/research/llm-fundamentals/2027-01-02-events/pairs.html) · [Change sentence length](/home/user/data/research/llm-fundamentals/2027-01-02-events/spacing.html).
+
+Keep the [original F674 reader](llm-fundamentals/dev/event_memory/record.py) frozen. Use overlapping windows by default at each level, with the step size tested independently for each. When two slots are available, take the best two distinct occurrences using the [position-based merger](llm-fundamentals/dev/event_memory/pair_record.py). Reaching the same source through multiple parents does not constitute new evidence. Preserve unrelated repetitions of the same wording. Count the addressing cost separately from the 12-byte contents of each record.
+
+This helps when a local parent needs both events. The best global pair matched a direct scan with the same identity rule. Varying sentence length exposed additional extraction and ranking failures. See [the design](RECURSIVE_SUMMARIES.md#overlap-at-every-level) and the three reports below. The reliability criterion is separate for each length and stream.
 
 ## Decision before training
 
@@ -66,3 +74,9 @@ Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with di
 Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap.
 
 [Inspect duplicate paths and repeated events](/home/user/data/research/llm-fundamentals/2027-01-02-events/pairs.html). The local advantage came entirely from geometric coverage.
+
+## [F677](llm-fundamentals/00677-event-spacing/README.md) · Measure competition after overlap restores coverage
+
+At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length.
+
+[Inspect the lengths](/home/user/data/research/llm-fundamentals/2027-01-02-events/spacing.html). At length ten all 1,272 wrong records from the punctuation schedule assigned both people to the same word position. The dense scan also assembled fields across clauses.

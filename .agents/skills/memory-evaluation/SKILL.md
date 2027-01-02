@@ -178,6 +178,9 @@ If asked only to explain existing results, use the reference directly.
 * For [single event fidelity](../../../MEMORY_EVAL.md#check-one-event-summary-before-search)
   score role recovery separately from search. Move the cut, check actual word
   occurrences and test two simultaneous events. F674 provides a frozen baseline.
+* For [overlap from text to summaries](../../../MEMORY_EVAL.md#check-overlapping-summaries),
+  count coverage, proposals and ranking. Compare the F676 source-position rule
+  to a flat scan. Test genuine repetitions and multiple paths to the same evidence.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 677 experiments listed. [F00676](00676-event-duo/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests.
+**State (2027-01-02)** · 678 experiments listed. [F00677](00677-event-spacing/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -851,7 +851,7 @@ pip install torch numpy
 | [00674-event-confirm](./00674-event-confirm/) | Verified | One original fit and one refit on the same training pairs. Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. |
 | [00675-event-windows](./00675-event-windows/) | Verified | Frozen F674 with seven window schedules and two parent strides. Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences. |
 | [00676-event-duo](./00676-event-duo/) | Verified | Two orders, six placements, then two slots at every level. Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap. |
-| [00677-event-spacing](./00677-event-spacing/) | Running | Does the two-slot source-position rule survive variable clause lengths, different handoff spacing and genuine repetitions? |
+| [00677-event-spacing](./00677-event-spacing/) | Verified | Five lengths, three gaps, five window schedules. At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

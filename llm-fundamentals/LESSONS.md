@@ -1028,3 +1028,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F675](00675-event-windows/README.md) Split recovery into coverage, an available correct record, and the final winner. Count repeat copies of the same occurrence and test upper overlap separately.
 
 [F676](00676-event-duo/README.md) A shared source can fill both slots on every example. Keep the two strongest distinct source occurrences and test genuine repetition separately from multiple paths.
+
+[F677](00677-event-spacing/README.md) Check coverage, extraction and final rank separately. For the same perfect proposal coverage, additional views can still select more invalid combinations across sentence boundaries.

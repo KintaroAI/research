@@ -124,6 +124,8 @@ The [frozen event writer](llm-fundamentals/dev/event_memory/record.py) remains t
 
 [F676](llm-fundamentals/00676-event-duo/README.md) identified a failure specific to retaining more than one event. In the two-slot reference, carry each candidate’s three selected token positions in source coordinates. At each level take the strongest record for each distinct position triple, then keep the best two. Equal words appearing later are a new occurrence. A shared child reached twice is the same evidence. The [implementation](llm-fundamentals/dev/event_memory/pair_record.py) keeps references into immutable storage. If the stream can rewind or branch, include a stable stream and version identifier as well. That extension remains a proposal.
 
+[F677](llm-fundamentals/00677-event-spacing/README.md) tested longer and shorter clauses. Check coverage of each required role span, whether a faithful proposal was generated, and retention after ranking. More overlapping views can introduce higher scoring errors assembled across clauses. For ten-piece sentences, 57 windows and 15 chosen using punctuation both generated every required proposal. Only 38.74% and 91.49% of the respective final pairs survived. The latter still failed the per-stream threshold. A leaf that can only copy a complete event cannot handle a role span wider than itself.
+
 ## Sharing the encoder across levels
 
 Within one kind, start with **one set of Transformer weights** for

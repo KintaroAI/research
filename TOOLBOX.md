@@ -2627,6 +2627,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 ### Testing who did what to whom
 
+[F677] Track original positions through overlapping parents. Separate coverage, proposal and ranking errors. At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length.
+
 [F676] Merge duplicate paths by original occurrence at every level. Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap.
 
 [F675] Separate coverage, selection and repeated copies at each level. Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences.
@@ -5260,7 +5262,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-02 the toolbox links all **1320 numbered reports**. The 775 recent records include replications,
+As of 2027-01-02 the toolbox links all **1321 numbered reports**. The 776 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5268,7 +5270,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 677 | [F22]–[F676] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 678 | [F22]–[F677] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6608,3 +6610,4 @@ Run `./research check` after editing.
 [F674]: llm-fundamentals/00674-event-confirm/README.md
 [F675]: llm-fundamentals/00675-event-windows/README.md
 [F676]: llm-fundamentals/00676-event-duo/README.md
+[F677]: llm-fundamentals/00677-event-spacing/README.md

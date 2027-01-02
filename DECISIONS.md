@@ -2668,3 +2668,7 @@ matched controls and removing each kind in turn.
 ## Distinguish a repeated path from a repeated event
 
 **2 January 2027** · [F676](llm-fundamentals/00676-event-duo/README.md) Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap. Use copied positions to identify repeated evidence in the two-event baseline. Preserve distinct occurrences with identical wording.
+
+## Measure competition after overlap restores coverage
+
+**2 January 2027** · [F677](llm-fundamentals/00677-event-spacing/README.md) At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. Keep overlapping windows and position keys. Test the ranking of already available events before increasing window count. A span longer than the leaf needs a separate change.
