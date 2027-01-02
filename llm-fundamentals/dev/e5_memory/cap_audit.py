@@ -6,6 +6,7 @@ import sys
 import numpy as np
 
 from .campaign import verify
+from .cap_cost import check_cost, FIELDS
 from .graph_audit import BASE, PINNED, digest, load, read_log, distances, work
 from .growth_audit import GROUPS, SCALES, addresses, inputs
 
@@ -14,6 +15,7 @@ NEW = ("H32","Cut","Same","Bound")
 ARMS = BASE+NEW
 N = SCALES[-1]
 SOURCE = "cb6d037eedebb34a7134e7dc78966441dfd04c9cf5ee93911be911ced951c44c"
+STOCK = "4f9ea696fbd2fb278981233d0adb8578ccafaf0aa8339354f678adb9f7d33c3b"
 
 
 def check(ok, where):
@@ -37,9 +39,7 @@ def resample(articles, hits, saved):
     for arm, won in hits.items():
         changes = dict(retention=kept[arm], vs_flat=counts(won)-eligible)
         for ref in ("Time","Near","H32","Same","Cut","Bound"):
-            name = "vs_"+ref.lower()
-            if ref in ("Time","Near","H32") or name in saved[arm]:
-                changes[name] = kept[arm]-kept[ref]
+            changes["vs_"+ref.lower()] = kept[arm]-kept[ref]
         results[arm] = {}
         for name, shift in changes.items():
             base = all_rows if name=="vs_flat" else eligible
@@ -179,14 +179,16 @@ def cost(n, rows, methods, inserts, stock_writes, paid, saved):
     return bill
 
 
-def links(prior, stock, out, archive, summary, replay):
+def links(prior, stock, out, archive, summary, replay, pins):
     check(digest(archive)==SOURCE, "hnswlib source")
     check(all(digest(prior/f)==h for f,h in PINNED.items()), "F624 reference")
+    check(pins["audit.json"]==STOCK and all(digest(stock/f)==h for f,h in pins.items()),
+          "F631 admission hashes")
     proof = load(stock/"audit.json")
     check(proof["queries"]==6296 and proof["endpoint_queries"]==934 and proof["reference"]==PINNED,
           "F631 coverage")
-    for name in ("results.jsonl","native.jsonl","inserts.npy","snapshots.json","replay.json"):
-        check(digest(stock/name)==proof["sha256"][name], (name,"F631 archive"))
+    for name,h in proof["sha256"].items():
+        check(digest(stock/name)==h, (name,"F631 archive"))
     files = ("results.jsonl","inserts.npy","snapshots.json","replay.json","cap_build.json",
              "cap_probe.json","qualification.json")
     hashes = {f:digest(out/f) for f in files}
@@ -194,9 +196,11 @@ def links(prior, stock, out, archive, summary, replay):
     build = load(out/"cap_build.json")
     check(build["archive_sha256"]==SOURCE and build["sha256"]==digest(out/"cap.so"), "kernel")
     check((replay["queries"],replay["checks"])==(6296,25184) and
+          "snapshots.json" in replay["files"] and
+          set(replay["stock_files"])=={"results.jsonl","snapshots.json","replay.json"} and
           all(digest(out/f)==h for f,h in replay["files"].items()) and
           all(digest(stock/f)==h for f,h in replay["stock_files"].items()), "replayed inputs")
-    hashes.update({"summary.json":digest(out/"summary.json"),"stock_audit":digest(stock/"audit.json")})
+    hashes.update({"summary.json":digest(out/"summary.json"),"stock_audit":STOCK})
     return hashes
 
 
@@ -204,21 +208,34 @@ def replay_cost(replay, counts, rows, stats, out, stock):
     # Independent replay is charged separately. The clipped prefix trace is
     # nested inside H32, so the two trace passes consist of Cut+Same and Bound.
     check(len(replay["snapshots"])==len(SCALES), "historical versions")
-    for rec,n in zip(replay["snapshots"],SCALES,strict=True):
+    records = zip(replay["snapshots"], SCALES, load(stock/"snapshots.json"),
+                  load(out/"snapshots.json"), strict=True)
+    for rec,n,old,meta in records:
         current = [r for r in rows if r["n"]==n]
         check((rec["n"],rec["queries"])==(n,len(current)), "replay coverage")
-        for root, label, arms in ((out,"bounded",("Bound",)),(stock,"native",("Cut","Same"))):
+        for root, label, arms, saved in ((out,"bounded",("Bound",),meta),
+                                         (stock,"native",("Cut","Same"),old)):
             item = rec[label]
             snap = root/f"snapshot_{n}.bin"
             calls = sum(r[a]["reads"] for r in current for a in arms)
-            check(item["bytes"]==snap.stat().st_size and digest(snap)==item["sha256"] and
+            check(n==saved["n"]==item["audit"]["n"] and item["audit"]["level"]==saved["level"]
+                  and item["bytes"]==saved["bytes"]==snap.stat().st_size and
+                  digest(snap)==item["sha256"]==saved["sha256"] and
                   item["trace_scores"]==calls and item["max_error"]<=2.e-6,
                   (n,label,"snapshot or trace amount"))
         check(rec["native"]["clipped"]==sum(r["Cut"]["clipped"] for r in current),
               (n,"clipped requests"))
-        links = rec["bounded"]["audit"]
-        check(links["reachable"]==n and links["chain_edges"]==2*(n-1) and
-              links["edges"]==links["checked"], (n,"verified graph"))
+        graph = rec["bounded"]["audit"]
+        levels = stats[:n,FIELDS.index("level")]
+        edges = int(stats[:n,FIELDS.index("edge_writes")].sum()-stats[:n,FIELDS.index("evicted")].sum())
+        expected = 32+3076*n+4*(n+int(levels.sum()))+8*edges
+        check(graph["reachable"]==n and graph["chain_edges"]==meta["chain_edges"]==2*(n-1)
+              and graph["edges"]==graph["checked"]==meta["edges"]==edges
+              and meta["level"]==levels.max() and meta["entry"]==levels.argmax()
+              and meta["bytes"]==meta["size_bytes"]==expected, (n,"verified graph"))
+        check(meta["capacity"]==N and meta["seed"]==624 and
+              meta["allocated_bytes"]==counts["storage"]["allocated_at_n"] and
+              meta["scratch_bytes"]==counts["storage"]["scratch_at_n"], (n,"allocation"))
     reported = replay["snapshots"][-1]["bounded"]
     check(reported["bytes"]==counts["storage"]["snapshot_bytes"] and
           reported["audit"]["edges"]==counts["storage"]["semantic_edges"], "stored edges")
@@ -253,10 +270,9 @@ def decide(scales, counts, saved):
 
 
 def run(prior, stock, out, spec, archive):
-    from .cap_cost import check_cost, FIELDS
     proof = verify(out,spec)
     summary, replay = load(out/"summary.json"), load(out/"replay.json")
-    hashes = links(prior,stock,out,archive,summary,replay)
+    hashes = links(prior,stock,out,archive,summary,replay,proof["stock"])
     check(summary["scales"].keys()==set(map(str,SCALES)) and
           (summary["seed"],summary["draws"])==(639,20000), "score metadata")
     stream, cues, reference = inputs(prior)
@@ -270,6 +286,7 @@ def run(prior, stock, out, spec, archive):
     writes = np.load(stock/"inserts.npy",allow_pickle=False)
     check(writes.shape==(N,2) and writes.dtype==np.int64, "stock insertion log")
     calls = check_cost(stats,list(logged.values()),N)
+    check(summary["work"]==calls and summary["initial"]==proof["initial"], "work and admission")
     replay_cost(replay,calls,list(logged.values()),stats,out,stock)
     insert = stats[:,[FIELDS.index("reads"),FIELDS.index("ns")]]
     scales, paid = {}, dict.fromkeys(ARMS,0)
