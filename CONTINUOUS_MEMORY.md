@@ -8,6 +8,58 @@ find the next record. Keep earlier versions accessible. The practical
 test is to restart, inspect the evidence available at the time and
 change a relevant event to see exactly which answer changes.
 
+## Continuous recall in one stream
+
+**Proposal · 1 January 2027.** What if remembering were always part
+of predicting what comes next, even when nobody asks a question?
+Keep one chronological working context. Interleave external text,
+video and audio with recalled material and the model's own questions,
+predictions and conclusions. Give each item an origin and a time.
+An old event has both a time when it happened and a time when it
+came to mind.
+
+1. **Predict.** The Transformer sees the current mix and predicts
+   what will happen next. New observations keep arriving while it
+   thinks. Retrieval can return nothing.
+2. **Recall.** Use the evolving context as a cue for a small, ongoing
+   search of the past. A remembered summary can be useful on its own.
+   A new question or tentative conclusion can steer the next lookup
+   toward another summary, a neighboring event or an exact detail.
+   This can continue through a quiet interval with no new external input.
+3. **Shift attention.** Let the focus move between what is happening
+   now and what the model is trying to remember. Closing our eyes to
+   concentrate suggests an experiment in temporarily reducing the weight
+   of visual input. Incoming events can still be recorded. This is an
+   analogy for a control we could test.
+4. **Write selectively.** Store new observations and useful results
+   of reasoning. Strip the recalled tokens before writing a new record
+   or summarizing it. An inference can reference its source IDs and
+   remain marked as tentative. Recalling a source ten times adds no
+   new evidence for it. A genuinely repeated external observation is
+   still a new event, even if the words match.
+
+For example, a reader hears a place name while cooking. It brings back
+a scene from a book. The question “Who else was there?” brings back an
+earlier meeting. The reader realizes two characters may have met before
+the opening chapter. Save that hypothesis with links to the two scenes.
+Leave both scenes at their original dates. A later chapter could disprove
+the hypothesis.
+
+**First test for later.** Interleave two activities and interrupt one
+midway. At equal search and context budgets, compare recall prompted
+only by an explicit question, ongoing recall from external cues, and
+ongoing recall that reasoning can steer. Check the next prediction,
+time to recover the relevant facts, and response to a later correction.
+Replay the same recall repeatedly without any new observation or
+conclusion. The number of stored facts and independent sources should
+stay fixed. Check paraphrases too, since stripping copied tokens alone
+cannot stop a model from restating a memory as a new observation.
+
+The current notebook keeps drafts outside the journal. This proposed
+write rule would let selected conclusions persist separately from
+observations. [Warming up the tree](#warming-up-the-tree-during-reasoning)
+could reduce the cost of returning to a branch.
+
 ## What runs when an activity resumes
 
 ```text
