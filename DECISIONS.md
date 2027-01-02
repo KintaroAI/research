@@ -2550,3 +2550,7 @@ retrieval failures from limits of the reader.
 ## Separate how long to search from which neighbor to explore
 
 **1 January 2027** · [F649](llm-fundamentals/00649-e5-pending/README.md) Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. Use Pending as a stronger bounded reference. Do not assume its priority rule wins. Count extra queue work and require both late and dispersed targets.
+
+## Test actor identity before changing action semantics
+
+**1 January 2027** · [F650](llm-fundamentals/00650-e5-actors/README.md) Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. The repair uses truth and cannot be deployed. The next mechanism needs to read identities independently of the later ownership question.

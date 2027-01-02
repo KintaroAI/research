@@ -26,3 +26,4 @@ check verify run:
 	$(PY) -m e5_memory.actors_run $@ $(ARGS)
 audit:
 	$(PY) -m e5_memory.actors_audit $(ARGS)
+	$(PY) verify_choices.py "$(OUT)"

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## How many ownership mistakes can be traced to a lost actor?
+## Can the E5 features themselves support a learned repair?
 
-**1 January 2027** · [F649](llm-fundamentals/00649-e5-pending/README.md) Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. On F647, restore just the actors or the direction words, then rerun the frozen reader with matched wrong-actor controls. These repairs are diagnostics that use the truth.
+**1 January 2027** · [F650](llm-fundamentals/00650-e5-actors/README.md) Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. Fit an additional E5 input path for the two actor positions. Hold the surrounding tokens and F637 penalty rule fixed. Measure new-name transfer, old retention and address controls independently.
 
 ## Can one objective serve both single passages and sets of sessions?
 

@@ -125,6 +125,9 @@ If asked only to explain existing results, use the reference directly.
   For [F649](../../../MEMORY_EVAL.md#keep-already-explored-results-out-of-the-waiting-list)
   require an identical original trace before extending a walk. Check
   equal-score priorities and all-order intersections separately.
+  For [F650](../../../MEMORY_EVAL.md#separate-lost-identity-from-changed-action-words)
+  set each repair once per address before reading queries. Check name
+  errors by slot and distinguish oracle choices from deployed ones.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

@@ -944,6 +944,12 @@ Continuing from waiting graph candidates raised common old hits across four orde
 
 The original beam can be full of results we already opened. Additional queue space helped use the remaining score allowance. Test whether chronological edges earn their share of that allowance.
 
+## [F650](llm-fundamentals/00650-e5-actors/README.md) · An oracle isolates the missing actor information
+
+Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. This oracle reads the original names with a supplied address. Whether E5 still contains enough information for a learned repair remains open.
+
+The same two names serve both questions. Compare against reversing the truth, substituting a disjoint pair, and flipping the transfer. Keep the oracle separate from the learned path.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

@@ -712,3 +712,10 @@ Report panel identities and ties as well as accuracy.
 [F649](llm-fundamentals/00649-e5-pending/README.md) reproduced each
 prior decision before continuing. Use a displaced priority control
 at matched scores, count queue work, and label lost paths offline.
+
+### Separate lost identity from changed action words
+
+[F650](llm-fundamentals/00650-e5-actors/README.md) restored one set
+of slots before either question. Compare repairs per originally
+corrupted position and report opposite-owner answers on reversals.
+Mark uses of the true words as diagnostics.
