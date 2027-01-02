@@ -443,3 +443,26 @@ For learned scores compare the winner among complete groups, the
 score of an unchanged passage, its survival through pruning and
 the final four records separately. A record can contain many passages.
 The two learned variants saw only the first two merges during training.
+
+### Isolate the final pair selection
+
+[F622](llm-fundamentals/00622-e5-middle/README.md) compares averaging (A)
+and the F621 hybrid (H) with a version that uses learned scores only
+to select quartets (P). Keep **two separate pair representations**.
+H and P compute identical quartet vectors from learned pairs. P uses
+A's normalized pair vectors only when choosing which leaves to score.
+
+Use the archived F615 vectors, F619 run and test split, F621 reference
+files and original open sources. This CPU replay checks their hashes,
+including the exact saved F621 traces. From the repository root run
+
+```bash
+fresh="$(mktemp -d)"
+make -C llm-fundamentals/00622-e5-middle all OUT="$fresh"
+```
+
+Inspect `index.html` and `audit.json` in that directory. Check full
+quartet identities and earlier work against H, plus pair vectors
+against A. Trace former gains and losses separately from outcomes
+that changed where both controls agreed. A session still in the
+candidate set may already have lost its strongest passage.

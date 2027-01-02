@@ -1,6 +1,6 @@
 # llm-fundamentals
 
-GPT-2 training in CUDA/C and PyTorch language tests. Latest review (2027-01-01) · F00621 · On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
+GPT-2 training in CUDA/C and PyTorch language tests. Latest review (2027-01-01) · F00622 · Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. See `README.md`, `dev/EXPERIMENT_PROTOCOL.md` and the root `CLAUDE.md`.
 
 The build notes below were moved word for word from the root `CLAUDE.md` on 2026-12-13.
 

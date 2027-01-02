@@ -710,7 +710,15 @@ On LongMemEval, averaging kept all evidence on 388/470, the original Transformer
 
 Averaging over original leaves selected the hybrid’s top branches. The two lower decisions used F619’s frozen Transformer. Alignment gained 202 and the hybrid gained 185 of 8,439 held-out SQuAD questions over averaging. In conversations, retrieving a weaker passage can preserve a session but reduce its final rank. Seven of ten hybrid losses against averaging dropped at least one of the baseline’s best supporting passages when choosing pairs. The ranking and score diagnostics each capture only part of the end result.
 
-**Proposal** · Keep F621’s hybrid top and quartet choices. Replace only its final pair scores with normalized means. Trace the ten losses and five gains against averaging, then check all questions and held-out articles. Use the same work limit, charge both builds and compare complete multi-session retrieval. The original top scan still grows linearly.
+**Follow-up** · [F622](llm-fundamentals/00622-e5-middle/README.md) held both earlier selections fixed and replaced the pair scores.
+
+## [F622](llm-fundamentals/00622-e5-middle/README.md) · Isolate the pair decision
+
+Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. Mean pair scores recovered six of seven targeted misses but kept only two of the hybrid’s five gains. Both conversation intervals include zero. The new search changed just two outcomes among the 455 questions where the earlier controls agreed. On held-out SQuAD, middle-only scoring got 7,821/8,439 against 7,703 for averaging and 7,888 for the hybrid. [Inspect individual cases](/home/user/data/research/llm-fundamentals/exp_00622/001_middle/index.html).
+
+H and P both use learned pairs to build quartet vectors. P uses separate mean vectors when choosing pairs. The gain against H on conversations remained uncertain, while H had a clear advantage on articles. Keep the full original evidence available.
+
+**Proposal** · With averaging, compare widening the first selection from 32 to 40 groups against widening the last selection from eight to 16 pairs. Both add up to 16 comparisons per request. Both ceilings are 127,185 on the 500 open requests. Track newly lost successes and changes in ranking as well as the earlier misses.
 
 ## Warming up the tree during reasoning
 

@@ -2,13 +2,14 @@
   {
     "id": "memory-routing",
     "track": "integration",
-    "title": "Can mean scores at the final pair selection preserve the hybrid’s gains?",
-    "hypothesis": "Averaging at the top and in the final pairs may preserve strong supporting passages while a learned middle selection keeps useful groups.",
-    "test": "Keep F621’s hybrid top and quartet choices. Replace only its final pair scores with normalized means. Trace the ten losses and five gains against averaging, then check all questions and held-out articles. Require 390/470 below 133,692 comparisons and more than 7,703/8,439 on SQuAD. Compare against H and A, by support size. Verify survival of the best visited passage per source and charge both builds.",
-    "prerequisite": "Replay F621 A and H exactly. Check unchanged top and middle choices against H, all pair vectors against A, tied and partial cases, rotated cues, actual search work and full opening. Keep the closed exam sealed.",
-    "stop": "Stop on failed controls or altered earlier selections. Report newly lost successes even if the ten original misses recover. Require fresh histories before adoption.",
-    "cost": "One proposed CPU comparison from saved vectors and the frozen F619 model. No training.",
+    "title": "Does the same extra search budget help more at the first or last selection?",
+    "hypothesis": "Keeping more original windows through the last pair choice may preserve complete sessions better than widening the initial search.",
+    "test": "With averaging, compare widening the first selection from 32 to 40 groups against widening the last selection from eight to 16 pairs. Both add up to 16 comparisons per request. Compare both separately to 32/16/8 at four final sessions. Each ceiling is 127,185 comparisons. Seek 390/470 below 133,692. Track F618’s early lost best passages, A’s 46 losses at the pair decision, displaced successes and cached timing.",
+    "prerequisite": "Replay F622 A on all requests, verify the F615 vectors and F444 order. Require exact earlier selections for the pair-only change. Check charged work, full opening, partial groups, ties and rotated cues. Keep the closed exam sealed.",
+    "stop": "Stop for failed controls, altered inputs or changes to final scoring. Keep the 44-group proposal separate. Confirm gains on fresh histories before adoption.",
+    "cost": "One proposed CPU comparison of two changes against the mean tree, with frozen vectors. No training.",
     "evidence": [
+      "F622",
       "F621",
       "F620",
       "F619",
@@ -61,6 +62,7 @@
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F622",
       "F621",
       "F620",
       "F619",

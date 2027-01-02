@@ -41,6 +41,9 @@ If asked only to explain existing results, use the reference directly.
   For [F621 mixed depths](../../../MEMORY_EVAL.md#compare-mixed-depths-and-alignment),
   replay both controls and check singleton margins against the actual
   search path. Distinguish winning a level from reaching the final four.
+  For [F622](../../../MEMORY_EVAL.md#isolate-the-final-pair-selection), keep learned
+  pairs inside the quartet computation. Test a change in selection by
+  verifying the identities of surviving windows at all earlier cuts.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.
