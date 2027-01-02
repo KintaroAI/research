@@ -835,6 +835,7 @@ pip install torch numpy
 | [00658-e5-quant](./00658-e5-quant/) | Verified | At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. |
 | [00659-e5-slots](./00659-e5-slots/) | Verified | On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. |
 | [00660-e5-held](./00660-e5-held/) | Verified | The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. |
+| [00661-e5-orders](./00661-e5-orders/) | Running | Can four-bit graph keys retain at least 90 percent of raw exact old hits with cheaper scoring and at most a quarter of the raw image bytes in each placement? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

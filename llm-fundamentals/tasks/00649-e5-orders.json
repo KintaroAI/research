@@ -1,0 +1,205 @@
+{
+  "id": "memory-codes",
+  "plan": "llm-fundamentals/tasks/00649-e5-orders.md",
+  "plan_sha256": "acf2a497fa9fe5e02af460d265d0a87c8829b3ac621d6d4c71f83ea54da6efdf",
+  "claim": "Can four-bit graph keys retain at least 90 percent of raw exact old hits with cheaper scoring and at most a quarter of the raw image bytes in each placement?",
+  "setup": "Freeze all keys and cues. Change only insertion order on three new graphs and verify the original, the raw controls and every packed restore.",
+  "input": [
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "All canonical requests and support groups including the first distinct old targets"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "All canonical requests and support groups including the first distinct old targets"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "All canonical requests and support groups including the first distinct old targets"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "All canonical requests and support groups including the first distinct old targets"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "All canonical requests and support groups including the first distinct old targets"
+    },
+    {
+      "metric": "coverage",
+      "group": "first",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "All canonical requests and support groups including the first distinct old targets"
+    },
+    {
+      "metric": "source",
+      "group": "rows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Frozen rows, F658 codec, raw exact old hits and endpoint rankings"
+    },
+    {
+      "metric": "source",
+      "group": "payload",
+      "op": "==",
+      "limit": 1,
+      "min_count": 50855936,
+      "reason": "Frozen rows, F658 codec, raw exact old hits and endpoint rankings"
+    },
+    {
+      "metric": "source",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Frozen rows, F658 codec, raw exact old hits and endpoint rankings"
+    },
+    {
+      "metric": "source",
+      "group": "exact",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Frozen rows, F658 codec, raw exact old hits and endpoint rankings"
+    }
+  ],
+  "control": [
+    {
+      "metric": "prefix",
+      "group": "Raw",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Repeat F658 real-prefix Flat and Deferred, clean and displaced by article"
+    },
+    {
+      "metric": "prefix",
+      "group": "Q",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Repeat F658 real-prefix Flat and Deferred, clean and displaced by article"
+    },
+    {
+      "metric": "orders",
+      "group": "original",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Every F640 bounded and F652 Deferred raw answer in each placement"
+    },
+    {
+      "metric": "orders",
+      "group": "last",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Every F640 bounded and F652 Deferred raw answer in each placement"
+    },
+    {
+      "metric": "orders",
+      "group": "shuffle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Every F640 bounded and F652 Deferred raw answer in each placement"
+    },
+    {
+      "metric": "orders",
+      "group": "half",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Every F640 bounded and F652 Deferred raw answer in each placement"
+    },
+    {
+      "metric": "packed",
+      "group": "rows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Restore and replay the passing F658 original compressed graph"
+    },
+    {
+      "metric": "packed",
+      "group": "QQ",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Restore and replay the passing F658 original compressed graph"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "placement",
+      "group": "last",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Exact ID round trips and omitted translation on displaced controls"
+    },
+    {
+      "metric": "placement",
+      "group": "shuffle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Exact ID round trips and omitted translation on displaced controls"
+    },
+    {
+      "metric": "placement",
+      "group": "half",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Exact ID round trips and omitted translation on displaced controls"
+    },
+    {
+      "metric": "common",
+      "group": "Bound",
+      "op": "==",
+      "limit": 1,
+      "min_count": 458,
+      "reason": "Reproduce all four raw common-hit identities and complete Deferred traces"
+    },
+    {
+      "metric": "common",
+      "group": "RR",
+      "op": "==",
+      "limit": 1,
+      "min_count": 493,
+      "reason": "Reproduce all four raw common-hit identities and complete Deferred traces"
+    },
+    {
+      "metric": "common",
+      "group": "calls",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3773360,
+      "reason": "Reproduce all four raw common-hit identities and complete Deferred traces"
+    }
+  ]
+}
