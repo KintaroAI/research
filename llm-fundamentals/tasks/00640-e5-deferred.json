@@ -1,0 +1,229 @@
+{
+  "id": "memory-graph",
+  "plan": "llm-fundamentals/tasks/00640-e5-deferred.md",
+  "plan_sha256": "cb8c95f983705bd30e5d4b2f3134cc2a30e0b4d1e1439063811ff55c873053e6",
+  "claim": "Can deferring chronological links improve common old hits against both orders of scanning all links within the same score cap?",
+  "setup": "Eight F649 snapshots, exact upper trace and original Pending replay, no new index. Compare chain-first to chain-last and deferred rescue.",
+  "input": [
+    {
+      "metric": "workload",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Original vectors, cues, flat eligibility and address checks"
+    },
+    {
+      "metric": "workload",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Original vectors, cues, flat eligibility and address checks"
+    },
+    {
+      "metric": "workload",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Original vectors, cues, flat eligibility and address checks"
+    },
+    {
+      "metric": "workload",
+      "group": "orders",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Original vectors, cues, flat eligibility and address checks"
+    },
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Single and multi-source evaluation"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Single and multi-source evaluation"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Single and multi-source evaluation"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Single and multi-source evaluation"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Single and multi-source evaluation"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "Cheap",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3736,
+      "reason": "Replay the prior search and reach the reported intersection"
+    },
+    {
+      "metric": "replay",
+      "group": "Path",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3736,
+      "reason": "Replay the prior search and reach the reported intersection"
+    },
+    {
+      "metric": "cues",
+      "group": "Pending",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Last",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Deferred",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "probe",
+      "group": "insertions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "continued",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 72,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "reachable",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "probe",
+      "group": "evicted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Original limits and native score counters"
+    },
+    {
+      "metric": "policy",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "policies",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "chain",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "cut",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "duplicate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "bridge",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    },
+    {
+      "metric": "policy",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Live kernel accounting, FIFO, chain, cap, duplicate, bridge and tie controls"
+    }
+  ]
+}

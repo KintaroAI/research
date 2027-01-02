@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F651](llm-fundamentals/00651-e5-identity/README.md)
 A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. Both mixed groups passed. Input choices were limited to 81 training tokens. The added weights cost 12.58 MB and the packed old statistic 4.21 MB.
 
-**Next** · Test whether reserving chronological links for a stalled semantic search improves F649 across all four placements. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Then remove the 81-token restriction from F651 and test a more compact readout. Keep the closed exam sealed.
+**Running** · [F652](llm-fundamentals/00652-e5-deferred/README.md), lab deferred652. Test whether reserving chronological links for a stalled semantic search improves F649 across all four placements. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Then remove the 81-token restriction from F651 and test a more compact readout. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

@@ -826,6 +826,7 @@ pip install torch numpy
 | [00649-e5-pending](./00649-e5-pending/) | Verified | Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. |
 | [00650-e5-actors](./00650-e5-actors/) | Verified | Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. |
 | [00651-e5-identity](./00651-e5-identity/) | Verified | A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. |
+| [00652-e5-deferred](./00652-e5-deferred/) | Running | Can deferring chronological links improve common old hits against both orders of scanning all links within the same score cap? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
