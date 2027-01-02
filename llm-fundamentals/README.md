@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 660 experiments listed. [F00659](00659-e5-slots/README.md) · [Run the suite](../MEMORY_EVAL.md). On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165.
+**State (2027-01-02)** · 661 experiments listed. [F00660](00660-e5-held/README.md) · [Run the suite](../MEMORY_EVAL.md). The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -834,7 +834,7 @@ pip install torch numpy
 | [00657-e5-stages](./00657-e5-stages/) | Verified | Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. |
 | [00658-e5-quant](./00658-e5-quant/) | Verified | At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32. |
 | [00659-e5-slots](./00659-e5-slots/) | Verified | On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. |
-| [00660-e5-held](./00660-e5-held/) | Running | Do four continuous slots taught on several colors preserve directed transfers when two familiar people are paired for the first time? |
+| [00660-e5-held](./00660-e5-held/) | Verified | The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

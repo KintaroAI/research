@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F660] Hold actor vocabulary constant and withhold combinations, distinguishing input normalization from projection updates. The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors.
+
 [F659] Hold the actual reads fixed, then count possible repairs, repairs given the available cue, and realized repairs separately. On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule.
 
 [F658] Cross the precision used to build a graph with the precision used at every lookup. Separate unreachable targets from misranked ones. At 131,072 passages four-bit E5 keys kept 545/580 exact old hits at 16.96% of raw graph storage. Building and searching cost 89.13M scores against 122.42M for a scan. Raw graph search retained 558. The compact graph never scored 32 of its 35 misses at the base. Runtime still expanded every key to float32.
@@ -5226,7 +5228,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1303 numbered reports**. The 758 recent records include replications,
+As of 2027-01-01 the toolbox links all **1304 numbered reports**. The 759 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5234,7 +5236,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 660 | [F22]–[F659] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 661 | [F22]–[F660] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6557,3 +6559,4 @@ Run `./research check` after editing.
 [F657]: llm-fundamentals/00657-e5-stages/README.md
 [F658]: llm-fundamentals/00658-e5-quant/README.md
 [F659]: llm-fundamentals/00659-e5-slots/README.md
+[F660]: llm-fundamentals/00660-e5-held/README.md

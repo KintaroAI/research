@@ -155,6 +155,9 @@ If asked only to explain existing results, use the reference directly.
   For [F659](../../../MEMORY_EVAL.md#identify-what-prevents-a-second-repair)
   pin the two readable passages. Distinguish changing a slot from
   changing the offered title and report new failures on intact cases.
+  For [F660](../../../MEMORY_EVAL.md#withhold-pairings-within-a-familiar-cast)
+  replay the practiced pair grid, then check the subset excluded even
+  from normalization. Count wrong partners and ties separately.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

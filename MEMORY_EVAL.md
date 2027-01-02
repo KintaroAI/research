@@ -782,3 +782,9 @@ standalone restoration and report the expanded allocation.
 read and the slot that may change. Keep same-title siblings separate.
 Resample repeated links as well as whole archives. Compare possible
 repairs before and after requiring a cue in the chosen read.
+
+### Withhold pairings within a familiar cast
+
+[F660](llm-fundamentals/00660-e5-held/README.md) retains every person
+and recombines partners. Separate updates, normalization and earlier
+probes. Require both participant orders, questions and verbs at once.

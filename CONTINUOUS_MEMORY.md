@@ -1004,6 +1004,12 @@ On larger MuSiQue pools, releasing a protected result changed 31 hard returns bu
 
 The bottleneck in this comparison is the set of matching titles. Pooling distractors left the same hard-case count for both replacement rules.
 
+## [F660](llm-fundamentals/00660-e5-held/README.md) · Did four slots learn a transferable relation?
+
+The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. All four checkpoints replayed exactly. Separate 37 unpracticed combinations within normalization from 21 excluded even there.
+
+Color generalization on practiced pairs did not extend to other combinations of those people. Test partner variety with fixed exposure per person.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

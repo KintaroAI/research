@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F659](llm-fundamentals/00659-e5-slots/README.md)
-On larger MuSiQue pools, releasing a protected result changed 31 hard returns but completed one set and broke one. Both rules recovered 143/1,165. The new slot made 18 additional misses repairable in principle. A matching title occurred for only 39 repairable cases under either rule. Following a first link beat rereading the E5 runner-up by nine complete sets with either rule. That difference remained uncertain on the original pools.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F660](llm-fundamentals/00660-e5-held/README.md)
+The four-slot projection solved 13/32 practiced pair and unused color panels but 0/232 when familiar people had new partners. Text solved all 232. On those new pairings the four-color answer count fell from 410 to 367 of 1,856 between 1,024 and 2,048 updates. No new pair was solved even on practiced colors. All four checkpoints replayed exactly. Separate 37 unpracticed combinations within normalization from 21 excluded even there.
 
-**Running** · [F660](llm-fundamentals/00660-e5-held/README.md), lab held660. Test the frozen four-slot readers at 1,024 and 2,048 updates on new pairings of the twelve practiced people. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Then test compressed retrieval in three further orders. Keep the closed exam sealed.
+**Next** · Rebuild the four-bit graph with old passages last, shuffled or interleaved. Test the same quality, storage and work requirements in every order. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-codes`. Then remove supplied addresses and test partner variety. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
