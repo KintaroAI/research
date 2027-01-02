@@ -50,6 +50,9 @@ If asked only to explain existing results, use the reference directly.
   For [F624](../../../MEMORY_EVAL.md#test-logarithmic-insertion-and-lookup)
   require disjoint article controls. Test older root handles and current
   search separately. Count pending roots, comparisons per merge and bytes.
+  For [F625](../../../MEMORY_EVAL.md#predict-a-missing-paragraph-embedding)
+  exclude hidden paragraphs before grouping. Check independent depths,
+  live retrieval and same-article displacement separately.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

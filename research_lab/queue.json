@@ -1,14 +1,42 @@
 [
   {
+    "id": "memory-links",
+    "track": "integration",
+    "title": "Can a link from the first selected source recover a complete chain?",
+    "hypothesis": "For 1,580 MuSiQue questions the notebook proposed all required paragraphs, but only 307 kept them in the first four. A second selection could recover some losses.",
+    "test": "On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost.",
+    "prerequisite": "Run ./memory-eval check. Use fresh competing chains and verify that gold evidence fits. Keep candidate costs, returned bytes and decision times. Test the reader on gold and empty evidence before any answer claims. Include flat E5 as a reference for full candidate access. Preserve exact lookup and check rotated questions. Log distinct addresses after pruning. Separate candidates that survive from the quality of the final ranking.",
+    "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
+    "cost": "One CPU pilot. No model training.",
+    "evidence": [
+      "F625",
+      "F622",
+      "F621",
+      "F620",
+      "F619",
+      "F618",
+      "F617",
+      "F616",
+      "F615",
+      "F614",
+      "F613",
+      "F612",
+      "F611",
+      "F610",
+      "F609"
+    ]
+  },
+  {
     "id": "memory-latent",
     "track": "main",
-    "title": "Can training summaries on a missing paragraph protect unfamiliar merges?",
-    "hypothesis": "Recovering an absent representation can improve summary quality at the first unseen depth beyond alignment or retrieval alone.",
-    "test": "Test predicting masked paragraph embeddings against reconstruction and displaced targets. Measure unseen depth separately from final retrieval. Match the F619 retrieval stream. Hold out whole articles and test retrieval on the open conversation histories at the original width.",
-    "prerequisite": "Verify frozen F619 and F621 controls, paragraph identities and splits. Keep missing targets out of both selection and input. Check same-article negative pairs, gradients, collapse sensitivity and actual work. Keep the closed exam sealed.",
-    "stop": "Stop on hidden access, input drift or failed controls. Require positive paired lower bounds over averaging, retrieval, reconstruction and same-article displacement at merge three.",
-    "cost": "Three small single-seed fits on one RTX 3090 plus CPU replay.",
+    "title": "What produced the masked model’s gain after the unseen cut?",
+    "hypothesis": "The true center may help later selections while gradient scaling explains much of the apparent transfer to the unseen level.",
+    "test": "Hold earlier scores fixed and compare J and S one cut at a time. Compare development gradients and recheck the final article gain on independent data before recommending a default.",
+    "prerequisite": "Verify F625 and keep selection isolated from parent construction. Recheck the article split and use a same-topic displacement control.",
+    "stop": "Stop on mismatched upstream choices or absent controls. Separate the third merge from the end-to-end outcome.",
+    "cost": "Frozen CPU comparisons first. No additional fit specified.",
     "evidence": [
+      "F625",
       "F624",
       "F623",
       "F621",
@@ -86,32 +114,6 @@
       "F612",
       "F611",
       "F444"
-    ]
-  },
-  {
-    "id": "memory-links",
-    "track": "integration",
-    "title": "Can a link from the first selected source recover a complete chain?",
-    "hypothesis": "For 1,580 MuSiQue questions the notebook proposed all required paragraphs, but only 307 kept them in the first four. A second selection could recover some losses.",
-    "test": "On fresh open chains, hold the candidate pool fixed. Use a link from the first record to select the others. Compare complete support at four against a second lexical pass and shuffled links at matched cost.",
-    "prerequisite": "Run ./memory-eval check. Use fresh competing chains and verify that gold evidence fits. Keep candidate costs, returned bytes and decision times. Test the reader on gold and empty evidence before any answer claims. Include flat E5 as a reference for full candidate access. Preserve exact lookup and check rotated questions. Log distinct addresses after pruning. Separate candidates that survive from the quality of the final ranking.",
-    "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
-    "cost": "One CPU pilot. No model training.",
-    "evidence": [
-      "F622",
-      "F621",
-      "F620",
-      "F619",
-      "F618",
-      "F617",
-      "F616",
-      "F615",
-      "F614",
-      "F613",
-      "F612",
-      "F611",
-      "F610",
-      "F609"
     ]
   },
   {

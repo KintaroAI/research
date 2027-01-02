@@ -2450,3 +2450,7 @@ retrieval failures from limits of the reader.
 ## Keep immutable branches as an efficiency control and change how they are searched
 
 **1 January 2027** · [F624](llm-fundamentals/00624-e5-growth/README.md) At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. At most 381/580 old hits were available across the two current paths. Compare pooled paths with a wider single path at equal work. Rotate target placement before recommending a layout. Keep the blocked adjacent-cue control as a warning about article identity.
+
+## Retain the masked merger for further article tests only
+
+**1 January 2027** · [F625](llm-fundamentals/00625-e5-latent/README.md) Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. The final article gain over the displaced target was 35 with a positive paired interval. Keep A for conversation search. Replicate the article gain and separate the effect of gradient scaling from useful supervision before choosing a new default.

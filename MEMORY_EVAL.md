@@ -491,3 +491,16 @@ article matches for the unrelated control. Verify hashes, prior handles,
 charges for every waiting root and original window, and the exact
 successes kept at each scale. Report the old and newer panels separately.
 Do not treat these constructed window panels as public benchmark scores.
+
+### Predict a missing paragraph embedding
+
+[F625](llm-fundamentals/00625-e5-latent/README.md) fits three
+retrieval mergers with a second objective. Use the same F615 vectors,
+F619 data and F621 controls. From the root use
+`make -C llm-fundamentals/00625-e5-latent all OUT="$(mktemp -d)"`
+for a new authorized run. To inspect existing results read
+`latent.json` for held-out gap choices, `transfer.json` for independent
+depth and live selection, and `open.json` for source retrieval. Verify
+the displacement stays in the same article and outside the visible
+paragraphs. The predictor is discarded during retrieval. A good
+head score or nonzero effective dimension alone cannot qualify search.

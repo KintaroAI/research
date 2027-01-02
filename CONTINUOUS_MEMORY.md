@@ -732,6 +732,12 @@ At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/5
 
 An adjacent rotation left 149/192 assignments in the same article and hit 69 times. The corrected disjoint rotation hit twice. The 199 old flat hits lost on both paths need a different search. Near lost 244 at heights eight and nine, where each cut covers 256 or 512 originals. Test a single wider path against two paths at equal cost.
 
+## [F625](llm-fundamentals/00625-e5-latent/README.md) · Predict an absent paragraph
+
+Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. Visible reconstruction reached 3,670 there. [Inspect depth, geometry and the final ranking](/home/user/data/research/llm-fundamentals/exp_00625/001_latent/index.html).
+
+J beat the displaced control at final retrieval by 35. The live lead appeared after the middle choice. The two paths differed upstream. Keep this a secondary result and check it on fresh articles. The conversation baseline stays unchanged.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

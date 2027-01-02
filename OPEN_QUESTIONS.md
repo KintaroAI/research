@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can training summaries on a missing paragraph protect unfamiliar merges?
+## Does a first return supply a cue that finds missing evidence?
 
-**1 January 2027** · [F624](llm-fundamentals/00624-e5-growth/README.md) At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. Test predicting masked paragraph embeddings against reconstruction and displaced targets. Measure unseen depth separately from final retrieval. The similarity tree lost 244 of its 381 previous hits at heights eight and nine. A result at merge three will need further testing at those depths.
+**1 January 2027** · [F625](llm-fundamentals/00625-e5-latent/README.md) Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. Freeze the first E5 return and test whether names in its body retrieve missing paragraphs. Compare with the original ranking, question-only cues and displaced links. In F612 even full access recovered all four supports on only 5/405 four-hop requests. Check whether following a real link helps more than merely changing which paragraphs enter the final four.
 
 ## Can one objective serve both single passages and sets of sessions?
 
