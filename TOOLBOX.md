@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F664] Keep per-person practice fixed when changing partners. Separate finding both people from assigning their roles. Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel.
+
 [F663] Use six-bit rows as a compact persistence candidate with a raw graph control. Inspect common hits and individual lost query identities across orders. Six-bit graphs kept 557, 533, 536 and 538 of 580 exact old hits in four orders. All cleared the 522 floor at about 22.9% of raw disk size. Only 492 of the same hits survived every order against 493 raw and 460 at four bits. The native graph still expands to 504.5 MB.
 
 [F662] Make a cue identify one item within the archive and give it many equally frequent answers across archives. Count correct evidence and correct answers jointly. A hand-coded index of recovered names, roles and colors chose 8,099/8,192 right events. It preserved 418/442 previously solved combinations with the address hidden. The archive boundary, grammar and question forms were supplied. Familiar names appeared with new partners. This did not test automatic role discovery.
@@ -5234,7 +5236,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1307 numbered reports**. The 762 recent records include replications,
+As of 2027-01-01 the toolbox links all **1308 numbered reports**. The 763 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5242,7 +5244,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 664 | [F22]–[F663] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 665 | [F22]–[F664] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6569,3 +6571,4 @@ Run `./research check` after editing.
 [F661]: llm-fundamentals/00661-e5-orders/README.md
 [F662]: llm-fundamentals/00662-e5-cues/README.md
 [F663]: llm-fundamentals/00663-e5-six/README.md
+[F664]: llm-fundamentals/00664-e5-partners/README.md

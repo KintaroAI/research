@@ -1028,6 +1028,12 @@ Six-bit graphs kept 557, 533, 536 and 538 of 580 exact old hits in four orders. 
 
 The six-bit candidate passed this disk and retention test. Changing the final sort cannot recover any of its missed exact old hits.
 
+## [F664](llm-fundamentals/00664-e5-partners/README.md) · Does rotating partners help with new combinations?
+
+Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel. Absent prior partners fell from 109 responses to one, while the other actor was chosen 298 times.
+
+Partner variety removed an old association error. The model could still name the same participant for both roles.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

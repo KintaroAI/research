@@ -809,3 +809,9 @@ the right evidence. Test role reversal, collisions and empty keys.
 support mask under all four orders. The viewer compares every query
 and distinguishes unexplored targets from final ranking losses.
 Check a standalone round trip before measuring deployed bytes.
+
+### Vary partners
+
+[F664](llm-fundamentals/00664-e5-partners/README.md) fixes each
+person’s exposure within a cycle. Audit pair exclusions before
+training and score both roles, including the repeated-answer shortcut.

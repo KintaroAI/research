@@ -167,6 +167,8 @@ If asked only to explain existing results, use the reference directly.
   For [F663](../../../MEMORY_EVAL.md#compare-six-bit-graph-storage-and-live-allocation)
   inspect the raw, four-bit and six-bit identities. Keep the deployed
   image and expanded native allocation as separate quantities.
+  For [F664](../../../MEMORY_EVAL.md#vary-partners) distinguish a
+  familiar name, a correct participant and a correct role.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

@@ -2606,3 +2606,7 @@ retrieval failures from limits of the reader.
 ## Keep the six-bit snapshot as a storage candidate
 
 **2 January 2027** · [F663](llm-fundamentals/00663-e5-six/README.md) Six-bit graphs kept 557, 533, 536 and 538 of 580 exact old hits in four orders. All cleared the 522 floor at about 22.9% of raw disk size. Only 492 of the same hits survived every order against 493 raw and 460 at four bits. The native graph still expands to 504.5 MB. Keep uncompressed retrieval as a reference. Direct packed access and independent data remain separate checks.
+
+## Require both roles before claiming transfer
+
+**2 January 2027** · [F664](llm-fundamentals/00664-e5-partners/README.md) Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel. Preserve text and a repeated-answer control. Do not promote partner rotation alone.
