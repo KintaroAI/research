@@ -30,3 +30,6 @@ replay:
 	$(PY) -m e5_memory.bridge_run replay $(ARGS)
 audit:
 	$(PY) -m e5_memory.bridge_audit "$(PRIOR)" "$(OUT)" "$(SPEC)"
+.PHONY: stopped
+stopped: audit
+	$(PY) -m e5_memory.bridge_stop "$(PRIOR)" "$(OUT)" "$(SPEC)"
