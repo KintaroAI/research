@@ -890,6 +890,12 @@ The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Onl
 
 Do not assume chronology and location are interchangeable with semantic retrieval. A lookup that succeeded before a move might need stronger links after a move.
 
+## [F641](llm-fundamentals/00641-e5-vocab/README.md) · Token identities can be ambiguous in the input table
+
+Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Three incorrect choices also differed from the intended vector in one to three coordinates. Keep exact IDs separate from equal input vectors.
+
+Keep the original token for exact quotations. A reconstructed input vector needs its own test of equality and effect on the reader. This remains untested.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

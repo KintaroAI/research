@@ -2514,3 +2514,7 @@ retrieval failures from limits of the reader.
 ## Keep both the cost and quality controls across arrival orders
 
 **1 January 2027** · [F640](llm-fundamentals/00640-e5-placement/README.md) The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. Use the original and altered streams to test changes in edge selection. Keep the current work cap fixed. Separate targets with no incoming semantic links.
+
+## Separate input vectors from token identity
+
+**1 January 2027** · [F641](llm-fundamentals/00641-e5-vocab/README.md) Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Preserve original IDs when exact text matters. A separate embedding test must replay every failed case and check the actual Qwen inputs before any question scoring.

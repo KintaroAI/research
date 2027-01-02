@@ -16,7 +16,7 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 6 | [F631](llm-fundamentals/00631-e5-graph/README.md) [F632](llm-fundamentals/00632-e5-dual/README.md) [F639](llm-fundamentals/00639-e5-cap/README.md) [F640](llm-fundamentals/00640-e5-placement/README.md) · Do time and similarity complement each other? | Compare two paths with one at equal total work. Add conventional indexed RAG and count both insertions and queries. |
 | 7 | [F633](llm-fundamentals/00633-e5-second/README.md) · When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
 | 8 | [F634](llm-fundamentals/00634-e5-codes/README.md) [F635](llm-fundamentals/00635-e5-rolecodes/README.md) · Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
-| 9 | [F636](llm-fundamentals/00636-e5-drift/README.md) [F637](llm-fundamentals/00637-e5-moments/README.md) [F638](llm-fundamentals/00638-e5-lexical/README.md) · Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
+| 9 | [F636](llm-fundamentals/00636-e5-drift/README.md) [F637](llm-fundamentals/00637-e5-moments/README.md) [F638](llm-fundamentals/00638-e5-lexical/README.md) [F641](llm-fundamentals/00641-e5-vocab/README.md) · Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
 
 Prioritize 1–5. Pursue later steps in the remaining time as their controls
 allow. Document each admission, source revision, result and limitation in the
@@ -57,3 +57,5 @@ linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the c
 **[F639](llm-fundamentals/00639-e5-cap/README.md)** · A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered.
 
 **[F640](llm-fundamentals/00640-e5-placement/README.md)** · The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last.
+
+**[F641](llm-fundamentals/00641-e5-vocab/README.md)** · Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored.

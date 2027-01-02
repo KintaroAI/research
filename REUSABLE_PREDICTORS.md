@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F640](llm-fundamentals/00640-e5-placement/README.md)
-The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. Changing the traversal on the stock graph preserved its hit counts across all orders. Test link maintenance separately.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F641](llm-fundamentals/00641-e5-vocab/README.md)
+Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Three incorrect choices also differed from the intended vector in one to three coordinates. Keep exact IDs separate from equal input vectors.
 
-**Running** · [F641](llm-fundamentals/00641-e5-vocab/README.md), lab vocab641. Test the F638 protected projection against the whole ordinary Qwen vocabulary and untrained combinations of familiar names and verbs. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. For the graph, inspect lost reverse edges before changing search. Keep the closed exam sealed.
+**Next** · Test whether preserving alternate paths during reciprocal link replacement improves F640 across all four arrival orders under the same comparison limits. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. The F641 reader study remains blocked on ID recovery. Use a separate vector-equivalence control for `memory-lexical`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

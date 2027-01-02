@@ -651,3 +651,10 @@ F632 order hashes and the F639 stock and cheap graph controls.
 Recheck the flat answer sets, damage address translation and compare
 all insertions plus endpoint reads separately per order. Count common
 successes and keep linked cases separate.
+
+### Detect shared token embeddings before testing a reader
+
+[F641](llm-fundamentals/00641-e5-vocab/README.md) blocked on exact
+token recovery. Compare the original IDs, raw vector bytes and
+close cosine scores. Preserve the full eligibility list. Keep
+question tests stopped when any required self-match is missing.
