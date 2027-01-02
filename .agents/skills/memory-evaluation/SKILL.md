@@ -137,6 +137,9 @@ If asked only to explain existing results, use the reference directly.
   For [F653](../../../MEMORY_EVAL.md#check-all-candidates-before-compressing-a-fixed-name-readout)
   keep the full choice test distinct from the small fixed matrix. Verify
   score ordering including coefficient rounding and top two logits.
+  For [F654](../../../MEMORY_EVAL.md#verify-persistence-on-the-same-cases)
+  compare continuation checkpoints by exact panel identity. Check the full
+  optimizer reload, roles and data phase before counting retained panels.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

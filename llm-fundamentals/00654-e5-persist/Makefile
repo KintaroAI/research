@@ -19,8 +19,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -Bu
 ARGS="$(QWEN)" "$(PRIOR)" "$(PREFIX)" "$(TEACHER)" "$(RED)" "$(VARIED)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
-.PHONY: all setup check train replay audit
-all: setup check train replay audit
+.PHONY: all setup check train replay audit page
+all: setup check train replay audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_continue e5_memory.test_prefix e5_memory.test_acquire e5_memory.test_colors
@@ -30,3 +30,5 @@ train replay:
 	$(PY) -m e5_memory.persist_colors $@ $(ARGS)
 audit:
 	$(PY) -m e5_memory.persist_audit $(ARGS)
+page:
+	$(PY) page.py "$(OUT)"

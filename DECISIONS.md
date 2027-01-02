@@ -2566,3 +2566,7 @@ retrieval failures from limits of the reader.
 ## Separate a full vocabulary check from a compact fixed readout
 
 **1 January 2027** · [F653](llm-fundamentals/00653-e5-folded/README.md) All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. Use the smaller matrix for the same word bank when discrete names suffice. Keep the original weights for later adaptation.
+
+## Require repeated success on the same combinations
+
+**2 January 2027** · [F654](llm-fundamentals/00654-e5-persist/README.md) At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. Preserve the matched continuation as a continuous-reader reference on the eight fixed pairs. Test new people and pairings separately.

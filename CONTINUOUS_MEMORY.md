@@ -968,6 +968,12 @@ All 4,608 name choices and 6,144 reader predictions matched F651 under full ordi
 
 The two names only need a small projection when the choices stay fixed. This says nothing about speed through the frozen reader. Test new combinations before adding more words.
 
+## [F654](llm-fundamentals/00654-e5-persist/README.md) · Did the same combinations stay correct?
+
+At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. The common successes spanned five familiar pairs and four unused colors. Nineteen unused panels still failed.
+
+Changing an incidental detail during training gave a repeatable advantage. A longer history reveals that specific combinations still disappear and return.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

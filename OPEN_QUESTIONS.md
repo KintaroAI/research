@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Do color gains survive more training on the same data?
+## Can the semantic traversal preserve hits while the archive grows?
 
-**1 January 2027** · [F653](llm-fundamentals/00653-e5-folded/README.md) All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. Continue both F648 trajectories to 2,048 updates and check which unused color panels stay solved. Require the original transfer gates and overlap by pair and color.
+**2 January 2027** · [F654](llm-fundamentals/00654-e5-persist/README.md) At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. Test F652 search on all eight original F639 graph sizes and count the exact questions that stay solved. Use only the saved prefix graphs. Keep the alternate graph as an endpoint control.
 
 ## Can one objective serve both single passages and sets of sessions?
 

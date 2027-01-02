@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F653](llm-fundamentals/00653-e5-folded/README.md)
-All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. The original name readout used 17.46 MB. All tested words had been available in training. Novel pairings remain open.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F654](llm-fundamentals/00654-e5-persist/README.md)
+At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. The common successes spanned five familiar pairs and four unused colors. Nineteen unused panels still failed.
 
-**Running** · [F654](llm-fundamentals/00654-e5-persist/README.md), lab persist654. Continue both F648 trajectories to 2,048 updates and check which unused color panels stay solved. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Check graph growth and previously unseen actor combinations next. Keep the closed exam sealed.
+**Next** · Test F652 search on all eight original F639 graph sizes and count the exact questions that stay solved. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Then test unseen name combinations and isolate the effect of the F625 selection stages. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

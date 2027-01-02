@@ -740,3 +740,10 @@ before claiming that fallback works.
 vocabulary verification from combining the name projection and
 normalized choices. Require every ID, score margin and reader top
 two. Count both the preparation cost and later multiplies.
+
+### Verify persistence on the same cases
+
+[F654](llm-fundamentals/00654-e5-persist/README.md) resumed both
+optimizers with the same phase and counted panels persisting across
+observations. Report overlap, additions and losses even if the total
+improves. Label how often performance was sampled.
