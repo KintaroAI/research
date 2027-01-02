@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F636](llm-fundamentals/00636-e5-drift/README.md)
 The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. Reloading the original 11.32 MB projection restored every old token decision and both leading scores on raw and byte keys. This required choosing the old version explicitly.
 
-**Next** · Try a second moment of old activations as a penalty while fitting only the last layer on the new examples. Compare the full matrix against its diagonal and no protection. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-moments`. Keep the closed exam sealed.
+**Running** · [F637](llm-fundamentals/00637-e5-moments/README.md), lab moments637. Try a second moment of old activations as a penalty while fitting only the last layer on the new examples. Compare the full matrix against its diagonal and no protection. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-moments`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

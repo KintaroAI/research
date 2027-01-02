@@ -1,0 +1,133 @@
+{
+  "id": "memory-moments",
+  "plan": "llm-fundamentals/tasks/00625-e5-moments.md",
+  "plan_sha256": "a42e72a051ede2c0022633c78f391dc627bc372f6ba5727c6fc88656c3ab2393",
+  "claim": "Can the old activation second moment protect 107 of 118 previous ownership panels without blocking learning?",
+  "setup": "Freeze F627 hidden features. Fit only the last layer on training-only incoming rows. Compare three penalties on the same two event archives.",
+  "input": [
+    {
+      "metric": "pin",
+      "group": "sources",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Frozen F627, F635 and F636 evidence"
+    },
+    {
+      "metric": "pin",
+      "group": "train",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Frozen F627, F635 and F636 evidence"
+    },
+    {
+      "metric": "pin",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Frozen F627, F635 and F636 evidence"
+    },
+    {
+      "metric": "storage",
+      "group": "cells",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Unchanged archived float and byte keys, names, reader and training target positions"
+    },
+    {
+      "metric": "storage",
+      "group": "positions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Unchanged archived float and byte keys, names, reader and training target positions"
+    },
+    {
+      "metric": "storage",
+      "group": "keys",
+      "op": "==",
+      "limit": 1,
+      "min_count": 768,
+      "reason": "Unchanged archived float and byte keys, names, reader and training target positions"
+    }
+  ],
+  "control": [
+    {
+      "metric": "eligibility",
+      "group": "cells",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Text, removed, reversal and headroom checks from F636"
+    },
+    {
+      "metric": "eligibility",
+      "group": "headroom",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Text, removed, reversal and headroom checks from F636"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "reference",
+      "group": "raw",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Reproduce F635 old and F636 incoming unrestricted decisions including both logits"
+    },
+    {
+      "metric": "reference",
+      "group": "byte",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Reproduce F635 old and F636 incoming unrestricted decisions including both logits"
+    },
+    {
+      "metric": "reference",
+      "group": "incoming",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Reproduce F635 old and F636 incoming unrestricted decisions including both logits"
+    },
+    {
+      "metric": "summary",
+      "group": "hidden",
+      "op": "==",
+      "limit": 1,
+      "min_count": 257,
+      "reason": "Symmetric second moment, direct output penalty, broken feature alignment and synthetic scalar solution"
+    },
+    {
+      "metric": "summary",
+      "group": "check",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Symmetric second moment, direct output penalty, broken feature alignment and synthetic scalar solution"
+    },
+    {
+      "metric": "summary",
+      "group": "damage",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Symmetric second moment, direct output penalty, broken feature alignment and synthetic scalar solution"
+    },
+    {
+      "metric": "summary",
+      "group": "toy",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Symmetric second moment, direct output penalty, broken feature alignment and synthetic scalar solution"
+    }
+  ]
+}
