@@ -2614,3 +2614,7 @@ retrieval failures from limits of the reader.
 ## Keep known-role checks for shortlists with high coverage
 
 **2 January 2027** · [F665](llm-fundamentals/00665-e5-confirm/README.md) Checking the known participant in four E5 results raised grounded answers from 4,288 to 7,994 of 8,192 and complete combinations from 1 to 409 of 512. Wrong-role confirmation solved zero. A hand-written role and color key within four solved 429. Every archive had an answer. Require a matched absent-source control before using confirmation to authorize an answer.
+
+## Require a missing-event control in addition to answer quality
+
+**2 January 2027** · [F666](llm-fundamentals/00666-e5-absent/README.md) Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. Keep the full key as a reference for structured data and isolate the contribution of color next.

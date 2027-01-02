@@ -822,3 +822,9 @@ training and score both roles, including the repeated-answer shortcut.
 candidates and checks the known participant before reading the other
 one. Compare a displaced match, the wrong role and the last match.
 Keep address errors separate from final reader errors.
+
+### Remove the source
+
+[F666](llm-fundamentals/00666-e5-absent/README.md) removes an unrelated
+distractor on one side and the source on the other. Recompute the four
+best after each deletion. Score the two outcomes separately and jointly.

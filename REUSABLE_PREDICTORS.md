@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F665](llm-fundamentals/00665-e5-confirm/README.md)
-Checking the known participant in four E5 results raised grounded answers from 4,288 to 7,994 of 8,192 and complete combinations from 1 to 409 of 512. Wrong-role confirmation solved zero. A hand-written role and color key within four solved 429. Every archive had an answer. The frozen reader had 440 complete combinations available within the shortlist and 442 with the address supplied.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F666](llm-fundamentals/00666-e5-absent/README.md)
+Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. Just two of 512 complete sets passed both tests for all 16 cues with StrictRole. Rule4 passed 417.
 
-**Running** · [F666](llm-fundamentals/00666-e5-absent/README.md), lab absent666. Remove the matching record or a distractor and measure both correct answers and correct refusals. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed. Keep the closed exam sealed.
+**Next** · Keep the known-role prompt unchanged and add only the predicted color check. Compare a rotated color and a reversed role. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

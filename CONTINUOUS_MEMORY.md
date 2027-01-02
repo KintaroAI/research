@@ -1040,6 +1040,12 @@ Checking the known participant in four E5 results raised grounded answers from 4
 
 This check uses a known role to choose among events. It assumes that a valid source exists and the first search nearly always includes it.
 
+## [F666](llm-fundamentals/00666-e5-absent/README.md) · Can a known person authorize an answer?
+
+Checking the known role grounded 7,974/8,192 answers but rejected only 3,723/8,192 matched deletions. The role and color rule grounded 8,026 and rejected 8,158. Of 4,469 false accepts with the role check, 4,387 had the right person and role but the wrong color. The rule also changes the role readout. Just two of 512 complete sets passed both tests for all 16 cues with StrictRole. Rule4 passed 417.
+
+The same person and action frequently occurred in a different event. A second known attribute could rule out many such answers.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

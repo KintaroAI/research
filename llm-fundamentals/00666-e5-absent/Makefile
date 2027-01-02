@@ -20,3 +20,7 @@ check rank score:
 	$(PY) -m e5_memory.cue_absent $@ $(ARGS)
 audit:
 	$(PY) -m e5_memory.cue_absent_audit $(ARGS)
+
+.PHONY: page
+page:
+	$(PY) -m e5_memory.absent_page "$(MIXED)" "$(CUES)" "$(OUT)" "$(OUT)/index.html"
