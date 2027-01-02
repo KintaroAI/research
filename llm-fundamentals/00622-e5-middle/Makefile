@@ -16,8 +16,8 @@ export E5_CACHE=$(SHORT)
 export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -B
 .NOTPARALLEL:
-.PHONY: all setup check verify open transfer audit page
-all: setup check open transfer audit page
+.PHONY: all setup check verify open transfer audit overlap page
+all: setup check open transfer audit overlap page
 setup:
 	$(PY) ../../memory-eval check --sources "$(SOURCES)"
 	$(PY) -m unittest e5_memory.test_middle
@@ -31,5 +31,7 @@ transfer: verify
 	$(PY) -m e5_memory.middle_transfer "$(WORK)" "$(OUT)"
 audit:
 	$(PY) -m e5_memory.middle_audit "$(OUT)"
+overlap:
+	$(PY) -m e5_memory.middle_overlap "$(WORK)" "$(OUT)"
 page:
 	$(PY) page.py "$(OUT)"
