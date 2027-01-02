@@ -33,3 +33,4 @@ test: verify
 	$(PY) -m e5_memory.drift_run $(ARGS)
 audit:
 	$(PY) -m e5_memory.drift_audit $(ARGS)
+	$(PY) page.py "$(OUT)"
