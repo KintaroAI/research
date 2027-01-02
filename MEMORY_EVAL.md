@@ -578,3 +578,13 @@ Count duplicate leaves during fusion. Check `replay.json` and
 `audit.json` and inspect `summary.json` for paired wins across
 placements. Separate one-cue and all-cue figures. The two dispersed
 orders share most local neighborhoods.
+
+### Allocate one extra search in a pair
+
+[F633](llm-fundamentals/00633-e5-second/README.md) reads the
+verified F632 traces. Keep the first scores and past state available
+when deciding on a second search. Inspect `permissions.npz` and
+`audit.json`. Score the same retained hits, their incremental
+denominator, the cost of maintaining both indexes, and the hindsight
+upper bound for the specific group. Compare to both the mean of
+a fair coin and a seeded coin.

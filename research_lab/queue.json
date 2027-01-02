@@ -1,14 +1,32 @@
 [
   {
+    "id": "memory-codes",
+    "track": "main",
+    "title": "Does a discrete passage representation preserve the same evidence?",
+    "hypothesis": "A compact code may recover correct passages. Residuals or product codes may be needed to distinguish nearby records.",
+    "test": "Keep fixed F619 article pools and top four. Compare an ID among 4096, low-bit residuals, product quantization and direct quantizers. Charge dictionaries and test restoration of original candidates.",
+    "prerequisite": "Reproduce all F619 exact rankings with the original order. Freeze fitting on training passages only. Check duplicate codes, packing, known nearest neighbors and disjoint cue controls.",
+    "stop": "Keep the full scan as reference. Require 90 percent of the same wins. Include dictionary cost and test actual reader decisions separately.",
+    "cost": "One seeded codec comparison on the 3090 plus independent CPU retrieval verification.",
+    "evidence": [
+      "F619",
+      "F627",
+      "F630",
+      "F414",
+      "F256"
+    ]
+  },
+  {
     "id": "memory-second",
     "track": "main",
-    "title": "Can a first search decide whether to pay for a second?",
-    "hypothesis": "A weak leading cosine could indicate that opening another path is more useful now than on the next request.",
-    "test": "Time first, Near optional and one extra call per two requests. Compare a running cutoff on top score or gap versus a coin and alternation. Reverse directions as a control.",
-    "prerequisite": "Replay F632 rankings and same-target scores. Verify causal state, prefix changes, label independence, forced choices and equal comparisons.",
-    "stop": "Stop on mismatched calls, future dependence or unavailable results. Require gains over expected random and identify which targets actually survive.",
-    "cost": "One CPU replay over logged searches.",
+    "title": "Can a capped graph use a score gap to budget a second search?",
+    "hypothesis": "A confidence signal could allocate effort more reliably when the first index accesses dispersed records well.",
+    "test": "Test gap against fair assignment with the same total number of additional comparisons on a bounded graph. Measure actual incremental wins and evictions.",
+    "prerequisite": "Qualify both graph widths, the full and damaged archive probes and historical replay before assigning second calls. Keep paired budgets exact.",
+    "stop": "Require improvement on dispersed targets. Report benefits relative to single and full access.",
+    "cost": "CPU gated search after the bounded index pilot.",
     "evidence": [
+      "F633",
       "F632",
       "F624",
       "F573",

@@ -2482,3 +2482,7 @@ retrieval failures from limits of the reader.
 ## Require a placement check before choosing two paths
 
 **1 January 2027** · [F632](llm-fundamentals/00632-e5-dual/README.md) Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. For interleaved streams retain the wider similarity path and graph as comparison points. Repeat exact rankings under any new placement and track which successes survive.
+
+## Keep score gaps as a secondary control for second searches
+
+**1 January 2027** · [F633](llm-fundamentals/00633-e5-second/README.md) With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. Start from a strong index. A rolling cutoff cannot rescue sources missed by both paths. Keep the exact expected random payoff and test different placements.

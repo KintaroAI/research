@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F632](llm-fundamentals/00632-e5-dual/README.md)
-Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. The 934 exact rankings stayed fixed. Only 28 of 521 Dual hits after moving the block to the end were waiting leaf roots.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F633](llm-fundamentals/00633-e5-second/README.md)
+With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. All six policies used 1,415,010 endpoint comparisons. These are offline replays. Neither scattered gap advantage excluded zero.
 
-**Running** · [F633](llm-fundamentals/00633-e5-second/README.md), lab second633. Check whether the first return can allocate one extra search per two arrivals. Compare a rolling threshold on cosine or gap against a fair coin at identical cost. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-second`. Keep the closed exam sealed.
+**Next** · Test passage compression on the fixed F619 archives. Compare a single discrete ID, residuals, direct low-bit keys and product codes. Then verify actual F627 reader decisions. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-codes`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

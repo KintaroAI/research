@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the first return tell us when to run a second search?
+## When is a discrete memory safe to use?
 
-**1 January 2027** · [F632](llm-fundamentals/00632-e5-dual/README.md) Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. Check whether the first return can allocate one extra search per two arrivals. Compare a rolling threshold on cosine or gap against a fair coin at identical cost. Require no hindsight on the next request. Count changes on the same old hits and after moving targets.
+**1 January 2027** · [F633](llm-fundamentals/00633-e5-second/README.md) With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. Test passage compression on the fixed F619 archives. Compare a single discrete ID, residuals, direct low-bit keys and product codes. Then verify actual F627 reader decisions. Preserve the same successes and quantify reversal collisions, codebook storage and stale codes.
 
 ## Can one objective serve both single passages and sets of sessions?
 

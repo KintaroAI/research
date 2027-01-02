@@ -780,6 +780,12 @@ Two trees retained 381/580 exact hits against 325 and 291 for single wider trees
 
 Hold the number of terminal and internal scores constant. One extra grouping can help when old material arrived in a block. Use the dispersed control before deploying on an interleaved stream.
 
+## [F633](llm-fundamentals/00633-e5-second/README.md) · Ask when extra search earns its cost
+
+With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. All six policies used 1,415,010 endpoint comparisons. These are offline replays. Neither scattered gap advantage excluded zero.
+
+Verify possible incremental gains and paired oracle limits before interpreting a second search. Placement changed the benefit more than either signal.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

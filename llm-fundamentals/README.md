@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 633 experiments listed. [F00632](00632-e5-dual/README.md) · [Run the suite](../MEMORY_EVAL.md). Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons.
+**State (2027-01-01)** · 634 experiments listed. [F00633](00633-e5-second/README.md) · [Run the suite](../MEMORY_EVAL.md). With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -807,7 +807,7 @@ pip install torch numpy
 | [00630-e5-prefix](./00630-e5-prefix/) | Verified | A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. |
 | [00631-e5-graph](./00631-e5-graph/) | Verified | HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. |
 | [00632-e5-dual](./00632-e5-dual/) | Verified | Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. |
-| [00633-e5-second](./00633-e5-second/) | Running | Does low first-result similarity recover at least 60 percent of the possible extra hits using half as many second searches? |
+| [00633-e5-second](./00633-e5-second/) | Verified | With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
