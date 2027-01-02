@@ -1,0 +1,61 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00654-e5-absent.md",
+  "plan_sha256": "e20ae3fe04cdfd202530064d7525d076e129c4299fdfb003aeaede652017bafd",
+  "claim": "Can known-role confirmation ground 90 percent of supplied transfers and reject 90 percent of matched missing transfers?",
+  "setup": "Use the same cue and remove one record on both sides. Freeze four-position decisions before joining addresses and final readers.",
+  "input": [
+    {
+      "metric": "paired",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Every cue has two 63-record conditions with the same positive shortlist as F662"
+    },
+    {
+      "metric": "paired",
+      "group": "conditions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16384,
+      "reason": "Every cue has two 63-record conditions with the same positive shortlist as F662"
+    }
+  ],
+  "control": [
+    {
+      "metric": "prior",
+      "group": "Confirm",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Reproduce positive choices from F665 for all three policies"
+    },
+    {
+      "metric": "prior",
+      "group": "StrictRole",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Reproduce positive choices from F665 for all three policies"
+    },
+    {
+      "metric": "prior",
+      "group": "Rule4",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Reproduce positive choices from F665 for all three policies"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "checks",
+      "group": "cases",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Check role, tie, deletion, fallback and abstention on fixtures"
+    }
+  ]
+}
