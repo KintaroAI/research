@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 675 experiments listed. [F00674](00674-event-confirm/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). A 12-byte record preserved 99.92% of single aligned transfers on reserved pairs. Cutting the event across blocks can erase it.
+**State (2027-01-02)** · 676 experiments listed. [F00675](00675-event-windows/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -849,7 +849,7 @@ pip install torch numpy
 | [00672-event-pointer](./00672-event-pointer/) | Verified | Four linear fits, seed 672, 2,000 updates each. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. |
 | [00673-event-fusion](./00673-event-fusion/) | Verified | Two fixed pointers from F672, three reductions. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. |
 | [00674-event-confirm](./00674-event-confirm/) | Verified | One original fit and one refit on the same training pairs. Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. |
-| [00675-event-windows](./00675-event-windows/) | Running | With the F674 writer frozen, how much do repeated views at the text and summary levels change recovery of the three exact word occurrences? |
+| [00675-event-windows](./00675-event-windows/) | Verified | Frozen F674 with seven window schedules and two parent strides. Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

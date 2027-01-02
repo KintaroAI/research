@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**In progress** · [F675](llm-fundamentals/00675-event-windows/README.md) · With the F674 writer frozen, how much do repeated views at the text and summary levels change recovery of the three exact word occurrences? See [campaign](EVENT_SUMMARIES.md), `./lab status events675` and [plan](llm-fundamentals/tasks/00663-event-windows.md). Check admission, logs and the existing output before resuming.
+**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F675](llm-fundamentals/00675-event-windows/README.md)
+Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences.
 
-**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F674](llm-fundamentals/00674-event-confirm/README.md)
-Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event.
-
-**Next** · Compare fixed cuts, sentence-aware boundaries and overlapping blocks at matched work. Verify all three source occurrences at each offset. This is a proposal. The event campaign stopped early on confirmation. Keep this summary eligible for later combinations independently of search quality. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
+**Next** · Test whether overlapping parents preserve two nearby events together. Compare disjoint groups, a matched extra group and unrestricted access. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 

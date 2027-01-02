@@ -2660,3 +2660,7 @@ matched controls and removing each kind in turn.
 ## Keep the single-event summary and verify its sources
 
 **2 January 2027** · [F674](llm-fundamentals/00674-event-confirm/README.md) Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. Stop early for one aligned transfer. Keep this event representation for later combinations. Test boundaries before increasing capacity or judging archive search.
+
+## Overlap text and summaries separately
+
+**2 January 2027** · [F675](llm-fundamentals/00675-event-windows/README.md) Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences. Preserve the F674 writer. Use overlap at text and recursive levels by default with disjoint controls. Choose step size by measured cost and coverage.

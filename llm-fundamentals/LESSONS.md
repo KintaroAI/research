@@ -1024,3 +1024,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F673](00673-event-fusion/README.md) Normalize contextual scores by the median training margin per role. A shared clause decision can prevent independent names crossing events. Check whether it also loses other valid facts.
 
 [F674](00674-event-confirm/README.md) A matching word in a different sentence can hide a broken event. Move block boundaries and verify each role against its source occurrence. Check simultaneous events separately.
+
+[F675](00675-event-windows/README.md) Split recovery into coverage, an available correct record, and the final winner. Count repeat copies of the same occurrence and test upper overlap separately.

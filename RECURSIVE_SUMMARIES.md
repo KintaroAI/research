@@ -105,6 +105,23 @@ to test whether the correct pairing matters. Report gains and losses
 by query, including cases both single kinds missed. Count the cost
 of every writer, stored vector and lookup.
 
+## Overlap at every level
+
+**Design decision, 2 January 2027.** Use overlapping blocks by default for the input and again when summarizing summaries. Keep disjoint blocks as a control. Overlap applies to whole children, so a shared child's event, topic and other summaries stay together. An example with four children per parent and a step of two looks like this.
+
+```text
+S0 S1 S2 S3          → P0
+      S2 S3 S4 S5    → P1
+            S4 S5 …  → P2
+
+P0 P1 P2 P3          → G0
+      P2 P3 P4 P5    → G1
+```
+
+Share child references. Reusing a node does not create independent evidence or a second event. Preserve original occurrence identity for scoring, and budget any metadata used by the reader. With bounded width and step greater than one at upper levels the number of nodes decreases geometrically. Visit each shared node once during construction. A search can still revisit shared descendants unless it tracks them. When withholding a span, mask every overlapping copy and parent that could reveal it.
+
+The [frozen event writer](llm-fundamentals/dev/event_memory/record.py) remains the [F674](llm-fundamentals/00674-event-confirm/README.md) reference. [F675](llm-fundamentals/00675-event-windows/README.md) verified that changing upper overlap alone preserves its maximum. Text overlap changes which events are available. Measure both effects separately before choosing a stride. The best stride can differ by level and type.
+
 ## Sharing the encoder across levels
 
 Within one kind, start with **one set of Transformer weights** for

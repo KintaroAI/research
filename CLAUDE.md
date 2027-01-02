@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and language model memory | Active · 2027-01-02 | 675 listed. F00674. A 12-byte record preserved 99.92% of single aligned transfers on reserved pairs. Cutting the event across blocks can erase it. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and language model memory | Active · 2027-01-02 | 676 listed. F00675. Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. |
 
 ### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Event summaries](EVENT_SUMMARIES.md) · [F674](llm-fundamentals/00674-event-confirm/README.md) Compare fixed cuts, sentence-aware boundaries and overlapping blocks at matched work. Verify all three source occurrences at each offset. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
+- **Text memory** · [Event summaries](EVENT_SUMMARIES.md) · [F675](llm-fundamentals/00675-event-windows/README.md) Test whether overlapping parents preserve two nearby events together. Compare disjoint groups, a matched extra group and unrestricted access. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

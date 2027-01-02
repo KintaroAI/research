@@ -2627,6 +2627,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 ### Testing who did what to whom
 
+[F675] Separate coverage, selection and repeated copies at each level. Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences.
+
 [F674] Check that each role came from the event itself when boundaries move. Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event.
 
 [F673] Calibrate complementary scores on training clauses before adding them. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event.
@@ -5256,7 +5258,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-02 the toolbox links all **1318 numbered reports**. The 773 recent records include replications,
+As of 2027-01-02 the toolbox links all **1319 numbered reports**. The 774 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5264,7 +5266,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 675 | [F22]–[F674] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 676 | [F22]–[F675] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6602,3 +6604,4 @@ Run `./research check` after editing.
 [F672]: llm-fundamentals/00672-event-pointer/README.md
 [F673]: llm-fundamentals/00673-event-fusion/README.md
 [F674]: llm-fundamentals/00674-event-confirm/README.md
+[F675]: llm-fundamentals/00675-event-windows/README.md

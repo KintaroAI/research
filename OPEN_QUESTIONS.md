@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## How can one event survive a cut between its words?
+## Can overlapping parent summaries keep two events together?
 
-**2 January 2027** · [F674](llm-fundamentals/00674-event-confirm/README.md) Both fits passed all 18 checks on 80 reserved pairs. The refitted 12-byte record preserved 81,856/81,920 aligned transfers at 64 subwords versus 75,550 with E5 alone. At shifts 2–5 all 1,105 correct answers borrowed words from unrelated text. One record also discards a second event. Compare fixed cuts, sentence-aware boundaries and overlapping blocks at matched work. Verify all three source occurrences at each offset.
+**2 January 2027** · [F675](llm-fundamentals/00675-event-windows/README.md) Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences. Test whether overlapping parents preserve two nearby events together. Compare disjoint groups, a matched extra group and unrestricted access.
 <!-- end open event summaries -->
