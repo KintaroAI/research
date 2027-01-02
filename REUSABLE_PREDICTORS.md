@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F620](llm-fundamentals/00620-e5-geometry/README.md)
-F619’s single-vector Transformer retained higher effective rank than averaging within all 500 LongMemEval histories at merge three. Its top choice agreed with averaging on 42.4% of queries over complete groups. Matching cosine rose from .108 to .913 after centering. A common shift changes competition with raw passages but cannot explain new winners among fully merged groups. [Inspect both panels](/home/user/data/research/llm-fundamentals/exp_00620/001_geometry/index.html).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F621](llm-fundamentals/00621-e5-repair/README.md)
+On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380. All three changes improved held-out SQuAD retrieval but missed 390 on conversation memory. Mixed training cut lone-window wins from 64 to 2 of 64. Every method still got 46/58 on the supported subset. Seven of ten hybrid losses against averaging dropped at least one of the baseline’s best supporting passages when choosing pairs. [Compare methods](/home/user/data/research/llm-fundamentals/exp_00621/001_repairs/index.html).
 
-**Next** · Keep the first selection identical to F618 and use F619’s frozen Transformer at the two trained merges below it. Check both winners and supporting passages. Charge both builds. Proposed in `./lab queue memory-routing`. Separately test training on incomplete groups to keep scores comparable. Width 44 and [warming the tree with cached reader keys and values](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) remain separate proposals. Keep the closed exam sealed.
+**Next** · Keep F621’s hybrid top and quartet choices. Replace only its final pair scores with normalized means. Trace the ten losses and five gains against averaging, then check all questions and held-out articles. Proposed in `./lab queue memory-routing`. Width 44 and [warming the tree with cached reader keys and values](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) remain separate proposals. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

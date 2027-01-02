@@ -2,13 +2,14 @@
   {
     "id": "memory-routing",
     "track": "integration",
-    "title": "Can hybrid selection, moment alignment or mixed-depth competition improve retrieval?",
-    "hypothesis": "The two trained merges may help once a mean selects the first branches and avoids the untrained third correction.",
-    "test": "Compare each separately to F619 A and C with identical inputs, budgets and controls. Aim for 390/470 below 133,692 comparisons and a held-out gain over A. Replay every route and check F620 geometry.",
-    "prerequisite": "Verify the F619 C checkpoint and F615 cache. Reproduce F618 and F619 C exactly. Compute top means independently from the original windows. Check every top choice, ties, incomplete groups, altered cues and full opening. Track winner agreement on complete nodes and singleton margins separately as in F620.",
-    "stop": "Stop on failed controls, nonfinite loss or time limit. Keep each change separate.",
-    "cost": "One matched study with a frozen hybrid and two independent 4,096-step fits on the 3090.",
+    "title": "Can mean scores at the final pair selection preserve the hybrid’s gains?",
+    "hypothesis": "Averaging at the top and in the final pairs may preserve strong supporting passages while a learned middle selection keeps useful groups.",
+    "test": "Keep F621’s hybrid top and quartet choices. Replace only its final pair scores with normalized means. Trace the ten losses and five gains against averaging, then check all questions and held-out articles. Require 390/470 below 133,692 comparisons and more than 7,703/8,439 on SQuAD. Compare against H and A, by support size. Verify survival of the best visited passage per source and charge both builds.",
+    "prerequisite": "Replay F621 A and H exactly. Check unchanged top and middle choices against H, all pair vectors against A, tied and partial cases, rotated cues, actual search work and full opening. Keep the closed exam sealed.",
+    "stop": "Stop on failed controls or altered earlier selections. Report newly lost successes even if the ten original misses recover. Require fresh histories before adoption.",
+    "cost": "One proposed CPU comparison from saved vectors and the frozen F619 model. No training.",
     "evidence": [
+      "F621",
       "F620",
       "F619",
       "F618",
@@ -60,6 +61,7 @@
     "stop": "Stop if sources leak, candidate pools change or the method relies on fixed positions. Require gains over matched controls and check losses on exact associations.",
     "cost": "One CPU pilot. No model training.",
     "evidence": [
+      "F621",
       "F620",
       "F619",
       "F618",

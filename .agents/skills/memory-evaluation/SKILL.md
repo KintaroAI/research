@@ -38,6 +38,9 @@ If asked only to explain existing results, use the reference directly.
   For [F620 geometry](../../../MEMORY_EVAL.md#diagnose-collapse-and-score-drift),
   match vector counts across depths and center within each history.
   Separate spread, effective dimension, common score shifts and ranking changes.
+  For [F621 mixed depths](../../../MEMORY_EVAL.md#compare-mixed-depths-and-alignment),
+  replay both controls and check singleton margins against the actual
+  search path. Distinguish winning a level from reaching the final four.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 621 experiments listed. [F00620](00620-e5-geometry/README.md) · [Run the suite](../MEMORY_EVAL.md). F619’s single-vector Transformer retained higher effective rank than averaging within all 500 LongMemEval histories at merge three. Its top choice agreed with averaging on 42.4% of queries over complete groups.
+**State (2027-01-01)** · 622 experiments listed. [F00621](00621-e5-repair/README.md) · [Run the suite](../MEMORY_EVAL.md). On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -795,7 +795,7 @@ pip install torch numpy
 | [00618-e5-octets](./00618-e5-octets/) | Verified | Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The fourth level missed the target by two. All eight losses against three levels needed several sessions. Median cached lookup took .444 ms against .246 for the original scan. |
 | [00619-e5-routing](./00619-e5-routing/) | Verified | Seed 619, 4,096 updates per learned merger. On LongMemEval, averaging found all evidence on 388/470, learned weighting on 384, a Transformer on 379 and two learned vectors on 363 against 361 for two fixed vectors. At a fixed 16-window capacity on 8,439 held-out SQuAD questions, the Transformer gained 548 over averaging at its second trained merge and lost 230 at the unseen third. On LongMemEval an unmerged window beat every merged top vector in 64/64 singleton cases for both Transformers. |
 | [00620-e5-geometry](./00620-e5-geometry/) | Verified | F619’s single-vector Transformer retained higher effective rank than averaging within all 500 LongMemEval histories at merge three. Its top choice agreed with averaging on 42.4% of queries over complete groups. Matching cosine rose from .108 to .913 after centering. A common shift changes competition with raw passages but cannot explain new winners among fully merged groups. |
-| [00621-e5-repair](./00621-e5-repair/) | In progress | Hybrid top selection, distribution alignment and mixed-depth training against F619. |
+| [00621-e5-repair](./00621-e5-repair/) | Verified | On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380. All three changes improved held-out SQuAD retrieval but missed 390 on conversation memory. Mixed training cut lone-window wins from 64 to 2 of 64. Every method still got 46/58 on the supported subset. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

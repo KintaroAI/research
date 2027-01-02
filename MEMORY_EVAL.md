@@ -421,3 +421,25 @@ counts. Report query offsets separately from winner changes. Exclude
 any partial attention group from the geometry and replay its actual
 scores separately. The 16-window diagnostics exhaustively inspect a
 level. Their costs do not describe live search. No answer model runs.
+
+### Compare mixed depths and alignment
+
+[F621](llm-fundamentals/00621-e5-repair/README.md) adds a hybrid tree,
+a moment penalty and mixed-depth training to the F619 controls. With
+the F615 vectors, F619 run and training matrices, F620 reference and
+pinned open sources installed, replay the frozen models on CPU in a
+new output directory. Leave the reference directories intact.
+
+```bash
+base="$HOME/data/research/llm-fundamentals"
+saved="$base/exp_00621/001_repairs"
+fresh="$(mktemp -d)"
+cp "$saved"/{training.json,qualification.json,L.pt,M.pt,L_curve.json,M_curve.json} "$fresh/"
+make -C llm-fundamentals/00621-e5-repair setup transfer open geometry audit page OUT="$fresh"
+```
+
+Check exact top selections for the hybrid and include both builds.
+For learned scores compare the winner among complete groups, the
+score of an unchanged passage, its survival through pruning and
+the final four records separately. A record can contain many passages.
+The two learned variants saw only the first two merges during training.

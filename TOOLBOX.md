@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F621] Check the best surviving passage in every required record, including apparent final ranking losses. On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380. All three changes improved held-out SQuAD retrieval but missed 390 on conversation memory. Mixed training cut lone-window wins from 64 to 2 of 64. Every method still got 46/58 on the supported subset. Seven of ten hybrid losses against averaging dropped at least one of the baseline’s best supporting passages when choosing pairs. The hybrid used the exact mean top selection and frozen learned scores at both lower levels. Alignment found 7,905 of 8,439 annotated article passages against 7,703 with averaging. One seed, reused open tasks.
+
 [F620] Measure centered variation at matched sample counts before inferring collapse from lower scores. F619’s single-vector Transformer retained higher effective rank than averaging within all 500 LongMemEval histories at merge three. Its top choice agreed with averaging on 42.4% of queries over complete groups. Matching cosine rose from .108 to .913 after centering. A common shift changes competition with raw passages but cannot explain new winners among fully merged groups. The two-vector model also kept distinct slots. Check both a constant fixture and a rigid change of coordinates. High rank alone establishes no retrieval advantage.
 
 [F619] Check absolute scores when raw passages compete with learned summaries. On LongMemEval, averaging found all evidence on 388/470, learned weighting on 384, a Transformer on 379 and two learned vectors on 363 against 361 for two fixed vectors. All five stayed below the comparison limit. At a fixed 16-window capacity on 8,439 held-out SQuAD questions, the Transformer gained 548 over averaging at its second trained merge and lost 230 at the unseen third. On LongMemEval an unmerged window beat every merged top vector in 64/64 singleton cases for both Transformers. Only one of the 64 reached the top 16 among the original passages on LongMemEval. The same 46 questions succeeded with means and the single-vector Transformer on that subset. Treat the bias as a warning. It alone does not explain the loss.
@@ -5148,7 +5150,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1264 numbered reports**. The 719 recent records include replications,
+As of 2027-01-01 the toolbox links all **1265 numbered reports**. The 720 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5156,7 +5158,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 621 | [F22]–[F620] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 622 | [F22]–[F621] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6440,3 +6442,4 @@ Run `./research check` after editing.
 [F618]: llm-fundamentals/00618-e5-octets/README.md
 [F619]: llm-fundamentals/00619-e5-routing/README.md
 [F620]: llm-fundamentals/00620-e5-geometry/README.md
+[F621]: llm-fundamentals/00621-e5-repair/README.md

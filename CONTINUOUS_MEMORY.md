@@ -696,13 +696,21 @@ On LongMemEval, averaging found all evidence on 388/470, learned weighting on 38
 
 **Incomplete groups** · Across 64 LongMemEval histories a leftover raw passage outranked every top summary in both Transformers. Only one reached the top 16 on the original vectors. Training always compared full groups within a level. It could change the common score offset without affecting the loss. A and C still had the same 46 successes here. Check absolute scores as well as ranking at each merge.
 
-**Proposal** · Test F618’s exact first selection with F619’s frozen single-vector Transformer at the two trained merges below it. Verify top selections, charge both builds and compare against both original methods. Build the top summaries directly along the mean path from the originals. Test variable archive sizes in a separate comparison. The original top scan still grows linearly.
+**Follow-up** · [F621](llm-fundamentals/00621-e5-repair/README.md) tested the exact mean first selection with frozen learned summaries below. Variable archive lengths during training remain open.
 
 ## [F620](llm-fundamentals/00620-e5-geometry/README.md) · What changed in the vectors?
 
 F619’s single-vector Transformer retained higher effective rank than averaging within all 500 LongMemEval histories at merge three. Its top choice agreed with averaging on 42.4% of queries over complete groups. Matching cosine rose from .108 to .913 after centering. A common shift changes competition with raw passages but cannot explain new winners among fully merged groups. Both learned Transformers retained substantial variation and both showed drift. Compare geometry at fixed sample counts and use the actual incomplete groups to check raw versus learned scores. [Inspect both panels](/home/user/data/research/llm-fundamentals/exp_00620/001_geometry/index.html).
 
-**Proposal** · Keep the first selection identical to F618 and use F619’s frozen Transformer at the two trained merges below it. Check both winners and supporting passages. Charge both builds. Test score compatibility on mixed group sizes separately. An offset shared by every complete node in a query leaves their ordering unchanged. Calibrating that offset cannot by itself recover the lost ordering on full archives.
+**Follow-up** · [F621](llm-fundamentals/00621-e5-repair/README.md) compared the hybrid, moment alignment and competition between depths. An offset shared by every complete node in a query leaves their ordering unchanged.
+
+## [F621](llm-fundamentals/00621-e5-repair/README.md) · When does better scoring help retrieval?
+
+On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380. All three changes improved held-out SQuAD retrieval but missed 390 on conversation memory. Mixed training cut lone-window wins from 64 to 2 of 64. Every method still got 46/58 on the supported subset. [Compare methods](/home/user/data/research/llm-fundamentals/exp_00621/001_repairs/index.html).
+
+Averaging over original leaves selected the hybrid’s top branches. The two lower decisions used F619’s frozen Transformer. Alignment gained 202 and the hybrid gained 185 of 8,439 held-out SQuAD questions over averaging. In conversations, retrieving a weaker passage can preserve a session but reduce its final rank. Seven of ten hybrid losses against averaging dropped at least one of the baseline’s best supporting passages when choosing pairs. The ranking and score diagnostics each capture only part of the end result.
+
+**Proposal** · Keep F621’s hybrid top and quartet choices. Replace only its final pair scores with normalized means. Trace the ten losses and five gains against averaging, then check all questions and held-out articles. Use the same work limit, charge both builds and compare complete multi-session retrieval. The original top scan still grows linearly.
 
 ## Warming up the tree during reasoning
 
