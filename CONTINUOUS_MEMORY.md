@@ -31,32 +31,42 @@ came to mind.
    concentrate suggests an experiment in temporarily reducing the weight
    of visual input. Incoming events can still be recorded. This is an
    analogy for a control we could test.
-4. **Write selectively.** Store new observations and useful results
-   of reasoning. Strip the recalled tokens before writing a new record
-   or summarizing it. An inference can reference its source IDs and
-   remain marked as tentative. Recalling a source ten times adds no
-   new evidence for it. A genuinely repeated external observation is
-   still a new event, even if the words match.
+4. **Decide what to write back.** Store new observations and useful
+   results of reasoning. Whether to store the recall itself is open.
+   One option strips all recalled tokens. Another keeps a few high-level
+   tokens describing what came to mind, when and why, with a pointer
+   to the original. That could help the next lookup recover an association
+   the original event lacked. A third option keeps the whole recall as a
+   comparison. In each case keep inferences tentative and distinguish
+   remembering something again from observing it again.
 
 For example, a reader hears a place name while cooking. It brings back
 a scene from a book. The question “Who else was there?” brings back an
 earlier meeting. The reader realizes two characters may have met before
 the opening chapter. Save that hypothesis with links to the two scenes.
-Leave both scenes at their original dates. A later chapter could disprove
-the hypothesis.
+Even without a new conclusion, the association between the spoken place
+name and the earlier meeting might be worth a few tokens. Leave both
+scenes at their original dates. A later chapter could disprove the
+hypothesis.
 
 **First test for later.** Interleave two activities and interrupt one
 midway. At equal search and context budgets, compare recall prompted
 only by an explicit question, ongoing recall from external cues, and
 ongoing recall that reasoning can steer. Check the next prediction,
 time to recover the relevant facts, and response to a later correction.
-Replay the same recall repeatedly without any new observation or
-conclusion. The number of stored facts and independent sources should
-stay fixed. Check paraphrases too, since stripping copied tokens alone
-cannot stop a model from restating a memory as a new observation.
 
-The current notebook keeps drafts outside the journal. This proposed
-write rule would let selected conclusions persist separately from
+**Separate test of what to keep.** Hold the retrieval rule fixed.
+Compare no recall tokens, a few high-level tokens and the full recalled
+content under the same storage budget. After an interruption, give a cue
+that appeared only at recall time. Can the model find the original event
+again? Measure recovery, bytes added and how often one repeated memory
+crowds out other useful records. Recall the same source ten times, then
+contradict it with a new observation. The recall history may grow, but
+there is still only one original source. Check whether the model accepts
+the correction even when past recalls paraphrase the original.
+
+The current notebook keeps drafts outside the journal. These proposals
+would let selected conclusions persist separately from
 observations. [Warming up the tree](#warming-up-the-tree-during-reasoning)
 could reduce the cost of returning to a branch.
 

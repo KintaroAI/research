@@ -19,7 +19,7 @@ A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
-**Design to revisit** · [Continuous recall in one stream](CONTINUOUS_MEMORY.md#continuous-recall-in-one-stream). Let reasoning steer ongoing recall alongside sensory input. Save new observations and conclusions with their sources. Exclude replayed tokens from new memory records.
+**Design to revisit** · [Continuous recall in one stream](CONTINUOUS_MEMORY.md#continuous-recall-in-one-stream). Let reasoning steer ongoing recall alongside sensory input. Whether to keep the recall itself is open. Compare no recall tokens, a few high-level tokens and a full copy. Keep source identity separate from recall history.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 
