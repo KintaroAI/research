@@ -7,6 +7,90 @@ continuous vectors and pointers to the two children. Repeat the same
 merge on those vectors. Can the system recognize an event across
 different descriptions and still find a single occurrence deep in a tree?
 
+## One passage, several kinds of summary
+
+**Proposed classification.** Give each kind a question it should
+answer and a change it should notice. For example, take the passage
+“Ben lent Sue a red pen. Sue signed a card and returned the pen to Ben.”
+
+| Kind | Question for this passage | Test of usefulness |
+|---|---|---|
+| Event and roles | Who lent the pen to whom? | Prefer “Sue borrowed from Ben” to “Ben borrowed from Sue” across different wordings. |
+| Topic | What is this about? | Group stories about borrowing and returning things even when the people and objects change. |
+| Wording | Did the writer say “lent” or “gave”? | Recover exact words, names and numbers from the saved vectors alone. |
+| State change | Who held the pen after each action? | Answer Sue after the loan and Ben after the return. Delete the return and the final answer must change. |
+| Association | Which other passage tends to occur with this one? | Find a recurring companion across interruptions. Shuffle the pairings while preserving topics and frequencies. |
+| Containment | Which chapter includes the red pen? | Keep the correct branch open when one rare mention competes with many unrelated events. |
+| Prediction | Just after the loan, which event is likely next? | Rank plausible future summaries using only the prefix. Compare with the same history shuffled and with the last event alone. |
+
+The same reversal of lender and borrower can be harmless for topic
+and fatal for event identity. A passage can belong in the same search
+results as another without describing the same event. Measure one
+kind at a time, starting with **event and roles**. The other rows
+are candidates for later work.
+
+Keep three choices independent.
+
+* **Purpose** determines the test in the table.
+* **Mechanism** determines how we generate and train the vectors.
+  For example, compare ordered pooling with learned request positions,
+  or contrastive training with a masked prediction objective. Change
+  one choice per comparison.
+* **Capacity** determines how many vectors and bytes a kind gets.
+  Two vectors can jointly describe one event. Their positions alone
+  do not assign one to the topic and the other to the roles.
+
+Once two kinds work independently, try writing both for the same
+passage under one source ID. At the next level, merge event summaries
+with event summaries and topic summaries with topic summaries. Keep
+one tree of source spans and child pointers. Each kind can use a
+different writer. Compare that design with one shared writer and
+separate outputs, and with one larger summary at the same total
+storage and search cost. Check whether dropping each kind selectively
+hurts the intended task. Record which original supports a recall.
+
+## Sharing the encoder across levels
+
+Within one kind, start with **one set of Transformer weights** for
+both raw text and summaries. The inputs enter differently. In the
+[F263 writer](llm-fundamentals/00263-subword-recursion/README.md),
+[leaves](llm-fundamentals/dev/subword_codec.py) look up subword
+embeddings. [Parents](llm-fundamentals/dev/subword_tree.py) already
+have continuous vectors. They scale the ordered child vectors and
+include a level embedding. Both call the same Transformer. The
+[E5 experiments](llm-fundamentals/00619-e5-routing/README.md) used
+a separate frozen passage encoder and a learned merger or averaging.
+
+Sharing lets us test whether the same computation works at different
+scales. It does not force agreement. Compare a direct and a recursive
+encoding of **the same ordered span**, for example `E(A B C D)` and
+`E(E(A B), E(C D))`. This requires a direct input path covering the
+full span. F263 fixes the leaf length at eight subwords. Until that
+path is available, test semantic ranking separately at each depth.
+Only consider a separate merger if a controlled comparison shows
+that sharing harms transfer. Keep the original leaf controls.
+
+## Merging, predicting and searching
+
+Use a subscript for time and a span for a parent. Let each S denote
+the whole summary of one passage, which can contain multiple vectors.
+
+```text
+Observed children       S₁, S₂, S₃         → encoder   → S[1..3]
+Hidden middle passage   S₁, [gap], S₃     → predictor → estimate of S₂
+Next passage            S₁, S₂, S₃         → predictor → estimate of S₄
+Longer forecast         S₁, horizon = 3    → predictor → estimate of S₄
+Later search            cue, S[1..3]       → score     → open or skip
+```
+
+The parent describes what we observed. A JEPA-style predictor tries
+to match the representation of something withheld. The target could
+be a missing neighbor, as in [F327](llm-fundamentals/00327-subword-sibling/README.md),
+or a later passage. For a forecast, the true target becomes available
+only when the stream reaches it. Exclude any ancestor that already
+contains the target from the predictor inputs. Keep predictions
+separate from observed records.
+
 ## What should count as similar?
 
 Here is a real failure from [F260](llm-fundamentals/00260-subword-events/README.md).
@@ -88,7 +172,7 @@ At FP16 a pair takes 1,024 bytes and a cached key another 256 bytes.
 This reduces positions for a reader. Raw text or token IDs may take
 far fewer bytes. Report both, along with pointers and model size.
 
-## First comparisons, in order
+## First comparison and possible follow-ups
 
 1. **Teach equivalence.** Keep the same reconstruction objective. Train
    a key to choose the matching account over distractors using cosine
@@ -97,14 +181,14 @@ far fewer bytes. Report both, along with pointers and model size.
    alternatives, token budget and updates matched. Include the reversed
    event in both conditions. The latter condition uses extra supervision.
    Report it separately from learning on raw text.
-2. **Teach recursion.** At each depth embed an event in a longer passage.
+2. **Test the same event at greater depth.** Embed it in a longer passage.
    Change its wording in the positive, reverse it in the negative and
    keep all surrounding sentences identical across candidates. Vary the
    event's position. Compare training only at leaves with distributing
    the same number of comparisons across leaves and parents. Then test
    agreement across different legal cuts of the same ordered text.
    Keep time order fixed. A new cut must preserve every source token.
-3. **Teach search for a detail.** Ask about one randomly selected
+3. **Later, test containment on its own.** Ask about one randomly selected
    descendant using an independently worded cue. At each branch rank
    the child containing that event above a sibling with a confusable
    event. Sample rare and common details separately. Compare against
