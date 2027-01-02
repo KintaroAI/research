@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F624] Bound each open level and carry only one new parent. Charge pending roots and children together. At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. Old handles worked even as later queries lost access. Disjoint article swaps exposed only two hits of 192. An adjacent shift preserved 149 articles and hit 69 times.
+
 [F623] Count earlier misses recovered into the candidate set separately from complete returns. Of 46 pair misses, widening restored all sessions for 27, but only eight reached the final four. Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero.
 
 [F622] To isolate one selection, keep the summaries used to build higher levels separate from the scores used to open their children. Check exact selected windows before the changed decision. Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. Mean pair scores recovered six of seven targeted misses but kept only two of the hybrid’s five gains. Both conversation intervals include zero. On held-out SQuAD, middle-only scoring got 7,821/8,439 against 7,703 for averaging and 7,888 for the hybrid. Keep the two prior agreement groups in the audit. One gain and one loss there canceled.
@@ -5154,7 +5156,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1267 numbered reports**. The 722 recent records include replications,
+As of 2027-01-01 the toolbox links all **1268 numbered reports**. The 723 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5162,7 +5164,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 624 | [F22]–[F623] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 625 | [F22]–[F624] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6449,3 +6451,4 @@ Run `./research check` after editing.
 [F621]: llm-fundamentals/00621-e5-repair/README.md
 [F622]: llm-fundamentals/00622-e5-middle/README.md
 [F623]: llm-fundamentals/00623-e5-budget/README.md
+[F624]: llm-fundamentals/00624-e5-growth/README.md

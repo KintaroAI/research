@@ -2446,3 +2446,7 @@ retrieval failures from limits of the reader.
 ## Advance wider last-stage search to confirmation
 
 **1 January 2027** · [F623](llm-fundamentals/00623-e5-budget/README.md) Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. The wider search met the numeric target. Retain A as the reference until the new result holds on fresh histories. The linear top scan still blocks use in a growing archive.
+
+## Keep immutable branches as an efficiency control and change how they are searched
+
+**1 January 2027** · [F624](llm-fundamentals/00624-e5-growth/README.md) At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. At most 381/580 old hits were available across the two current paths. Compare pooled paths with a wider single path at equal work. Rotate target placement before recommending a layout. Keep the blocked adjacent-cue control as a warning about article identity.

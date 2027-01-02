@@ -726,6 +726,12 @@ Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reac
 
 Late restored all sources to the candidate pool for 27 of 46 previous pair misses. Eight reached the final four. Seven formerly correct cases were displaced at ranking. Both new widths retain a linear top scan. Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search.
 
+## [F624](llm-fundamentals/00624-e5-growth/README.md) · Logarithmic lookup with older and newer targets
+
+At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. Each doubling added 94 comparisons. Old versions replayed exactly. [Explore the growth curves](/home/user/data/research/llm-fundamentals/exp_00624/002_disjoint/index.html).
+
+An adjacent rotation left 149/192 assignments in the same article and hit 69 times. The corrected disjoint rotation hit twice. The 199 old flat hits lost on both paths need a different search. Near lost 244 at heights eight and nine, where each cut covers 256 or 512 originals. Test a single wider path against two paths at equal cost.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

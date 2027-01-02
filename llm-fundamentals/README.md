@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 624 experiments listed. [F00623](00623-e5-budget/README.md) · [Run the suite](../MEMORY_EVAL.md). Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons.
+**State (2027-01-01)** · 625 experiments listed. [F00624](00624-e5-growth/README.md) · [Run the suite](../MEMORY_EVAL.md). At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -798,7 +798,7 @@ pip install torch numpy
 | [00621-e5-repair](./00621-e5-repair/) | Verified | On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380. All three changes improved held-out SQuAD retrieval but missed 390 on conversation memory. Mixed training cut lone-window wins from 64 to 2 of 64. Every method still got 46/58 on the supported subset. |
 | [00622-e5-middle](./00622-e5-middle/) | Verified | Frozen seed 619, no updates. Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. Mean pair scores recovered six of seven targeted misses but kept only two of the hybrid’s five gains. Both conversation intervals include zero. |
 | [00623-e5-budget](./00623-e5-budget/) | Verified | Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. |
-| [00624-e5-growth](./00624-e5-growth/) | Running | Can a bounded online tree keep 90% of full-scan hits as the archive grows? |
+| [00624-e5-growth](./00624-e5-growth/) | Verified | At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

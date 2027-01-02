@@ -1,14 +1,32 @@
 [
   {
+    "id": "memory-latent",
+    "track": "main",
+    "title": "Can training summaries on a missing paragraph protect unfamiliar merges?",
+    "hypothesis": "Recovering an absent representation can improve summary quality at the first unseen depth beyond alignment or retrieval alone.",
+    "test": "Test predicting masked paragraph embeddings against reconstruction and displaced targets. Measure unseen depth separately from final retrieval. Match the F619 retrieval stream. Hold out whole articles and test retrieval on the open conversation histories at the original width.",
+    "prerequisite": "Verify frozen F619 and F621 controls, paragraph identities and splits. Keep missing targets out of both selection and input. Check same-article negative pairs, gradients, collapse sensitivity and actual work. Keep the closed exam sealed.",
+    "stop": "Stop on hidden access, input drift or failed controls. Require positive paired lower bounds over averaging, retrieval, reconstruction and same-article displacement at merge three.",
+    "cost": "Three small single-seed fits on one RTX 3090 plus CPU replay.",
+    "evidence": [
+      "F624",
+      "F623",
+      "F621",
+      "F620",
+      "F619"
+    ]
+  },
+  {
     "id": "memory-growth",
     "track": "main",
-    "title": "Can immutable summaries support logarithmic insertion and search?",
-    "hypothesis": "Pair an old root with a similar root in a bounded buffer to preserve more exact successes than chronological merges at equal search work.",
-    "test": "Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search. Keep original evidence available. Measure retained flat successes, displaced cases, work at each depth, peak and average update costs and storage.",
-    "prerequisite": "Verify the frozen SQuAD and E5 caches. Require real target coverage, gold and damaged readouts, unchanged closed nodes, exact full opening, causal prefix and independent work checks. Keep the closed exam sealed.",
-    "stop": "Stop for changed roots, unrestricted prefix ranking, uncharged archive scans or broken controls. Require at least 100 distinct successful reference targets for an endpoint retention claim.",
-    "cost": "One CPU experiment on cached E5 vectors. No training.",
+    "title": "Do two paths earn their cost at multiple target ages?",
+    "hypothesis": "Disjoint misses could justify adding a time path if a single wider tree cannot recover them.",
+    "test": "Compare paired paths with wider single paths at 2,020 equal dot products at the endpoint. Keep four final addresses. Report age, coverage, storage and duplicate work. Recheck target placements.",
+    "prerequisite": "Replay F624 after disjoint controls. Verify query comparisons per arm including duplicate leaves. Pin prefix and age, check exact evidence, damage and tie handling.",
+    "stop": "Stop for unequal work, changed inputs, or weak controls. Account separately for the 199 missing in both original paths.",
+    "cost": "CPU replays over saved F624 branches and matched controls.",
     "evidence": [
+      "F624",
       "F623",
       "F619",
       "F615",

@@ -478,3 +478,16 @@ Compare work on all requests, including unsupported ones. In
 window and its global maximum. Use `overlap.json` to compare the
 specific flat successes retained by each tree. Check the counts per
 dataset before claiming matched work. Small trees can spend less.
+
+### Test logarithmic insertion and lookup
+
+[F624](llm-fundamentals/00624-e5-growth/README.md) creates one stream
+of 131,072 distinct windows from F615 and F619. Use
+`make -C llm-fundamentals/00624-e5-growth all OUT="$(mktemp -d)"`
+on a local disk with at least 3 GB free. Copy verified artifacts into
+the data folder. Check the group of the negative control. A one-step
+target swap preserved article identity 149 times in 192. Require zero
+article matches for the unrelated control. Verify hashes, prior handles,
+charges for every waiting root and original window, and the exact
+successes kept at each scale. Report the old and newer panels separately.
+Do not treat these constructed window panels as public benchmark scores.

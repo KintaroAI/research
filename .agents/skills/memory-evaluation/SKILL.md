@@ -47,6 +47,9 @@ If asked only to explain existing results, use the reference directly.
   For [F623](../../../MEMORY_EVAL.md#spend-the-same-search-budget-at-different-depths)
   check actual reads and recovery within the final four separately from
   recovered candidates. Compare specific flat successes at both window sizes.
+  For [F624](../../../MEMORY_EVAL.md#test-logarithmic-insertion-and-lookup)
+  require disjoint article controls. Test older root handles and current
+  search separately. Count pending roots, comparisons per merge and bytes.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

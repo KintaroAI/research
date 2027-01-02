@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F623](llm-fundamentals/00623-e5-budget/README.md)
-Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. It retained 374 of the long scan’s 392 successes. [Inspect the requests](/home/user/data/research/llm-fundamentals/exp_00623/001_budget/index.html).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F624](llm-fundamentals/00624-e5-growth/README.md)
+At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. Each doubling added 94 comparisons. Old versions replayed exactly. [Explore the growth curves](/home/user/data/research/llm-fundamentals/exp_00624/002_disjoint/index.html).
 
-**Running** · [F624](llm-fundamentals/00624-e5-growth/README.md), lab scale624 stopped before evaluation after 149/192 control swaps stayed in the original article. Requalify the revised article-disjoint instrument in scale624b. Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-growth`. Keep the closed exam sealed.
+**Next** · Test predicting masked paragraph embeddings against reconstruction and displaced targets. Measure unseen depth separately from final retrieval. See [the six-hour plan](MEMORY_SIX_HOURS.md) and `./lab queue memory-latent`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can sealed summaries keep the right passage reachable as memory grows?
+## Can training summaries on a missing paragraph protect unfamiliar merges?
 
-**1 January 2027** · [F623](llm-fundamentals/00623-e5-budget/README.md) Opening 16 pairs reached 392/470 on LongMemEval. Opening 40 groups of eight reached 388 at the same 127,168 comparisons. The wider last selection gained 11 and lost seven against 388 for the narrower tree. Its paired interval includes zero. Test a growing tree with immutable branches at 1,024 through 131,072 windows. Compare bounded similarity pairing against chronological pairing and exact search. Separate search cost, update cost and final selection accuracy. Recheck the wider last cut on fresh histories before adopting.
+**1 January 2027** · [F624](llm-fundamentals/00624-e5-growth/README.md) At 131,072 windows both online trees used 1,010 comparisons. Time retained 267/580 exact old hits and Near retained 199. Both missed 90% retention. The first block favored Time. On newer targets Near retained 28/146 and Time seven. Test predicting masked paragraph embeddings against reconstruction and displaced targets. Measure unseen depth separately from final retrieval. The similarity tree lost 244 of its 381 previous hits at heights eight and nine. A result at merge three will need further testing at those depths.
 
 ## Can one objective serve both single passages and sets of sessions?
 
