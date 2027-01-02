@@ -16,3 +16,10 @@ PY=../dev/venv/bin/python -Bu
 all: check fit audit
 check fit audit:
 	$(PY) -m event_memory.confirm $@ "$(ROOTS)" "$(INPUT)" "$(E5)" "$(POINTER)" "$(FUSION)" "$(OUT)" "$(SPEC)"
+	$(if $(filter audit,$@),$(PY) -m event_memory.provenance "$(OUT)")
+PAGE ?= $(BASE)/2027-01-02-events/index.html
+.PHONY: gallery
+gallery:
+	mkdir -p "$(dir $(PAGE))"
+	$(PY) -m event_memory.gallery "$(BASE)" --config gallery.json --vocab "$(BASE)/exp_00257/001_corpus/pieces.json" --output "$(PAGE)" --boundaries
+	$(PY) -m event_memory.boundary_page "$(OUT)" "$(BASE)/exp_00257/001_corpus/pieces.json" "$(dir $(PAGE))boundaries.html"

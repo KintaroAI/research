@@ -154,13 +154,14 @@ def panel(root, setup, pieces):
     return out
 
 
-def render(root, output, config=None, vocab=None):
+def render(root, output, config=None, vocab=None, boundaries=False):
     setups = read(config) if config else DEFAULT
     pieces = [bytes.fromhex(p) for p in read(vocab or root / 'in/exp_00257/001_corpus/pieces.json')]
     check(setups and len(pieces) == 10000, 'Expected panels and the F257 vocabulary')
     data = dict(names=NAMES, objects=OBJECTS, sets=[panel(root, s, pieces) for s in setups])
     encoded = json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(',', ':')).replace('<', r'\u003c')
-    output.write_text(PAGE.replace('__DATA__', encoded), encoding='utf-8')
+    links = '<a href="boundaries.html">Try the cut and two-event tests →</a>' if boundaries else ''
+    output.write_text(PAGE.replace('__DATA__', encoded).replace('__MORE__', links), encoding='utf-8')
     print(output, output.stat().st_size, 'bytes')
 
 
@@ -267,7 +268,7 @@ details p{margin:8px 0;max-width:90ch}
 </style>
 <main>
 <header>
-<div class="flex between"><span class="kicker">Associative memory &nbsp; / &nbsp; Event summaries</span><a href="#example">Jump to examples ↓</a></div>
+<div class="flex between"><span class="kicker">Associative memory &nbsp; / &nbsp; Event summaries</span>__MORE__<a href="#example">Jump to examples ↓</a></div>
 <h1>Who gave what to whom?</h1>
 <p>One person gives an object to another. We supply the correct passage every time. Can a reader recover both names, the object and the direction of the transfer from a summary?</p>
 </header>
@@ -317,7 +318,7 @@ details p{margin:8px 0;max-width:90ch}
 <summary>How to read these results</summary>
 <p>The test uses scripted sentences with 32 familiar names and eight objects. The pairs of people are new. A reader can recognize each word and still put the people in the wrong roles. We score the order, even if the same two names appear.</p>
 <p>The first two wording pairs were practiced. The last two were held back. The unpracticed locations are sentence 2 of 4 and sentences 3 and 6 of 8. The grammar rule knows all sentence patterns by design.</p>
-<p>The location and wording filters describe training for the original direct reader. Each percentage pools the selected test cases. The four versions share names, object and surroundings. They differ in direction and which name appears first. They are related cases. The figures describe this test set only.</p>
+<p>The location and wording filters refer to the supervised event training. A pretrained word model may already have encountered these constructions. Each percentage pools the selected test cases. The four versions share names, object and surroundings. They differ in direction and which name appears first. They are related cases. The figures describe this test set only.</p>
 <p>For each length, location and wording pair, the examples use two groups of four chosen with a fixed seed before looking at the predictions. The tables above count every test case. The sentence highlight is for the viewer. The original direct reader receives no location hint.</p>
 </details>
 </main>
@@ -493,5 +494,6 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path)
     parser.add_argument('--config', type=Path)
     parser.add_argument('--vocab', type=Path)
+    parser.add_argument('--boundaries', action='store_true')
     args = parser.parse_args()
-    render(args.root, args.output or args.root / 'index.html', args.config, args.vocab)
+    render(args.root, args.output or args.root / 'index.html', args.config, args.vocab, args.boundaries)
