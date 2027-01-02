@@ -1,0 +1,205 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00644-e5-mixed.md",
+  "plan_sha256": "716612451d63c36a590b44bdc83b110ba59df562e0607b4f9d16d9e834c8bb7a",
+  "claim": "Can the aligned readout preserve a familiar name from each update in the same transfer across both verb families?",
+  "setup": "Frozen 81-token inputs at supplied addresses. Compare joint ownership panels against the previous readout and damaged features. No fitting or open-vocabulary search.",
+  "input": [
+    {
+      "metric": "bank",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Fresh mixed pairs, familiar token union, distinct E5 vectors and invariant token choices after shuffling rows"
+    },
+    {
+      "metric": "bank",
+      "group": "disjoint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Fresh mixed pairs, familiar token union, distinct E5 vectors and invariant token choices after shuffling rows"
+    },
+    {
+      "metric": "bank",
+      "group": "vocabulary",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "Fresh mixed pairs, familiar token union, distinct E5 vectors and invariant token choices after shuffling rows"
+    },
+    {
+      "metric": "bank",
+      "group": "permuted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Fresh mixed pairs, familiar token union, distinct E5 vectors and invariant token choices after shuffling rows"
+    },
+    {
+      "metric": "bank",
+      "group": "distinct",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Fresh mixed pairs, familiar token union, distinct E5 vectors and invariant token choices after shuffling rows"
+    },
+    {
+      "metric": "previous",
+      "group": "previous",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Reproduce the archived names cell and the two exact ordered-actor counts"
+    },
+    {
+      "metric": "previous",
+      "group": "prior",
+      "op": "==",
+      "limit": 1,
+      "min_count": 215,
+      "reason": "Reproduce the archived names cell and the two exact ordered-actor counts"
+    },
+    {
+      "metric": "previous",
+      "group": "aligned",
+      "op": "==",
+      "limit": 1,
+      "min_count": 355,
+      "reason": "Reproduce the archived names cell and the two exact ordered-actor counts"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "Prior",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Identical unrestricted top two versus both archives including fixed and unrelated records"
+    },
+    {
+      "metric": "replay",
+      "group": "Aligned",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Identical unrestricted top two versus both archives including fixed and unrelated records"
+    },
+    {
+      "metric": "replay",
+      "group": "Fixed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2048,
+      "reason": "Identical unrestricted top two versus both archives including fixed and unrelated records"
+    },
+    {
+      "metric": "replay",
+      "group": "Unrelated",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2048,
+      "reason": "Identical unrestricted top two versus both archives including fixed and unrelated records"
+    },
+    {
+      "metric": "shortcut",
+      "group": "Empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Empty solves no panel and at most half the requests per family. Reversed text reproduces the opposite logits."
+    },
+    {
+      "metric": "shortcut",
+      "group": "ReverseText",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Empty solves no panel and at most half the requests per family. Reversed text reproduces the opposite logits."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "reader",
+      "group": "logits",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Direct and embedded text logits equal on 32 positions with one-token answers and unchanged model"
+    },
+    {
+      "metric": "reader",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Direct and embedded text logits equal on 32 positions with one-token answers and unchanged model"
+    },
+    {
+      "metric": "reader",
+      "group": "positions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Direct and embedded text logits equal on 32 positions with one-token answers and unchanged model"
+    },
+    {
+      "metric": "reader",
+      "group": "frozen",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Direct and embedded text logits equal on 32 positions with one-token answers and unchanged model"
+    },
+    {
+      "metric": "positive",
+      "group": "original",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Each family clears 85% text answers, 75% per role, verb direction and cast, 70% reversal pairs and half of panels. At least 256 joint text panels."
+    },
+    {
+      "metric": "positive",
+      "group": "incoming",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Each family clears 85% text answers, 75% per role, verb direction and cast, 70% reversal pairs and half of panels. At least 256 joint text panels."
+    },
+    {
+      "metric": "positive",
+      "group": "joint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Each family clears 85% text answers, 75% per role, verb direction and cast, 70% reversal pairs and half of panels. At least 256 joint text panels."
+    },
+    {
+      "metric": "fixtures",
+      "group": "addresses",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Known addresses, failed shortcuts, exact ties and disjoint panel outcomes"
+    },
+    {
+      "metric": "fixtures",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Known addresses, failed shortcuts, exact ties and disjoint panel outcomes"
+    },
+    {
+      "metric": "fixtures",
+      "group": "joint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Known addresses, failed shortcuts, exact ties and disjoint panel outcomes"
+    }
+  ]
+}
