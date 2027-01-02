@@ -812,6 +812,7 @@ pip install torch numpy
 | [00635-e5-rolecodes](./00635-e5-rolecodes/) | Verified | Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. |
 | [00636-e5-drift](./00636-e5-drift/) | Verified | The reader learned 101 of 128 new ownership panels. It kept only 59 of 118 old successes at 16 updates and none at 64. After 4,096 updates it answered 992 of 1,024 new questions and just 14 old ones. The records and both large models stayed fixed. |
 | [00637-e5-moments](./00637-e5-moments/) | Verified | A 528,392-byte second moment of hidden activations kept 112 of 118 Old panels, versus zero with no protection. Full learned 46 New panels and Diagonal 20. Neither reached 60 on New. Even without protection the fixed features gave just 41. The Old advantage over Diagonal did not exclude zero. |
+| [00638-e5-lexical](./00638-e5-lexical/) | Running | Can a shared training vocabulary recover F636 acquisition and retention from the frozen F637 projections? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

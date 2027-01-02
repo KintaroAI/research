@@ -1,0 +1,117 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00626-e5-lexical.md",
+  "plan_sha256": "225bf1bfa3867f214c3d726a5feee59a952b9669b8fbacc4d8bf64ec3365de12",
+  "claim": "Can a shared training vocabulary recover F636 acquisition and retention from the frozen F637 projections?",
+  "setup": "No new training. Freeze the writer, three protected projection variants, both event archives and language model.",
+  "input": [
+    {
+      "metric": "sources",
+      "group": "casts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F636 and F637 references and fitted map hashes are intact"
+    },
+    {
+      "metric": "sources",
+      "group": "models",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "F636 and F637 references and fitted map hashes are intact"
+    },
+    {
+      "metric": "vocab",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Union of training IDs and embedding tables, same for both casts and held-out pair identities"
+    },
+    {
+      "metric": "vocab",
+      "group": "positions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Union of training IDs and embedding tables, same for both casts and held-out pair identities"
+    }
+  ],
+  "control": [
+    {
+      "metric": "pilot",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Prior text, reversal and empty tests and original pair splits"
+    },
+    {
+      "metric": "pilot",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Prior text, reversal and empty tests and original pair splits"
+    },
+    {
+      "metric": "mapping",
+      "group": "roundtrip",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Training vocabulary identity and damaged rotation, synthetic angular tie"
+    },
+    {
+      "metric": "mapping",
+      "group": "rotation",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Training vocabulary identity and damaged rotation, synthetic angular tie"
+    },
+    {
+      "metric": "mapping",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Training vocabulary identity and damaged rotation, synthetic angular tie"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "reference",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Same decisions and leading scores at F637 continuous Full"
+    },
+    {
+      "metric": "reference",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Same decisions and leading scores at F637 continuous Full"
+    },
+    {
+      "metric": "archive",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2304,
+      "reason": "Every lexical slot agrees with the archived diagnostic for each tested format and map"
+    },
+    {
+      "metric": "archive",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2304,
+      "reason": "Every lexical slot agrees with the archived diagnostic for each tested format and map"
+    }
+  ]
+}
