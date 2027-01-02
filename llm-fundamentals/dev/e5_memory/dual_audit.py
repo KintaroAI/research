@@ -163,6 +163,24 @@ def compare(panel, full):
     return result
 
 
+def check_placement(cases, summary, panel, shuffle):
+    early = set(shuffle[:N//2])
+    for name, orders in cases.items():
+        base = orders["original"]["Flat"]
+        first = {i for i in base if panel[i]["support"][0] in early}
+        for arm in ROUTES:
+            result = summary["stability"][name][arm]
+            wins = {k:v[arm] & base for k,v in orders.items()}
+            check(result["every"] == len(set.intersection(*wins.values())) and
+                  result["ever"] == len(set.union(*wins.values())), (name, arm, "intersection"))
+            earlier = (wins["shuffle"] & first) | (wins["half"] - first)
+            later = (wins["half"] & first) | (wins["shuffle"] - first)
+            for k in ("last","shuffle","half","early_to_late"):
+                x,y = (earlier,later) if k=="early_to_late" else (wins["original"],wins[k])
+                check(result[k]==dict(both=len(x&y), lost=len(x-y), gained=len(y-x),
+                                      neither=len(base-x-y)), (name,arm,k,"paired outcomes"))
+
+
 def run(prior, out):
     check(all(digest(prior/f) == h for f, h in PINNED.items()), "F624 inputs")
     x, cues, reference = inputs(prior)
@@ -179,6 +197,7 @@ def run(prior, out):
     check(replay.keys() == summary["orders"].keys() == schedules.keys(), "placement coverage")
     mapping = load(out/"qualification.json")["placement"]["sha256"]
     orders, pairs = {}, {}
+    cases = {k:{} for k in ("old", "first", "newer")}
     for name, order in schedules.items():
         folder, proof = out/name, replay[name]
         pos = np.argsort(order)
@@ -207,6 +226,13 @@ def run(prior, out):
                     if label in ("first", "newer") and n != N:
                         continue
                     current[label], full = group(panel, indices, rows, reference, n, prefix[label])
+                    if n == N and label in cases:
+                        cases[label][name] = full
+                        for arm in ROUTES:
+                            use = TREES if arm=="Dual" else (arm.removeprefix("Wide"),)
+                            waiting = set().union(*(order[versions[str(n)]["roots"][a][0]] for a in use))
+                            direct = sum(panel[i]["support"][0] in waiting for i in full["Flat"])
+                            check(prefix[label][arm]["direct"]==direct, (name,label,arm,"direct access"))
                     if n == N and label == "old":
                         pairs[name] = compare(panel, full)
                         for a, pair in pairs[name].items():
@@ -217,6 +243,7 @@ def run(prior, out):
                                   and np.allclose(np.array(delta["ci95"])*100, pair["ci95_pp"],
                                                   atol=1e-12, rtol=0), (name, a, "paired interval"))
             check(next(stream, None) is None and count == proof["count"], (name, "query coverage"))
+    check_placement(cases, summary, panel, schedules["shuffle"])
     original = orders["original"][str(N)]["old"]
     check(original["Dual"]["kept"] == 381, "published union")
     primary = all(v["ci95_pp"][0] > 0 for v in pairs["original"].values())
