@@ -64,19 +64,21 @@ def emit(rows,owner,arm):
 
 
 @torch.no_grad()
-def follow(reader,owner,rows,arm,event,check_ids=False):
+def follow(reader,owner,rows,arm,event,check_ids=False,copy_cue=None):
     """Only the selected event and generated token differ across nonempty arms."""
     emit(rows,owner,arm)
     start = time.perf_counter()
     head = reader.tokens([START])
     ask = reader.tokens([o["suffix"]+END for o in owner])
-    later = reader.tokens([second_turn(r) for r in rows])
+    turns = ([second_turn(r) for r in rows] if copy_cue is None
+             else copy_cue(reader,rows,arm))
+    later = reader.tokens(turns)
     generated = torch.tensor([[r["emitted"][arm]] for r in rows],device=head.device)
     verify = None
     if check_ids:
         require(arm=="Text","text only")
         words = reader.tokenizer.batch_decode(generated.cpu().tolist())
-        prompts = [START+r["event"]+"\n"+owner[i//4]["suffix"]+END+words[i]+second_turn(r)
+        prompts = [START+r["event"]+"\n"+owner[i//4]["suffix"]+END+words[i]+turns[i]
                    for i,r in enumerate(rows)]
         verify = reader.tokens(prompts)
     for j in range(0,len(rows),BATCH):
@@ -112,17 +114,22 @@ def reverse(rows,owner):
         r["top"]["Reverse"] = flipped["top"]["Soft"]
 
 
-def evaluate(reader,owner,split,text,soft=None):
+def evaluate(reader,owner,split,text,soft=None,copy_cue=None):
     rows = grid(split,owner)
     timing = dict(first=replay_first(reader,owner,text,soft))
     for arm in BASE:
         timing[arm] = follow(reader,owner,rows,arm,None if arm=="Empty" else text,
-                             check_ids=split=="pilot" and arm=="Text")
+                             check_ids=split=="pilot" and arm=="Text",copy_cue=copy_cue)
     control = report(rows,timing)
     print("text controls",control["gates"],control["scores"],flush=True)
     if soft is None or not control["qualified"]:
         return control
-    timing["Soft"] = follow(reader,owner,rows,"Soft",soft)
-    timing["Opposite"] = follow(reader,owner,rows,"Opposite",soft)
+    timing["Soft"] = follow(reader,owner,rows,"Soft",soft,copy_cue=copy_cue)
+    timing["Opposite"] = follow(reader,owner,rows,"Opposite",soft,copy_cue=copy_cue)
     reverse(rows,owner)
+    if copy_cue is not None:
+        copy_cue(reader,rows,"Reverse")
+        require(all(r["question"]["Reverse"]==rows[i^16]["question"]["Soft"]
+                    and r["inserted"]["Reverse"]==rows[i^16]["inserted"]["Soft"]
+                    for i,r in enumerate(rows)),"copied cue permutation")
     return report(rows,timing)
