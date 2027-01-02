@@ -815,3 +815,10 @@ Check a standalone round trip before measuring deployed bytes.
 [F664](llm-fundamentals/00664-e5-partners/README.md) fixes each
 person’s exposure within a cycle. Audit pair exclusions before
 training and score both roles, including the repeated-answer shortcut.
+
+### Check the known side of a cue
+
+[F665](llm-fundamentals/00665-e5-confirm/README.md) keeps four E5
+candidates and checks the known participant before reading the other
+one. Compare a displaced match, the wrong role and the last match.
+Keep address errors separate from final reader errors.

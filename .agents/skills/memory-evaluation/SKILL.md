@@ -169,6 +169,8 @@ If asked only to explain existing results, use the reference directly.
   image and expanded native allocation as separate quantities.
   For [F664](../../../MEMORY_EVAL.md#vary-partners) distinguish a
   familiar name, a correct participant and a correct role.
+  For [F665](../../../MEMORY_EVAL.md#check-the-known-side-of-a-cue)
+  freeze candidate choices before revealing requested-role answers.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

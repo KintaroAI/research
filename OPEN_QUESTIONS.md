@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the reader disambiguate four retrieved events?
+## Can confirmation avoid false answers when an event is missing?
 
-**2 January 2027** · [F664](llm-fundamentals/00664-e5-partners/README.md) Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel. Check the known participant with archived reader answers to select among four E5 results. Compare a deliberate role reversal and a displaced choice.
+**2 January 2027** · [F665](llm-fundamentals/00665-e5-confirm/README.md) Checking the known participant in four E5 results raised grounded answers from 4,288 to 7,994 of 8,192 and complete combinations from 1 to 409 of 512. Wrong-role confirmation solved zero. A hand-written role and color key within four solved 429. Every archive had an answer. Remove the matching record or a distractor and measure both correct answers and correct refusals. Keep the archive sizes matched and expose no deletion flag.
 
 ## Can one objective serve both single passages and sets of sessions?
 

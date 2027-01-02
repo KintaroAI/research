@@ -1034,6 +1034,12 @@ Rotating partners raised the four-slot reader from 150 to 296 correct answers ou
 
 Partner variety removed an old association error. The model could still name the same participant for both roles.
 
+## [F665](llm-fundamentals/00665-e5-confirm/README.md) · Can a reader ask a useful intermediate question?
+
+Checking the known participant in four E5 results raised grounded answers from 4,288 to 7,994 of 8,192 and complete combinations from 1 to 409 of 512. Wrong-role confirmation solved zero. A hand-written role and color key within four solved 429. Every archive had an answer. The frozen reader had 440 complete combinations available within the shortlist and 442 with the address supplied.
+
+This check uses a known role to choose among events. It assumes that a valid source exists and the first search nearly always includes it.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

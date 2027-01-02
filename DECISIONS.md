@@ -2610,3 +2610,7 @@ retrieval failures from limits of the reader.
 ## Require both roles before claiming transfer
 
 **2 January 2027** · [F664](llm-fundamentals/00664-e5-partners/README.md) Rotating partners raised the four-slot reader from 150 to 296 correct answers out of 672 on excluded pairs and unused colors. It solved 0/84 complete panels. Giving the first answer for both questions also scored 296. Text solved every panel. Preserve text and a repeated-answer control. Do not promote partner rotation alone.
+
+## Keep known-role checks for shortlists with high coverage
+
+**2 January 2027** · [F665](llm-fundamentals/00665-e5-confirm/README.md) Checking the known participant in four E5 results raised grounded answers from 4,288 to 7,994 of 8,192 and complete combinations from 1 to 409 of 512. Wrong-role confirmation solved zero. A hand-written role and color key within four solved 429. Every archive had an answer. Require a matched absent-source control before using confirmation to authorize an answer.
