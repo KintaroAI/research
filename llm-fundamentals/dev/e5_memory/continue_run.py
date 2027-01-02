@@ -53,6 +53,18 @@ def metrics(rows):
     return dict(scores=scores,pairs=pairs,passed=passed)
 
 
+def read_slots(reader,rows,label,embedding):
+    # drift_path.read deletes its temporary address. Preserve the common
+    # Soft address used by interventions and all subsequent reads.
+    arm = "transcription" if label=="Soft" else label
+    result = read(reader,rows,arm,embedding)
+    if arm!=label:
+        for row in rows:
+            for field in ("top","pred"):
+                row[field][label] = row[field].pop(arm)
+    return result
+
+
 def interventions(rows):
     answers = {(r["address"]["Soft"],r["suffix"]):(r["pred"]["intact"],r["top"]["intact"])
                for r in rows}
@@ -120,7 +132,7 @@ def run(mode,qwen,prior,prefix,out,spec):
         rows = data["rows"]
         timing = data["timing"]
         for label,embedding in records.items():
-            timing[label] = read(reader,rows,label,embedding)
+            timing[label] = read_slots(reader,rows,label,embedding)
         interventions(rows)
         if form=="primary":
             reference(rows,prior,prefix)

@@ -59,6 +59,20 @@ class Continuation(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(scores["Text"]["role"], [8, 16])
 
+    def test_transcription_address(self):
+        from . import continue_run as run
+        rows = [dict(address={"Soft":9},pred={},top={})]
+        def read(reader,rows,arm,embedding):
+            row = rows[0]
+            row["address"][arm] = row["address"]["Soft"]
+            row["pred"][arm] = "Bob"
+            row["top"][arm] = [4,2]
+            del row["address"][arm]
+            return 8
+        with patch.object(run,"read",read):
+            self.assertEqual(run.read_slots(None,rows,"Soft",None),8)
+        self.assertEqual(rows,[dict(address={"Soft":9},pred={"Soft":"Bob"},top={"Soft":[4,2]})])
+
     def test_probe_axes(self):
         # False only for the second role on the first verb of each group.
         def forward(reader, net, arrays, ids, role):
