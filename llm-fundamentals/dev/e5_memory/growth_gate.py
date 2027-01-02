@@ -136,7 +136,29 @@ def qualify(short,workdir,sources,out,spec):
     good = sum(t in r for t,r in zip(targets,control))
     bad = sum(t in r for t,r in zip(targets[1:]+targets[:1],control))
     print("flat vs rotated",good,bad,flush=True)
-    require(good>=.8*len(first) and bad<=.05*len(first),"insensitive instrument")
+    articles = {k:panel[v]["article"] for k,v in first.items()}
+    near = targets[1:]+targets[:1]
+    same = sum(articles[k]==articles[l] for k,l in zip(targets,near))
+    related = sum(articles[k]==articles[l] and l in r for k,l,r in zip(targets,near,control))
+    require((good,bad,same)==(190,69,149),"changed initial failure")
+    gate.passed("instrument","diagnosis",len(first))
+    ordered = sorted(targets,key=lambda k:(articles[k],first[k]))
+    shift = len(ordered)//2
+    swapped = dict(zip(ordered,ordered[shift:]+ordered[:shift]))
+    require(set(swapped.values())==set(targets) and
+            all(articles[k]!=articles[l] for k,l in swapped.items()),"related target")
+    gate.passed("instrument","disjoint",len(first))
+    rotated = sum(swapped[k] in r for k,r in zip(targets,control))
+    pairs = [l in r for k,r in zip(targets,control) for l in targets if articles[k]!=articles[l]]
+    print("same-article hits",related,"half rotation",rotated,
+          "all other articles",sum(pairs),len(pairs),flush=True)
+    require(good>=.8*len(first) and rotated<=.05*len(first) and sum(pairs)<=.05*len(pairs),
+            "cross-article control failed")
+    gate.passed("instrument","all_cross",len(pairs))
+    independent = np.argsort(-(cues[list(first.values())].astype(np.float64) @
+                               x[:1024].astype(np.float64).T),axis=1,kind="stable")[:,:4]
+    require(independent.tolist()==control,"full ranking disagrees")
+    gate.passed("instrument","independent",len(first))
     for name in ("intact","rotated"):
         gate.passed("exact",name,len(first))
     for arm in ARMS:
@@ -146,7 +168,8 @@ def qualify(short,workdir,sources,out,spec):
         gate.passed("ragged",arm,len(LENGTHS))
         gate.passed("real",arm,real(arm,x,cues))
         gate.passed("causality",arm,1)
-    gate.finish(FILES,flat=good,rotated=bad,counts=counts)
+    gate.finish(FILES,flat=good,adjacent=bad,same=same,related_hits=related,
+                rotated=rotated,cross_hits=sum(pairs),cross_pairs=len(pairs),counts=counts)
 
 
 if __name__=="__main__":
