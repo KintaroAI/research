@@ -1,0 +1,269 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00635-e5-certify.md",
+  "plan_sha256": "28d2025068c00e7f618bd3917f1c670ee344c6014fde03b3f367d423657e2fde",
+  "claim": "Does the protected projection retain Old, learn New and transfer to crossed combinations using the full ordinary input vocabulary after certifying narrow margins?",
+  "setup": "F637 Full, F638 reference, byte classes and exact resolution of flagged cosine winners, four F636 transfer cells, unchanged frozen reader and damaged controls.",
+  "input": [
+    {
+      "metric": "source",
+      "group": "cells",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Pinned F636 through F638 and shared Full projection"
+    },
+    {
+      "metric": "source",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Pinned F636 through F638 and shared Full projection"
+    },
+    {
+      "metric": "source",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Pinned F636 through F638 and shared Full projection"
+    },
+    {
+      "metric": "source",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Pinned F636 through F638 and shared Full projection"
+    },
+    {
+      "metric": "source",
+      "group": "verbs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Pinned F636 through F638 and shared Full projection"
+    },
+    {
+      "metric": "bank",
+      "group": "pool",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "All ordinary Qwen input token IDs or the known pool"
+    },
+    {
+      "metric": "bank",
+      "group": "open",
+      "op": "==",
+      "limit": 1,
+      "min_count": 151643,
+      "reason": "All ordinary Qwen input token IDs or the known pool"
+    },
+    {
+      "metric": "bank",
+      "group": "classes",
+      "op": "==",
+      "limit": 1,
+      "min_count": 149773,
+      "reason": "All ordinary Qwen input token IDs or the known pool"
+    }
+  ],
+  "control": [
+    {
+      "metric": "text",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Text wins and damaged controls on actual cases"
+    },
+    {
+      "metric": "text",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Text wins and damaged controls on actual cases"
+    },
+    {
+      "metric": "text",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Text wins and damaged controls on actual cases"
+    },
+    {
+      "metric": "text",
+      "group": "verbs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Text wins and damaged controls on actual cases"
+    },
+    {
+      "metric": "exact",
+      "group": "multiple",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Certify candidates and reject ties or disagreements"
+    },
+    {
+      "metric": "exact",
+      "group": "signs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Certify candidates and reject ties or disagreements"
+    },
+    {
+      "metric": "exact",
+      "group": "near",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Certify candidates and reject ties or disagreements"
+    },
+    {
+      "metric": "exact",
+      "group": "invalid",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Certify candidates and reject ties or disagreements"
+    },
+    {
+      "metric": "exact",
+      "group": "aliases",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Certify candidates and reject ties or disagreements"
+    },
+    {
+      "metric": "exact",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Certify candidates and reject ties or disagreements"
+    },
+    {
+      "metric": "exact",
+      "group": "disagreement",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Certify candidates and reject ties or disagreements"
+    },
+    {
+      "metric": "self",
+      "group": "known",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "Same, unfamiliar and displaced token recovery"
+    },
+    {
+      "metric": "self",
+      "group": "unseen",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Same, unfamiliar and displaced token recovery"
+    },
+    {
+      "metric": "self",
+      "group": "shift",
+      "op": "==",
+      "limit": 1,
+      "min_count": 337,
+      "reason": "Same, unfamiliar and displaced token recovery"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "previous",
+      "group": "replayed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 337,
+      "reason": "Reproduce F644 and verify every flagged output"
+    },
+    {
+      "metric": "previous",
+      "group": "flagged",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Reproduce F644 and verify every flagged output"
+    },
+    {
+      "metric": "direct",
+      "group": "known",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81,
+      "reason": "All final logits unchanged by reconstruction and affected by rotation"
+    },
+    {
+      "metric": "direct",
+      "group": "unseen",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "All final logits unchanged by reconstruction and affected by rotation"
+    },
+    {
+      "metric": "replay",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2048,
+      "reason": "Exact continuous and pooled logits"
+    },
+    {
+      "metric": "replay",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2048,
+      "reason": "Exact continuous and pooled logits"
+    },
+    {
+      "metric": "mechanics",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Synthetic ties and invalid inputs"
+    },
+    {
+      "metric": "mechanics",
+      "group": "invalid",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Synthetic ties and invalid inputs"
+    },
+    {
+      "metric": "mechanics",
+      "group": "alias",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Synthetic ties and invalid inputs"
+    },
+    {
+      "metric": "mechanics",
+      "group": "near",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Synthetic ties and invalid inputs"
+    }
+  ]
+}
