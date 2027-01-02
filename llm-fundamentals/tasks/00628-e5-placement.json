@@ -1,0 +1,205 @@
+{
+  "id": "memory-growth",
+  "plan": "llm-fundamentals/tasks/00628-e5-placement.md",
+  "plan_sha256": "da362242f35afdc7523ad0bb129cd0077484272b7512afbec3e1109d7c41ac0a",
+  "claim": "Does the bounded graph keep at least 522 of 580 old hits and cost less than an endpoint scan in every one of four insertion orders?",
+  "setup": "Archived F639 endpoint plus three rebuilt placements, exact F624 inputs, F632 tree references and displaced ID controls.",
+  "input": [
+    {
+      "metric": "pinned",
+      "group": "entries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Reproduce corpus, queries, placements, exact top four"
+    },
+    {
+      "metric": "pinned",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Reproduce corpus, queries, placements, exact top four"
+    },
+    {
+      "metric": "pinned",
+      "group": "orders",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Reproduce corpus, queries, placements, exact top four"
+    },
+    {
+      "metric": "pinned",
+      "group": "flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Reproduce corpus, queries, placements, exact top four"
+    }
+  ],
+  "control": [
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "All and missing support on the original panel"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "All and missing support on the original panel"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "All and missing support on the original panel"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "All and missing support on the original panel"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "All and missing support on the original panel"
+    },
+    {
+      "metric": "cues",
+      "group": "Flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Original versus displaced real prefix targets"
+    },
+    {
+      "metric": "cues",
+      "group": "H32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Original versus displaced real prefix targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Same",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Original versus displaced real prefix targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Bound",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Original versus displaced real prefix targets"
+    },
+    {
+      "metric": "prior",
+      "group": "H32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 561,
+      "reason": "Known original graph outcomes"
+    },
+    {
+      "metric": "prior",
+      "group": "Bound",
+      "op": "==",
+      "limit": 1,
+      "min_count": 545,
+      "reason": "Known original graph outcomes"
+    },
+    {
+      "metric": "mapping",
+      "group": "last",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Detect wrong ID direction and recover exact source IDs"
+    },
+    {
+      "metric": "mapping",
+      "group": "shuffle",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Detect wrong ID direction and recover exact source IDs"
+    },
+    {
+      "metric": "mapping",
+      "group": "half",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Detect wrong ID direction and recover exact source IDs"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "probe",
+      "group": "insertions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Instrumented operation counts, saturated edge replacement and snapshot checks"
+    },
+    {
+      "metric": "probe",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Instrumented operation counts, saturated edge replacement and snapshot checks"
+    },
+    {
+      "metric": "probe",
+      "group": "continued",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Instrumented operation counts, saturated edge replacement and snapshot checks"
+    },
+    {
+      "metric": "probe",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 72,
+      "reason": "Instrumented operation counts, saturated edge replacement and snapshot checks"
+    },
+    {
+      "metric": "probe",
+      "group": "reachable",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Instrumented operation counts, saturated edge replacement and snapshot checks"
+    },
+    {
+      "metric": "probe",
+      "group": "evicted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Instrumented operation counts, saturated edge replacement and snapshot checks"
+    }
+  ]
+}

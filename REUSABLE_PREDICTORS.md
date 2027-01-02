@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F639](llm-fundamentals/00639-e5-cap/README.md)
 A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered. The bound applies to work at fixed width and degree with preallocated storage. The original stream put old targets early.
 
-**Next** · Rebuild the bounded and stock graphs in the three other F632 orders. Check how many of the same 580 old successes survive every order and charge insertion each time. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-growth`. Keep `memory-lexical` for the full vocabulary follow-up. Keep the closed exam sealed.
+**Running** · [F640](llm-fundamentals/00640-e5-placement/README.md), lab placement640. Rebuild the bounded and stock graphs in the three other F632 orders. Check how many of the same 580 old successes survive every order and charge insertion each time. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-growth`. Keep `memory-lexical` for the full vocabulary follow-up. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
