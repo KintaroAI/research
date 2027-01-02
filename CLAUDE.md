@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 643 listed. F00642. Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and frozen language model memory | Active · 2027-01-01 | 644 listed. F00643. On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. |
 
 ### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F642](llm-fundamentals/00642-e5-edge/README.md) Run `./memory-eval check` before comparing systems. Keep the F630 four-slot projection and compare distillation from a frozen reader’s responses to training-only questions. Require transfer to held-out wording and actor pairs.
+- **Text memory** · [Associative memory suite](MEMORY_EVAL.md) · [F643](llm-fundamentals/00643-e5-continue/README.md) Run `./memory-eval check` before comparing systems. Requalify all 337 F641 input probes using exact byte classes, then test F638 across the full ordinary input vocabulary if every class and direct logit matches.
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

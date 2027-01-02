@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F642](llm-fundamentals/00642-e5-edge/README.md)
-Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. All three alternative orders already gave every evaluated old target a semantic incoming link under the previous rule. Connectivity alone does not explain failed retrieval.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F643](llm-fundamentals/00643-e5-continue/README.md)
+On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. Loss fell from 12.27 to 3.05. Two verb and role groups missed their separate floors. The archived final states needed their original stride to reproduce BF16 logits.
 
-**Running** · [F643](llm-fundamentals/00643-e5-continue/README.md), lab continue643. Keep the F630 four-slot projection and compare distillation from a frozen reader’s responses to training-only questions. Require transfer to held-out wording and actor pairs. Use `./lab queue memory-reader` and [the campaign](MEMORY_SIX_HOURS.md). Keep the new rolling-cache idea for later. F641 needs a separate input-vector test. Keep the closed exam sealed.
+**Next** · Requalify all 337 F641 input probes using exact byte classes, then test F638 across the full ordinary input vocabulary if every class and direct logit matches. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Rewind and rolling summaries are future ideas. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

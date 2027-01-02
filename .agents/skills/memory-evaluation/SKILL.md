@@ -104,6 +104,9 @@ If asked only to explain existing results, use the reference directly.
   For [F642](../../../MEMORY_EVAL.md#check-whether-graph-connectivity-changes-actual-recall)
   require improved common hits. Separate zero incoming degree,
   actual traversal and evidence recall.
+  For [F643](../../../MEMORY_EVAL.md#test-the-teacher-and-the-small-fit-before-transfer)
+  verify cached teacher logits including tensor layout. Stop at
+  failed acquisition before measuring transfer.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

@@ -2522,3 +2522,7 @@ retrieval failures from limits of the reader.
 ## Keep the prior bounded graph for now
 
 **1 January 2027** · [F642](llm-fundamentals/00642-e5-edge/README.md) Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. An immediately available two-step path does not guarantee a search uses it. Trace the visited neighborhood before allocating more work to the replacement rule.
+
+## Check acquisition before distilling memory answers
+
+**1 January 2027** · [F643](llm-fundamentals/00643-e5-continue/README.md) On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. Keep the 48-answer gate. A separately planned acquisition curve can isolate the role of optimization time. Compare transfer only after the training check succeeds.

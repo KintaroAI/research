@@ -902,6 +902,12 @@ Preserving two-step paths kept 460 of 580 old hits across all four orders versus
 
 Fewer isolated vertices did not reliably improve common hits. Follow actual traversal on identical requests before changing insertion again.
 
+## [F643](llm-fundamentals/00643-e5-continue/README.md) · Falling loss can hide an acquisition problem
+
+On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. Loss fell from 12.27 to 3.05. Two verb and role groups missed their separate floors. The archived final states needed their original stride to reproduce BF16 logits.
+
+Check acquisition on the same eight panels before using a different question or an unseen pair. The frozen teacher alone can fail on a change of wording.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

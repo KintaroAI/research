@@ -665,3 +665,10 @@ question tests stopped when any required self-match is missing.
 alternate path during eviction. Compare identities before and after
 replacement, and count ID tests as well as similarities. Check whether
 missing targets actually lacked incoming semantic links.
+
+### Test the teacher and the small fit before transfer
+
+[F643](llm-fundamentals/00643-e5-continue/README.md) missed its
+training floor despite a large fall in KL. Check individual roles,
+verbs, complete panels, damaged targets and reader fidelity. A
+different wording may fail even on the original text.

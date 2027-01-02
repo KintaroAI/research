@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can a compressed prefix preserve an answer across different wording?
+## Can the projected events be read without a narrow word list?
 
-**1 January 2027** · [F642](llm-fundamentals/00642-e5-edge/README.md) Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. Keep the F630 four-slot projection and compare distillation from a frozen reader’s responses to training-only questions. Require transfer to held-out wording and actor pairs. The setup needs to show that the teacher and unrestricted readout work before a full fit.
+**1 January 2027** · [F643](llm-fundamentals/00643-e5-continue/README.md) On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels. Requalify all 337 F641 input probes using exact byte classes, then test F638 across the full ordinary input vocabulary if every class and direct logit matches. Report literal token recovery separately from equal input vectors.
 
 ## Can one objective serve both single passages and sets of sessions?
 

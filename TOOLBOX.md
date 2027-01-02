@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F643] Before distilling answers into a short prefix, verify that the model can learn a tiny sample. On training questions the four-slot reader matched 34 of 64 answers after 128 updates. Text got all 5,376. The required 48 matches were unmet at this checkpoint. Two of eight panels passed. The full comparison stopped before transfer. One alternate wording failed all 16 text pilot panels.
+
 [F642] Check whether an alternate route preserves retrieval when a link is removed. Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. Inspect actual search paths before assuming that zero incoming edges caused losses.
 
 [F641] Check token identity and vector identity separately before using nearest input embeddings. Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Preserve the source for exact text. Use full precision to check close candidates.
@@ -5192,7 +5194,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1286 numbered reports**. The 741 recent records include replications,
+As of 2027-01-01 the toolbox links all **1287 numbered reports**. The 742 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5200,7 +5202,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 643 | [F22]–[F642] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 644 | [F22]–[F643] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6506,3 +6508,4 @@ Run `./research check` after editing.
 [F640]: llm-fundamentals/00640-e5-placement/README.md
 [F641]: llm-fundamentals/00641-e5-vocab/README.md
 [F642]: llm-fundamentals/00642-e5-edge/README.md
+[F643]: llm-fundamentals/00643-e5-continue/README.md
