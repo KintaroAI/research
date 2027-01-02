@@ -64,6 +64,14 @@ def controls(gate):
     mask = schedule(fixture,np.arange(128),np.ones(64))[0]
     require(mask[::2].sum()==64 and mask[1::2].sum()==0,"planted sign")
     gate.passed("direction","intact",64)
+    # Reverse the score stream as well as the payoff. Discard the cold
+    # first pair, whose first spend is mandatory for all four rules.
+    swapped = np.tile([[.8,.2,.1,0],[.1,.1,.05,0]],(65,1))
+    flip = schedule(swapped,np.arange(130),np.ones(65))[:4,2:]
+    require(flip[:2,1::2].all() and flip[2:,::2].all() and
+            not flip[:2,::2].any() and not flip[2:,1::2].any(),"reversed schedule")
+    tie = schedule(np.ones_like(swapped),np.arange(130),np.ones(65))[:4,2:]
+    require(not tie[:,::2].any() and tie[:,1::2].all(),"strict threshold")
     gate.passed("direction","reverse",64)
 
 
