@@ -658,3 +658,10 @@ successes and keep linked cases separate.
 token recovery. Compare the original IDs, raw vector bytes and
 close cosine scores. Preserve the full eligibility list. Keep
 question tests stopped when any required self-match is missing.
+
+### Check whether graph connectivity changes actual recall
+
+[F642](llm-fundamentals/00642-e5-edge/README.md) protects an
+alternate path during eviction. Compare identities before and after
+replacement, and count ID tests as well as similarities. Check whether
+missing targets actually lacked incoming semantic links.

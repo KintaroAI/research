@@ -2518,3 +2518,7 @@ retrieval failures from limits of the reader.
 ## Separate input vectors from token identity
 
 **1 January 2027** · [F641](llm-fundamentals/00641-e5-vocab/README.md) Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Preserve original IDs when exact text matters. A separate embedding test must replay every failed case and check the actual Qwen inputs before any question scoring.
+
+## Keep the prior bounded graph for now
+
+**1 January 2027** · [F642](llm-fundamentals/00642-e5-edge/README.md) Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. An immediately available two-step path does not guarantee a search uses it. Trace the visited neighborhood before allocating more work to the replacement rule.

@@ -12,14 +12,14 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F641](llm-fundamentals/00641-e5-vocab/README.md)
-Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Three incorrect choices also differed from the intended vector in one to three coordinates. Keep exact IDs separate from equal input vectors.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F642](llm-fundamentals/00642-e5-edge/README.md)
+Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. All three alternative orders already gave every evaluated old target a semantic incoming link under the previous rule. Connectivity alone does not explain failed retrieval.
 
-**Running** · [F642](llm-fundamentals/00642-e5-edge/README.md), lab edge642. Test whether preserving alternate paths during reciprocal link replacement improves F640 across all four arrival orders under the same comparison limits. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. The F641 reader study remains blocked on ID recovery. Use a separate vector-equivalence control for `memory-lexical`. Keep the closed exam sealed.
+**Next** · Keep the F630 four-slot projection and compare distillation from a frozen reader’s responses to training-only questions. Require transfer to held-out wording and actor pairs. Use `./lab queue memory-reader` and [the campaign](MEMORY_SIX_HOURS.md). Keep the new rolling-cache idea for later. F641 needs a separate input-vector test. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
-**Design to revisit** · [Continuous recall in one stream](CONTINUOUS_MEMORY.md#continuous-recall-in-one-stream). Let reasoning steer ongoing recall alongside sensory input. Whether to keep the recall itself is open. Compare no recall tokens, a few high-level tokens and a full copy. Keep source identity separate from recall history.
+**Design to revisit** · [Continuous recall in one stream](CONTINUOUS_MEMORY.md#continuous-recall-in-one-stream). Let reasoning steer ongoing recall alongside sensory input. The [rolling cache](CONTINUOUS_MEMORY.md#a-rolling-attention-cache-for-the-continuous-stream) with summaries appended at the current time is for later. Whether to keep the recall itself is open. Compare no recall tokens, a few high-level tokens and a full copy. Keep source identity separate from recall history.
 
 **Next major project** Once the first context implementation is comfortable to use, [train a small reasoning model from scratch](#a-small-reasoning-model-from-scratch). Keep the memory implementation first.
 

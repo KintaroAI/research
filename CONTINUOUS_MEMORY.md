@@ -896,6 +896,12 @@ Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwe
 
 Keep the original token for exact quotations. A reconstructed input vector needs its own test of equality and effect on the reader. This remains untested.
 
+## [F642](llm-fundamentals/00642-e5-edge/README.md) · The extra two-step path seldom changes shared retrieval
+
+Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. All three alternative orders already gave every evaluated old target a semantic incoming link under the previous rule. Connectivity alone does not explain failed retrieval.
+
+Fewer isolated vertices did not reliably improve common hits. Follow actual traversal on identical requests before changing insertion again.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

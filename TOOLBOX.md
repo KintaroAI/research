@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F642] Check whether an alternate route preserves retrieval when a link is removed. Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. Inspect actual search paths before assuming that zero incoming edges caused losses.
+
 [F641] Check token identity and vector identity separately before using nearest input embeddings. Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Preserve the source for exact text. Use full precision to check close candidates.
 
 [F640] Remap graph positions to original IDs exactly once. The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. Use both common successes and matched endpoints. Do not count an oracle union as a deployable method.
@@ -5190,7 +5192,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1285 numbered reports**. The 740 recent records include replications,
+As of 2027-01-01 the toolbox links all **1286 numbered reports**. The 741 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5198,7 +5200,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 642 | [F22]–[F641] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 643 | [F22]–[F642] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6503,3 +6505,4 @@ Run `./research check` after editing.
 [F639]: llm-fundamentals/00639-e5-cap/README.md
 [F640]: llm-fundamentals/00640-e5-placement/README.md
 [F641]: llm-fundamentals/00641-e5-vocab/README.md
+[F642]: llm-fundamentals/00642-e5-edge/README.md

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can alternate paths prevent the loss from cheap insertion?
+## Can a compressed prefix preserve an answer across different wording?
 
-**1 January 2027** · [F641](llm-fundamentals/00641-e5-vocab/README.md) Full vocabulary admission stopped at 252 of 256 out-of-pool self-matches. In Qwen 1,926 ordinary IDs share 56 input embeddings. All 81 training words passed. Four sampled IDs failed. No ownership questions were scored. Test whether preserving alternate paths during reciprocal link replacement improves F640 across all four arrival orders under the same comparison limits. Revisit the reader with a separate representation test after investigating exact duplicate rows.
+**1 January 2027** · [F642](llm-fundamentals/00642-e5-edge/README.md) Preserving two-step paths kept 460 of 580 old hits across all four orders versus 458 before. The change gained 21 and lost 19. The paired interval ranged from −1.88 to +2.74 points. Last and Shuffle missed the 522 per-order target despite fewer isolated passages. Keep the F630 four-slot projection and compare distillation from a frozen reader’s responses to training-only questions. Require transfer to held-out wording and actor pairs. The setup needs to show that the teacher and unrestricted readout work before a full fit.
 
 ## Can one objective serve both single passages and sets of sessions?
 

@@ -101,6 +101,9 @@ If asked only to explain existing results, use the reference directly.
   For [F641](../../../MEMORY_EVAL.md#detect-shared-token-embeddings-before-testing-a-reader)
   verify token ID and actual input bytes separately. Reproduce the
   four failed self-matches before changing any representation.
+  For [F642](../../../MEMORY_EVAL.md#check-whether-graph-connectivity-changes-actual-recall)
+  require improved common hits. Separate zero incoming degree,
+  actual traversal and evidence recall.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.
