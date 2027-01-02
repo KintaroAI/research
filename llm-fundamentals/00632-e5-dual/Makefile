@@ -10,8 +10,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -Bu
 ARGS="$(PRIOR)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
-.PHONY: all setup check verify run score audit
-all: setup check run score audit
+.PHONY: all setup check verify run score audit page
+all: setup check run score audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_dual
@@ -25,3 +25,5 @@ score:
 	$(PY) -m e5_memory.dual_score "$(PRIOR)" "$(OUT)"
 audit:
 	$(PY) -m e5_memory.dual_audit "$(PRIOR)" "$(OUT)"
+page:
+	$(PY) page.py "$(OUT)"
