@@ -1,0 +1,157 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00615-e5-reader.md",
+  "plan_sha256": "f6a28c76c853d2d5eee46ab224b116d957649bedac474798968933602c168556",
+  "claim": "Can frozen Qwen use a stored E5 event when only a later question is available?",
+  "setup": "Fixed training template, held-out name pairs and unrestricted single-token decisions",
+  "input": [
+    {
+      "metric": "archive",
+      "group": "train",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Unique E5 outputs and disjoint pairs"
+    },
+    {
+      "metric": "archive",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 60,
+      "reason": "Unique E5 outputs and disjoint pairs"
+    },
+    {
+      "metric": "archive",
+      "group": "test",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Unique E5 outputs and disjoint pairs"
+    },
+    {
+      "metric": "direction",
+      "group": "train",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1344,
+      "reason": "No actor collision in the frozen E5 records"
+    },
+    {
+      "metric": "direction",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "No actor collision in the frozen E5 records"
+    },
+    {
+      "metric": "direction",
+      "group": "test",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "No actor collision in the frozen E5 records"
+    },
+    {
+      "metric": "template",
+      "group": "train",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Fixed positions derived only from training"
+    },
+    {
+      "metric": "suffix",
+      "group": "owner",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Reversal preserves each suffix and flips the answer"
+    },
+    {
+      "metric": "suffix",
+      "group": "city",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Reversal preserves each suffix and flips the answer"
+    }
+  ],
+  "control": [
+    {
+      "metric": "gold",
+      "group": "owner",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Original owner scores, reversals and complete panels"
+    },
+    {
+      "metric": "empty",
+      "group": "owner",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "No whole panel and at most half rows"
+    },
+    {
+      "metric": "empty",
+      "group": "city",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "No whole panel and at most half rows"
+    },
+    {
+      "metric": "eligible",
+      "group": "city",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Run city only if all its text gates pass"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "grammar",
+      "group": "owner",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Known answers and actor swap address check"
+    },
+    {
+      "metric": "grammar",
+      "group": "city",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Known answers and actor swap address check"
+    },
+    {
+      "metric": "logits",
+      "group": "owner",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "All original IDs vs the assembled embedding path"
+    },
+    {
+      "metric": "logits",
+      "group": "city",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "All original IDs vs the assembled embedding path"
+    },
+    {
+      "metric": "fixtures",
+      "group": "owner",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Reject missing, duplicate and malformed requests, ties lose"
+    }
+  ]
+}

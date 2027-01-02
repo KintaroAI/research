@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F626](llm-fundamentals/00626-e5-links/README.md)
 A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. Question-only promotion reached 647 and shifted promotion 626. [Explore the seven losses and 209 gains](/home/user/data/research/llm-fundamentals/exp_00626/001_links/index.html).
 
-**Next** · Teach an interface from a single frozen E5 event vector to frozen Qwen. Test reversed transfers and combine them with a later city assignment only if original text passes. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Keep the closed exam sealed.
+**Running** · [F627](llm-fundamentals/00627-e5-reader/README.md), lab reader627. Teach an interface from a single frozen E5 event vector to frozen Qwen. Test reversed transfers and combine them with a later city assignment only if original text passes. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
