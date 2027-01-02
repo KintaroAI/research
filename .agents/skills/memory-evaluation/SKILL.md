@@ -128,6 +128,9 @@ If asked only to explain existing results, use the reference directly.
   For [F650](../../../MEMORY_EVAL.md#separate-lost-identity-from-changed-action-words)
   set each repair once per address before reading queries. Check name
   errors by slot and distinguish oracle choices from deployed ones.
+  For [F651](../../../MEMORY_EVAL.md#preserve-actor-cues-with-a-second-path-to-the-output)
+  require the original protected solve and separate preparation of the
+  old statistic. Check discrete and continuous actors in the same surroundings.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

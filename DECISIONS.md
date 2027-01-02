@@ -2554,3 +2554,7 @@ retrieval failures from limits of the reader.
 ## Test actor identity before changing action semantics
 
 **1 January 2027** · [F650](llm-fundamentals/00650-e5-actors/README.md) Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. The repair uses truth and cannot be deployed. The next mechanism needs to read identities independently of the later ownership question.
+
+## Keep direct identity cues in the protected projection
+
+**1 January 2027** · [F651](llm-fundamentals/00651-e5-identity/README.md) A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. Use the direct connection as a qualified baseline on this small task. Check all ordinary input tokens and account for extra weights and moment storage before generalizing.

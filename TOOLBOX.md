@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F651] Let the updated readout access raw E5 alongside frozen hidden features. Account for the joint moment and added parameters. A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words.
+
 [F650] Use unconditional slot replacement before asking either question. Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. Control for how often each position was wrong.
 
 [F649] Preserve the best waiting neighbors separately from the best results. Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. Inspect incoming links after freezing selections.
@@ -5208,7 +5210,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1294 numbered reports**. The 749 recent records include replications,
+As of 2027-01-01 the toolbox links all **1295 numbered reports**. The 750 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5216,7 +5218,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 651 | [F22]–[F650] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 652 | [F22]–[F651] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6530,3 +6532,4 @@ Run `./research check` after editing.
 [F648]: llm-fundamentals/00648-e5-colors/README.md
 [F649]: llm-fundamentals/00649-e5-pending/README.md
 [F650]: llm-fundamentals/00650-e5-actors/README.md
+[F651]: llm-fundamentals/00651-e5-identity/README.md

@@ -950,6 +950,12 @@ Restoring both original names raised new-name, old-verb panels from 11 to 119 of
 
 The same two names serve both questions. Compare against reversing the truth, substituting a disjoint pair, and flipping the transfer. Keep the oracle separate from the learned path.
 
+## [F651](llm-fundamentals/00651-e5-identity/README.md) · Give the name positions access to the original E5 vector
+
+A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. Both mixed groups passed. Input choices were limited to 81 training tokens. The added weights cost 12.58 MB and the packed old statistic 4.21 MB.
+
+The hidden features alone left useful identity information unread. The gain depends on alignment. Check whether nearest ordinary tokens suffice and whether a smaller matrix retains them.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

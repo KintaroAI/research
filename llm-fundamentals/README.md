@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 651 experiments listed. [F00650](00650-e5-actors/README.md) · [Run the suite](../MEMORY_EVAL.md). Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices.
+**State (2027-01-01)** · 652 experiments listed. [F00651](00651-e5-identity/README.md) · [Run the suite](../MEMORY_EVAL.md). A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -825,7 +825,7 @@ pip install torch numpy
 | [00648-e5-colors](./00648-e5-colors/) | Verified | Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. |
 | [00649-e5-pending](./00649-e5-pending/) | Verified | Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. |
 | [00650-e5-actors](./00650-e5-actors/) | Verified | Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. |
-| [00651-e5-identity](./00651-e5-identity/) | Running | Does giving the two actor readouts the E5 vector recover both names and complete ownership panels across the vocabulary change? |
+| [00651-e5-identity](./00651-e5-identity/) | Verified | A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

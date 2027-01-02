@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the E5 features themselves support a learned repair?
+## Do chronology links justify early search scores?
 
-**1 January 2027** · [F650](llm-fundamentals/00650-e5-actors/README.md) Restoring both original names raised new-name, old-verb panels from 11 to 119 of 128. The repaired reader matched text on all 4,096 choices. Restoring the verb and preposition alone changed no choice. The first name was wrong 162 times and the second 49 in 384 events. Fit an additional E5 input path for the two actor positions. Hold the surrounding tokens and F637 penalty rule fixed. Measure new-name transfer, old retention and address controls independently.
+**1 January 2027** · [F651](llm-fundamentals/00651-e5-identity/README.md) A direct E5 path into two actor positions raised new-name, old-verb panels from 11 to 87 of 128. It kept 118/118 original successes and solved 120 New panels. Shuffling the added inputs yielded nine on the hard combination. Sending continuous actor vectors yielded 24 versus 87 with closest words. Test whether reserving chronological links for a stalled semantic search improves F649 across all four placements. Verify both immediate schedules agree through complete expansions and count rescues.
 
 ## Can one objective serve both single passages and sets of sessions?
 

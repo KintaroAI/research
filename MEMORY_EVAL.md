@@ -719,3 +719,10 @@ at matched scores, count queue work, and label lost paths offline.
 of slots before either question. Compare repairs per originally
 corrupted position and report opposite-owner answers on reversals.
 Mark uses of the true words as diagnostics.
+
+### Preserve actor cues with a second path to the output
+
+[F651](llm-fundamentals/00651-e5-identity/README.md) used both the
+stored E5 vector and the original hidden features. Include their
+cross terms in the old moment. Compare shuffled new coordinates
+by example and reversed features at inference. Count all parameters.
