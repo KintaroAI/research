@@ -1,9 +1,9 @@
 {
   "id": "memory-growth",
   "plan": "llm-fundamentals/tasks/00612-e5-growth.md",
-  "plan_sha256": "a938f3e02dc615938cde77a192733bad6763cb2849d80870755c75c63f692462",
+  "plan_sha256": "94662647de03983c0b10d8734fc8fbc395050e8787729d6905d3d1a1786c92cc",
   "claim": "Can a bounded online tree keep 90% of full-scan hits as the archive grows?",
-  "setup": "E5 768, seed 624, FIFO or nearest of 31, beam 32/16/16, first four originals",
+  "setup": "E5 768, seed 624, FIFO or nearest of 31, beam 32/16/16, first four originals, unrelated control requires disjoint articles with all cross-article pairs checked",
   "input": [
     {
       "metric": "frozen",
@@ -150,6 +150,38 @@
       "limit": 1,
       "min_count": 1,
       "reason": "Reject a dropped path while intact lookup succeeds."
+    },
+    {
+      "metric": "instrument",
+      "group": "diagnosis",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Preserve the observed failure and verify the article-disjoint replacement before any tree comparison."
+    },
+    {
+      "metric": "instrument",
+      "group": "disjoint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Preserve the observed failure and verify the article-disjoint replacement before any tree comparison."
+    },
+    {
+      "metric": "instrument",
+      "group": "all_cross",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Preserve the observed failure and verify the article-disjoint replacement before any tree comparison."
+    },
+    {
+      "metric": "instrument",
+      "group": "independent",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Preserve the observed failure and verify the article-disjoint replacement before any tree comparison."
     }
   ],
   "measurement": [

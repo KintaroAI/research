@@ -71,3 +71,21 @@ accounting and byte-identical closed nodes. Require unit norms within
 any material change. Replay search independently, compare to full
 opening at the endpoint and check earlier snapshots after further writes.
 Closed exam sealed.
+
+## Correction before either tree was evaluated
+
+The initial preflight in lab scale624 stopped at 190/192 intact and
+69/192 rotated. Articles are contiguous in the question file. Moving
+one slot left 149/192 targets in the original article, so this did
+not test an unrelated cue. Preserve the failed control and reproduce
+all three counts. No tree scores had been collected.
+
+For the revised instrument, sort distinct target positions by article,
+then by original question row. Pair each cue with the target **half
+a list away**. Require 192 distinct targets and zero same-article pairs.
+Also test every cross-article assignment to guard against a lucky shift.
+Both the half-rotation and the mean over all cross-article pairs must
+meet the original 5% ceiling. Preserve the 80% intact floor, the exact
+panel, all work limits and decisions. Independently recompute the
+control by full sorting. Requalify all gates in a new output directory
+and keep the original time limit across the two setups.

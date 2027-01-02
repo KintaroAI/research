@@ -1,7 +1,7 @@
 BASE ?= $(HOME)/data/research/llm-fundamentals
 SHORT ?= $(BASE)/exp_00615/vectors
 WORK ?= $(BASE)/exp_00619/training
-OUT ?= $(BASE)/exp_00624/001_growth
+OUT ?= $(BASE)/exp_00624/002_disjoint
 SOURCES ?= $(HOME)/data/research/memory-eval/sources
 SPEC=../tasks/00612-e5-growth.json
 export OPENBLAS_NUM_THREADS=1
