@@ -11,8 +11,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -Bu
 ARGS="$(WORK)" "$(REF)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
-.PHONY: all setup check verify fit score audit
-all: setup check fit score audit
+.PHONY: all setup check verify fit score audit page
+all: setup check fit score audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_codes
@@ -26,3 +26,5 @@ score:
 	$(PY) -m e5_memory.codes_score $(ARGS)
 audit:
 	$(PY) -m e5_memory.codes_audit $(ARGS)
+page:
+	$(PY) page.py "$(OUT)"
