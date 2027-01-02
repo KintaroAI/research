@@ -1,0 +1,93 @@
+{
+  "id": "memory-reader",
+  "plan": "llm-fundamentals/tasks/00636-e5-colors.md",
+  "plan_sha256": "e041f06c3c2f1ed4d2bc6a2b4df2502615e4204aa93f640372db94027652a5ab",
+  "claim": "Does a four-color training schedule protect complete ownership panels on unused colors while retaining red accuracy?",
+  "setup": "Repeat F646 with equal updates, same pairs and roles, and substitute three colors. Compare the same four untouched colors.",
+  "input": [
+    {
+      "metric": "archive",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Verify cached teacher, frozen reader and red F646 control"
+    },
+    {
+      "metric": "archive",
+      "group": "requests",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Verify cached teacher, frozen reader and red F646 control"
+    }
+  ],
+  "control": [
+    {
+      "metric": "repeat",
+      "group": "start",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Same untrained scores and exact red-only final state replay"
+    },
+    {
+      "metric": "repeat",
+      "group": "final",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Same untrained scores and exact red-only final state replay"
+    },
+    {
+      "metric": "teacher",
+      "group": "direct",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Check direct frozen logits and swapped actors for all colors"
+    },
+    {
+      "metric": "teacher",
+      "group": "reverse",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Check direct frozen logits and swapped actors for all colors"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "score",
+      "group": "fixtures",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Validate panel axes and altered controls"
+    },
+    {
+      "metric": "stream",
+      "group": "updates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "All 32,768 training choices aligned, equal coverage, no unused colors in gradients"
+    },
+    {
+      "metric": "stream",
+      "group": "combinations",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "All 32,768 training choices aligned, equal coverage, no unused colors in gradients"
+    },
+    {
+      "metric": "stream",
+      "group": "held",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "All 32,768 training choices aligned, equal coverage, no unused colors in gradients"
+    }
+  ]
+}

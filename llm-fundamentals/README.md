@@ -822,6 +822,7 @@ pip install torch numpy
 | [00645-e5-expand](./00645-e5-expand/) | Verified | A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. |
 | [00646-e5-acquire](./00646-e5-acquire/) | Verified | Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. |
 | [00647-e5-certify](./00647-e5-certify/) | Verified | All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. |
+| [00648-e5-colors](./00648-e5-colors/) | Running | Does a four-color training schedule protect complete ownership panels on unused colors while retaining red accuracy? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
