@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F635](llm-fundamentals/00635-e5-rolecodes/README.md)
 Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. With a supplied address, residual bytes kept 117 panels and cost another 12 MiB for the dictionary. Storing the eight actual token IDs would cost only 32 bytes per record.
 
-**Next** · Continue the F627 projection on a new cast and transfer verbs. Verify new learning, use the same archived raw and eight-bit bytes, and replay the original checkpoint. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-drift`. Keep the closed exam sealed.
+**Running** · [F636](llm-fundamentals/00636-e5-drift/README.md), lab drift636. Continue the F627 projection on a new cast and transfer verbs. Verify new learning, use the same archived raw and eight-bit bytes, and replay the original checkpoint. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-drift`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

@@ -1,0 +1,133 @@
+{
+  "id": "memory-drift",
+  "plan": "llm-fundamentals/tasks/00624-e5-drift.md",
+  "plan_sha256": "f4b987e507af46ca3a7dca7a82349555cc6844b62ba3e1de30dacacfb4f382f9",
+  "claim": "Can the same interface acquire a replacement cast and read at least 107 of 118 previous ownership panels from the original archived bytes?",
+  "setup": "Freeze E5, Qwen, normalizer and archived vectors. Require direct pilot and old-path replay before changing the projection.",
+  "input": [
+    {
+      "metric": "sources",
+      "group": "events",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Old pinned F627 and F635 material and exact frozen networks"
+    },
+    {
+      "metric": "sources",
+      "group": "controls",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Old pinned F627 and F635 material and exact frozen networks"
+    },
+    {
+      "metric": "train",
+      "group": "rows",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2688,
+      "reason": "Two names and one verb in the proper slots. Pair splits preserved on replacement. Test names seen in both positions."
+    },
+    {
+      "metric": "train",
+      "group": "counts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Two names and one verb in the proper slots. Pair splits preserved on replacement. Test names seen in both positions."
+    },
+    {
+      "metric": "train",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 84,
+      "reason": "Two names and one verb in the proper slots. Pair splits preserved on replacement. Test names seen in both positions."
+    },
+    {
+      "metric": "archives",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 180,
+      "reason": "Distinct event keys and verifiable reversal pair address mapping in each cell"
+    },
+    {
+      "metric": "archives",
+      "group": "test",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1152,
+      "reason": "Distinct event keys and verifiable reversal pair address mapping in each cell"
+    }
+  ],
+  "control": [
+    {
+      "metric": "pilot",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Both directions of transfer are readable and empty or reversed addresses fail as predicted"
+    },
+    {
+      "metric": "pilot",
+      "group": "verbs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Both directions of transfer are readable and empty or reversed addresses fail as predicted"
+    },
+    {
+      "metric": "pilot",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Both directions of transfer are readable and empty or reversed addresses fail as predicted"
+    },
+    {
+      "metric": "headroom",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 16,
+      "reason": "Old adapter has at least four fewer complete panels than the original text on new pilot"
+    },
+    {
+      "metric": "reference",
+      "group": "raw",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Reproduce frozen event decisions and top two logits for both archived representations"
+    },
+    {
+      "metric": "reference",
+      "group": "compact",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Reproduce frozen event decisions and top two logits for both archived representations"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "tokens",
+      "group": "events",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4020,
+      "reason": "Intact eight positions, train-only targets, actual prompt and embedding equivalence"
+    },
+    {
+      "metric": "tokens",
+      "group": "pilot",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Intact eight positions, train-only targets, actual prompt and embedding equivalence"
+    }
+  ]
+}

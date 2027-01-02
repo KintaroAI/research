@@ -810,6 +810,7 @@ pip install torch numpy
 | [00633-e5-second](./00633-e5-second/) | Verified | With half the second searches, low first similarity recovered 56.8% of 114 available old hits. A small score gap recovered 61.2% against 50% by chance. Low missed its 60% target. The gap fell to 53.8% and 50.1% after scattering the same passages. |
 | [00634-e5-codes](./00634-e5-codes/) | Verified | Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. |
 | [00635-e5-rolecodes](./00635-e5-rolecodes/) | Verified | Direct eight-bit coordinates kept 114 of 118 correct ownership panels. Four-bit kept 41 despite 99.45% retention in passage retrieval. All 384 four-bit records were distinct but names degraded. Product codes kept 93.16% of passage hits and zero ownership panels. |
+| [00636-e5-drift](./00636-e5-drift/) | Running | Can the same interface acquire a replacement cast and read at least 107 of 118 previous ownership panels from the original archived bytes? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
