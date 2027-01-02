@@ -2509,7 +2509,7 @@
     "outputs": "Two 256-wide messages per node or hard symbols. Test downward expansion after discarding the source, child messages and cache.",
     "evidence": "F259 learned requests and ordered contextual means both recovered about 98% of whole eight-ID spans. The first hard pair collapsed to one value. F263 Mean reached 49.95% of full 64-ID passages. F279 reached 71.24% of IDs and no exact passages at 256.",
     "limits": "A 1,024-byte packet can save positions while using more bytes. Split phrase exposure by actual training draws as in F311.",
-    "next": "Expand a saved parent into three overlapping child messages. Probe the middle child independently before decoding the passage. Add overlap consistency and child masking one at a time.",
+    "next": "Compare reconstruction with extra arbitrary symbols, then measure prediction on top of the stored messages.",
     "related": {
       "pricing-a-discrete-memory-tree": "Count the bytes in each edge.",
       "practicing-unpredictable-symbols": "Keep rare symbols in the copy task.",

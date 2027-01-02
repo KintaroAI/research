@@ -2247,11 +2247,6 @@ decisions. Test deeper descents and streaming speed separately.
 
 [Study](SUBWORD_STUDY.md) · [Design](LEARNED_SUMMARIES.md#from-subwords-to-summary-vectors) · [Proposed test of meaning across merges](RECURSIVE_SUMMARIES.md)
 
-For [overlapping child reconstruction](RECURSIVE_SUMMARIES.md#expand-one-level-at-a-time),
-test each restored child with the same reader as its original. The outer
-two can hide the loss of the middle one. [F371] shows why recovering the
-words alone is insufficient.
-
 Start with the source text. Recheck names and distances after
 tokenization. Use a separate decoder invocation with no access to
 source tokens when testing what the summary carries. Compare the

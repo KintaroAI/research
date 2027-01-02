@@ -2672,7 +2672,3 @@ matched controls and removing each kind in turn.
 ## Measure competition after overlap restores coverage
 
 **2 January 2027** · [F677](llm-fundamentals/00677-event-spacing/README.md) At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. Keep overlapping windows and position keys. Test the ranking of already available events before increasing window count. A span longer than the leaf needs a separate change.
-
-## Restore the immediate children at each level
-
-**2 January 2027** · [Recursive reconstruction](RECURSIVE_SUMMARIES.md#expand-one-level-at-a-time) · A saved S4 must first produce the ordered messages S1, S2 and S3. Only reconstructed leaves decode to text. Keep the semantics of each child independently testable, since the outer two windows already cover the passage. The three-child proposal extends [F263](llm-fundamentals/00263-subword-recursion/README.md).
