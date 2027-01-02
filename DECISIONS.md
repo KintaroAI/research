@@ -2470,3 +2470,7 @@ retrieval failures from limits of the reader.
 ## Use a generated name as a literal query for new facts
 
 **1 January 2027** · [F629](llm-fundamentals/00629-e5-explicit/README.md) Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. The first answer and the two occurrences of the exchanged cue stayed under program control. Keep this as a supervised reference. There is no evidence that the model generated its own questions.
+
+## Require usable downstream predictions before choosing a compact prefix
+
+**1 January 2027** · [F630](llm-fundamentals/00630-e5-prefix/README.md) A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. An observation can produce a detectable difference without informing the reader. F627 transcription remains the positive control. Test matching later continuations at the same prefix length.

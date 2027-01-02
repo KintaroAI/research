@@ -762,6 +762,12 @@ Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city c
 
 The continuous path retained 98 of 99 text panels, gained two and lost one. An exchanged generated name with unchanged memory returned only 155 correct cities. Strong evidence for binding in this narrow setup does not imply equivalent accuracy on unseen wording.
 
+## [F630](llm-fundamentals/00630-e5-prefix/README.md) · Test whether the reader uses a hidden distinction
+
+A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. Intact got both roles right for just 5/512 event occurrences. Keep the actual downstream task as the decision.
+
+Preserve a word-supervised reference. Shortening the record and changing the objective occurred together. Identifiable internal states do not establish individual role recovery.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

@@ -65,6 +65,9 @@ If asked only to explain existing results, use the reference directly.
   For [F629](../../../MEMORY_EVAL.md#ask-about-the-generated-name)
   preserve both generated token occurrences in the control.
   Report both answers correct separately from city-only accuracy.
+  For [F630](../../../MEMORY_EVAL.md#compare-internal-direction-with-actual-answers)
+  require actual role decisions after the hidden-state checks.
+  Keep the damaged training objective separate from damaged events.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

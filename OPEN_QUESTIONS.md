@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can an internal state replace direct token supervision?
+## What is the cost of indexed RAG on a growing archive?
 
-**1 January 2027** · [F629](llm-fundamentals/00629-e5-explicit/README.md) Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. Replace the lexical template with four unassigned continuous slots. Train on the contextual state at punctuation. Test reversals against the same inputs under damaged supervision. Then measure actual comparisons of a conventional online similarity index against the F624 reference and the time and similarity paths.
+**1 January 2027** · [F630](llm-fundamentals/00630-e5-prefix/README.md) A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. Compare a conventional HNSW similarity index with F624 on the same growing archive. Count distance calls in both writes and queries. Then compare time and similarity paths at equal work. Separate empirical scaling of the graph from the bounded tree search and measure whether old hits survive.
 
 ## Can one objective serve both single passages and sets of sessions?
 

@@ -548,3 +548,13 @@ decodes the actual model token, even for empty memory. Inspect
 and final-only decisions. Require a loss after changing the first
 answer and its later occurrence. Keep this operation distinct from
 autonomous question generation.
+
+### Compare internal direction with actual answers
+
+[F630](llm-fundamentals/00630-e5-prefix/README.md) trains four
+continuous positions from paired teacher states. Use the F627
+archive and the F630 Makefile. Check `teacher.json` for directional
+signs across colors and `test.json` for the actual owner answers.
+Always compare them with the independently checked `audit.json`.
+A perfect sign requires the partner and teacher state. The reader
+only sees one prefix. Report both results.

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 630 experiments listed. [F00629](00629-e5-explicit/README.md) · [Run the suite](../MEMORY_EVAL.md). Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text.
+**State (2027-01-01)** · 631 experiments listed. [F00630](00630-e5-prefix/README.md) · [Run the suite](../MEMORY_EVAL.md). A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -804,7 +804,7 @@ pip install torch numpy
 | [00627-e5-reader](./00627-e5-reader/) | Verified | One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. |
 | [00628-e5-bridge](./00628-e5-bridge/) | Verified | With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. |
 | [00629-e5-explicit](./00629-e5-explicit/) | Verified | Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. |
-| [00630-e5-prefix](./00630-e5-prefix/) | Running | Can a four-slot event prefix use only contextual supervision to preserve reversed transfers? |
+| [00630-e5-prefix](./00630-e5-prefix/) | Verified | A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
