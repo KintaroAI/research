@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Will a varied training stream improve ownership on new colors?
+## Will extending the same graph search improve placement stability?
 
-**1 January 2027** · [F647](llm-fundamentals/00647-e5-certify/README.md) All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. Test whether varying the color of F646 training events improves the same answers on four unused colors. Keep people, questions and update counts fixed. Keep red success and held-color panels as distinct requirements.
+**1 January 2027** · [F648](llm-fundamentals/00648-e5-colors/README.md) Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. Test whether holding the best 32 unexpanded candidates lets the bounded graph spend unused reads effectively. Freeze the original path and compare continuing by nearest versus a displaced choice.
 
 ## Can one objective serve both single passages and sets of sessions?
 

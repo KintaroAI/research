@@ -2542,3 +2542,7 @@ retrieval failures from limits of the reader.
 ## Keep actor identity and direction as separate checks
 
 **1 January 2027** · [F647](llm-fundamentals/00647-e5-certify/README.md) All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. The narrow word list explained none of the 11,520 decisions. Retain the original wording metric and count direction as a diagnostic. Test what happens if only the participants are repaired.
+
+## Measure both initial acquisition and transfer over time
+
+**1 January 2027** · [F648](llm-fundamentals/00648-e5-colors/README.md) Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. Keep the existing stability criterion. An extension should compare red-only and varied training at equal additional work and count returning successes by name and color.

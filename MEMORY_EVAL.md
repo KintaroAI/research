@@ -700,3 +700,9 @@ both individual answers and whole groups under the nuisance change.
 original groups with the full ordinary vocabulary. Only one of the
 two new combinations passed. Report both names, exact wording,
 direction and answer panels separately.
+
+### Compare variation in training against the original condition
+
+[F648](llm-fundamentals/00648-e5-colors/README.md) improved unused
+colors at a cost on red. Keep compute, questions and pairs matched.
+Report panel identities and ties as well as accuracy.

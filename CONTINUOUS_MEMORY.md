@@ -932,6 +932,12 @@ All 11,520 full-vocabulary choices matched the 81-token pool. The protected proj
 
 An event can be very close in wording and correctly describe the action while losing a participant. Test actor and verb repairs separately before changing retrieval.
 
+## [F648](llm-fundamentals/00648-e5-colors/README.md) · Changing an irrelevant color during training
+
+Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. Only one of those two panels survived to 1,024. All eight pairs were familiar. This does not establish generalization to new people.
+
+Count the same complete panels over time before adding supervision or testing new people. Keep the matched red-only trajectory as the control.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

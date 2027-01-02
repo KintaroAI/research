@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F648] Vary an irrelevant attribute while keeping names, questions, teacher and compute fixed. Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names.
+
 [F647] Test an entire input vocabulary, then cross the familiar word sets. All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. Count preserved meaning separately from literal wording.
 
 [F646] Change one irrelevant input after a small fit, and require success at two checkpoints. Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. Distinguish learning the repeated requests from using the rule elsewhere.
@@ -5202,7 +5204,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1291 numbered reports**. The 746 recent records include replications,
+As of 2027-01-01 the toolbox links all **1292 numbered reports**. The 747 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5210,7 +5212,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 648 | [F22]–[F647] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 649 | [F22]–[F648] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6521,3 +6523,4 @@ Run `./research check` after editing.
 [F645]: llm-fundamentals/00645-e5-expand/README.md
 [F646]: llm-fundamentals/00646-e5-acquire/README.md
 [F647]: llm-fundamentals/00647-e5-certify/README.md
+[F648]: llm-fundamentals/00648-e5-colors/README.md
