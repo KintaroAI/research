@@ -17,6 +17,8 @@ Adding one predicted color token to the same role check raised rejection from 3,
 
 **Next question** · [Seven kinds of summary](RECURSIVE_SUMMARIES.md#one-passage-several-kinds-of-summary). Study one at a time, starting with **event and roles**. [F260](llm-fundamentals/00260-subword-events/README.md) copied every clause but missed every paraphrase whose name order changed. Freeze the [shared writer](RECURSIVE_SUMMARIES.md#sharing-the-encoder-across-levels) and compare two noisy views with two descriptions of the same event, using the same role reversals in both. See `./lab queue memory-equivalence`. This remains a proposal. Keep the closed exam sealed.
 
+**Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
+
 **Integration still open** · Test bounded retrieval plus verification on larger natural archives with absent or conflicting facts. Measure source coverage before judging the reader. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`.
 
 **Six-hour window complete** · [45 studies and synthesis](MEMORY_SIX_HOURS.md) · [Searchable offline notebook](/home/user/data/research/llm-fundamentals/2027-01-02-memory/index.html). The [bounded graph](llm-fundamentals/00663-e5-six/README.md) and the cue checks have been evaluated on separate tasks. Their combination remains untested.

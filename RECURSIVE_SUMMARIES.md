@@ -40,14 +40,42 @@ Keep three choices independent.
   Two vectors can jointly describe one event. Their positions alone
   do not assign one to the topic and the other to the roles.
 
-Once two kinds work independently, try writing both for the same
-passage under one source ID. At the next level, merge event summaries
-with event summaries and topic summaries with topic summaries. Keep
-one tree of source spans and child pointers. Each kind can use a
-different writer. Compare that design with one shared writer and
-separate outputs, and with one larger summary at the same total
-storage and search cost. Check whether dropping each kind selectively
-hurts the intended task. Record which original supports a recall.
+## Child summaries form the next passage
+
+**User proposal.** Every encoder reads the same passage and writes its
+own kind of summary. Concatenate the complete summaries of consecutive
+children in source order. That sequence is itself a passage for **every**
+encoder at the next level. Keep one tree of source spans and child
+pointers.
+
+```text
+First passage   [A B C D] → encoders A, B, C → [E1 T1 St1]
+Second passage  [E F G H] → encoders A, B, C → [E2 T2 St2]
+
+Parent input    [E1 T1 St1 | E2 T2 St2]
+                   ├─ encoder A reads all six → E11   (event)
+                   ├─ encoder B reads all six → T11   (topic)
+                   └─ encoder C reads all six → St11  (state)
+
+Parent output   [E11 T11 St11]
+Next input      [E11 T11 St11 | E12 T12 St12] → same three encoders → …
+```
+
+The bar marks a child boundary. Each symbol can stand for one or more
+vectors. All three outputs at a level can be computed in parallel.
+For example, if the second passage says “She gave it back,” the
+event encoder can use the first child's state to identify who held
+the pen. The state encoder can use the return event to update who
+holds it now. No encoder needs another encoder's unfinished output
+at the same level.
+
+Study one kind at a time to establish what it contributes. Once two
+kinds are available, compare full access with a control where each
+encoder sees only its own kind. Keep the input positions and compute
+budget fixed. Shuffle just the state summaries between similar passages
+to test whether a gain in identifying the actor depends on the right
+state. Check unambiguous sentences too. Count the cost of every writer,
+stored vector and lookup.
 
 ## Sharing the encoder across levels
 
@@ -61,11 +89,12 @@ include a level embedding. Both call the same Transformer. The
 [E5 experiments](llm-fundamentals/00619-e5-routing/README.md) used
 a separate frozen passage encoder and a learned merger or averaging.
 
-Sharing lets us test whether the same computation works at different
-scales. It does not force agreement. Compare a direct and a recursive
-encoding of **the same ordered span**, for example `E(A B C D)` and
-`E(E(A B), E(C D))`. This requires a direct input path covering the
-full span. F263 fixes the leaf length at eight subwords. Until that
+Sharing weights across levels is independent of sharing inputs across
+kinds. Let `S(X)` collect all encoder outputs for passage X in a fixed
+order. Compare the event component of `S(A B C D)` with the event
+component of `S([S(A B), S(C D)])`. Both describe **the same ordered
+span**. The direct encoder must be able to read the whole span.
+F263 fixes the leaf length at eight subwords. Until that
 path is available, test semantic ranking separately at each depth.
 Only consider a separate merger if a controlled comparison shows
 that sharing harms transfer. Keep the original leaf controls.
@@ -136,7 +165,7 @@ BookSum hit rate at ten from 78.49% to 85.57%. QuALITY question answering
 was 31.23% against 31.89% for averaging. Success on broad similarity leaves
 fine details unresolved.
 
-## Proposed writer
+## First test with one kind of summary
 
 Start with the existing [subword tree](llm-fundamentals/dev/subword_tree.py)
 and [contrastive objective](llm-fundamentals/dev/align_objectives.py).
@@ -153,7 +182,8 @@ across conditions. E5 remains an external retrieval reference.
 8 subwords D → encoder → [d1 d2] ┘
 ```
 
-Each node emits two 256-dimensional vectors. A small projection of both
+In this single-kind test each node emits two 256-dimensional vectors.
+Together they describe one event. A small projection of both
 produces a normalized 128-dimensional search key. The projection can
 discard wording while the full pair still supports reconstruction.
 The next merge consumes the full pair from each child. The key alone
@@ -196,8 +226,9 @@ far fewer bytes. Report both, along with pointers and model size.
    ranking objective and exhaustive leaf scoring. Score repeated true
    occurrences as multiple valid paths. Never provide the cue at write time.
 4. **Test masked prediction separately.** From visible neighbors predict
-   the hidden child's representation with a separate predictor. Use
-   normalized targets from a frozen encoder or a slowly updated teacher.
+   the hidden child's representation with a separate predictor. Hide
+   every summary of that child when testing prediction from neighbors.
+   Normalize targets from a frozen encoder or a slowly updated teacher.
    Compare the same number of updates with and without this loss.
    Multiple continuations can be plausible. A point prediction may average
    them, a risk explored in [this text JEPA study](https://arxiv.org/abs/2607.23531).
