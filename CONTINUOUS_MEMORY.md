@@ -816,6 +816,12 @@ Using one list of 81 training tokens with the protected projection kept all 118 
 
 The addresses and grammar were given. Verify entire-vocabulary decoding, genuinely unseen expressions and a retrieval path before assuming this scales to a free-form journal.
 
+## [F639](llm-fundamentals/00639-e5-cap/README.md) · Bounded writes make indexed similarity search cheaper on this workload
+
+A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered. The bound applies to work at fixed width and degree with preallocated storage. The original stream put old targets early.
+
+Preserve exact originals and the stock graph as controls. The method stores every vector plus links. A cheaper approximate index does not itself solve multi-step reasoning.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

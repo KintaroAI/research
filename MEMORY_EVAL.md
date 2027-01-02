@@ -635,3 +635,11 @@ compare the unrestricted answers with the matching continuous reader.
 Test against a pooled list, rotated names and the unprotected fit.
 Keep vocabulary coverage explicit and record which successes survived
 both compression and later learning.
+
+### Bound an index during construction too
+
+[F639](llm-fundamentals/00639-e5-cap/README.md) tests a cap on both
+traversal and updates. Apply the same traversal to stock and cheaper
+graphs, verify each operation and recompute stored distances. Report
+maintenance, scored queries, non-scoring work, snapshot costs and
+clipped traces separately. Check changes of arrival order.

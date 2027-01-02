@@ -30,3 +30,4 @@ score:
 	$(PY) -m e5_memory.cap_score $(ARGS)
 audit:
 	$(PY) -m e5_memory.cap_audit $(ARGS)
+	$(PY) page.py "$(OUT)"

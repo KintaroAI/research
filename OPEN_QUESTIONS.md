@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can logarithmic work limits preserve the graph advantage after charging insertion?
+## Does the bounded graph depend on the placement of old targets?
 
-**1 January 2027** · [F638](llm-fundamentals/00638-e5-lexical/README.md) Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. Test hard limits on similarity index writes and lookups against F631. Count every similarity evaluation and require at least 522 of the same 580 old retrieval successes. F638 works at a supplied address. Keep that distinction explicit in future end-to-end comparisons.
+**1 January 2027** · [F639](llm-fundamentals/00639-e5-cap/README.md) A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered. Rebuild the bounded and stock graphs in the three other F632 orders. Check how many of the same 580 old successes survive every order and charge insertion each time. Use exactly the same questions and verify canonical IDs after remapping.
 
 ## Can one objective serve both single passages and sets of sessions?
 

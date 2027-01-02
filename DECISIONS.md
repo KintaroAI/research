@@ -2506,3 +2506,7 @@ retrieval failures from limits of the reader.
 ## Keep the protected word reconstruction as a constrained reference
 
 **1 January 2027** · [F638](llm-fundamentals/00638-e5-lexical/README.md) Using one list of 81 training tokens with the protected projection kept all 118 previously correct Old panels and raised New from 46 to 84. Rotating the predicted names erased every panel. Removing protection lost every Old panel. All words were familiar and the system reconstructed a fixed template. Use the pooled list when testing whether position hints were necessary. Verify novel vocabulary and crossed combinations separately before using this as general memory.
+
+## Bound the write as well as the read
+
+**1 January 2027** · [F639](llm-fundamentals/00639-e5-cap/README.md) A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered. Keep cached similarities and limited edits as a candidate. Hold traversal fixed before attributing losses to graph construction. Check order sensitivity next.

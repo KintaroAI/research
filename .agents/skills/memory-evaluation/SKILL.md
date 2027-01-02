@@ -92,6 +92,9 @@ If asked only to explain existing results, use the reference directly.
   For [F638](../../../MEMORY_EVAL.md#read-the-stored-words-with-one-shared-vocabulary)
   decode before the question. Compare the same map with continuous
   input, pooled vocabulary and deliberately rotated names.
+  For [F639](../../../MEMORY_EVAL.md#bound-an-index-during-construction-too)
+  separate search from link maintenance. Verify every charged operation,
+  including writes, and replay stored edges before trusting a hard cap.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.
