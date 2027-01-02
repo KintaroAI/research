@@ -1,0 +1,93 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00650-e5-cues.md",
+  "plan_sha256": "a071d2e454f44d594fd54191b7f0fcca6f75f5f8127422916b7a73a0330d3adb",
+  "claim": "Can decoded actor and role keys retrieve the correct transfer and preserve 90 percent of previously solved combinations without a supplied event ID?",
+  "setup": "Issue every cue once against each balanced pool. Compare archived text, Aligned and Prior reading at the same chosen address.",
+  "input": [
+    {
+      "metric": "panel",
+      "group": "archives",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Every event typed in 64 reshuffled archives with 128 independent cue strings. Replay all F656 event embeddings."
+    },
+    {
+      "metric": "panel",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Every event typed in 64 reshuffled archives with 128 independent cue strings. Replay all F656 event embeddings."
+    },
+    {
+      "metric": "panel",
+      "group": "passages",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Every event typed in 64 reshuffled archives with 128 independent cue strings. Replay all F656 event embeddings."
+    }
+  ],
+  "control": [
+    {
+      "metric": "controls",
+      "group": "positive",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Require one true address per cue, no reversed-role success and sixteen equally frequent answers to every cue across archives"
+    },
+    {
+      "metric": "controls",
+      "group": "displaced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Require one true address per cue, no reversed-role success and sixteen equally frequent answers to every cue across archives"
+    },
+    {
+      "metric": "controls",
+      "group": "balanced",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Require one true address per cue, no reversed-role success and sixteen equally frequent answers to every cue across archives"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "previous",
+      "group": "Text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Reproduce all F656 open answer counts including opposite addresses"
+    },
+    {
+      "metric": "previous",
+      "group": "Prior",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Reproduce all F656 open answer counts including opposite addresses"
+    },
+    {
+      "metric": "previous",
+      "group": "Aligned",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Reproduce all F656 open answer counts including opposite addresses"
+    },
+    {
+      "metric": "previous",
+      "group": "ReverseText",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Reproduce all F656 open answer counts including opposite addresses"
+    }
+  ]
+}
