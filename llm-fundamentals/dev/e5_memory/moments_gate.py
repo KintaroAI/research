@@ -10,7 +10,7 @@ from .audit import load, require
 from .campaign import Setup, verify
 from .drift_cases import queries, validate
 from .drift_gate import confirm
-from .drift_path import project, read, record, verify_reference
+from .drift_path import project, read, record
 from .drift_run import projection_data
 from .model import digest
 from .moments import prepare
@@ -72,7 +72,10 @@ def check(prior,codes,books,incoming,qwen,out,spec):
             x = record(prior,incoming,cell,"test",name=="Byte0")
             soft,_ = project(reader,model,table,train,x)
             read(reader,rows,name,soft)
-            verify_reference(rows,ref,name,name)
+            # F636 records keep a single Soft address across every checkpoint.
+            require(all(r["address"]["Soft"]==base["address"]["Soft"] and
+                        all(r[k][name]==base[k][name] for k in ("pred","top"))
+                        for r,base in zip(rows,ref,strict=True)),(cell,name,"F636 prediction"))
             gate.passed("reference",group,len(rows))
     gate.passed("eligibility","cells",2)
     gate.passed("storage","cells",2)
