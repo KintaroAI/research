@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F628] Check the order of superficially interchangeable evidence. With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. The direct city pilot with a different prompt got 382. Treat comparisons across prompts as descriptive.
+
 [F627] Transcribe a stored event to a fixed Qwen input template. One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. Holding order fixed gave 512 and no complete panels. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. This tests supervised transcription on familiar words with a supplied address.
 
 [F626] Hold the first result fixed and follow a name in its body that was absent from the question. A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Question-only promotion reached 647. Shifting entrants while keeping the same displaced paragraphs reached 626. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. No answer quality claim.
@@ -5162,7 +5164,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1271 numbered reports**. The 726 recent records include replications,
+As of 2027-01-01 the toolbox links all **1272 numbered reports**. The 727 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5170,7 +5172,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 628 | [F22]–[F627] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 629 | [F22]–[F628] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6461,3 +6463,4 @@ Run `./research check` after editing.
 [F625]: llm-fundamentals/00625-e5-latent/README.md
 [F626]: llm-fundamentals/00626-e5-links/README.md
 [F627]: llm-fundamentals/00627-e5-reader/README.md
+[F628]: llm-fundamentals/00628-e5-bridge/README.md

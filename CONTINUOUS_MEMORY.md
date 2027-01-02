@@ -750,6 +750,12 @@ One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership an
 
 Nearest lexical choices recovered every held-out event. The adapter was trained to reconstruct five embedding positions. It does not establish that Qwen could use an opaque memory or learn an unsupervised vocabulary.
 
+## [F628](llm-fundamentals/00628-e5-bridge/README.md) · A correct intermediate answer can be ignored
+
+With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. No main city requests were used. [Inspect the pilot](/home/user/data/research/llm-fundamentals/exp_00628/001_bridge/).
+
+Only 93 of 256 display swaps kept the same output. The pilot used actual predictions as the earlier answer. Retain this as a negative control for literal query reuse.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 628 experiments listed. [F00627](00627-e5-reader/README.md) · [Run the suite](../MEMORY_EVAL.md). One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119.
+**State (2027-01-01)** · 629 experiments listed. [F00628](00628-e5-bridge/README.md) · [Run the suite](../MEMORY_EVAL.md). With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -802,7 +802,7 @@ pip install torch numpy
 | [00625-e5-latent](./00625-e5-latent/) | Verified | Masked prediction retrieved 7,948/8,439 article targets at the end of search but recovered 383/470 conversations against 388 for averaging. At the unseen merge it got 5,058 against 5,074 with a displaced target from the same article. It missed the primary test. |
 | [00626-e5-links](./00626-e5-links/) | Verified | A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. |
 | [00627-e5-reader](./00627-e5-reader/) | Verified | One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. |
-| [00628-e5-bridge](./00628-e5-bridge/) | Running | Can a generated name connect an old transfer with new facts in the same context? |
+| [00628-e5-bridge](./00628-e5-bridge/) | Verified | With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

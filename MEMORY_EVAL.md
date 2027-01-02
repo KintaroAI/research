@@ -528,3 +528,12 @@ pair clusters, actor swaps and tied top tokens. Reload the adapter
 for exact decisions and use `audit.json` for the independent tally.
 The earlier city task failed on raw text. No city test is admitted
 by that run.
+
+### Intervene on a generated intermediate
+
+[F628](llm-fundamentals/00628-e5-bridge/README.md) checks how the
+frozen reader uses its own generated name in a second turn. The
+`check` target stops on the failed original control. Run `stopped`
+on the same directory to verify the saved pilot. Do not treat the
+absence of a main score as zero recall. Check both display orders
+and preserve the original owner answers in the intervention log.

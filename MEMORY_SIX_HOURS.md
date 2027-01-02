@@ -12,7 +12,7 @@ negative result if a mechanism fails. Do not change the target after seeing a sc
 | 2 | [F624](llm-fundamentals/00624-e5-growth/README.md) · Can insertion and lookup both grow logarithmically? | Check actual work and accuracy from 1,024 to 131,072 passages against exact search. |
 | 3 | [F625](llm-fundamentals/00625-e5-latent/README.md) · Does predicting missing information make better summaries? | Compare retrieval, reconstruction and masked latent prediction. Test unseen depth and collapse. |
 | 4 | [F626](llm-fundamentals/00626-e5-links/README.md) · Can the first return lead to a second fact? | Break links and compare extra search on the same evidence pool. |
-| 5 | [F627](llm-fundamentals/00627-e5-reader/README.md) · Can a frozen reader reason directly from summaries? | Verify the reader on originals, empty and wrong memory before teaching an interface. |
+| 5 | [F627](llm-fundamentals/00627-e5-reader/README.md) [F628](llm-fundamentals/00628-e5-bridge/README.md) · Can a frozen reader reason directly from summaries? | Verify the reader on originals, empty and wrong memory before teaching an interface. |
 | 6 | Do time and similarity complement each other? | Compare two search paths with one path at equal total work. |
 | 7 | When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
 | 8 | Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
@@ -31,3 +31,5 @@ linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the c
 **[F626](llm-fundamentals/00626-e5-links/README.md)** · A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool.
 
 **[F627](llm-fundamentals/00627-e5-reader/README.md)** · One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped.
+
+**[F628](llm-fundamentals/00628-e5-bridge/README.md)** · With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers.

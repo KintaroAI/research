@@ -59,6 +59,9 @@ If asked only to explain existing results, use the reference directly.
   For [F627](../../../MEMORY_EVAL.md#read-an-e5-transfer-with-frozen-qwen)
   keep training, pilot and test name pairs disjoint. Treat each
   later question as a separately qualified use of the stored event.
+  For [F628](../../../MEMORY_EVAL.md#intervene-on-a-generated-intermediate)
+  the original text gate failed. Use the stopped pilot to check
+  display order before attributing an error to memory.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

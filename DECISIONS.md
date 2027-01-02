@@ -2462,3 +2462,7 @@ retrieval failures from limits of the reader.
 ## Separate preserving a transfer from combining it with later facts
 
 **1 January 2027** · [F627](llm-fundamentals/00627-e5-reader/README.md) One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. Use the reader interface as a positive reference. Do not infer opaque reasoning or storage efficiency. Change the protocol before using the city task.
+
+## Check reference resolution before using an intermediate name
+
+**1 January 2027** · [F628](llm-fundamentals/00628-e5-bridge/README.md) With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. Exchange the generated cue itself. Do not attribute failure to the stored representation if an intact original already fails.
