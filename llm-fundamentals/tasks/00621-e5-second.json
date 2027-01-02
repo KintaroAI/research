@@ -1,0 +1,157 @@
+{
+  "id": "memory-second",
+  "plan": "llm-fundamentals/tasks/00621-e5-second.md",
+  "plan_sha256": "31825d32e9f6ea8183a38b0d1d9dc59a9a23c8d2a10b6c13252ea2e0634d445b",
+  "claim": "Does low first-result similarity recover at least 60 percent of the possible extra hits using half as many second searches?",
+  "setup": "F632 logged paths only. No labels, later cues, group or second results available to policy. Fixed 1-in-2 budget.",
+  "input": [
+    {
+      "metric": "trace",
+      "group": "requests",
+      "op": "==",
+      "limit": 1,
+      "min_count": 9098,
+      "reason": "Terminals, scores, charges and all placements verified"
+    },
+    {
+      "metric": "trace",
+      "group": "paths",
+      "op": "==",
+      "limit": 1,
+      "min_count": 18196,
+      "reason": "Terminals, scores, charges and all placements verified"
+    },
+    {
+      "metric": "cases",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Verify source coverage and all diagnostic strata"
+    },
+    {
+      "metric": "cases",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Verify source coverage and all diagnostic strata"
+    },
+    {
+      "metric": "cases",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Verify source coverage and all diagnostic strata"
+    },
+    {
+      "metric": "cases",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Verify source coverage and all diagnostic strata"
+    },
+    {
+      "metric": "cases",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Verify source coverage and all diagnostic strata"
+    }
+  ],
+  "control": [
+    {
+      "metric": "baseline",
+      "group": "exact",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Reproduce exact, solo and joint endpoint outcomes with original addresses"
+    },
+    {
+      "metric": "baseline",
+      "group": "solo",
+      "op": "==",
+      "limit": 1,
+      "min_count": 267,
+      "reason": "Reproduce exact, solo and joint endpoint outcomes with original addresses"
+    },
+    {
+      "metric": "baseline",
+      "group": "joint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 381,
+      "reason": "Reproduce exact, solo and joint endpoint outcomes with original addresses"
+    },
+    {
+      "metric": "baseline",
+      "group": "expected",
+      "op": "==",
+      "limit": 1,
+      "min_count": 324,
+      "reason": "Reproduce exact, solo and joint endpoint outcomes with original addresses"
+    },
+    {
+      "metric": "direction",
+      "group": "intact",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Planted uncertainty and reversed uncertainty under paid calls"
+    },
+    {
+      "metric": "direction",
+      "group": "reverse",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Planted uncertainty and reversed uncertainty under paid calls"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "scope",
+      "group": "future",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Alter unavailable future and private information"
+    },
+    {
+      "metric": "scope",
+      "group": "hidden",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Alter unavailable future and private information"
+    },
+    {
+      "metric": "budget",
+      "group": "endpoint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 467,
+      "reason": "Exactly one within each pair and all actual work charged"
+    },
+    {
+      "metric": "budget",
+      "group": "prefix",
+      "op": "==",
+      "limit": 1,
+      "min_count": 383,
+      "reason": "Exactly one within each pair and all actual work charged"
+    },
+    {
+      "metric": "budget",
+      "group": "orders",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Exactly one within each pair and all actual work charged"
+    }
+  ]
+}

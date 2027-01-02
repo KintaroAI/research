@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F632](llm-fundamentals/00632-e5-dual/README.md)
 Two trees retained 381/580 exact hits against 325 and 291 for single wider trees at 2,020 comparisons. Scattering the same passages reversed that lead. WideNear retained 211 and Dual 127. Dual preserved only 45 across all four placements. The 934 exact rankings stayed fixed. Only 28 of 521 Dual hits after moving the block to the end were waiting leaf roots.
 
-**Next** · Check whether the first return can allocate one extra search per two arrivals. Compare a rolling threshold on cosine or gap against a fair coin at identical cost. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-second`. Keep the closed exam sealed.
+**Running** · [F633](llm-fundamentals/00633-e5-second/README.md), lab second633. Check whether the first return can allocate one extra search per two arrivals. Compare a rolling threshold on cosine or gap against a fair coin at identical cost. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-second`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
