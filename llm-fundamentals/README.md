@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 680 experiments listed. [F00679](00679-s4-objectives/README.md) · [S4 expansion](../S4_EXPANSION.md) · [Run the suite](../MEMORY_EVAL.md). With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer.
+**State (2027-01-02)** · 681 experiments listed. [F00680](00680-s4-readers/README.md) · [S4 expansion](../S4_EXPANSION.md) · [Run the suite](../MEMORY_EVAL.md). Across four readers, all 631 errors after masked S2 recovery with RP involved Billy as first mention. Restoring the true first vector or rewriting from decoded words fixed every error.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -854,7 +854,7 @@ pip install torch numpy
 | [00677-event-spacing](./00677-event-spacing/) | Verified | Five lengths, three gaps, five window schedules. At ten pieces, both correct events were proposed in all 13,824 cases. Sentence-guided overlap kept 12,648 pairs versus 5,356 using every window. Only lengths eight and nine met the per-stream floor. At eleven the required span exceeded one leaf. No schedule passed every length. |
 | [00678-s4-probe](./00678-s4-probe/) | Verified | The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar. |
 | [00679-s4-objectives](./00679-s4-objectives/) | Verified | With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text. |
-| [00680-s4-readers](./00680-s4-readers/) | Running | When S2 is hidden, why can the recovered text be correct while a previously perfect role reader chooses the wrong person? |
+| [00680-s4-readers](./00680-s4-readers/) | Verified | Across four readers, all 631 errors after masked S2 recovery with RP involved Billy as first mention. Restoring the true first vector or rewriting from decoded words fixed every error. Changing the probe seed did not fix the bias. These readers share a design and training set. All four parents were fixed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

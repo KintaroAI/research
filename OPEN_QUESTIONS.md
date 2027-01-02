@@ -1442,4 +1442,8 @@ local and copy predictors. Charge both calls and score intact text.
 ## Is a name-specific failure tied to just one reader?
 
 **2 January 2027** · [F679](llm-fundamentals/00679-s4-objectives/README.md) With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text. Repeat the role readout with independent seeds. Replace one slot at a time and compare matched random perturbations to the systematic errors.
+
+## Can direct expansion preserve natural word neighborhoods?
+
+**2 January 2027** · [F680](llm-fundamentals/00680-s4-readers/README.md) Across four readers, all 631 errors after masked S2 recovery with RP involved Billy as first mention. Restoring the true first vector or rewriting from decoded words fixed every error. Changing the probe seed did not fix the bias. These readers share a design and training set. All four parents were fixed. Compare raw S2 and frozen decoder features on the open F328 cross-word galleries. Require an original signal before interpreting preservation.
 <!-- end open S4 expansion -->

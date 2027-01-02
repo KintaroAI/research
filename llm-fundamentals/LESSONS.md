@@ -1034,3 +1034,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F678](00678-s4-probe/README.md) Moving inner slots across positions lost every complete middle window. Decoding and rewriting recovered them. Qualify the reader on the exact grammar before interpreting losses.
 
 [F679](00679-s4-objectives/README.md) Mask before writing. Agreement alone lost 408 exact triples with the middle missing. A supervised reader still failed on one name despite exact text.
+
+[F680](00680-s4-readers/README.md) A cosine-matched perturbation can be harmless while an equally large reconstruction error changes a specific role. Swap one vector at a time.

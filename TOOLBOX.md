@@ -2245,6 +2245,8 @@ decisions. Test deeper descents and streaming speed separately.
 
 ### Packing subwords into learned summaries
 
+[F680] Check the direction of a representation error with one-slot replacements and matched angular perturbations. Across four readers, all 631 errors after masked S2 recovery with RP involved Billy as first mention. Restoring the true first vector or rewriting from decoded words fixed every error. Changing the probe seed did not fix the bias. These readers share a design and training set. All four parents were fixed.
+
 [F679] Remove an input before writing, measure shared mistakes, and score the readout per identity even on perfect passages. With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text.
 
 [F678] Include both a cheap slot join and a decode-and-rewrite control when testing overlapping summaries. The frozen S2 reader recovered 6,144/6,144 familiar transfers. A binary root using only the endpoints matched it after decoding and rewriting the middle. Joining the inner slots recovered 55.58% of transfers and zero complete windows. The original probe failed on shifted grammar.
@@ -5266,7 +5268,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-02 the toolbox links all **1323 numbered reports**. The 778 recent records include replications,
+As of 2027-01-02 the toolbox links all **1324 numbered reports**. The 779 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5274,7 +5276,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 680 | [F22]–[F679] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 681 | [F22]–[F680] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6617,3 +6619,4 @@ Run `./research check` after editing.
 [F677]: llm-fundamentals/00677-event-spacing/README.md
 [F678]: llm-fundamentals/00678-s4-probe/README.md
 [F679]: llm-fundamentals/00679-s4-objectives/README.md
+[F680]: llm-fundamentals/00680-s4-readers/README.md

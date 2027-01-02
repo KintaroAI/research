@@ -33,3 +33,9 @@ The supervised reader handled new pairs of known names. It got 98.44% with new v
 With S2 hidden, ordered reconstruction plus masking recovered 4,095/4,096 complete triples and 97.71% of familiar transfers. Rewriting through text recovered every triple and transfer. Agreement alone reduced missing-middle triple recovery from 93.53% to 83.57%. All 141 role errors after masking involved Billy despite perfect transfer text.
 
 Both masked runs passed the aggregate criterion. Adding agreement tripled training time without rescuing the name failures. [Inspect three-window examples](/home/user/data/research/llm-fundamentals/exp_00679/001_objectives/explorer.html).
+
+## [F680](llm-fundamentals/00680-s4-readers/README.md) · Separate directional errors from the magnitude of summary drift
+
+Across four readers, all 631 errors after masked S2 recovery with RP involved Billy as first mention. Restoring the true first vector or rewriting from decoded words fixed every error. Changing the probe seed did not fix the bias. These readers share a design and training set. All four parents were fixed.
+
+Using just the restored first vector with the original second gave 605 errors. Randomizing the displacement direction at the same angle gave zero across four draws. The primary test remains conditional on known templates.
