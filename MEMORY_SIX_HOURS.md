@@ -1,0 +1,23 @@
+# Continuous memory experiments · 1–2 January 2027
+
+Six-hour research window from 01:11 to 07:11 UTC on 2 January (19:11–01:11 Chicago).
+One RTX 3090. Open data only. Keep originals available, preserve one interleaved
+stream and separate retrieval from answering. Use the lab to qualify each study
+before the main run. Stop at the deadline, log unfinished work, and keep a
+negative result if a mechanism fails. Do not change the target after seeing a score.
+
+| Order | Question | Decision |
+|---|---|---|
+| 1 | [F623](llm-fundamentals/00623-e5-budget/README.md) · Where should extra search go? | Compare the first and last cuts at equal maximum work. |
+| 2 | Can insertion and lookup both grow logarithmically? | Check actual work and accuracy from 1,024 to 131,072 passages against exact search. |
+| 3 | Does predicting missing information make better summaries? | Compare retrieval, reconstruction and masked latent prediction. Test unseen depth and collapse. |
+| 4 | Can the first return lead to a second fact? | Break links and compare extra search on the same evidence pool. |
+| 5 | Can a frozen reader reason directly from summaries? | Verify the reader on originals, empty and wrong memory before teaching an interface. |
+| 6 | Do time and similarity complement each other? | Compare two search paths with one path at equal total work. |
+| 7 | When is another lookup worth its cost? | Spend a fixed extra allowance by uncertainty or independently of it. |
+| 8 | Does quantization keep relationships? | Compare continuous summaries, 4,096 codes and residual information. |
+| 9 | Can old memory survive changes to the encoder or reader? | Evaluate archived codes across versions with a frozen reference. |
+
+Prioritize 1–5. Pursue later steps in the remaining time as their controls
+allow. Document each admission, source revision, result and limitation in the
+linked study. The [handoff](REUSABLE_PREDICTORS.md#where-to-resume) tracks the current step.

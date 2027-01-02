@@ -1,0 +1,165 @@
+{
+  "id": "memory-routing",
+  "plan": "llm-fundamentals/tasks/00611-e5-budget.md",
+  "plan_sha256": "d952b90b3d0d0f6bc70ce295625e3e8fdf728c4f2c5861ae29a2604dcbb19dca",
+  "claim": "Which additional reads help complete LongMemEval retrieval at four records?",
+  "setup": "Frozen F615 E5, F622 A, Group seed 610, 32/16/8 vs 40/16/8 vs 32/16/16",
+  "input": [
+    {
+      "metric": "pinned",
+      "group": "short",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Preserve the frozen vectors and reference outputs."
+    },
+    {
+      "metric": "pinned",
+      "group": "F622",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Preserve the frozen vectors and reference outputs."
+    },
+    {
+      "metric": "cases",
+      "group": "one",
+      "op": "==",
+      "limit": 1,
+      "min_count": 170,
+      "reason": "Preserve denominator and unsupported cases."
+    },
+    {
+      "metric": "cases",
+      "group": "many",
+      "op": "==",
+      "limit": 1,
+      "min_count": 300,
+      "reason": "Preserve denominator and unsupported cases."
+    },
+    {
+      "metric": "cases",
+      "group": "over",
+      "op": "==",
+      "limit": 1,
+      "min_count": 14,
+      "reason": "Preserve denominator and unsupported cases."
+    },
+    {
+      "metric": "cases",
+      "group": "absent",
+      "op": "==",
+      "limit": 1,
+      "min_count": 30,
+      "reason": "Preserve denominator and unsupported cases."
+    }
+  ],
+  "control": [
+    {
+      "metric": "target",
+      "group": "early",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6,
+      "reason": "Identify previous failure groups before evaluating gains."
+    },
+    {
+      "metric": "target",
+      "group": "late",
+      "op": "==",
+      "limit": 1,
+      "min_count": 46,
+      "reason": "Identify previous failure groups before evaluating gains."
+    },
+    {
+      "metric": "positive",
+      "group": "early",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "A loses the target and selective widening restores it."
+    },
+    {
+      "metric": "positive",
+      "group": "late",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "A loses the target and selective widening restores it."
+    },
+    {
+      "metric": "parity",
+      "group": "A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Reproduce archived controls including a singleton."
+    },
+    {
+      "metric": "parity",
+      "group": "singleton",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Reproduce archived controls including a singleton."
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "tied",
+      "group": "A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Handle original order, ties and partial groups."
+    },
+    {
+      "metric": "tied",
+      "group": "Early",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Handle original order, ties and partial groups."
+    },
+    {
+      "metric": "tied",
+      "group": "Late",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Handle original order, ties and partial groups."
+    },
+    {
+      "metric": "exhaustive",
+      "group": "A",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Full opening must match raw scores."
+    },
+    {
+      "metric": "exhaustive",
+      "group": "Early",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Full opening must match raw scores."
+    },
+    {
+      "metric": "exhaustive",
+      "group": "Late",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Full opening must match raw scores."
+    },
+    {
+      "metric": "fixed",
+      "group": "prefix",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Late widening cannot affect earlier decisions."
+    }
+  ]
+}

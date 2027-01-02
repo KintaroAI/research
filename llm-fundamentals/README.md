@@ -797,6 +797,7 @@ pip install torch numpy
 | [00620-e5-geometry](./00620-e5-geometry/) | Verified | F619’s single-vector Transformer retained higher effective rank than averaging within all 500 LongMemEval histories at merge three. Its top choice agreed with averaging on 42.4% of queries over complete groups. Matching cosine rose from .108 to .913 after centering. A common shift changes competition with raw passages but cannot explain new winners among fully merged groups. |
 | [00621-e5-repair](./00621-e5-repair/) | Verified | On LongMemEval, averaging kept all evidence on 388/470, the original Transformer on 379, the hybrid on 383, alignment on 377 and mixed-depth training on 380. All three changes improved held-out SQuAD retrieval but missed 390 on conversation memory. Mixed training cut lone-window wins from 64 to 2 of 64. Every method still got 46/58 on the supported subset. |
 | [00622-e5-middle](./00622-e5-middle/) | Verified | Frozen seed 619, no updates. Learned scores only in the middle recovered 387/470 LongMemEval questions against 388 for averaging and 383 for the hybrid. Mean pair scores recovered six of seven targeted misses but kept only two of the hybrid’s five gains. Both conversation intervals include zero. |
+| [00623-e5-budget](./00623-e5-budget/) | Running | Widen the first or last selection at equal maximum work. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
