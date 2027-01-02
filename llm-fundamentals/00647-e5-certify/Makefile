@@ -24,7 +24,7 @@ OLDARGS="$(PRIOR)" "$(CODES)" "$(BOOKS)" "$(INCOMING)" "$(MOMENTS)" "$(LEXICAL)"
 ARGS="$(PRIOR)" "$(CODES)" "$(BOOKS)" "$(INCOMING)" "$(MOMENTS)" "$(LEXICAL)" "$(ALIASES)" "$(PREVIOUS)" "$(QWEN)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
 .PHONY: all setup check verify test audit
-all: setup check test audit
+all: setup check test audit roles
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_certify e5_memory.test_canonical e5_memory.test_vocab e5_memory.test_lexical e5_memory.test_drift_cases
@@ -37,3 +37,6 @@ test: verify
 	$(PY) -m e5_memory.vocab_run $(OLDARGS)
 audit:
 	$(PY) -m e5_memory.certify_audit $(ARGS)
+.PHONY: roles
+roles:
+	$(PY) -m e5_memory.certify_roles "$(PRIOR)" "$(INCOMING)" "$(QWEN)" "$(OUT)"
