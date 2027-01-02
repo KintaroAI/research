@@ -1,0 +1,149 @@
+{
+  "id": "memory-lexical",
+  "plan": "llm-fundamentals/tasks/00638-e5-actors.md",
+  "plan_sha256": "d1966fb5bac1028be342b913b0cdaab0014148c0261d859e55798fe2333ca1c9",
+  "claim": "Does correcting the two names restore at least half the text panel count and outperform correcting the action on new names with old verbs?",
+  "setup": "F647 four raw cells. Keep addresses and projected words fixed, replace only named slots using ground truth. No fitting.",
+  "input": [
+    {
+      "metric": "records",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "True token IDs, event addresses, grammar and coverage"
+    },
+    {
+      "metric": "records",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "True token IDs, event addresses, grammar and coverage"
+    },
+    {
+      "metric": "records",
+      "group": "verbs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "True token IDs, event addresses, grammar and coverage"
+    },
+    {
+      "metric": "records",
+      "group": "new",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "True token IDs, event addresses, grammar and coverage"
+    },
+    {
+      "metric": "errors",
+      "group": "both",
+      "op": "==",
+      "limit": 1,
+      "min_count": 215,
+      "reason": "Reproduce the original actor and direction counts"
+    },
+    {
+      "metric": "errors",
+      "group": "verb",
+      "op": "==",
+      "limit": 1,
+      "min_count": 383,
+      "reason": "Reproduce the original actor and direction counts"
+    },
+    {
+      "metric": "errors",
+      "group": "wrong",
+      "op": "==",
+      "limit": 1,
+      "min_count": 460,
+      "reason": "Reproduce the original actor and direction counts"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "Text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Reproduce unrestricted top two and scores, including swaps"
+    },
+    {
+      "metric": "replay",
+      "group": "Open",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Reproduce unrestricted top two and scores, including swaps"
+    },
+    {
+      "metric": "replay",
+      "group": "Swap",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4096,
+      "reason": "Reproduce unrestricted top two and scores, including swaps"
+    },
+    {
+      "metric": "address",
+      "group": "Fixed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Replay fixed-order and unrelated controls for both open and swapped actors"
+    },
+    {
+      "metric": "address",
+      "group": "Unrelated",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8192,
+      "reason": "Replay fixed-order and unrelated controls for both open and swapped actors"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "fixtures",
+      "group": "masks",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12,
+      "reason": "Known replacements and disjoint donors"
+    },
+    {
+      "metric": "fixtures",
+      "group": "donors",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Known replacements and disjoint donors"
+    },
+    {
+      "metric": "fixtures",
+      "group": "invalid",
+      "op": "==",
+      "limit": 1,
+      "min_count": 5,
+      "reason": "Known replacements and disjoint donors"
+    },
+    {
+      "metric": "bank",
+      "group": "banks",
+      "op": "==",
+      "limit": 1,
+      "min_count": 48,
+      "reason": "Complete banks installed without using questions, unchanged reader"
+    },
+    {
+      "metric": "bank",
+      "group": "reader",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Complete banks installed without using questions, unchanged reader"
+    }
+  ]
+}

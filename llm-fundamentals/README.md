@@ -824,6 +824,7 @@ pip install torch numpy
 | [00647-e5-certify](./00647-e5-certify/) | Verified | All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. |
 | [00648-e5-colors](./00648-e5-colors/) | Verified | Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. |
 | [00649-e5-pending](./00649-e5-pending/) | Verified | Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. |
+| [00650-e5-actors](./00650-e5-actors/) | Running | Does correcting the two names restore at least half the text panel count and outperform correcting the action on new names with old verbs? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F649](llm-fundamentals/00649-e5-pending/README.md)
 Continuing from waiting graph candidates raised common old hits across four orders from 458 to 482 of 580. All 458 survived. The middle-rank control reached 474 at equal scores. The lead was uncertain. Last reached 520, two below the floor. The second graph improved from 460 to 488 but missed its floor by one. On both graphs, all recovered targets arrived by a semantic final link. Extra comparisons and queue work paid for the gains.
 
-**Next** · On F647, restore just the actors or the direction words, then rerun the frozen reader with matched wrong-actor controls. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Later test spending fewer query scores on chronological links and follow up on F648. Keep the closed exam sealed.
+**Running** · [F650](llm-fundamentals/00650-e5-actors/README.md), lab actors650. On F647, restore just the actors or the direction words, then rerun the frozen reader with matched wrong-actor controls. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Later test spending fewer query scores on chronological links and follow up on F648. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 
