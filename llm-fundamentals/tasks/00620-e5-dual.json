@@ -1,0 +1,165 @@
+{
+  "id": "memory-growth",
+  "plan": "llm-fundamentals/tasks/00620-e5-dual.md",
+  "plan_sha256": "bc79896f9898eabfdae3593c3a603329935205c1a3ca4f8d6ee6b1f7a8f6f2c7",
+  "claim": "Does pooling Time and Near beat either widened tree on old targets at identical total and leaf comparisons?",
+  "setup": "F624 exact, all eight work budgets, altered placements, original cues and disjoint controls.",
+  "input": [
+    {
+      "metric": "pinned",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Reference and groups preserved"
+    },
+    {
+      "metric": "pinned",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Reference and groups preserved"
+    },
+    {
+      "metric": "pinned",
+      "group": "requests",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6296,
+      "reason": "Reference and groups preserved"
+    },
+    {
+      "metric": "placements",
+      "group": "orders",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Reversible whole-stream mappings and exact boundary ranks"
+    },
+    {
+      "metric": "placements",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Reversible whole-stream mappings and exact boundary ranks"
+    }
+  ],
+  "control": [
+    {
+      "metric": "scoring",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Give the full source set then remove one member"
+    },
+    {
+      "metric": "scoring",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Give the full source set then remove one member"
+    },
+    {
+      "metric": "scoring",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Give the full source set then remove one member"
+    },
+    {
+      "metric": "scoring",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Give the full source set then remove one member"
+    },
+    {
+      "metric": "scoring",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Give the full source set then remove one member"
+    },
+    {
+      "metric": "rotation",
+      "group": "Time",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Intact and disjoint cue strength in all five arms"
+    },
+    {
+      "metric": "rotation",
+      "group": "Near",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Intact and disjoint cue strength in all five arms"
+    },
+    {
+      "metric": "rotation",
+      "group": "Dual",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Intact and disjoint cue strength in all five arms"
+    },
+    {
+      "metric": "rotation",
+      "group": "WideTime",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Intact and disjoint cue strength in all five arms"
+    },
+    {
+      "metric": "rotation",
+      "group": "WideNear",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Intact and disjoint cue strength in all five arms"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "mechanics",
+      "group": "sizes",
+      "op": "==",
+      "limit": 1,
+      "min_count": 8,
+      "reason": "Actual cost recurrence, known winners, tied and ragged rankings"
+    },
+    {
+      "metric": "mechanics",
+      "group": "duplicates",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Actual cost recurrence, known winners, tied and ragged rankings"
+    },
+    {
+      "metric": "mechanics",
+      "group": "ties",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "Actual cost recurrence, known winners, tied and ragged rankings"
+    },
+    {
+      "metric": "repeat",
+      "group": "initial",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "F624 narrow real prefix and independent complete scoring"
+    }
+  ]
+}
