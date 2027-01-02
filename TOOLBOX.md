@@ -2802,6 +2802,8 @@ kept 34.24% but only 567 distinct addresses in 768 excerpts.
 
 ### Using a continuous memory journal
 
+[F631] Count both index construction and query work. HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. The graph links can change. Eight snapshots restored all past searches.
+
 [F630] Match conditional changes and evaluate the actual answers independently. A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. Direction uses paired teacher states during evaluation. One isolated observation can be much harder.
 
 [F629] Use a generated entity literally as a new query. Repeating it improved 298/512 to 487 on the text pilot. Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. Substituting the opposite generated name gave only 155 correct cities. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name.
@@ -5168,7 +5170,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-01 the toolbox links all **1274 numbered reports**. The 729 recent records include replications,
+As of 2027-01-01 the toolbox links all **1275 numbered reports**. The 730 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5176,7 +5178,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 631 | [F22]–[F630] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 632 | [F22]–[F631] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6470,3 +6472,4 @@ Run `./research check` after editing.
 [F628]: llm-fundamentals/00628-e5-bridge/README.md
 [F629]: llm-fundamentals/00629-e5-explicit/README.md
 [F630]: llm-fundamentals/00630-e5-prefix/README.md
+[F631]: llm-fundamentals/00631-e5-graph/README.md

@@ -558,3 +558,13 @@ signs across colors and `test.json` for the actual owner answers.
 Always compare them with the independently checked `audit.json`.
 A perfect sign requires the partner and teacher state. The reader
 only sees one prefix. Report both results.
+
+### Compare indexed RAG with online trees
+
+[F631](llm-fundamentals/00631-e5-graph/README.md) uses the frozen
+F624 vectors and a pinned hnswlib archive. Its Makefile requires
+Linux x86-64 with AVX2. Search work comes from the distance callback.
+Verify `audit.json` and all eight snapshots. Compare retained exact
+hits, total successes and overlap separately. Include the full build
+once per alternative. Average lookup work alone can hide the cost
+of learning a new neighborhood.

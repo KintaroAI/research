@@ -768,6 +768,12 @@ A four-slot prefix preserved the sign of all 192 transfer reversals in hidden st
 
 Preserve a word-supervised reference. Shortening the record and changing the objective occurred together. Identifiable internal states do not establish individual role recovery.
 
+## [F631](llm-fundamentals/00631-e5-graph/README.md) · Count index maintenance separately from search
+
+HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. The graph exceeded 1,010 on 19 of 934 final queries. No hard bound. Even exact ranking got all sources for only 14/128 multi-step questions.
+
+Use HNSW width 32 as the current indexed reference. Keep originals and historical access separate. Budget the insertion workload and distinguish observed costs from growth guarantees.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 631 experiments listed. [F00630](00630-e5-prefix/README.md) · [Run the suite](../MEMORY_EVAL.md). A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers.
+**State (2027-01-01)** · 632 experiments listed. [F00631](00631-e5-graph/README.md) · [Run the suite](../MEMORY_EVAL.md). HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -805,7 +805,7 @@ pip install torch numpy
 | [00628-e5-bridge](./00628-e5-bridge/) | Verified | With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. |
 | [00629-e5-explicit](./00629-e5-explicit/) | Verified | Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. |
 | [00630-e5-prefix](./00630-e5-prefix/) | Verified | A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. |
-| [00631-e5-graph](./00631-e5-graph/) | Running | Does a counted HNSW index retain 90 percent of exact old hits at 131,072 windows below half the scan work? |
+| [00631-e5-graph](./00631-e5-graph/) | Verified | HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

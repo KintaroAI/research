@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## What is the cost of indexed RAG on a growing archive?
+## Does a dual tree earn its cost?
 
-**1 January 2027** · [F630](llm-fundamentals/00630-e5-prefix/README.md) A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. Compare a conventional HNSW similarity index with F624 on the same growing archive. Count distance calls in both writes and queries. Then compare time and similarity paths at equal work. Separate empirical scaling of the graph from the bounded tree search and measure whether old hits survive.
+**1 January 2027** · [F631](llm-fundamentals/00631-e5-graph/README.md) HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. Combine the F624 time and similarity paths and compare widening one path at exactly the same total and leaf comparisons. Move the same targets to new positions. Compare both paths with the same endpoint reference and report how many distinct leaves they score.
 
 ## Can one objective serve both single passages and sets of sessions?
 

@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F630](llm-fundamentals/00630-e5-prefix/README.md)
-A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. Intact got both roles right for just 5/512 event occurrences. Keep the actual downstream task as the decision.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F631](llm-fundamentals/00631-e5-graph/README.md)
+HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. The graph exceeded 1,010 on 19 of 934 final queries. No hard bound. Even exact ranking got all sources for only 14/128 multi-step questions.
 
-**Running** · [F631](llm-fundamentals/00631-e5-graph/README.md), lab graph631. Compare a conventional HNSW similarity index with F624 on the same growing archive. Count distance calls in both writes and queries. Then compare time and similarity paths at equal work. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Keep the closed exam sealed.
+**Next** · Combine the F624 time and similarity paths and compare widening one path at exactly the same total and leaf comparisons. Move the same targets to new positions. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-growth`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

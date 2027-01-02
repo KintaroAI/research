@@ -68,6 +68,9 @@ If asked only to explain existing results, use the reference directly.
   For [F630](../../../MEMORY_EVAL.md#compare-internal-direction-with-actual-answers)
   require actual role decisions after the hidden-state checks.
   Keep the damaged training objective separate from damaged events.
+  For [F631](../../../MEMORY_EVAL.md#compare-indexed-rag-with-online-trees)
+  count native insert and search comparisons. Retain the exact scan
+  and verify old requests using saved graph versions.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

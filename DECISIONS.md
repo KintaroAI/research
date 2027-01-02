@@ -2474,3 +2474,7 @@ retrieval failures from limits of the reader.
 ## Require usable downstream predictions before choosing a compact prefix
 
 **1 January 2027** · [F630](llm-fundamentals/00630-e5-prefix/README.md) A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. An observation can produce a detectable difference without informing the reader. F627 transcription remains the positive control. Test matching later continuations at the same prefix length.
+
+## Use a counted graph as the indexed retrieval reference
+
+**1 January 2027** · [F631](llm-fundamentals/00631-e5-graph/README.md) HNSW width 32 retained 561/580 old hits at 131,072 windows, averaging 739 comparisons per query. Time retained 267 and Near 199 at 1,010 each. Building the graph cost 428 million comparisons. Counting writes, the graph spent 1.94 times flat work across 6,296 requests. Retain the complete scan and the two bounded trees. The graph is a strong reference for quality and read cost. A shallow queue cannot guarantee a hard search budget.

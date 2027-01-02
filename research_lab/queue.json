@@ -1,14 +1,34 @@
 [
   {
+    "id": "memory-growth",
+    "track": "main",
+    "title": "Do two paths earn their cost at multiple target ages?",
+    "hypothesis": "Disjoint misses could justify adding a time path if a single wider tree cannot recover them.",
+    "test": "Compare paired paths with wider single paths at 2,020 equal dot products at the endpoint. Keep four final addresses. Report age, coverage, storage and duplicate work. Recheck target placements.",
+    "prerequisite": "Replay F624 after disjoint controls. Verify query comparisons per arm including duplicate leaves. Pin prefix and age, check exact evidence, damage and tie handling.",
+    "stop": "Stop for unequal work, changed inputs, or weak controls. Account separately for the 199 missing in both original paths.",
+    "cost": "CPU replays over saved F624 branches and matched controls.",
+    "evidence": [
+      "F631",
+      "F624",
+      "F623",
+      "F619",
+      "F615",
+      "F613",
+      "F597"
+    ]
+  },
+  {
     "id": "memory-graph",
     "track": "main",
-    "title": "How much work does conventional indexed RAG need to retain old hits?",
-    "hypothesis": "An approximate nearest-neighbor graph may preserve more old hits than average summaries when the archive grows.",
-    "test": "Use the F624 stream and HNSW. Count actual distances on every insertion and query. Measure costs, retention, exact overlap and snapshots.",
-    "prerequisite": "Pin all inputs and graph headers. Verify independent distance counters, native float precision, disjoint cue displacement and past query replay.",
-    "stop": "Stop if work or source coverage is uncertain. Separate empirical scaling from a logarithmic bound.",
-    "cost": "CPU only. One online graph, four search widths and replay.",
+    "title": "Can we retain HNSW quality with bounded search work and cheaper insertion?",
+    "hypothesis": "A capped search with limited construction may keep most successes while reducing maintenance and preventing long queries.",
+    "test": "Use F631 per-query accounting in a fixed comparison budget. Compare construction cost and retained responses with original graph and F624 trees on the same stream.",
+    "prerequisite": "Pin F631 snapshots and workload. Reproduce original graph winners, independent kernel counts and displaced controls. Charge every distance including upper levels.",
+    "stop": "Reject hidden linear work, changed inputs or failures on old or new sources. Keep empirical costs separate from a proof.",
+    "cost": "One CPU graph and counterchecked searches.",
     "evidence": [
+      "F631",
       "F624",
       "F626",
       "F612"
@@ -79,24 +99,6 @@
       "F621",
       "F620",
       "F619"
-    ]
-  },
-  {
-    "id": "memory-growth",
-    "track": "main",
-    "title": "Do two paths earn their cost at multiple target ages?",
-    "hypothesis": "Disjoint misses could justify adding a time path if a single wider tree cannot recover them.",
-    "test": "Compare paired paths with wider single paths at 2,020 equal dot products at the endpoint. Keep four final addresses. Report age, coverage, storage and duplicate work. Recheck target placements.",
-    "prerequisite": "Replay F624 after disjoint controls. Verify query comparisons per arm including duplicate leaves. Pin prefix and age, check exact evidence, damage and tie handling.",
-    "stop": "Stop for unequal work, changed inputs, or weak controls. Account separately for the 199 missing in both original paths.",
-    "cost": "CPU replays over saved F624 branches and matched controls.",
-    "evidence": [
-      "F624",
-      "F623",
-      "F619",
-      "F615",
-      "F613",
-      "F597"
     ]
   },
   {
