@@ -2578,3 +2578,7 @@ retrieval failures from limits of the reader.
 ## Use crossed pairs to measure transfer across vocabulary updates
 
 **2 January 2027** · [F656](llm-fundamentals/00656-e5-mixed/README.md) On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. Retain the direct readout for this grammar. Next distinguish name recovery from retrieval errors when the address is missing.
+
+## Keep the middle-cut improvement specific to articles
+
+**2 January 2027** · [F657](llm-fundamentals/00657-e5-stages/README.md) Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. Continue to use means as the conversation reference. Require an independent source for a claim of a reusable middle layer.

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Which summary levels benefited from predicting a hidden paragraph?
+## How much memory does a similarity graph need?
 
-**2 January 2027** · [F656](llm-fundamentals/00656-e5-mixed/README.md) On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. Isolate the top, middle and last cuts of F625 using frozen true-center and displaced-center trees on articles and open histories. Keep parent construction and child selection distinct.
+**2 January 2027** · [F657](llm-fundamentals/00657-e5-stages/README.md) Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. Test four-bit graph keys separately during insertion and retrieval. Verify complete restoration and measure retained old hits. Count storage and expanded working memory separately.
 
 ## Can one objective serve both single passages and sets of sessions?
 

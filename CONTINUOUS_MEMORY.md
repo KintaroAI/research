@@ -986,6 +986,12 @@ On previously unpaired people from two learning phases, direct E5 features solve
 
 Yes on most of these controlled transfers. A whole sentence can still lose a name. Verify address selection independently before relying on this as an end-to-end memory.
 
+## [F657](llm-fundamentals/00657-e5-stages/README.md) · Where did masked training help search?
+
+Across six orders of changing search decisions, the middle cut accounted for 32 of the 35 extra article hits from predicting the true hidden paragraph. On open histories using that training at the last two cuts yielded 379/470 against 372 for the displaced targets and 376 for changing only the top. Both paired intervals included zero. Keep the mean reference at 388. Replaying all eight score combinations locates the improvement without exchanging hidden states between models.
+
+Switch one decision at a time on independently constructed trees. A better final result can coexist with a weaker opening cut.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

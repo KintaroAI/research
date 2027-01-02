@@ -761,3 +761,10 @@ disappear as other records arrive.
 and changed one name at a time. Require matched complete panels across
 wordings. Count both answers correct on substitutions, including cases
 where the unchanged person remains the answer.
+
+### Separate tree construction from cuts
+
+[F657](llm-fundamentals/00657-e5-stages/README.md) keeps the input
+to each model familiar by constructing both complete trees. Replay
+the reachable descendants for each score choice and check that
+per-request changes over all orders add to the endpoint difference.
