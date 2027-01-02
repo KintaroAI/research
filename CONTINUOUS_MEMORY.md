@@ -744,6 +744,12 @@ A title mentioned only in the first result raised complete MuSiQue evidence from
 
 197 repairs used a new paragraph linked in the annotated forward direction. No decomposition reaches selection. Across all histories, any support fell by one. The benefit comes from completing chains after a good start.
 
+## [F627](llm-fundamentals/00627-e5-reader/README.md) · Use a known template to recover an ordered relation
+
+One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. Reversing the recalled actors cut accuracy to 10/1,024. Nearest training tokens recovered every slot, but the record costs 3,072 bytes against 32 for IDs.
+
+Nearest lexical choices recovered every held-out event. The adapter was trained to reconstruct five embedding positions. It does not establish that Qwen could use an opaque memory or learn an unsupervised vocabulary.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

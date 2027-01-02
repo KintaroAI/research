@@ -2458,3 +2458,7 @@ retrieval failures from limits of the reader.
 ## Keep a title from the first answer passage as an extra search cue
 
 **1 January 2027** · [F626](llm-fundamentals/00626-e5-links/README.md) A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. 197 gains followed an annotated forward link. Recheck under a bounded candidate list with fresh histories before using it as a general retrieval mechanism.
+
+## Separate preserving a transfer from combining it with later facts
+
+**1 January 2027** · [F627](llm-fundamentals/00627-e5-reader/README.md) One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. Use the reader interface as a positive reference. Do not infer opaque reasoning or storage efficiency. Change the protocol before using the city task.

@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can a frozen reader combine an old vector with a new fact?
+## Can a single intermediate answer qualify composition?
 
-**1 January 2027** · [F626](llm-fundamentals/00626-e5-links/README.md) A title mentioned only in the first result raised complete MuSiQue evidence from 633 to 835 of 2,417. It fixed 209 and broke seven. Only 9/405 four-step questions had all evidence. The method saw every title in a supplied pool. Teach an interface from a single frozen E5 event vector to frozen Qwen. Test reversed transfers and combine them with a later city assignment only if original text passes. Keep raw memory separate and count complete reversal panels. Retrieval gains alone cannot establish downstream use.
+**1 January 2027** · [F627](llm-fundamentals/00627-e5-reader/README.md) One E5 event transcribed into eight Qwen positions gave 1,014/1,024 ownership answers and 118/128 complete panels. Text gave 1,015 and 119. The direct city pilot failed even on text with 382/512 and zero complete panels. Main city testing stopped. Qualify city composition again by letting Qwen generate the owner before reading new visits in the same context. Intervene on that intermediate token alone. Compare complete panels, both answers and final city performance. Preserve the original pilot failure.
 
 ## Can one objective serve both single passages and sets of sessions?
 

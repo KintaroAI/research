@@ -56,6 +56,9 @@ If asked only to explain existing results, use the reference directly.
   For [F626](../../../MEMORY_EVAL.md#follow-a-title-from-a-retrieved-passage)
   qualify exclusive switches, compare against question cues and match
   both the number of promotions and which records they displace.
+  For [F627](../../../MEMORY_EVAL.md#read-an-e5-transfer-with-frozen-qwen)
+  keep training, pilot and test name pairs disjoint. Treat each
+  later question as a separately qualified use of the stored event.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

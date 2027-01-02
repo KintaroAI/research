@@ -516,3 +516,15 @@ the independent replay and `index.html` for individual examples.
 Preserve entrants and displaced addresses when damaging the links.
 Keep paragraph IDs distinct even if titles repeat. All candidates
 are present. This test cannot establish archive-scale cost or answers.
+
+### Read an E5 transfer with frozen Qwen
+
+[F627](llm-fundamentals/00627-e5-reader/README.md) stores one frozen
+event before presenting a question and teaches a five-position
+transcription interface. Use its Makefile in a fresh output directory
+with F590 and F612 weights. Inspect `pilot.json` and the allowed tasks
+in `qualification.json` before reading `test.json`. Check distinct
+pair clusters, actor swaps and tied top tokens. Reload the adapter
+for exact decisions and use `audit.json` for the independent tally.
+The earlier city task failed on raw text. No city test is admitted
+by that run.
