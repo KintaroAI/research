@@ -643,3 +643,11 @@ traversal and updates. Apply the same traversal to stock and cheaper
 graphs, verify each operation and recompute stored distances. Report
 maintenance, scored queries, non-scoring work, snapshot costs and
 clipped traces separately. Check changes of arrival order.
+
+### Move the same targets to a different position
+
+[F640](llm-fundamentals/00640-e5-placement/README.md) uses the
+F632 order hashes and the F639 stock and cheap graph controls.
+Recheck the flat answer sets, damage address translation and compare
+all insertions plus endpoint reads separately per order. Count common
+successes and keep linked cases separate.

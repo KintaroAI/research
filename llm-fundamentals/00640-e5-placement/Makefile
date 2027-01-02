@@ -32,3 +32,4 @@ score:
 	$(PY) -m e5_memory.place_score $(ARGS)
 audit:
 	$(PY) -m e5_memory.place_audit $(ARGS)
+	$(PY) page.py "$(OUT)"

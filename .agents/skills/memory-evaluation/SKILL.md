@@ -95,6 +95,9 @@ If asked only to explain existing results, use the reference directly.
   For [F639](../../../MEMORY_EVAL.md#bound-an-index-during-construction-too)
   separate search from link maintenance. Verify every charged operation,
   including writes, and replay stored edges before trusting a hard cap.
+  For [F640](../../../MEMORY_EVAL.md#move-the-same-targets-to-a-different-position)
+  check exact rankings after remapping and compare the identities of
+  retained successes across all placements.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

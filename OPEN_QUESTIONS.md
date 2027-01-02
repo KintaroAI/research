@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Does the bounded graph depend on the placement of old targets?
+## Can the same readout generalize beyond its supplied word list?
 
-**1 January 2027** · [F639](llm-fundamentals/00639-e5-cap/README.md) A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered. Rebuild the bounded and stock graphs in the three other F632 orders. Check how many of the same 580 old successes survive every order and charge insertion each time. Use exactly the same questions and verify canonical IDs after remapping.
+**1 January 2027** · [F640](llm-fundamentals/00640-e5-placement/README.md) The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. Test the F638 protected projection against the whole ordinary Qwen vocabulary and untrained combinations of familiar names and verbs. The cheaper graph still needs a separate construction study.
 
 ## Can one objective serve both single passages and sets of sessions?
 

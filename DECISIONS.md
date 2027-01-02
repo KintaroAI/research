@@ -2510,3 +2510,7 @@ retrieval failures from limits of the reader.
 ## Bound the write as well as the read
 
 **1 January 2027** · [F639](llm-fundamentals/00639-e5-cap/README.md) A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and used 90.83 million scores including writes. Flat used 222.04 million. Limiting search on the stock graph kept its 561 hits. Cheaper graph construction cost 16 net hits. No complete four-record chains were recovered. Keep cached similarities and limited edits as a candidate. Hold traversal fixed before attributing losses to graph construction. Check order sensitivity next.
+
+## Keep both the cost and quality controls across arrival orders
+
+**1 January 2027** · [F640](llm-fundamentals/00640-e5-placement/README.md) The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. Use the original and altered streams to test changes in edge selection. Keep the current work cap fixed. Separate targets with no incoming semantic links.

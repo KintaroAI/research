@@ -884,6 +884,12 @@ A graph with hard limits on inserts and reads kept 545 of 580 exact old hits and
 
 Preserve exact originals and the stock graph as controls. The method stores every vector plus links. A cheaper approximate index does not itself solve multi-step reasoning.
 
+## [F640](llm-fundamentals/00640-e5-placement/README.md) · The first placement hid a loss in graph quality
+
+The cheaper graph kept 545, 514, 519 and 517 of 580 old hits in four orders. Only 458 were common, against 528 for stock and 45 for two trees. Each order cost less than a flat scan in similarity scores, but all three new orders missed 522 hits. Dual surpassed the cheaper graph when old targets arrived last. Changing the traversal on the stock graph preserved its hit counts across all orders. Test link maintenance separately.
+
+Do not assume chronology and location are interchangeable with semantic retrieval. A lookup that succeeded before a move might need stronger links after a move.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare
