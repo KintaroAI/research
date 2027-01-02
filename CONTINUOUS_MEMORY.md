@@ -926,6 +926,12 @@ Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 o
 
 Keep the same names and relation and change only the color. Check both checkpoints before making a transfer claim.
 
+## [F647](llm-fundamentals/00647-e5-certify/README.md) · Only one new combination of familiar words passed
+
+All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. On that difficult combination 383/384 verbs preserved direction. The supplied event address, familiar words and fixed grammar limit the result.
+
+An event can be very close in wording and correctly describe the action while losing a participant. Test actor and verb repairs separately before changing retrieval.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

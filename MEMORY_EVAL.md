@@ -693,3 +693,10 @@ sets between routes, repeated title pairs and protected capacity.
 the repeated-example floor at 1,024 steps. A color change erased
 complete panels at that step. Track all checkpoints and require
 both individual answers and whole groups under the nuisance change.
+
+### Cross name and verb groups before claiming composition
+
+[F647](llm-fundamentals/00647-e5-certify/README.md) passed on the
+original groups with the full ordinary vocabulary. Only one of the
+two new combinations passed. Report both names, exact wording,
+direction and answer panels separately.

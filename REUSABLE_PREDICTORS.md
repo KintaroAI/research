@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F646](llm-fundamentals/00646-e5-acquire/README.md)
-Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. The 128-step result reproduced exactly. Only the last red checkpoint passed. A larger transfer run remains unqualified.
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F647](llm-fundamentals/00647-e5-certify/README.md)
+All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. On that difficult combination 383/384 verbs preserved direction. The supplied event address, familiar words and fixed grammar limit the result.
 
-**Running** · [F647](llm-fundamentals/00647-e5-certify/README.md), lab certify647. Retain the 1e−12 flag and certify close cosine winners with exact integer products. Replay all F644 probes, then test the protected projection with all ordinary input classes if qualified. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Resolve color sensitivity in the small reader task before scaling up. Keep the closed exam sealed.
+**Next** · Test whether varying the color of F646 training events improves the same answers on four unused colors. Keep people, questions and update counts fixed. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. F647 motivates an actor-only repair control. Pending graph work concerns the search frontier. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

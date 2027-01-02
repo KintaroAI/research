@@ -116,6 +116,9 @@ If asked only to explain existing results, use the reference directly.
   For [F646](../../../MEMORY_EVAL.md#vary-a-detail-that-should-leave-the-answer-unchanged)
   reproduce optimizer state and the original learning curve. Check
   known pairs on different colors before changing actors or wording.
+  For [F647](../../../MEMORY_EVAL.md#cross-name-and-verb-groups-before-claiming-composition)
+  preserve ambiguous close classes, compare exact contenders and
+  check the whole vocabulary before testing crossed combinations.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

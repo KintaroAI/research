@@ -2538,3 +2538,7 @@ retrieval failures from limits of the reader.
 ## Require the learned response to survive a color change
 
 **1 January 2027** · [F646](llm-fundamentals/00646-e5-acquire/README.md) Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. Keep the small panel test and add unused colors when comparing training mechanisms. An isolated good checkpoint cannot show stability.
+
+## Keep actor identity and direction as separate checks
+
+**1 January 2027** · [F647](llm-fundamentals/00647-e5-certify/README.md) All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. The narrow word list explained none of the 11,520 decisions. Retain the original wording metric and count direction as a diagnostic. Test what happens if only the participants are repaired.

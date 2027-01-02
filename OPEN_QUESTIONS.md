@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the reader resolve the flagged classes without a dictionary of training words?
+## Will a varied training stream improve ownership on new colors?
 
-**1 January 2027** · [F646](llm-fundamentals/00646-e5-acquire/README.md) Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. Retain the 1e−12 flag and certify close cosine winners with exact integer products. Replay all F644 probes, then test the protected projection with all ordinary input classes if qualified. Keep training-only color changes as a separate question for the four-slot reader.
+**1 January 2027** · [F647](llm-fundamentals/00647-e5-certify/README.md) All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. Test whether varying the color of F646 training events improves the same answers on four unused colors. Keep people, questions and update counts fixed. Keep red success and held-color panels as distinct requirements.
 
 ## Can one objective serve both single passages and sets of sessions?
 

@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-01)** · 647 experiments listed. [F00646](00646-e5-acquire/README.md) · [Run the suite](../MEMORY_EVAL.md). Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors.
+**State (2027-01-01)** · 648 experiments listed. [F00647](00647-e5-certify/README.md) · [Run the suite](../MEMORY_EVAL.md). All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -821,7 +821,7 @@ pip install torch numpy
 | [00644-e5-canonical](./00644-e5-canonical/) | Blocked | All 337 Qwen probes reproduced the input bytes and every next-token score. Two gaps between distinct inputs were below the required 1e−12. Only 252 of 256 unfamiliar token IDs were restored. The margin check stopped the ownership comparison. |
 | [00645-e5-expand](./00645-e5-expand/) | Verified | A second lookup raised complete evidence on the harder MuSiQue cases from 143/1,165 to 172 following a new link or 166 reading the original runner-up. Only 44 returns differed. The paired interval for Follow versus Parallel included zero. Protected slots blocked 299 of 405 four-source questions. |
 | [00646-e5-acquire](./00646-e5-acquire/) | Verified | Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. |
-| [00647-e5-certify](./00647-e5-certify/) | Running | Does the protected projection retain Old, learn New and transfer to crossed combinations using the full ordinary input vocabulary after certifying narrow margins? |
+| [00647-e5-certify](./00647-e5-certify/) | Verified | All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
