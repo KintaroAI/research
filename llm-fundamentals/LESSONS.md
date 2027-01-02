@@ -1014,3 +1014,5 @@ count direct errors for both sets of phrases. Stop before report edits.
 [F668](00668-event-roles/README.md) stores the two FP16 slots for each transfer once. Pair by unordered actors before sampling wording. Check every direction and mention order jointly. A failed direct read at a new position can coexist with an almost perfect decode.
 
 [F669](00669-event-geometry/README.md) With local cosine tests, balance each reversal and score all four comparisons jointly. Hold out a placement as well as a spelling.
+
+[F670](00670-event-writer/README.md) Train the same compressor at leaves and merges. Check isolated wording before interpreting a miss at a deeper node.

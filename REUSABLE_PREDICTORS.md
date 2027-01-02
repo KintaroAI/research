@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**In progress** · [F670](llm-fundamentals/00670-event-writer/README.md) · Can a shared, two-slot recursive Transformer trained for complete event recovery handle new people combinations, grammar and positions? See [campaign](EVENT_SUMMARIES.md), `./lab status events670` and [plan](llm-fundamentals/tasks/00658-event-writer.md). Check admission, logs and the existing output before resuming.
+**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F670](llm-fundamentals/00670-event-writer/README.md)
+The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging.
 
-**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F669](llm-fundamentals/00669-event-geometry/README.md)
-Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations.
-
-**Next** · Train a small shared recursive writer to preserve the event directly. Keep the F668 split and require recovery from the saved root alone. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
+**Next** · Compare frozen lexical and contextual features in the same event writer before changing the merge. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 

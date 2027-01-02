@@ -3004,9 +3004,9 @@
     ],
     "inputs": "Passages with the same two names and object but changed transfer direction, new actors and multiple locations.",
     "outputs": "Text integrity, individual direction decisions, supervised readout transfer and a separately labeled one-to-one assignment.",
-    "evidence": "F669 Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. F668 At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. F260 achieved exact reconstruction while reversing all changed-order choices. F300 expanded a root before applying a local probe. F316 four substitutions improved supervised accuracy on expanded children from 67.90% to 78.07%.",
+    "evidence": "F670 The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. F669 Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. F668 At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. F260 achieved exact reconstruction while reversing all changed-order choices. F300 expanded a root before applying a local probe. F316 four substitutions improved supervised accuracy on expanded children from 67.90% to 78.07%.",
     "limits": "Scripted cases, supervised readouts and the promise of different answers can inflate apparent understanding.",
-    "next": "Train a small shared recursive writer to preserve the event directly. Keep the F668 split and require recovery from the saved root alone.",
+    "next": "Compare frozen lexical and contextual features in the same event writer before changing the merge.",
     "related": {
       "finding-related-words-across-stories": "Check whether names or category explain an effect.",
       "practicing-unpredictable-symbols": "Control for copying improvements."
@@ -3021,9 +3021,13 @@
       "F302": "Role matching changed by −0.56 points with a wide interval. The two-query assignment has extra information.",
       "F316": "Backward accuracy was only 63.12% and the original readout was near chance. Eight was inconclusive on roles.",
       "F668": "At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations.",
-      "F669": "Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations."
+      "F669": "Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations.",
+      "F670": "At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging."
     },
     "code": [
+      "llm-fundamentals/dev/event_memory/writer.py:Writer",
+      "llm-fundamentals/dev/event_memory/writer.py:fit",
+      "llm-fundamentals/dev/event_memory/writer.py:audit",
       "llm-fundamentals/dev/event_memory/geometry.py:Project",
       "llm-fundamentals/dev/event_memory/geometry.py:margins",
       "llm-fundamentals/dev/event_memory/geo_audit.py:audit",

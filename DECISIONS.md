@@ -2640,3 +2640,7 @@ matched controls and removing each kind in turn.
 ## Matching equivalent events helps at the leaves
 
 **2 January 2027** · [F669](llm-fundamentals/00669-event-geometry/README.md) Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations. Keep the positive short paraphrase result while pausing this standalone search head. Reconsider after measuring a role-trained writer.
+
+## A shared role-trained writer transfers across positions
+
+**2 January 2027** · [F670](llm-fundamentals/00670-event-writer/README.md) The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging. Keep the writer for the known construction. Revisit language features because several test words never had supervised updates.

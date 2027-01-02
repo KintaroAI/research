@@ -2,13 +2,14 @@
   {
     "id": "memory-equivalence",
     "track": "exploration",
-    "title": "Can an event-trained writer move the same skill to new positions?",
-    "hypothesis": "A shared role-trained writer can carry the same transfer through repeated merges at new locations.",
-    "test": "Train a small shared recursive writer to preserve the event directly. Keep the F668 split and require recovery from the saved root alone.",
+    "title": "Can prior language features help on shifted grammar?",
+    "hypothesis": "Contextual features can transfer role signals to new construction types.",
+    "test": "Compare frozen lexical and contextual features in the same event writer before changing the merge.",
     "prerequisite": "Set event fidelity thresholds before fitting. Check the readout with correct role vectors and shuffled messages. Split before augmentation. Hold out actor pairs, wording families and positions. Balance both name orders and block positional shortcuts.",
     "stop": "Retain summaries that meet their own fidelity criteria for combined tests even if standalone search regresses. Pause only the failing search method. Diagnose a failed readout separately from the writer.",
-    "cost": "Start with a small supervised writer on the F668 controlled passages.",
+    "cost": "Frozen feature lookups and the same small writer fit.",
     "evidence": [
+      "F670",
       "F669",
       "F668",
       "F260",

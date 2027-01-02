@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## Can an event-trained writer move the same skill to new positions?
+## Can prior language features help on shifted grammar?
 
-**2 January 2027** · [F669](llm-fundamentals/00669-event-geometry/README.md) Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations. Train a small shared recursive writer to preserve the event directly. Keep the F668 split and require recovery from the saved root alone.
+**2 January 2027** · [F670](llm-fundamentals/00670-event-writer/README.md) The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging. Compare frozen lexical and contextual features in the same event writer before changing the merge.
 <!-- end open event summaries -->
