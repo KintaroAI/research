@@ -12,12 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**In progress** · [F676](llm-fundamentals/00676-event-duo/README.md) · Does sharing summaries help a local reader see a whole handoff, and what stops duplicate copies from occupying both slots in a recursive summary? See [campaign](EVENT_SUMMARIES.md), `./lab status events676` and [plan](llm-fundamentals/tasks/00664-event-duo.md). Check admission, logs and the existing output before resuming.
+**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F676](llm-fundamentals/00676-event-duo/README.md)
+Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap.
 
-**2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F675](llm-fundamentals/00675-event-windows/README.md)
-Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences.
-
-**Next** · Test whether overlapping parents preserve two nearby events together. Compare disjoint groups, a matched extra group and unrestricted access. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
+**Next** · Keep source positions and test fresh placements, varied sentence lengths and gaps. Measure geometric, extraction and ranking losses separately. See `./lab queue memory-equivalence`. Keep the closed exam sealed.
 
 **Recursive design** · [Child summaries form the next passage](RECURSIVE_SUMMARIES.md#child-summaries-form-the-next-passage). Once multiple kinds are available, every parent encoder reads all kinds from each child in order and produces its own kind. Restricting inputs to one kind is a control.
 

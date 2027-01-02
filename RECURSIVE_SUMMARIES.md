@@ -122,6 +122,8 @@ Share child references. Reusing a node does not create independent evidence or a
 
 The [frozen event writer](llm-fundamentals/dev/event_memory/record.py) remains the [F674](llm-fundamentals/00674-event-confirm/README.md) reference. [F675](llm-fundamentals/00675-event-windows/README.md) verified that changing upper overlap alone preserves its maximum. Text overlap changes which events are available. Measure both effects separately before choosing a stride. The best stride can differ by level and type.
 
+[F676](llm-fundamentals/00676-event-duo/README.md) identified a failure specific to retaining more than one event. In the two-slot reference, carry each candidate’s three selected token positions in source coordinates. At each level take the strongest record for each distinct position triple, then keep the best two. Equal words appearing later are a new occurrence. A shared child reached twice is the same evidence. The [implementation](llm-fundamentals/dev/event_memory/pair_record.py) keeps references into immutable storage. If the stream can rewind or branch, include a stable stream and version identifier as well. That extension remains a proposal.
+
 ## Sharing the encoder across levels
 
 Within one kind, start with **one set of Transformer weights** for

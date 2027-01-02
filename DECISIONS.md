@@ -2664,3 +2664,7 @@ matched controls and removing each kind in turn.
 ## Overlap text and summaries separately
 
 **2 January 2027** · [F675](llm-fundamentals/00675-event-windows/README.md) Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences. Preserve the F674 writer. Use overlap at text and recursive levels by default with disjoint controls. Choose step size by measured cost and coverage.
+
+## Distinguish a repeated path from a repeated event
+
+**2 January 2027** · [F676](llm-fundamentals/00676-event-duo/README.md) Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap. Use copied positions to identify repeated evidence in the two-event baseline. Preserve distinct occurrences with identical wording.

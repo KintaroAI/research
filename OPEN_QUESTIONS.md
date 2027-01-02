@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## Can overlapping parent summaries keep two events together?
+## Do overlapping event summaries hold up when sentence lengths change?
 
-**2 January 2027** · [F675](llm-fundamentals/00675-event-windows/README.md) Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences. Test whether overlapping parents preserve two nearby events together. Compare disjoint groups, a matched extra group and unrestricted access.
+**2 January 2027** · [F676](llm-fundamentals/00676-event-duo/README.md) Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap. Keep source positions and test fresh placements, varied sentence lengths and gaps. Measure geometric, extraction and ranking losses separately.
 <!-- end open event summaries -->

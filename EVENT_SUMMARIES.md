@@ -60,3 +60,9 @@ Keeping the two strongest blocks recovered both transfers in 10,224/10,240 examp
 Across eight cuts, step two preserved 80,700/81,920 events versus 30,317 with disjoint text. Including sentence ends in 15 windows preserved 81,686 versus 60,578 at regular step four. Step two lost 69 aligned successes. Upper overlap never changed a single maximum. The punctuation control exploits exact eight-piece sentences.
 
 [Inspect the windows](/home/user/data/research/llm-fundamentals/2027-01-02-events/overlap.html). See the [overlap design](RECURSIVE_SUMMARIES.md#overlap-at-every-level).
+
+## [F676](llm-fundamentals/00676-event-duo/README.md) · Distinguish a repeated path from a repeated event
+
+Overlapping local groups preserved 61,362/61,440 handoffs per order versus 51,135 at matched cost. Merging by source positions kept both events on 30,320/30,720 recursive tests. Unkeyed overlap repeated the winner in all 30,720 cases. A word key lost every genuine repeat. The unrestricted scan matched keyed overlap.
+
+[Inspect duplicate paths and repeated events](/home/user/data/research/llm-fundamentals/2027-01-02-events/pairs.html). The local advantage came entirely from geometric coverage.
