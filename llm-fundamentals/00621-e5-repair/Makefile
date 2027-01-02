@@ -17,8 +17,8 @@ export E5_CACHE=$(SHORT)
 export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -B
 .NOTPARALLEL:
-.PHONY: all setup check train transfer open geometry page
-all: setup check train transfer open geometry page
+.PHONY: all setup check train transfer open geometry audit page
+all: setup check train transfer open geometry audit page
 setup:
 	$(PY) ../../memory-eval check --sources "$(SOURCES)"
 	$(PY) -m unittest e5_memory.test_repair
@@ -32,5 +32,7 @@ open:
 	$(PY) -m e5_memory.trial_open "$(SOURCES)" "$(OUT)"
 geometry:
 	$(PY) -m e5_memory.repair_geometry "$(SOURCES)" "$(REF)" "$(OUT)"
+audit:
+	$(PY) -m e5_memory.repair_audit "$(WORK)" "$(OUT)" "$(SPEC)"
 page:
 	$(PY) page.py "$(OUT)"
