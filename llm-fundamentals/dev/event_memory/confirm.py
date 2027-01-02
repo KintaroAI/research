@@ -116,7 +116,7 @@ def confirm(roots,base,e5,prior,old,out,auditing):
             ptr.fit(net,train,lex,monitor,folder,SEED)
         fresh[name] = net.eval().requires_grad_(False)
     calibrations = {}
-    for arm,models in [('original',original),('fresh',fresh),('local',fresh),('e5',fresh)]:
+    for arm,models in [('original',original),('fresh',fresh),('local',original),('e5',original)]:
         folder = out/arm
         if not auditing:
             folder.mkdir()
