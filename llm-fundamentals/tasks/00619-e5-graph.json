@@ -1,0 +1,133 @@
+{
+  "id": "memory-graph",
+  "plan": "llm-fundamentals/tasks/00619-e5-graph.md",
+  "plan_sha256": "925cdfc2c8aaa79a98dce34c055a18e0e6718a0f36b13e61c9d04bb09db3cedf",
+  "claim": "Does a counted HNSW index retain 90 percent of exact old hits at 131,072 windows below half the scan work?",
+  "setup": "Unchanged F624 inputs. One serial growing graph, native kernel counter and frozen snapshot replay.",
+  "input": [
+    {
+      "metric": "workload",
+      "group": "entries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Pinned prefix and query hashes and coverage"
+    },
+    {
+      "metric": "workload",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Pinned prefix and query hashes and coverage"
+    },
+    {
+      "metric": "workload",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 6296,
+      "reason": "Pinned prefix and query hashes and coverage"
+    },
+    {
+      "metric": "known",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Recount F624 exact top-four old successes"
+    }
+  ],
+  "control": [
+    {
+      "metric": "cue",
+      "group": "exact",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Known old winners and article-disjoint damage on initial prefix"
+    },
+    {
+      "metric": "cue",
+      "group": "graph",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Known old winners and article-disjoint damage on initial prefix"
+    },
+    {
+      "metric": "valid",
+      "group": "first",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Record identity, distinct outputs, unavailable addresses and score checks"
+    },
+    {
+      "metric": "versions",
+      "group": "synthetic",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Synthetic future additions, repeated scores, ties, planted and absent targets"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "count",
+      "group": "insertion",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Native kernel and wrapper counts independently agree. Stock search unchanged"
+    },
+    {
+      "metric": "count",
+      "group": "query",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Native kernel and wrapper counts independently agree. Stock search unchanged"
+    },
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "All positives and missing-source controls by group"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "All positives and missing-source controls by group"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "All positives and missing-source controls by group"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "All positives and missing-source controls by group"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "All positives and missing-source controls by group"
+    }
+  ]
+}

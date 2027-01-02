@@ -805,6 +805,7 @@ pip install torch numpy
 | [00628-e5-bridge](./00628-e5-bridge/) | Verified | With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. |
 | [00629-e5-explicit](./00629-e5-explicit/) | Verified | Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. |
 | [00630-e5-prefix](./00630-e5-prefix/) | Verified | A four-slot prefix preserved the sign of all 192 transfer reversals in hidden states. Qwen got 392/1,024 ownership answers. The damaged control got 440. Neither solved a panel, versus 118/128 with supervised transcription. |
+| [00631-e5-graph](./00631-e5-graph/) | Running | Does a counted HNSW index retain 90 percent of exact old hits at 131,072 windows below half the scan work? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
