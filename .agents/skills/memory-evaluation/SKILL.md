@@ -143,6 +143,9 @@ If asked only to explain existing results, use the reference directly.
   For [F655](../../../MEMORY_EVAL.md#track-a-changing-full-search-reference)
   match eligibility at every size. Use immutable graphs saved before
   later writes and count edge inspections beyond similarity scores.
+  For [F656](../../../MEMORY_EVAL.md#combine-people-from-different-updates)
+  verify literal pair disjointness and all vocabulary exposures. Compare
+  changed and invariant answers, with the exact same memory address policy.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

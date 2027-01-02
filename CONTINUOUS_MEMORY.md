@@ -980,6 +980,12 @@ Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It
 
 The score budget held, but some correct answers went missing in between checks. A final total misses those gaps and the changing exact reference.
 
+## [F656](llm-fundamentals/00656-e5-mixed/README.md) · Can familiar people appear together in an unfamiliar transfer?
+
+On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. Supplying the two correct names alone to the earlier readout reproduced every text answer. The small F653 matrix matched all 8,192 name choices.
+
+Yes on most of these controlled transfers. A whole sentence can still lose a name. Verify address selection independently before relying on this as an end-to-end memory.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

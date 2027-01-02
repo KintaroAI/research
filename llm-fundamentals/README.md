@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 656 experiments listed. [F00655](00655-e5-walk/README.md) · [Run the suite](../MEMORY_EVAL.md). Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search.
+**State (2027-01-02)** · 657 experiments listed. [F00656](00656-e5-mixed/README.md) · [Run the suite](../MEMORY_EVAL.md). On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -830,7 +830,7 @@ pip install torch numpy
 | [00653-e5-folded](./00653-e5-folded/) | Verified | All 4,608 name choices and 6,144 reader predictions matched F651 under full ordinary token selection. Keeping 81 choices instead allowed a 664,848-byte readout with identical results. The compact matrix only handles the fixed word bank. Both variants retained all errors, including 41 missed panels out of 128 for new names with old verbs. |
 | [00654-e5-persist](./00654-e5-persist/) | Verified | At 2,048 updates four training colors yielded 199/256 unused-color answers and 13/32 panels against 104 and zero for red only. Eight panels passed both final checks. Only one of the five panels solved at 1,024 stayed correct at every later observation. The varied reader scored 61/64 on red against 64 for red only. |
 | [00655-e5-walk](./00655-e5-walk/) | Verified | Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. |
-| [00656-e5-mixed](./00656-e5-mixed/) | Running | Can the aligned readout preserve a familiar name from each update in the same transfer across both verb families? |
+| [00656-e5-mixed](./00656-e5-mixed/) | Verified | On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

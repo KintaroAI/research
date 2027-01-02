@@ -754,3 +754,10 @@ improves. Label how often performance was sampled.
 snapshots with visible exact lookups. Charge prior insertions once.
 Track common hits, losses and recoveries. Count exact answers that
 disappear as other records arrive.
+
+### Combine people from different updates
+
+[F656](llm-fundamentals/00656-e5-mixed/README.md) crossed both casts
+and changed one name at a time. Require matched complete panels across
+wordings. Count both answers correct on substitutions, including cases
+where the unchanged person remains the answer.

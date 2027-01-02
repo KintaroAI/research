@@ -21,8 +21,8 @@ export PYTHONPATH=$(abspath ../dev)
 PY=../dev/venv/bin/python -Bu
 ARGS="$(PRIOR)" "$(INCOMING)" "$(MOMENTS)" "$(CERT)" "$(IDENTITY)" "$(FOLDED)" "$(QWEN)" "$(E5)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
-.PHONY: all setup bank check test audit
-all: setup bank check test audit
+.PHONY: all setup bank check test audit page
+all: setup bank check test audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_identity e5_memory.test_certify
@@ -32,3 +32,5 @@ check test:
 	$(PY) -m e5_memory.mixed_run $@ $(ARGS)
 audit:
 	$(PY) -m e5_memory.mixed_audit $(ARGS)
+page:
+	$(PY) page.py "$(OUT)" "$(QWEN)"

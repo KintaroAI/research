@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Will the reader keep people from different updates in one record?
+## Which summary levels benefited from predicting a hidden paragraph?
 
-**2 January 2027** · [F655](llm-fundamentals/00655-e5-walk/README.md) Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. Cross one familiar name from each learning phase in the same sentence and check both verb families together. Compare text, both learned readouts and donor controls, keeping the same addresses.
+**2 January 2027** · [F656](llm-fundamentals/00656-e5-mixed/README.md) On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. Isolate the top, middle and last cuts of F625 using frozen true-center and displaced-center trees on articles and open histories. Keep parent construction and child selection distinct.
 
 ## Can one objective serve both single passages and sets of sessions?
 

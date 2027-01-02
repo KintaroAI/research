@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F655](llm-fundamentals/00655-e5-walk/README.md)
-Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. The graph paid 87.09 million scores just to insert records. Multi-source results stayed poor even for exact ranking. One original arrival order.
+**2 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F656](llm-fundamentals/00656-e5-mixed/README.md)
+On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. Supplying the two correct names alone to the earlier readout reproduced every text answer. The small F653 matrix matched all 8,192 name choices.
 
-**Running** · [F656](llm-fundamentals/00656-e5-mixed/README.md), lab mixed656. Cross one familiar name from each learning phase in the same sentence and check both verb families together. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-lexical`. Then isolate which F625 selections matter and check compressed graph keys. Keep the closed exam sealed.
+**Next** · Isolate the top, middle and last cuts of F625 using frozen true-center and displaced-center trees on articles and open histories. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-latent`. Then check compact graph keys and which evidence a second lookup should replace. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

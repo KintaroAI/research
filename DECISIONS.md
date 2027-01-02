@@ -2574,3 +2574,7 @@ retrieval failures from limits of the reader.
 ## Follow the same questions through graph growth
 
 **2 January 2027** · [F655](llm-fundamentals/00655-e5-walk/README.md) Semantic search kept 96.21% or more of exact old hits at each of eight sizes. It spent 91.44 million similarity scores with construction, against 222.04 million for flat search. Only 539/580 exact hits survived all eight sizes against 540 with immediate chronological links. Deferral inspected 16.4% more edges. No real fallback occurred. Retain both searches as controls. Semantic-first passed on arrival orders where the earlier policy struggled. At earlier sizes of the original order it showed no consistent gain.
+
+## Use crossed pairs to measure transfer across vocabulary updates
+
+**2 January 2027** · [F656](llm-fundamentals/00656-e5-mixed/README.md) On previously unpaired people from two learning phases, direct E5 features solved 442/512 combinations across both wordings, against 213 with the earlier readout and 483 on text. The aligned reader missed 41 combinations that text solved. All names were familiar, addresses supplied and the 81-token bank fixed. Retain the direct readout for this grammar. Next distinguish name recovery from retrieval errors when the address is missing.
