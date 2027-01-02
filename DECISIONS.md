@@ -2622,3 +2622,13 @@ retrieval failures from limits of the reader.
 ## Separate finding a candidate from verifying each known detail
 
 **2 January 2027** · [F667](llm-fundamentals/00667-e5-colorcheck/README.md) Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. Keep the compact graph, the role check and the explicit key as controls on different stages. Test their combined behavior before adopting it.
+
+## Retain summaries that preserve their intended information
+
+**2 January 2027 · User direction.** [F260](llm-fundamentals/00260-subword-events/README.md)
+showed that perfect copying can coexist with poor similarity rankings.
+[Evaluate each kind on its own terms](RECURSIVE_SUMMARIES.md#when-to-keep-a-summary).
+Keep qualifying summaries for combination trials even when standalone
+retrieval regresses. Whether different kinds improve one another remains
+open. Decide which to deploy after comparing the combined system with
+matched controls and removing each kind in turn.

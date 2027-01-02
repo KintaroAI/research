@@ -15,7 +15,7 @@ answer and a change it should notice. For example, take the passage
 
 | Kind | Question for this passage | Test of usefulness |
 |---|---|---|
-| Event and roles | Who lent the pen to whom? | Prefer “Sue borrowed from Ben” to “Ben borrowed from Sue” across different wordings. |
+| Event and roles | Who lent the pen to whom? | Given the summary, recover lender, object and borrower across paraphrases. Swap the roles and require both answers to change. |
 | Topic | What is this about? | Group stories about borrowing and returning things even when the people and objects change. |
 | Wording | Did the writer say “lent” or “gave”? | Recover exact words, names and numbers from the saved vectors alone. |
 | State change | Who held the pen after each action? | Answer Sue after the loan and Ben after the return. Delete the return and the final answer must change. |
@@ -39,6 +39,29 @@ Keep three choices independent.
 * **Capacity** determines how many vectors and bytes a kind gets.
   Two vectors can jointly describe one event. Their positions alone
   do not assign one to the topic and the other to the roles.
+
+## When to keep a summary
+
+**Keep a summary that reliably passes its own test even if using it
+alone makes tree retrieval worse.** Record three outcomes separately.
+
+| Question | How to test it | What the result decides |
+|---|---|---|
+| What information survives? | Supply the correct node directly. Run the test for its kind using only its saved vectors. Repeat by depth on held-out examples. | Which summaries to retain and where they work. |
+| Can this kind find a source on its own? | Search the tree at a fixed budget. Compare with averaging and record the first wrong branch. | Whether to use this particular search method alone. |
+| Does it help other kinds? | Compare the combined tree with and without each kind on the same cases. Measure retrieval and answers separately. | Which kinds help the combined system and at what cost. |
+
+Before fitting, set the reliability threshold, required subgroups and
+controls for each kind. Preserve qualifying checkpoints, readouts and
+test cases for combination trials. If only the leaves pass, retain
+the leaf representation and investigate the merge. If a result is
+uncertain, record that separately. For containment, the local test
+is whether a supplied parent signals that a cue occurs below it.
+End-to-end search also depends on all earlier branch choices.
+
+For example, a topic summary could select a chapter while an event
+summary disambiguates two transfers within it. Neither may retrieve
+the right passage reliably alone. This is a hypothesis to test.
 
 ## Child summaries form the next passage
 
@@ -69,13 +92,18 @@ the pen. The state encoder can use the return event to update who
 holds it now. No encoder needs another encoder's unfinished output
 at the same level.
 
-Study one kind at a time to establish what it contributes. Once two
-kinds are available, compare full access with a control where each
-encoder sees only its own kind. Keep the input positions and compute
-budget fixed. Shuffle just the state summaries between similar passages
-to test whether a gain in identifying the actor depends on the right
-state. Check unambiguous sentences too. Count the cost of every writer,
-stored vector and lookup.
+Study one kind at a time. Once two kinds qualify, compare each alone,
+both available only at search time, and both available at every merge
+and at search time. This separates better search from better parent
+summaries. Match total storage and search work with a larger single-kind
+control. Keep the same source spans, queries and read budget.
+
+Remove one kind before merging and rebuild affected ancestors. Removing
+it only at lookup can leave its information in the other parent vectors.
+Also shuffle that kind between similar passages at fixed input shape
+to test whether the correct pairing matters. Report gains and losses
+by query, including cases both single kinds missed. Count the cost
+of every writer, stored vector and lookup.
 
 ## Sharing the encoder across levels
 
@@ -239,8 +267,15 @@ the correct description a high probability under
 and repeat. Use the same relation for both directions only when the
 two descriptions are equivalent.
 
-**Cheapest probe.** Freeze the existing writer and fit only the search
-projection on cached messages. Use independent dropout in both arms.
+**First measure event content.** Freeze the existing writer. Give a
+small readout the correct cached message, with no text, child access
+or source ID. Score giver, object and recipient jointly on both
+directions of each transfer. Hold out wording, actor pairs and event
+locations. Verify the readout with known correct role vectors and
+shuffled messages. Report what the supervised readout can recover.
+
+**Separate similarity test.** Fit only the search projection on the
+same cached messages. Use independent dropout in both arms.
 In one arm the two inputs describe the event with identical words.
 In the other they use different descriptions. For example, generate
 both from a single record of giver, object and recipient. Hide those
@@ -266,11 +301,12 @@ If a frozen projection fails, the writer may need to change too.
   rank, slot redundancy and how often a few nodes win. Compare raw and
   merged score distributions. [F620](llm-fundamentals/00620-e5-geometry/README.md)
   found severe score drift even while vectors stayed distinct.
-* **Stop before scaling** if the gain vanishes on held-out wordings,
-  if swapping summaries leaves answers unchanged, or if the learned
-  branch still loses to averaging at the same search budget.
-  [F364](llm-fundamentals/00364-subword-reencode/README.md) makes the
-  original child-key average a particularly important control.
+* **Scope each stop to the failed test.** If changing the event leaves
+  role answers unchanged, investigate the writer and readout before
+  claiming event fidelity. If search loses to averaging, pause scaling
+  that standalone search method and [keep summaries that pass their
+  own test](#when-to-keep-a-summary). [F364](llm-fundamentals/00364-subword-reencode/README.md)
+  illustrates how the same recovered text can yield different search keys.
 
 The new hypothesis is that **different descriptions of the same event
 at several depths** will teach a more useful similarity than nearby
