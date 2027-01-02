@@ -33,3 +33,6 @@ replay:
 	$(PY) -m e5_memory.continue_run replay $(ARGS)
 audit:
 	$(PY) -m e5_memory.continue_audit $(ARGS)
+.PHONY: stride
+stride:
+	$(PY) -m e5_memory.continue_stride "$(QWEN)" "$(PRIOR)" "$(OUT)"
