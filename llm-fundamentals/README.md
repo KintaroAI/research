@@ -848,6 +848,7 @@ pip install torch numpy
 | [00671-event-features](./00671-event-features/) | Verified | Four frozen input paths, seed 670, 8,000 updates each. At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone. |
 | [00672-event-pointer](./00672-event-pointer/) | Verified | Four linear fits, seed 672, 2,000 updates each. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. |
 | [00673-event-fusion](./00673-event-fusion/) | Verified | Two fixed pointers from F672, three reductions. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. |
+| [00674-event-confirm](./00674-event-confirm/) | Running | Does the F673 whole-clause decision retain all 18 fidelity checks on untouched pairs with both the original and independently refitted pointers? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

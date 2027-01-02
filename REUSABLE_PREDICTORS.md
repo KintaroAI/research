@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F674](llm-fundamentals/00674-event-confirm/README.md) · Does the F673 whole-clause decision retain all 18 fidelity checks on untouched pairs with both the original and independently refitted pointers? See [campaign](EVENT_SUMMARIES.md), `./lab status events674` and [plan](llm-fundamentals/tasks/00662-event-confirm.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F673](llm-fundamentals/00673-event-fusion/README.md)
 Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event.
 

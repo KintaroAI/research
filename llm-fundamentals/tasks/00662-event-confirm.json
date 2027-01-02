@@ -1,0 +1,109 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00662-event-confirm.md",
+  "plan_sha256": "8785c4de0bd313dded35f85f1a8a93206f4fa8d65a5befea9c4b5bc61fed72ce",
+  "claim": "Does the F673 whole-clause decision retain all 18 fidelity checks on untouched pairs with both the original and independently refitted pointers?",
+  "setup": "Reserve all 80 unordered actor pairs at circular distances 14\u201316. Use only the original F668 training set for gradients and margin calibration. Verify saved F672 controls, copy the F673 Bound decision exactly, and compare the original fits to new fits with seed 674. No threshold adjustment or choice of checkpoint.",
+  "input": [
+    {
+      "metric": "actors",
+      "group": "disjoint",
+      "op": "==",
+      "limit": 1,
+      "min_count": 80,
+      "reason": "Unordered confirmation pairs absent from all prior fits and development cases"
+    },
+    {
+      "metric": "extra",
+      "group": "names",
+      "op": "==",
+      "limit": 1,
+      "min_count": 12,
+      "reason": "Fresh names are single pieces in both vocabularies"
+    },
+    {
+      "metric": "parse",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 10240,
+      "reason": "One exact unambiguous target and every position"
+    },
+    {
+      "metric": "parse",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 20480,
+      "reason": "One exact unambiguous target and every position"
+    },
+    {
+      "metric": "parse",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 40960,
+      "reason": "One exact unambiguous target and every position"
+    },
+    {
+      "metric": "parse",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 81920,
+      "reason": "One exact unambiguous target and every position"
+    }
+  ],
+  "control": [
+    {
+      "metric": "prior",
+      "group": "bound",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2048,
+      "reason": "Reproduce original fused bytes on development clauses"
+    },
+    {
+      "metric": "roles",
+      "group": "permuted",
+      "op": "==",
+      "limit": 0,
+      "min_count": 10240,
+      "reason": "A reversal never retains the giver"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "valid",
+      "group": "renderings",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Validate word alignment, cases and output accounting"
+    },
+    {
+      "metric": "valid",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Validate word alignment, cases and output accounting"
+    },
+    {
+      "metric": "valid",
+      "group": "collision",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Validate word alignment, cases and output accounting"
+    },
+    {
+      "metric": "valid",
+      "group": "depth",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Validate word alignment, cases and output accounting"
+    }
+  ]
+}
