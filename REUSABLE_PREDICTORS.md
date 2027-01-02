@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F648](llm-fundamentals/00648-e5-colors/README.md)
 Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. Only one of those two panels survived to 1,024. All eight pairs were familiar. This does not establish generalization to new people.
 
-**Next** · Test whether holding the best 32 unexpanded candidates lets the bounded graph spend unused reads effectively. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Next check F647 with actor-only repair, then revisit color stability. Keep the closed exam sealed.
+**Running** · [F649](llm-fundamentals/00649-e5-pending/README.md), lab pending649. Test whether holding the best 32 unexpanded candidates lets the bounded graph spend unused reads effectively. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-graph`. Next check F647 with actor-only repair, then revisit color stability. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

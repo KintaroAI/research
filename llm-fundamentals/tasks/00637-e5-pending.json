@@ -1,0 +1,253 @@
+{
+  "id": "memory-graph",
+  "plan": "llm-fundamentals/tasks/00637-e5-pending.md",
+  "plan_sha256": "06178cd7676c0b87c7cb88367772a8cf1d0748b57d20a3457a129fc4179a1112",
+  "claim": "Can retaining the frontier improve common hits against baseline and a matched displaced search, while keeping 522 of 580 per order?",
+  "setup": "Replay eight F640 and F642 endpoints. Change only the continuation after F639 search would stop.",
+  "input": [
+    {
+      "metric": "workload",
+      "group": "records",
+      "op": "==",
+      "limit": 1,
+      "min_count": 131072,
+      "reason": "Pinned workload, address mapping and original eligibility"
+    },
+    {
+      "metric": "workload",
+      "group": "cues",
+      "op": "==",
+      "limit": 1,
+      "min_count": 934,
+      "reason": "Pinned workload, address mapping and original eligibility"
+    },
+    {
+      "metric": "workload",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 580,
+      "reason": "Pinned workload, address mapping and original eligibility"
+    },
+    {
+      "metric": "workload",
+      "group": "orders",
+      "op": "==",
+      "limit": 1,
+      "min_count": 4,
+      "reason": "Pinned workload, address mapping and original eligibility"
+    },
+    {
+      "metric": "coverage",
+      "group": "old",
+      "op": "==",
+      "limit": 1,
+      "min_count": 638,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "newer",
+      "op": "==",
+      "limit": 1,
+      "min_count": 168,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "two",
+      "op": "==",
+      "limit": 1,
+      "min_count": 64,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "three",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Known single and full chain scoring"
+    },
+    {
+      "metric": "coverage",
+      "group": "four",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Known single and full chain scoring"
+    }
+  ],
+  "control": [
+    {
+      "metric": "replay",
+      "group": "Cheap",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3736,
+      "reason": "All prior answers and counter traces on the eight snapshots"
+    },
+    {
+      "metric": "replay",
+      "group": "Path",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3736,
+      "reason": "All prior answers and counter traces on the eight snapshots"
+    },
+    {
+      "metric": "cues",
+      "group": "Flat",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "H32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Same",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Bound",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Pending",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    },
+    {
+      "metric": "cues",
+      "group": "Shift",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Real and displaced early targets"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "probe",
+      "group": "insertions",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Instrumented kernel counts, saturation, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 49,
+      "reason": "Instrumented kernel counts, saturation, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "continued",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Instrumented kernel counts, saturation, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "cuts",
+      "op": "==",
+      "limit": 1,
+      "min_count": 72,
+      "reason": "Instrumented kernel counts, saturation, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "reachable",
+      "op": "==",
+      "limit": 1,
+      "min_count": 512,
+      "reason": "Instrumented kernel counts, saturation, ties and continuation"
+    },
+    {
+      "metric": "probe",
+      "group": "evicted",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Instrumented kernel counts, saturation, ties and continuation"
+    },
+    {
+      "metric": "pending",
+      "group": "streams",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Prefix equality, chain, displacement, cuts and ties"
+    },
+    {
+      "metric": "pending",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Prefix equality, chain, displacement, cuts and ties"
+    },
+    {
+      "metric": "pending",
+      "group": "prefixes",
+      "op": "==",
+      "limit": 1,
+      "min_count": 256,
+      "reason": "Prefix equality, chain, displacement, cuts and ties"
+    },
+    {
+      "metric": "pending",
+      "group": "chain",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Prefix equality, chain, displacement, cuts and ties"
+    },
+    {
+      "metric": "pending",
+      "group": "shift",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Prefix equality, chain, displacement, cuts and ties"
+    },
+    {
+      "metric": "pending",
+      "group": "cut",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Prefix equality, chain, displacement, cuts and ties"
+    },
+    {
+      "metric": "pending",
+      "group": "tie",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1,
+      "reason": "Prefix equality, chain, displacement, cuts and ties"
+    }
+  ]
+}

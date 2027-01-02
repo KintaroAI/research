@@ -823,6 +823,7 @@ pip install torch numpy
 | [00646-e5-acquire](./00646-e5-acquire/) | Verified | Four slots learned 60/64 red-box answers at 1,024 updates. They scored 179/448 on the same people and actions with other box colors. The previous checkpoint missed the 48-answer floor by one. No complete panel survived the color change at the end. |
 | [00647-e5-certify](./00647-e5-certify/) | Verified | All 11,520 full-vocabulary choices matched the 81-token pool. The protected projection kept 118/118 old successes and solved 84 New panels. Old names with new verbs passed with 99/128 panels. New names with old verbs failed with 11. Both names survived in 215/384 of those records. |
 | [00648-e5-colors](./00648-e5-colors/) | Verified | Training on four box colors raised answers on four unused colors from 99 to 153 of 256 at 1,024 updates. Complete panels rose from zero to five of 32. Red fell from 60 to 48 of 64. Only the final checkpoint passed. At 768 both unused panels came from one pair of names. |
+| [00649-e5-pending](./00649-e5-pending/) | Running | Can retaining the frontier improve common hits against baseline and a matched displaced search, while keeping 522 of 580 per order? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 
