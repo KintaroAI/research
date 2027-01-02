@@ -756,6 +756,12 @@ With a correct generated owner, asking about “that person” still got only 29
 
 Only 93 of 256 display swaps kept the same output. The pilot used actual predictions as the earlier answer. Retain this as a negative control for literal query reuse.
 
+## [F629](llm-fundamentals/00629-e5-explicit/README.md) · Reuse a generated cue directly
+
+Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. The text pilot rose from 298 to 487 of 512. Exchanging the generated name reduced city accuracy to 25. [Explore the questions](/home/user/data/research/llm-fundamentals/exp_00629/001_explicit/index.html).
+
+The continuous path retained 98 of 99 text panels, gained two and lost one. An exchanged generated name with unchanged memory returned only 155 correct cities. Strong evidence for binding in this narrow setup does not imply equivalent accuracy on unseen wording.
+
 ## Warming up the tree during reasoning
 
 **Idea for later · 1 January 2027** · Opening a branch could also prepare

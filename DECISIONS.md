@@ -2466,3 +2466,7 @@ retrieval failures from limits of the reader.
 ## Check reference resolution before using an intermediate name
 
 **1 January 2027** · [F628](llm-fundamentals/00628-e5-bridge/README.md) With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. Exchange the generated cue itself. Do not attribute failure to the stored representation if an intact original already fails.
+
+## Use a generated name as a literal query for new facts
+
+**1 January 2027** · [F629](llm-fundamentals/00629-e5-explicit/README.md) Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. The first answer and the two occurrences of the exchanged cue stayed under program control. Keep this as a supervised reference. There is no evidence that the model generated its own questions.

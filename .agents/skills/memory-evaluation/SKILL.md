@@ -62,6 +62,9 @@ If asked only to explain existing results, use the reference directly.
   For [F628](../../../MEMORY_EVAL.md#intervene-on-a-generated-intermediate)
   the original text gate failed. Use the stopped pilot to check
   display order before attributing an error to memory.
+  For [F629](../../../MEMORY_EVAL.md#ask-about-the-generated-name)
+  preserve both generated token occurrences in the control.
+  Report both answers correct separately from city-only accuracy.
 * Choose a failure to expose. Try `./memory-eval run bridges --system notebook --system recent`
   for indirect cues, `revisions` for time and missing evidence, or `chains` for partial matches.
   Use `nolima-fixed` for stable prefixes. Host words confounded the first NoLiMa panel.

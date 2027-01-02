@@ -537,3 +537,14 @@ frozen reader uses its own generated name in a second turn. The
 on the same directory to verify the saved pilot. Do not treat the
 absence of a main score as zero recall. Check both display orders
 and preserve the original owner answers in the intervention log.
+
+### Ask about the generated name
+
+[F629](llm-fundamentals/00629-e5-explicit/README.md) changes the
+second turn in F628. Use the archived F627 and F628 results, and
+run the F629 Makefile with a fresh output directory. The program
+decodes the actual model token, even for empty memory. Inspect
+`index.html` for the contrasts and `audit.json` for both-step
+and final-only decisions. Require a loss after changing the first
+answer and its later occurrence. Keep this operation distinct from
+autonomous question generation.

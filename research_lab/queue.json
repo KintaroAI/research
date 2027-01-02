@@ -1,14 +1,30 @@
 [
   {
+    "id": "memory-graph",
+    "track": "main",
+    "title": "How much work does conventional indexed RAG need to retain old hits?",
+    "hypothesis": "An approximate nearest-neighbor graph may preserve more old hits than average summaries when the archive grows.",
+    "test": "Use the F624 stream and HNSW. Count actual distances on every insertion and query. Measure costs, retention, exact overlap and snapshots.",
+    "prerequisite": "Pin all inputs and graph headers. Verify independent distance counters, native float precision, disjoint cue displacement and past query replay.",
+    "stop": "Stop if work or source coverage is uncertain. Separate empirical scaling from a logarithmic bound.",
+    "cost": "CPU only. One online graph, four search widths and replay.",
+    "evidence": [
+      "F624",
+      "F626",
+      "F612"
+    ]
+  },
+  {
     "id": "memory-reader",
     "track": "main",
-    "title": "Can a generated name serve as a literal query key?",
-    "hypothesis": "The pronoun in the second turn can be ambiguous once intervening facts mention two people. Repeating the generated name could bind the query to one fact.",
-    "test": "Requalify composition by substituting only the generated name for the pronoun, including on exchanged and empty-name cases. Compare full panels and both correct steps.",
-    "prerequisite": "Verify F628 pilot identities and F627 saved owner choices. Require a real healthy path before using any recalled vector.",
-    "stop": "Keep the F628 floors. Never supply a correct answer from the annotation. If blocked again stop changing the city prompt.",
-    "cost": "One frozen reader protocol. No new fit.",
+    "title": "Can opaque prefixes trained from internal states preserve direction?",
+    "hypothesis": "Contextual differences between opposite transfers may preserve roles even if no slot is aligned to a word.",
+    "test": "Match hidden states after the event at its constant punctuation using a four-slot projection. Compare both possible order targets on the same input batch.",
+    "prerequisite": "Check frozen Qwen, blinded event-only fitting, intact transfer references and stable direction across color variants.",
+    "stop": "Block if the target state carries no direction. Require full-panel gains over a matched model without consistent order supervision.",
+    "cost": "Two short projection fits on one 3090. Qwen and E5 remain frozen.",
     "evidence": [
+      "F629",
       "F628",
       "F627",
       "F626",

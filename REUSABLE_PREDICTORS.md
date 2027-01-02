@@ -12,10 +12,10 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
-**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F628](llm-fundamentals/00628-e5-bridge/README.md)
-With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. No main city requests were used. [Inspect the pilot](/home/user/data/research/llm-fundamentals/exp_00628/001_bridge/).
+**1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F629](llm-fundamentals/00629-e5-explicit/README.md)
+Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. The text pilot rose from 298 to 487 of 512. Exchanging the generated name reduced city accuracy to 25. [Explore the questions](/home/user/data/research/llm-fundamentals/exp_00629/001_explicit/index.html).
 
-**Running** · [F629](llm-fundamentals/00629-e5-explicit/README.md), lab explicit629. Test explicit reuse of the generated name in the later question at unchanged thresholds. Keep the address, transfer, generated token and visit mapping fixed. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Keep the closed exam sealed.
+**Next** · Replace the lexical template with four unassigned continuous slots. Train on the contextual state at punctuation. Test reversals against the same inputs under damaged supervision. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-reader`. Compare a counted conventional similarity index alongside the time and similarity trees. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

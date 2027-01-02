@@ -1416,9 +1416,9 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [F618](llm-fundamentals/00618-e5-octets/README.md) Four levels found all LongMemEval evidence on 388/470 with 119,168 comparisons. Three levels got 391 with 150,117 and the original scan 392 with 133,692. The first selection retained every required session but removed a previous best window on six of the eight lost successes. Test opening 44 groups of eight instead of 32, keeping 16 groups of four and eight pairs. Aim for 390/470 below 133,692 comparisons. The bound is 131,185 on these histories. How many of the six recover and how many other sessions lose their place? Keep the timing and comparison claims separate.
 
 <!-- open memory -->
-## Can the generated name be reused as an explicit reference?
+## Can an internal state replace direct token supervision?
 
-**1 January 2027** · [F628](llm-fundamentals/00628-e5-bridge/README.md) With a correct generated owner, asking about “that person” still got only 298/512 city answers. Qwen chose the first listed city 390 times. Zero of 16 complete panels on text blocked the recalled-vector test. Exchanging the generated name cost only 66 answers. Test explicit reuse of the generated name in the later question at unchanged thresholds. Keep the address, transfer, generated token and visit mapping fixed. An intact original and a damaged cue must qualify before evaluating any memory.
+**1 January 2027** · [F629](llm-fundamentals/00629-e5-explicit/README.md) Explicitly repeating a generated owner gave 3,938/4,096 correct owner and city chains from E5, versus 3,942 from text. A program supplies the address and rewrites the question. The reader missed 118 cities even after a correct recalled name. Replace the lexical template with four unassigned continuous slots. Train on the contextual state at punctuation. Test reversals against the same inputs under damaged supervision. Then measure actual comparisons of a conventional online similarity index against the F624 reference and the time and similarity paths.
 
 ## Can one objective serve both single passages and sets of sessions?
 

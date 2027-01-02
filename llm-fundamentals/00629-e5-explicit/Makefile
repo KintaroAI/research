@@ -17,7 +17,7 @@ PY=../dev/venv/bin/python -Bu
 ARGS="$(QWEN)" "$(PRIOR)" "$(PREV)" "$(OUT)" "$(SPEC)"
 .NOTPARALLEL:
 .PHONY: all setup check verify run replay audit
-all: setup check run replay audit
+all: setup check run replay audit page
 setup:
 	$(PY) ../../memory-eval check
 	$(PY) -m unittest e5_memory.test_read e5_memory.test_bridge e5_memory.test_explicit
@@ -31,3 +31,6 @@ replay:
 	$(PY) -m e5_memory.explicit_run replay $(ARGS)
 audit:
 	$(PY) -m e5_memory.explicit_audit "$(PRIOR)" "$(PREV)" "$(OUT)" "$(SPEC)"
+.PHONY: page
+page:
+	$(PY) page.py "$(PRIOR)" "$(PREV)" "$(OUT)"
