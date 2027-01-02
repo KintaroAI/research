@@ -844,6 +844,7 @@ pip install torch numpy
 | [00667-e5-colorcheck](./00667-e5-colorcheck/) | Verified | Adding one predicted color token to the same role check raised rejection from 3,723 to 8,133 of 8,192 and grounded answers from 7,974 to 7,982. The color token was correct on all 4,096 records at a fixed position. The full grammar rule solved 56 more pairs. |
 | [00668-event-roles](./00668-event-roles/) | Verified | F263 Mean, one seed, 8,000 updates. At 32 subwords the direct reader solved 6/12,288 transfers at an unseen position. Decoding the same roots with grammar rules solved 12,043. At 64 only 68,868/98,304 decoded triples had all three literal fields intact, even given their locations. |
 | [00669-event-geometry](./00669-event-geometry/) | Verified | Copy and Pair, one seed, 8,000 updates each. Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations. |
+| [00670-event-writer](./00670-event-writer/) | Running | Can a shared, two-slot recursive Transformer trained for complete event recovery handle new people combinations, grammar and positions? |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

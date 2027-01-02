@@ -12,6 +12,8 @@ do this without task names, announced switches or a human specifying how to divi
 
 ## Where to resume
 
+**In progress** · [F670](llm-fundamentals/00670-event-writer/README.md) · Can a shared, two-slot recursive Transformer trained for complete event recovery handle new people combinations, grammar and positions? See [campaign](EVENT_SUMMARIES.md), `./lab status events670` and [plan](llm-fundamentals/tasks/00658-event-writer.md). Check admission, logs and the existing output before resuming.
+
 **2 January 2027 · [Event summaries](EVENT_SUMMARIES.md)** · [F669](llm-fundamentals/00669-event-geometry/README.md)
 Paraphrase training solved 2,400/3,072 groups at eight subwords versus zero for noisy copies. New verbs passed 768/768. Double-object and passive wording passed 96/768. At 64 only 92/24,576 groups passed and none at withheld locations.
 

@@ -1,0 +1,101 @@
+{
+  "id": "memory-equivalence",
+  "plan": "llm-fundamentals/tasks/00658-event-writer.md",
+  "plan_sha256": "1ccd007f8f4e9299202c16d33db0ea0714ce49d9f649c6fba4542e3528b5f100",
+  "claim": "Can a shared, two-slot recursive Transformer trained for complete event recovery handle new people combinations, grammar and positions?",
+  "setup": "Use the exact F668 token sequences and labels. Replace reconstruction with a learned event-specific writer. Use no pretrained language features. Each call sees eight embeddings or the four ordered summary vectors of its two children. Pass two width-64 FP16 vectors up each edge. No skip path across the bottleneck.",
+  "input": [
+    {
+      "metric": "files",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    },
+    {
+      "metric": "files",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    },
+    {
+      "metric": "files",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    },
+    {
+      "metric": "files",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 2,
+      "reason": "F668 content, split and training rows intact"
+    }
+  ],
+  "control": [
+    {
+      "metric": "exact",
+      "group": "roles",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3072,
+      "reason": "Whole correct known role vectors score perfectly"
+    },
+    {
+      "metric": "exact",
+      "group": "flipped",
+      "op": "==",
+      "limit": 0,
+      "min_count": 3072,
+      "reason": "Flipped roles never score"
+    },
+    {
+      "metric": "exact",
+      "group": "mention",
+      "op": "==",
+      "limit": 0.5,
+      "min_count": 3072,
+      "reason": "Mention alone fails half the cases"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "channel",
+      "group": "8",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    },
+    {
+      "metric": "channel",
+      "group": "16",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    },
+    {
+      "metric": "channel",
+      "group": "32",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    },
+    {
+      "metric": "channel",
+      "group": "64",
+      "op": "==",
+      "limit": 1,
+      "min_count": 32,
+      "reason": "Saved root and in-memory answers agree and both roles have gradients"
+    }
+  ]
+}
