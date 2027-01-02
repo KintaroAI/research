@@ -2627,6 +2627,8 @@ Knowing the relevant position raised count accuracy to 65.89%.
 
 ### Testing who did what to whom
 
+[F673] Calibrate complementary scores on training clauses before adding them. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event.
+
 [F672] Count source mistakes even when the right name repeats in the background. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases.
 
 [F671] Keep two scores for a summary. Cross the matching decisions with exact identity recovery. At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone.
@@ -5252,7 +5254,7 @@ and identifies the smallest comparison that would change our minds.
 
 ## Coverage
 
-As of 2027-01-02 the toolbox links all **1316 numbered reports**. The 771 recent records include replications,
+As of 2027-01-02 the toolbox links all **1317 numbered reports**. The 772 recent records include replications,
 diagnostics and viewers. Many reuse data, weights or probes. Treat them as related evidence. The recent work
 used open tests and left the closed exam sealed.
 
@@ -5260,7 +5262,7 @@ used open tests and left the closed exam sealed.
 |---|---:|---|---|
 | Sorting | 34 | [S29]–[S35] | Skips 00024 |
 | Columns | 121 | [C17]–[C121] | Includes the earlier [C1]–[C16] baselines |
-| LLM fundamentals | 673 | [F22]–[F672] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
+| LLM fundamentals | 674 | [F22]–[F673] | Both [F5-CUDA] and [F5-GPU] are numbered 00005 |
 | Visual motor | 488 | [V482]–[V489] | Skips 00048 |
 
 A link under *Related* points to a variant, baseline, diagnostic or implementation in the same family. Some earlier
@@ -6596,3 +6598,4 @@ Run `./research check` after editing.
 [F670]: llm-fundamentals/00670-event-writer/README.md
 [F671]: llm-fundamentals/00671-event-features/README.md
 [F672]: llm-fundamentals/00672-event-pointer/README.md
+[F673]: llm-fundamentals/00673-event-fusion/README.md

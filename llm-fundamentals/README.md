@@ -170,7 +170,7 @@ pip install torch numpy
 
 [Summary trees on TinyStories](../SUBWORD_STUDY.md) · [Interactive checks](/home/user/data/research/2026-12-30-subword/index.html) · [Offline guide and reproduction](dev/subword_browser/README.md)
 
-**State (2027-01-02)** · 673 experiments listed. [F00672](00672-event-pointer/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”.
+**State (2027-01-02)** · 674 experiments listed. [F00673](00673-event-fusion/README.md) · [Event summaries](../EVENT_SUMMARIES.md) · [Run the suite](../MEMORY_EVAL.md). Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5.
 
 | Experiment | Status | Key Finding |
 |------------|--------|-------------|
@@ -847,7 +847,7 @@ pip install torch numpy
 | [00670-event-writer](./00670-event-writer/) | Verified | Two 64-wide slots, one seed, 8,000 updates. The shared event writer solved 11,807/12,288 familiar transfers at unseen positions at 64 subwords versus 2 for F668 direct. At those positions it solved 4,061/6,144 new-verb cases and 210/6,144 shifted constructions. Failures began before merging. |
 | [00671-event-features](./00671-event-features/) | Verified | Four frozen input paths, seed 670, 8,000 updates each. At eight pieces, contextual E5 solved 2,717/3,072 shifted constructions against 524 with contextual TinyStories. E5 solved just 478/1,536 “took” cases. At 64, 6,428 quartets passed cosine alone and 42 passed role recovery alone. |
 | [00672-event-pointer](./00672-event-pointer/) | Verified | Four linear fits, seed 672, 2,000 updates each. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. |
-| [00673-event-fusion](./00673-event-fusion/) | Running | Can balanced evidence from two frozen pointers repair role direction without promoting background words? |
+| [00673-event-fusion](./00673-event-fusion/) | Verified | Two fixed pointers from F672, three reductions. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. |
 
 ## Improvement Ideas: Encouraging Delayed Generalization
 

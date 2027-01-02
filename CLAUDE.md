@@ -15,13 +15,13 @@ There are four topics. Each is a directory with its own `README.md` (overview, c
 | `visual-motor-agent/` | One universal next-token model (pixels, body, moves) living one life and learning online; C++/CUDA model, Python worlds, small PyTorch models beside it | **Active** since 2026-10-23 | vm-00489 (2026-12-29). Index exact patch changes to answer sparse questions about either the command or the flash after recording. |
 | `thalamus-sorter/` | Topographic maps from temporal correlation; clusters wired to columns, a feedback loop, a forage benchmark | Complete · 2026-12-27 | 34 through ts-00035. Selecting the stronger match solved all clean trials. Refusal stopped 38 visible errors but declined 1,178 valid forecasts. |
 | `column/` | A soft winner-take-all cell with Hebbian learning and no backprop (a cortical minicolumn model) | Complete · 2026-12-29 | 121 through c/00121. With 5% noisy answers a distribution over 24 visual mappings recovered stably by 24 in 1,104/1,104 cases. Restarting exact elimination found every map but held just 214 by 24. |
-| `llm-fundamentals/` | CUDA/C training, PyTorch and language model memory | Active · 2027-01-02 | 673 listed. F00672. A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. |
+| `llm-fundamentals/` | CUDA/C training, PyTorch and language model memory | Active · 2027-01-02 | 674 listed. F00673. Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. |
 
 ### Current focus (2027-01-01)
 
 The [reusable predictors plan](REUSABLE_PREDICTORS.md#where-to-resume) tracks ongoing work on specialization and access.
 
-- **Text memory** · [Event summaries](EVENT_SUMMARIES.md) · [F672](llm-fundamentals/00672-event-pointer/README.md) Calibrate the two frozen contextual scores on training clauses, combine them without verb exceptions and compare independent winners with one winning clause. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
+- **Text memory** · [Event summaries](EVENT_SUMMARIES.md) · [F673](llm-fundamentals/00673-event-fusion/README.md) Refit both pointers on the training split with a new seed and test on 80 reserved pairs. Stress new wording, cuts through clauses and competing transfers. Run `./memory-eval check` before [suite comparisons](MEMORY_EVAL.md).
 
 The visual experiments are in `visual-motor-agent/`. Its `CLAUDE.md` has the owner's standing decisions, where things are, and the rules for running, reading and reporting.
 

@@ -2652,3 +2652,7 @@ matched controls and removing each kind in turn.
 ## A token pointer preserves identity while role errors remain
 
 **2 January 2027** · [F672](llm-fundamentals/00672-event-pointer/README.md) A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. Keep explicit word identity and test a fixed combination before any new fit. Attribute any result to supervised extraction on the controlled panel.
+
+## Keep the three winning words together
+
+**2 January 2027** · [F673](llm-fundamentals/00673-event-fusion/README.md) Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. Advance Bound to confirmation. It clears the gates, matches the larger priority record and beats independent choices at the same size.

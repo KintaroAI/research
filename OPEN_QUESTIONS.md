@@ -1429,7 +1429,7 @@ local and copy predictors. Charge both calls and score intact text.
 **1 January 2027** · [Warming up the tree](CONTINUOUS_MEMORY.md#warming-up-the-tree-during-reasoning) is a proposal. First test reader-state equivalence on unchanged branches and invalidate entries after an earlier fact changes. At equal cache bytes, measure whether a repeated visit saves time and whether spending that time to revisit evidence changes answers.
 
 <!-- open event summaries -->
-## Can two kinds of contextual evidence resolve different role errors?
+## Does the one-clause result hold on reserved pairs and harder passages?
 
-**2 January 2027** · [F672](llm-fundamentals/00672-event-pointer/README.md) A 12-byte E5 pointer solved 90,886/98,304 long transfers. All errors were on “took”. At eight, “took” scored 609/1,536 versus 1,536/1,536 with TinyStories contextual. The latter chose all three words from the transfer in only 40,145/98,304 long cases. Calibrate the two frozen contextual scores on training clauses, combine them without verb exceptions and compare independent winners with one winning clause.
+**2 January 2027** · [F673](llm-fundamentals/00673-event-fusion/README.md) Combining two frozen pointers and keeping one clause solved 98,216/98,304 long transfers, gaining 7,330 and losing none against E5. All 88 errors came from 11 repeated “took” cases. The 12-byte message has room for a single event. Refit both pointers on the training split with a new seed and test on 80 reserved pairs. Stress new wording, cuts through clauses and competing transfers.
 <!-- end open event summaries -->
