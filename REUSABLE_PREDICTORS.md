@@ -15,7 +15,7 @@ do this without task names, announced switches or a human specifying how to divi
 **1 January 2027 · [Associative memory suite](MEMORY_EVAL.md)** · [F634](llm-fundamentals/00634-e5-codes/README.md)
 Four-bit coordinates kept 8,109 of 8,154 original top-four lookups for 388 bytes per key. Product codes kept 7,596 for 32 bytes plus a 786,432-byte book. One ID from 4,096 choices kept only 3,090. Residual product coding lost 14.14 points against direct coding despite better reconstruction cosine. Reopening 16 originals after four-bit search restored every old win. The full table of original vectors costs another 8,153,088 bytes.
 
-**Next** · Send these same codes through the frozen F627 reader. Count lost actor reversals and retained complete ownership panels before testing version changes. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-rolecodes`. Keep the closed exam sealed.
+**Running** · [F635](llm-fundamentals/00635-e5-rolecodes/README.md), lab roles635. Send these same codes through the frozen F627 reader. Count lost actor reversals and retained complete ownership panels before testing version changes. See [the campaign](MEMORY_SIX_HOURS.md) and `./lab queue memory-rolecodes`. Keep the closed exam sealed.
 
 **Also open** · [Continuous notebook](CONTINUOUS_MEMORY.md) · [F610](llm-fundamentals/00610-memory-pickup/README.md) recovered 339/384 stories with a supplied book and 115 globally. The hint and search both changed. Test clarification versus reopening a fifth original at matched cost. [Live checks](llm-fundamentals/dev/continuous_checks/README.md) preserved the original cutoff for all 16 names.
 

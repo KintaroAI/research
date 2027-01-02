@@ -1,0 +1,117 @@
+{
+  "id": "memory-rolecodes",
+  "plan": "llm-fundamentals/tasks/00623-e5-rolecodes.md",
+  "plan_sha256": "c84609acebbf55862e06ea59eec06bc2a718c6c62cb8cc1eb6875b52012df973",
+  "claim": "Can F634 compact codes preserve 90 percent of F627 ownership panels in the frozen reader?",
+  "setup": "Reuse F634 dictionaries as stored, F627 events, pinned reader and original adapter. No updated weights or original vectors as corrections.",
+  "input": [
+    {
+      "metric": "sources",
+      "group": "books",
+      "op": "==",
+      "limit": 1,
+      "min_count": 3,
+      "reason": "Pinned F627 and F634 archives. No training pairs cross into evaluation."
+    },
+    {
+      "metric": "sources",
+      "group": "events",
+      "op": "==",
+      "limit": 1,
+      "min_count": 384,
+      "reason": "Pinned F627 and F634 archives. No training pairs cross into evaluation."
+    },
+    {
+      "metric": "sources",
+      "group": "pairs",
+      "op": "==",
+      "limit": 1,
+      "min_count": 24,
+      "reason": "Pinned F627 and F634 archives. No training pairs cross into evaluation."
+    },
+    {
+      "metric": "geometry",
+      "group": "reversals",
+      "op": "==",
+      "limit": 1,
+      "min_count": 192,
+      "reason": "Original test schedule and ground truth for both actor arrangements"
+    },
+    {
+      "metric": "geometry",
+      "group": "queries",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Original test schedule and ground truth for both actor arrangements"
+    }
+  ],
+  "control": [
+    {
+      "metric": "reference",
+      "group": "text",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Recover all prior unrestricted predictions, top two logits and panel results"
+    },
+    {
+      "metric": "reference",
+      "group": "raw",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Recover all prior unrestricted predictions, top two logits and panel results"
+    },
+    {
+      "metric": "reference",
+      "group": "panels",
+      "op": "==",
+      "limit": 1,
+      "min_count": 128,
+      "reason": "Recover all prior unrestricted predictions, top two logits and panel results"
+    },
+    {
+      "metric": "damage",
+      "group": "empty",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Reproduce empty and reversed-event controls and exact reversal of the questions"
+    },
+    {
+      "metric": "damage",
+      "group": "reversed",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Reproduce empty and reversed-event controls and exact reversal of the questions"
+    }
+  ],
+  "measurement": [
+    {
+      "metric": "codec",
+      "group": "payloads",
+      "op": "==",
+      "limit": 1,
+      "min_count": 9,
+      "reason": "Independent assignment, exact stored size, reconstruction and identical query outputs"
+    },
+    {
+      "metric": "codec",
+      "group": "decoded",
+      "op": "==",
+      "limit": 1,
+      "min_count": 9,
+      "reason": "Independent assignment, exact stored size, reconstruction and identical query outputs"
+    },
+    {
+      "metric": "codec",
+      "group": "duplicate",
+      "op": "==",
+      "limit": 1,
+      "min_count": 1024,
+      "reason": "Independent assignment, exact stored size, reconstruction and identical query outputs"
+    }
+  ]
+}
