@@ -101,7 +101,7 @@ def expand(ids, limit):
     return out[out < limit]
 
 
-def search(keys, order, owners, vectors, first, q, k, slots, exhaustive=False):
+def search(keys, order, owners, vectors, first, q, k, slots, exhaustive=False, widths=None):
     """Read only eligible children. Each live slot costs one comparison."""
     active = np.arange(len(first[-1]))
     work = 0
@@ -118,7 +118,8 @@ def search(keys, order, owners, vectors, first, q, k, slots, exhaustive=False):
             table[valid] = dot(values[ids[valid]] if depth != 2 else values,q)
             scores = table.max(axis=1)
             work += int(valid.sum())
-        width = len(active) if exhaustive else (8 << depth)//slots
+        limit = (8 << depth)//slots if widths is None else widths[2-depth]
+        width = len(active) if exhaustive else limit
         chosen = active[select(scores, first[depth][active], width)]
         if depth:
             active = expand(chosen, len(first[depth-1]))

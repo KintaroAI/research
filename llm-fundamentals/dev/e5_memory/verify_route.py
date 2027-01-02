@@ -69,8 +69,9 @@ def build(vectors, spans, mergers):
     return keys, owners, order.tolist(), matrices
 
 
-def descend(order, stack, cue, slots):
+def descend(order, stack, cue, slots, widths=None):
     """Order each complete level by node score, then apply the parent constraint."""
+    widths = widths or (32//slots, 16//slots, 8//slots)
     previous = None
     visits, reads, usage = [], [], {}
     for name, width, matrix in zip(("top", "middle", "bottom"), (8, 4, 2), reversed(stack)):
@@ -95,13 +96,13 @@ def descend(order, stack, cue, slots):
                     count["left" if pair[0] > pair[1] else "right"] += 1
             require(cost == 2*sum(count.values())-count["single"], (name, "slot budget"))
             usage[name] = count
-        selected = eligible[:4*width//slots]
+        selected = eligible[:widths[len(visits)]]
         visits.append({i for j in selected for i in groups[j]})
         previous = set(selected)
     reads.append(len(visits[-1]))
-    require(reads[0] == (len(order)+7)//8 and reads[1] <= 64 and reads[2] <= 32
-            and reads[3] <= 16 and visits[0] >= visits[1] >= visits[2], "search budget")
-    for members, bound in zip(visits, (256, 64, 16)):
+    require(reads[0] == (len(order)+7)//8 and all(r <= 2*w*slots for r,w in zip(reads[1:], widths))
+            and visits[0] >= visits[1] >= visits[2], "search budget")
+    for members, bound in zip(visits, (w*s*slots for w,s in zip(widths, (8,4,2)))):
         if len(order) <= bound:
             require(len(members) == len(order), ("full opening", bound))
     return visits, dict(zip(READS, reads), slots=usage, n_windows=len(order))

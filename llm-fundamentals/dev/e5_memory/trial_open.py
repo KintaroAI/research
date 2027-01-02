@@ -57,6 +57,7 @@ class History:
     """Only observed records enter this object. The builders receive no question."""
     refs = REFS
     mean_pairs = ("A",)
+    widths = {}
 
     def check_layers(self):
         for i, ref in enumerate(("C", "C", "A")):
@@ -107,7 +108,7 @@ class History:
     def ask(self, question, k):
         cue, = self.bank.get(question, True)
         return search(self.keys, self.order, self.owners, self.stacks[self.active],
-                      self.first, cue, k, 1)
+                      self.first, cue, k, 1, widths=self.widths.get(self.active))
 
 
 def replay(history, text, responses, support, singleton=False):
@@ -128,12 +129,13 @@ def replay(history, text, responses, support, singleton=False):
     flat, full = winners(range(len(order)))
     visits, traces, tied = {}, {}, {}
     for arm, stack in history.stacks.items():
-        stages, detail = descend(order, stack, cue, 1)
+        widths = history.widths.get(arm, (32,16,8))
+        stages, detail = descend(order, stack, cue, 1, widths)
         ranked, tied[arm] = winners(stages[-1])
         require(len(order) > 16 or ranked == flat, (arm, "full opening"))
         check(responses[arm], dict(ranking=ranked, reads=sum(detail[k] for k in READS),
                                    candidates=detail["leaf_reads"]), (arm, "replay"))
-        selected = select(dot(stack[2], cue), history.first[2], 32)
+        selected = select(dot(stack[2], cue), history.first[2], widths[0])
         require({i for g in selected for i in order[8*g:8*g+8]} == stages[0],
                 (arm, "top selection"))
         detail.update(top_groups=sorted(selected.tolist()), windows=sorted(stages[-1]))
@@ -204,7 +206,7 @@ def singleton_summary(rows, traces):
     return dict(**summary, **levels["top"], levels=levels, visited=levels["pair"]["opened"])
 
 
-def summarize(group, entries, bills, copy, refs=REFS):
+def summarize(group, entries, bills, copy, refs=REFS, widths=None):
     """One group per panel/dataset/scale. Work includes unsupported requests."""
     rows = {a:[{**e["common"], **e["arms"][a]} for e in entries] for a in entries[0]["arms"]}
     traces = {a:[e["arms"][a]["trace"] for e in entries] for a in entries[0]["arms"]}
@@ -220,7 +222,8 @@ def summarize(group, entries, bills, copy, refs=REFS):
                  len(by["multi"])) == (500,470,500,14,170,300), "LongMemEval eligibility")
     for arm in rows:
         table, stages = rows[arm], traces[arm]
-        prior["verify_stages"](arm, dict(enumerate(table)), rows["A"], stages, traces["A"])
+        capacity = tuple(2*w for w in widths[arm]) if widths else (64,32,16)
+        prior["verify_stages"](arm, dict(enumerate(table)), rows["A"], stages, traces["A"], capacity)
 
         def compare(subset, ci=False):
             return {ref:prior["compare"](subset, rows[ref], table, stages, ci) for ref in refs}

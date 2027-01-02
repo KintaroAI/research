@@ -20,7 +20,7 @@ FIELDS = tuple(prefix + s for prefix in ("", "best_", "full_") for s in STAGES)
 READS = ("top_reads", "middle_reads", "bottom_reads", "leaf_reads")
 
 
-def verify_stages(name, rows, base, stages, reference):
+def verify_stages(name, rows, base, stages, reference, capacities=(64,32,16)):
     """Check F618 ties, window counts, passage identity and charged work from replay."""
     slots = 2 if name in ("D0", "D") else 1
     for k, r in rows.items():
@@ -32,7 +32,7 @@ def verify_stages(name, rows, base, stages, reference):
                 reads[-1] == r["candidates"], ("stage counts", name, k))
         # At most one opened node is partial. A two-slot node can be short
         # by three out of four child scores. Never charge empty slots.
-        for read, capacity, span in zip(reads[1:], (64,32,16), (4,2,1)):
+        for read, capacity, span in zip(reads[1:], capacities, (4,2,1)):
             size = (n+span-1)//span
             if size <= capacity:
                 require(read == size, ("full stage", name, k, span))

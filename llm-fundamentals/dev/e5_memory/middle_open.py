@@ -55,15 +55,15 @@ def parity(row, old):
               (row["case"],name,"F621 trace"))
 
 
-def storage(bills, name):
+def storage(bills, name, history_type=MiddleHistory):
     """Retained search vectors. Excludes temporaries, source text, order and model weights."""
     def cost(n):
-        pair_size = 8 if name in MiddleHistory.mean_pairs else 4
+        pair_size = 8 if name in history_type.mean_pairs else 4
         return 768*(((n+1)//2)*pair_size + ((n+3)//4+(n+7)//8)*4)
     return mean(cost(b["windows"]) for b in bills)
 
 
-def sweep(panel,sources,folder,bank,merges,histories):
+def sweep(panel,sources,folder,bank,merges,histories,history_type=MiddleHistory,compare=parity):
     previous = log(prior()/"open"/f"{panel}.jsonl")
     altered = {c.id:w for c,w in damaged(sources)} if panel == "fixed" else {}
     groups, bills, inputs = defaultdict(list), defaultdict(list), []
@@ -72,16 +72,16 @@ def sweep(panel,sources,folder,bank,merges,histories):
         for ds,scale,case in cases(panel,sources):
             inputs.append([ds,scale,case.digest()])
             meta = dict(dataset=ds,scale=scale,case=case.id)
-            history = MiddleHistory(bank,merges)
+            history = history_type(bank,merges)
             for i,q in enumerate(case.queries,1):
                 history.advance(case.records,q.at,total)
                 common,answers,traces = evaluate(history,q,case.records,total,
                          panel=="copy",ds=="longmemeval",
                          altered.pop(case.id) if panel=="fixed" else None)
-                for a in ARMS:
+                for a in merges:
                     answers[a]["trace"] = traces[a]
                 entry = dict(**meta,index=i,common=common,arms=answers)
-                parity(entry,next(previous))
+                compare(entry,next(previous))
                 emit(stream,entry)
                 groups[ds,scale].append(entry)
                 total += 1
@@ -93,11 +93,11 @@ def sweep(panel,sources,folder,bank,merges,histories):
     source = sha256(json.dumps(inputs,separators=(",",":")).encode()).hexdigest()
     require(source==DIGESTS[panel] and next(previous,None) is None and not altered,
             ("coverage",panel))
-    result, damage = [], {a:{} for a in ARMS}
+    result, damage = [], {a:{} for a in merges}
     for g,entries in groups.items():
-        task = summarize(g,entries,bills[g],panel=="copy",refs=REFS)
+        task = summarize(g,entries,bills[g],panel=="copy",refs=history_type.refs,widths=history_type.widths)
         for a,r in task["arms"].items():
-            r["mean_summary_bytes"] = storage(bills[g],a)
+            r["mean_summary_bytes"] = storage(bills[g],a,history_type)
             r["mean_leaf_bytes"] = mean(b["windows"]*768*4 for b in bills[g])
             if panel=="fixed":
                 count = dict(n=0,intact=0,damaged=0,gained=0,lost=0)
@@ -109,30 +109,31 @@ def sweep(panel,sources,folder,bank,merges,histories):
                         count[k] += int(v)
                 damage[a][str(g[1])] = count
         result.append(task)
-    print(panel,"verified",len(inputs),"histories",total*len(ARMS),"rankings",flush=True)
+    print(panel,"verified",len(inputs),"histories",total*len(merges),"rankings",flush=True)
     return result,damage
 
 
-def run(sources, out):
+def run(sources, out, history_type=MiddleHistory, compare=parity, build=builders,
+        references=REFS, arms=ARMS):
     require(out.resolve()!=prior().resolve() and not (out/"open.json").exists(),"fresh output")
     reader = Path(example.__file__)
     require(sha256(reader.name.encode()+b"\0"+sha256(reader.read_bytes()).digest()).hexdigest()
             ==COPY_DIGEST,"copy reader")
     torch.set_num_threads(1)
-    bank,merges = cache(os.environ["E5_CACHE"]),builders()
-    require(tuple(merges)==ARMS,"method coverage")
+    bank,merges = cache(os.environ["E5_CACHE"]),build()
+    require(tuple(merges)==arms,"method coverage")
     folder = out/"open"
     folder.mkdir()
     panels = {}
     with (folder/"histories.jsonl").open("x") as logs:
         for panel in DIGESTS:
-            panels[panel],swaps = sweep(panel,sources,folder,bank,merges,logs)
+            panels[panel],swaps = sweep(panel,sources,folder,bank,merges,logs,history_type,compare)
             logs.flush()
             if panel=="fixed":
                 damage = swaps
     primary, = (t for t in panels["public"] if t["dataset"]=="longmemeval")
     old = load(prior()/"open.json")
-    for name in REFS:
+    for name in references:
         require(damage[name]==old["damage"][name],(name,"rotated controls"))
         v = old["primary"]["arms"][name]
         check(primary["arms"][name],{k:v[k] for k in ("all","any","single","multi","reads")},
